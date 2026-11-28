@@ -287,9 +287,19 @@ projection, spending ring, 6-month income/expense bars, net worth line, upcoming
   - [x] `docs/DEPLOY.md`: repo, server prep (auto start, no sleep), `.env` values, first run, Cloudflare, update,
         backup/restore (pg_dump via `docker compose cp`; PowerShell `>` corrupts binary)
   - [x] GitHub repo (`origin` = github.com/anilcelik0/saving), server installed by the user, site up
-  - [ ] Build APK (Developer Mode on, Android SDK 36), install, check on the phone (login, forms, statement upload,
-        session kept after restart)
-  - [ ] Play Store: developer account registration pending; then `flet build aab`, signing key, store listing
+  - [x] Build APK (2026-11-28): Windows Smart App Control blocks Flutter's unsigned `gen_snapshot.exe`, so builds run
+        in Docker (Linux): `mobile/packaging/` (Dockerfile, build.sh, build.ps1; Flutter 3.47.9, JDK 17, Android SDK
+        36 cached in the `flet-build-home` volume) → `mobile/dist/` (git-ignored). Checked on the phone by the user:
+        icon, name, splash, login, forms, everything OK
+  - [x] Icon A "Defter" (`mobile/assets/icon_android.png`, adaptive background #0F766E), splash
+        (`splash_android.png`, the icon's visible circle; without it Flet showed its own logo), splash colors from the
+        theme; store art in `docs/store/saving/` (icon.svg source, play_icon_512.png, feature_graphic_1024x500.png)
+  - [x] Upload key: `~\keys\butce-defteri\upload-keystore.jks` + `signing.env` (outside the repo; alias `upload`,
+        SHA-256 89:27:3A:62:...:55:37); user backs it up. `.\packaging\build.ps1 aab <n>` signs; n grows per upload
+  - [x] Store listing texts: `docs/store/saving/listing.md`
+  - [ ] Play Console (user): create app, declarations (`docs/PLAY_STORE.md`), review account on the server
+        (`seed_demo_data` with a new password), closed test with the AAB (build 1), 12 testers × 14 days, then
+        production access
 
 ## Phase 6: Google Play readiness 🔄
 Decisions (2026-11-16): package `tr.com.appmanager.saving`; personal developer account (closed test: 12 testers ×

@@ -16,6 +16,14 @@ bundle_id = "tr.com.appmanager.saving"
 product = "Bütçe Defteri"
 company = "appmanager"
 
+[tool.flet.android]
+# assets/icon_android.png is a finished full-bleed composition on the 108 dp adaptive grid
+adaptive_icon_background = "#0F766E"
+
+[tool.flet.splash]
+color = "#F6F7F9"
+dark_color = "#0E1116"
+
 [tool.flet.app]
 # development-only server override must never ship (built apps use config.PRODUCTION_URL over HTTPS)
-exclude = ["local_config.py", "local_config.example.py"]
+exclude = ["local_config.py", "local_config.example.py", "packaging", "dist"]

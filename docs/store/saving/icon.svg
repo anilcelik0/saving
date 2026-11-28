@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <!-- Bütçe Defteri app icon (option A "Defter"), 108 dp adaptive grid: art inside the safe circle (r ~ 155).
+       PNGs (mobile/assets/icon_android.png, play_icon_512.png) are rendered from these shapes with Pillow. -->
+  <defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#14B8A6"/><stop offset="1" stop-color="#0F766E"/></linearGradient></defs>
+  <rect width="512" height="512" fill="url(#g)"/>
+  <rect x="182" y="160" width="168" height="216" rx="22" fill="#134E4A" opacity=".35"/>
+  <rect x="176" y="148" width="168" height="216" rx="22" fill="#FFFFFF"/>
+  <path d="M198 148 H206 V364 H198 A22 22 0 0 1 176 342 V170 A22 22 0 0 1 198 148 Z" fill="#99F6E4"/>
+  <g stroke="#CBD5E1" stroke-width="8" stroke-linecap="round"><line x1="226" y1="206" x2="284" y2="206"/><line x1="226" y1="238" x2="292" y2="238"/></g>
+  <polyline points="226,322 256,292 282,306 316,264" fill="none" stroke="#0F766E" stroke-width="14" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="316" cy="264" r="11" fill="#0F766E"/>
+  <path d="M298 148 H322 V214 L310 203 L298 214 Z" fill="#F59E0B"/>
+</svg>

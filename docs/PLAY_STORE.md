@@ -103,5 +103,5 @@ Play Console > Uygulama içeriği > **Veri güvenliği** formundaki silme sorula
   mekanizmasıyla yürütüleceği (ör. standart sözleşme ve Kurum'a bildirim) netleştirilmeli.
 - **VERBİS:** gerçek kişi veri sorumluları belirli eşiklerin altında kayıt yükümlülüğünden muaf olabilir; durumun
   kontrol edilmesi önerilir.
-- Release derlemesinde Inter fontu uygulamaya gömülmeli (`mobile/assets/fonts/Inter.ttf`); aksi halde font
-  GitHub'dan indirilir ve kullanıcının IP adresi üçüncü tarafa gider.
+- Derlenmiş uygulama fontu hiçbir zaman internetten indirmez: `mobile/assets/fonts/Inter.ttf` varsa onu, yoksa
+  telefonun sistem fontunu kullanır (kullanıcının IP adresi üçüncü tarafa gitmez).
