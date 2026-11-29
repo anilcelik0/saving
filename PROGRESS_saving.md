@@ -84,6 +84,15 @@ start ms-settings:developers               # Developer Mode ON (Flutter plugins 
 - [x] Long-lived sliding session: access 30 min, refresh 90 days rotated on every refresh;
       refresh checks user/app still active (`AppTokenRefreshSerializer`); daily `flushexpiredtokens` beat task (04:00)
 - [ ] (Later) Test a second ClientApp to verify the cross-app token rejection in practice
+- [ ] (Later, unscheduled; postponed 2026-11-29) Google sign-up / sign-in:
+  - mobile: native account picker through our own Flet extension wrapping Flutter `google_sign_in` (Flet's
+    `page.login()` is a browser flow with a poor Android redirect)
+  - backend: verify the Google ID token (Web client ID as audience), match/create the app-scoped user by email;
+    shared `accounts` change, reusable for Line Up's planned Google linking (keep Line Up behavior unchanged)
+  - Google Cloud OAuth clients (user): Web + Android (package `tr.com.appmanager.saving`, SHA-1 of the upload key
+    for sideloaded builds and of the Play app signing key from Play Console > App integrity)
+  - account delete / freeze for Google-only users without a password (app + web page `/account/delete/saving/`)
+  - privacy text: add Google sign-in -> new version (`publish_legal_documents saving`)
 
 ## Phase 2: saving_budget ✅
 ### 2a: Core budget — single Transaction model (redesign 2026-11-09)

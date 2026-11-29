@@ -1,5 +1,6 @@
 """
 Demo data for looking at the UI: a separate demo user (app "saving") with ~6 months of realistic activity.
+Also the Play review account and store screenshots, so balances and the current month stay positive.
 
     python manage.py seed_demo_data                 # creates/refreshes user "demo" (password Demo-12345)
     python manage.py seed_demo_data --username ali --password 'Sifre-123'
@@ -108,14 +109,14 @@ class Command(BaseCommand):
     # ---------------------------------------------------------------- data
     def _accounts(self):
         mk = lambda **kw: Account.objects.create(user=self.user, **kw)  # noqa: E731
-        self.salary = mk(name="Ziraat Maaş", account_type="bank", opening_balance=D("18000"))
-        self.card = mk(name="Enpara", account_type="bank", opening_balance=D("6500"), statement_day=15,
+        self.salary = mk(name="Ziraat Maaş", account_type="bank", opening_balance=D("280000"))
+        self.card = mk(name="Enpara", account_type="bank", opening_balance=D("15000"), statement_day=15,
                        card_name="Enpara Kredi Kartı")
         self.cash = mk(name="Cüzdan", account_type="cash", opening_balance=D("1500"))
 
     def _plans(self):
         s = self.start
-        self.add(Kind.INCOME, 68000, s, "Maaş", "Maaş", self.salary, "recurring", auto=True, frequency="monthly")
+        self.add(Kind.INCOME, 85000, s, "Maaş", "Maaş", self.salary, "recurring", auto=True, frequency="monthly")
         self.add(Kind.EXPENSE, 24000, s.replace(day=5), "Kira", "Kira", self.salary, "recurring", auto=True,
                  frequency="monthly")
         self.add(Kind.EXPENSE, 1350, s.replace(day=20), "Elektrik", "Faturalar", self.salary, "recurring",
@@ -198,4 +199,4 @@ class Command(BaseCommand):
         closed = deposit("Ziraat 32 gün", "50000", "48", 95, 32, self.salary)
         close_deposit(closed, account=self.salary, on=closed.maturity_date)
         deposit("Enpara 32 gün", "30000", "46", 40, 32, self.card)  # matured: renew or close
-        deposit("Ziraat 32 gün", "80000", "45", 10, 32, self.salary)  # active
+        deposit("Ziraat 45 gün", "40000", "45", 33, 45, self.salary)  # active (opened last month)

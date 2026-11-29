@@ -51,6 +51,10 @@ kendi girdiği gelir/gider ve birikim kayıtlarını takip eder (bütçe takibi)
 Haber uygulaması: **Hayır** · Sağlık uygulaması: **Hayır** · Devlet uygulaması: **Hayır** ·
 Hassas izinler (konum, SMS, arama kaydı, tüm dosyalara erişim): **Kullanılmıyor** (yalnızca İnternet izni).
 
+**Tacirlik durumu (AB DSA, uygulama düzeyi):** v1 ücretsiz, reklamsız, satın alma yok → **Hayır, satıcı durumum bu
+uygulama için geçerli değil**. Hizmet Şartları URL'si boş (sayfa yok). Pro / ücretli özellik gelince **Evet**'e
+çevrilir (o zaman iletişim bilgileri AEA/BK kullanıcılarına mağazada gösterilir).
+
 ## 8. Veri güvenliği (Data safety)
 
 ### Genel sorular
@@ -72,10 +76,11 @@ tanımına göre "paylaşım" sayılmaz). Tüm satırlarda: **Toplanır · Payla
 | Finansal bilgiler > **Satın alma geçmişi** (harcama kayıtları, ekstre satırları) | Zorunlu | Uygulama işlevselliği |
 | Finansal bilgiler > **Diğer finansal bilgiler** (hesap bakiyeleri, gelir, yatırım/mevduat kayıtları) | Zorunlu | Uygulama işlevselliği |
 | Dosyalar ve dokümanlar > **Dosyalar ve dokümanlar** (yüklenen ekstre: işlendikten sonra silinir; sorun bildirimine onayla eklenen ekstre/ekran görüntüsü: en geç 30 gün) | İsteğe bağlı | Uygulama işlevselliği |
+| Fotoğraflar ve videolar > **Fotoğraflar** (sorun bildirimine kullanıcının eklediği ekran görüntüsü: en geç 30 gün) | İsteğe bağlı | Uygulama işlevselliği |
 | Uygulama etkinliği > **Diğer kullanıcı tarafından oluşturulan içerik** (sorun bildirimi mesajları) | İsteğe bağlı | Uygulama işlevselliği |
 | Uygulama bilgileri ve performansı > **Diğer uygulama performans verileri** (yalnızca bildirimle: sürüm, cihaz türü, açık ekran, hata mesajı) | İsteğe bağlı | Uygulama işlevselliği |
 
-**Toplanmayanlar:** konum, kişiler, fotoğraf/video (bildirime kullanıcı eklemedikçe), ses, takvim, SMS/arama,
+**Toplanmayanlar:** konum, kişiler, video, ses, takvim, SMS/arama,
 sağlık, analiz/izleme, web geçmişi, cihaz/reklam kimliği, kilitlenme günlükleri.
 
 ## 9. Hesap silme

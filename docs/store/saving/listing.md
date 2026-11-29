@@ -48,12 +48,10 @@ yüklediğin kayıtları düzenler.
 ```
 
 ## Ekran görüntüleri
-Telefonda (açık tema, örnek verili hesapla: `seed_demo_data`) güç + ses kısma ile alın. Önerilen sıra:
-1. Ana ekran (bakiye, bu ay özeti)
-2. Ekstre önizleme ("doğrulandı" kontrolleri görünür halde)
-3. İşlem listesi
-4. Ödeme planları / yaklaşan ödemeler
-5. Raporlar (aylık grafik)
-6. Birikim / yatırım ekranı
+Hazır: `screenshots/` (1080×1920, 9:16, açık tema, `seed_demo_data` örnek verisi, `inceleme` hesabı). Yükleme sırası
+dosya adlarındaki numara: 1 Özet · 2 Ekle menüsü (ekstre yükle) · 3 Hareketler · 4 Otomatik ödemeler · 5 Kategori
+dağılımı · 6 Aylık trend · 7 Yatırımlar.
 
-Gerçek kişisel veri içeren ekran görüntüsü kullanmayın.
+Yeniden çekmek için: `flet run --web` (mobile/, `SAVING_API_URL` yerel API) + Playwright, 360×640 görünüm, ölçek 3.
+Play kuralı: uzun kenar kısa kenarın en fazla 2 katı (20:9 tam ekran görüntüler reddedilir). Gerçek kişisel veri
+içeren ekran görüntüsü kullanmayın.
