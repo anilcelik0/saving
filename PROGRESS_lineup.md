@@ -404,6 +404,9 @@ of 5.3/5.4.
     added build-tools 36, platform 37, CMake 3.22.1 there). The real `android/app/google-services.json` (Firebase
     `lineup-53c97`, git-ignored) is not on this PC: the compile check used a throwaway placeholder, deleted
     afterwards. Device test needs that file (Firebase console → Project settings → Android app).
+    Device tests use the live server on port 80 (`tool/adb_reverse.ps1`: device 8000 → PC 80; user's decision
+    2026-12-02: no other port / localhost service; test data is reset before release, 9.5). Live DEBUG is off, so
+    the debug-only dev buttons (+10 jeton, Plus, ad grant) answer 404 there.
     Impact check of the SDK change: Saving's Flet pins Flutter 3.47.9 (`~/flutter/3.47.9`, PATH has no flutter) →
     untouched; global `.flutter_settings` unchanged; Line Up's lock only gained the new packages (the project was
     created with 3.50.1, `.metadata`); AGP 9.3.1 / Kotlin 2.4.20 / Gradle 9.5 build without warnings; merged
@@ -447,6 +450,10 @@ docker compose exec web python manage.py send_test_push lineup --title "Sunucuda
 - [ ] **9.4** App Links: Play Console > App signing SHA-256 → server `.env` `ANDROID_SHA256_LINEUP=...`; check
   `https://appmanager.com.tr/.well-known/assetlinks.json` and that an invite link opens the release app directly.
   Play Store link on the invite page.
+- [ ] **9.5** Reset Line Up test data on the live server before release (device tests run against production on
+  port 80 by request, 2026-12-02): test users (guests, Google test accounts) and their runs, moves, daily plays,
+  challenges, jeton ledger / wallets, filter unlocks, entitlements, devices; demo cards (`seed_lineup_demo --purge`).
+  Ask the user before running; list what will be deleted first (dry run), keep the admin / review accounts.
 - Icon/splash, signed AAB, Play forms (audience 13+, data safety: ads + advertising id + purchases), internal →
   closed test (personal account: 12+ testers for 14 days per app; start it as soon as the game is playable), metrics (D1/D7/D30, puzzle share rate, challenge accept rate).
 
