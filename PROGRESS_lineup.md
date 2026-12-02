@@ -394,8 +394,9 @@ of 5.3/5.4.
     login, account save, consent, frozen account. Backend: `pro` keys dropped from the home / energy payloads;
     [shared] billing: no `pro` default (Entitlement.key required, migration billing 0005 = no SQL; dev entitlement
     endpoint needs `key`).
-  - [ ] **10.8f** (waits for the user's OK: data change on the server) rename the one live admin `pro` entitlement
-    (a Line Up player) to `plus`, then drop `LEGACY_PRO` from `plus_until`.
+  - [x] **10.8f** (approved 2026-12-02) data migration lineup_games 0010: Line Up `pro` entitlements → `plus` (the
+    one live admin row; end date / source kept), then `LEGACY_PRO` dropped from `plus_until`. Live: 0 `pro`, 1 `plus`
+    (no end, active), `plus_until` reads it; engine tests 71 OK.
   - [ ] **10.8g** Device test of 10.8a-e, then fixes. Done so far (2026-12-02): Flutter 3.50.1 (Dart 3.14.0)
     installed at `C:\Users\anilc\flutter\3.50.1` (3.47.9 has Dart 3.13, too old); `flutter pub get` (google_sign_in
     7.2.0, purchases_flutter 12.1.0 → `Purchases.purchase(PurchaseParams...)`); `flutter analyze`: no issues;

@@ -80,7 +80,6 @@ def energy_rules() -> energy.EnergyRules:
 
 
 PLUS = "plus"  # one-time purchase, no end date
-LEGACY_PRO = "pro"  # the former subscription key: old admin rows still read until they are renamed to plus
 PLUS_FOREVER = datetime.max.replace(tzinfo=UTC)  # Plus without an end date
 
 
@@ -89,7 +88,7 @@ def plus_until(user) -> datetime | None:
     End of the user's Plus (unlimited energy, every filter, continue without jeton, daily archive); None = no Plus.
     A store purchase has no end; an admin / dev grant may.
     """
-    ent = billing.entitlement(user, PLUS) or billing.entitlement(user, LEGACY_PRO)
+    ent = billing.entitlement(user, PLUS)
     return None if ent is None else ent.expires_at or PLUS_FOREVER
 
 
