@@ -437,8 +437,9 @@ def submit_daily(user, number: int, order: list[str]):
 
 
 def share_text(puzzle: DailyPuzzle, play: DailyPlay) -> str:
-    """Wordle-style result: one row of squares per attempt, no card names (no spoilers)."""
-    rows = ["".join(SHARE_MARKS[m] for m in a["marks"]) for a in play.attempts]
+    """Wordle-style result: one row of squares per attempt, no card names (no spoilers).
+    Squares follow the app's grid (highest card first), so the stored marks (lowest first) are reversed."""
+    rows = ["".join(SHARE_MARKS[m] for m in reversed(a["marks"])) for a in play.attempts]
     end = f"{play.solved_in}. deneme" if play.solved_in else "çözülemedi"
     rows[-1] = f"{rows[-1]} – {end}"
     return "\n".join([f"Line Up · Günlük #{puzzle.number} ({puzzle.attribute.name})", *rows])

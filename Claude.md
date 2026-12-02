@@ -41,8 +41,8 @@ app_manager/                          # repo root
 │   │                            #   related-object snapshots in support.registry (e.g. "saving.statement")
 │   ├── notifications/           # shared: FCM, one Firebase project per client (fcm.py, `send_test_push <app>`),
 │   │                            #   device tokens + notify(user, ...) → Celery send
-│   ├── billing/                 # shared: rewarded-ad intents + AdMob SSV, entitlements (Pro) + RevenueCat webhook;
-│   │                            #   client apps register rewards in billing.registry (e.g. "lineup.energy")
+│   ├── billing/                 # shared: rewarded-ad intents + AdMob SSV, entitlements + RevenueCat webhook, coins (jeton ledger);
+│   │                            #   client apps register rewards / coin spends / earnings in billing.registry
 │   ├── secrets/                 # git/docker-ignored keys: firebase-<app>.json (copied to the server by hand)
 │   ├── saving_budget/           # accounts + computed balances, categories, transactions, payment plans (recurring/installment, auto-pay), monthly summary, statement parsing
 │   ├── statement_samples/       # git/docker-ignored: masked statement fixtures + expected results (check_statements)
@@ -115,8 +115,13 @@ Planned later (decided in their phase): live race (Django Channels; see PROGRESS
      cards from the seed command, flagged `is_demo`, purged before release. A card value whose attribute is missing from
      its type adds that attribute to the type as optional (admin save). One import pipeline: Excel / CSV / JSON upload; no live connection to outside sources (Wikidata adapter removed
      2026-11-22 by request: card data comes later as JSON files).
-   - **Guests:** first launch creates a guest user (empty email allowed; email unique per app only when set); later link
-     Google or set email + password.
+   - **Sign-in / guests:** first launch tries a silent Play Games sign-in (per-app OAuth client); if that fails, a guest
+     user is created (empty email allowed; email unique per app only when set). A guest links Play Games or email +
+     password before any purchase (bought jeton can't be restored by the store).
+   - **Monetization (2026-12-02):** no subscription. One currency, **jeton** (code: `coins`), in a server-side ledger
+     (idempotent entries, atomic spend): earned by rewarded ads (daily cap) and play, bought in packs. Spent on joker,
+     continue, archive puzzle, energy refill and **permanent** filter unlocks. **Plus** = one-time purchase of all of
+     it. Prices / amounts are tunable in admin, never hard-coded in the client.
    - Card error reports use the shared `support` app (registry key `lineup.card`).
 
 ## AI Operational Constraints (IMPORTANT)
@@ -133,4 +138,6 @@ Planned later (decided in their phase): live race (Django Channels; see PROGRESS
 - **Flow Diagram:** `docs/FLOW_<slug>.md` (Mermaid, Turkish labels) documents each client's end-to-end flow. Update it at the end of every phase (move items from planned/dashed to real, update the "Son güncelleme" line).
 - **Progress Tracking:** `PROGRESS_<slug>.md` is the single source of truth for that client's phases/tasks. Read the relevant one at the start of a session; update it (checkboxes, notes, pending user commands) whenever a task is completed or the plan changes. Changes to shared apps/infra are noted in the progress file of the client that triggered them.
 - **Commits:** the subject starts with the scope: `[saving] `, `[lineup] ` or `[shared] ` (shared apps, `core`, infra, docs for all clients). One scope per commit when practical, e.g. `[lineup] Card pool models and admin import`.
+- **Answer style:** short, clear summaries. The user is a mid-level backend developer: skip basics, explain only
+  what is non-obvious, give a recommendation instead of a survey of options.
 - **Language:** Respond in Turkish. Code, comments and identifiers are in English. User-facing API messages (validation/error `detail`) are in Turkish; keep machine-readable `code` values in English.

@@ -152,7 +152,7 @@ Goal: `lineup` exists as a client, a guest can log in from a Flutter app on a re
   validators, username not `guest-...`), old sessions revoked, new token pair. Non-guest → 409 `not_guest`, so
   Saving is unaffected. Login on a new device = existing `auth/login/`.
 - [ ] **4.1b** Google sign-in (server verifies the ID token; Google id per app), link to guest — **deferred by request
-  (2026-11-22)**; email + password comes first.
+  (2026-11-22)**; email + password comes first. 2026-12-02: superseded by Play Games sign-in (10.7).
 - [x] **4.2** Profile/stats (S) — `GET profile/`: Timeline played/wins/best, Streak played/best, daily played/solved/
   current + best solve streak/attempt distribution. `engine.daily.streaks` (consecutive puzzle numbers; today's open
   puzzle does not break it) + test (62 OK); home `daily.streak`. Check 22/22 with 4.1a (rolled back).
@@ -268,7 +268,7 @@ Design canvas (claude.ai artifact, private): 3 directions per game. Choices (202
   follows the server keys). Old plays keep their stored status.
 - [x] Fix (shared `core`): `/api/v1/health/` answered 500 since 9490a6e (its DRF decorators had moved onto the new
   `assetlinks` view), so the dev home screen showed "Sunucu: hata". Decorators restored; health 200, assetlinks 200.
-- [~] **8.2** Zaman Çizgisi (user's spec, 2026-11-23/24): the line fills the screen, **highest value on top** (display
+- [x] **8.2** Zaman Çizgisi (user's spec, 2026-11-23/24): the line fills the screen, **highest value on top** (display
   only: the client sends `slot = len(line) - screen gap`); the new card waits at the bottom as a dark row with "?".
   Drag without a magnet (2026-11-24, by request): the card stays under the finger while the cards part smoothly
   where it would go (gap judged against the resting line, so it never flickers); letting go glides it into the gap
@@ -276,19 +276,56 @@ Design canvas (claude.ai artifact, private): 3 directions per game. Choices (202
   in room for one more row, so a right card turns over exactly where it was dropped. The start card is dragged onto
   the empty line first (display only, the server already placed it). The whole line fits without scrolling (rows,
   then spacing, shrink). Placed card green until the next move; a wrong card simply disappears (no ghost, no banner),
-  the lost heart pops. Committed 06484ba (before the smooth drag); smooth drag waiting for the user's test.
+  the lost heart pops. Committed 06484ba + f9898e7 (smooth drag). Tested by the user (2026-12-02).
 - [x] **8.3** Seri: Gündüz layout kept (open card, up / down buttons around the swipe card); the previous-cards list is
   replaced by a value axis on the left: every revealed card spread evenly (highest on top), the open card's dot blue;
   no scrolling / re-centring (by request); value only when crowded. Revealed card green / red instead of a banner.
   Right column top-aligned, open and hidden cards with a fixed minimum height (nothing jumps between cards).
   Backend: `engine.values.sort_key` + `sort` in revealed card payloads (display order only), engine test added (66 OK).
   Committed 06484ba.
-- [~] **8.4** Home (Gündüz, first screen): LineUp logo + profile button, energy box (a bolt per point), today's puzzle
+- [x] **8.4** Home (Gündüz, first screen): LineUp logo + profile button, energy box (a bolt per point), today's puzzle
   as the big blue card (number, streak, "Bugünün 6 kartını sırala" / continue / solved / lost, card shapes),
   Zaman Çizgisi and Seri side by side (record or the run being played, cost), challenges row with a red "n yeni"
   badge, outlined Pro row; guest note under the energy box. Server line kept as a small footer until release (9.0
-  deploy check), dev tools link debug only. Backend: `cards` in the home daily payload. Waiting for the user's test.
-- [ ] **8.5** The remaining screens (profile, Pro, challenges, login, archive) in the same theme.
+  deploy check), dev tools link debug only. Backend: `cards` in the home daily payload. Tested by the user (2026-12-02).
+- [x] Fix (2026-12-02, by request): daily puzzle highest value on top (axis, cards, attempt grid, solution; display
+  only: the client reverses the server's lowest-first order both ways), share text squares in the same order.
+- [ ] **8.5** → moved to 10.8 (2026-12-02): the remaining screens (profile, challenges, login, archive) in the same
+  theme, done with the jeton / store screens (the Pro screen becomes the store).
+
+## Phase 10: Jeton economy + Play Games sign-in (before Phase 9)
+Decided 2026-12-02 (see Notes): no subscription; one currency "jeton" (code: `coins`) earned (ads, play) and bought
+(packs); one-time "Plus"; Play Games silent sign-in, guest only as fallback. Replaces the Pro subscription of 5.3/5.4.
+- [x] **10.1** Shared `billing` coin wallet (M, [shared]): `CoinWallet` (cached balance, the row is the lock),
+  `CoinEntry` ledger (±amount, balance_after, reason, ref, unique `idem_key`), `CoinRate` (admin price override; rows
+  made from the registered defaults on migrate). Registry `register_spend(key, price, label, check, apply)` /
+  `register_earning(key, amount, label)`; `RewardRefused` → `Refused` (alias kept). Services `credit` (idempotent,
+  negative allowed for refunds), `earn`, `spend` (lock → check → price → apply, all or nothing; 409
+  `not_enough_coins` / `unknown_coin_use`). API `billing/coins/` (balance, prices, earnings), `coins/spend/` {key,
+  ref} → {balance, spent, result}, `coins/history/`, dev `dev/coins/` {amount}. Admin: prices (editable), wallets,
+  ledger (add = give / take via the service). Saving registers nothing (unchanged). Check 23/23 in a throwaway
+  test database (production untouched).
+- [ ] **10.2** Earning (S): rewarded ad `lineup.coin` (+1, daily cap) replaces `lineup.energy` / `lineup.continue`
+  (the "Reklam izle" buttons grant and spend in one step); daily puzzle solved +1, daily-streak bonuses, welcome grant.
+- [ ] **10.3** Spending (M): continue, archive puzzle, energy refill, joker. Joker in the engine (+ tests): Timeline =
+  the valid slot range (ties → several slots), Streak = the right answer; `Move.used_joker`; no joker in the daily
+  puzzle; records ignore joker runs, challenges show the joker count.
+- [ ] **10.4** Filters (M): API of playable filters per mode/difficulty (card type + attribute free; tag filters
+  locked), `start_run(..., tags, type_keys)`, permanent unlock with jeton (`FilterUnlock`), separate records for
+  filtered runs; frozen decks keep challenges working.
+- [ ] **10.5** Plus (S): `Entitlement` key `pro` → `plus`, no expiry (one-time purchase): unlimited energy, all
+  filters, continue without jeton, daily archive.
+- [ ] **10.6** RevenueCat consumables (S, [shared]): purchase event → coins by product id (settings map), idempotent
+  by transaction id; refund → negative entry (spending blocked while negative).
+- [ ] **10.7** Play Games sign-in (M, [shared] `accounts`): `ExternalIdentity(app, provider, subject, user)`;
+  `auth/games/` exchanges the server auth code with the app's own OAuth client (`.env`
+  `GAMES_OAUTH_CLIENTS=lineup=<id>:<secret>`) → player id → login / create / link to the signed-in guest. Decide
+  plain player id vs Recall API here. Replaces 4.1b for Line Up; Saving's Google sign-in reuses the table later.
+- [ ] **10.8** Mobile (L, split): silent Play Games sign-in at launch (guest fallback), "link before buying" gate,
+  jeton counter, store screen (packs + Plus, `purchases_flutter`), joker button, filter picker with lock / unlock;
+  plus 8.5: profile, challenges, login, archive in the Gündüz theme.
+- [ ] **10.9** FLOW updated (jeton, Plus, Play Games).
+
 ## Phase 9: Release
 - [ ] **9.0** Server deploy (deferred from 0.7 by request; run when the user decides):
 
@@ -309,18 +346,20 @@ docker compose exec web python manage.py send_test_push lineup --title "Sunucuda
 
 - [ ] **9.1** (user) Play Console app `tr.com.appmanager.lineup`, AdMob app (replace Google's TEST app id in
   AndroidManifest) + rewarded unit with SSV callback `https://appmanager.com.tr/api/v1/billing/admob/ssv/`
-  (AdMob "Verify URL" → 200), RevenueCat project + Play service credentials, entitlement `pro`, monthly / yearly
-  products, webhook `https://appmanager.com.tr/api/v1/billing/revenuecat/lineup/` with an Authorization value =
+  (AdMob "Verify URL" → 200), RevenueCat project + Play service credentials, entitlement `plus`, products: 3 jeton
+  packs (consumable) + Plus (one-time, no subscription), Play Games Services config + OAuth clients (Web for the
+  server, Android with the upload + app signing SHA-1) + testers, webhook `https://appmanager.com.tr/api/v1/billing/revenuecat/lineup/` with an Authorization value =
   server `.env` `BILLING_REVENUECAT_WEBHOOK_SECRETS=lineup=<value>`.
-- [ ] **9.2** Mobile purchases: `purchases_flutter` (appUserID = our user id), offerings on the Pro screen, restore;
+- [ ] **9.2** Mobile purchases: `purchases_flutter` (appUserID = our user id), offerings on the store screen, restore
+  (Plus only; jeton lives in our ledger);
   release build with `--dart-define=ADMOB_REWARDED_UNIT=...` (+ the RevenueCat public key). Real SSV + webhook test
   on an internal-test build.
-- [ ] **9.3** `publish_legal_documents lineup` on the server (ads / subscription texts, 5.5).
+- [ ] **9.3** `publish_legal_documents lineup` on the server (ads / in-app purchase / Play Games texts, 5.5).
 - [ ] **9.4** App Links: Play Console > App signing SHA-256 → server `.env` `ANDROID_SHA256_LINEUP=...`; check
   `https://appmanager.com.tr/.well-known/assetlinks.json` and that an invite link opens the release app directly.
   Play Store link on the invite page.
 - Icon/splash, signed AAB, Play forms (audience 13+, data safety: ads + advertising id + purchases), internal →
-  closed test, metrics (D1/D7/D30, puzzle share rate, challenge accept rate).
+  closed test (personal account: 12+ testers for 14 days per app; start it as soon as the game is playable), metrics (D1/D7/D30, puzzle share rate, challenge accept rate).
 
 ## Later
 - Live race (Django Channels): `web` moves to ASGI, which also affects Saving, so plan it separately.
@@ -330,7 +369,12 @@ docker compose exec web python manage.py send_test_push lineup --title "Sunucuda
 
 ## Notes / Decisions
 - 2026-11-21: Name **Line Up**, slug `lineup`. Same repo, DB, Docker stack and home server as Saving; isolated by `ClientApp`.
-- Mobile = Flutter (Flet lacks official rewarded ads, IAP and FCM support). Subscriptions: RevenueCat.
+- Mobile = Flutter (Flet lacks official rewarded ads, IAP and FCM support). Purchases: RevenueCat.
+- 2026-12-02: Monetization changed (Phase 10): no subscription. Currency **jeton**: earned by ads (daily cap) and play,
+  bought in packs (no single micro purchase). Spent on joker, continue, archive, energy refill and **permanent** filter
+  unlocks (general play stays free). **Plus** = one-time purchase of all of it. Prices tunable in admin. Sign-in: Play
+  Games silent sign-in (per-app OAuth client, no blocker for several games on one backend); guest fallback; a guest
+  links an account before buying (consumables can't be restored by the store).
 - Audience 13+. Package name decided at 5.0. Play developer account: handled by the user.
 - Ties: equal at the coarser date precision (or equal numbers) → either order is correct.
 - ~~Timer: 10 s (+2 s grace) on Streak and Timeline~~ → 2026-11-22: no move timer in any mode (by request).

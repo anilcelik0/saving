@@ -14,7 +14,8 @@ class DailyView {
 
   final DailyPuzzle puzzle;
 
-  /// The order being arranged on the screen (starts from the server's current order).
+  /// The order being arranged on the screen, highest value on top: the server's order (lowest first) reversed
+  /// (display only; [DailyController.submit] reverses it back).
   final List<GameCard> order;
   final DailyAttemptResult? last;
   final bool busy;
@@ -22,13 +23,17 @@ class DailyView {
   /// One-off message for a SnackBar.
   final String? error;
 
-  /// The last attempt's mark for position [i], while that card is still where it was submitted.
+  /// The last attempt's mark for screen position [i], while that card is still where it was submitted.
   String? markAt(int i) {
     if (puzzle.attempts.isEmpty) return null;
     final a = puzzle.attempts.last;
-    return i < a.order.length && a.order[i] == order[i].id ? a.marks[i] : null;
+    final j = order.length - 1 - i; // server position
+    return j >= 0 && j < a.order.length && a.order[j] == order[i].id ? a.marks[j] : null;
   }
 }
+
+/// Server order (lowest first) <-> screen order (highest on top).
+List<GameCard> _onScreen(List<GameCard> serverOrder) => serverOrder.reversed.toList();
 
 /// null = today's puzzle; a number = that past puzzle (Pro archive).
 final dailyProvider =
@@ -45,7 +50,7 @@ class DailyController extends AsyncNotifier<DailyView> {
   @override
   Future<DailyView> build() async {
     final puzzle = await _api.today(number: number);
-    return DailyView(puzzle: puzzle, order: puzzle.cards);
+    return DailyView(puzzle: puzzle, order: _onScreen(puzzle.cards));
   }
 
   void reorder(int oldIndex, int newIndex) {
@@ -61,8 +66,9 @@ class DailyController extends AsyncNotifier<DailyView> {
     if (current == null || current.busy || !current.puzzle.isPlaying) return;
     state = AsyncData(DailyView(puzzle: current.puzzle, order: current.order, last: current.last, busy: true));
     try {
-      final (result, puzzle) = await _api.attempt(current.puzzle.number, [for (final c in current.order) c.id]);
-      state = AsyncData(DailyView(puzzle: puzzle, order: puzzle.cards, last: result));
+      final (result, puzzle) =
+          await _api.attempt(current.puzzle.number, [for (final c in current.order.reversed) c.id]);
+      state = AsyncData(DailyView(puzzle: puzzle, order: _onScreen(puzzle.cards), last: result));
       ref.invalidate(homeProvider);
     } on ApiException catch (e) {
       // The day changed or the puzzle was finished elsewhere: show the fresh puzzle.
@@ -77,7 +83,7 @@ class DailyController extends AsyncNotifier<DailyView> {
       }
       state = AsyncData(DailyView(
         puzzle: fresh ?? current.puzzle,
-        order: fresh?.cards ?? current.order,
+        order: fresh == null ? current.order : _onScreen(fresh.cards),
         last: fresh == null ? current.last : null,
         error: e.message,
       ));

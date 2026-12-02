@@ -14,7 +14,8 @@ import '../timeline/timeline_models.dart';
 import 'daily_controller.dart';
 import 'daily_models.dart';
 
-/// Daily puzzle: the same cards for everyone today. Drag them into order (lowest value on top) and check; each
+/// Daily puzzle: the same cards for everyone today. Drag them into order (highest value on top; display only, the
+/// server's order is lowest first) and check; each
 /// position turns green (right), yellow (one place off) or red. Five attempts (engine.daily.ATTEMPTS), free. The server checks every attempt.
 /// Layout: Phase 8 design "Günlük · Gece" (attempt grid + value axis) on the light theme.
 class DailyScreen extends ConsumerWidget {
@@ -158,6 +159,7 @@ class MarkSquare extends StatelessWidget {
 }
 
 /// Every attempt as a row of squares; while playing the next row is outlined and the rest stay empty.
+/// Columns follow the screen (left = top card = highest), so the server's marks (lowest first) are read reversed.
 class _AttemptGrid extends StatelessWidget {
   const _AttemptGrid({required this.puzzle, this.size = 26});
 
@@ -193,7 +195,7 @@ class _AttemptGrid extends StatelessWidget {
                       child: MarkSquare(
                         size: size,
                         mark: r < puzzle.attempts.length && c < puzzle.attempts[r].marks.length
-                            ? puzzle.attempts[r].marks[c]
+                            ? puzzle.attempts[r].marks[puzzle.attempts[r].marks.length - 1 - c]
                             : null,
                         current: r == puzzle.attempts.length,
                       ),
@@ -318,7 +320,7 @@ class _Board extends ConsumerWidget {
   }
 }
 
-/// Vertical value axis: the lower label on top, the higher one at the bottom.
+/// Vertical value axis: the higher label on top, the lower one at the bottom.
 class _Axis extends StatelessWidget {
   const _Axis({required this.lower, required this.higher});
 
@@ -329,13 +331,13 @@ class _Axis extends StatelessWidget {
   Widget build(BuildContext context) {
     const style = TextStyle(fontSize: 11, fontWeight: FontWeight.w600, color: LU.muted, letterSpacing: 0.4);
     return Semantics(
-      label: 'Üstte $lower, altta $higher',
+      label: 'Üstte $higher, altta $lower',
       excludeSemantics: true,
       child: SizedBox(
         width: 18,
         child: Column(
           children: [
-            RotatedBox(quarterTurns: 3, child: Text(lower, style: style)),
+            RotatedBox(quarterTurns: 3, child: Text(higher, style: style)),
             const SizedBox(height: 6),
             Expanded(
               child: Container(
@@ -345,13 +347,13 @@ class _Axis extends StatelessWidget {
                   gradient: const LinearGradient(
                     begin: Alignment.topCenter,
                     end: Alignment.bottomCenter,
-                    colors: [Color(0xFF7FB2FF), LU.primary, LU.accent],
+                    colors: [LU.accent, LU.primary, Color(0xFF7FB2FF)],
                   ),
                 ),
               ),
             ),
             const SizedBox(height: 6),
-            RotatedBox(quarterTurns: 3, child: Text(higher, style: style)),
+            RotatedBox(quarterTurns: 3, child: Text(lower, style: style)),
           ],
         ),
       ),
@@ -474,10 +476,10 @@ class _Result extends ConsumerWidget {
           ),
         ),
         const SizedBox(height: 20),
-        Text('Doğru sıra · ${a.name}, üstte ${a.lowerLabel}',
+        Text('Doğru sıra · ${a.name}, üstte ${a.higherLabel}',
             style: const TextStyle(fontSize: 12, fontWeight: FontWeight.w600, color: LU.muted, letterSpacing: 0.4)),
         const SizedBox(height: 8),
-        for (final card in puzzle.solution) _SolutionTile(card: card),
+        for (final card in puzzle.solution.reversed) _SolutionTile(card: card),
         const SizedBox(height: 8),
         const Text('Bir kartta hata varsa bayrağa dokun.',
             style: TextStyle(fontSize: 12, color: LU.muted), textAlign: TextAlign.center),
