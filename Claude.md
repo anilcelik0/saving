@@ -35,7 +35,7 @@ app_manager/                          # repo root
 │   ├── requirements.txt         # single file, pinned versions
 │   ├── manage.py
 │   ├── core/                    # Django project package: settings.py, urls.py, celery.py, wsgi/asgi, base_models.py
-│   ├── accounts/                # shared: ClientApp registry + app-scoped users (guests, guest claim) + JWT auth + legal docs/consents
+│   ├── accounts/                # shared: ClientApp registry + app-scoped users (guests, guest claim, Google sign-in) + JWT auth + legal docs/consents
 │   ├── legal_texts/<app>/       # privacy.md, kvkk.md -> `publish_legal_documents <app>` (versioned in DB)
 │   ├── support/                 # shared: issue reports ("Sorun bildir") + attachments; client apps register
 │   │                            #   related-object snapshots in support.registry (e.g. "saving.statement")
@@ -115,9 +115,12 @@ Planned later (decided in their phase): live race (Django Channels; see PROGRESS
      cards from the seed command, flagged `is_demo`, purged before release. A card value whose attribute is missing from
      its type adds that attribute to the type as optional (admin save). One import pipeline: Excel / CSV / JSON upload; no live connection to outside sources (Wikidata adapter removed
      2026-11-22 by request: card data comes later as JSON files).
-   - **Sign-in / guests:** first launch tries a silent Play Games sign-in (per-app OAuth client); if that fails, a guest
-     user is created (empty email allowed; email unique per app only when set). A guest links Play Games or email +
-     password before any purchase (bought jeton can't be restored by the store).
+   - **Sign-in / guests:** sign in with Google (shared `accounts`, `POST auth/google/`: the server verifies the ID
+     token against the app's Web client id in `GOOGLE_OAUTH_CLIENT_IDS`; identities in `ExternalIdentity`, per app).
+     First launch: Credential Manager signs a returning user in by itself and offers "continue as ..." to a new one;
+     dismissed → a guest user (empty email allowed; email unique per app only when set). A guest links Google or
+     email + password before any purchase (bought jeton can't be restored by the store). Play Games is not used for
+     sign-in (decided 2026-12-02: Google sign-in gives email recovery, needs no Play Games profile, serves Saving too).
    - **Monetization (2026-12-02):** no subscription. One currency, **jeton** (code: `coins`), in a server-side ledger
      (idempotent entries, atomic spend): earned by rewarded ads (daily cap) and play, bought in packs. Spent on joker,
      continue, archive puzzle, energy refill and **permanent** filter unlocks. **Plus** = one-time purchase of all of
