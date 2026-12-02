@@ -2,6 +2,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../core/api_client.dart';
 import '../../core/providers.dart';
+import '../billing/coins_data.dart';
 import '../home/home_data.dart';
 import 'timeline_api.dart';
 import 'timeline_models.dart';
@@ -10,7 +11,7 @@ final timelineApiProvider = Provider<TimelineApi>((ref) => TimelineApi(ref.watch
 
 /// Screen state: no run yet (difficulty picker), or a run with the last move's result.
 class TimelineView {
-  const TimelineView({this.run, this.last, this.busy = false, this.error, this.noEnergy = false});
+  const TimelineView({this.run, this.last, this.busy = false, this.error, this.noEnergy = false, this.noCoins = false});
 
   final RunState? run;
   final MoveResult? last;
@@ -24,14 +25,24 @@ class TimelineView {
   /// One-off: the start was refused for lack of energy (the screen shows the dialog).
   final bool noEnergy;
 
+  /// One-off: a jeton spend was refused for lack of jeton (the screen offers the store).
+  final bool noCoins;
+
   TimelineView copyWith(
-          {RunState? run, MoveResult? last, bool? busy, String? error, bool noEnergy = false, bool clearLast = false}) =>
+          {RunState? run,
+          MoveResult? last,
+          bool? busy,
+          String? error,
+          bool noEnergy = false,
+          bool noCoins = false,
+          bool clearLast = false}) =>
       TimelineView(
         run: run ?? this.run,
         last: clearLast ? null : (last ?? this.last),
         busy: busy ?? this.busy,
         error: error,
         noEnergy: noEnergy,
+        noCoins: noCoins,
       );
 }
 
@@ -64,7 +75,22 @@ class TimelineController extends AsyncNotifier<TimelineView> {
     }
   }
 
-  /// After a continue (rewarded ad / Pro) the server resumed the run: show it again.
+  /// Joker (jeton): the server marks the current card and returns the run with its hint.
+  Future<void> joker() async {
+    final current = state.value;
+    final run = current?.run;
+    if (current == null || run == null || !run.isPlaying || current.busy || run.hintSlots != null) return;
+    state = AsyncData(current.copyWith(busy: true));
+    try {
+      final result = await ref.read(coinServiceProvider).spend(spendJoker, target: run.id);
+      state = AsyncData(TimelineView(run: RunState.fromJson(result['run'] as Map<String, dynamic>), last: current.last));
+    } on ApiException catch (e) {
+      final noCoins = e.code == 'not_enough_coins';
+      state = AsyncData(current.copyWith(busy: false, error: noCoins ? null : e.message, noCoins: noCoins));
+    }
+  }
+
+  /// After a continue (rewarded ad / jeton / Plus) the server resumed the run: show it again.
   Future<void> reload() async {
     final run = state.value?.run;
     if (run == null) return;

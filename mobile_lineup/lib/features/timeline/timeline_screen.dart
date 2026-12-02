@@ -7,6 +7,7 @@ import 'package:material_ui/material_ui.dart';
 
 import '../../core/game_ui.dart';
 import '../../core/theme.dart';
+import '../billing/coin_ui.dart';
 import '../billing/continue_offer.dart';
 import '../home/energy_widgets.dart';
 import '../social/challenge_buttons.dart';
@@ -202,6 +203,7 @@ class _TimelineScreenState extends ConsumerState<TimelineScreen> with SingleTick
         ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(view.error!)));
       }
       if (view.noEnergy) showNoEnergyDialog(context, ref);
+      if (view.noCoins) showNotEnoughCoins(context);
       final last = view.last;
       if (last != null && !identical(last, previous?.value?.last)) {
         last.correct ? HapticFeedback.lightImpact() : HapticFeedback.heavyImpact();
@@ -286,14 +288,31 @@ class _TimelineScreenState extends ConsumerState<TimelineScreen> with SingleTick
         if (playing)
           Padding(
             padding: const EdgeInsets.fromLTRB(20, 8, 20, 16),
-            child: Text(
-              intro
-                  ? 'İlk kartı yukarı, çizgiye sürükle'
-                  : view.busy || _pending != null
-                      ? 'Kontrol ediliyor...'
-                      : 'Kartı yukarı sürükle, kartlar aralanınca bırak',
-              textAlign: TextAlign.center,
-              style: const TextStyle(fontSize: 13, color: LU.muted),
+            child: Row(
+              children: [
+                Expanded(
+                  child: Text(
+                    intro
+                        ? 'İlk kartı yukarı, çizgiye sürükle'
+                        : view.busy || _pending != null
+                            ? 'Kontrol ediliyor...'
+                            : run.hintSlots != null
+                                ? _hintText(run, run.hintSlots!)
+                                : 'Kartı yukarı sürükle, kartlar aralanınca bırak',
+                    textAlign: intro ? TextAlign.center : TextAlign.start,
+                    style: run.hintSlots != null && !intro
+                        ? const TextStyle(fontSize: 13, color: LU.accentText, fontWeight: FontWeight.w600)
+                        : const TextStyle(fontSize: 13, color: LU.muted),
+                  ),
+                ),
+                if (!intro) ...[
+                  const SizedBox(width: 8),
+                  JokerButton(
+                    used: run.hintSlots != null,
+                    onPressed: view.busy || _pending != null ? null : ref.read(_provider.notifier).joker,
+                  ),
+                ],
+              ],
             ),
           )
         else
@@ -487,6 +506,19 @@ class _TimelineScreenState extends ConsumerState<TimelineScreen> with SingleTick
 }
 
 // ------------------------------------------------------------------ pieces
+
+/// The joker's answer in words. The server counts gaps from the lowest card (`line` is lowest first); a tie gives
+/// several gaps.
+String _hintText(RunState run, List<int> slots) {
+  final line = run.line;
+  String place(int s) {
+    if (s <= 0) return '“${line.first.title}” altına';
+    if (s >= line.length) return '“${line.last.title}” üstüne';
+    return '“${line[s].title}” ile “${line[s - 1].title}” arasına';
+  }
+
+  return 'Joker: ${slots.map(place).join(' ya da ')}';
+}
 
 /// One row: value (Space Grotesk) and title. [dark] + [hidden] = the new card ("?"), waiting, in the hand or in a gap.
 class _LineCard extends StatelessWidget {

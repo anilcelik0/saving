@@ -4,10 +4,12 @@ import 'package:material_ui/material_ui.dart';
 import '../../core/api_client.dart';
 import '../../core/providers.dart';
 import '../home/home_data.dart';
+import 'coin_ui.dart';
+import 'coins_data.dart';
 import 'reward_ads.dart';
 
-/// "+1 can, devam et" after a lost run (once per run): free for Plus, otherwise for a rewarded ad. The server
-/// resumes the run; [onResumed] reloads it.
+/// "+1 can, devam et" after a lost run (once per run): free for Plus, otherwise for a rewarded ad or jeton. The
+/// server resumes the run; [onResumed] reloads it.
 class ContinueOffer extends ConsumerStatefulWidget {
   const ContinueOffer({super.key, required this.runId, required this.onResumed});
 
@@ -33,7 +35,12 @@ class _ContinueOfferState extends ConsumerState<ContinueOffer> {
         );
       }
     } on ApiException catch (e) {
-      if (mounted) ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(e.message)));
+      if (!mounted) return;
+      if (e.code == 'not_enough_coins') {
+        showNotEnoughCoins(context);
+      } else {
+        ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(e.message)));
+      }
     } finally {
       if (mounted) setState(() => _busy = false);
     }
@@ -45,6 +52,7 @@ class _ContinueOfferState extends ConsumerState<ContinueOffer> {
     final plus = home?.plus.active ?? false;
     final adsLeft = home?.adsLeftToday;
     final ads = ref.read(rewardAdsProvider);
+    final price = ref.watch(coinsProvider).value?.price(spendContinue);
     final icon = _busy
         ? const SizedBox.square(dimension: 18, child: CircularProgressIndicator(strokeWidth: 2))
         : Icon(plus ? Icons.workspace_premium : Icons.ondemand_video);
@@ -71,6 +79,19 @@ class _ContinueOfferState extends ConsumerState<ContinueOffer> {
           label: const Text('Reklam izle, devam et · +1 can'),
         ),
         if (adsLeft == 0) Text('Bugünlük reklam hakkın bitti.', style: Theme.of(context).textTheme.bodySmall),
+        if (price != null) ...[
+          const SizedBox(height: 8),
+          OutlinedButton.icon(
+            onPressed: _busy
+                ? null
+                : () => _run(() async {
+                      await ref.read(coinServiceProvider).spend(spendContinue, target: widget.runId);
+                      return true;
+                    }),
+            icon: const Icon(Icons.toll),
+            label: Text('$price jetonla devam et · +1 can'),
+          ),
+        ],
       ],
     );
   }

@@ -5,6 +5,7 @@ import 'package:material_ui/material_ui.dart';
 
 import '../../core/game_ui.dart';
 import '../../core/theme.dart';
+import '../billing/coin_ui.dart';
 import '../billing/continue_offer.dart';
 import '../home/energy_widgets.dart';
 import '../home/home_data.dart';
@@ -46,6 +47,7 @@ class StreakScreen extends ConsumerWidget {
         ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(view.error!)));
       }
       if (view.noEnergy) showNoEnergyDialog(context, ref);
+      if (view.noCoins) showNotEnoughCoins(context);
       final last = view.last;
       if (last != null && !identical(last, previous?.value?.last)) {
         last.correct ? HapticFeedback.lightImpact() : HapticFeedback.heavyImpact();
@@ -160,15 +162,37 @@ class _Board extends ConsumerWidget {
     final canGuess = run.isPlaying && run.current != null && !view.busy;
     void report(GameCard card) => showCardReportDialog(context, ref, card, screen: 'streak');
     final last = view.last;
+    final hint = run.hintAnswer;
+    final playing = run.isPlaying && run.current != null;
 
     return Column(
       children: [
         Padding(
           padding: const EdgeInsets.fromLTRB(20, 0, 20, 10),
-          child: Text(
-            run.current == null ? a.name : '${a.name}: sıradaki kart açık karttan…',
-            textAlign: TextAlign.center,
-            style: const TextStyle(fontSize: 15, color: LU.muted),
+          child: Row(
+            children: [
+              Expanded(
+                child: Text(
+                  !playing
+                      ? a.name
+                      : hint != null
+                          ? 'Joker: sıradaki kart ${switch (hint) {
+                              _higher => a.higherLabel,
+                              _lower => a.lowerLabel,
+                              _ => 'eşit; iki cevap da doğru',
+                            }}'
+                          : '${a.name}: sıradaki kart açık karttan…',
+                  textAlign: playing ? TextAlign.start : TextAlign.center,
+                  style: hint != null && playing
+                      ? const TextStyle(fontSize: 15, color: LU.accentText, fontWeight: FontWeight.w600)
+                      : const TextStyle(fontSize: 15, color: LU.muted),
+                ),
+              ),
+              if (playing) ...[
+                const SizedBox(width: 8),
+                JokerButton(used: hint != null, onPressed: view.busy ? null : controller.joker),
+              ],
+            ],
           ),
         ),
         Expanded(
@@ -210,6 +234,7 @@ class _Board extends ConsumerWidget {
                           icon: Icons.arrow_upward,
                           bg: LU.primarySoft,
                           fg: LU.onPrimarySoft,
+                          marked: hint == _higher || hint == 'equal',
                           onPressed: canGuess ? () => controller.guess(_higher) : null,
                         ),
                         _SwipeCard(
@@ -224,6 +249,7 @@ class _Board extends ConsumerWidget {
                           icon: Icons.arrow_downward,
                           bg: LU.accentSoft,
                           fg: LU.onAccentSoft,
+                          marked: hint == _lower || hint == 'equal',
                           onPressed: canGuess ? () => controller.guess(_lower) : null,
                         ),
                       ] else
@@ -379,12 +405,16 @@ class _ValueAxis extends StatelessWidget {
 }
 
 class _GuessButton extends StatelessWidget {
-  const _GuessButton({required this.label, required this.icon, required this.bg, required this.fg, this.onPressed});
+  const _GuessButton(
+      {required this.label, required this.icon, required this.bg, required this.fg, this.marked = false, this.onPressed});
 
   final String label;
   final IconData icon;
   final Color bg;
   final Color fg;
+
+  /// The joker's answer: ringed.
+  final bool marked;
   final VoidCallback? onPressed;
 
   @override
@@ -395,7 +425,10 @@ class _GuessButton extends StatelessWidget {
             backgroundColor: bg,
             foregroundColor: fg,
             minimumSize: const Size.fromHeight(52),
-            shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(18)),
+            shape: RoundedRectangleBorder(
+              borderRadius: BorderRadius.circular(18),
+              side: marked ? const BorderSide(color: LU.accent, width: 3) : BorderSide.none,
+            ),
           ),
           onPressed: onPressed,
           icon: Icon(icon),

@@ -6,6 +6,8 @@ import 'package:material_ui/material_ui.dart';
 
 import '../../core/api_client.dart';
 import '../../core/theme.dart';
+import '../billing/coin_ui.dart';
+import '../billing/coins_data.dart';
 import '../billing/reward_ads.dart';
 import 'home_data.dart';
 
@@ -122,9 +124,11 @@ Future<void> showNoEnergyDialog(BuildContext context, WidgetRef ref) async {
     home = null;
   }
   if (!context.mounted) return;
-  final granted = await showDialog<bool>(context: context, builder: (context) => _NoEnergyDialog(home: home));
-  if (granted == true && context.mounted) {
-    ScaffoldMessenger.of(context).showSnackBar(const SnackBar(content: Text('+1 enerji kazandın!')));
+  final granted = await showDialog<String>(context: context, builder: (context) => _NoEnergyDialog(home: home));
+  if (granted != null && context.mounted) {
+    ScaffoldMessenger.of(context).showSnackBar(
+      SnackBar(content: Text(granted == 'refill' ? 'Enerjin doldu!' : '+1 enerji kazandın!')),
+    );
   }
 }
 
@@ -151,7 +155,7 @@ class _NoEnergyDialogState extends ConsumerState<_NoEnergyDialog> {
       ref.invalidate(homeProvider);
       if (!mounted) return;
       if (granted) {
-        Navigator.pop(context, true);
+        Navigator.pop(context, 'ad');
       } else {
         setState(() => _error = 'Reklam bitmeden kapatıldı; enerji verilmedi.');
       }
@@ -162,9 +166,32 @@ class _NoEnergyDialogState extends ConsumerState<_NoEnergyDialog> {
     }
   }
 
+  /// Full energy for jeton.
+  Future<void> _refill() async {
+    setState(() {
+      _busy = true;
+      _error = null;
+    });
+    try {
+      await ref.read(coinServiceProvider).spend(spendEnergyRefill);
+      if (mounted) Navigator.pop(context, 'refill');
+    } on ApiException catch (e) {
+      if (!mounted) return;
+      if (e.code == 'not_enough_coins') {
+        showNotEnoughCoins(context);
+      } else {
+        setState(() => _error = e.message);
+      }
+    } finally {
+      if (mounted) setState(() => _busy = false);
+    }
+  }
+
   @override
   Widget build(BuildContext context) {
     final next = widget.home?.energy.nextInSeconds;
+    final coins = ref.watch(coinsProvider).value;
+    final refillPrice = coins?.price(spendEnergyRefill);
     final adsLeft = widget.home?.adsLeftToday;
     final ads = ref.read(rewardAdsProvider);
     final canWatch = !_busy && ads.available && adsLeft != 0;
@@ -190,6 +217,19 @@ class _NoEnergyDialogState extends ConsumerState<_NoEnergyDialog> {
               child: Text(adsLeft == 0 ? 'Bugünlük reklam hakkın bitti.' : 'Bugün $adsLeft reklam hakkın var.',
                   textAlign: TextAlign.center, style: Theme.of(context).textTheme.bodySmall),
             ),
+          if (refillPrice != null) ...[
+            const SizedBox(height: 8),
+            FilledButton.tonalIcon(
+              onPressed: _busy ? null : _refill,
+              icon: const Icon(Icons.toll),
+              label: Text('Enerjiyi doldur · $refillPrice jeton'),
+            ),
+            Padding(
+              padding: const EdgeInsets.only(top: 4),
+              child: Text('Jetonun: ${coins!.balance}',
+                  textAlign: TextAlign.center, style: Theme.of(context).textTheme.bodySmall),
+            ),
+          ],
           if (_error != null)
             Padding(
               padding: const EdgeInsets.only(top: 8),

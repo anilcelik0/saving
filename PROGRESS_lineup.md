@@ -376,7 +376,11 @@ of 5.3/5.4.
     `--dart-define=REVENUECAT_API_KEY=goog_...`, without it buying is off). `billing/coins_data.dart`: coins /
     history providers, `CoinService.spend(key, target)` for 10.8c / d. Home: jeton chip in the header, Plus /
     store tile. Mobile reads `plus` (home, energy) instead of `pro`. Debug: +10 jeton, Plus on / off.
-  - [ ] **10.8c** Joker button (timeline / streak), continue with jeton / ad / Plus, energy refill with jeton.
+  - [x] **10.8c** Joker (`billing/coin_ui.dart` `JokerButton`, price from the server; `CoinService.spend`
+    `lineup.joker` → the run with its `hint`): Timeline names the gap(s) in words ("“A” ile “B” arasına", ties: "ya
+    da"), Streak names the answer and rings its button (equal: both). Continue: ad, or "N jetonla devam" (Plus stays
+    free). No-energy dialog: "Enerjiyi doldur · N jeton". Not enough jeton → SnackBar with "Mağaza". Daily puzzle
+    shows "+N jeton kazandın!" (`coins_earned`) and refreshes the balance.
   - [ ] **10.8d** Filter picker on run start (topics + tags, lock / unlock with jeton), archive unlock with jeton.
   - [ ] **10.8e** 8.5: profile, challenges, login, archive in the Gündüz theme; then the legacy `pro` alias / key is
     removed from the backend.

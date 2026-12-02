@@ -13,6 +13,8 @@ class StreakRun {
     required this.open,
     required this.current,
     required this.history,
+    this.jokersUsed = 0,
+    this.hintAnswer,
   });
 
   factory StreakRun.fromJson(Map<String, dynamic> json) => StreakRun(
@@ -26,6 +28,11 @@ class StreakRun {
         open: GameCard.fromJson(json['open'] as Map<String, dynamic>),
         current: json['current'] == null ? null : GameCard.fromJson(json['current'] as Map<String, dynamic>),
         history: [for (final c in json['history'] as List) GameCard.fromJson(c as Map<String, dynamic>)],
+        jokersUsed: json['jokers_used'] as int? ?? 0,
+        hintAnswer: switch (json['hint']) {
+          {'answer': final String answer} => answer,
+          _ => null,
+        },
       );
 
   final String id;
@@ -36,7 +43,7 @@ class StreakRun {
   final int score;
   final int best;
 
-  /// A continue after the loss is possible (rewarded ad / Pro).
+  /// A continue after the loss is possible (rewarded ad / jeton / Plus).
   final bool canContinue;
   final RunAttribute attribute;
   final GameCard open;
@@ -44,6 +51,11 @@ class StreakRun {
 
   /// Revealed cards before [open], newest first.
   final List<GameCard> history;
+
+  final int jokersUsed;
+
+  /// Joker bought for the current card: higher | lower | equal (equal = either guess is right). null = none.
+  final String? hintAnswer;
 
   bool get isPlaying => status == 'playing';
 }

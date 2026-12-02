@@ -61,6 +61,8 @@ class RunState {
     required this.line,
     required this.current,
     required this.canContinue,
+    this.jokersUsed = 0,
+    this.hintSlots,
   });
 
   factory RunState.fromJson(Map<String, dynamic> json) => RunState(
@@ -73,6 +75,11 @@ class RunState {
         line: [for (final c in json['line'] as List) GameCard.fromJson(c as Map<String, dynamic>)],
         current: json['current'] == null ? null : GameCard.fromJson(json['current'] as Map<String, dynamic>),
         canContinue: json['can_continue'] as bool? ?? false,
+        jokersUsed: json['jokers_used'] as int? ?? 0,
+        hintSlots: switch (json['hint']) {
+          {'slots': final List slots} => [for (final s in slots) s as int],
+          _ => null,
+        },
       );
 
   final String id;
@@ -86,8 +93,15 @@ class RunState {
   final List<GameCard> line;
   final GameCard? current;
 
-  /// Lost on lives, continue not used yet (rewarded ad / Pro).
+  /// Lost on lives, continue not used yet (rewarded ad / jeton / Plus).
   final bool canContinue;
+
+  /// Jokers bought in this run (records still count; shown in challenges).
+  final int jokersUsed;
+
+  /// Joker bought for the current card: the server slots (gaps counted from the lowest card) where it fits;
+  /// several on a tie. null = no joker for this card.
+  final List<int>? hintSlots;
 
   bool get isPlaying => status == 'playing';
 
