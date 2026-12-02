@@ -55,7 +55,7 @@ class Entitlement(BaseModel):
         DEV = "dev", "Geliştirme"
 
     user = models.ForeignKey(settings.AUTH_USER_MODEL, on_delete=models.CASCADE, related_name="entitlements")
-    key = models.CharField("hak", max_length=30, default="pro")
+    key = models.CharField("hak", max_length=30, help_text="Set by the client app, e.g. lineup: plus")
     expires_at = models.DateTimeField("bitiş", null=True, blank=True, help_text="Empty = no end")
     source = models.CharField("kaynak", max_length=20, choices=Source.choices, default=Source.ADMIN)
     product_id = models.CharField("ürün", max_length=100, blank=True)

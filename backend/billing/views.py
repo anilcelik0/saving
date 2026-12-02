@@ -139,7 +139,9 @@ class DevEntitlementView(_DevView):
     """POST {key, days}: give (days > 0) or take (0) an entitlement, e.g. try Plus without a store."""
 
     def post(self, request):
-        key = str(request.data.get("key") or "pro")
+        key = str(request.data.get("key") or "")
+        if not key:
+            return Response({"detail": "Hak anahtarı (key) gerekli.", "code": "key_required"}, status=400)
         days = int(request.data.get("days") or 0)
         expires = timezone.now() + timedelta(days=days) if days > 0 else timezone.now()
         ent = services.set_entitlement(request.user, key, expires, Entitlement.Source.DEV)
