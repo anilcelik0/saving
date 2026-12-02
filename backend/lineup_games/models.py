@@ -38,6 +38,9 @@ class Run(BaseModel):
     is_challenge = models.BooleanField("meydan okuma", default=False,
                                        help_text="Free run on a challenge's deck: not resumed from home, no records")
     continues_used = models.PositiveSmallIntegerField(default=0, help_text="Continues after a loss (rewarded ad / Pro)")
+    jokers_used = models.PositiveSmallIntegerField("joker", default=0, help_text="Jokers bought (jeton): no records")
+    joker_at = models.PositiveSmallIntegerField(null=True, blank=True,
+                                                help_text="next_index of the card the last joker was bought for")
     status = models.CharField("durum", max_length=10, choices=Status.choices, default=Status.PLAYING)
     dealt_at = models.DateTimeField(null=True, blank=True, help_text="When the current card was shown (for elapsed_ms)")
     finished_at = models.DateTimeField(null=True, blank=True)
@@ -76,6 +79,7 @@ class Move(BaseModel):
     slot = models.SmallIntegerField(null=True, blank=True, help_text="Timeline: chosen gap")
     guess = models.CharField(max_length=10, blank=True, help_text="Streak: higher / lower")
     correct = models.BooleanField()
+    used_joker = models.BooleanField(default=False)
     elapsed_ms = models.PositiveIntegerField(default=0)
 
     class Meta:

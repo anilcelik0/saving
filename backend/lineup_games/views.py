@@ -122,7 +122,7 @@ class DailyView(APIView):
 
 
 class DailyArchiveView(APIView):
-    """GET: past puzzles with the user's status (Pro; 409 pro_required)."""
+    """GET: past puzzles with the user's status and `unlocked` (Pro, or bought with jeton: lineup.archive)."""
 
     permission_classes = [IsLineupUser]
 

@@ -192,7 +192,8 @@ def play_move(user, run_id, slot: int | None = None, guess: str | None = None):
     if run.status != Run.Status.PLAYING:
         raise GameConflict("Bu tur bitti.", code="run_over")
     now = timezone.now()
-    move = Move(run=run, number=run.moves.count() + 1, elapsed_ms=_elapsed_ms(run.dealt_at, now))
+    move = Move(run=run, number=run.moves.count() + 1, elapsed_ms=_elapsed_ms(run.dealt_at, now),
+                used_joker=run.joker_at == run.next_index)
     if run.mode == Run.Mode.STREAK:
         if guess not in streak.GUESSES:
             raise GameConflict("Geçersiz tahmin.", code="invalid_guess")
@@ -283,9 +284,12 @@ def card_payload(card: Card, value: CardValue | None = None) -> dict:
     return data
 
 
+NO_JOKER = Q(jokers_used=0)  # runs with a joker never count as records
+
+
 def best_streak(user_id) -> int:
-    """Records count normal runs only (challenge runs are free)."""
-    runs = Run.objects.filter(user_id=user_id, mode=Run.Mode.STREAK, is_challenge=False)
+    """Records count normal runs only (challenge runs are free, joker runs are helped)."""
+    runs = Run.objects.filter(NO_JOKER, user_id=user_id, mode=Run.Mode.STREAK, is_challenge=False)
     return runs.aggregate(best=Max("score"))["best"] or 0
 
 
@@ -294,7 +298,7 @@ def run_payload(run: Run) -> dict:
     data = {
         "id": str(run.pk), "mode": run.mode, "difficulty": run.difficulty, "status": run.status,
         "lives": run.lives, "score": run.score, "continues_used": run.continues_used,
-        "is_challenge": run.is_challenge,
+        "is_challenge": run.is_challenge, "jokers_used": run.jokers_used, "hint": joker_hint(run),
         "attribute": {"key": a.key, "name": a.name, "unit": a.unit,
                       "lower_label": a.lower_label, "higher_label": a.higher_label},
         "created_at": run.created_at.isoformat(),
@@ -322,6 +326,17 @@ def run_payload(run: Run) -> dict:
             "current": card_payload(cards[current][0]) if current and current in cards else None,
         })
     return data
+
+
+def joker_hint(run: Run) -> dict | None:
+    """The joker bought for the current card: Timeline {"slots": gaps where it fits}, Streak {"answer": ...}."""
+    if run.status != Run.Status.PLAYING or run.joker_at != run.next_index:
+        return None
+    if run.mode == Run.Mode.STREAK:
+        state = run.streak_state()
+        return {"answer": streak.hint(state, _values(run.attribute, [state.open, state.current]))}
+    state = run.timeline_state()
+    return {"slots": list(timeline.hint(state, _values(run.attribute, [*state.line, state.current])))}
 
 
 def move_payload(run: Run, result, slot: int | None = None, guess: str | None = None) -> dict:
@@ -379,23 +394,30 @@ def daily_puzzle(day: date | None = None) -> DailyPuzzle:
 ARCHIVE_SIZE = 60
 
 
+def archive_unlocked(user, puzzle: DailyPuzzle) -> bool:
+    """Pro opens every past puzzle; otherwise one bought with jeton (its DailyPlay row exists)."""
+    return pro_until(user) is not None or DailyPlay.objects.filter(user=user, puzzle=puzzle).exists()
+
+
+ARCHIVE_LOCKED = "Bu bulmaca kilitli; jetonla açabilirsin."
+
+
 def daily_by_number(user, number: int | None) -> DailyPuzzle:
-    """Today's puzzle, or a past one for Pro (archive). A future / unknown number is not found."""
+    """Today's puzzle, or a past one when unlocked (Pro / jeton). A future / unknown number is not found."""
     today = daily_puzzle()
     if number is None or number == today.number:
         return today
     puzzle = DailyPuzzle.objects.select_related("attribute").filter(number=number, date__lt=today.date).first()
     if puzzle is None:
         raise NotFound("Bulmaca bulunamadı.", code="daily_not_found")
-    if pro_until(user) is None:
-        raise GameConflict("Geçmiş bulmacalar Pro'ya özel.", code="pro_required")
+    if not archive_unlocked(user, puzzle):
+        raise GameConflict(ARCHIVE_LOCKED, code="archive_locked")
     return puzzle
 
 
 def daily_archive(user) -> list[dict]:
-    """Pro: past puzzles (newest first) with how far the user got."""
-    if pro_until(user) is None:
-        raise GameConflict("Geçmiş bulmacalar Pro'ya özel.", code="pro_required")
+    """Past puzzles (newest first) with how far the user got; locked ones are bought with jeton (or Pro)."""
+    pro = pro_until(user) is not None
     today = daily_puzzle()
     puzzles = list(DailyPuzzle.objects.filter(date__lt=today.date).select_related("attribute")[:ARCHIVE_SIZE])
     plays = {p.puzzle_id: p for p in DailyPlay.objects.filter(user=user, puzzle__in=puzzles)}
@@ -403,6 +425,7 @@ def daily_archive(user) -> list[dict]:
     for puzzle in puzzles:
         play = plays.get(puzzle.pk)
         rows.append({"number": puzzle.number, "date": puzzle.date.isoformat(), "attribute": puzzle.attribute.name,
+                     "unlocked": pro or play is not None,
                      "status": play.status if play and play.attempts else "new",
                      "solved_in": play.solved_in if play else None})
     return rows
@@ -411,16 +434,16 @@ def daily_archive(user) -> list[dict]:
 @transaction.atomic
 def submit_daily(user, number: int, order: list[str]):
     """
-    One attempt (free). Today's puzzle for everyone; a past one only for Pro (archive). An old number without Pro is
-    "expired" (the day changed while playing). Returns (play, engine result).
+    One attempt (free). Today's puzzle for everyone; a past one when unlocked (Pro / jeton). A locked old number is
+    "expired" (the day changed while playing). Returns (play, engine result, jeton earned).
     """
     today = daily_puzzle()
     if number == today.number:
         puzzle = today
-    elif pro_until(user) is not None:
-        puzzle = daily_by_number(user, number)
     else:
-        raise GameConflict("Bu bulmacanın günü geçti; yeni bulmaca hazır.", code="daily_expired")
+        puzzle = DailyPuzzle.objects.select_related("attribute").filter(number=number, date__lt=today.date).first()
+        if puzzle is None or not archive_unlocked(user, puzzle):
+            raise GameConflict("Bu bulmacanın günü geçti; yeni bulmaca hazır.", code="daily_expired")
     play, created = DailyPlay.objects.select_for_update().get_or_create(
         user=user, puzzle=puzzle, defaults={"late": puzzle.pk != today.pk})
     if play.status != DailyPlay.Status.PLAYING:
@@ -522,7 +545,7 @@ def profile_payload(user) -> dict:
     runs = Run.objects.filter(user=user, status__in=done, is_challenge=False).aggregate(
         timeline_played=Count("id", filter=Q(mode=Run.Mode.TIMELINE)),
         timeline_wins=Count("id", filter=Q(mode=Run.Mode.TIMELINE, status=Run.Status.WON)),
-        timeline_best=Max("score", filter=Q(mode=Run.Mode.TIMELINE)),
+        timeline_best=Max("score", filter=Q(mode=Run.Mode.TIMELINE) & NO_JOKER),
         streak_played=Count("id", filter=Q(mode=Run.Mode.STREAK)),
     )
     plays = DailyPlay.objects.filter(user=user).exclude(status=DailyPlay.Status.PLAYING)
@@ -557,7 +580,7 @@ def home_payload(user) -> dict:
     playing = {mode: None for mode in Run.Mode.values}
     for run in runs.filter(status=Run.Status.PLAYING).order_by("created_at"):
         playing[run.mode] = {"id": str(run.pk), "score": run.score}
-    stats = runs.aggregate(best_streak=Max("score", filter=Q(mode=Run.Mode.STREAK)),
+    stats = runs.aggregate(best_streak=Max("score", filter=Q(mode=Run.Mode.STREAK) & NO_JOKER),
                            timeline_wins=Count("id", filter=Q(mode=Run.Mode.TIMELINE, status=Run.Status.WON)))
     return {
         "energy": energy_payload(user),

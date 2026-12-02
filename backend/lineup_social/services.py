@@ -135,6 +135,7 @@ def _entry_payload(entry: ChallengeEntry, target: int) -> dict:
     run = entry.run
     finished = run.status in DONE
     return {"username": entry.user.username, "run_id": str(run.pk), "score": run.score, "status": run.status,
+            "jokers_used": run.jokers_used,
             "finished": finished, "outcome": _outcome(run.score, target) if finished else None}
 
 
@@ -147,7 +148,7 @@ def challenge_payload(challenge: Challenge, viewer) -> dict:
         "code": challenge.code, "link": link(challenge.code), "mode": run.mode, "mode_label": MODE_LABELS[run.mode],
         "attribute": {"key": a.key, "name": a.name, "unit": a.unit},
         "difficulty": run.difficulty, "creator": challenge.creator.username,
-        "creator_score": run.score, "creator_status": run.status,
+        "creator_score": run.score, "creator_status": run.status, "creator_jokers": run.jokers_used,
         "expires_at": challenge.expires_at.isoformat(), "expired": challenge.expired,
         "is_creator": challenge.creator_id == viewer.pk,
         "my_entry": _entry_payload(mine, run.score) if mine else None,

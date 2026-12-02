@@ -50,6 +50,20 @@ def start(deck: list[str], lives: int = LIVES) -> StreakState:
     return StreakState(deck=tuple(deck), next_index=1, lives=lives)
 
 
+def relation(hidden: Value, open_: Value) -> str:
+    """The hidden card vs the open one: higher / lower / equal."""
+    order = compare(hidden, open_)
+    return "equal" if order == 0 else (HIGHER if order > 0 else LOWER)
+
+
+def hint(state: StreakState, values: dict[str, Value]) -> str:
+    """Joker: the right answer for the current card (equal = either guess is right). `values` as for guess()."""
+    card_id = state.current
+    if card_id is None:
+        raise ValueError("The run is over.")
+    return relation(values[card_id], values[state.open])
+
+
 def guess(state: StreakState, choice: str, values: dict[str, Value]) -> GuessResult:
     """`values` must hold the open card and the current card."""
     if choice not in GUESSES:
@@ -57,9 +71,8 @@ def guess(state: StreakState, choice: str, values: dict[str, Value]) -> GuessRes
     card_id = state.current
     if card_id is None:
         raise ValueError("The run is over.")
-    order = compare(values[card_id], values[state.open])
-    relation = "equal" if order == 0 else (HIGHER if order > 0 else LOWER)
-    correct = relation in ("equal", choice)
+    rel = relation(values[card_id], values[state.open])
+    correct = rel in ("equal", choice)
 
     score, lives = state.score, state.lives
     if correct:
@@ -74,7 +87,7 @@ def guess(state: StreakState, choice: str, values: dict[str, Value]) -> GuessRes
     else:
         status = PLAYING
     new_state = replace(state, next_index=next_index, lives=lives, score=score, status=status)
-    return GuessResult(state=new_state, card_id=card_id, correct=correct, relation=relation)
+    return GuessResult(state=new_state, card_id=card_id, correct=correct, relation=rel)
 
 
 def can_continue(state: StreakState, max_continues: int = MAX_CONTINUES) -> bool:

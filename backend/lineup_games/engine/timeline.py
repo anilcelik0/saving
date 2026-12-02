@@ -66,6 +66,14 @@ def valid_slots(line_values: list[Value], value: Value) -> tuple[int, ...]:
     return tuple(slots)
 
 
+def hint(state: TimelineState, values: dict[str, Value]) -> tuple[int, ...]:
+    """Joker: the gaps where the current card fits (several on ties). `values` as for place()."""
+    card_id = state.current
+    if card_id is None:
+        raise ValueError("The run is over.")
+    return valid_slots([values[c] for c in state.line], values[card_id])
+
+
 def place(state: TimelineState, slot: int, values: dict[str, Value]) -> PlaceResult:
     """Apply the move for the current card. `values` must hold the line's cards and the current card."""
     card_id = state.current

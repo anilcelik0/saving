@@ -9,7 +9,8 @@ Legend: `[x]` done · `[~]` in progress / waiting on user · `[ ]` todo · Size:
 ## ⏳ Waiting on user (pending commands)
 
 ```powershell
-# Phase 10 on this PC (= production): reload the code after backend changes
+# Phase 10 on this PC (= production): 10.3 schema (Run.jokers_used / joker_at, Move.used_joker), then reload
+docker compose exec web python manage.py migrate lineup_games
 docker compose restart web
 
 # Left from Phase 6 (user tests on 2026-11-23):
@@ -314,9 +315,15 @@ Decided 2026-12-02 (see Notes): no subscription; one currency "jeton" (code: `co
   `result.coins_earned`. Changed from the plan: the direct ad rewards `lineup.energy` / `lineup.continue` stay (one
   step for the player, no jeton detour); jeton is for joker / filters / archive. Check 11/11 in a throwaway test DB,
   engine tests 66 OK.
-- [ ] **10.3** Spending (M): continue, archive puzzle, energy refill, joker. Joker in the engine (+ tests): Timeline =
-  the valid slot range (ties → several slots), Streak = the right answer; `Move.used_joker`; no joker in the daily
-  puzzle; records ignore joker runs, challenges show the joker count.
+- [x] **10.3** Spending (M): registered spends (prices in admin) `lineup.joker` 1, `lineup.continue` 1,
+  `lineup.archive` 1 (ref = puzzle number; permanent: the DailyPlay row is the unlock), `lineup.energy_refill` 3
+  (to full); all through `POST billing/coins/spend/`, result = the updated run / number / energy. Joker:
+  `timeline.hint` (valid gaps, ties → several) / `streak.hint` (`relation()` shared with guess) + 5 engine tests (71
+  OK); `Run.jokers_used` + `joker_at` (one joker per card, `hint` in the run payload until the card is played),
+  `Move.used_joker` (migration 0007). Records (best streak, best timeline score, home best) ignore joker runs;
+  challenge payloads show `jokers_used` / `creator_jokers`. No joker in the daily puzzle (not a run). Archive list is
+  open to everyone with `unlocked`; a locked number → 409 `archive_locked`. Check 29/29 in a throwaway test DB
+  (demo pool).
 - [ ] **10.4** Filters (M): API of playable filters per mode/difficulty (card type + attribute free; tag filters
   locked), `start_run(..., tags, type_keys)`, permanent unlock with jeton (`FilterUnlock`), separate records for
   filtered runs; frozen decks keep challenges working.

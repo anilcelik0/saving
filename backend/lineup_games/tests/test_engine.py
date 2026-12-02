@@ -152,6 +152,24 @@ class TimelineTests(TestCase):
         self.assertEqual(self.state.current, "c1")
         self.assertEqual((self.state.lives, self.state.score, self.state.status), (3, 0, timeline.PLAYING))
 
+    def test_hint_lists_the_valid_slots(self):
+        self.assertEqual(timeline.hint(self.state, self.values), (0,))  # 1900 before 1950
+        state = timeline.place(self.state, 0, self.values).state  # line 1900, 1950
+        slots = timeline.hint(state, self.values)  # 2000 after 1950
+        self.assertEqual(slots, (2,))
+        self.assertTrue(timeline.place(state, slots[0], self.values).correct)
+
+    def test_hint_on_a_tie_gives_every_valid_slot(self):
+        values = {"a": year(1950), "b": year(1950), "c": year(1950)}
+        state = timeline.place(timeline.start(["a", "b", "c"]), 0, values).state  # line b, a (both 1950)
+        self.assertEqual(timeline.hint(state, values), (0, 1, 2))
+
+    def test_hint_after_the_run(self):
+        state = timeline.start(["c0", "c1"])
+        over = timeline.place(state, 0, self.values).state
+        with self.assertRaises(ValueError):
+            timeline.hint(over, self.values)
+
     def test_correct_move_inserts_in_order(self):
         result = timeline.place(self.state, 0, self.values)  # 1900 before 1950
         self.assertTrue(result.correct)
@@ -305,6 +323,20 @@ class StreakTests(TestCase):
         self.assertFalse(streak.can_continue(lost_again))
         with self.assertRaises(ValueError):
             streak.resume(lost_again)
+
+    def test_hint_is_the_right_answer(self):
+        self.assertEqual(streak.hint(self.state, self.values), streak.LOWER)  # 1900 after 1950
+        state = streak.guess(self.state, streak.LOWER, self.values).state
+        self.assertEqual(streak.hint(state, self.values), streak.HIGHER)  # 2000 after 1900
+        state = streak.guess(state, streak.HIGHER, self.values).state
+        self.assertEqual(streak.hint(state, self.values), "equal")  # 2000 after 2000: either guess
+        for choice in streak.GUESSES:
+            self.assertTrue(streak.guess(state, choice, self.values).correct)
+
+    def test_hint_after_the_run(self):
+        lost = streak.guess(self.state, streak.HIGHER, self.values).state
+        with self.assertRaises(ValueError):
+            streak.hint(lost, self.values)
 
     def test_no_continue_while_playing_or_without_cards(self):
         self.assertFalse(streak.can_continue(self.state))
