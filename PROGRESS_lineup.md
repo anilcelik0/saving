@@ -396,7 +396,13 @@ of 5.3/5.4.
     endpoint needs `key`).
   - [ ] **10.8f** (waits for the user's OK: data change on the server) rename the one live admin `pro` entitlement
     (a Line Up player) to `plus`, then drop `LEGACY_PRO` from `plus_until`.
-  - [ ] **10.8g** Device test of 10.8a-e (first `flutter pub get` + `flutter analyze` with SDK 3.50.1), then fixes.
+  - [ ] **10.8g** Device test of 10.8a-e, then fixes. Done so far (2026-12-02): Flutter 3.50.1 (Dart 3.14.0)
+    installed at `C:\Users\anilc\flutter\3.50.1` (3.47.9 has Dart 3.13, too old); `flutter pub get` (google_sign_in
+    7.2.0, purchases_flutter 12.1.0 → `Purchases.purchase(PurchaseParams...)`); `flutter analyze`: no issues;
+    `flutter build apk --debug` compiles (with `ANDROID_HOME=C:\Users\anilc\Android\sdk`, the Flet SDK; Gradle
+    added build-tools 36, platform 37, CMake 3.22.1 there). The real `android/app/google-services.json` (Firebase
+    `lineup-53c97`, git-ignored) is not on this PC: the compile check used a throwaway placeholder, deleted
+    afterwards. Device test needs that file (Firebase console → Project settings → Android app).
 - [ ] **10.9** FLOW updated (jeton, Plus, Google sign-in).
 - [ ] **10x** (later, scope to be planned with the user) Card mechanics and new cards: how cards / categories /
   tags work and grow, new card sets (more tags with enough cards for filters, e.g. province regions, clubs).
