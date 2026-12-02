@@ -1,0 +1,66 @@
+# Isolated TEST backend for device testing on the production PC. Never touches the live stack:
+#   - own project name (containers / network / volumes prefixed `lineup_test`), own Postgres + Redis
+#   - reuses the already built image `app_manager-backend` without building (a build would re-tag the live image)
+#   - code mounted read-only; no nginx, no cloudflared, no Celery (queued tasks such as pushes never run)
+#   - published on 127.0.0.1 only: not reachable from the LAN; the phone comes in over USB (adb reverse)
+# Always run it through mobile_lineup/tool/test_backend.ps1 (it passes -f / -p explicitly, so the .env's
+# COMPOSE_FILE=docker-compose.prod.yml is never used by mistake).
+name: lineup_test
+
+x-test-env: &test_env
+  POSTGRES_DB: lineup_test
+  POSTGRES_HOST: db
+  POSTGRES_PORT: "5432"
+  REDIS_URL: redis://redis:6379/0
+  DJANGO_DEBUG: "True"
+  DJANGO_ALLOWED_HOSTS: 127.0.0.1,localhost
+  DJANGO_CSRF_TRUSTED_ORIGINS: http://127.0.0.1:8001,http://localhost:8001
+  DJANGO_SECURE_COOKIES: "False"
+  DJANGO_HSTS_SECONDS: "0"
+  LINEUP_PUBLIC_URL: http://127.0.0.1:8000
+  FIREBASE_CREDENTIALS_DIR: /nonexistent  # no real pushes from test data
+  BILLING_REVENUECAT_WEBHOOK_SECRETS: ""
+  STATIC_ROOT: /tmp/static
+  MEDIA_ROOT: /tmp/media
+  PRIVATE_MEDIA_ROOT: /tmp/private
+  GUNICORN_CMD_ARGS: ""
+
+services:
+  db:
+    image: postgres:18-alpine
+    env_file: .env
+    environment: *test_env
+    volumes:
+      - test_postgres:/var/lib/postgresql
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U $${POSTGRES_USER} -d $${POSTGRES_DB}"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+  redis:
+    image: redis:8-alpine
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
+  web:
+    image: app_manager-backend
+    pull_policy: never
+    env_file: .env
+    environment: *test_env
+    command: gunicorn core.wsgi:application --bind 0.0.0.0:8000 --reload --workers 2
+    volumes:
+      - ./backend:/app:ro
+    ports:
+      - "127.0.0.1:8001:8000"
+    depends_on:
+      db:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+
+volumes:
+  test_postgres:
