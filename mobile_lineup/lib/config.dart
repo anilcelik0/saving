@@ -16,7 +16,7 @@ String get apiBaseUrl {
 }
 
 /// Google sign-in: the Web OAuth client id of the server (the audience it checks, `GOOGLE_OAUTH_CLIENT_IDS`).
-/// flutter run / build --dart-define=GOOGLE_SERVER_CLIENT_ID=<id>.apps.googleusercontent.com (9.1). Empty = no
+/// `flutter run / build --dart-define=GOOGLE_SERVER_CLIENT_ID=<id>.apps.googleusercontent.com` (9.1). Empty = no
 /// Google buttons and no automatic sign-in (guest + email only).
 const String googleServerClientId = String.fromEnvironment('GOOGLE_SERVER_CLIENT_ID');
 

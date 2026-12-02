@@ -87,7 +87,10 @@ class SessionController extends AsyncNotifier<Session> {
   /// A new Google account: created once the legal texts are accepted.
   Future<Session> _consentFor(String googleToken) async {
     final required = await _requiredDocuments();
-    if (required.isEmpty) return _fromUser((await ref.read(authServiceProvider).google(googleToken, accepted: const [])).$1);
+    if (required.isEmpty) {
+      final (user, _) = await ref.read(authServiceProvider).google(googleToken, accepted: const []);
+      return _fromUser(user);
+    }
     return SessionNeedsConsent(required, newGuest: true, googleToken: googleToken);
   }
 

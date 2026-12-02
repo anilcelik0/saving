@@ -40,10 +40,9 @@ class StoreService {
   Future<StorePrices> prices(String userId, List<CoinPack> packs) async {
     await _ensure(userId);
     try {
-      final products = await Purchases.getProducts(
-        [for (final p in packs) p.productId],
-        productCategory: ProductCategory.nonSubscription,
-      );
+      final products = await Purchases.getProducts([
+        for (final p in packs) p.productId,
+      ], productCategory: ProductCategory.nonSubscription);
       final offerings = await Purchases.getOfferings();
       return StorePrices({for (final p in products) p.identifier: p}, offerings.current?.lifetime);
     } on PlatformException catch (e) {
@@ -57,7 +56,7 @@ class StoreService {
     try {
       final products = await Purchases.getProducts([productId], productCategory: ProductCategory.nonSubscription);
       if (products.isEmpty) throw ApiException('Bu paket mağazada bulunamadı.', code: 'product_missing');
-      await Purchases.purchaseStoreProduct(products.first);
+      await Purchases.purchase(PurchaseParams.storeProduct(products.first));
       return true;
     } on PlatformException catch (e) {
       if (PurchasesErrorHelper.getErrorCode(e) == PurchasesErrorCode.purchaseCancelledError) return false;
@@ -71,7 +70,7 @@ class StoreService {
     try {
       final package = (await Purchases.getOfferings()).current?.lifetime;
       if (package == null) throw ApiException('Plus mağazada bulunamadı.', code: 'product_missing');
-      await Purchases.purchasePackage(package);
+      await Purchases.purchase(PurchaseParams.package(package));
       return true;
     } on PlatformException catch (e) {
       if (PurchasesErrorHelper.getErrorCode(e) == PurchasesErrorCode.purchaseCancelledError) return false;
@@ -80,11 +79,15 @@ class StoreService {
   }
 
   ApiException _error(PlatformException e) => switch (PurchasesErrorHelper.getErrorCode(e)) {
-        PurchasesErrorCode.networkError => ApiException('Mağazaya ulaşılamadı. Bağlantını kontrol et.', code: 'network'),
-        PurchasesErrorCode.productAlreadyPurchasedError =>
-          ApiException('Bu ürün zaten satın alınmış.', code: 'already_purchased'),
-        PurchasesErrorCode.paymentPendingError =>
-          ApiException('Ödeme onay bekliyor; onaylanınca hesabına yazılır.', code: 'payment_pending'),
-        _ => ApiException('Satın alma tamamlanamadı (${e.message ?? e.code}).', code: 'store_error'),
-      };
+    PurchasesErrorCode.networkError => ApiException('Mağazaya ulaşılamadı. Bağlantını kontrol et.', code: 'network'),
+    PurchasesErrorCode.productAlreadyPurchasedError => ApiException(
+      'Bu ürün zaten satın alınmış.',
+      code: 'already_purchased',
+    ),
+    PurchasesErrorCode.paymentPendingError => ApiException(
+      'Ödeme onay bekliyor; onaylanınca hesabına yazılır.',
+      code: 'payment_pending',
+    ),
+    _ => ApiException('Satın alma tamamlanamadı (${e.message ?? e.code}).', code: 'store_error'),
+  };
 }
