@@ -151,3 +151,21 @@ class CoinRate(models.Model):
 
     def __str__(self):
         return f"{self.key} = {self.amount}"
+
+
+class CoinProduct(models.Model):
+    """A store product that buys jeton (consumable), per client app; RevenueCat purchase events credit `coins`."""
+
+    app = models.ForeignKey("accounts.ClientApp", on_delete=models.CASCADE, related_name="+", verbose_name="uygulama")
+    product_id = models.CharField("ürün kimliği", max_length=100, help_text="Play Console / RevenueCat product id")
+    coins = models.PositiveIntegerField("jeton")
+    is_active = models.BooleanField("satışta", default=True, help_text="Off: hidden from the app (past buys still count)")
+
+    class Meta:
+        ordering = ["app", "coins"]
+        verbose_name = "jeton paketi"
+        verbose_name_plural = "jeton paketleri"
+        constraints = [models.UniqueConstraint(fields=["app", "product_id"], name="uniq_billing_coin_product")]
+
+    def __str__(self):
+        return f"{self.product_id} = {self.coins}"

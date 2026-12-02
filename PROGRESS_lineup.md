@@ -339,8 +339,12 @@ Decided 2026-12-02 (see Notes): no subscription; one currency "jeton" (code: `co
   implicit entitlement key, a RevenueCat CANCELLATION with `cancel_reason` CUSTOMER_SUPPORT (refund) ends it now
   (lifetime too), `BILLING_REVENUECAT_ENTITLEMENTS` default `plus`, admin label "satın alma hakkı" (migrations
   billing 0003 / lineup_games 0009: labels only, no SQL). Check 13/13 in a throwaway test DB.
-- [ ] **10.6** RevenueCat consumables (S, [shared]): purchase event → coins by product id (settings map), idempotent
-  by transaction id; refund → negative entry (spending blocked while negative).
+- [x] **10.6** RevenueCat consumables (S, [shared]): `CoinProduct` (app, product id, coins, on sale; admin-editable
+  instead of a settings map; migration billing 0004). A NON_RENEWING_PURCHASE of a pack credits its coins once per
+  store transaction (`rc:<app>:<tx>`), a refund (CANCELLATION + CUSTOMER_SUPPORT) takes them back once (balance may
+  go negative → spending blocked); other products keep the entitlement path. `billing/coins/` lists the app's packs
+  on sale. Saving unchanged (no packs). Check 15/15 in a throwaway test DB. **Packs to create in admin when the Play
+  products exist (9.1).**
 - [ ] **10.7** Play Games sign-in (M, [shared] `accounts`): `ExternalIdentity(app, provider, subject, user)`;
   `auth/games/` exchanges the server auth code with the app's own OAuth client (`.env`
   `GAMES_OAUTH_CLIENTS=lineup=<id>:<secret>`) → player id → login / create / link to the signed-in guest. Decide

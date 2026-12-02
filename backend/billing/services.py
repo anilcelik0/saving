@@ -15,7 +15,7 @@ from django.utils import timezone
 from rest_framework.exceptions import APIException
 
 from . import registry
-from .models import CoinEntry, CoinRate, CoinWallet, Entitlement, RewardIntent, StoreEvent
+from .models import CoinEntry, CoinProduct, CoinRate, CoinWallet, Entitlement, RewardIntent, StoreEvent
 
 logger = logging.getLogger(__name__)
 INTENT_TTL = timedelta(minutes=30)  # an ad is shown right after asking; older pending intents can't be granted
@@ -233,19 +233,24 @@ def spend(user, key: str, ref: str = "") -> tuple[CoinEntry, dict | None]:
 
 
 def coins_payload(user) -> dict:
-    """Balance and the app's prices / earnings (the client shows these, never its own numbers)."""
+    """Balance, the app's prices / earnings and jeton packs (the client shows these, never its own numbers)."""
     rates = coin_rates(_app_slug(user))
     spends = {u.key for u in registry.coin_uses() if u.is_spend}
+    packs = CoinProduct.objects.filter(app_id=user.app_id, is_active=True).values("product_id", "coins")
     return {
         "balance": coin_balance(user),
         "prices": {k: v for k, v in rates.items() if k in spends},
         "earnings": {k: v for k, v in rates.items() if k not in spends},
+        "packs": list(packs),
     }
+
+
+PURCHASE, REFUND_REASON = "purchase", "refund"  # CoinEntry reasons of store events
 
 
 def coin_history(user, limit: int = 50) -> list[dict]:
     labels = {u.key: u.label for u in registry.coin_uses()}
-    labels.update({"purchase": "Satın alma", "refund": "İade", "admin": "Yönetici", "dev": "Geliştirme"})
+    labels.update({PURCHASE: "Satın alma", REFUND_REASON: "İade", "admin": "Yönetici", "dev": "Geliştirme"})
     return [{"amount": e.amount, "balance_after": e.balance_after, "reason": e.reason,
              "label": labels.get(e.reason, e.reason), "created_at": e.created_at}
             for e in CoinEntry.objects.filter(user=user)[:limit]]
@@ -266,6 +271,26 @@ GRANTING_EVENTS = {"INITIAL_PURCHASE", "RENEWAL", "PRODUCT_CHANGE", "UNCANCELLAT
 REFUND = "CUSTOMER_SUPPORT"  # RevenueCat cancel_reason of a refund
 
 
+def _store_coins(app_slug: str, user, event: dict, event_type: str) -> str | None:
+    """
+    A jeton pack (consumable, NON_RENEWING_PURCHASE of a CoinProduct) credits its coins once per store transaction;
+    its refund takes them back once (the balance may go negative, which blocks spending). None = not a pack event.
+    """
+    product = CoinProduct.objects.filter(app__slug=app_slug, product_id=str(event.get("product_id") or "")).first()
+    refund = event_type == "CANCELLATION" and event.get("cancel_reason") == REFUND
+    if product is None or not (event_type == "NON_RENEWING_PURCHASE" or refund):
+        return None
+    if user is None:
+        return "unknown user"
+    tx = str(event.get("transaction_id") or event.get("original_transaction_id") or event.get("id"))
+    amount, reason, key = ((-product.coins, REFUND_REASON, f"rc-refund:{app_slug}:{tx}") if refund
+                           else (product.coins, PURCHASE, f"rc:{app_slug}:{tx}"))
+    if CoinEntry.objects.filter(idem_key=key).exists():
+        return "coins already applied"
+    credit(user, amount, reason, ref=product.product_id, idem_key=key)
+    return f"coins {amount:+d}"
+
+
 def _ms(value) -> datetime | None:
     return datetime.fromtimestamp(int(value) / 1000, tz=UTC) if value else None
 
@@ -283,7 +308,7 @@ def handle_revenuecat(app_slug: str, payload: dict) -> str:
     """
     One webhook body. app_user_id = our user id (the client logs in to RevenueCat with it). Each event carries the
     entitlement's expiration (none = lifetime, e.g. a one-time purchase); CANCELLATION keeps it until then unless it
-    is a refund, EXPIRATION ends it. Older events than the last one
+    is a refund, EXPIRATION ends it. Jeton packs (CoinProduct) credit / take back coins instead. Older events than the last one
     applied are ignored; the same event id twice is a no-op.
     """
     event = payload.get("event") or {}
@@ -309,6 +334,8 @@ def handle_revenuecat(app_slug: str, payload: dict) -> str:
                 if old_user and entitlement(old_user, key):
                     set_entitlement(old_user, key, timezone.now(), Entitlement.Source.REVENUECAT)
         result = "transfer"
+    elif (coins := _store_coins(app_slug, user, event, event_type)) is not None:
+        result = coins
     elif event_type not in GRANTING_EVENTS:
         result = "ignored"
     elif user is None:

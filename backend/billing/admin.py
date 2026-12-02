@@ -1,7 +1,7 @@
 from django.contrib import admin
 
 from . import services
-from .models import CoinEntry, CoinRate, CoinWallet, Entitlement, RewardIntent, StoreEvent
+from .models import CoinEntry, CoinProduct, CoinRate, CoinWallet, Entitlement, RewardIntent, StoreEvent
 
 
 @admin.register(RewardIntent)
@@ -97,3 +97,12 @@ class CoinEntryAdmin(admin.ModelAdmin):
 
     def has_delete_permission(self, request, obj=None):
         return False
+
+
+@admin.register(CoinProduct)
+class CoinProductAdmin(admin.ModelAdmin):
+    """Store products that buy jeton; the product id must match Play Console / RevenueCat."""
+
+    list_display = ["app", "product_id", "coins", "is_active"]
+    list_editable = ["coins", "is_active"]
+    list_filter = ["app", "is_active"]
