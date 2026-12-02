@@ -2,7 +2,7 @@ from django.urls import path
 
 from .views import (
     DailyArchiveView, DailyAttemptView, DailyView, HomeView, ProfileView, RunContinueView, RunDetailView,
-    RunListView, RunMoveView,
+    RunFiltersView, RunListView, RunMoveView,
 )
 
 app_name = "lineup_games"
@@ -14,6 +14,7 @@ urlpatterns = [
     path("daily/attempts/", DailyAttemptView.as_view(), name="daily-attempts"),
     path("daily/archive/", DailyArchiveView.as_view(), name="daily-archive"),
     path("runs/", RunListView.as_view(), name="runs"),
+    path("runs/filters/", RunFiltersView.as_view(), name="run-filters"),
     path("runs/<uuid:pk>/", RunDetailView.as_view(), name="run-detail"),
     path("runs/<uuid:pk>/moves/", RunMoveView.as_view(), name="run-moves"),
     path("runs/<uuid:pk>/continue/", RunContinueView.as_view(), name="run-continue"),

@@ -15,6 +15,9 @@ class StartRunSerializer(serializers.Serializer):
     mode = serializers.ChoiceField(choices=Run.Mode.choices, default=Run.Mode.TIMELINE)
     difficulty = serializers.ChoiceField(choices=list(services.DIFFICULTIES.items()), default="normal")
     attribute = serializers.SlugField(required=False, help_text="Attribute key; empty = random playable one")
+    type = serializers.SlugField(required=False, default="", allow_blank=True, help_text="Card type filter (free)")
+    tag = serializers.SlugField(required=False, default="", allow_blank=True,
+                                help_text="Tag filter (jeton unlock / Pro); filters need an attribute")
 
 
 class MoveSerializer(serializers.Serializer):
@@ -49,7 +52,8 @@ class ProfileView(APIView):
 class RunListView(APIView):
     """
     GET ?mode=: the playing run of that mode (resume) + last finished runs.
-    POST {mode, difficulty, attribute?}: new run for one energy point (409 no_energy).
+    POST {mode, difficulty, attribute?, type?, tag?}: new run for one energy point (409 no_energy, filter_locked,
+    not_enough_cards, filter_needs_attribute).
     """
 
     permission_classes = [IsLineupUser]
@@ -70,9 +74,19 @@ class RunListView(APIView):
     def post(self, request):
         data = StartRunSerializer(data=request.data)
         data.is_valid(raise_exception=True)
-        run = services.start_run(request.user, data.validated_data["mode"], data.validated_data["difficulty"],
-                                 data.validated_data.get("attribute"))
+        v = data.validated_data
+        run = services.start_run(request.user, v["mode"], v["difficulty"], v.get("attribute"), v["type"], v["tag"])
         return Response(services.run_payload(run), status=status.HTTP_201_CREATED)
+
+
+class RunFiltersView(APIView):
+    """GET ?mode=&difficulty=: playable topics and tag filters (locked / unlocked, own record), tag price."""
+
+    permission_classes = [IsLineupUser]
+
+    def get(self, request):
+        return Response(services.filters_payload(request.user, request.query_params.get("mode", Run.Mode.TIMELINE),
+                                                 request.query_params.get("difficulty", "normal")))
 
 
 class RunDetailView(APIView):

@@ -3,18 +3,20 @@ Line Up rewards and coins ("jeton") for the shared billing app (registered in ap
 Rewarded ads: +1 energy, one continue for a lost run, or jeton (lineup.coin). check() runs when the client asks and
 again when AdMob's verified callback arrives. Earnings (amounts editable in admin): ad, solved daily puzzle, every
 7th day of the daily streak, welcome. Spends (prices editable in admin; ref = run id / puzzle number): joker,
-continue, archive puzzle, energy refill. A spend's check runs under the wallet lock, apply locks the run / row.
+continue, archive puzzle, energy refill, tag filter (permanent). A spend's check runs under the wallet lock,
+apply locks the run / row.
 """
 
 from django.conf import settings
 from django.utils import timezone
 
 from billing import services as billing
+from lineup_cards.models import Tag
 from billing.registry import RewardRefused, register_earning, register_reward, register_spend, set_daily_cap
 
 from . import services
 from .engine import energy, streak, timeline
-from .models import DailyPlay, DailyPuzzle, Energy, Run
+from .models import DailyPlay, DailyPuzzle, Energy, FilterUnlock, Run
 
 ENERGY = "lineup.energy"
 CONTINUE = "lineup.continue"
@@ -30,6 +32,7 @@ SPEND_JOKER = "lineup.joker"
 SPEND_CONTINUE = "lineup.continue"  # same name as the ad reward: the jeton way to the same continue
 SPEND_ARCHIVE = "lineup.archive"
 SPEND_ENERGY = "lineup.energy_refill"
+SPEND_FILTER = "lineup.filter"  # ref = tag slug; open for good
 
 
 def check_energy(user, ref: str) -> None:
@@ -144,6 +147,25 @@ def apply_energy_refill(user, ref: str) -> dict:
     return {"energy": services.energy_payload(user, now)}
 
 
+def _tag(ref: str) -> Tag:
+    tag = Tag.objects.filter(slug=ref).first() if ref else None
+    if tag is None:
+        raise RewardRefused("Böyle bir etiket yok.", code="unknown_tag")
+    return tag
+
+
+def check_filter(user, ref: str) -> None:
+    if services.filter_unlocked(user, _tag(ref)):
+        raise RewardRefused("Bu filtre zaten açık.", code="filter_open")
+
+
+def apply_filter(user, ref: str) -> dict:
+    _, created = FilterUnlock.objects.get_or_create(user=user, tag=_tag(ref))
+    if not created:
+        raise RewardRefused("Bu filtre zaten açık.", code="filter_open")
+    return {"tag": ref}
+
+
 def register() -> None:
     register_reward(ENERGY, check_energy, grant_energy)
     register_reward(CONTINUE, check_continue, grant_continue)
@@ -156,4 +178,5 @@ def register() -> None:
     register_spend(SPEND_CONTINUE, 1, "Devam", check_continue, apply_continue)
     register_spend(SPEND_ARCHIVE, 1, "Arşiv bulmacası", check_archive, apply_archive)
     register_spend(SPEND_ENERGY, 3, "Enerji doldurma", check_energy, apply_energy_refill)
+    register_spend(SPEND_FILTER, 5, "Filtre (kalıcı)", check_filter, apply_filter)
     set_daily_cap("lineup", settings.LINEUP_DAILY_AD_CAP)

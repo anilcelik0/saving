@@ -7,7 +7,7 @@ from django.conf import settings
 from django.db import models
 
 from core.base_models import BaseModel
-from lineup_cards.models import Attribute, Card
+from lineup_cards.models import Attribute, Card, Tag
 
 from .engine import daily, energy, status, streak, timeline
 
@@ -41,6 +41,10 @@ class Run(BaseModel):
     jokers_used = models.PositiveSmallIntegerField("joker", default=0, help_text="Jokers bought with jeton")
     joker_at = models.PositiveSmallIntegerField(null=True, blank=True,
                                                 help_text="next_index of the card the last joker was bought for")
+    filter_type = models.CharField("kart türü filtresi", max_length=50, blank=True,
+                                   help_text="CardType key; empty = all")
+    filter_tag = models.CharField("etiket filtresi", max_length=100, blank=True,
+                                  help_text="Tag slug (with its sub-tags); empty = none. Own records")
     status = models.CharField("durum", max_length=10, choices=Status.choices, default=Status.PLAYING)
     dealt_at = models.DateTimeField(null=True, blank=True, help_text="When the current card was shown (for elapsed_ms)")
     finished_at = models.DateTimeField(null=True, blank=True)
@@ -87,6 +91,22 @@ class Move(BaseModel):
         verbose_name = "hamle"
         verbose_name_plural = "hamleler"
         constraints = [models.UniqueConstraint(fields=["run", "number"], name="uniq_lineup_move_number")]
+
+
+class FilterUnlock(BaseModel):
+    """A tag filter bought with jeton: open for good (Pro / Plus opens every tag)."""
+
+    user = models.ForeignKey(settings.AUTH_USER_MODEL, on_delete=models.CASCADE, related_name="lineup_filter_unlocks")
+    tag = models.ForeignKey(Tag, on_delete=models.CASCADE, related_name="+", verbose_name="etiket")
+
+    class Meta:
+        ordering = ["-created_at"]
+        verbose_name = "açılmış filtre"
+        verbose_name_plural = "açılmış filtreler"
+        constraints = [models.UniqueConstraint(fields=["user", "tag"], name="uniq_lineup_filter_unlock")]
+
+    def __str__(self):
+        return f"{self.tag} · {self.user}"
 
 
 class Energy(BaseModel):

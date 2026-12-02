@@ -323,9 +323,15 @@ Decided 2026-12-02 (see Notes): no subscription; one currency "jeton" (code: `co
   with jokers takes more jokers to beat); challenge payloads show `jokers_used` / `creator_jokers`. No joker in the daily puzzle (not a run). Archive list is
   open to everyone with `unlocked`; a locked number → 409 `archive_locked`. Check 29/29 in a throwaway test DB
   (demo pool).
-- [ ] **10.4** Filters (M): API of playable filters per mode/difficulty (card type + attribute free; tag filters
-  locked), `start_run(..., tags, type_keys)`, permanent unlock with jeton (`FilterUnlock`), separate records for
-  filtered runs; frozen decks keep challenges working.
+- [x] **10.4** Filters (M): `GET runs/filters/?mode=&difficulty=` → topics (attribute, + card type when the
+  attribute spans several types; free) with their tags (only tags that narrow the topic and keep ≥ 14 cards =
+  `FILTER_MIN_CARDS` = a full Timeline deck; Timeline counts after the difficulty's popularity floor), each tag
+  `unlocked` (Pro or `FilterUnlock`) + own `best`, `tag_price`. A tag includes its sub-tags. `POST runs/` takes
+  `type` / `tag` (need `attribute`; 409 `filter_locked` / `not_enough_cards` / `filter_needs_attribute` /
+  `unknown_tag`); `Run.filter_type` / `filter_tag` (migration 0008), `filter` in the run payload, challenge runs copy
+  it (accepter plays without unlocking). Spend `lineup.filter` 5 jeton (ref = tag slug, permanent). Main records
+  ignore tag runs (they have their own). Check 28/28 in a throwaway test DB. Live pool today: only Fenerbahçe (16) and
+  Galatasaray (15) qualify (Süper Lig golü, not on Timeline easy) → more tags with cards = 10x.
 - [ ] **10.5** Plus (S): `Entitlement` key `pro` → `plus`, no expiry (one-time purchase): unlimited energy, all
   filters, continue without jeton, daily archive.
 - [ ] **10.6** RevenueCat consumables (S, [shared]): purchase event → coins by product id (settings map), idempotent

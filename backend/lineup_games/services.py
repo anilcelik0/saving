@@ -15,12 +15,12 @@ from django.utils import timezone
 from rest_framework.exceptions import APIException, NotFound
 
 from billing import services as billing
-from lineup_cards.models import Attribute, Card, CardValue
+from lineup_cards.models import Attribute, Card, CardType, CardValue, Tag
 
 from .engine import daily, decks, energy, streak, timeline
 from .engine.decks import DeckCard
 from .engine.values import Value, sort_key
-from .models import DailyPlay, DailyPuzzle, Energy, Move, Run
+from .models import DailyPlay, DailyPuzzle, Energy, FilterUnlock, Move, Run
 from .signals import run_finished
 
 DIFFICULTIES = {"easy": "Kolay", "normal": "Normal", "hard": "Zor"}
@@ -130,13 +130,122 @@ def _spend_energy(user, now: datetime) -> None:
     row.save()
 
 
+# ---------------------------------------------------------------- filters
+FILTER_MIN_CARDS = timeline.deck_size()  # a filtered pool must hold a full Timeline game (Streak uses the same bar)
+
+
+def _tag_children() -> dict[str, list[str]]:
+    children: dict[str, list[str]] = {}
+    for child, parent in Tag.objects.filter(parent__isnull=False).values_list("slug", "parent__slug"):
+        children.setdefault(parent, []).append(child)
+    return children
+
+
+def tag_slugs(slug: str, children: dict[str, list[str]] | None = None) -> frozenset[str]:
+    """The tag and every sub-tag below it (Futbol > Galatasaray: Futbol matches both)."""
+    children = _tag_children() if children is None else children
+    found, todo = set(), [slug]
+    while todo:
+        current = todo.pop()
+        if current not in found:
+            found.add(current)
+            todo.extend(children.get(current, []))
+    return frozenset(found)
+
+
+def filter_params(mode: str, difficulty: str, is_date: bool, type_key: str = "",
+                  tags: frozenset[str] = frozenset()) -> decks.DeckParams:
+    """Which cards a filtered run may use: Timeline adds its difficulty's popularity floor, Streak takes them all."""
+    filters = {"type_keys": frozenset([type_key]) if type_key else frozenset(), "tags": tags}
+    if mode == Run.Mode.TIMELINE:
+        return decks.params_for(difficulty, timeline.deck_size(), is_date, **filters)
+    return decks.DeckParams(size=streak.DECK_SIZE, **filters)
+
+
+def filter_unlocked(user, tag: Tag) -> bool:
+    return pro_until(user) is not None or FilterUnlock.objects.filter(user=user, tag=tag).exists()
+
+
+def _checked_filters(user, attribute_key: str | None, type_key: str, tag_slug: str) -> frozenset[str]:
+    """Validates a filtered start; returns the tag slugs to match (empty = no tag filter)."""
+    if not (type_key or tag_slug):
+        return frozenset()
+    if not attribute_key:
+        raise GameConflict("Filtreli oyun için bir konu seç.", code="filter_needs_attribute")
+    if type_key and not CardType.objects.filter(key=type_key).exists():
+        raise GameConflict("Böyle bir kart türü yok.", code="unknown_type")
+    if not tag_slug:
+        return frozenset()
+    tag = Tag.objects.filter(slug=tag_slug).first()
+    if tag is None:
+        raise GameConflict("Böyle bir etiket yok.", code="unknown_tag")
+    if not filter_unlocked(user, tag):
+        raise GameConflict("Bu filtre kilitli; jetonla açabilirsin.", code="filter_locked")
+    return tag_slugs(tag_slug)
+
+
+def _pool(mode: str, difficulty: str, attribute: Attribute, type_key: str,
+          tags: frozenset[str]) -> tuple[list[DeckCard], bool]:
+    """(candidates for the deck generator, is_date); a filtered pool must reach FILTER_MIN_CARDS."""
+    is_date = attribute.value_type == Attribute.ValueType.DATE
+    pool = candidates(attribute)
+    if type_key or tags:
+        pool = decks.eligible(pool, filter_params(mode, difficulty, is_date, type_key, tags))
+        if len(pool) < FILTER_MIN_CARDS:
+            raise GameConflict("Bu filtrede oynamak için yeterli kart yok.", code="not_enough_cards")
+    return pool, is_date
+
+
+def filters_payload(user, mode: str, difficulty: str = "normal") -> dict:
+    """
+    What a run can be narrowed to, only choices with enough cards: topics (attribute, plus card type when the
+    attribute spans several types; free) and under them tags (locked unless bought with jeton or Pro). Tags matching
+    the whole topic are left out (they would not narrow it). `best` = the user's record with that tag.
+    """
+    from .rewards import SPEND_FILTER
+
+    if mode not in Run.Mode.values or (mode == Run.Mode.TIMELINE and difficulty not in DIFFICULTIES):
+        raise GameConflict("Geçersiz mod veya zorluk.", code="unknown_mode")
+    names = dict(Tag.objects.values_list("slug", "name"))
+    children = _tag_children()
+    type_names = dict(CardType.objects.values_list("key", "name"))
+    pro = pro_until(user) is not None
+    unlocked = set(FilterUnlock.objects.filter(user=user).values_list("tag__slug", flat=True))
+    best_rows = (Run.objects.filter(user=user, mode=mode, is_challenge=False).exclude(filter_tag="")
+                 .values_list("attribute__key", "filter_type", "filter_tag").annotate(best=Max("score")))
+    bests = {(a, t, g): b for a, t, g, b in best_rows}
+    topics = []
+    for attribute in Attribute.objects.filter(is_active=True).order_by("name"):
+        is_date = attribute.value_type == Attribute.ValueType.DATE
+        pool = candidates(attribute)
+        types = sorted({c.type_key for c in pool})
+        for type_key in ([""] + types if len(types) > 1 else [""]):
+            base = decks.eligible(pool, filter_params(mode, difficulty, is_date, type_key))
+            if len(base) < FILTER_MIN_CARDS:
+                continue
+            tag_rows = []
+            for slug in sorted({slug for c in base for slug in c.tags}):
+                matching = sum(1 for c in base if c.tags & tag_slugs(slug, children))
+                if FILTER_MIN_CARDS <= matching < len(base):
+                    tag_rows.append({"slug": slug, "name": names.get(slug, slug), "cards": matching,
+                                     "unlocked": pro or slug in unlocked,
+                                     "best": bests.get((attribute.key, type_key, slug))})
+            label_types = [type_names.get(t, t) for t in ([type_key] if type_key else types)]
+            topics.append({"attribute": attribute.key, "attribute_name": attribute.name, "type": type_key or None,
+                           "label": f"{' / '.join(label_types)} · {attribute.name}", "cards": len(base),
+                           "tags": sorted(tag_rows, key=lambda r: r["name"])})
+    return {"mode": mode, "difficulty": difficulty if mode == Run.Mode.TIMELINE else None,
+            "min_cards": FILTER_MIN_CARDS, "tag_price": billing.coin_rate(SPEND_FILTER), "topics": topics}
+
+
 # ---------------------------------------------------------------- runs
-def _new_timeline(user, difficulty: str, attribute_key: str | None) -> Run:
+def _new_timeline(user, difficulty: str, attribute_key: str | None, type_key: str = "",
+                  tags: frozenset[str] = frozenset()) -> Run:
     size = timeline.deck_size()
     attribute = playable_attribute(attribute_key, size)
+    pool, is_date = _pool(Run.Mode.TIMELINE, difficulty, attribute, type_key, tags)
     seed = secrets.token_hex(8)
-    params = decks.params_for(difficulty, size, is_date=attribute.value_type == Attribute.ValueType.DATE)
-    deck = decks.generate(seed, candidates(attribute), params)
+    deck = decks.generate(seed, pool, decks.params_for(difficulty, size, is_date))
     if len(deck) < 2:
         raise GameConflict("Bu zorlukta oynamak için yeterli kart yok.", code="not_enough_cards")
     run = Run(user=user, mode=Run.Mode.TIMELINE, difficulty=difficulty, attribute=attribute, seed=seed, deck=deck)
@@ -144,11 +253,11 @@ def _new_timeline(user, difficulty: str, attribute_key: str | None) -> Run:
     return run
 
 
-def _new_streak(user, attribute_key: str | None) -> Run:
+def _new_streak(user, attribute_key: str | None, type_key: str = "", tags: frozenset[str] = frozenset()) -> Run:
     attribute = playable_attribute(attribute_key, timeline.deck_size())
+    pool, is_date = _pool(Run.Mode.STREAK, "", attribute, type_key, tags)
     seed = secrets.token_hex(8)
-    deck = decks.streak_deck(seed, candidates(attribute), streak.DECK_SIZE,
-                             is_date=attribute.value_type == Attribute.ValueType.DATE)
+    deck = decks.streak_deck(seed, pool, streak.DECK_SIZE, is_date=is_date)
     if len(deck) < 2:
         raise GameConflict("Oynamak için yeterli kart yok.", code="not_enough_cards")
     run = Run(user=user, mode=Run.Mode.STREAK, difficulty="", attribute=attribute, seed=seed, deck=deck, target=0)
@@ -157,16 +266,22 @@ def _new_streak(user, attribute_key: str | None) -> Run:
 
 
 @transaction.atomic
-def start_run(user, mode: str, difficulty: str = "normal", attribute_key: str | None = None) -> Run:
-    """New run for one energy point; a run of the same mode still being played is abandoned."""
+def start_run(user, mode: str, difficulty: str = "normal", attribute_key: str | None = None, type_key: str = "",
+              tag: str = "") -> Run:
+    """
+    New run for one energy point; a run of the same mode still being played is abandoned. Optional filters: card
+    type (free) and tag (bought with jeton, or Pro); both need an attribute (the filter list gives all three).
+    """
+    tags = _checked_filters(user, attribute_key, type_key, tag)
     if mode == Run.Mode.TIMELINE:
         if difficulty not in DIFFICULTIES:
             raise GameConflict("Geçersiz zorluk.", code="unknown_difficulty")
-        run = _new_timeline(user, difficulty, attribute_key)
+        run = _new_timeline(user, difficulty, attribute_key, type_key, tags)
     elif mode == Run.Mode.STREAK:
-        run = _new_streak(user, attribute_key)
+        run = _new_streak(user, attribute_key, type_key, tags)
     else:
         raise GameConflict("Geçersiz mod.", code="unknown_mode")
+    run.filter_type, run.filter_tag = type_key, tag
     now = timezone.now()
     _spend_energy(user, now)
     Run.objects.filter(user=user, mode=mode, status=Run.Status.PLAYING, is_challenge=False).update(
@@ -225,7 +340,8 @@ def play_move(user, run_id, slot: int | None = None, guess: str | None = None):
 def new_challenge_run(user, source: Run) -> Run:
     """A free run on another run's frozen deck (challenge accepted): same mode, attribute, deck and rules."""
     run = Run(user=user, mode=source.mode, difficulty=source.difficulty, attribute=source.attribute,
-              seed=source.seed, deck=list(source.deck), target=source.target, is_challenge=True)
+              seed=source.seed, deck=list(source.deck), target=source.target, is_challenge=True,
+              filter_type=source.filter_type, filter_tag=source.filter_tag)
     if source.mode == Run.Mode.STREAK:
         run.set_streak_state(streak.start(run.deck))
     else:
@@ -285,8 +401,11 @@ def card_payload(card: Card, value: CardValue | None = None) -> dict:
 
 
 def best_streak(user_id) -> int:
-    """Records count normal runs only (challenge runs are free). Joker / continue runs count (by request)."""
-    runs = Run.objects.filter(user_id=user_id, mode=Run.Mode.STREAK, is_challenge=False)
+    """
+    Records count normal runs only: challenge runs are free, tag-filtered runs keep their own record (filters list).
+    Joker / continue runs count (by request).
+    """
+    runs = Run.objects.filter(user_id=user_id, mode=Run.Mode.STREAK, is_challenge=False, filter_tag="")
     return runs.aggregate(best=Max("score"))["best"] or 0
 
 
@@ -296,6 +415,7 @@ def run_payload(run: Run) -> dict:
         "id": str(run.pk), "mode": run.mode, "difficulty": run.difficulty, "status": run.status,
         "lives": run.lives, "score": run.score, "continues_used": run.continues_used,
         "is_challenge": run.is_challenge, "jokers_used": run.jokers_used, "hint": joker_hint(run),
+        "filter": _filter_payload(run),
         "attribute": {"key": a.key, "name": a.name, "unit": a.unit,
                       "lower_label": a.lower_label, "higher_label": a.higher_label},
         "created_at": run.created_at.isoformat(),
@@ -323,6 +443,13 @@ def run_payload(run: Run) -> dict:
             "current": card_payload(cards[current][0]) if current and current in cards else None,
         })
     return data
+
+
+def _filter_payload(run: Run) -> dict | None:
+    if not (run.filter_type or run.filter_tag):
+        return None
+    tag = Tag.objects.filter(slug=run.filter_tag).values_list("name", flat=True).first() if run.filter_tag else None
+    return {"type": run.filter_type or None, "tag": run.filter_tag or None, "tag_name": tag}
 
 
 def joker_hint(run: Run) -> dict | None:
@@ -542,7 +669,7 @@ def profile_payload(user) -> dict:
     runs = Run.objects.filter(user=user, status__in=done, is_challenge=False).aggregate(
         timeline_played=Count("id", filter=Q(mode=Run.Mode.TIMELINE)),
         timeline_wins=Count("id", filter=Q(mode=Run.Mode.TIMELINE, status=Run.Status.WON)),
-        timeline_best=Max("score", filter=Q(mode=Run.Mode.TIMELINE)),
+        timeline_best=Max("score", filter=Q(mode=Run.Mode.TIMELINE, filter_tag="")),
         streak_played=Count("id", filter=Q(mode=Run.Mode.STREAK)),
     )
     plays = DailyPlay.objects.filter(user=user).exclude(status=DailyPlay.Status.PLAYING)
@@ -577,7 +704,7 @@ def home_payload(user) -> dict:
     playing = {mode: None for mode in Run.Mode.values}
     for run in runs.filter(status=Run.Status.PLAYING).order_by("created_at"):
         playing[run.mode] = {"id": str(run.pk), "score": run.score}
-    stats = runs.aggregate(best_streak=Max("score", filter=Q(mode=Run.Mode.STREAK)),
+    stats = runs.aggregate(best_streak=Max("score", filter=Q(mode=Run.Mode.STREAK, filter_tag="")),
                            timeline_wins=Count("id", filter=Q(mode=Run.Mode.TIMELINE, status=Run.Status.WON)))
     return {
         "energy": energy_payload(user),
