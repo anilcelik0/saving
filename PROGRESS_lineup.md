@@ -404,6 +404,12 @@ of 5.3/5.4.
     added build-tools 36, platform 37, CMake 3.22.1 there). The real `android/app/google-services.json` (Firebase
     `lineup-53c97`, git-ignored) is not on this PC: the compile check used a throwaway placeholder, deleted
     afterwards. Device test needs that file (Firebase console → Project settings → Android app).
+    Impact check of the SDK change: Saving's Flet pins Flutter 3.47.9 (`~/flutter/3.47.9`, PATH has no flutter) →
+    untouched; global `.flutter_settings` unchanged; Line Up's lock only gained the new packages (the project was
+    created with 3.50.1, `.metadata`); AGP 9.3.1 / Kotlin 2.4.20 / Gradle 9.5 build without warnings; merged
+    manifest: minSdk 24, target 36, new `com.android.vending.BILLING` (RevenueCat) and `USE_BIOMETRIC` /
+    `USE_FINGERPRINT` (Credential Manager; normal permissions, no Play declaration). `dart format` of SDK 3.50 uses
+    the new tall style and would rewrite ~40 untouched files: format only edited files.
 - [ ] **10.9** FLOW updated (jeton, Plus, Google sign-in).
 - [ ] **10x** (later, scope to be planned with the user) Card mechanics and new cards: how cards / categories /
   tags work and grow, new card sets (more tags with enough cards for filters, e.g. province regions, clubs).
