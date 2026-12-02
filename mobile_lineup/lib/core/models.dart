@@ -36,6 +36,8 @@ class AppUser {
     required this.accountStatus,
     required this.deleteAfter,
     required this.pendingLegal,
+    this.hasPassword = true,
+    this.googleEmail = '',
   });
 
   factory AppUser.fromJson(Map<String, dynamic> json) => AppUser(
@@ -49,6 +51,8 @@ class AppUser {
           for (final doc in (json['pending_legal'] as List? ?? const []))
             LegalDocument.fromJson(doc as Map<String, dynamic>),
         ],
+        hasPassword: json['has_password'] as bool? ?? true,
+        googleEmail: json['google_email'] as String? ?? '',
       );
 
   final String id;
@@ -64,6 +68,12 @@ class AppUser {
 
   /// Current legal texts not accepted yet (new versions): asked before continuing.
   final List<LegalDocument> pendingLegal;
+
+  /// False for a Google-only account: freeze / delete are confirmed through Google instead of a password.
+  final bool hasPassword;
+
+  /// Linked Google account ('' = none).
+  final String googleEmail;
 
   bool get isActive => accountStatus == 'active';
 }

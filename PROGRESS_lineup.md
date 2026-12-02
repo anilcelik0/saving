@@ -357,11 +357,23 @@ of 5.3/5.4.
   `google_not_configured` (apps without a client id: Saving unchanged), `google_other_linked`; 401 `google_invalid`
   / `google_email_unverified`. Freeze / delete of an account without a password confirm with a fresh `id_token`.
   Admin: linked accounts inline on the user. Check 25/25 in a throwaway test DB (Google verification mocked).
-- [ ] **10.8** Mobile (L, split): Google sign-in with `google_sign_in` (Credential Manager): at launch a returning
-  user is signed in by itself, a new one sees "continue as ..." (after the consent screen; dismissed → guest; Google
-  rate-limits repeated prompts, so later offers sit in the profile and before buying); "link before buying" gate,
-  jeton counter, store screen (packs + Plus, `purchases_flutter`), joker button, filter picker with lock / unlock;
-  plus 8.5: profile, challenges, login, archive in the Gündüz theme.
+- [ ] **10.8** Mobile (L), split below. Device testing waits until after 10.8e (by request 2026-12-02: code first,
+  mobile debugging after the 8.5 screens).
+  - [x] **10.8a** Google sign-in (`google_sign_in` 7, Credential Manager; `session/google_auth.dart`; build with
+    `--dart-define=GOOGLE_SERVER_CLIENT_ID=<web client id>`, without it no Google buttons). Launch on a fresh device:
+    Google first (a returning user signs in by itself, a new one sees "continue as ..."); a new Google account goes
+    to the consent screen and is created on accept (expired token → guest); dismissed → consent → guest. Consent
+    screen: "Google ile devam et" / "Misafir olarak devam et"; login screen: Google button (from a guest profile it
+    claims the guest); profile: guest "Google ile kaydet", registered "Google hesabını bağla" / linked email;
+    freeze / delete of a Google-only account confirmed by picking Google again; logout signs Google out (no auto
+    sign-in next launch). `session/link_gate.dart`: `ensureAccount` (before buying: Google / email, else no buy).
+    Backend [shared]: `UserSerializer` + `has_password`, `google_email` (additive, Saving unchanged).
+  - [ ] **10.8b** Jeton counter (home), store screen (packs + Plus via `purchases_flutter`, behind `ensureAccount`)
+    instead of the Pro screen; mobile switches `pro` → `plus` keys; jeton history.
+  - [ ] **10.8c** Joker button (timeline / streak), continue with jeton / ad / Plus, energy refill with jeton.
+  - [ ] **10.8d** Filter picker on run start (topics + tags, lock / unlock with jeton), archive unlock with jeton.
+  - [ ] **10.8e** 8.5: profile, challenges, login, archive in the Gündüz theme; then the legacy `pro` alias / key is
+    removed from the backend.
 - [ ] **10.9** FLOW updated (jeton, Plus, Google sign-in).
 - [ ] **10x** (later, scope to be planned with the user) Card mechanics and new cards: how cards / categories /
   tags work and grow, new card sets (more tags with enough cards for filters, e.g. province regions, clubs).

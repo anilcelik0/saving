@@ -15,6 +15,11 @@ String get apiBaseUrl {
   return kReleaseMode ? _productionUrl : _emulatorUrl;
 }
 
+/// Google sign-in: the Web OAuth client id of the server (the audience it checks, `GOOGLE_OAUTH_CLIENT_IDS`).
+/// flutter run / build --dart-define=GOOGLE_SERVER_CLIENT_ID=<id>.apps.googleusercontent.com (9.1). Empty = no
+/// Google buttons and no automatic sign-in (guest + email only).
+const String googleServerClientId = String.fromEnvironment('GOOGLE_SERVER_CLIENT_ID');
+
 /// Rewarded ad unit: Google's public test unit in debug/profile (always fills, never pays); release builds need
 /// the real unit: flutter build appbundle --dart-define=ADMOB_REWARDED_UNIT=ca-app-pub-.../... (Phase 9).
 const String _rewardedUnitOverride = String.fromEnvironment('ADMOB_REWARDED_UNIT');

@@ -75,6 +75,21 @@ class AuthService {
     return user;
   }
 
+  /// Sign in with a Google ID token. Signed in (a guest too), the Google account is added to this account (a guest
+  /// becomes a regular account, same data); otherwise log in / link by email / create (409 `consent_required`
+  /// until [accepted] is sent). Returns the user and the server's outcome (login / linked / claimed / created).
+  Future<(AppUser, String)> google(String idToken, {List<String>? accepted}) async {
+    final data = await _api.post(
+      'auth/google/',
+      data: {'app': appSlug, 'id_token': idToken, 'accepted_documents': ?accepted},
+      auth: _tokens.access != null,
+    );
+    await _tokens.saveTokens(access: data['access'], refresh: data['refresh']);
+    final user = AppUser.fromJson(data['user']);
+    await _tokens.saveAccount(user.email);
+    return (user, data['outcome'] as String);
+  }
+
   /// Signs this device out (the refresh token is blacklisted); the login name is kept for the form.
   Future<void> logout() async {
     final refresh = _tokens.refresh;
@@ -91,14 +106,15 @@ class AuthService {
   Future<AppUser> reactivate() async => AppUser.fromJson(await _api.post('auth/account/reactivate/'));
 
   /// Freeze (data kept, log in again to reopen). Every device is signed out.
-  Future<void> deactivate(String password) async {
-    await _api.post('auth/account/deactivate/', data: {'password': password});
+  /// [confirm]: `{'password': ...}`, or `{'id_token': ...}` for an account without a password.
+  Future<void> deactivate(Map<String, String> confirm) async {
+    await _api.post('auth/account/deactivate/', data: confirm);
     await _tokens.clearTokens();
   }
 
   /// Deletion after the grace period. Everything on this device is forgotten (a new guest starts).
-  Future<void> requestDeletion(String password) async {
-    await _api.post('auth/account/delete/', data: {'password': password});
+  Future<void> requestDeletion(Map<String, String> confirm) async {
+    await _api.post('auth/account/delete/', data: confirm);
     await _tokens.clearAll();
   }
 

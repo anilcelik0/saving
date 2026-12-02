@@ -3,9 +3,10 @@ import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../../core/api_client.dart';
+import 'google_auth.dart';
 import 'session_controller.dart';
 
-/// Email / username + password. Reached from the consent screen (new device), when a registered account has no
+/// Google or email / username + password. Reached from the consent screen (new device), when a registered account has no
 /// session (logged out, frozen, expired), and from the profile of a guest ([fromGuest]).
 class LoginScreen extends ConsumerStatefulWidget {
   const LoginScreen({super.key, this.fromGuest = false});
@@ -57,6 +58,23 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
     }
   }
 
+  /// New Google account → back to the consent screen (outcome `consent`); otherwise signed in.
+  Future<void> _google() async {
+    setState(() {
+      _busy = true;
+      _error = null;
+    });
+    try {
+      final outcome = await ref.read(sessionProvider.notifier).signInWithGoogle();
+      if (!mounted || outcome == null) return;
+      context.go(outcome == 'consent' ? '/consent' : '/home');
+    } on ApiException catch (e) {
+      if (mounted) setState(() => _error = e.message);
+    } finally {
+      if (mounted) setState(() => _busy = false);
+    }
+  }
+
   Future<void> _startAsGuest() async {
     final ok = await showDialog<bool>(
       context: context,
@@ -85,9 +103,28 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
           Text(needsLogin
               ? 'Devam etmek için hesabına giriş yap.'
               : 'Kayıtlı hesabınla giriş yaparsan ilerlemen bu cihaza gelir.'),
+          if (ref.read(googleAuthProvider).configured) ...[
+            const SizedBox(height: 16),
+            FilledButton.icon(
+              onPressed: _busy ? null : _google,
+              icon: const Icon(Icons.account_circle),
+              label: const Text('Google ile giriş yap'),
+            ),
+            if (widget.fromGuest) ...[
+              const SizedBox(height: 4),
+              Text('Bu Google hesabıyla daha önce oynamadıysan misafir ilerlemen bu hesaba kaydedilir.',
+                  style: Theme.of(context).textTheme.bodySmall),
+            ],
+            const SizedBox(height: 16),
+            const Row(children: [
+              Expanded(child: Divider()),
+              Padding(padding: EdgeInsets.symmetric(horizontal: 8), child: Text('ya da')),
+              Expanded(child: Divider()),
+            ]),
+          ],
           if (widget.fromGuest) ...[
             const SizedBox(height: 8),
-            Text('Dikkat: bu cihazdaki misafir ilerlemen giriş yaptığın hesaba taşınmaz.',
+            Text('Dikkat: e-posta ve şifreyle girersen bu cihazdaki misafir ilerlemen o hesaba taşınmaz.',
                 style: TextStyle(color: Theme.of(context).colorScheme.error)),
           ],
           const SizedBox(height: 16),

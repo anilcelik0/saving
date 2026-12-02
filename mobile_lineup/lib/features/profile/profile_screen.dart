@@ -8,7 +8,9 @@ import '../../core/providers.dart';
 import '../billing/reward_ads.dart';
 import '../home/home_data.dart';
 import '../notifications/local_notices.dart';
+import '../session/google_auth.dart';
 import '../session/legal_dialog.dart';
+import '../session/link_gate.dart';
 import '../session/session_controller.dart';
 import 'profile_data.dart';
 
@@ -24,6 +26,7 @@ class ProfileScreen extends ConsumerWidget {
     final stats = ref.watch(profileProvider);
     final docs = ref.watch(legalDocumentsProvider);
     final theme = Theme.of(context);
+    final google = ref.read(googleAuthProvider).configured;
     return Scaffold(
       appBar: AppBar(title: const Text('Profil')),
       body: RefreshIndicator(
@@ -44,13 +47,24 @@ class ProfileScreen extends ConsumerWidget {
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.stretch,
                     children: [
-                      const Text('Uygulamayı silersen ya da telefon değiştirirsen ilerlemen kaybolur. E-posta ve şifre '
-                          'belirleyerek hesabını kaydet; başka cihazda da giriş yapabilirsin.'),
+                      const Text('Uygulamayı silersen ya da telefon değiştirirsen ilerlemen kaybolur. Hesabını kaydet; '
+                          'başka cihazda da giriş yapabilirsin.'),
                       const SizedBox(height: 8),
-                      FilledButton(
-                        onPressed: () => context.push('/home/profile/claim'),
-                        child: const Text('Hesabını kaydet'),
-                      ),
+                      if (google) ...[
+                        FilledButton.icon(
+                          onPressed: () => linkGoogle(context, ref),
+                          icon: const Icon(Icons.account_circle),
+                          label: const Text('Google ile kaydet'),
+                        ),
+                        OutlinedButton(
+                          onPressed: () => context.push('/home/profile/claim'),
+                          child: const Text('E-posta ve şifreyle kaydet'),
+                        ),
+                      ] else
+                        FilledButton(
+                          onPressed: () => context.push('/home/profile/claim'),
+                          child: const Text('Hesabını kaydet'),
+                        ),
                       TextButton(
                         onPressed: () => context.push('/home/login'),
                         child: const Text('Kayıtlı hesabınla giriş yap'),
@@ -102,6 +116,21 @@ class ProfileScreen extends ConsumerWidget {
             ),
             const SizedBox(height: 16),
             Text('Hesap', style: theme.textTheme.titleMedium),
+            if (!user.isGuest && user.googleEmail.isNotEmpty)
+              ListTile(
+                contentPadding: EdgeInsets.zero,
+                leading: const Icon(Icons.account_circle),
+                title: const Text('Google hesabı bağlı'),
+                subtitle: Text(user.googleEmail),
+              )
+            else if (!user.isGuest && google)
+              ListTile(
+                contentPadding: EdgeInsets.zero,
+                leading: const Icon(Icons.account_circle),
+                title: const Text('Google hesabını bağla'),
+                subtitle: const Text('Şifresiz, tek dokunuşla giriş'),
+                onTap: () => linkGoogle(context, ref),
+              ),
             if (!user.isGuest) ...[
               ListTile(
                 contentPadding: EdgeInsets.zero,
@@ -140,7 +169,8 @@ class ProfileScreen extends ConsumerWidget {
     }
   }
 
-  /// Freeze or delete, confirmed with the password (a guest's stored password is sent for it).
+  /// Freeze or delete, confirmed with the password (a guest's stored password is sent for it); an account without a
+  /// password confirms by picking its Google account again.
   Future<void> _accountAction(BuildContext context, WidgetRef ref, AppUser user, {required bool delete}) async {
     final password = await showDialog<String>(
       context: context,
@@ -149,7 +179,15 @@ class ProfileScreen extends ConsumerWidget {
     if (password == null) return;
     final controller = ref.read(sessionProvider.notifier);
     try {
-      delete ? await controller.requestDeletion(password) : await controller.deactivate(password);
+      final Map<String, String> confirm;
+      if (user.isGuest || user.hasPassword) {
+        confirm = {'password': password};
+      } else {
+        final token = await ref.read(googleAuthProvider).pickToken();
+        if (token == null) return;
+        confirm = {'id_token': token};
+      }
+      delete ? await controller.requestDeletion(confirm) : await controller.deactivate(confirm);
     } on ApiException catch (e) {
       if (context.mounted) ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(e.message)));
     }
@@ -241,6 +279,7 @@ class _ConfirmDialogState extends ConsumerState<_ConfirmDialog> {
   @override
   Widget build(BuildContext context) {
     final guest = widget.user.isGuest;
+    final askPassword = !guest && widget.user.hasPassword;
     final text = widget.delete
         ? (guest
             ? 'Misafir hesabın ve tüm ilerlemen silinecek; bu cihaz yeni bir misafir hesabıyla başlayacak.'
@@ -253,7 +292,11 @@ class _ConfirmDialogState extends ConsumerState<_ConfirmDialog> {
         mainAxisSize: MainAxisSize.min,
         children: [
           Text(text),
-          if (!guest) ...[
+          if (!guest && !askPassword) ...[
+            const SizedBox(height: 12),
+            const Text('Onaylamak için Google hesabını seçmen istenecek.'),
+          ],
+          if (askPassword) ...[
             const SizedBox(height: 12),
             TextField(
               controller: _password,
@@ -269,7 +312,7 @@ class _ConfirmDialogState extends ConsumerState<_ConfirmDialog> {
           style: widget.delete ? FilledButton.styleFrom(backgroundColor: Theme.of(context).colorScheme.error) : null,
           onPressed: () => Navigator.pop(
             context,
-            guest ? ref.read(authServiceProvider).guestPassword ?? '' : _password.text,
+            askPassword ? _password.text : ref.read(authServiceProvider).guestPassword ?? '',
           ),
           child: Text(widget.delete ? 'Sil' : 'Dondur'),
         ),
