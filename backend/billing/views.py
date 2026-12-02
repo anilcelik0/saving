@@ -79,6 +79,35 @@ class RevenueCatWebhookView(APIView):
         return Response({"ok": True, "result": result})
 
 
+class CoinsView(APIView):
+    """GET: balance + the app's prices and earnings, e.g. {"balance": 7, "prices": {"lineup.joker": 1}, ...}."""
+
+    def get(self, request):
+        return Response(services.coins_payload(request.user))
+
+
+class SpendSerializer(serializers.Serializer):
+    key = serializers.CharField(max_length=50)
+    ref = serializers.CharField(max_length=64, required=False, allow_blank=True, default="")
+
+
+class CoinSpendView(APIView):
+    """POST {key, ref}: buy a registered use (409 not_enough_coins / unknown_coin_use / the use's own codes)."""
+
+    def post(self, request):
+        data = SpendSerializer(data=request.data)
+        data.is_valid(raise_exception=True)
+        entry, result = services.spend(request.user, data.validated_data["key"], data.validated_data["ref"])
+        return Response({"balance": entry.balance_after, "spent": -entry.amount, "result": result})
+
+
+class CoinHistoryView(APIView):
+    """GET: the last 50 coin changes, newest first."""
+
+    def get(self, request):
+        return Response(services.coin_history(request.user))
+
+
 class EntitlementView(APIView):
     """GET: the user's active entitlements, e.g. {"pro": {"active": true, "expires_at": ...}}."""
 
@@ -115,3 +144,16 @@ class DevEntitlementView(_DevView):
         expires = timezone.now() + timedelta(days=days) if days > 0 else timezone.now()
         ent = services.set_entitlement(request.user, key, expires, Entitlement.Source.DEV)
         return Response({key: {"active": ent.is_active, "expires_at": ent.expires_at, "source": ent.source}})
+
+
+class DevCoinsView(_DevView):
+    """POST {amount}: add (or take, negative) coins without a store."""
+
+    def post(self, request):
+        try:
+            amount = int(request.data.get("amount") or 0)
+        except (TypeError, ValueError):
+            amount = 0
+        if amount:
+            services.credit(request.user, amount, "dev")
+        return Response(services.coins_payload(request.user))

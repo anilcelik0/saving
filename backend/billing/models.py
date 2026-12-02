@@ -1,6 +1,6 @@
 """
-Rewards for watched ads (granted only after AdMob server-side verification) and store entitlements (e.g. "pro",
-kept up to date by RevenueCat webhooks). Shared by every client app; what a reward does is registered by the client
+Rewards for watched ads (granted only after AdMob server-side verification), store entitlements (e.g. "pro",
+kept up to date by RevenueCat webhooks) and coins (user-facing "jeton": ledger + cached balance). Shared by every client app; what a reward does is registered by the client
 app (billing.registry), so this app never imports client apps.
 """
 
@@ -95,3 +95,59 @@ class StoreEvent(BaseModel):
 
     def __str__(self):
         return f"{self.provider} {self.event_type} · {self.result}"
+
+
+class CoinWallet(models.Model):
+    """Cached coin balance; its row is the lock every coin change takes (services.credit / spend)."""
+
+    user = models.OneToOneField(settings.AUTH_USER_MODEL, on_delete=models.CASCADE, primary_key=True,
+                                related_name="coin_wallet")
+    balance = models.IntegerField("bakiye", default=0, help_text="Sum of the entries; negative only after a refund")
+    updated_at = models.DateTimeField(auto_now=True)
+
+    class Meta:
+        verbose_name = "jeton cüzdanı"
+        verbose_name_plural = "jeton cüzdanları"
+
+    def __str__(self):
+        return f"{self.user} · {self.balance}"
+
+
+class CoinEntry(BaseModel):
+    """One coin change (+ earned / bought, - spent / refunded). Never edited; the balance is their sum."""
+
+    user = models.ForeignKey(settings.AUTH_USER_MODEL, on_delete=models.CASCADE, related_name="coin_entries")
+    amount = models.IntegerField("miktar")
+    balance_after = models.IntegerField("sonraki bakiye")
+    reason = models.CharField("neden", max_length=50,
+                              help_text='Registered key ("lineup.joker"), or purchase / refund / admin / dev')
+    ref = models.CharField(max_length=64, blank=True, help_text="Object it is for (run id, product id, ...)")
+    idem_key = models.CharField(max_length=150, null=True, blank=True, unique=True,
+                                help_text="Applies once (ad transaction, store transaction, daily puzzle ...)")
+    note = models.CharField("not", max_length=200, blank=True)
+
+    class Meta:
+        ordering = ["-created_at"]
+        verbose_name = "jeton hareketi"
+        verbose_name_plural = "jeton hareketleri"
+        indexes = [models.Index(fields=["user", "created_at"], name="billing_coin_user_created")]
+
+    def __str__(self):
+        return f"{self.amount:+d} · {self.reason} · {self.user}"
+
+
+class CoinRate(models.Model):
+    """Admin override of a registered price / earning (key "<app>.<name>"); missing rows use the app's default."""
+
+    key = models.CharField("anahtar", max_length=50, unique=True)
+    amount = models.PositiveIntegerField("jeton")
+    label = models.CharField("açıklama", max_length=100, blank=True)
+    updated_at = models.DateTimeField(auto_now=True)
+
+    class Meta:
+        ordering = ["key"]
+        verbose_name = "jeton fiyatı"
+        verbose_name_plural = "jeton fiyatları"
+
+    def __str__(self):
+        return f"{self.key} = {self.amount}"

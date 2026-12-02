@@ -1,6 +1,7 @@
 from django.contrib import admin
 
-from .models import Entitlement, RewardIntent, StoreEvent
+from . import services
+from .models import CoinEntry, CoinRate, CoinWallet, Entitlement, RewardIntent, StoreEvent
 
 
 @admin.register(RewardIntent)
@@ -40,4 +41,59 @@ class StoreEventAdmin(admin.ModelAdmin):
     readonly_fields = ["provider", "event_id", "event_type", "app_slug", "user", "result", "payload", "created_at"]
 
     def has_add_permission(self, request):
+        return False
+
+
+@admin.register(CoinRate)
+class CoinRateAdmin(admin.ModelAdmin):
+    """Prices / earnings in jeton. Rows are created from the apps' registered defaults on migrate."""
+
+    list_display = ["key", "label", "amount", "updated_at"]
+    list_editable = ["amount"]
+    search_fields = ["key", "label"]
+    readonly_fields = ["key", "updated_at"]
+
+    def has_add_permission(self, request):
+        return False
+
+
+@admin.register(CoinWallet)
+class CoinWalletAdmin(admin.ModelAdmin):
+    list_display = ["user", "balance", "updated_at"]
+    search_fields = ["user__username", "user__email"]
+    list_select_related = ["user"]
+    readonly_fields = ["user", "balance", "updated_at"]
+
+    def has_add_permission(self, request):
+        return False
+
+    def has_delete_permission(self, request, obj=None):
+        return False
+
+
+@admin.register(CoinEntry)
+class CoinEntryAdmin(admin.ModelAdmin):
+    """Read-only ledger; "add" gives (or with a negative amount takes) jeton through the service (reason admin)."""
+
+    list_display = ["created_at", "user", "amount", "balance_after", "reason", "ref", "note"]
+    list_filter = ["reason"]
+    search_fields = ["user__username", "user__email", "ref", "idem_key"]
+    list_select_related = ["user"]
+    autocomplete_fields = ["user"]
+
+    def get_fields(self, request, obj=None):
+        if obj is None:
+            return ["user", "amount", "note"]
+        return ["user", "amount", "balance_after", "reason", "ref", "idem_key", "note", "created_at"]
+
+    def get_readonly_fields(self, request, obj=None):
+        return [] if obj is None else self.get_fields(request, obj)
+
+    def save_model(self, request, obj, form, change):
+        if change:
+            return
+        entry = services.credit(obj.user, obj.amount, "admin", note=obj.note or f"admin: {request.user}")
+        obj.pk, obj.balance_after, obj.reason, obj.created_at = entry.pk, entry.balance_after, entry.reason, entry.created_at
+
+    def has_delete_permission(self, request, obj=None):
         return False

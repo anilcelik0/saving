@@ -1,5 +1,5 @@
 """
-Reward intents (ask → watch the ad → AdMob SSV grants), entitlements and RevenueCat webhook events.
+Reward intents (ask → watch the ad → AdMob SSV grants), entitlements, coins ("jeton") and RevenueCat webhook events.
 A reward is never granted on the client's word: only the signed SSV callback (or, in development, the DEBUG-only
 dev grant) calls grant().
 """
@@ -15,7 +15,7 @@ from django.utils import timezone
 from rest_framework.exceptions import APIException
 
 from . import registry
-from .models import Entitlement, RewardIntent, StoreEvent
+from .models import CoinEntry, CoinRate, CoinWallet, Entitlement, RewardIntent, StoreEvent
 
 logger = logging.getLogger(__name__)
 INTENT_TTL = timedelta(minutes=30)  # an ad is shown right after asking; older pending intents can't be granted
@@ -57,7 +57,7 @@ def create_intent(user, kind: str, ref: str = "") -> RewardIntent:
         raise BillingConflict("Bugünlük reklam hakkın bitti. Yarın yine izleyebilirsin.", code="daily_ad_cap")
     try:
         reward.check(user, ref)
-    except registry.RewardRefused as e:
+    except registry.Refused as e:
         raise BillingConflict(e.message, code=e.code) from None
     return RewardIntent.objects.create(user=user, kind=kind, ref=ref)
 
@@ -97,7 +97,7 @@ def _grant(intent_id, transaction_id: str, user_id: str | None, ad_unit: str = "
     try:
         reward.check(intent.user, intent.ref)
         reward.grant(intent.user, intent.ref)
-    except registry.RewardRefused as e:
+    except registry.Refused as e:
         return _reject(intent, e.message)
     intent.status, intent.granted_at = RewardIntent.Status.GRANTED, timezone.now()
     intent.save()
@@ -141,6 +141,116 @@ def set_entitlement(user, key: str, expires_at, source: str, product_id: str = "
     ent.last_event_at = event_at or ent.last_event_at
     ent.save()
     return ent
+
+
+# ---------------------------------------------------------------- coins ("jeton")
+def _app_slug(user) -> str:
+    return user.app.slug if user.app_id else ""
+
+
+def coin_rates(app_slug: str) -> dict[str, int]:
+    """Every registered price / earning of an app: the admin's CoinRate row, else the registered default."""
+    overrides = dict(CoinRate.objects.filter(key__startswith=f"{app_slug}.").values_list("key", "amount"))
+    return {u.key: overrides.get(u.key, u.default) for u in registry.coin_uses() if u.key.startswith(f"{app_slug}.")}
+
+
+def coin_rate(key: str) -> int:
+    use = registry.coin_use(key)
+    if use is None:
+        raise BillingConflict("Bu işlem bu uygulamada yok.", code="unknown_coin_use")
+    row = CoinRate.objects.filter(key=key).values_list("amount", flat=True).first()
+    return use.default if row is None else row
+
+
+def coin_balance(user) -> int:
+    return CoinWallet.objects.filter(user=user).values_list("balance", flat=True).first() or 0
+
+
+def _locked_wallet(user) -> CoinWallet:
+    CoinWallet.objects.bulk_create([CoinWallet(user=user)], ignore_conflicts=True)  # no race on the first create
+    return CoinWallet.objects.select_for_update().get(user=user)
+
+
+@transaction.atomic
+def credit(user, amount: int, reason: str, ref: str = "", idem_key: str | None = None, note: str = "") -> CoinEntry:
+    """
+    Add coins (a negative amount takes them, e.g. a refund; the balance may go below zero, which blocks spending).
+    With idem_key the change applies once: a repeat returns the first entry.
+    """
+    wallet = _locked_wallet(user)  # the lock also serializes repeats of the same idem_key
+    if idem_key:
+        done = CoinEntry.objects.filter(idem_key=idem_key).first()
+        if done:
+            return done
+    wallet.balance += amount
+    wallet.save(update_fields=["balance", "updated_at"])
+    return CoinEntry.objects.create(user=user, amount=amount, balance_after=wallet.balance, reason=reason,
+                                    ref=str(ref)[:64], idem_key=idem_key or None, note=note[:200])
+
+
+def _coin_use_for(user, key: str, spend: bool) -> registry.CoinUse:
+    use = registry.coin_use(key)
+    if use is None or use.is_spend != spend or key.split(".", 1)[0] != _app_slug(user):
+        raise BillingConflict("Bu işlem bu uygulamada yok.", code="unknown_coin_use")
+    return use
+
+
+def earn(user, key: str, ref: str = "", idem_key: str | None = None) -> CoinEntry | None:
+    """A registered earning (amount from coin_rate); None when its amount is set to 0."""
+    _coin_use_for(user, key, spend=False)
+    amount = coin_rate(key)
+    return credit(user, amount, key, ref, idem_key) if amount > 0 else None
+
+
+@transaction.atomic
+def spend(user, key: str, ref: str = "") -> tuple[CoinEntry, dict | None]:
+    """
+    Buy a registered use: lock the wallet, check, take the price, apply; all or nothing. The lock serializes a
+    user's spends, so a double tap can't pass the check twice. Returns the entry and apply()'s result.
+    """
+    use = _coin_use_for(user, key, spend=True)
+    wallet = _locked_wallet(user)
+    try:
+        use.check(user, ref)
+    except registry.Refused as e:
+        raise BillingConflict(e.message, code=e.code) from None
+    price = coin_rate(key)
+    if wallet.balance < price:
+        raise BillingConflict("Yeterli jetonun yok.", code="not_enough_coins")
+    wallet.balance -= price
+    wallet.save(update_fields=["balance", "updated_at"])
+    entry = CoinEntry.objects.create(user=user, amount=-price, balance_after=wallet.balance, reason=key,
+                                     ref=str(ref)[:64])
+    try:
+        result = use.apply(user, ref)
+    except registry.Refused as e:
+        raise BillingConflict(e.message, code=e.code) from None  # leaving the atomic block rolls the price back
+    return entry, result
+
+
+def coins_payload(user) -> dict:
+    """Balance and the app's prices / earnings (the client shows these, never its own numbers)."""
+    rates = coin_rates(_app_slug(user))
+    spends = {u.key for u in registry.coin_uses() if u.is_spend}
+    return {
+        "balance": coin_balance(user),
+        "prices": {k: v for k, v in rates.items() if k in spends},
+        "earnings": {k: v for k, v in rates.items() if k not in spends},
+    }
+
+
+def coin_history(user, limit: int = 50) -> list[dict]:
+    labels = {u.key: u.label for u in registry.coin_uses()}
+    labels.update({"purchase": "Satın alma", "refund": "İade", "admin": "Yönetici", "dev": "Geliştirme"})
+    return [{"amount": e.amount, "balance_after": e.balance_after, "reason": e.reason,
+             "label": labels.get(e.reason, e.reason), "created_at": e.created_at}
+            for e in CoinEntry.objects.filter(user=user)[:limit]]
+
+
+def sync_coin_rates(**kwargs) -> None:
+    """post_migrate: a CoinRate row for every registered key (default amount), so the admin can edit it."""
+    for use in registry.coin_uses():
+        CoinRate.objects.get_or_create(key=use.key, defaults={"amount": use.default, "label": use.label})
 
 
 # ---------------------------------------------------------------- RevenueCat
