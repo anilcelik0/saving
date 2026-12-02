@@ -176,3 +176,30 @@ class LegalAcceptance(models.Model):
 
     def __str__(self):
         return f"{self.user} accepted {self.document}"
+
+
+class ExternalIdentity(TimeStampedModel):
+    """
+    A sign-in provider account linked to a user (e.g. Google `sub`). Scoped to the app like the user, so the same
+    Google account may hold one account per client app.
+    """
+
+    class Provider(models.TextChoices):
+        GOOGLE = "google", "Google"
+
+    user = models.ForeignKey(User, on_delete=models.CASCADE, related_name="identities")
+    app = models.ForeignKey(ClientApp, on_delete=models.CASCADE, related_name="+")
+    provider = models.CharField(max_length=20, choices=Provider.choices)
+    subject = models.CharField(max_length=255, help_text="Provider's stable account id (Google: sub)")
+    email = models.EmailField(max_length=254, blank=True, help_text="As the provider gave it at link time")
+
+    class Meta:
+        verbose_name = "bağlı hesap"
+        verbose_name_plural = "bağlı hesaplar"
+        constraints = [
+            models.UniqueConstraint(fields=["app", "provider", "subject"], name="uniq_identity_per_app"),
+            models.UniqueConstraint(fields=["user", "provider"], name="uniq_identity_provider_per_user"),
+        ]
+
+    def __str__(self):
+        return f"{self.provider}:{self.email or self.subject} → {self.user}"

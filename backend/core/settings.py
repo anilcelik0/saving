@@ -89,6 +89,9 @@ ANDROID_APP_LINKS = {
 BILLING_ADMOB_KEYS_URL = env.str("BILLING_ADMOB_KEYS_URL",
                                  default="https://www.gstatic.com/admob/reward/verifier-keys.json")
 BILLING_REVENUECAT_WEBHOOK_SECRETS = env.dict("BILLING_REVENUECAT_WEBHOOK_SECRETS", default={})
+# Sign in with Google: app slug -> OAuth Web client id (the ID token's audience),
+# e.g. lineup=123-abc.apps.googleusercontent.com
+GOOGLE_OAUTH_CLIENT_IDS = env.dict("GOOGLE_OAUTH_CLIENT_IDS", default={})
 BILLING_REVENUECAT_ENTITLEMENTS = env.list("BILLING_REVENUECAT_ENTITLEMENTS", default=["plus"])
 BILLING_DEV_TOOLS = DEBUG and env.bool("BILLING_DEV_TOOLS", default=True)
 

@@ -3,7 +3,7 @@ from django.contrib.auth.admin import UserAdmin as BaseUserAdmin
 from django.utils import timezone
 
 from . import lifecycle
-from .models import ClientApp, LegalAcceptance, LegalDocument, User
+from .models import ExternalIdentity, ClientApp, LegalAcceptance, LegalDocument, User
 
 
 @admin.register(ClientApp)
@@ -11,6 +11,20 @@ class ClientAppAdmin(admin.ModelAdmin):
     list_display = ["slug", "name", "is_active", "allow_guests", "created_at"]
     list_filter = ["is_active", "allow_guests"]
     search_fields = ["slug", "name"]
+
+
+class ExternalIdentityInline(admin.TabularInline):
+    """Linked sign-in accounts (Google); read-only, removed with the user."""
+
+    model = ExternalIdentity
+    fk_name = "user"
+    extra = 0
+    fields = ["provider", "email", "subject", "created_at"]
+    readonly_fields = fields
+    can_delete = False
+
+    def has_add_permission(self, request, obj=None):
+        return False
 
 
 @admin.register(User)
@@ -21,6 +35,7 @@ class UserAdmin(BaseUserAdmin):
     search_fields = ["username", "email", "first_name", "last_name"]
     ordering = ["-date_joined"]
     list_select_related = ["app"]
+    inlines = [ExternalIdentityInline]
 
     fieldsets = [
         (None, {"fields": ["app", "username", "email", "is_guest", "password"]}),

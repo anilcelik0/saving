@@ -13,11 +13,12 @@ from rest_framework.views import APIView
 from rest_framework_simplejwt.exceptions import TokenError
 from rest_framework_simplejwt.tokens import RefreshToken
 
-from . import legal, lifecycle
+from . import google, legal, lifecycle
 from .authentication import issue_tokens
 from .models import ClientApp, LegalAcceptance
 from .serializers import (
-    ConsentSerializer, GuestClaimSerializer, GuestRegisterSerializer, LegalDocumentDetailSerializer, LegalDocumentSerializer, LoginSerializer, LogoutSerializer,
+    ConsentSerializer, GoogleSignInSerializer, GuestClaimSerializer, GuestRegisterSerializer,
+    LegalDocumentDetailSerializer, LegalDocumentSerializer, LoginSerializer, LogoutSerializer,
     PasswordConfirmSerializer, RegisterSerializer, UserSerializer,
 )
 
@@ -89,6 +90,32 @@ class GuestClaimView(APIView):
         return Response({"user": UserSerializer(user, context={"request": request}).data, **issue_tokens(user)})
 
 
+class GoogleSignInView(APIView):
+    """
+    POST {app, id_token, accepted_documents?}: sign in with Google. With a bearer token of the same app the Google
+    account is added to that account (a guest becomes a regular account, same data). Without one: log in, or link
+    to the account with this verified email, or create one (409 consent_required until the documents are sent).
+    Response: user + tokens + outcome (login / linked / claimed / created).
+    """
+
+    permission_classes = [AllowAny]
+    throttle_classes = [ScopedRateThrottle]
+    throttle_scope = "auth"
+
+    def get_authenticate_header(self, request):
+        return 'Bearer realm="api"'
+
+    def post(self, request):
+        serializer = GoogleSignInSerializer(data=request.data, context={"request": request})
+        serializer.is_valid(raise_exception=True)
+        app = serializer.validated_data["app"]
+        claims = google.verify(app, serializer.validated_data["id_token"])
+        current = request.user if request.user.is_authenticated else None
+        user, outcome = google.sign_in(app, claims, current, serializer.validated_data["accepted_documents"], request)
+        return Response({"user": UserSerializer(user, context={"request": request}).data, "outcome": outcome,
+                         **issue_tokens(user)})
+
+
 class LoginView(PublicAuthView):
     def post(self, request):
         serializer = LoginSerializer(data=request.data, context={"request": request})
@@ -119,7 +146,9 @@ class MeView(generics.RetrieveUpdateAPIView):
 
 # ---------------------------------------------------------------- account lifecycle
 class _AccountActionView(APIView):
-    """POST {"password"}: confirm with the password, change the status, sign out every device."""
+    """
+    POST {"password"} (or {"id_token"} for a Google-only account): confirm, change the status, sign out everywhere.
+    """
 
     throttle_classes = [ScopedRateThrottle]
     throttle_scope = "auth"

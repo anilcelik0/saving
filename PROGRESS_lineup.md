@@ -155,7 +155,7 @@ Goal: `lineup` exists as a client, a guest can log in from a Flutter app on a re
   validators, username not `guest-...`), old sessions revoked, new token pair. Non-guest → 409 `not_guest`, so
   Saving is unaffected. Login on a new device = existing `auth/login/`.
 - [ ] **4.1b** Google sign-in (server verifies the ID token; Google id per app), link to guest — **deferred by request
-  (2026-11-22)**; email + password comes first. 2026-12-02: superseded by Play Games sign-in (10.7).
+  (2026-11-22)**; email + password comes first. 2026-12-02: done as 10.7 (Google sign-in).
 - [x] **4.2** Profile/stats (S) — `GET profile/`: Timeline played/wins/best, Streak played/best, daily played/solved/
   current + best solve streak/attempt distribution. `engine.daily.streaks` (consecutive puzzle numbers; today's open
   puzzle does not break it) + test (62 OK); home `daily.streak`. Check 22/22 with 4.1a (rolled back).
@@ -298,7 +298,8 @@ Design canvas (claude.ai artifact, private): 3 directions per game. Choices (202
 
 ## Phase 10: Jeton economy + Play Games sign-in (before Phase 9)
 Decided 2026-12-02 (see Notes): no subscription; one currency "jeton" (code: `coins`) earned (ads, play) and bought
-(packs); one-time "Plus"; Play Games silent sign-in, guest only as fallback. Replaces the Pro subscription of 5.3/5.4.
+(packs); one-time "Plus"; Google sign-in (automatic prompt at launch), guest as fallback. Replaces the Pro subscription
+of 5.3/5.4.
 - [x] **10.1** Shared `billing` coin wallet (M, [shared]): `CoinWallet` (cached balance, the row is the lock),
   `CoinEntry` ledger (±amount, balance_after, reason, ref, unique `idem_key`), `CoinRate` (admin price override; rows
   made from the registered defaults on migrate). Registry `register_spend(key, price, label, check, apply)` /
@@ -345,14 +346,23 @@ Decided 2026-12-02 (see Notes): no subscription; one currency "jeton" (code: `co
   go negative → spending blocked); other products keep the entitlement path. `billing/coins/` lists the app's packs
   on sale. Saving unchanged (no packs). Check 15/15 in a throwaway test DB. **Packs to create in admin when the Play
   products exist (9.1).**
-- [ ] **10.7** Play Games sign-in (M, [shared] `accounts`): `ExternalIdentity(app, provider, subject, user)`;
-  `auth/games/` exchanges the server auth code with the app's own OAuth client (`.env`
-  `GAMES_OAUTH_CLIENTS=lineup=<id>:<secret>`) → player id → login / create / link to the signed-in guest. Decide
-  plain player id vs Recall API here. Replaces 4.1b for Line Up; Saving's Google sign-in reuses the table later.
-- [ ] **10.8** Mobile (L, split): silent Play Games sign-in at launch (guest fallback), "link before buying" gate,
+- [x] **10.7** Google sign-in (M, [shared] `accounts`; replaces Play Games / Recall, decided 2026-12-02, and 4.1b):
+  `ExternalIdentity` (user, app, provider, subject = Google `sub`, email; unique per app + provider + subject and
+  per user + provider; migration accounts 0006), `accounts/google.py` (ID token verified with Google's public keys,
+  audience = the app's Web client id in `.env` `GOOGLE_OAUTH_CLIENT_IDS=lineup=<id>`, verified email required).
+  `POST auth/google/ {app, id_token, accepted_documents?}` → user + tokens + `outcome`: `login` (known Google
+  account), `claimed` (signed-in guest becomes this account: same row and data, username from the email, guest
+  password unusable, other sessions revoked), `linked` (added to the signed-in account, or to the account with the
+  same verified email), `created` (needs the legal documents, else 409 `consent_required`); 409
+  `google_not_configured` (apps without a client id: Saving unchanged), `google_other_linked`; 401 `google_invalid`
+  / `google_email_unverified`. Freeze / delete of an account without a password confirm with a fresh `id_token`.
+  Admin: linked accounts inline on the user. Check 25/25 in a throwaway test DB (Google verification mocked).
+- [ ] **10.8** Mobile (L, split): Google sign-in with `google_sign_in` (Credential Manager): at launch a returning
+  user is signed in by itself, a new one sees "continue as ..." (after the consent screen; dismissed → guest; Google
+  rate-limits repeated prompts, so later offers sit in the profile and before buying); "link before buying" gate,
   jeton counter, store screen (packs + Plus, `purchases_flutter`), joker button, filter picker with lock / unlock;
   plus 8.5: profile, challenges, login, archive in the Gündüz theme.
-- [ ] **10.9** FLOW updated (jeton, Plus, Play Games).
+- [ ] **10.9** FLOW updated (jeton, Plus, Google sign-in).
 - [ ] **10x** (later, scope to be planned with the user) Card mechanics and new cards: how cards / categories /
   tags work and grow, new card sets (more tags with enough cards for filters, e.g. province regions, clubs).
 
@@ -377,14 +387,15 @@ docker compose exec web python manage.py send_test_push lineup --title "Sunucuda
 - [ ] **9.1** (user) Play Console app `tr.com.appmanager.lineup`, AdMob app (replace Google's TEST app id in
   AndroidManifest) + rewarded unit with SSV callback `https://appmanager.com.tr/api/v1/billing/admob/ssv/`
   (AdMob "Verify URL" → 200), RevenueCat project + Play service credentials, entitlement `plus`, products: 3 jeton
-  packs (consumable) + Plus (one-time, no subscription), Play Games Services config + OAuth clients (Web for the
-  server, Android with the upload + app signing SHA-1) + testers, webhook `https://appmanager.com.tr/api/v1/billing/revenuecat/lineup/` with an Authorization value =
+  packs (consumable) + Plus (one-time, no subscription), Google OAuth clients (Web: its id → server
+  `.env` `GOOGLE_OAUTH_CLIENT_IDS=lineup=<id>`; Android: package + upload and app signing SHA-1) + consent screen,
+  webhook `https://appmanager.com.tr/api/v1/billing/revenuecat/lineup/` with an Authorization value =
   server `.env` `BILLING_REVENUECAT_WEBHOOK_SECRETS=lineup=<value>`.
 - [ ] **9.2** Mobile purchases: `purchases_flutter` (appUserID = our user id), offerings on the store screen, restore
   (Plus only; jeton lives in our ledger);
   release build with `--dart-define=ADMOB_REWARDED_UNIT=...` (+ the RevenueCat public key). Real SSV + webhook test
   on an internal-test build.
-- [ ] **9.3** `publish_legal_documents lineup` on the server (ads / in-app purchase / Play Games texts, 5.5).
+- [ ] **9.3** `publish_legal_documents lineup` on the server (ads / in-app purchase / Google sign-in texts, 5.5).
 - [ ] **9.4** App Links: Play Console > App signing SHA-256 → server `.env` `ANDROID_SHA256_LINEUP=...`; check
   `https://appmanager.com.tr/.well-known/assetlinks.json` and that an invite link opens the release app directly.
   Play Store link on the invite page.
@@ -402,9 +413,10 @@ docker compose exec web python manage.py send_test_push lineup --title "Sunucuda
 - Mobile = Flutter (Flet lacks official rewarded ads, IAP and FCM support). Purchases: RevenueCat.
 - 2026-12-02: Monetization changed (Phase 10): no subscription. Currency **jeton**: earned by ads (daily cap) and play,
   bought in packs (no single micro purchase). Spent on joker, continue, archive, energy refill and **permanent** filter
-  unlocks (general play stays free). **Plus** = one-time purchase of all of it. Prices tunable in admin. Sign-in: Play
-  Games silent sign-in (per-app OAuth client, no blocker for several games on one backend); guest fallback; a guest
-  links an account before buying (consumables can't be restored by the store). Records count joker / continue runs
+  unlocks (general play stays free). **Plus** = one-time purchase of all of it. Prices tunable in admin. Sign-in:
+  Google (automatic prompt at launch; chosen over Play Games / Recall for email recovery, no Play Games profile
+  needed, one shared implementation with Saving); guest fallback; a guest links an account before buying
+  (consumables can't be restored by the store). Records count joker / continue runs
   (beating a helped record takes more help).
 - Audience 13+. Package name decided at 5.0. Play developer account: handled by the user.
 - Ties: equal at the coarser date precision (or equal numbers) → either order is correct.

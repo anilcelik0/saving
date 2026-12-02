@@ -258,11 +258,38 @@ class LogoutSerializer(serializers.Serializer):
 
 
 class PasswordConfirmSerializer(serializers.Serializer):
-    """Re-enter the password before freezing or deleting the account."""
+    """
+    Re-enter the password before freezing or deleting the account. An account without a password (Google sign-in)
+    confirms with a fresh Google ID token instead.
+    """
 
-    password = serializers.CharField(write_only=True, trim_whitespace=False)
+    password = serializers.CharField(write_only=True, trim_whitespace=False, required=False, allow_blank=True)
+    id_token = serializers.CharField(write_only=True, required=False, allow_blank=True)
 
-    def validate_password(self, value):
-        if not self.context["request"].user.check_password(value):
-            raise serializers.ValidationError("Şifre hatalı.")
-        return value
+    def validate(self, attrs):
+        from . import google
+
+        user = self.context["request"].user
+        if attrs.get("password") and user.check_password(attrs["password"]):
+            return attrs
+        if attrs.get("id_token") and google.confirms(user, attrs["id_token"]):
+            return attrs
+        if user.has_usable_password():
+            raise serializers.ValidationError({"password": ["Şifre hatalı."]})
+        raise serializers.ValidationError({"id_token": ["Google hesabınla tekrar doğrula."]})
+
+
+class GoogleSignInSerializer(serializers.Serializer):
+    app = serializers.SlugRelatedField(slug_field="slug", queryset=ClientApp.objects.filter(is_active=True))
+    id_token = serializers.CharField(write_only=True)
+    accepted_documents = serializers.ListField(
+        child=serializers.UUIDField(), required=False, allow_null=True, default=None,
+        help_text="Only for a new account: ids of the current legal documents the user accepted",
+    )
+
+    def validate(self, attrs):
+        if attrs["accepted_documents"] is not None:
+            attrs["accepted_documents"], missing = _accepted_documents(attrs["app"], attrs["accepted_documents"])
+            if missing:
+                raise serializers.ValidationError({"accepted_documents": [missing]})
+        return attrs

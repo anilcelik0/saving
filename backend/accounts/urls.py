@@ -2,8 +2,8 @@ from django.urls import path
 from rest_framework_simplejwt.views import TokenRefreshView
 
 from .views import (
-    AccountDeactivateView, AccountDeleteView, AccountReactivateView, ConsentView, GuestClaimView, GuestRegisterView,
-    LoginView, LogoutView, MeView, RegisterView,
+    AccountDeactivateView, AccountDeleteView, AccountReactivateView, ConsentView, GoogleSignInView, GuestClaimView,
+    GuestRegisterView, LoginView, LogoutView, MeView, RegisterView,
 )
 
 app_name = "accounts"
@@ -13,6 +13,7 @@ urlpatterns = [
     path("guest/", GuestRegisterView.as_view(), name="guest"),
     path("guest/claim/", GuestClaimView.as_view(), name="guest-claim"),
     path("login/", LoginView.as_view(), name="login"),
+    path("google/", GoogleSignInView.as_view(), name="google"),
     path("refresh/", TokenRefreshView.as_view(), name="refresh"),
     path("logout/", LogoutView.as_view(), name="logout"),
     path("me/", MeView.as_view(), name="me"),

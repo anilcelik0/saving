@@ -88,7 +88,8 @@ start ms-settings:developers               # Developer Mode ON (Flutter plugins 
   - mobile: native account picker through our own Flet extension wrapping Flutter `google_sign_in` (Flet's
     `page.login()` is a browser flow with a poor Android redirect)
   - backend: verify the Google ID token (Web client ID as audience), match/create the app-scoped user by email;
-    shared `accounts` change, reusable for Line Up's planned Google linking (keep Line Up behavior unchanged)
+    **done in shared `accounts` (Line Up 10.7, 2026-12-02): `POST auth/google/`; Saving only needs
+    `GOOGLE_OAUTH_CLIENT_IDS=saving=<web client id>` in `.env`** (until then it answers 409 google_not_configured)
   - Google Cloud OAuth clients (user): Web + Android (package `tr.com.appmanager.saving`, SHA-1 of the upload key
     for sideloaded builds and of the Play app signing key from Play Console > App integrity)
   - account delete / freeze for Google-only users without a password (app + web page `/account/delete/saving/`)
