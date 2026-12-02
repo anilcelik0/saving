@@ -433,7 +433,22 @@ def submit_daily(user, number: int, order: list[str]):
     play.status = result.state.status
     play.finished_at = None if play.status == DailyPlay.Status.PLAYING else timezone.now()
     play.save()
-    return play, result
+    return play, result, _daily_coins(user, puzzle, play)
+
+
+def _daily_coins(user, puzzle: DailyPuzzle, play: DailyPlay) -> int:
+    """Jeton for solving today's puzzle (not archive plays), plus a bonus on every 7th day of the streak."""
+    from .rewards import DAILY_STREAK_EVERY, EARN_DAILY, EARN_DAILY_STREAK
+
+    if play.status != DailyPlay.Status.WON or play.late:
+        return 0
+    entries = [billing.earn(user, EARN_DAILY, ref=str(puzzle.number),
+                            idem_key=f"{EARN_DAILY}:{user.pk}:{puzzle.number}")]
+    current = daily_streaks(user, puzzle, play)[0]
+    if current and current % DAILY_STREAK_EVERY == 0:
+        entries.append(billing.earn(user, EARN_DAILY_STREAK, ref=str(current),
+                                    idem_key=f"{EARN_DAILY_STREAK}:{user.pk}:{puzzle.number}"))
+    return sum(e.amount for e in entries if e)
 
 
 def share_text(puzzle: DailyPuzzle, play: DailyPlay) -> str:
@@ -529,7 +544,15 @@ def profile_payload(user) -> dict:
     }
 
 
+def welcome_coins(user) -> None:
+    """Starting jeton, once per account (the first home load)."""
+    from .rewards import EARN_WELCOME
+
+    billing.earn(user, EARN_WELCOME, idem_key=f"{EARN_WELCOME}:{user.pk}")
+
+
 def home_payload(user) -> dict:
+    welcome_coins(user)
     runs = Run.objects.filter(user=user, is_challenge=False)
     playing = {mode: None for mode in Run.Mode.values}
     for run in runs.filter(status=Run.Status.PLAYING).order_by("created_at"):
@@ -543,6 +566,7 @@ def home_payload(user) -> dict:
         "timeline_wins": stats["timeline_wins"],
         "daily": daily_home(user),
         "pro": pro_payload(user),
+        "coins": billing.coin_balance(user),
         "ads_left_today": billing.ads_left_today(user),
     }
 

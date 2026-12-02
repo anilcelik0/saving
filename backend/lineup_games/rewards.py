@@ -1,12 +1,15 @@
 """
-Line Up rewards for the shared billing app (registered in apps.ready): a rewarded ad gives +1 energy, or one
-continue for a lost run. check() runs when the client asks and again when AdMob's verified callback arrives.
+Line Up rewards and coins ("jeton") for the shared billing app (registered in apps.ready).
+Rewarded ads: +1 energy, one continue for a lost run, or jeton (lineup.coin). check() runs when the client asks and
+again when AdMob's verified callback arrives. Earnings (amounts editable in admin): ad, solved daily puzzle, every
+7th day of the daily streak, welcome.
 """
 
 from django.conf import settings
 from django.utils import timezone
 
-from billing.registry import RewardRefused, register_reward, set_daily_cap
+from billing import services as billing
+from billing.registry import RewardRefused, register_earning, register_reward, set_daily_cap
 
 from . import services
 from .engine import energy, streak, timeline
@@ -14,6 +17,13 @@ from .models import Energy, Run
 
 ENERGY = "lineup.energy"
 CONTINUE = "lineup.continue"
+COIN = "lineup.coin"  # rewarded ad → jeton
+
+EARN_AD = "lineup.ad"
+EARN_DAILY = "lineup.daily_solved"
+EARN_DAILY_STREAK = "lineup.daily_streak"
+EARN_WELCOME = "lineup.welcome"
+DAILY_STREAK_EVERY = 7
 
 
 def check_energy(user, ref: str) -> None:
@@ -57,7 +67,20 @@ def grant_continue(user, ref: str) -> None:
     services.resume_run(run)
 
 
+def check_coin(user, ref: str) -> None:
+    """Nothing to refuse: the daily ad cap is checked by billing."""
+
+
+def grant_coin(user, ref: str) -> None:
+    billing.earn(user, EARN_AD)  # the intent's transaction id already makes the grant happen once
+
+
 def register() -> None:
     register_reward(ENERGY, check_energy, grant_energy)
     register_reward(CONTINUE, check_continue, grant_continue)
+    register_reward(COIN, check_coin, grant_coin)
+    register_earning(EARN_AD, 1, "Reklam izlendi")
+    register_earning(EARN_DAILY, 1, "Günlük bulmaca çözüldü")
+    register_earning(EARN_DAILY_STREAK, 3, f"Günlük seri ({DAILY_STREAK_EVERY} günde bir)")
+    register_earning(EARN_WELCOME, 5, "Hoş geldin")
     set_daily_cap("lineup", settings.LINEUP_DAILY_AD_CAP)

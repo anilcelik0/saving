@@ -198,6 +198,10 @@ def _coin_use_for(user, key: str, spend: bool) -> registry.CoinUse:
 def earn(user, key: str, ref: str = "", idem_key: str | None = None) -> CoinEntry | None:
     """A registered earning (amount from coin_rate); None when its amount is set to 0."""
     _coin_use_for(user, key, spend=False)
+    if idem_key:
+        done = CoinEntry.objects.filter(idem_key=idem_key).first()  # cheap read; credit() re-checks under the lock
+        if done:
+            return done
     amount = coin_rate(key)
     return credit(user, amount, key, ref, idem_key) if amount > 0 else None
 

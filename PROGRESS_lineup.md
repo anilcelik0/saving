@@ -9,6 +9,9 @@ Legend: `[x]` done · `[~]` in progress / waiting on user · `[ ]` todo · Size:
 ## ⏳ Waiting on user (pending commands)
 
 ```powershell
+# Phase 10 on this PC (= production): reload the code after backend changes
+docker compose restart web
+
 # Left from Phase 6 (user tests on 2026-11-23):
 #  - Reminders: Profil > Bildirimler on. With LINEUP_ENERGY_GRACE_DAYS=0 + LINEUP_ENERGY_REFILL_MINUTES=2 in .env
 #    (`docker compose up -d web`) spend energy, close the app -> "Enerjin doldu" ~10 min later (inexact);
@@ -305,8 +308,12 @@ Decided 2026-12-02 (see Notes): no subscription; one currency "jeton" (code: `co
   ref} → {balance, spent, result}, `coins/history/`, dev `dev/coins/` {amount}. Admin: prices (editable), wallets,
   ledger (add = give / take via the service). Saving registers nothing (unchanged). Check 23/23 in a throwaway
   test database (production untouched).
-- [ ] **10.2** Earning (S): rewarded ad `lineup.coin` (+1, daily cap) replaces `lineup.energy` / `lineup.continue`
-  (the "Reklam izle" buttons grant and spend in one step); daily puzzle solved +1, daily-streak bonuses, welcome grant.
+- [x] **10.2** Earning (S): rewarded ad `lineup.coin` → earning `lineup.ad` (+1, shares the daily ad cap); today's
+  puzzle solved `lineup.daily_solved` +1 (not archive plays), every 7th day of the daily streak `lineup.daily_streak`
+  +3, `lineup.welcome` +5 on the first home load; all idempotent per user / puzzle. Home payload `coins`, daily attempt
+  `result.coins_earned`. Changed from the plan: the direct ad rewards `lineup.energy` / `lineup.continue` stay (one
+  step for the player, no jeton detour); jeton is for joker / filters / archive. Check 11/11 in a throwaway test DB,
+  engine tests 66 OK.
 - [ ] **10.3** Spending (M): continue, archive puzzle, energy refill, joker. Joker in the engine (+ tests): Timeline =
   the valid slot range (ties → several slots), Streak = the right answer; `Move.used_joker`; no joker in the daily
   puzzle; records ignore joker runs, challenges show the joker count.

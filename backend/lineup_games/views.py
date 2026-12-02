@@ -131,15 +131,20 @@ class DailyArchiveView(APIView):
 
 
 class DailyAttemptView(APIView):
-    """POST {number, order}: one attempt (free, max 3). 409 daily_expired / daily_over / invalid_order."""
+    """
+    POST {number, order}: one attempt (free, max 5; jeton on a solve of today's puzzle).
+    409 daily_expired / daily_over / invalid_order.
+    """
 
     permission_classes = [IsLineupUser]
 
     def post(self, request):
         data = DailyAttemptSerializer(data=request.data)
         data.is_valid(raise_exception=True)
-        play, result = services.submit_daily(request.user, data.validated_data["number"], data.validated_data["order"])
+        play, result, coins = services.submit_daily(request.user, data.validated_data["number"],
+                                                    data.validated_data["order"])
         return Response({
-            "result": {"marks": list(result.marks), "solved": result.solved, "attempt": len(play.attempts)},
+            "result": {"marks": list(result.marks), "solved": result.solved, "attempt": len(play.attempts),
+                       "coins_earned": coins},
             "daily": services.daily_payload(request.user, play.puzzle, play),
         })
