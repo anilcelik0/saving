@@ -30,7 +30,8 @@ String _cap(String s) {
 }
 
 /// Streak mode: the open card shows its value; swipe the next card up (higher) or down (lower), or use the buttons.
-/// One mistake ends the run. The server judges every guess. Layout: Phase 8 "Gündüz".
+/// One mistake ends the run. The server judges every guess. Full-width cards, no value axis while playing (by
+/// request 2026-12-02); when the run ends every revealed card is shown on a timeline page ([StreakTimelinePage]).
 class StreakScreen extends ConsumerWidget {
   const StreakScreen({super.key, this.runId, this.challengeCode});
 
@@ -52,6 +53,13 @@ class StreakScreen extends ConsumerWidget {
       final last = view.last;
       if (last != null && !identical(last, previous?.value?.last)) {
         last.correct ? HapticFeedback.lightImpact() : HapticFeedback.heavyImpact();
+      }
+      // The run just ended: its cards on a timeline, as a page of its own.
+      final run = view.run;
+      if (run != null && !run.isPlaying && previous?.value?.run?.isPlaying == true) {
+        Future<void>.delayed(const Duration(milliseconds: 700), () {
+          if (context.mounted) showStreakTimeline(context, run);
+        });
       }
     });
 
@@ -176,99 +184,94 @@ class _Board extends ConsumerWidget {
     final last = view.last;
     final hint = run.hintAnswer;
     final playing = run.isPlaying && run.current != null;
+    final topic = '${a.name}${run.filter?.tagName == null ? '' : ' · ${run.filter!.tagName}'}';
+    // The card just revealed: green when the guess was right, red when wrong.
+    final tint = last == null || last.card.id != run.open.id
+        ? null
+        : last.correct
+            ? const Color(0xFFDDF5E6)
+            : const Color(0xFFFDE4E4);
 
+    final header = Padding(
+      padding: const EdgeInsets.fromLTRB(20, 0, 20, 10),
+      child: Row(
+        children: [
+          Expanded(
+            child: Text(
+              !playing
+                  ? topic
+                  : hint != null
+                      ? 'Joker: sıradaki kart ${switch (hint) {
+                          _higher => a.higherLabel,
+                          _lower => a.lowerLabel,
+                          _ => 'eşit; iki cevap da doğru',
+                        }}'
+                      : '$topic: sıradaki kart açık karttan…',
+              textAlign: playing ? TextAlign.start : TextAlign.center,
+              style: hint != null && playing
+                  ? const TextStyle(fontSize: 15, color: LU.accentText, fontWeight: FontWeight.w600)
+                  : const TextStyle(fontSize: 15, color: LU.muted),
+            ),
+          ),
+          if (playing) ...[
+            const SizedBox(width: 8),
+            JokerButton(used: hint != null, onPressed: view.busy ? null : controller.joker),
+          ],
+        ],
+      ),
+    );
+
+    if (!playing) {
+      return Column(
+        children: [
+          header,
+          Expanded(
+            child: ListView(
+              padding: const EdgeInsets.fromLTRB(20, 0, 20, 20),
+              children: [
+                _OpenCard(card: run.open, tint: tint, onReport: () => report(run.open)),
+                _EndPanel(run: run, busy: view.busy, provider: provider, challengeCode: challengeCode),
+              ],
+            ),
+          ),
+        ],
+      );
+    }
     return Column(
       children: [
-        Padding(
-          padding: const EdgeInsets.fromLTRB(20, 0, 20, 10),
-          child: Row(
-            children: [
-              Expanded(
-                child: Text(
-                  !playing
-                      ? '${a.name}${run.filter?.tagName == null ? '' : ' · ${run.filter!.tagName}'}'
-                      : hint != null
-                          ? 'Joker: sıradaki kart ${switch (hint) {
-                              _higher => a.higherLabel,
-                              _lower => a.lowerLabel,
-                              _ => 'eşit; iki cevap da doğru',
-                            }}'
-                          : '${a.name}${run.filter?.tagName == null ? '' : ' · ${run.filter!.tagName}'}: sıradaki kart '
-                              'açık karttan…',
-                  textAlign: playing ? TextAlign.start : TextAlign.center,
-                  style: hint != null && playing
-                      ? const TextStyle(fontSize: 15, color: LU.accentText, fontWeight: FontWeight.w600)
-                      : const TextStyle(fontSize: 15, color: LU.muted),
-                ),
-              ),
-              if (playing) ...[
-                const SizedBox(width: 8),
-                JokerButton(used: hint != null, onPressed: view.busy ? null : controller.joker),
-              ],
-            ],
-          ),
-        ),
+        header,
         Expanded(
           child: Padding(
             padding: const EdgeInsets.fromLTRB(20, 0, 20, 16),
-            child: Row(
-              crossAxisAlignment: CrossAxisAlignment.stretch,
+            child: Column(
               children: [
-                SizedBox(
-                  width: 104,
-                  child: _ValueAxis(
-                    open: run.open,
-                    history: run.history,
-                    higher: a.higherLabel,
-                    lower: a.lowerLabel,
-                    onReport: report,
+                _OpenCard(card: run.open, tint: tint, onReport: () => report(run.open)),
+                const SizedBox(height: 10),
+                _GuessButton(
+                  label: _cap(a.higherLabel),
+                  icon: Icons.arrow_upward,
+                  bg: LU.primarySoft,
+                  fg: LU.onPrimarySoft,
+                  marked: hint == _higher || hint == 'equal',
+                  onPressed: canGuess ? () => controller.guess(_higher) : null,
+                ),
+                // The hidden card takes the rest of the screen; throw it up or down.
+                Expanded(
+                  child: _SwipeCard(
+                    key: ValueKey(run.current!.id),
+                    card: run.current!,
+                    enabled: canGuess,
+                    busy: view.busy,
+                    onGuess: controller.guess,
                   ),
                 ),
-                const SizedBox(width: 12),
-                Expanded(
-                  // Top-aligned with fixed-height cards: the open card never moves.
-                  child: Column(
-                    mainAxisAlignment: MainAxisAlignment.start,
-                    children: [
-                      _OpenCard(
-                        card: run.open,
-                        // The card just revealed: green when the guess was right, red when wrong.
-                        tint: last == null || last.card.id != run.open.id
-                            ? null
-                            : last.correct
-                                ? const Color(0xFFDDF5E6)
-                                : const Color(0xFFFDE4E4),
-                        onReport: () => report(run.open),
-                      ),
-                      if (run.isPlaying && run.current != null) ...[
-                        const SizedBox(height: 10),
-                        _GuessButton(
-                          label: _cap(a.higherLabel),
-                          icon: Icons.arrow_upward,
-                          bg: LU.primarySoft,
-                          fg: LU.onPrimarySoft,
-                          marked: hint == _higher || hint == 'equal',
-                          onPressed: canGuess ? () => controller.guess(_higher) : null,
-                        ),
-                        _SwipeCard(
-                          key: ValueKey(run.current!.id),
-                          card: run.current!,
-                          enabled: canGuess,
-                          busy: view.busy,
-                          onGuess: controller.guess,
-                        ),
-                        _GuessButton(
-                          label: _cap(a.lowerLabel),
-                          icon: Icons.arrow_downward,
-                          bg: LU.accentSoft,
-                          fg: LU.onAccentSoft,
-                          marked: hint == _lower || hint == 'equal',
-                          onPressed: canGuess ? () => controller.guess(_lower) : null,
-                        ),
-                      ] else
-                        _EndPanel(run: run, busy: view.busy, provider: provider, challengeCode: challengeCode),
-                    ],
-                  ),
+                _GuessButton(
+                  label: _cap(a.lowerLabel),
+                  icon: Icons.arrow_downward,
+                  bg: LU.accentSoft,
+                  fg: LU.onAccentSoft,
+                  marked: hint == _lower || hint == 'equal',
+                  onPressed: canGuess ? () => controller.guess(_lower) : null,
                 ),
               ],
             ),
@@ -279,142 +282,124 @@ class _Board extends ConsumerWidget {
   }
 }
 
-/// Every revealed card on a vertical value axis, spread evenly: highest value on top (by `sort`, display only).
-/// The open card's dot is blue. The axis does not scroll or re-centre.
-class _ValueAxis extends StatelessWidget {
-  const _ValueAxis({
-    required this.open,
-    required this.history,
-    required this.higher,
-    required this.lower,
-    required this.onReport,
-  });
+/// Every card of a finished run on a timeline (highest value on top, by `sort`), as a page of its own.
+Future<void> showStreakTimeline(BuildContext context, StreakRun run) => Navigator.of(context).push(
+      MaterialPageRoute<void>(fullscreenDialog: true, builder: (_) => StreakTimelinePage(run: run)),
+    );
 
-  final GameCard open;
-  final List<GameCard> history;
-  final String higher;
-  final String lower;
-  final void Function(GameCard card) onReport;
+class StreakTimelinePage extends StatelessWidget {
+  const StreakTimelinePage({super.key, required this.run});
+
+  final StreakRun run;
 
   @override
   Widget build(BuildContext context) {
-    final cards = <String, GameCard>{for (final c in history) c.id: c, open.id: open}.values.toList();
-    final ordered = [...cards]..sort((a, b) => (a.sort ?? 0).compareTo(b.sort ?? 0));
-    final highestFirst = ordered.reversed.toList();
-    const labelStyle = TextStyle(fontSize: 11, fontWeight: FontWeight.w700, letterSpacing: 0.3);
-    return Semantics(
-      label: 'Değer ekseni: ${[for (final c in ordered.reversed) '${c.title} ${c.value ?? ''}'].join(', ')}',
-      excludeSemantics: true,
-      child: LayoutBuilder(
-        builder: (context, box) {
-          // Every card gets an equal share between the zone labels; nothing moves except new cards slotting in.
-          const top = 40.0;
-          final slot = (box.maxHeight - 2 * top) / highestFirst.length;
-          final itemHeight = slot < 40 ? slot : 40.0;
-          final compact = slot < 34; // value only when crowded
-          return Stack(
-            clipBehavior: Clip.hardEdge,
-            children: [
-              Positioned.fill(
-                child: DecoratedBox(
-                  decoration: BoxDecoration(
-                    borderRadius: BorderRadius.circular(18),
-                    gradient: LinearGradient(
-                      begin: Alignment.topCenter,
-                      end: Alignment.bottomCenter,
-                      colors: [
-                        LU.primary.withValues(alpha: 0.10),
-                        LU.primary.withValues(alpha: 0.02),
-                        LU.accent.withValues(alpha: 0.03),
-                        LU.accent.withValues(alpha: 0.12),
-                      ],
-                      stops: const [0, 0.5, 0.5, 1],
-                    ),
-                  ),
-                ),
-              ),
-              Positioned(
-                left: 8,
-                right: 6,
-                top: 8,
-                child: Text('↑ $higher',
-                    maxLines: 2, overflow: TextOverflow.ellipsis, style: labelStyle.copyWith(color: LU.onPrimarySoft)),
-              ),
-              Positioned(
-                left: 8,
-                right: 6,
-                bottom: 8,
-                child: Text('↓ $lower',
-                    maxLines: 2, overflow: TextOverflow.ellipsis, style: labelStyle.copyWith(color: LU.onAccentSoft)),
-              ),
-              const Positioned(
-                left: 15,
-                top: 40,
-                bottom: 40,
-                child: SizedBox(width: 2, child: ColoredBox(color: Color(0xFFC3C9D6))),
-              ),
-              for (final (i, card) in highestFirst.indexed)
-                _axisItem(card, top + slot * (i + 0.5), itemHeight, compact, card.id == open.id),
-            ],
-          );
-        },
-      ),
-    );
-  }
-
-  Widget _axisItem(GameCard card, double y, double height, bool compact, bool isOpen) {
-    final value = FittedBox(
-      fit: BoxFit.scaleDown,
-      alignment: Alignment.centerLeft,
-      child: Text(card.value ?? '', style: display(14, color: isOpen ? LU.primary : LU.ink)),
-    );
-    return Positioned(
-      key: ValueKey(card.id),
-      left: 8,
-      right: 4,
-      top: y - height / 2,
-      height: height,
-      child: GestureDetector(
-        onLongPress: () => onReport(card),
-        child: Row(
+    final a = run.attribute;
+    // history is newest first and holds every revealed card once the run is over; the open card is the last one.
+    final revealed = [...run.history.reversed, run.open];
+    final order = {for (final (i, c) in revealed.indexed) c.id: i + 1};
+    final cards = <String, GameCard>{for (final c in revealed) c.id: c}.values.toList()
+      ..sort((x, y) => (y.sort ?? 0).compareTo(x.sort ?? 0));
+    final missed = run.status == 'lost' ? run.open.id : null;
+    return Scaffold(
+      body: SafeArea(
+        child: Column(
           children: [
-            SizedBox(
-              width: 16,
-              child: Center(
-                child: Container(
-                  width: isOpen ? 14 : 10,
-                  height: isOpen ? 14 : 10,
-                  decoration: BoxDecoration(
-                    shape: BoxShape.circle,
-                    color: isOpen ? LU.primary : const Color(0xFF8E97AE),
-                    boxShadow: isOpen ? [BoxShadow(color: LU.primary.withValues(alpha: 0.25), spreadRadius: 4)] : null,
-                  ),
-                ),
+            Padding(
+              padding: const EdgeInsets.fromLTRB(20, 12, 20, 4),
+              child: Row(
+                children: [
+                  Expanded(child: Text('Serinin kartları', style: display(22))),
+                  CircleIconButton(icon: Icons.close, tooltip: 'Kapat', onPressed: () => Navigator.of(context).pop()),
+                ],
               ),
             ),
-            const SizedBox(width: 6),
+            Padding(
+              padding: const EdgeInsets.fromLTRB(20, 0, 20, 8),
+              child: Row(
+                children: [
+                  Expanded(
+                    child: Text('${a.name} · ${revealed.length} kart · seri ${run.score}',
+                        style: const TextStyle(color: LU.muted)),
+                  ),
+                ],
+              ),
+            ),
+            Padding(
+              padding: const EdgeInsets.symmetric(horizontal: 20),
+              child: Align(
+                alignment: Alignment.centerLeft,
+                child: Text('↑ ${a.higherLabel}',
+                    style: const TextStyle(fontSize: 12, fontWeight: FontWeight.w600, color: LU.onPrimarySoft)),
+              ),
+            ),
             Expanded(
-              // Crowded axis: the value alone, scaled into the row height.
-              child: compact
-                  ? value
-                  : Column(
-                      mainAxisAlignment: MainAxisAlignment.center,
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [
-                        value,
-                        Text(card.title,
-                            maxLines: 1,
-                            overflow: TextOverflow.ellipsis,
-                            style: TextStyle(
-                                fontSize: 11, color: LU.muted, fontWeight: isOpen ? FontWeight.w600 : FontWeight.w400)),
-                      ],
-                    ),
+              child: ListView(
+                padding: const EdgeInsets.fromLTRB(20, 6, 20, 6),
+                children: [
+                  for (final card in cards)
+                    _TimelineRow(card: card, order: order[card.id] ?? 0, missed: card.id == missed),
+                ],
+              ),
+            ),
+            Padding(
+              padding: const EdgeInsets.fromLTRB(20, 0, 20, 8),
+              child: Align(
+                alignment: Alignment.centerLeft,
+                child: Text('↓ ${a.lowerLabel}',
+                    style: const TextStyle(fontSize: 12, fontWeight: FontWeight.w600, color: LU.onAccentSoft)),
+              ),
+            ),
+            Padding(
+              padding: const EdgeInsets.fromLTRB(20, 0, 20, 16),
+              child: SizedBox(
+                width: double.infinity,
+                child: FilledButton(onPressed: () => Navigator.of(context).pop(), child: const Text('Tamam')),
+              ),
             ),
           ],
         ),
       ),
     );
   }
+}
+
+/// One card on the end timeline: value, title and when it came (#n); the card that ended the run is red.
+class _TimelineRow extends StatelessWidget {
+  const _TimelineRow({required this.card, required this.order, required this.missed});
+
+  final GameCard card;
+  final int order;
+  final bool missed;
+
+  @override
+  Widget build(BuildContext context) => Container(
+        margin: const EdgeInsets.only(bottom: 8),
+        padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 10),
+        decoration: BoxDecoration(
+          color: missed ? const Color(0xFFFDE4E4) : LU.surface,
+          borderRadius: BorderRadius.circular(16),
+          boxShadow: LU.shadow,
+        ),
+        child: Row(
+          children: [
+            SizedBox(
+              width: 96,
+              child: FittedBox(
+                fit: BoxFit.scaleDown,
+                alignment: Alignment.centerLeft,
+                child: Text(card.value ?? '', style: display(18, color: missed ? LU.wrong : LU.primary)),
+              ),
+            ),
+            Expanded(
+              child: Text('${card.emoji.isEmpty ? '' : '${card.emoji} '}${card.title}',
+                  maxLines: 2, overflow: TextOverflow.ellipsis, style: const TextStyle(fontWeight: FontWeight.w600)),
+            ),
+            const SizedBox(width: 8),
+            Text(missed ? 'yanıldın' : '#$order', style: TextStyle(fontSize: 12, color: missed ? LU.wrong : LU.muted)),
+          ],
+        ),
+      );
 }
 
 class _GuessButton extends StatelessWidget {
@@ -546,12 +531,13 @@ class _SwipeCardState extends State<_SwipeCard> {
             ? LU.accent
             : Colors.transparent;
     return GestureDetector(
-      onVerticalDragUpdate: widget.enabled ? (d) => setState(() => _dy = (_dy + d.delta.dy).clamp(-90.0, 90.0)) : null,
+      onVerticalDragUpdate: widget.enabled ? (d) => setState(() => _dy = (_dy + d.delta.dy).clamp(-140.0, 140.0)) : null,
       onVerticalDragEnd: widget.enabled ? _end : null,
       child: Transform.translate(
         offset: Offset(0, _dy),
         child: Container(
           width: double.infinity,
+          height: double.infinity,
           constraints: const BoxConstraints(minHeight: _cardHeight),
           margin: const EdgeInsets.symmetric(vertical: 10),
           padding: const EdgeInsets.symmetric(horizontal: 18, vertical: 18),
@@ -566,11 +552,12 @@ class _SwipeCardState extends State<_SwipeCard> {
             children: [
               Text('${card.emoji.isEmpty ? '' : '${card.emoji} '}${card.title}',
                   textAlign: TextAlign.center,
-                  maxLines: 2,
+                  maxLines: 3,
                   overflow: TextOverflow.ellipsis,
-                  style: const TextStyle(color: Colors.white, fontWeight: FontWeight.w700, fontSize: 21)),
+                  style: const TextStyle(color: Colors.white, fontWeight: FontWeight.w700, fontSize: 26)),
+              const SizedBox(height: 6),
               Text('????',
-                  style: display(34, color: Colors.white.withValues(alpha: 0.85)).copyWith(letterSpacing: 6)),
+                  style: display(42, color: Colors.white.withValues(alpha: 0.85)).copyWith(letterSpacing: 8)),
               if (sub.isNotEmpty)
                 Text(sub,
                     textAlign: TextAlign.center,
@@ -618,12 +605,17 @@ class _EndPanel extends ConsumerWidget {
             const SizedBox(height: 12),
             ContinueOffer(runId: run.id, onResumed: ref.read(provider.notifier).reload),
           ],
+          const SizedBox(height: 8),
+          TextButton.icon(
+            onPressed: () => showStreakTimeline(context, run),
+            icon: const Icon(Icons.timeline),
+            label: const Text('Kartların sıralaması'),
+          ),
           if (challengeCode == null && !run.isPlaying) ...[
-            const SizedBox(height: 8),
+            const SizedBox(height: 4),
             ChallengeFromRunButton(runId: run.id),
           ],
           const SizedBox(height: 12),
-          // Stacked: the column next to the value axis is narrow.
           SizedBox(
             width: double.infinity,
             child: challengeCode != null

@@ -83,15 +83,19 @@ class DailyPuzzle {
 }
 
 class DailyAttemptResult {
-  const DailyAttemptResult({required this.marks, required this.solved, required this.attempt});
+  const DailyAttemptResult({required this.marks, required this.solved, required this.attempt, this.coinsEarned = 0});
 
   factory DailyAttemptResult.fromJson(Map<String, dynamic> json) => DailyAttemptResult(
         marks: [for (final m in json['marks'] as List) m as String],
         solved: json['solved'] as bool,
         attempt: json['attempt'] as int,
+        coinsEarned: json['coins_earned'] as int? ?? 0,
       );
 
   final List<String> marks;
   final bool solved;
   final int attempt;
+
+  /// Jeton for solving today's puzzle; 0 for archive puzzles and unsolved attempts.
+  final int coinsEarned;
 }

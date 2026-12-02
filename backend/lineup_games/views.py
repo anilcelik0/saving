@@ -155,8 +155,10 @@ class DailyAttemptView(APIView):
     def post(self, request):
         data = DailyAttemptSerializer(data=request.data)
         data.is_valid(raise_exception=True)
-        play, result = services.submit_daily(request.user, data.validated_data["number"], data.validated_data["order"])
+        play, result, coins = services.submit_daily(request.user, data.validated_data["number"],
+                                                    data.validated_data["order"])
         return Response({
-            "result": {"marks": list(result.marks), "solved": result.solved, "attempt": len(play.attempts)},
+            "result": {"marks": list(result.marks), "solved": result.solved, "attempt": len(play.attempts),
+                       "coins_earned": coins},
             "daily": services.daily_payload(request.user, play.puzzle, play),
         })

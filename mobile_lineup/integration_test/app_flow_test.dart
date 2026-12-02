@@ -118,6 +118,16 @@ Future<void> playStreak(WidgetTester t, {int maxGuesses = 40}) async {
   }
 }
 
+/// A Streak run left over from an earlier run (or started by the filter step): play it out and close its timeline
+/// page, so the screen shows the intro (or the end panel) again.
+Future<void> finishStreak(WidgetTester t) async {
+  if (!has(find.widgetWithIcon(FilledButton, Icons.arrow_upward))) return;
+  await playStreak(t);
+  await waitFor(t, find.text('Serinin kartları'), seconds: 10);
+  await idle(t, 600);
+  await tapWait(t, find.widgetWithText(FilledButton, 'Tamam'), ms: 1200);
+}
+
 void main() {
   IntegrationTestWidgetsFlutterBinding.ensureInitialized();
 
@@ -192,15 +202,28 @@ void main() {
 
       await step('streak: joker + play', () async {
         await backHome(t);
-        await tapWait(t, find.text('Seri'), ms: 2000);
+        await tapWait(t, find.text('Seri'), ms: 2500);
+        if (!has(find.textContaining('Başla'))) {
+          await finishStreak(t);
+          await backHome(t);
+          await tapWait(t, find.text('Seri'), ms: 2500);
+        }
         await tapWait(t, find.textContaining('Başla'), ms: 3000);
         await waitFor(t, find.widgetWithIcon(FilledButton, Icons.arrow_upward));
         await shot(t, '12_streak_board');
         await tapWait(t, find.textContaining('Joker ·'), ms: 2500);
         await waitFor(t, find.textContaining('Joker: sıradaki kart'));
         await shot(t, '13_streak_joker');
+        // the first guess by throwing the card up (the swipe), the rest with the buttons
+        await t.drag(find.text('????'), const Offset(0, -220), touchSlopY: 20);
+        await idle(t, 2000);
         await playStreak(t);
-        await shot(t, '14_streak_end');
+        await waitFor(t, find.text('Serinin kartları'), seconds: 10);
+        await idle(t, 800);
+        await shot(t, '14_streak_timeline');
+        log('streak timeline texts: ${texts()}');
+        await tapWait(t, find.widgetWithText(FilledButton, 'Tamam'), ms: 1200);
+        await shot(t, '14b_streak_end');
         log('streak end texts: ${texts()}');
         await backHome(t);
       });
@@ -208,6 +231,11 @@ void main() {
       await step('filters: sheet, locked tag, topic run', () async {
         await backHome(t);
         await tapWait(t, find.text('Seri'), ms: 2500);
+        if (!has(find.text('Konu seçerek oyna'))) {
+          await finishStreak(t);
+          await backHome(t);
+          await tapWait(t, find.text('Seri'), ms: 2500);
+        }
         await tapWait(t, find.text('Konu seçerek oyna'), ms: 3000);
         await waitFor(t, find.text('Konu seç'));
         await idle(t, 1500);
@@ -229,6 +257,7 @@ void main() {
         if (has(find.text('Konu seç'))) throw TestFailure('topic tap did not start a run: ${texts()}');
         await shot(t, '18_filter_run');
         log('filtered run texts: ${texts()}');
+        await finishStreak(t); // leave no run behind for the next test run
         await backHome(t);
       });
 

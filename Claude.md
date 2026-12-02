@@ -122,7 +122,8 @@ Planned later (decided in their phase): live race (Django Channels; see PROGRESS
      email + password before any purchase (bought jeton can't be restored by the store). Play Games is not used for
      sign-in (decided 2026-12-02: Google sign-in gives email recovery, needs no Play Games profile, serves Saving too).
    - **Monetization (2026-12-02):** no subscription. One currency, **jeton** (code: `coins`), in a server-side ledger
-     (idempotent entries, atomic spend): earned by rewarded ads (daily cap) and a welcome gift, bought in packs; the daily puzzle has no ads and no jeton. Spent on joker,
+     (idempotent entries, atomic spend): earned by rewarded ads (daily cap), a welcome gift and a solved daily puzzle (+3; the puzzle itself has no ads and
+     no paid help), bought in packs. Spent on joker,
      continue, archive puzzle, energy refill and **permanent** filter unlocks. **Plus** = one-time purchase of all of
      it. Prices / amounts are tunable in admin, never hard-coded in the client.
    - Card error reports use the shared `support` app (registry key `lineup.card`).

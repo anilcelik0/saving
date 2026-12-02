@@ -312,8 +312,9 @@ of 5.3/5.4.
 - [x] **10.2** Earning (S): rewarded ad `lineup.coin` → earning `lineup.ad` (+1, shares the daily ad cap); today's
   puzzle solved `lineup.daily_solved` +1 (not archive plays), every 7th day of the daily streak `lineup.daily_streak`
   +3, `lineup.welcome` +5 on the first home load; all idempotent per user / puzzle. Home payload `coins`, daily attempt
-  `result.coins_earned`. **2026-12-02 (user): the daily puzzle has no ads and no jeton** → the two daily earnings and
-  `coins_earned` were removed again (backend + mobile; their old CoinRate rows in admin are unused). Changed from the plan: the direct ad rewards `lineup.energy` / `lineup.continue` stay (one
+  `result.coins_earned`. **2026-12-02 (user): solving the daily puzzle gives +3 jeton, nothing else; the puzzle has
+  no ads and no paid help** (no extra attempts, no revealing): the 7th-day streak bonus is gone, `lineup.daily_solved`
+  = 3 (its live CoinRate row set to 3, the `lineup.daily_streak` row deleted). Changed from the plan: the direct ad rewards `lineup.energy` / `lineup.continue` stay (one
   step for the player, no jeton detour); jeton is for joker / filters / archive. Check 11/11 in a throwaway test DB,
   engine tests 66 OK.
 - [x] **10.3** Spending (M): registered spends (prices in admin) `lineup.joker` 1, `lineup.continue` 1,
@@ -423,6 +424,10 @@ of 5.3/5.4.
     challenges. Fixed on the way: portrait lock (manifest), SnackBars with an action stayed forever (Flutter 3.50
     `persist`), ListTiles in `PanelGroup` without a Material, long continue labels, duplicated consent subtitle,
     Streak header without the tag name. The test guest `guest-96c392ebaaf2` got +20 jeton from the shell (reset in 9.5).
+    **Streak without the value axis (user 2026-12-02):** full-width open card, the hidden card fills the rest and is
+    thrown up / down (buttons stay); when a run ends a "Serinin kartları" page shows every revealed card on a
+    timeline (highest on top, #order, the missed card red; also from the end panel). Backend: a finished Streak run
+    sends its whole history (8 while playing). Device run 8/8, 0 issues.
 - [ ] **10.9** FLOW updated (jeton, Plus, Google sign-in).
 - [ ] **10x** (later, scope to be planned with the user) Card mechanics and new cards: how cards / categories /
   tags work and grow, new card sets (more tags with enough cards for filters, e.g. province regions, clubs).

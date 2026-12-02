@@ -173,6 +173,11 @@ class _StoreScreenState extends ConsumerState<StoreScreen> {
               ),
             ),
             ]),
+            if (info?.earnings['lineup.daily_solved'] case final n?)
+              Padding(
+                padding: const EdgeInsets.only(top: 6),
+                child: Text('Günlük bulmacayı çöz: +$n jeton', style: theme.textTheme.bodySmall),
+              ),
             section('Jeton paketleri'),
             if (info != null && info.packs.isEmpty)
               const Text('Şu an satışta paket yok.')

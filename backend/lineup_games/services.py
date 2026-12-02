@@ -25,7 +25,7 @@ from .signals import run_finished
 
 DIFFICULTIES = {"easy": "Kolay", "normal": "Normal", "hard": "Zor"}
 ENERGY_COST = 1  # per Timeline / Streak start; the daily puzzle and accepted challenges are free
-STREAK_HISTORY = 8  # revealed cards shown under the open card
+STREAK_HISTORY = 8  # revealed cards sent while playing; a finished run sends all of them (its end timeline)
 
 
 class GameConflict(APIException):
@@ -426,7 +426,8 @@ def run_payload(run: Run) -> dict:
     if run.mode == Run.Mode.STREAK:
         state = run.streak_state()
         current = state.current
-        history = list(reversed(run.deck[max(0, state.next_index - 1 - STREAK_HISTORY):state.next_index - 1]))
+        keep = STREAK_HISTORY if run.status == Run.Status.PLAYING else state.next_index
+        history = list(reversed(run.deck[max(0, state.next_index - 1 - keep):state.next_index - 1]))
         cards = _cards([state.open, *history, *([current] if current else [])], a)
         data.update({
             "open": card_payload(*cards[state.open]) if state.open in cards else None,
@@ -583,7 +584,17 @@ def submit_daily(user, number: int, order: list[str]):
     play.status = result.state.status
     play.finished_at = None if play.status == DailyPlay.Status.PLAYING else timezone.now()
     play.save()
-    return play, result
+    return play, result, _daily_coins(user, puzzle, play)
+
+
+def _daily_coins(user, puzzle: DailyPuzzle, play: DailyPlay) -> int:
+    """Jeton for solving today's puzzle (not archive plays); the puzzle itself has no paid help."""
+    from .rewards import EARN_DAILY
+
+    if play.status != DailyPlay.Status.WON or play.late:
+        return 0
+    entry = billing.earn(user, EARN_DAILY, ref=str(puzzle.number), idem_key=f"{EARN_DAILY}:{user.pk}:{puzzle.number}")
+    return entry.amount if entry else 0
 
 
 def share_text(puzzle: DailyPuzzle, play: DailyPlay) -> str:
