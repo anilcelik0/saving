@@ -3,6 +3,7 @@ import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../../core/api_client.dart';
+import '../../core/game_ui.dart';
 import '../../core/providers.dart';
 import '../session/session_controller.dart';
 
@@ -62,64 +63,61 @@ class _ClaimScreenState extends ConsumerState<ClaimScreen> {
   @override
   Widget build(BuildContext context) {
     InputDecoration field(String label, {String? helper, Widget? suffix}) =>
-        InputDecoration(labelText: label, helperText: helper, border: const OutlineInputBorder(), suffixIcon: suffix);
-    return Scaffold(
-      appBar: AppBar(title: const Text('Hesabını kaydet')),
-      body: ListView(
-        padding: const EdgeInsets.all(16),
-        children: [
-          const Text('İlerlemen aynı hesapta kalır. Sonra bu bilgilerle başka cihazda da giriş yapabilirsin.'),
-          const SizedBox(height: 16),
-          TextField(
-            controller: _username,
-            autocorrect: false,
-            textInputAction: TextInputAction.next,
-            decoration: field('Kullanıcı adı (isteğe bağlı)',
-                helper: '3-30 karakter: küçük harf, rakam, _ . - · boş bırakırsan şimdiki kalır'),
-          ),
-          const SizedBox(height: 12),
-          TextField(
-            controller: _email,
-            keyboardType: TextInputType.emailAddress,
-            autocorrect: false,
-            textInputAction: TextInputAction.next,
-            decoration: field('E-posta'),
-          ),
-          const SizedBox(height: 12),
-          TextField(
-            controller: _password,
-            obscureText: _hidden,
-            textInputAction: TextInputAction.next,
-            decoration: field(
-              'Şifre',
-              helper: 'En az 8 karakter; çok yaygın ya da sadece rakam olamaz',
-              suffix: IconButton(
-                icon: Icon(_hidden ? Icons.visibility : Icons.visibility_off),
-                onPressed: () => setState(() => _hidden = !_hidden),
-              ),
+        InputDecoration(labelText: label, helperText: helper, suffixIcon: suffix);
+    return LuPage.list(
+      title: 'Hesabını kaydet',
+      children: [
+        const Text('İlerlemen aynı hesapta kalır. Sonra bu bilgilerle başka cihazda da giriş yapabilirsin.'),
+        const SizedBox(height: 16),
+        TextField(
+          controller: _username,
+          autocorrect: false,
+          textInputAction: TextInputAction.next,
+          decoration: field('Kullanıcı adı (isteğe bağlı)',
+              helper: '3-30 karakter: küçük harf, rakam, _ . - · boş bırakırsan şimdiki kalır'),
+        ),
+        const SizedBox(height: 12),
+        TextField(
+          controller: _email,
+          keyboardType: TextInputType.emailAddress,
+          autocorrect: false,
+          textInputAction: TextInputAction.next,
+          decoration: field('E-posta'),
+        ),
+        const SizedBox(height: 12),
+        TextField(
+          controller: _password,
+          obscureText: _hidden,
+          textInputAction: TextInputAction.next,
+          decoration: field(
+            'Şifre',
+            helper: 'En az 8 karakter; çok yaygın ya da sadece rakam olamaz',
+            suffix: IconButton(
+              icon: Icon(_hidden ? Icons.visibility : Icons.visibility_off),
+              onPressed: () => setState(() => _hidden = !_hidden),
             ),
           ),
-          const SizedBox(height: 12),
-          TextField(
-            controller: _again,
-            obscureText: _hidden,
-            textInputAction: TextInputAction.done,
-            onSubmitted: (_) => _busy ? null : _save(),
-            decoration: field('Şifre (tekrar)'),
-          ),
-          if (_error != null) ...[
-            const SizedBox(height: 8),
-            Text(_error!, style: TextStyle(color: Theme.of(context).colorScheme.error)),
-          ],
-          const SizedBox(height: 16),
-          FilledButton(
-            onPressed: _busy ? null : _save,
-            child: _busy
-                ? const SizedBox.square(dimension: 18, child: CircularProgressIndicator(strokeWidth: 2))
-                : const Text('Kaydet'),
-          ),
+        ),
+        const SizedBox(height: 12),
+        TextField(
+          controller: _again,
+          obscureText: _hidden,
+          textInputAction: TextInputAction.done,
+          onSubmitted: (_) => _busy ? null : _save(),
+          decoration: field('Şifre (tekrar)'),
+        ),
+        if (_error != null) ...[
+          const SizedBox(height: 8),
+          Text(_error!, style: TextStyle(color: Theme.of(context).colorScheme.error)),
         ],
-      ),
+        const SizedBox(height: 16),
+        FilledButton(
+          onPressed: _busy ? null : _save,
+          child: _busy
+              ? const SizedBox.square(dimension: 18, child: CircularProgressIndicator(strokeWidth: 2))
+              : const Text('Kaydet'),
+        ),
+      ],
     );
   }
 }

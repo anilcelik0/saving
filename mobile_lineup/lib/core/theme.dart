@@ -60,6 +60,8 @@ ThemeData buildTheme() {
         headlineMedium: display(28),
         headlineSmall: display(24),
         titleLarge: display(20),
+        titleMedium: display(17), // section titles of the list screens
+        titleSmall: display(15),
       )
       .apply(bodyColor: LU.ink, displayColor: LU.ink);
   final shape = RoundedRectangleBorder(borderRadius: BorderRadius.circular(LU.radius));
@@ -75,7 +77,32 @@ ThemeData buildTheme() {
       scrolledUnderElevation: 0,
       titleTextStyle: display(20),
     ),
-    cardTheme: CardThemeData(color: LU.surface, elevation: 0, shape: shape),
+    cardTheme: CardThemeData(
+      color: LU.surface,
+      elevation: 1,
+      shadowColor: const Color(0x33141A2E),
+      margin: const EdgeInsets.symmetric(vertical: 5),
+      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(20)),
+    ),
+    listTileTheme: const ListTileThemeData(iconColor: LU.muted),
+    dividerTheme: const DividerThemeData(color: LU.line, space: 1),
+    inputDecorationTheme: InputDecorationTheme(
+      filled: true,
+      fillColor: LU.surface,
+      border: OutlineInputBorder(borderRadius: BorderRadius.circular(LU.radius), borderSide: const BorderSide(color: LU.line)),
+      enabledBorder:
+          OutlineInputBorder(borderRadius: BorderRadius.circular(LU.radius), borderSide: const BorderSide(color: LU.line)),
+      focusedBorder: OutlineInputBorder(
+          borderRadius: BorderRadius.circular(LU.radius), borderSide: const BorderSide(color: LU.primary, width: 2)),
+    ),
+    dialogTheme: DialogThemeData(
+      backgroundColor: LU.surface,
+      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(24)),
+    ),
+    bottomSheetTheme: const BottomSheetThemeData(backgroundColor: LU.bg, showDragHandle: true),
+    segmentedButtonTheme: SegmentedButtonThemeData(
+      style: SegmentedButton.styleFrom(selectedBackgroundColor: LU.primarySoft, selectedForegroundColor: LU.onPrimarySoft),
+    ),
     filledButtonTheme: FilledButtonThemeData(
       style: FilledButton.styleFrom(minimumSize: const Size(64, 52), shape: shape, textStyle: label),
     ),

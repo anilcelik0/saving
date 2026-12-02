@@ -3,6 +3,7 @@ import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../../core/api_client.dart';
+import '../../core/game_ui.dart';
 import '../../core/providers.dart';
 import '../billing/coin_ui.dart';
 import '../billing/coins_data.dart';
@@ -89,8 +90,8 @@ class ArchiveScreen extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final archive = ref.watch(archiveProvider);
     final price = ref.watch(coinsProvider).value?.price(spendArchive);
-    return Scaffold(
-      appBar: AppBar(title: const Text('Geçmiş bulmacalar')),
+    return LuPage(
+      title: 'Geçmiş bulmacalar',
       body: switch (archive) {
         AsyncValue(:final error?) => Center(
             child: Column(
@@ -105,7 +106,9 @@ class ArchiveScreen extends ConsumerWidget {
         AsyncValue(:final value?) => RefreshIndicator(
             onRefresh: () => ref.refresh(archiveProvider.future),
             child: ListView(
+              padding: const EdgeInsets.fromLTRB(20, 4, 20, 24),
               children: [
+                PanelGroup(children: [
                 for (final p in value)
                   ListTile(
                     leading: p.unlocked
@@ -124,6 +127,7 @@ class ArchiveScreen extends ConsumerWidget {
                         : Text(price == null ? 'Kilitli' : '$price jeton'),
                     onTap: () => _open(context, ref, p),
                   ),
+                ]),
               ],
             ),
           ),

@@ -7,22 +7,27 @@ import 'theme.dart';
 
 /// Back button, title and an optional trailing widget (lives, streak counter, ...).
 class GameHeader extends StatelessWidget {
-  const GameHeader({super.key, required this.title, this.trailing});
+  const GameHeader({super.key, required this.title, this.trailing, this.back = true});
 
   final String title;
   final Widget? trailing;
+
+  /// False on screens the session router decides (login without a session): nowhere to go back to.
+  final bool back;
 
   @override
   Widget build(BuildContext context) => Padding(
         padding: const EdgeInsets.fromLTRB(20, 12, 20, 8),
         child: Row(
           children: [
-            CircleIconButton(
-              icon: Icons.chevron_left,
-              tooltip: 'Geri',
-              onPressed: () => context.canPop() ? context.pop() : context.go('/home'),
-            ),
-            const SizedBox(width: 12),
+            if (back) ...[
+              CircleIconButton(
+                icon: Icons.chevron_left,
+                tooltip: 'Geri',
+                onPressed: () => context.canPop() ? context.pop() : context.go('/home'),
+              ),
+              const SizedBox(width: 12),
+            ],
             Expanded(child: Text(title, style: display(20), maxLines: 1, overflow: TextOverflow.ellipsis)),
             ?trailing,
           ],
@@ -106,6 +111,81 @@ class GameMessage extends StatelessWidget {
           children: [
             Padding(padding: const EdgeInsets.all(24), child: Text(text, textAlign: TextAlign.center)),
             FilledButton(onPressed: onAction, child: Text(action)),
+          ],
+        ),
+      );
+}
+
+/// The menu screens (profile, store, challenges, archive, sign-in) in the game screens' look: [GameHeader] over
+/// [body]. Use [LuPage.list] for the usual padded, optionally pull-to-refresh list.
+class LuPage extends StatelessWidget {
+  const LuPage({super.key, required this.title, required this.body, this.trailing, this.back = true});
+
+  /// A padded list (20 px sides like the game screens); [onRefresh] adds pull-to-refresh.
+  LuPage.list({
+    super.key,
+    required this.title,
+    required List<Widget> children,
+    Future<void> Function()? onRefresh,
+    this.trailing,
+    this.back = true,
+  }) : body = _list(children, onRefresh);
+
+  final String title;
+  final Widget body;
+  final Widget? trailing;
+  final bool back;
+
+  static Widget _list(List<Widget> children, Future<void> Function()? onRefresh) {
+    final list = ListView(
+      physics: const AlwaysScrollableScrollPhysics(),
+      padding: const EdgeInsets.fromLTRB(20, 4, 20, 24),
+      children: children,
+    );
+    return onRefresh == null ? list : RefreshIndicator(onRefresh: onRefresh, child: list);
+  }
+
+  @override
+  Widget build(BuildContext context) => Scaffold(
+        body: SafeArea(
+          child: Column(
+            children: [
+              GameHeader(title: title, trailing: trailing, back: back),
+              Expanded(child: body),
+            ],
+          ),
+        ),
+      );
+}
+
+/// Section title of a menu screen (Space Grotesk, with the usual gap above).
+class SectionTitle extends StatelessWidget {
+  const SectionTitle(this.text, {super.key});
+
+  final String text;
+
+  @override
+  Widget build(BuildContext context) => Padding(
+        padding: const EdgeInsets.only(top: 22, bottom: 8),
+        child: Text(text, style: display(17)),
+      );
+}
+
+/// Rows (usually ListTiles) on one white panel, separated by hairlines.
+class PanelGroup extends StatelessWidget {
+  const PanelGroup({super.key, required this.children});
+
+  final List<Widget> children;
+
+  @override
+  Widget build(BuildContext context) => Panel(
+        padding: const EdgeInsets.symmetric(vertical: 4),
+        child: Column(
+          children: [
+            for (final (i, child) in children.indexed) ...[
+              if (i > 0) const Divider(indent: 16, endIndent: 16),
+              child,
+            ],
           ],
         ),
       );

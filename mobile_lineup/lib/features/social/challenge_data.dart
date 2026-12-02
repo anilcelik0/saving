@@ -7,7 +7,7 @@ import '../session/session_controller.dart';
 /// One player's result on a challenge deck.
 class ChallengeEntry {
   const ChallengeEntry({required this.username, required this.runId, required this.score, required this.status,
-      required this.finished, required this.outcome});
+      required this.finished, required this.outcome, this.jokersUsed = 0});
 
   factory ChallengeEntry.fromJson(Map<String, dynamic> json) => ChallengeEntry(
         username: json['username'] as String,
@@ -16,6 +16,7 @@ class ChallengeEntry {
         status: json['status'] as String,
         finished: json['finished'] as bool,
         outcome: json['outcome'] as String?,
+        jokersUsed: json['jokers_used'] as int? ?? 0,
       );
 
   final String username;
@@ -26,6 +27,9 @@ class ChallengeEntry {
 
   /// win | lose | tie (against the creator), null while playing.
   final String? outcome;
+
+  /// Jokers bought in this run (scores count either way; shown next to them).
+  final int jokersUsed;
 }
 
 /// `GET lineup/social/challenges/<code>/`: never the cards, only who played and the scores.
@@ -44,6 +48,7 @@ class Challenge {
     required this.myEntry,
     required this.entries,
     required this.shareText,
+    this.creatorJokers = 0,
   });
 
   factory Challenge.fromJson(Map<String, dynamic> json) => Challenge(
@@ -60,6 +65,7 @@ class Challenge {
         myEntry: json['my_entry'] == null ? null : ChallengeEntry.fromJson(json['my_entry'] as Map<String, dynamic>),
         entries: [for (final e in json['entries'] as List) ChallengeEntry.fromJson(e as Map<String, dynamic>)],
         shareText: json['share_text'] as String,
+        creatorJokers: json['creator_jokers'] as int? ?? 0,
       );
 
   final String code;
@@ -77,6 +83,9 @@ class Challenge {
   final ChallengeEntry? myEntry;
   final List<ChallengeEntry> entries;
   final String shareText;
+
+  /// Jokers the creator used for [creatorScore].
+  final int creatorJokers;
 
   /// Route of the game screen for a challenge run.
   String playRoute(String runId) => '/home/$mode?run=$runId&challenge=$code';

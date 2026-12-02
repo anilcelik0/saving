@@ -4,6 +4,8 @@ import 'package:material_ui/material_ui.dart';
 import 'package:share_plus/share_plus.dart';
 
 import '../../core/api_client.dart';
+import '../../core/game_ui.dart';
+import '../../core/theme.dart';
 import 'challenge_data.dart';
 
 String outcomeText(String? outcome) => switch (outcome) {
@@ -12,6 +14,9 @@ String outcomeText(String? outcome) => switch (outcome) {
       'tie' => 'Berabere',
       _ => 'Oynanıyor',
     };
+
+/// " · 2 joker" after a score (nothing without jokers).
+String jokerText(int jokers) => jokers == 0 ? '' : ' · $jokers joker';
 
 /// Incoming, played and sent challenges + join by code.
 class ChallengesScreen extends ConsumerStatefulWidget {
@@ -39,19 +44,18 @@ class _ChallengesScreenState extends ConsumerState<ChallengesScreen> {
   @override
   Widget build(BuildContext context) {
     final lists = ref.watch(challengeListsProvider);
-    final theme = Theme.of(context);
     Widget section(String title, List<ChallengeRow> rows, Widget Function(ChallengeRow) tile, String empty) => Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
+          crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
-            const SizedBox(height: 16),
-            Text(title, style: theme.textTheme.titleMedium),
-            if (rows.isEmpty) Padding(padding: const EdgeInsets.all(8), child: Text(empty, style: theme.textTheme.bodySmall)),
-            for (final r in rows) tile(r),
+            SectionTitle(title),
+            if (rows.isEmpty)
+              Text(empty, style: const TextStyle(fontSize: 13, color: LU.muted))
+            else
+              PanelGroup(children: [for (final r in rows) tile(r)]),
           ],
         );
     ListTile row(ChallengeRow r, String subtitle) => ListTile(
-          contentPadding: EdgeInsets.zero,
-          title: Text('${r.modeLabel} · ${r.attribute}'),
+          title: Text('${r.modeLabel} · ${r.attribute}', style: const TextStyle(fontWeight: FontWeight.w600)),
           subtitle: Text(subtitle),
           trailing: const Icon(Icons.chevron_right),
           onTap: () async {
@@ -59,13 +63,10 @@ class _ChallengesScreenState extends ConsumerState<ChallengesScreen> {
             ref.invalidate(challengeListsProvider);
           },
         );
-    return Scaffold(
-      appBar: AppBar(title: const Text('Meydan okumalar')),
-      body: RefreshIndicator(
-        onRefresh: () => ref.refresh(challengeListsProvider.future),
-        child: ListView(
-          padding: const EdgeInsets.all(16),
-          children: [
+    return LuPage.list(
+      title: 'Meydan okumalar',
+      onRefresh: () => ref.refresh(challengeListsProvider.future),
+      children: [
             Row(
               children: [
                 Expanded(
@@ -74,7 +75,7 @@ class _ChallengesScreenState extends ConsumerState<ChallengesScreen> {
                     textCapitalization: TextCapitalization.characters,
                     autocorrect: false,
                     onSubmitted: (_) => _join(),
-                    decoration: const InputDecoration(labelText: 'Kodla katıl', border: OutlineInputBorder()),
+                    decoration: const InputDecoration(labelText: 'Kodla katıl'),
                   ),
                 ),
                 const SizedBox(width: 8),
@@ -82,8 +83,8 @@ class _ChallengesScreenState extends ConsumerState<ChallengesScreen> {
               ],
             ),
             const SizedBox(height: 8),
-            Text('Meydan okumak için bir Zaman Çizgisi ya da Seri turunu bitir, sonra "Arkadaşına meydan oku".',
-                style: theme.textTheme.bodySmall),
+            const Text('Meydan okumak için bir Zaman Çizgisi ya da Seri turunu bitir, sonra "Arkadaşına meydan oku".',
+                style: TextStyle(fontSize: 13, color: LU.muted)),
             switch (lists) {
               AsyncValue(:final value?) => Column(
                   crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -91,8 +92,8 @@ class _ChallengesScreenState extends ConsumerState<ChallengesScreen> {
                     section('Gelen', value.incoming,
                         (r) => row(r, '${r.creator} · hedef ${r.creatorScore}'), 'Sana gönderilen meydan okuma yok.'),
                     section('Oynadıklarım', value.played,
-                        (r) => row(r, '${r.creator}: ${r.creatorScore} · sen: ${r.myEntry?.score ?? '-'} · '
-                            '${outcomeText(r.myEntry?.outcome)}'),
+                        (r) => row(r, '${r.creator}: ${r.creatorScore} · sen: ${r.myEntry?.score ?? '-'}'
+                            '${jokerText(r.myEntry?.jokersUsed ?? 0)} · ${outcomeText(r.myEntry?.outcome)}'),
                         'Henüz bir meydan okuma oynamadın.'),
                     section('Gönderdiklerim', value.sent,
                         (r) => row(r, 'skorun ${r.creatorScore} · ${r.entries ?? 0} kişi oynadı'
@@ -107,9 +108,7 @@ class _ChallengesScreenState extends ConsumerState<ChallengesScreen> {
                 ),
               _ => const Padding(padding: EdgeInsets.all(24), child: Center(child: CircularProgressIndicator())),
             },
-          ],
-        ),
-      ),
+      ],
     );
   }
 }
@@ -163,8 +162,8 @@ class _ChallengeScreenState extends ConsumerState<ChallengeScreen> {
   @override
   Widget build(BuildContext context) {
     final async = ref.watch(challengeProvider(widget.code.toUpperCase()));
-    return Scaffold(
-      appBar: AppBar(title: Text('Meydan okuma ${widget.code.toUpperCase()}')),
+    return LuPage(
+      title: 'Meydan okuma ${widget.code.toUpperCase()}',
       body: switch (async) {
         AsyncValue(:final value?) => RefreshIndicator(
             onRefresh: () => ref.refresh(challengeProvider(widget.code.toUpperCase()).future),
@@ -179,27 +178,39 @@ class _ChallengeScreenState extends ConsumerState<ChallengeScreen> {
   }
 
   Widget _body(BuildContext context, Challenge c) {
-    final theme = Theme.of(context);
     final mine = c.myEntry;
     final unit = c.mode == 'timeline' ? 'kart' : 'seri';
     return ListView(
-      padding: const EdgeInsets.all(16),
+      physics: const AlwaysScrollableScrollPhysics(),
+      padding: const EdgeInsets.fromLTRB(20, 4, 20, 24),
       children: [
-        Text(c.isCreator ? 'Senin meydan okuman' : '${c.creator} sana meydan okuyor',
-            style: theme.textTheme.titleLarge),
-        Text('${c.modeLabel} · ${c.attribute}'),
-        const SizedBox(height: 8),
-        Card(
-          child: ListTile(
-            leading: const Icon(Icons.flag),
-            title: Text('Hedef: ${c.creatorScore} $unit'),
-            subtitle: Text(c.expired
-                ? 'Süresi doldu'
-                : 'Son gün: ${c.expiresAt.day}.${c.expiresAt.month}.${c.expiresAt.year} · aynı kartlar, aynı sıra'),
+        Text(c.isCreator ? 'Senin meydan okuman' : '${c.creator} sana meydan okuyor', style: display(24)),
+        const SizedBox(height: 4),
+        Text('${c.modeLabel} · ${c.attribute}', style: const TextStyle(color: LU.muted)),
+        const SizedBox(height: 14),
+        Panel(
+          child: Row(
+            children: [
+              Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  const Text('Hedef', style: TextStyle(fontSize: 13, color: LU.muted)),
+                  Text('${c.creatorScore}', style: display(36, color: LU.accentText)),
+                ],
+              ),
+              const SizedBox(width: 16),
+              Expanded(
+                child: Text(
+                  '$unit${jokerText(c.creatorJokers)}\n${c.expired ? 'Süresi doldu' : 'Son gün: '
+                      '${c.expiresAt.day}.${c.expiresAt.month}.${c.expiresAt.year} · aynı kartlar, aynı sıra'}',
+                  style: const TextStyle(fontSize: 13, color: LU.muted, height: 1.4),
+                ),
+              ),
+            ],
           ),
         ),
+        const SizedBox(height: 12),
         if (c.isCreator) ...[
-          const SizedBox(height: 8),
           FilledButton.icon(
             onPressed: c.expired ? null : () => SharePlus.instance.share(ShareParams(text: c.shareText)),
             icon: const Icon(Icons.share),
@@ -212,7 +223,7 @@ class _ChallengeScreenState extends ConsumerState<ChallengeScreen> {
                 child: TextField(
                   controller: _username,
                   autocorrect: false,
-                  decoration: const InputDecoration(labelText: 'Kullanıcı adına gönder', border: OutlineInputBorder()),
+                  decoration: const InputDecoration(labelText: 'Kullanıcı adına gönder'),
                 ),
               ),
               const SizedBox(width: 8),
@@ -220,52 +231,63 @@ class _ChallengeScreenState extends ConsumerState<ChallengeScreen> {
             ],
           ),
         ] else if (mine == null) ...[
-          const SizedBox(height: 8),
           FilledButton.icon(
             onPressed: _busy || c.expired ? null : () => _play(c),
             icon: const Icon(Icons.play_arrow),
             label: const Text('Kabul et ve oyna (ücretsiz)'),
           ),
         ] else if (!mine.finished) ...[
-          const SizedBox(height: 8),
           FilledButton.icon(
             onPressed: _busy ? null : () => _play(c),
             icon: const Icon(Icons.play_arrow),
             label: Text('Devam et · şu an ${mine.score}'),
           ),
         ] else
-          Card(
-            color: switch (mine.outcome) {
-              'win' => Colors.green.shade100,
-              'lose' => Colors.red.shade100,
-              _ => null,
-            },
-            child: ListTile(
-              leading: const Icon(Icons.emoji_events),
-              title: Text('${outcomeText(mine.outcome)}!'),
-              subtitle: Text('Sen ${mine.score} – ${c.creator} ${c.creatorScore}'),
+          Container(
+            padding: const EdgeInsets.all(16),
+            decoration: BoxDecoration(
+              color: switch (mine.outcome) {
+                'win' => const Color(0xFFDDF5E6),
+                'lose' => const Color(0xFFFDE4E4),
+                _ => LU.surface,
+              },
+              borderRadius: BorderRadius.circular(24),
+            ),
+            child: Row(
+              children: [
+                const Icon(Icons.emoji_events, color: LU.accent, size: 32),
+                const SizedBox(width: 14),
+                Expanded(
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Text('${outcomeText(mine.outcome)}!', style: display(22)),
+                      Text('Sen ${mine.score}${jokerText(mine.jokersUsed)} – ${c.creator} ${c.creatorScore}'
+                          '${jokerText(c.creatorJokers)}'),
+                    ],
+                  ),
+                ),
+              ],
             ),
           ),
-        const SizedBox(height: 16),
-        Text('Oynayanlar', style: theme.textTheme.titleMedium),
+        const SectionTitle('Oynayanlar'),
         if (c.entries.isEmpty)
-          Padding(
-            padding: const EdgeInsets.all(8),
-            child: Text('Henüz kimse oynamadı.', style: theme.textTheme.bodySmall),
-          ),
-        for (final e in c.entries)
-          ListTile(
-            contentPadding: EdgeInsets.zero,
-            leading: Icon(e.finished ? Icons.check_circle_outline : Icons.hourglass_empty),
-            title: Text(e.username),
-            subtitle: Text(e.finished
-                ? '${e.score} $unit · ${switch (e.outcome) {
-                    'win' => '${c.creator} kaybetti',
-                    'lose' => '${c.creator} kazandı',
-                    _ => 'berabere',
-                  }}'
-                : 'oynuyor'),
-          ),
+          const Text('Henüz kimse oynamadı.', style: TextStyle(fontSize: 13, color: LU.muted))
+        else
+          PanelGroup(children: [
+            for (final e in c.entries)
+              ListTile(
+                leading: Icon(e.finished ? Icons.check_circle_outline : Icons.hourglass_empty),
+                title: Text(e.username),
+                subtitle: Text(e.finished
+                    ? '${e.score} $unit${jokerText(e.jokersUsed)} · ${switch (e.outcome) {
+                        'win' => '${c.creator} kaybetti',
+                        'lose' => '${c.creator} kazandı',
+                        _ => 'berabere',
+                      }}'
+                    : 'oynuyor'),
+              ),
+          ]),
       ],
     );
   }

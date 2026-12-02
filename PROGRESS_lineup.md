@@ -293,7 +293,7 @@ Design canvas (claude.ai artifact, private): 3 directions per game. Choices (202
   deploy check), dev tools link debug only. Backend: `cards` in the home daily payload. Tested by the user (2026-12-02).
 - [x] Fix (2026-12-02, by request): daily puzzle highest value on top (axis, cards, attempt grid, solution; display
   only: the client reverses the server's lowest-first order both ways), share text squares in the same order.
-- [ ] **8.5** → moved to 10.8 (2026-12-02): the remaining screens (profile, challenges, login, archive) in the same
+- [x] **8.5** → moved to 10.8, done as 10.8e (2026-12-02): the remaining screens (profile, challenges, login, archive) in the same
   theme, done with the jeton / store screens (the Pro screen becomes the store).
 
 ## Phase 10: Jeton economy + Play Games sign-in (before Phase 9)
@@ -387,8 +387,16 @@ of 5.3/5.4.
     then plays; not enough jeton → store. The run's filter shows next to the attribute; Streak "Yeni tur" keeps it.
     Archive: every past puzzle listed, locked ones show the price and open after a `lineup.archive` spend (or the
     store for Plus); `pro_required` handling removed.
-  - [ ] **10.8e** 8.5: profile, challenges, login, archive in the Gündüz theme; then the legacy `pro` alias / key is
-    removed from the backend.
+  - [x] **10.8e** 8.5 done: theme tokens for the menu screens (Space Grotesk section titles, white rounded inputs,
+    cards, dialogs, sheets) + `LuPage` / `SectionTitle` / `PanelGroup` (core/game_ui.dart; `GameHeader` got `back`).
+    Profile (avatar panel, guest save box, grouped settings, stat panels), store (blue balance panel, grouped packs /
+    uses), challenges (target panel, outcome box, jokers next to scores: `jokers_used`, `creator_jokers`), archive,
+    login, account save, consent, frozen account. Backend: `pro` keys dropped from the home / energy payloads;
+    [shared] billing: no `pro` default (Entitlement.key required, migration billing 0005 = no SQL; dev entitlement
+    endpoint needs `key`).
+  - [ ] **10.8f** (waits for the user's OK: data change on the server) rename the one live admin `pro` entitlement
+    (a Line Up player) to `plus`, then drop `LEGACY_PRO` from `plus_until`.
+  - [ ] **10.8g** Device test of 10.8a-e (first `flutter pub get` + `flutter analyze` with SDK 3.50.1), then fixes.
 - [ ] **10.9** FLOW updated (jeton, Plus, Google sign-in).
 - [ ] **10x** (later, scope to be planned with the user) Card mechanics and new cards: how cards / categories /
   tags work and grow, new card sets (more tags with enough cards for filters, e.g. province regions, clubs).

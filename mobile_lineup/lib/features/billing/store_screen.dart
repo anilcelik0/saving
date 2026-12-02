@@ -3,6 +3,8 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../../core/api_client.dart';
+import '../../core/game_ui.dart';
+import '../../core/theme.dart';
 import '../../core/providers.dart';
 import '../home/home_data.dart';
 import '../profile/profile_data.dart';
@@ -114,44 +116,54 @@ class _StoreScreenState extends ConsumerState<StoreScreen> {
     final adsLeft = home?.adsLeftToday;
     final ads = ref.read(rewardAdsProvider);
 
-    Widget section(String text) => Padding(
-          padding: const EdgeInsets.only(top: 20, bottom: 4),
-          child: Text(text, style: theme.textTheme.titleMedium),
-        );
+    Widget section(String text) => SectionTitle(text);
     Widget benefit(IconData icon, String title, String text) => ListTile(
           contentPadding: EdgeInsets.zero,
           dense: true,
-          leading: Icon(icon, color: theme.colorScheme.primary),
+          leading: Icon(icon, color: LU.accent),
           title: Text(title),
           subtitle: Text(text),
         );
 
-    return Scaffold(
-      appBar: AppBar(title: const Text('Mağaza')),
-      body: RefreshIndicator(
-        onRefresh: () async {
-          ref.read(coinServiceProvider).refresh();
-          await ref.read(coinsProvider.future);
-        },
-        child: ListView(
-          padding: const EdgeInsets.all(16),
-          children: [
-            Card(
-              color: theme.colorScheme.primaryContainer,
-              child: ListTile(
-                leading: const Icon(Icons.toll, size: 32),
-                title: Text(switch (coins) {
-                  AsyncValue(:final value?) => '${value.balance} jeton',
-                  AsyncValue(hasError: true) => 'Bakiye yüklenemedi',
-                  _ => '...',
-                }, style: theme.textTheme.titleLarge),
-                subtitle: const Text('Joker, devam, enerji, arşiv ve filtrelerde kullanılır'),
-                trailing: TextButton(onPressed: () => _showHistory(context), child: const Text('Geçmiş')),
+    return LuPage.list(
+      title: 'Mağaza',
+      onRefresh: () async {
+        ref.read(coinServiceProvider).refresh();
+        await ref.read(coinsProvider.future);
+      },
+      children: [
+            Container(
+              padding: const EdgeInsets.fromLTRB(20, 18, 12, 18),
+              decoration: BoxDecoration(color: LU.primary, borderRadius: BorderRadius.circular(24)),
+              child: Row(
+                children: [
+                  const Icon(Icons.toll, size: 36, color: Colors.white),
+                  const SizedBox(width: 14),
+                  Expanded(
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Text(switch (coins) {
+                          AsyncValue(:final value?) => '${value.balance} jeton',
+                          AsyncValue(hasError: true) => 'Bakiye yüklenemedi',
+                          _ => '...',
+                        }, style: display(28, color: Colors.white)),
+                        const Text('Joker, devam, enerji, arşiv ve filtrelerde kullanılır',
+                            style: TextStyle(fontSize: 13, color: Colors.white70)),
+                      ],
+                    ),
+                  ),
+                  TextButton(
+                    style: TextButton.styleFrom(foregroundColor: Colors.white),
+                    onPressed: () => _showHistory(context),
+                    child: const Text('Geçmiş'),
+                  ),
+                ],
               ),
             ),
             section('Jeton kazan'),
+            PanelGroup(children: [
             ListTile(
-              contentPadding: EdgeInsets.zero,
               leading: const Icon(Icons.ondemand_video),
               title: Text('Reklam izle${adAmount == null ? '' : ', +$adAmount jeton'}'),
               subtitle: Text(adsLeft == null ? 'Ödüllü reklam' : 'Bugün $adsLeft reklam hakkın var'),
@@ -160,6 +172,8 @@ class _StoreScreenState extends ConsumerState<StoreScreen> {
                 child: const Text('İzle'),
               ),
             ),
+            ]),
+            const SizedBox(height: 6),
             if (info != null)
               Text(
                 [
@@ -171,33 +185,33 @@ class _StoreScreenState extends ConsumerState<StoreScreen> {
             section('Jeton paketleri'),
             if (info != null && info.packs.isEmpty)
               const Text('Şu an satışta paket yok.')
-            else
-              for (final pack in info?.packs ?? const <CoinPack>[])
+            else if (info != null)
+              PanelGroup(children: [
+              for (final pack in info.packs)
                 ListTile(
-                  contentPadding: EdgeInsets.zero,
-                  leading: const Icon(Icons.toll),
+                  leading: const Icon(Icons.toll, color: LU.accent),
                   title: Text('${pack.coins} jeton'),
                   trailing: FilledButton(
                     onPressed: _busy || storePrices?.of(pack.productId) == null
                         ? null
-                        : () => _buyPack(pack, info!.balance),
+                        : () => _buyPack(pack, info.balance),
                     child: Text(storePrices?.of(pack.productId) ?? '—'),
                   ),
                 ),
+              ]),
             if (storePrices == null && !prices.isLoading)
               Text(
                 prices.hasError ? 'Mağaza fiyatları yüklenemedi: ${prices.error}' : 'Satın alma bu sürümde kapalı.',
                 style: theme.textTheme.bodySmall,
               ),
             section('Line Up Plus'),
-            Card(
-              color: plus ? theme.colorScheme.secondaryContainer : null,
-              child: Padding(
-                padding: const EdgeInsets.all(12),
-                child: Column(
+            Panel(
+              padding: const EdgeInsets.all(16),
+              child: Column(
                   crossAxisAlignment: CrossAxisAlignment.stretch,
                   children: [
-                    Text(plus ? 'Plus açık' : 'Bir kez al, hepsi açılsın', style: theme.textTheme.titleSmall),
+                    Text(plus ? 'Plus açık ✓' : 'Bir kez al, hepsi açılsın',
+                        style: display(18, color: plus ? LU.right : LU.ink)),
                     benefit(Icons.bolt, 'Sınırsız enerji', 'Zaman Çizgisi ve Seri turları enerji harcamaz.'),
                     benefit(Icons.filter_alt, 'Tüm filtreler', 'Her konu filtresi açık.'),
                     benefit(Icons.replay, 'Ücretsiz devam', 'Can bitince reklamsız, jetonsuz devam et.'),
@@ -214,19 +228,19 @@ class _StoreScreenState extends ConsumerState<StoreScreen> {
                     ],
                   ],
                 ),
-              ),
             ),
             if (info != null && info.prices.isNotEmpty) ...[
               section('Jetonla neler yapılır'),
+              PanelGroup(children: [
               for (final MapEntry(:key, :value) in info.prices.entries)
                 if (_spendLabels[key] case (final title, final text))
                   ListTile(
-                    contentPadding: EdgeInsets.zero,
                     dense: true,
                     title: Text(title),
                     subtitle: Text(text),
                     trailing: Text('$value jeton', style: theme.textTheme.titleSmall),
                   ),
+              ]),
             ],
             if (!kReleaseMode) ...[
               const Divider(height: 32),
@@ -246,9 +260,7 @@ class _StoreScreenState extends ConsumerState<StoreScreen> {
                 ],
               ),
             ],
-          ],
-        ),
-      ),
+      ],
     );
   }
 

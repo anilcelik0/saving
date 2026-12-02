@@ -2,6 +2,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../../core/api_client.dart';
+import '../../core/game_ui.dart';
 import 'session_controller.dart';
 
 /// The account is frozen or waiting for deletion: the game APIs are closed until it is reopened.
@@ -39,21 +40,19 @@ class _InactiveScreenState extends ConsumerState<InactiveScreen> {
         ? 'Hesabın silinmeyi bekliyor${d == null ? '' : ' (${d.day}.${d.month}.${d.year} tarihinde silinecek)'}. '
             'Yeniden açarsan silme iptal edilir ve ilerlemen korunur.'
         : 'Hesabın dondurulmuş. Yeniden açarsan kaldığın yerden devam edersin.';
-    return Scaffold(
-      appBar: AppBar(title: Text(user.username), automaticallyImplyLeading: false),
-      body: ListView(
-        padding: const EdgeInsets.all(16),
-        children: [
-          Text(text),
-          const SizedBox(height: 24),
-          FilledButton(
-            onPressed: _busy ? null : () => _run(controller.reactivate),
-            child: const Text('Hesabımı yeniden aç'),
-          ),
-          const SizedBox(height: 8),
-          OutlinedButton(onPressed: _busy ? null : () => _run(controller.logout), child: const Text('Çıkış yap')),
-        ],
-      ),
+    return LuPage.list(
+      title: user.username,
+      back: false,
+      children: [
+        Text(text),
+        const SizedBox(height: 24),
+        FilledButton(
+          onPressed: _busy ? null : () => _run(controller.reactivate),
+          child: const Text('Hesabımı yeniden aç'),
+        ),
+        const SizedBox(height: 8),
+        OutlinedButton(onPressed: _busy ? null : () => _run(controller.logout), child: const Text('Çıkış yap')),
+      ],
     );
   }
 }

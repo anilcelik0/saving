@@ -3,8 +3,10 @@ import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../../core/api_client.dart';
+import '../../core/game_ui.dart';
 import '../../core/models.dart';
 import '../../core/providers.dart';
+import '../../core/theme.dart';
 import '../billing/reward_ads.dart';
 import '../home/home_data.dart';
 import '../notifications/local_notices.dart';
@@ -27,138 +29,150 @@ class ProfileScreen extends ConsumerWidget {
     final docs = ref.watch(legalDocumentsProvider);
     final theme = Theme.of(context);
     final google = ref.read(googleAuthProvider).configured;
-    return Scaffold(
-      appBar: AppBar(title: const Text('Profil')),
-      body: RefreshIndicator(
-        onRefresh: () => ref.refresh(profileProvider.future),
-        child: ListView(
-          padding: const EdgeInsets.all(16),
-          children: [
-            ListTile(
-              contentPadding: EdgeInsets.zero,
-              leading: const CircleAvatar(child: Icon(Icons.person)),
-              title: Text(user.username, style: theme.textTheme.titleMedium),
-              subtitle: Text(user.isGuest ? 'Misafir hesap · ilerlemen sadece bu cihazda' : user.email),
-            ),
-            if (user.isGuest)
-              Card(
-                child: Padding(
-                  padding: const EdgeInsets.all(12),
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.stretch,
-                    children: [
-                      const Text('Uygulamayı silersen ya da telefon değiştirirsen ilerlemen kaybolur. Hesabını kaydet; '
-                          'başka cihazda da giriş yapabilirsin.'),
-                      const SizedBox(height: 8),
-                      if (google) ...[
-                        FilledButton.icon(
-                          onPressed: () => linkGoogle(context, ref),
-                          icon: const Icon(Icons.account_circle),
-                          label: const Text('Google ile kaydet'),
-                        ),
-                        OutlinedButton(
-                          onPressed: () => context.push('/home/profile/claim'),
-                          child: const Text('E-posta ve şifreyle kaydet'),
-                        ),
-                      ] else
-                        FilledButton(
-                          onPressed: () => context.push('/home/profile/claim'),
-                          child: const Text('Hesabını kaydet'),
-                        ),
-                      TextButton(
-                        onPressed: () => context.push('/home/login'),
-                        child: const Text('Kayıtlı hesabınla giriş yap'),
-                      ),
-                    ],
-                  ),
+    return LuPage.list(
+      title: 'Profil',
+      onRefresh: () => ref.refresh(profileProvider.future),
+      children: [
+        Panel(
+          child: Row(
+            children: [
+              CircleAvatar(
+                radius: 26,
+                backgroundColor: LU.primarySoft,
+                child: Text(user.username.isEmpty ? '?' : user.username[0].toUpperCase(),
+                    style: display(22, color: LU.onPrimarySoft)),
+              ),
+              const SizedBox(width: 14),
+              Expanded(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Text(user.username, style: display(20), maxLines: 1, overflow: TextOverflow.ellipsis),
+                    const SizedBox(height: 2),
+                    Text(user.isGuest ? 'Misafir hesap · ilerlemen sadece bu cihazda' : user.email,
+                        style: const TextStyle(fontSize: 13, color: LU.muted)),
+                  ],
                 ),
-              ),
-            const SizedBox(height: 16),
-            Text('İstatistikler', style: theme.textTheme.titleMedium),
-            switch (stats) {
-              AsyncValue(:final value?) => _Stats(stats: value),
-              AsyncValue(hasError: true) => ListTile(
-                  leading: const Icon(Icons.error_outline),
-                  title: Text('${stats.error}'),
-                  trailing: const Icon(Icons.refresh),
-                  onTap: () => ref.invalidate(profileProvider),
-                ),
-              _ => const Padding(padding: EdgeInsets.all(16), child: LinearProgressIndicator()),
-            },
-            const SizedBox(height: 16),
-            ListTile(
-              contentPadding: EdgeInsets.zero,
-              leading: const Icon(Icons.toll),
-              title: const Text('Mağaza'),
-              subtitle: const Text('Jeton, paketler, Line Up Plus'),
-              trailing: const Icon(Icons.chevron_right),
-              onTap: () => context.push('/home/store'),
-            ),
-            const SizedBox(height: 16),
-            Text('Yasal metinler', style: theme.textTheme.titleMedium),
-            for (final doc in docs.value ?? const <LegalDocument>[])
-              ListTile(
-                contentPadding: EdgeInsets.zero,
-                leading: const Icon(Icons.description_outlined),
-                title: Text(doc.title),
-                subtitle: Text('sürüm ${doc.version}'),
-                onTap: () => showLegalDocument(context, ref, doc),
-              ),
-            const _AdPrivacyTile(),
-            const SizedBox(height: 16),
-            Text('Bildirimler', style: theme.textTheme.titleMedium),
-            const _NoticeSwitch(
-              prefKey: LocalNotices.prefEnergy,
-              title: 'Enerji dolunca haber ver',
-            ),
-            const _NoticeSwitch(
-              prefKey: LocalNotices.prefDaily,
-              title: 'Günlük bulmaca hatırlatması (07:30)',
-            ),
-            const SizedBox(height: 16),
-            Text('Hesap', style: theme.textTheme.titleMedium),
-            if (!user.isGuest && user.googleEmail.isNotEmpty)
-              ListTile(
-                contentPadding: EdgeInsets.zero,
-                leading: const Icon(Icons.account_circle),
-                title: const Text('Google hesabı bağlı'),
-                subtitle: Text(user.googleEmail),
-              )
-            else if (!user.isGuest && google)
-              ListTile(
-                contentPadding: EdgeInsets.zero,
-                leading: const Icon(Icons.account_circle),
-                title: const Text('Google hesabını bağla'),
-                subtitle: const Text('Şifresiz, tek dokunuşla giriş'),
-                onTap: () => linkGoogle(context, ref),
-              ),
-            if (!user.isGuest) ...[
-              ListTile(
-                contentPadding: EdgeInsets.zero,
-                leading: const Icon(Icons.logout),
-                title: const Text('Çıkış yap'),
-                onTap: () => _logout(context, ref),
-              ),
-              ListTile(
-                contentPadding: EdgeInsets.zero,
-                leading: const Icon(Icons.ac_unit),
-                title: const Text('Hesabı dondur'),
-                subtitle: const Text('Verilerin saklanır; tekrar giriş yapınca yeniden açabilirsin'),
-                onTap: () => _accountAction(context, ref, user, delete: false),
               ),
             ],
+          ),
+        ),
+        if (user.isGuest) ...[
+          const SizedBox(height: 12),
+          Container(
+            padding: const EdgeInsets.all(16),
+            decoration: BoxDecoration(color: LU.accentSoft, borderRadius: BorderRadius.circular(24)),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              children: [
+                const Text(
+                  'Uygulamayı silersen ya da telefon değiştirirsen ilerlemen kaybolur. Hesabını kaydet; başka '
+                  'cihazda da giriş yapabilirsin.',
+                  style: TextStyle(color: LU.onAccentSoft),
+                ),
+                const SizedBox(height: 12),
+                if (google) ...[
+                  FilledButton.icon(
+                    onPressed: () => linkGoogle(context, ref),
+                    icon: const Icon(Icons.account_circle),
+                    label: const Text('Google ile kaydet'),
+                  ),
+                  const SizedBox(height: 8),
+                  OutlinedButton(
+                    onPressed: () => context.push('/home/profile/claim'),
+                    child: const Text('E-posta ve şifreyle kaydet'),
+                  ),
+                ] else
+                  FilledButton(
+                    onPressed: () => context.push('/home/profile/claim'),
+                    child: const Text('Hesabını kaydet'),
+                  ),
+                TextButton(
+                  onPressed: () => context.push('/home/login'),
+                  child: const Text('Kayıtlı hesabınla giriş yap'),
+                ),
+              ],
+            ),
+          ),
+        ],
+        const SectionTitle('İstatistikler'),
+        switch (stats) {
+          AsyncValue(:final value?) => _Stats(stats: value),
+          AsyncValue(hasError: true) => PanelGroup(children: [
+              ListTile(
+                leading: const Icon(Icons.error_outline),
+                title: Text('${stats.error}'),
+                trailing: const Icon(Icons.refresh),
+                onTap: () => ref.invalidate(profileProvider),
+              ),
+            ]),
+          _ => const Padding(padding: EdgeInsets.all(16), child: LinearProgressIndicator()),
+        },
+        const SizedBox(height: 12),
+        PanelGroup(children: [
+          ListTile(
+            leading: const Icon(Icons.toll, color: LU.accent),
+            title: const Text('Mağaza'),
+            subtitle: const Text('Jeton, paketler, Line Up Plus'),
+            trailing: const Icon(Icons.chevron_right),
+            onTap: () => context.push('/home/store'),
+          ),
+        ]),
+        const SectionTitle('Bildirimler'),
+        const PanelGroup(children: [
+          _NoticeSwitch(prefKey: LocalNotices.prefEnergy, title: 'Enerji dolunca haber ver'),
+          _NoticeSwitch(prefKey: LocalNotices.prefDaily, title: 'Günlük bulmaca hatırlatması (07:30)'),
+        ]),
+        const SectionTitle('Yasal metinler'),
+        PanelGroup(children: [
+          for (final doc in docs.value ?? const <LegalDocument>[])
             ListTile(
-              contentPadding: EdgeInsets.zero,
-              leading: Icon(Icons.delete_outline, color: theme.colorScheme.error),
-              title: Text('Hesabı sil', style: TextStyle(color: theme.colorScheme.error)),
-              subtitle: Text(user.isGuest
-                  ? 'Misafir hesabın ve tüm ilerlemen silinir'
-                  : 'Bekleme süresi içinde giriş yaparak iptal edebilirsin'),
-              onTap: () => _accountAction(context, ref, user, delete: true),
+              leading: const Icon(Icons.description_outlined),
+              title: Text(doc.title),
+              subtitle: Text('sürüm ${doc.version}'),
+              trailing: const Icon(Icons.chevron_right),
+              onTap: () => showLegalDocument(context, ref, doc),
+            ),
+        ]),
+        const _AdPrivacyTile(), // only where Google's consent message applies
+        const SectionTitle('Hesap'),
+        PanelGroup(children: [
+          if (!user.isGuest && user.googleEmail.isNotEmpty)
+            ListTile(
+              leading: const Icon(Icons.account_circle),
+              title: const Text('Google hesabı bağlı'),
+              subtitle: Text(user.googleEmail),
+            )
+          else if (!user.isGuest && google)
+            ListTile(
+              leading: const Icon(Icons.account_circle),
+              title: const Text('Google hesabını bağla'),
+              subtitle: const Text('Şifresiz, tek dokunuşla giriş'),
+              onTap: () => linkGoogle(context, ref),
+            ),
+          if (!user.isGuest) ...[
+            ListTile(
+              leading: const Icon(Icons.logout),
+              title: const Text('Çıkış yap'),
+              onTap: () => _logout(context, ref),
+            ),
+            ListTile(
+              leading: const Icon(Icons.ac_unit),
+              title: const Text('Hesabı dondur'),
+              subtitle: const Text('Verilerin saklanır; tekrar giriş yapınca yeniden açabilirsin'),
+              onTap: () => _accountAction(context, ref, user, delete: false),
             ),
           ],
-        ),
-      ),
+          ListTile(
+            leading: Icon(Icons.delete_outline, color: theme.colorScheme.error),
+            title: Text('Hesabı sil', style: TextStyle(color: theme.colorScheme.error)),
+            subtitle: Text(user.isGuest
+                ? 'Misafir hesabın ve tüm ilerlemen silinir'
+                : 'Bekleme süresi içinde giriş yaparak iptal edebilirsin'),
+            onTap: () => _accountAction(context, ref, user, delete: true),
+          ),
+        ]),
+      ],
     );
   }
 
@@ -231,7 +245,6 @@ class _NoticeSwitchState extends ConsumerState<_NoticeSwitch> {
 
   @override
   Widget build(BuildContext context) => SwitchListTile(
-        contentPadding: EdgeInsets.zero,
         title: Text(widget.title),
         value: _on ?? true,
         onChanged: _on == null ? null : _set,
@@ -247,7 +260,6 @@ class _AdPrivacyTile extends ConsumerWidget {
     final required = ref.watch(_adPrivacyRequiredProvider).value ?? false;
     if (!required) return const SizedBox.shrink();
     return ListTile(
-      contentPadding: EdgeInsets.zero,
       leading: const Icon(Icons.privacy_tip_outlined),
       title: const Text('Reklam gizlilik ayarları'),
       onTap: () => ref.read(rewardAdsProvider).showPrivacyOptions(),
@@ -359,10 +371,10 @@ class _Stats extends StatelessWidget {
         );
     return Column(
       children: [
-        Card(
-          child: Padding(
-            padding: const EdgeInsets.all(12),
-            child: Column(
+        Panel(
+          margin: const EdgeInsets.only(bottom: 10),
+          padding: const EdgeInsets.all(16),
+          child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 Text('Günlük Bulmaca', style: theme.textTheme.titleSmall),
@@ -375,24 +387,22 @@ class _Stats extends StatelessWidget {
                 bar('Çözülemedi', d['fail'] ?? 0),
               ],
             ),
-          ),
         ),
-        Card(
-          child: Padding(
-            padding: const EdgeInsets.all(12),
-            child: Column(
+        Panel(
+          margin: const EdgeInsets.only(bottom: 10),
+          padding: const EdgeInsets.all(16),
+          child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 Text('Zaman Çizgisi', style: theme.textTheme.titleSmall),
                 row('Biten tur / galibiyet', '${stats.timelinePlayed} / ${stats.timelineWins}'),
                 row('En çok kart', '${stats.timelineBest}'),
-                const Divider(),
+                const Divider(height: 20),
                 Text('Seri', style: theme.textTheme.titleSmall),
                 row('Biten tur', '${stats.streakPlayed}'),
                 row('Rekor', '${stats.streakBest}'),
               ],
             ),
-          ),
         ),
       ],
     );

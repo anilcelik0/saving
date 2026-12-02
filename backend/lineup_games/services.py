@@ -80,7 +80,7 @@ def energy_rules() -> energy.EnergyRules:
 
 
 PLUS = "plus"  # one-time purchase, no end date
-LEGACY_PRO = "pro"  # the former subscription key (admin / dev rows); read until the mobile switches (10.8)
+LEGACY_PRO = "pro"  # the former subscription key: old admin rows still read until they are renamed to plus
 PLUS_FOREVER = datetime.max.replace(tzinfo=UTC)  # Plus without an end date
 
 
@@ -116,7 +116,6 @@ def energy_payload(user, now: datetime | None = None) -> dict:
         "unlimited": unlimited is not None,
         "unlimited_seconds": None if unlimited in (None, PLUS_FOREVER) else _seconds(unlimited, now),
         "plus": plus_until(user) is not None,
-        "pro": plus_until(user) is not None,  # old mobile key, removed in 10.8
         "next_in_seconds": _seconds(energy.next_at(state, rules), now),
         "full_in_seconds": _seconds(energy.full_at(state, rules), now),
     }
@@ -718,7 +717,6 @@ def home_payload(user) -> dict:
         "timeline_wins": stats["timeline_wins"],
         "daily": daily_home(user),
         "plus": plus_payload(user),
-        "pro": plus_payload(user),  # old mobile key, removed in 10.8
         "coins": billing.coin_balance(user),
         "ads_left_today": billing.ads_left_today(user),
     }

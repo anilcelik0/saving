@@ -3,6 +3,7 @@ import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../../core/api_client.dart';
+import '../../core/game_ui.dart';
 import 'google_auth.dart';
 import 'session_controller.dart';
 
@@ -95,78 +96,75 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
   Widget build(BuildContext context) {
     final session = ref.watch(sessionProvider).value;
     final needsLogin = session is SessionNeedsLogin;
-    return Scaffold(
-      appBar: AppBar(title: const Text('Giriş yap'), automaticallyImplyLeading: !needsLogin),
-      body: ListView(
-        padding: const EdgeInsets.all(16),
-        children: [
-          Text(needsLogin
-              ? 'Devam etmek için hesabına giriş yap.'
-              : 'Kayıtlı hesabınla giriş yaparsan ilerlemen bu cihaza gelir.'),
-          if (ref.read(googleAuthProvider).configured) ...[
-            const SizedBox(height: 16),
-            FilledButton.icon(
-              onPressed: _busy ? null : _google,
-              icon: const Icon(Icons.account_circle),
-              label: const Text('Google ile giriş yap'),
-            ),
-            if (widget.fromGuest) ...[
-              const SizedBox(height: 4),
-              Text('Bu Google hesabıyla daha önce oynamadıysan misafir ilerlemen bu hesaba kaydedilir.',
-                  style: Theme.of(context).textTheme.bodySmall),
-            ],
-            const SizedBox(height: 16),
-            const Row(children: [
-              Expanded(child: Divider()),
-              Padding(padding: EdgeInsets.symmetric(horizontal: 8), child: Text('ya da')),
-              Expanded(child: Divider()),
-            ]),
-          ],
+    return LuPage.list(
+      title: 'Giriş yap',
+      back: !needsLogin,
+      children: [
+        Text(needsLogin
+            ? 'Devam etmek için hesabına giriş yap.'
+            : 'Kayıtlı hesabınla giriş yaparsan ilerlemen bu cihaza gelir.'),
+        if (ref.read(googleAuthProvider).configured) ...[
+          const SizedBox(height: 16),
+          FilledButton.icon(
+            onPressed: _busy ? null : _google,
+            icon: const Icon(Icons.account_circle),
+            label: const Text('Google ile giriş yap'),
+          ),
           if (widget.fromGuest) ...[
-            const SizedBox(height: 8),
-            Text('Dikkat: e-posta ve şifreyle girersen bu cihazdaki misafir ilerlemen o hesaba taşınmaz.',
-                style: TextStyle(color: Theme.of(context).colorScheme.error)),
+            const SizedBox(height: 4),
+            Text('Bu Google hesabıyla daha önce oynamadıysan misafir ilerlemen bu hesaba kaydedilir.',
+                style: Theme.of(context).textTheme.bodySmall),
           ],
           const SizedBox(height: 16),
-          TextField(
-            controller: _identifier,
-            keyboardType: TextInputType.emailAddress,
-            autocorrect: false,
-            textInputAction: TextInputAction.next,
-            decoration: const InputDecoration(labelText: 'E-posta ya da kullanıcı adı', border: OutlineInputBorder()),
-          ),
-          const SizedBox(height: 12),
-          TextField(
-            controller: _password,
-            obscureText: _hidden,
-            textInputAction: TextInputAction.done,
-            onSubmitted: (_) => _busy ? null : _login(),
-            decoration: InputDecoration(
-              labelText: 'Şifre',
-              border: const OutlineInputBorder(),
-              suffixIcon: IconButton(
-                icon: Icon(_hidden ? Icons.visibility : Icons.visibility_off),
-                onPressed: () => setState(() => _hidden = !_hidden),
-              ),
+          const Row(children: [
+            Expanded(child: Divider()),
+            Padding(padding: EdgeInsets.symmetric(horizontal: 8), child: Text('ya da')),
+            Expanded(child: Divider()),
+          ]),
+        ],
+        if (widget.fromGuest) ...[
+          const SizedBox(height: 8),
+          Text('Dikkat: e-posta ve şifreyle girersen bu cihazdaki misafir ilerlemen o hesaba taşınmaz.',
+              style: TextStyle(color: Theme.of(context).colorScheme.error)),
+        ],
+        const SizedBox(height: 16),
+        TextField(
+          controller: _identifier,
+          keyboardType: TextInputType.emailAddress,
+          autocorrect: false,
+          textInputAction: TextInputAction.next,
+          decoration: const InputDecoration(labelText: 'E-posta ya da kullanıcı adı'),
+        ),
+        const SizedBox(height: 12),
+        TextField(
+          controller: _password,
+          obscureText: _hidden,
+          textInputAction: TextInputAction.done,
+          onSubmitted: (_) => _busy ? null : _login(),
+          decoration: InputDecoration(
+            labelText: 'Şifre',
+            suffixIcon: IconButton(
+              icon: Icon(_hidden ? Icons.visibility : Icons.visibility_off),
+              onPressed: () => setState(() => _hidden = !_hidden),
             ),
           ),
-          if (_error != null) ...[
-            const SizedBox(height: 8),
-            Text(_error!, style: TextStyle(color: Theme.of(context).colorScheme.error)),
-          ],
-          const SizedBox(height: 16),
-          FilledButton(
-            onPressed: _busy ? null : _login,
-            child: _busy
-                ? const SizedBox.square(dimension: 18, child: CircularProgressIndicator(strokeWidth: 2))
-                : const Text('Giriş yap'),
-          ),
-          if (needsLogin) ...[
-            const SizedBox(height: 24),
-            TextButton(onPressed: _busy ? null : _startAsGuest, child: const Text('Misafir olarak yeni başla')),
-          ],
+        ),
+        if (_error != null) ...[
+          const SizedBox(height: 8),
+          Text(_error!, style: TextStyle(color: Theme.of(context).colorScheme.error)),
         ],
-      ),
+        const SizedBox(height: 16),
+        FilledButton(
+          onPressed: _busy ? null : _login,
+          child: _busy
+              ? const SizedBox.square(dimension: 18, child: CircularProgressIndicator(strokeWidth: 2))
+              : const Text('Giriş yap'),
+        ),
+        if (needsLogin) ...[
+          const SizedBox(height: 24),
+          TextButton(onPressed: _busy ? null : _startAsGuest, child: const Text('Misafir olarak yeni başla')),
+        ],
+      ],
     );
   }
 }
