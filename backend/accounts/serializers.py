@@ -43,16 +43,27 @@ class UserSerializer(serializers.ModelSerializer):
     pending_legal = serializers.SerializerMethodField(
         help_text="Current legal documents the user has not accepted yet; the client asks before continuing"
     )
+    has_password = serializers.SerializerMethodField(
+        help_text="False for Google-only accounts: freeze / delete are confirmed with a fresh Google id_token"
+    )
+    google_email = serializers.SerializerMethodField(help_text="Email of the linked Google account ('' = none)")
 
     class Meta:
         model = User
         fields = ["id", "app", "username", "email", "first_name", "last_name", "date_joined", "pending_legal",
-                  "account_status", "delete_after", "is_guest"]
+                  "account_status", "delete_after", "is_guest", "has_password", "google_email"]
         read_only_fields = ["id", "app", "username", "email", "date_joined", "account_status", "delete_after",
                             "is_guest"]
 
     def get_pending_legal(self, obj):
         return LegalDocumentSerializer(legal.pending_documents(obj), many=True, context=self.context).data
+
+    def get_has_password(self, obj) -> bool:
+        return obj.has_usable_password()
+
+    def get_google_email(self, obj) -> str:
+        identity = next((i for i in obj.identities.all() if i.provider == "google"), None)
+        return identity.email if identity else ""
 
 
 def _accepted_documents(app, ids) -> tuple[list[LegalDocument], str | None]:
