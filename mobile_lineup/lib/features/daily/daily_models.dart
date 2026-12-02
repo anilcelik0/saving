@@ -75,7 +75,7 @@ class DailyPuzzle {
   final List<GameCard> solution;
   final String? share;
 
-  /// A past day's puzzle (Pro archive): no countdown, no streak.
+  /// A past day's puzzle (archive: Plus or jeton): no countdown, no streak.
   final bool archived;
   final DateTime fetchedAt;
 

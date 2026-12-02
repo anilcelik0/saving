@@ -381,7 +381,12 @@ of 5.3/5.4.
     da"), Streak names the answer and rings its button (equal: both). Continue: ad, or "N jetonla devam" (Plus stays
     free). No-energy dialog: "Enerjiyi doldur · N jeton". Not enough jeton → SnackBar with "Mağaza". Daily puzzle
     shows "+N jeton kazandın!" (`coins_earned`) and refreshes the balance.
-  - [ ] **10.8d** Filter picker on run start (topics + tags, lock / unlock with jeton), archive unlock with jeton.
+  - [x] **10.8d** Filters (`filters/run_filters.dart`): "Konu seçerek oyna" under the difficulty cards (Timeline) /
+    the start button (Streak) opens a sheet from `runs/filters/` (Timeline: difficulty segments): a topic plays at
+    once (free), an open tag too (its own record shown), a locked tag asks to spend `lineup.filter` (for good) and
+    then plays; not enough jeton → store. The run's filter shows next to the attribute; Streak "Yeni tur" keeps it.
+    Archive: every past puzzle listed, locked ones show the price and open after a `lineup.archive` spend (or the
+    store for Plus); `pro_required` handling removed.
   - [ ] **10.8e** 8.5: profile, challenges, login, archive in the Gündüz theme; then the legacy `pro` alias / key is
     removed from the backend.
 - [ ] **10.9** FLOW updated (jeton, Plus, Google sign-in).

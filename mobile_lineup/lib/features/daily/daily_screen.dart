@@ -21,7 +21,7 @@ import 'daily_models.dart';
 class DailyScreen extends ConsumerWidget {
   const DailyScreen({super.key, this.number});
 
-  /// null = today's puzzle; else a past one (Pro archive).
+  /// null = today's puzzle; else a past one (archive: Plus or jeton).
   final int? number;
 
   @override

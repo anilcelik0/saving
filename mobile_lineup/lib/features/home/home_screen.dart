@@ -19,7 +19,7 @@ final _healthProvider = FutureProvider.autoDispose<String>((ref) async {
 });
 
 /// Main menu (Phase 8 "Gündüz" design): energy, today's puzzle as the big card, the two modes side by side,
-/// challenges and Pro. A run being played is resumed from its tile.
+/// challenges and the store (Plus). A run being played is resumed from its tile.
 class HomeScreen extends ConsumerWidget {
   const HomeScreen({super.key});
 
@@ -413,7 +413,7 @@ class _Tile extends StatelessWidget {
   }
 }
 
-/// Line Up Pro at the bottom: an outlined row (or "active" when the user has it).
+/// Store / Line Up Plus at the bottom: an outlined row (or "Plus açık" when the user has it).
 class _PlusTile extends StatelessWidget {
   const _PlusTile({required this.active, required this.onTap});
 

@@ -35,7 +35,7 @@ class DailyView {
 /// Server order (lowest first) <-> screen order (highest on top).
 List<GameCard> _onScreen(List<GameCard> serverOrder) => serverOrder.reversed.toList();
 
-/// null = today's puzzle; a number = that past puzzle (Pro archive).
+/// null = today's puzzle; a number = that past puzzle (archive: Plus or jeton).
 final dailyProvider =
     AsyncNotifierProvider.autoDispose.family<DailyController, DailyView, int?>(DailyController.new);
 

@@ -3,6 +3,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../core/api_client.dart';
 import '../../core/providers.dart';
 import '../billing/coins_data.dart';
+import '../filters/run_filters.dart';
 import '../home/home_data.dart';
 import 'timeline_api.dart';
 import 'timeline_models.dart';
@@ -62,11 +63,12 @@ class TimelineController extends AsyncNotifier<TimelineView> {
   Future<TimelineView> build() async =>
       TimelineView(run: runId == null ? await _api.playing() : await _api.get(runId!));
 
-  Future<void> start(String difficulty) async {
+  /// [filter]: a topic / tag from the filter sheet (its difficulty wins).
+  Future<void> start(String difficulty, {RunFilter? filter}) async {
     final current = state.value ?? const TimelineView();
     state = AsyncData(current.copyWith(busy: true, clearLast: true));
     try {
-      state = AsyncData(TimelineView(run: await _api.start(difficulty: difficulty)));
+      state = AsyncData(TimelineView(run: await _api.start(difficulty: difficulty, filter: filter)));
       ref.invalidate(homeProvider);
     } on ApiException catch (e) {
       state = AsyncData(e.code == 'no_energy'

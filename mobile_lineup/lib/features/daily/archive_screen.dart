@@ -4,11 +4,13 @@ import 'package:material_ui/material_ui.dart';
 
 import '../../core/api_client.dart';
 import '../../core/providers.dart';
+import '../billing/coin_ui.dart';
+import '../billing/coins_data.dart';
 import '../session/session_controller.dart';
 
 class ArchiveEntry {
   const ArchiveEntry({required this.number, required this.date, required this.attribute, required this.status,
-      required this.solvedIn});
+      required this.solvedIn, required this.unlocked});
 
   factory ArchiveEntry.fromJson(Map<String, dynamic> json) => ArchiveEntry(
         number: json['number'] as int,
@@ -16,6 +18,7 @@ class ArchiveEntry {
         attribute: json['attribute'] as String,
         status: json['status'] as String,
         solvedIn: json['solved_in'] as int?,
+        unlocked: json['unlocked'] as bool? ?? true,
       );
 
   final int number;
@@ -25,40 +28,70 @@ class ArchiveEntry {
   /// new | playing | won | lost
   final String status;
   final int? solvedIn;
+
+  /// Plus, or bought with jeton (`lineup.archive`); a locked puzzle is bought before it opens.
+  final bool unlocked;
 }
 
-/// `GET daily/archive/` (Pro). A non-Pro user gets ApiException code `pro_required`.
+/// `GET daily/archive/`: every past puzzle; [ArchiveEntry.unlocked] says which can be played.
 final archiveProvider = FutureProvider.autoDispose<List<ArchiveEntry>>((ref) async {
   ref.watch(currentUserIdProvider);
   final data = await ref.watch(apiClientProvider).get('lineup/games/daily/archive/');
   return [for (final p in data['puzzles'] as List) ArchiveEntry.fromJson(p as Map<String, dynamic>)];
 });
 
-/// Past daily puzzles (Pro). Solving one later does not count for the daily streak.
+/// Past daily puzzles: open with Plus, or one by one for jeton (kept for good). Solving one later does not count
+/// for the daily streak and earns no jeton.
 class ArchiveScreen extends ConsumerWidget {
   const ArchiveScreen({super.key});
+
+  Future<void> _open(BuildContext context, WidgetRef ref, ArchiveEntry p) async {
+    if (!p.unlocked) {
+      final price = ref.read(coinsProvider).value?.price(spendArchive);
+      final ok = await showDialog<bool>(
+        context: context,
+        builder: (context) => AlertDialog(
+          title: Text('#${p.number} bulmacası'),
+          content: Text('Bu bulmacayı ${price == null ? 'jetonla' : '$price jetonla'} aç. '
+              'Plus alırsan bütün arşiv açılır.'),
+          actions: [
+            TextButton(onPressed: () => Navigator.pop(context, false), child: const Text('Vazgeç')),
+            TextButton(
+              onPressed: () {
+                Navigator.pop(context, false);
+                context.push('/home/store');
+              },
+              child: const Text('Plus'),
+            ),
+            FilledButton(onPressed: () => Navigator.pop(context, true), child: const Text('Aç')),
+          ],
+        ),
+      );
+      if (ok != true || !context.mounted) return;
+      try {
+        await ref.read(coinServiceProvider).spend(spendArchive, target: '${p.number}');
+      } on ApiException catch (e) {
+        if (!context.mounted) return;
+        if (e.code == 'not_enough_coins') {
+          showNotEnoughCoins(context);
+        } else {
+          ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(e.message)));
+        }
+        return;
+      }
+    }
+    if (!context.mounted) return;
+    await context.push('/home/archive/${p.number}');
+    ref.invalidate(archiveProvider);
+  }
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final archive = ref.watch(archiveProvider);
+    final price = ref.watch(coinsProvider).value?.price(spendArchive);
     return Scaffold(
       appBar: AppBar(title: const Text('Geçmiş bulmacalar')),
       body: switch (archive) {
-        AsyncValue(:final error?) when error is ApiException && error.code == 'pro_required' => Center(
-            child: Padding(
-              padding: const EdgeInsets.all(24),
-              child: Column(
-                mainAxisSize: MainAxisSize.min,
-                children: [
-                  const Icon(Icons.workspace_premium, size: 48),
-                  const SizedBox(height: 12),
-                  const Text('Geçmiş günlerin bulmacalarını çözmek Pro üyelere özel.', textAlign: TextAlign.center),
-                  const SizedBox(height: 16),
-                  FilledButton(onPressed: () => context.push('/home/store'), child: const Text('Mağazaya git')),
-                ],
-              ),
-            ),
-          ),
         AsyncValue(:final error?) => Center(
             child: Column(
               mainAxisSize: MainAxisSize.min,
@@ -75,20 +108,21 @@ class ArchiveScreen extends ConsumerWidget {
               children: [
                 for (final p in value)
                   ListTile(
-                    leading: Text(switch (p.status) {
-                      'won' => '🟩',
-                      'lost' => '🟥',
-                      'playing' => '🟨',
-                      _ => '⬜',
-                    }, style: const TextStyle(fontSize: 22)),
+                    leading: p.unlocked
+                        ? Text(switch (p.status) {
+                            'won' => '🟩',
+                            'lost' => '🟥',
+                            'playing' => '🟨',
+                            _ => '⬜',
+                          }, style: const TextStyle(fontSize: 22))
+                        : const Icon(Icons.lock_outline),
                     title: Text('#${p.number} · ${p.attribute}'),
                     subtitle: Text('${p.date.day}.${p.date.month}.${p.date.year}'
                         '${p.solvedIn != null ? ' · ${p.solvedIn}. denemede çözüldü' : ''}'),
-                    trailing: const Icon(Icons.chevron_right),
-                    onTap: () async {
-                      await context.push('/home/archive/${p.number}');
-                      ref.invalidate(archiveProvider);
-                    },
+                    trailing: p.unlocked
+                        ? const Icon(Icons.chevron_right)
+                        : Text(price == null ? 'Kilitli' : '$price jeton'),
+                    onTap: () => _open(context, ref, p),
                   ),
               ],
             ),

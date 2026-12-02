@@ -114,7 +114,7 @@ class _EnergyBadgeState extends ConsumerState<EnergyBadge> {
   }
 }
 
-/// Shown when a start returns `no_energy`: +1 energy for a rewarded ad (granted by the server) or Pro.
+/// Shown when a start returns `no_energy`: +1 energy for a rewarded ad (granted by the server), a jeton refill or Plus.
 Future<void> showNoEnergyDialog(BuildContext context, WidgetRef ref) async {
   ref.invalidate(homeProvider);
   HomeInfo? home;

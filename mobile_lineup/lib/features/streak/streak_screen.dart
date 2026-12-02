@@ -7,6 +7,7 @@ import '../../core/game_ui.dart';
 import '../../core/theme.dart';
 import '../billing/coin_ui.dart';
 import '../billing/continue_offer.dart';
+import '../filters/run_filters.dart';
 import '../home/energy_widgets.dart';
 import '../home/home_data.dart';
 import '../social/challenge_buttons.dart';
@@ -142,6 +143,17 @@ class _Intro extends ConsumerWidget {
             icon: const Icon(Icons.bolt),
             label: const Text('Başla · 1 enerji'),
           ),
+        if (!busy) ...[
+          const SizedBox(height: 8),
+          OutlinedButton.icon(
+            onPressed: () async {
+              final filter = await pickRunFilter(context, mode: 'streak');
+              if (filter != null) ref.read(streakProvider(null).notifier).start(filter: filter);
+            },
+            icon: const Icon(Icons.filter_alt_outlined),
+            label: const Text('Konu seçerek oyna'),
+          ),
+        ],
       ],
     );
   }
@@ -174,7 +186,7 @@ class _Board extends ConsumerWidget {
               Expanded(
                 child: Text(
                   !playing
-                      ? a.name
+                      ? '${a.name}${run.filter?.tagName == null ? '' : ' · ${run.filter!.tagName}'}'
                       : hint != null
                           ? 'Joker: sıradaki kart ${switch (hint) {
                               _higher => a.higherLabel,
@@ -619,7 +631,7 @@ class _EndPanel extends ConsumerWidget {
                     child: const Text('Sonucu gör'),
                   )
                 : FilledButton(
-                    onPressed: busy ? null : () => ref.read(provider.notifier).start(),
+                    onPressed: busy ? null : () => ref.read(provider.notifier).start(filter: run.filter),
                     child: const Text('Yeni tur · ⚡1'),
                   ),
           ),

@@ -1,3 +1,4 @@
+import '../filters/run_filters.dart';
 import '../timeline/timeline_models.dart';
 
 /// A Streak run (`mode=streak`). [open] carries its value; [current] never does until it is guessed.
@@ -15,6 +16,7 @@ class StreakRun {
     required this.history,
     this.jokersUsed = 0,
     this.hintAnswer,
+    this.filter,
   });
 
   factory StreakRun.fromJson(Map<String, dynamic> json) => StreakRun(
@@ -33,6 +35,7 @@ class StreakRun {
           {'answer': final String answer} => answer,
           _ => null,
         },
+        filter: RunFilter.ofRun(json),
       );
 
   final String id;
@@ -56,6 +59,9 @@ class StreakRun {
 
   /// Joker bought for the current card: higher | lower | equal (equal = either guess is right). null = none.
   final String? hintAnswer;
+
+  /// The topic / tag the run was narrowed to (null = mixed); "Yeni tur" keeps it.
+  final RunFilter? filter;
 
   bool get isPlaying => status == 'playing';
 }

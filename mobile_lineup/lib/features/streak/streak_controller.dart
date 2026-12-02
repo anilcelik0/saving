@@ -3,6 +3,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../core/api_client.dart';
 import '../../core/providers.dart';
 import '../billing/coins_data.dart';
+import '../filters/run_filters.dart';
 import '../home/home_data.dart';
 import 'streak_api.dart';
 import 'streak_models.dart';
@@ -42,12 +43,13 @@ class StreakController extends AsyncNotifier<StreakView> {
   Future<StreakView> build() async =>
       StreakView(run: runId == null ? await _api.playing() : await _api.get(runId!));
 
-  Future<void> start() async {
+  /// [filter]: a topic / tag from the filter sheet, or the finished run's own ("Yeni tur").
+  Future<void> start({RunFilter? filter}) async {
     final current = state.value ?? const StreakView();
     if (current.busy) return;
     state = AsyncData(StreakView(run: current.run, busy: true));
     try {
-      state = AsyncData(StreakView(run: await _api.start()));
+      state = AsyncData(StreakView(run: await _api.start(filter: filter)));
       ref.invalidate(homeProvider);
     } on ApiException catch (e) {
       state = AsyncData(StreakView(

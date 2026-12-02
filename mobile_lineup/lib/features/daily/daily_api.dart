@@ -7,7 +7,7 @@ class DailyApi {
 
   final ApiClient _api;
 
-  /// Today's puzzle, or a past one by [number] (Pro archive).
+  /// Today's puzzle, or a past one by [number] (archive: Plus or jeton).
   Future<DailyPuzzle> today({int? number}) async {
     final data = await _api.get('lineup/games/daily/', query: number == null ? null : {'number': '$number'});
     return DailyPuzzle.fromJson(data as Map<String, dynamic>);

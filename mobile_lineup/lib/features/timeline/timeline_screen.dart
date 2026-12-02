@@ -9,6 +9,7 @@ import '../../core/game_ui.dart';
 import '../../core/theme.dart';
 import '../billing/coin_ui.dart';
 import '../billing/continue_offer.dart';
+import '../filters/run_filters.dart';
 import '../home/energy_widgets.dart';
 import '../social/challenge_buttons.dart';
 import '../support/card_report_dialog.dart';
@@ -255,7 +256,8 @@ class _TimelineScreenState extends ConsumerState<TimelineScreen> with SingleTick
                 child: Container(
                   padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
                   decoration: BoxDecoration(color: LU.primarySoft, borderRadius: BorderRadius.circular(14)),
-                  child: Text('${a.name} · üstte ${a.higherLabel}',
+                  child: Text(
+                      '${a.name}${run.filter?.tagName == null ? '' : ' · ${run.filter!.tagName}'} · üstte ${a.higherLabel}',
                       maxLines: 1,
                       overflow: TextOverflow.ellipsis,
                       style: const TextStyle(color: LU.onPrimarySoft, fontSize: 13, fontWeight: FontWeight.w600)),
@@ -672,6 +674,17 @@ class _DifficultyPicker extends ConsumerWidget {
                 ),
               ),
             ),
+        if (!busy) ...[
+          const SizedBox(height: 6),
+          OutlinedButton.icon(
+            onPressed: () async {
+              final filter = await pickRunFilter(context, mode: 'timeline');
+              if (filter != null) controller.start(filter.difficulty, filter: filter);
+            },
+            icon: const Icon(Icons.filter_alt_outlined),
+            label: const Text('Konu seçerek oyna'),
+          ),
+        ],
       ],
     );
   }

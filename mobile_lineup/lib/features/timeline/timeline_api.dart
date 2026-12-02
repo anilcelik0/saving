@@ -1,4 +1,5 @@
 import '../../core/api_client.dart';
+import '../filters/run_filters.dart';
 import 'timeline_models.dart';
 
 /// `lineup_games` endpoints (/api/v1/lineup/games/runs/...).
@@ -17,8 +18,9 @@ class TimelineApi {
   Future<RunState> get(String runId) async =>
       RunState.fromJson(await _api.get('lineup/games/runs/$runId/') as Map<String, dynamic>);
 
-  Future<RunState> start({required String difficulty}) async {
-    final data = await _api.post('lineup/games/runs/', data: {'mode': 'timeline', 'difficulty': difficulty});
+  Future<RunState> start({required String difficulty, RunFilter? filter}) async {
+    final data = await _api.post('lineup/games/runs/',
+        data: {'mode': 'timeline', 'difficulty': filter?.difficulty ?? difficulty, ...?filter?.params});
     return RunState.fromJson(data as Map<String, dynamic>);
   }
 

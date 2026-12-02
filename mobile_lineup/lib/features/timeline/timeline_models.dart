@@ -1,3 +1,5 @@
+import '../filters/run_filters.dart';
+
 /// Shapes of the `/lineup/games/runs/` payloads. A card's [GameCard.value] is only present after it was played.
 class GameCard {
   const GameCard({
@@ -63,6 +65,7 @@ class RunState {
     required this.canContinue,
     this.jokersUsed = 0,
     this.hintSlots,
+    this.filter,
   });
 
   factory RunState.fromJson(Map<String, dynamic> json) => RunState(
@@ -80,6 +83,7 @@ class RunState {
           {'slots': final List slots} => [for (final s in slots) s as int],
           _ => null,
         },
+        filter: RunFilter.ofRun(json),
       );
 
   final String id;
@@ -102,6 +106,9 @@ class RunState {
   /// Joker bought for the current card: the server slots (gaps counted from the lowest card) where it fits;
   /// several on a tie. null = no joker for this card.
   final List<int>? hintSlots;
+
+  /// The topic / tag the run was narrowed to (null = mixed).
+  final RunFilter? filter;
 
   bool get isPlaying => status == 'playing';
 
