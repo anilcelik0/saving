@@ -65,7 +65,7 @@ class _ContinueOfferState extends ConsumerState<ContinueOffer> {
                   return true;
                 }),
         icon: icon,
-        label: const Text('Devam et (Plus) · +1 can'),
+        label: const Text('Devam et (Plus)'),
       );
     }
     return Column(
@@ -76,7 +76,7 @@ class _ContinueOfferState extends ConsumerState<ContinueOffer> {
               ? null
               : () => _run(() => ads.watch(rewardContinue, ref: widget.runId)),
           icon: icon,
-          label: const Text('Reklam izle, devam et · +1 can'),
+          label: const Text('Reklamla devam et'),
         ),
         if (adsLeft == 0) Text('Bugünlük reklam hakkın bitti.', style: Theme.of(context).textTheme.bodySmall),
         if (price != null) ...[
@@ -89,7 +89,7 @@ class _ContinueOfferState extends ConsumerState<ContinueOffer> {
                       return true;
                     }),
             icon: const Icon(Icons.toll),
-            label: Text('$price jetonla devam et · +1 can'),
+            label: Text('$price jetonla devam et'),
           ),
         ],
       ],

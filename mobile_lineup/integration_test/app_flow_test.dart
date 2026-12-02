@@ -1,0 +1,291 @@
+// Device walkthrough of the jeton / joker / filter / archive / store flows (10.8g) against the backend the build
+// points at (API_URL). Not a unit test: it drives the real app on a phone and logs `LUTEST` lines to logcat
+// (STEP / PASS / FAIL / SHOT / ISSUE / DONE); tool/device_flow.sh takes a screenshot at every SHOT.
+// Every run on a cleared app creates a new guest on that backend.
+
+import 'package:material_ui/material_ui.dart';
+import 'package:flutter_test/flutter_test.dart';
+import 'package:integration_test/integration_test.dart';
+import 'package:lineup/main.dart' as app;
+
+final _issues = <String>[];
+
+void log(String text) => debugPrint('LUTEST $text');
+
+/// Pumps real time for [ms] (network, timers and animations keep running).
+Future<void> idle(WidgetTester t, [int ms = 800]) async {
+  for (var i = 0; i < ms ~/ 100; i++) {
+    await t.pump(const Duration(milliseconds: 100));
+  }
+}
+
+Future<void> waitFor(WidgetTester t, Finder f, {int seconds = 20}) async {
+  final end = DateTime.now().add(Duration(seconds: seconds));
+  while (DateTime.now().isBefore(end)) {
+    await t.pump(const Duration(milliseconds: 200));
+    if (f.evaluate().isNotEmpty) return;
+  }
+  throw TestFailure('not found within ${seconds}s: ${f.describeMatch(Plurality.one)}');
+}
+
+bool has(Finder f) => f.evaluate().isNotEmpty;
+
+/// Asks the host watcher for a screenshot and holds the frame meanwhile.
+Future<void> shot(WidgetTester t, String name) async {
+  await idle(t, 600);
+  log('SHOT $name');
+  await idle(t, 2500);
+}
+
+Future<void> tapWait(WidgetTester t, Finder f, {int ms = 1200}) async {
+  await waitFor(t, f);
+  await t.ensureVisible(f.first);
+  await idle(t, 200);
+  await t.tap(f.first, warnIfMissed: false);
+  await idle(t, ms);
+}
+
+Future<void> step(String name, Future<void> Function() body) async {
+  log('STEP $name');
+  try {
+    await body();
+    log('PASS $name');
+  } catch (e) {
+    _issues.add('$name: $e');
+    log('FAIL $name: ${'$e'.split('\n').take(3).join(' | ')}');
+  }
+}
+
+/// Every visible text, for the log when something is not where it should be.
+String texts() => find
+    .byType(Text)
+    .evaluate()
+    .map((e) => (e.widget as Text).data ?? (e.widget as Text).textSpan?.toPlainText() ?? '')
+    .where((s) => s.trim().isNotEmpty)
+    .take(40)
+    .join(' ¦ ');
+
+/// Closes the top route (a sheet, a dialog or a page) like the system back button.
+Future<void> popTop(WidgetTester t) async {
+  await t.state<NavigatorState>(find.byType(Navigator).first).maybePop();
+  await idle(t, 1200);
+}
+
+bool atHome() => has(find.text('Meydan okumalar')) && has(find.text('GÜNLÜK BULMACA', skipOffstage: false)) ||
+    has(find.textContaining('GÜNLÜK BULMACA #'));
+
+/// Back to the menu, scrolled to the top (the jeton / profile buttons live in its header).
+Future<void> backHome(WidgetTester t) async {
+  for (var i = 0; i < 6 && !atHome(); i++) {
+    await popTop(t);
+  }
+  if (!atHome()) throw TestFailure('could not get back home: ${texts()}');
+  await t.fling(find.byType(Scrollable).first, const Offset(0, 2000), 4000);
+  await idle(t, 1000);
+}
+
+const _endTitles = ['Çizgiyi tamamladın!', 'Hata hakkın bitti', 'Kartlar bitti'];
+bool timelineOver() => _endTitles.any((s) => has(find.text(s)));
+
+/// Drags the card in the hand up by [dy] and waits for the server's answer.
+Future<void> place(WidgetTester t, double dy) async {
+  final hand = find.byKey(const ValueKey('home'));
+  await waitFor(t, hand);
+  await t.drag(hand, Offset(0, -dy), touchSlopY: 20);
+  await idle(t, 600);
+  for (var i = 0; i < 40 && has(find.text('Kontrol ediliyor...')); i++) {
+    await idle(t, 200);
+  }
+  await idle(t, 700);
+}
+
+/// Plays a Timeline run to its end with moves spread over the line.
+Future<void> playTimeline(WidgetTester t, {int maxMoves = 30}) async {
+  final drops = [120.0, 220.0, 320.0, 180.0, 400.0, 260.0];
+  for (var i = 0; i < maxMoves && !timelineOver(); i++) {
+    await place(t, drops[i % drops.length]);
+  }
+}
+
+bool streakOver() => has(find.textContaining('Yeni tur')) || has(find.textContaining('jetonla devam'));
+
+Future<void> playStreak(WidgetTester t, {int maxGuesses = 40}) async {
+  for (var i = 0; i < maxGuesses && !streakOver(); i++) {
+    final up = find.widgetWithIcon(FilledButton, Icons.arrow_upward);
+    if (!has(up)) break;
+    await t.tap(up.first, warnIfMissed: false);
+    await idle(t, 1500);
+  }
+}
+
+void main() {
+  IntegrationTestWidgetsFlutterBinding.ensureInitialized();
+
+  testWidgets('device flow', (t) async {
+    final original = FlutterError.onError;
+    FlutterError.onError = (details) {
+      final text = details.exceptionAsString().split('\n').first;
+      _issues.add('flutter error: $text');
+      log('ISSUE flutter error: $text');
+    };
+    try {
+      app.main();
+      await idle(t, 3000);
+
+      await step('consent → guest (or the guest of an earlier run)', () async {
+        for (var i = 0; i < 150 && !has(find.text('Okudum, onaylıyorum')) && !has(find.byTooltip('Jeton')); i++) {
+          await idle(t, 200);
+        }
+        await idle(t, 1500);
+        if (has(find.text('Okudum, onaylıyorum'))) {
+          await shot(t, '01_consent');
+          await tapWait(t, find.text('Okudum, onaylıyorum'), ms: 400);
+          await tapWait(t, find.widgetWithText(FilledButton, 'Devam'), ms: 2000);
+        }
+        await waitFor(t, find.byTooltip('Jeton'), seconds: 30);
+        await shot(t, '02_home');
+        log('home texts: ${texts()}');
+      });
+
+      await step('store', () async {
+        await backHome(t);
+        await tapWait(t, find.byTooltip('Jeton'), ms: 2500);
+        await waitFor(t, find.text('Mağaza'));
+        await shot(t, '03_store');
+        log('store texts: ${texts()}');
+        await tapWait(t, find.text('Geçmiş'), ms: 2000);
+        await shot(t, '04_store_history');
+        log('history texts: ${texts()}');
+        await popTop(t);
+        await t.scrollUntilVisible(find.text('Line Up Plus'), 300, scrollable: find.byType(Scrollable).first);
+        await idle(t, 600);
+        await shot(t, '05_store_plus');
+        await backHome(t);
+      });
+
+      await step('timeline: joker, play, continue with jeton', () async {
+        await backHome(t);
+        await tapWait(t, find.text('Zaman Çizgisi'), ms: 2000);
+        await shot(t, '06_timeline_picker');
+        await tapWait(t, find.text('Kolay'), ms: 3000);
+        await place(t, 300); // the intro: start card onto the empty line
+        await shot(t, '07_timeline_board');
+        await tapWait(t, find.textContaining('Joker ·'), ms: 2500);
+        await waitFor(t, find.textContaining('Joker: '));
+        await shot(t, '08_timeline_joker');
+        log('hint: ${(find.textContaining('Joker: ').evaluate().first.widget as Text).data}');
+        await playTimeline(t);
+        await shot(t, '09_timeline_end');
+        log('end texts: ${texts()}');
+        final cont = find.textContaining('jetonla devam et');
+        if (has(cont)) {
+          await tapWait(t, cont, ms: 3000);
+          await shot(t, '10_timeline_continued');
+          if (timelineOver()) throw TestFailure('still over after the jeton continue: ${texts()}');
+          await playTimeline(t);
+          await shot(t, '11_timeline_end2');
+        } else {
+          log('no jeton continue offered (won or cannot continue)');
+        }
+        await backHome(t);
+      });
+
+      await step('streak: joker + play', () async {
+        await backHome(t);
+        await tapWait(t, find.text('Seri'), ms: 2000);
+        await tapWait(t, find.textContaining('Başla'), ms: 3000);
+        await waitFor(t, find.widgetWithIcon(FilledButton, Icons.arrow_upward));
+        await shot(t, '12_streak_board');
+        await tapWait(t, find.textContaining('Joker ·'), ms: 2500);
+        await waitFor(t, find.textContaining('Joker: sıradaki kart'));
+        await shot(t, '13_streak_joker');
+        await playStreak(t);
+        await shot(t, '14_streak_end');
+        log('streak end texts: ${texts()}');
+        await backHome(t);
+      });
+
+      await step('filters: sheet, locked tag, topic run', () async {
+        await backHome(t);
+        await tapWait(t, find.text('Seri'), ms: 2500);
+        await tapWait(t, find.text('Konu seçerek oyna'), ms: 3000);
+        await waitFor(t, find.text('Konu seç'));
+        await idle(t, 1500);
+        await shot(t, '15_filter_sheet');
+        log('filter texts: ${texts()}');
+        final locked = find.byIcon(Icons.lock_outline);
+        if (has(locked)) {
+          await tapWait(t, locked, ms: 1200);
+          await shot(t, '16_filter_unlock_dialog');
+          await tapWait(t, find.text('Aç ve oyna'), ms: 2500);
+          await shot(t, '17_filter_after_unlock');
+          log('after unlock texts: ${texts()}');
+        } else {
+          log('no locked tag in the sheet');
+        }
+        if (has(find.text('Konu seç'))) {
+          await tapWait(t, find.widgetWithIcon(ListTile, Icons.play_arrow), ms: 4000);
+        }
+        if (has(find.text('Konu seç'))) throw TestFailure('topic tap did not start a run: ${texts()}');
+        await shot(t, '18_filter_run');
+        log('filtered run texts: ${texts()}');
+        await backHome(t);
+      });
+
+      await step('daily puzzle: attempts', () async {
+        await backHome(t);
+        await tapWait(t, find.textContaining('GÜNLÜK BULMACA'), ms: 3000);
+        await shot(t, '19_daily');
+        for (var i = 0; i < 5 && has(find.text('Kontrol et')); i++) {
+          await tapWait(t, find.text('Kontrol et'), ms: 2500);
+        }
+        await shot(t, '20_daily_done');
+        log('daily texts: ${texts()}');
+      });
+
+      await step('archive: unlock with jeton', () async {
+        if (!has(find.byTooltip('Geçmiş bulmacalar'))) {
+          await backHome(t);
+          await tapWait(t, find.textContaining('GÜNLÜK BULMACA'), ms: 3000);
+        }
+        await tapWait(t, find.byTooltip('Geçmiş bulmacalar'), ms: 3000);
+        await shot(t, '21_archive');
+        log('archive texts: ${texts()}');
+        final locked = find.byIcon(Icons.lock_outline);
+        if (has(locked)) {
+          await tapWait(t, locked, ms: 1200);
+          await shot(t, '22_archive_dialog');
+          await tapWait(t, find.widgetWithText(FilledButton, 'Aç'), ms: 3500);
+          await shot(t, '23_archive_opened');
+          log('archive opened texts: ${texts()}');
+        } else {
+          log('no locked archive puzzle');
+        }
+        await backHome(t);
+      });
+
+      await step('profile + challenges', () async {
+        await backHome(t);
+        await tapWait(t, find.byTooltip('Profil'), ms: 2500);
+        await shot(t, '24_profile');
+        await t.scrollUntilVisible(find.text('Hesap'), 400, scrollable: find.byType(Scrollable).first);
+        await idle(t, 600);
+        await shot(t, '25_profile_bottom');
+        await backHome(t);
+        await tapWait(t, find.text('Meydan okumalar'), ms: 2500);
+        await shot(t, '26_challenges');
+        await backHome(t);
+        await tapWait(t, find.byTooltip('Jeton'), ms: 2500);
+        await tapWait(t, find.text('Geçmiş'), ms: 2000);
+        await shot(t, '27_history_final');
+        log('final history: ${texts()}');
+      });
+    } finally {
+      FlutterError.onError = original;
+      for (final issue in _issues) {
+        log('ISSUE $issue');
+      }
+      log('DONE issues=${_issues.length}'); // last line: the host watcher stops here
+    }
+  }, timeout: const Timeout(Duration(minutes: 20)));
+}

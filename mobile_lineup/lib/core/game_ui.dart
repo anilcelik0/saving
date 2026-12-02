@@ -180,13 +180,17 @@ class PanelGroup extends StatelessWidget {
   @override
   Widget build(BuildContext context) => Panel(
         padding: const EdgeInsets.symmetric(vertical: 4),
-        child: Column(
-          children: [
-            for (final (i, child) in children.indexed) ...[
-              if (i > 0) const Divider(indent: 16, endIndent: 16),
-              child,
+        // ListTiles paint their ink on the nearest Material: give them one above the panel's white box.
+        child: Material(
+          type: MaterialType.transparency,
+          child: Column(
+            children: [
+              for (final (i, child) in children.indexed) ...[
+                if (i > 0) const Divider(indent: 16, endIndent: 16),
+                child,
+              ],
             ],
-          ],
+          ),
         ),
       );
 }

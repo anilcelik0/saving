@@ -193,7 +193,8 @@ class _Board extends ConsumerWidget {
                               _lower => a.lowerLabel,
                               _ => 'eşit; iki cevap da doğru',
                             }}'
-                          : '${a.name}: sıradaki kart açık karttan…',
+                          : '${a.name}${run.filter?.tagName == null ? '' : ' · ${run.filter!.tagName}'}: sıradaki kart '
+                              'açık karttan…',
                   textAlign: playing ? TextAlign.start : TextAlign.center,
                   style: hint != null && playing
                       ? const TextStyle(fontSize: 15, color: LU.accentText, fontWeight: FontWeight.w600)

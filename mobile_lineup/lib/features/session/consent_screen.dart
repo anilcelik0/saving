@@ -53,7 +53,7 @@ class _ConsentScreenState extends ConsumerState<ConsentScreen> {
           Card(
             child: ListTile(
               title: Text(doc.title),
-              subtitle: Text('${doc.kindLabel} · sürüm ${doc.version}'),
+              subtitle: Text(doc.kindLabel == doc.title ? 'sürüm ${doc.version}' : '${doc.kindLabel} · sürüm ${doc.version}'),
               trailing: const Icon(Icons.chevron_right),
               onTap: () => showLegalDocument(context, ref, doc),
             ),

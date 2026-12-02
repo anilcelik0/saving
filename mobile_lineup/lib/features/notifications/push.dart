@@ -94,6 +94,7 @@ class PushService {
       content: Text([n.title, n.body].whereType<String>().join(' · ')),
       behavior: SnackBarBehavior.floating,
       duration: const Duration(seconds: 6),
+      persist: false,
       action: message.data['type'] == 'challenge' ? SnackBarAction(label: 'Aç', onPressed: () => _open(message)) : null,
     ));
   }

@@ -9,6 +9,7 @@ import 'coins_data.dart';
 void showNotEnoughCoins(BuildContext context) {
   ScaffoldMessenger.of(context).showSnackBar(SnackBar(
     content: const Text('Yeterli jetonun yok.'),
+    persist: false, // with an action Flutter keeps it until tapped: it would cover the next screens' buttons
     action: SnackBarAction(label: 'Mağaza', onPressed: () => context.push('/home/store')),
   ));
 }
