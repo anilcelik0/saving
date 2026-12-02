@@ -11,6 +11,7 @@ import '../../core/providers.dart';
 /// Server reward kinds (shared billing app, registered by lineup_games).
 const rewardEnergy = 'lineup.energy';
 const rewardContinue = 'lineup.continue';
+const rewardCoin = 'lineup.coin';
 
 final rewardAdsProvider = Provider<RewardAds>((ref) => RewardAds(ref.watch(apiClientProvider)));
 

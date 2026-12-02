@@ -43,7 +43,7 @@ class HomeScreen extends ConsumerWidget {
     final incoming = ref.watch(challengeListsProvider).value?.incoming.length ?? 0;
     final timelineWins = info?.timelineWins ?? 0;
     final bestStreak = info?.bestStreak ?? 0;
-    final pro = info?.pro.active ?? false;
+    final plus = info?.plus.active ?? false;
 
     return Scaffold(
       body: SafeArea(
@@ -67,6 +67,10 @@ class HomeScreen extends ConsumerWidget {
                       semanticsLabel: 'Line Up',
                     ),
                   ),
+                  if (info != null) ...[
+                    _CoinChip(coins: info.coins, onTap: () => context.go('/home/store')),
+                    const SizedBox(width: 8),
+                  ],
                   CircleIconButton(
                     icon: Icons.person_outline,
                     tooltip: 'Profil',
@@ -166,7 +170,7 @@ class HomeScreen extends ConsumerWidget {
                 },
               ),
               const SizedBox(height: 14),
-              _ProTile(active: pro, onTap: () => context.go('/home/pro')),
+              _PlusTile(active: plus, onTap: () => context.go('/home/store')),
               const SizedBox(height: 16),
               Center(
                 child: TextButton(
@@ -410,8 +414,8 @@ class _Tile extends StatelessWidget {
 }
 
 /// Line Up Pro at the bottom: an outlined row (or "active" when the user has it).
-class _ProTile extends StatelessWidget {
-  const _ProTile({required this.active, required this.onTap});
+class _PlusTile extends StatelessWidget {
+  const _PlusTile({required this.active, required this.onTap});
 
   final bool active;
   final VoidCallback onTap;
@@ -437,10 +441,10 @@ class _ProTile extends StatelessWidget {
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    Text(active ? 'Pro üyeliğin aktif' : 'Line Up Pro',
+                    Text(active ? 'Line Up Plus açık' : 'Mağaza · Line Up Plus',
                         style: const TextStyle(fontWeight: FontWeight.w700, fontSize: 15)),
-                    const Text('Sınırsız enerji · reklamsız devam · arşiv',
-                        style: TextStyle(fontSize: 13, color: LU.muted)),
+                    Text(active ? 'Jeton paketleri ve geçmiş' : 'Jeton paketleri · Plus: hepsi bir kerede',
+                        style: const TextStyle(fontSize: 13, color: LU.muted)),
                   ],
                 ),
               ),
@@ -451,4 +455,38 @@ class _ProTile extends StatelessWidget {
       ),
     );
   }
+}
+
+/// Jeton balance in the header (44 px pill like [CircleIconButton]); opens the store.
+class _CoinChip extends StatelessWidget {
+  const _CoinChip({required this.coins, required this.onTap});
+
+  final int coins;
+  final VoidCallback onTap;
+
+  @override
+  Widget build(BuildContext context) => Tooltip(
+        message: 'Jeton',
+        child: Material(
+          color: LU.surface,
+          shape: const StadiumBorder(),
+          child: InkWell(
+            customBorder: const StadiumBorder(),
+            onTap: onTap,
+            child: Container(
+              height: 44,
+              padding: const EdgeInsets.symmetric(horizontal: 14),
+              decoration: const ShapeDecoration(shape: StadiumBorder(), shadows: LU.shadow),
+              child: Row(
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  const Icon(Icons.toll, size: 20, color: LU.accent),
+                  const SizedBox(width: 6),
+                  Text('$coins', style: display(16, color: LU.ink)),
+                ],
+              ),
+            ),
+          ),
+        ),
+      );
 }

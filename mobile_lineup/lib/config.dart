@@ -20,6 +20,10 @@ String get apiBaseUrl {
 /// Google buttons and no automatic sign-in (guest + email only).
 const String googleServerClientId = String.fromEnvironment('GOOGLE_SERVER_CLIENT_ID');
 
+/// RevenueCat public Google API key (goog_...): --dart-define=REVENUECAT_API_KEY=... (9.1). Empty = the store
+/// screen shows prices as unavailable and nothing can be bought.
+const String revenueCatApiKey = String.fromEnvironment('REVENUECAT_API_KEY');
+
 /// Rewarded ad unit: Google's public test unit in debug/profile (always fills, never pays); release builds need
 /// the real unit: flutter build appbundle --dart-define=ADMOB_REWARDED_UNIT=ca-app-pub-.../... (Phase 9).
 const String _rewardedUnitOverride = String.fromEnvironment('ADMOB_REWARDED_UNIT');

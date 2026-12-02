@@ -6,7 +6,7 @@ import '../../core/providers.dart';
 import '../home/home_data.dart';
 import 'reward_ads.dart';
 
-/// "+1 can, devam et" after a lost run (once per run): free for Pro, otherwise for a rewarded ad. The server
+/// "+1 can, devam et" after a lost run (once per run): free for Plus, otherwise for a rewarded ad. The server
 /// resumes the run; [onResumed] reloads it.
 class ContinueOffer extends ConsumerStatefulWidget {
   const ContinueOffer({super.key, required this.runId, required this.onResumed});
@@ -42,13 +42,13 @@ class _ContinueOfferState extends ConsumerState<ContinueOffer> {
   @override
   Widget build(BuildContext context) {
     final home = ref.watch(homeProvider).value;
-    final pro = home?.pro.active ?? false;
+    final plus = home?.plus.active ?? false;
     final adsLeft = home?.adsLeftToday;
     final ads = ref.read(rewardAdsProvider);
     final icon = _busy
         ? const SizedBox.square(dimension: 18, child: CircularProgressIndicator(strokeWidth: 2))
-        : Icon(pro ? Icons.workspace_premium : Icons.ondemand_video);
-    if (pro) {
+        : Icon(plus ? Icons.workspace_premium : Icons.ondemand_video);
+    if (plus) {
       return FilledButton.tonalIcon(
         onPressed: _busy
             ? null
@@ -57,7 +57,7 @@ class _ContinueOfferState extends ConsumerState<ContinueOffer> {
                   return true;
                 }),
         icon: icon,
-        label: const Text('Devam et (Pro) · +1 can'),
+        label: const Text('Devam et (Plus) · +1 can'),
       );
     }
     return Column(

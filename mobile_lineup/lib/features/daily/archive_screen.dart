@@ -54,7 +54,7 @@ class ArchiveScreen extends ConsumerWidget {
                   const SizedBox(height: 12),
                   const Text('Geçmiş günlerin bulmacalarını çözmek Pro üyelere özel.', textAlign: TextAlign.center),
                   const SizedBox(height: 16),
-                  FilledButton(onPressed: () => context.push('/home/pro'), child: const Text("Pro'yu incele")),
+                  FilledButton(onPressed: () => context.push('/home/store'), child: const Text('Mağazaya git')),
                 ],
               ),
             ),

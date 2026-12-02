@@ -63,11 +63,11 @@ class _EnergyBadgeState extends ConsumerState<EnergyBadge> {
     final now = DateTime.now();
     final String title;
     final String subtitle;
-    if (e.unlimited && e.pro) {
-      title = 'Sınırsız enerji · Pro';
+    if (e.unlimited && e.plus) {
+      title = 'Sınırsız enerji · Plus';
       subtitle = e.unlimitedSeconds == null
-          ? 'Pro üyeliğin aktif'
-          : 'Pro: ${formatWait(e.left(e.unlimitedSeconds!, now))} kaldı';
+          ? 'Line Up Plus açık'
+          : 'Plus: ${formatWait(e.left(e.unlimitedSeconds!, now))} kaldı';
     } else if (e.unlimited) {
       title = 'Sınırsız enerji';
       subtitle = 'Yeni oyunculara özel · ${formatWait(e.left(e.unlimitedSeconds ?? 0, now))} kaldı';
@@ -201,10 +201,10 @@ class _NoEnergyDialogState extends ConsumerState<_NoEnergyDialog> {
                 ? null
                 : () {
                     Navigator.pop(context);
-                    context.push('/home/pro');
+                    context.push('/home/store');
                   },
             icon: const Icon(Icons.workspace_premium),
-            label: const Text('Pro: sınırsız enerji'),
+            label: const Text('Plus: sınırsız enerji'),
           ),
         ],
       ),

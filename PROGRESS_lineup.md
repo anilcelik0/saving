@@ -368,8 +368,14 @@ of 5.3/5.4.
     freeze / delete of a Google-only account confirmed by picking Google again; logout signs Google out (no auto
     sign-in next launch). `session/link_gate.dart`: `ensureAccount` (before buying: Google / email, else no buy).
     Backend [shared]: `UserSerializer` + `has_password`, `google_email` (additive, Saving unchanged).
-  - [ ] **10.8b** Jeton counter (home), store screen (packs + Plus via `purchases_flutter`, behind `ensureAccount`)
-    instead of the Pro screen; mobile switches `pro` → `plus` keys; jeton history.
+  - [x] **10.8b** Store instead of the Pro screen (`billing/store_screen.dart`, route `/home/store`): balance +
+    history (bottom sheet), rewarded ad for jeton (`lineup.coin`), packs from the server's `packs` with store prices,
+    Plus = the RevenueCat current offering's **Lifetime** package (set it up so in RevenueCat, 9.1), every purchase
+    behind `ensureAccount`; the server credits from the webhook, the screen polls the balance / Plus (~16 s, then
+    "birkaç dakika içinde"). `billing/store_service.dart` (`purchases_flutter` 9; app user id = server user id;
+    `--dart-define=REVENUECAT_API_KEY=goog_...`, without it buying is off). `billing/coins_data.dart`: coins /
+    history providers, `CoinService.spend(key, target)` for 10.8c / d. Home: jeton chip in the header, Plus /
+    store tile. Mobile reads `plus` (home, energy) instead of `pro`. Debug: +10 jeton, Plus on / off.
   - [ ] **10.8c** Joker button (timeline / streak), continue with jeton / ad / Plus, energy refill with jeton.
   - [ ] **10.8d** Filter picker on run start (topics + tags, lock / unlock with jeton), archive unlock with jeton.
   - [ ] **10.8e** 8.5: profile, challenges, login, archive in the Gündüz theme; then the legacy `pro` alias / key is

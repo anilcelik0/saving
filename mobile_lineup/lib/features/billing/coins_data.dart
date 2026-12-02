@@ -1,0 +1,97 @@
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+
+import '../../core/providers.dart';
+import '../home/home_data.dart';
+import '../session/session_controller.dart';
+
+/// Coin uses of the server (`billing.registry`, lineup_games/rewards.py). Prices / amounts come from the server.
+const spendJoker = 'lineup.joker';
+const spendContinue = 'lineup.continue';
+const spendArchive = 'lineup.archive';
+const spendEnergyRefill = 'lineup.energy_refill';
+const spendFilter = 'lineup.filter';
+const earnAd = 'lineup.ad';
+
+/// A store product that buys jeton (`CoinProduct` in admin; the id matches Play Console / RevenueCat).
+class CoinPack {
+  const CoinPack({required this.productId, required this.coins});
+
+  final String productId;
+  final int coins;
+}
+
+/// `GET billing/coins/`: balance, prices of spends, amounts of earnings, packs on sale.
+class CoinsInfo {
+  const CoinsInfo({required this.balance, required this.prices, required this.earnings, required this.packs});
+
+  factory CoinsInfo.fromJson(Map<String, dynamic> json) => CoinsInfo(
+        balance: json['balance'] as int,
+        prices: (json['prices'] as Map? ?? const {}).cast<String, int>(),
+        earnings: (json['earnings'] as Map? ?? const {}).cast<String, int>(),
+        packs: [
+          for (final p in json['packs'] as List? ?? const [])
+            CoinPack(productId: p['product_id'] as String, coins: p['coins'] as int),
+        ],
+      );
+
+  final int balance;
+  final Map<String, int> prices;
+  final Map<String, int> earnings;
+  final List<CoinPack> packs;
+
+  /// Price of a spend (null = not offered by the server).
+  int? price(String key) => prices[key];
+}
+
+/// One ledger row of `GET billing/coins/history/` (newest first).
+class CoinHistoryEntry {
+  const CoinHistoryEntry({required this.amount, required this.balanceAfter, required this.label, required this.at});
+
+  factory CoinHistoryEntry.fromJson(Map<String, dynamic> json) => CoinHistoryEntry(
+        amount: json['amount'] as int,
+        balanceAfter: json['balance_after'] as int,
+        label: json['label'] as String,
+        at: DateTime.parse(json['created_at'] as String).toLocal(),
+      );
+
+  final int amount;
+  final int balanceAfter;
+  final String label;
+  final DateTime at;
+}
+
+final coinsProvider = FutureProvider.autoDispose<CoinsInfo>((ref) async {
+  ref.watch(currentUserIdProvider);
+  final data = await ref.watch(apiClientProvider).get('billing/coins/');
+  return CoinsInfo.fromJson(data as Map<String, dynamic>);
+});
+
+final coinHistoryProvider = FutureProvider.autoDispose<List<CoinHistoryEntry>>((ref) async {
+  ref.watch(currentUserIdProvider);
+  final data = await ref.watch(apiClientProvider).get('billing/coins/history/');
+  return [for (final e in data as List) CoinHistoryEntry.fromJson(e as Map<String, dynamic>)];
+});
+
+final coinServiceProvider = Provider<CoinService>(CoinService.new);
+
+class CoinService {
+  CoinService(this._ref);
+
+  final Ref _ref;
+
+  /// Spends jeton on a registered use (the server checks and applies it atomically); [target] = run id / puzzle
+  /// number / tag. Returns the use's result (e.g. the joker's hint). Errors: ApiException `not_enough_coins`,
+  /// the use's own codes.
+  Future<Map<String, dynamic>> spend(String key, {String target = ''}) async {
+    final data = await _ref.read(apiClientProvider).post('billing/coins/spend/', data: {'key': key, 'ref': target});
+    refresh();
+    return (data['result'] as Map?)?.cast<String, dynamic>() ?? const {};
+  }
+
+  /// Balance changed somewhere else (purchase, ad, daily puzzle).
+  void refresh() {
+    _ref.invalidate(coinsProvider);
+    _ref.invalidate(coinHistoryProvider);
+    _ref.invalidate(homeProvider);
+  }
+}
