@@ -1,7 +1,7 @@
 """
 Timeline mode: one card starts the line, each next card is placed into a gap. A card is right when it fits between
 its neighbours (ties allowed). A wrong card costs a life and is discarded. The line wins at `target` cards.
-After losing every life the run can be continued once with one life (rewarded ad or Pro).
+After losing every life the run can be continued once with one life (rewarded ad, jeton or Plus).
 """
 
 from dataclasses import dataclass, replace

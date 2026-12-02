@@ -1,5 +1,5 @@
 """
-Rewards for watched ads (granted only after AdMob server-side verification), store entitlements (e.g. "pro",
+Rewards for watched ads (granted only after AdMob server-side verification), store entitlements (e.g. "plus",
 kept up to date by RevenueCat webhooks) and coins (user-facing "jeton": ledger + cached balance). Shared by every client app; what a reward does is registered by the client
 app (billing.registry), so this app never imports client apps.
 """
@@ -47,7 +47,7 @@ class RewardIntent(BaseModel):
 
 
 class Entitlement(BaseModel):
-    """A paid feature of a user (e.g. "pro"). Active while expires_at is empty (lifetime) or in the future."""
+    """A paid feature of a user (e.g. "plus"). Active while expires_at is empty (lifetime) or in the future."""
 
     class Source(models.TextChoices):
         REVENUECAT = "revenuecat", "RevenueCat"
@@ -64,8 +64,8 @@ class Entitlement(BaseModel):
 
     class Meta:
         ordering = ["-updated_at"]
-        verbose_name = "abonelik hakkı"
-        verbose_name_plural = "abonelik hakları"
+        verbose_name = "satın alma hakkı"
+        verbose_name_plural = "satın alma hakları"
         constraints = [models.UniqueConstraint(fields=["user", "key"], name="uniq_billing_entitlement")]
 
     def __str__(self):

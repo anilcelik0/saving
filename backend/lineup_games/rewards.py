@@ -124,7 +124,7 @@ def _past_puzzle(ref: str) -> DailyPuzzle:
 
 
 def check_archive(user, ref: str) -> None:
-    if services.pro_until(user) is not None:
+    if services.plus_until(user) is not None:
         raise RewardRefused("Arşiv zaten açık.", code="archive_open")
     if DailyPlay.objects.filter(user=user, puzzle=_past_puzzle(ref)).exists():
         raise RewardRefused("Bu bulmaca zaten açık.", code="archive_open")

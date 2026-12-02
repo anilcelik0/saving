@@ -332,8 +332,13 @@ Decided 2026-12-02 (see Notes): no subscription; one currency "jeton" (code: `co
   it (accepter plays without unlocking). Spend `lineup.filter` 5 jeton (ref = tag slug, permanent). Main records
   ignore tag runs (they have their own). Check 28/28 in a throwaway test DB. Live pool today: only Fenerbahçe (16) and
   Galatasaray (15) qualify (Süper Lig golü, not on Timeline easy) → more tags with cards = 10x.
-- [ ] **10.5** Plus (S): `Entitlement` key `pro` → `plus`, no expiry (one-time purchase): unlimited energy, all
-  filters, continue without jeton, daily archive.
+- [x] **10.5** Plus (S): `services.plus_until` (key `plus`, no end for a store purchase; the old `pro` key still
+  counts for admin / dev rows and the old mobile toggle until 10.8): unlimited energy, every tag filter, free
+  continue (`runs/<id>/continue/`, 409 `plus_required`), daily archive; jeton spends refuse what Plus already
+  opens. Payloads: `plus` (+ the old `pro` key until 10.8). Shared `billing` ([shared], Saving unchanged): no
+  implicit entitlement key, a RevenueCat CANCELLATION with `cancel_reason` CUSTOMER_SUPPORT (refund) ends it now
+  (lifetime too), `BILLING_REVENUECAT_ENTITLEMENTS` default `plus`, admin label "satın alma hakkı" (migrations
+  billing 0003 / lineup_games 0009: labels only, no SQL). Check 13/13 in a throwaway test DB.
 - [ ] **10.6** RevenueCat consumables (S, [shared]): purchase event → coins by product id (settings map), idempotent
   by transaction id; refund → negative entry (spending blocked while negative).
 - [ ] **10.7** Play Games sign-in (M, [shared] `accounts`): `ExternalIdentity(app, provider, subject, user)`;

@@ -19,7 +19,7 @@ class RewardIntentAdmin(admin.ModelAdmin):
 
 @admin.register(Entitlement)
 class EntitlementAdmin(admin.ModelAdmin):
-    """Store entitlements come from RevenueCat; an admin can also give one (e.g. Pro for a tester)."""
+    """Store entitlements come from RevenueCat; an admin can also give one (e.g. Plus for a tester)."""
 
     list_display = ["user", "key", "expires_at", "active", "source", "product_id", "updated_at"]
     list_filter = ["key", "source"]

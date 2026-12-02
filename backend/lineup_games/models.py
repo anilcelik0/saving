@@ -37,7 +37,7 @@ class Run(BaseModel):
     score = models.PositiveSmallIntegerField("skor", default=0, help_text="Timeline: cards placed; Streak: streak length")
     is_challenge = models.BooleanField("meydan okuma", default=False,
                                        help_text="Free run on a challenge's deck: not resumed from home, no records")
-    continues_used = models.PositiveSmallIntegerField(default=0, help_text="Continues after a loss (rewarded ad / Pro)")
+    continues_used = models.PositiveSmallIntegerField(default=0, help_text="Continues after a loss (ad / jeton / Plus)")
     jokers_used = models.PositiveSmallIntegerField("joker", default=0, help_text="Jokers bought with jeton")
     joker_at = models.PositiveSmallIntegerField(null=True, blank=True,
                                                 help_text="next_index of the card the last joker was bought for")
@@ -94,7 +94,7 @@ class Move(BaseModel):
 
 
 class FilterUnlock(BaseModel):
-    """A tag filter bought with jeton: open for good (Pro / Plus opens every tag)."""
+    """A tag filter bought with jeton: open for good (Plus opens every tag)."""
 
     user = models.ForeignKey(settings.AUTH_USER_MODEL, on_delete=models.CASCADE, related_name="lineup_filter_unlocks")
     tag = models.ForeignKey(Tag, on_delete=models.CASCADE, related_name="+", verbose_name="etiket")
@@ -161,7 +161,7 @@ class DailyPlay(BaseModel):
     puzzle = models.ForeignKey(DailyPuzzle, on_delete=models.CASCADE, related_name="plays")
     attempts = models.JSONField(default=list, help_text='[{"order": [card ids], "marks": [right|near|wrong]}]')
     status = models.CharField("durum", max_length=10, choices=Status.choices, default=Status.PLAYING)
-    late = models.BooleanField("arşivden", default=False, help_text="Played after its day (Pro archive): no streak")
+    late = models.BooleanField("arşivden", default=False, help_text="Played after its day (archive): no streak")
     finished_at = models.DateTimeField(null=True, blank=True)
 
     class Meta:

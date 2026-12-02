@@ -79,20 +79,24 @@ def energy_rules() -> energy.EnergyRules:
                               refill=timedelta(minutes=settings.LINEUP_ENERGY_REFILL_MINUTES))
 
 
-PRO = "pro"
-PRO_FOREVER = datetime.max.replace(tzinfo=UTC)  # Pro without an end date
+PLUS = "plus"  # one-time purchase, no end date
+LEGACY_PRO = "pro"  # the former subscription key (admin / dev rows); read until the mobile switches (10.8)
+PLUS_FOREVER = datetime.max.replace(tzinfo=UTC)  # Plus without an end date
 
 
-def pro_until(user) -> datetime | None:
-    """End of the user's Pro (unlimited energy, ad-free continue, daily archive); None = not Pro."""
-    ent = billing.entitlement(user, PRO)
-    return None if ent is None else ent.expires_at or PRO_FOREVER
+def plus_until(user) -> datetime | None:
+    """
+    End of the user's Plus (unlimited energy, every filter, continue without jeton, daily archive); None = no Plus.
+    A store purchase has no end; an admin / dev grant may.
+    """
+    ent = billing.entitlement(user, PLUS) or billing.entitlement(user, LEGACY_PRO)
+    return None if ent is None else ent.expires_at or PLUS_FOREVER
 
 
 def unlimited_until(user, now: datetime) -> datetime | None:
-    """End of the no-limit period: Pro, or new players' first days. None when limited."""
+    """End of the no-limit period: Plus, or new players' first days. None when limited."""
     grace = timedelta(days=settings.LINEUP_ENERGY_GRACE_DAYS)
-    ends = [d for d in (pro_until(user),
+    ends = [d for d in (plus_until(user),
                         user.date_joined + grace if energy.in_grace(user.date_joined, now, grace) else None) if d]
     return max(ends) if ends else None
 
@@ -110,8 +114,9 @@ def energy_payload(user, now: datetime | None = None) -> dict:
     return {
         "current": state.stored, "max": rules.max, "cost": ENERGY_COST,
         "unlimited": unlimited is not None,
-        "unlimited_seconds": None if unlimited in (None, PRO_FOREVER) else _seconds(unlimited, now),
-        "pro": pro_until(user) is not None,
+        "unlimited_seconds": None if unlimited in (None, PLUS_FOREVER) else _seconds(unlimited, now),
+        "plus": plus_until(user) is not None,
+        "pro": plus_until(user) is not None,  # old mobile key, removed in 10.8
         "next_in_seconds": _seconds(energy.next_at(state, rules), now),
         "full_in_seconds": _seconds(energy.full_at(state, rules), now),
     }
@@ -163,7 +168,7 @@ def filter_params(mode: str, difficulty: str, is_date: bool, type_key: str = "",
 
 
 def filter_unlocked(user, tag: Tag) -> bool:
-    return pro_until(user) is not None or FilterUnlock.objects.filter(user=user, tag=tag).exists()
+    return plus_until(user) is not None or FilterUnlock.objects.filter(user=user, tag=tag).exists()
 
 
 def _checked_filters(user, attribute_key: str | None, type_key: str, tag_slug: str) -> frozenset[str]:
@@ -199,7 +204,7 @@ def _pool(mode: str, difficulty: str, attribute: Attribute, type_key: str,
 def filters_payload(user, mode: str, difficulty: str = "normal") -> dict:
     """
     What a run can be narrowed to, only choices with enough cards: topics (attribute, plus card type when the
-    attribute spans several types; free) and under them tags (locked unless bought with jeton or Pro). Tags matching
+    attribute spans several types; free) and under them tags (locked unless bought with jeton or Plus). Tags matching
     the whole topic are left out (they would not narrow it). `best` = the user's record with that tag.
     """
     from .rewards import SPEND_FILTER
@@ -209,7 +214,7 @@ def filters_payload(user, mode: str, difficulty: str = "normal") -> dict:
     names = dict(Tag.objects.values_list("slug", "name"))
     children = _tag_children()
     type_names = dict(CardType.objects.values_list("key", "name"))
-    pro = pro_until(user) is not None
+    plus = plus_until(user) is not None
     unlocked = set(FilterUnlock.objects.filter(user=user).values_list("tag__slug", flat=True))
     best_rows = (Run.objects.filter(user=user, mode=mode, is_challenge=False).exclude(filter_tag="")
                  .values_list("attribute__key", "filter_type", "filter_tag").annotate(best=Max("score")))
@@ -228,7 +233,7 @@ def filters_payload(user, mode: str, difficulty: str = "normal") -> dict:
                 matching = sum(1 for c in base if c.tags & tag_slugs(slug, children))
                 if FILTER_MIN_CARDS <= matching < len(base):
                     tag_rows.append({"slug": slug, "name": names.get(slug, slug), "cards": matching,
-                                     "unlocked": pro or slug in unlocked,
+                                     "unlocked": plus or slug in unlocked,
                                      "best": bests.get((attribute.key, type_key, slug))})
             label_types = [type_names.get(t, t) for t in ([type_key] if type_key else types)]
             topics.append({"attribute": attribute.key, "attribute_name": attribute.name, "type": type_key or None,
@@ -270,7 +275,7 @@ def start_run(user, mode: str, difficulty: str = "normal", attribute_key: str | 
               tag: str = "") -> Run:
     """
     New run for one energy point; a run of the same mode still being played is abandoned. Optional filters: card
-    type (free) and tag (bought with jeton, or Pro); both need an attribute (the filter list gives all three).
+    type (free) and tag (bought with jeton, or Plus); both need an attribute (the filter list gives all three).
     """
     tags = _checked_filters(user, attribute_key, type_key, tag)
     if mode == Run.Mode.TIMELINE:
@@ -363,12 +368,12 @@ def resume_run(run: Run) -> None:
 
 @transaction.atomic
 def continue_run(user, run_id) -> Run:
-    """Pro: continue a lost run without an ad (everyone else goes through the rewarded ad)."""
+    """Plus: continue a lost run free (everyone else: rewarded ad or jeton)."""
     run = Run.objects.select_for_update().select_related("attribute").filter(user=user, pk=run_id).first()
     if run is None:
         raise NotFound("Tur bulunamadı.", code="run_not_found")
-    if pro_until(user) is None:
-        raise GameConflict("Reklamsız devam Pro'ya özel.", code="pro_required")
+    if plus_until(user) is None:
+        raise GameConflict("Ücretsiz devam Plus'a özel.", code="plus_required")
     state = run.streak_state() if run.mode == Run.Mode.STREAK else run.timeline_state()
     engine = streak if run.mode == Run.Mode.STREAK else timeline
     if not engine.can_continue(state):
@@ -519,15 +524,15 @@ ARCHIVE_SIZE = 60
 
 
 def archive_unlocked(user, puzzle: DailyPuzzle) -> bool:
-    """Pro opens every past puzzle; otherwise one bought with jeton (its DailyPlay row exists)."""
-    return pro_until(user) is not None or DailyPlay.objects.filter(user=user, puzzle=puzzle).exists()
+    """Plus opens every past puzzle; otherwise one bought with jeton (its DailyPlay row exists)."""
+    return plus_until(user) is not None or DailyPlay.objects.filter(user=user, puzzle=puzzle).exists()
 
 
 ARCHIVE_LOCKED = "Bu bulmaca kilitli; jetonla açabilirsin."
 
 
 def daily_by_number(user, number: int | None) -> DailyPuzzle:
-    """Today's puzzle, or a past one when unlocked (Pro / jeton). A future / unknown number is not found."""
+    """Today's puzzle, or a past one when unlocked (Plus / jeton). A future / unknown number is not found."""
     today = daily_puzzle()
     if number is None or number == today.number:
         return today
@@ -540,8 +545,8 @@ def daily_by_number(user, number: int | None) -> DailyPuzzle:
 
 
 def daily_archive(user) -> list[dict]:
-    """Past puzzles (newest first) with how far the user got; locked ones are bought with jeton (or Pro)."""
-    pro = pro_until(user) is not None
+    """Past puzzles (newest first) with how far the user got; locked ones are bought with jeton (or Plus)."""
+    plus = plus_until(user) is not None
     today = daily_puzzle()
     puzzles = list(DailyPuzzle.objects.filter(date__lt=today.date).select_related("attribute")[:ARCHIVE_SIZE])
     plays = {p.puzzle_id: p for p in DailyPlay.objects.filter(user=user, puzzle__in=puzzles)}
@@ -549,7 +554,7 @@ def daily_archive(user) -> list[dict]:
     for puzzle in puzzles:
         play = plays.get(puzzle.pk)
         rows.append({"number": puzzle.number, "date": puzzle.date.isoformat(), "attribute": puzzle.attribute.name,
-                     "unlocked": pro or play is not None,
+                     "unlocked": plus or play is not None,
                      "status": play.status if play and play.attempts else "new",
                      "solved_in": play.solved_in if play else None})
     return rows
@@ -558,7 +563,7 @@ def daily_archive(user) -> list[dict]:
 @transaction.atomic
 def submit_daily(user, number: int, order: list[str]):
     """
-    One attempt (free). Today's puzzle for everyone; a past one when unlocked (Pro / jeton). A locked old number is
+    One attempt (free). Today's puzzle for everyone; a past one when unlocked (Plus / jeton). A locked old number is
     "expired" (the day changed while playing). Returns (play, engine result, jeton earned).
     """
     today = daily_puzzle()
@@ -712,13 +717,14 @@ def home_payload(user) -> dict:
         "best_streak": stats["best_streak"] or 0,
         "timeline_wins": stats["timeline_wins"],
         "daily": daily_home(user),
-        "pro": pro_payload(user),
+        "plus": plus_payload(user),
+        "pro": plus_payload(user),  # old mobile key, removed in 10.8
         "coins": billing.coin_balance(user),
         "ads_left_today": billing.ads_left_today(user),
     }
 
 
-def pro_payload(user) -> dict:
-    until = pro_until(user)
+def plus_payload(user) -> dict:
+    until = plus_until(user)
     return {"active": until is not None,
-            "expires_at": None if until in (None, PRO_FOREVER) else until.isoformat()}
+            "expires_at": None if until in (None, PLUS_FOREVER) else until.isoformat()}

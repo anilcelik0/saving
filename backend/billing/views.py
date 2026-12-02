@@ -109,7 +109,7 @@ class CoinHistoryView(APIView):
 
 
 class EntitlementView(APIView):
-    """GET: the user's active entitlements, e.g. {"pro": {"active": true, "expires_at": ...}}."""
+    """GET: the user's active entitlements, e.g. {"plus": {"active": true, "expires_at": ...}}."""
 
     def get(self, request):
         data = {}
@@ -136,7 +136,7 @@ class DevGrantView(_DevView):
 
 
 class DevEntitlementView(_DevView):
-    """POST {key, days}: give (days > 0) or take (0) an entitlement, e.g. try Pro without a store."""
+    """POST {key, days}: give (days > 0) or take (0) an entitlement, e.g. try Plus without a store."""
 
     def post(self, request):
         key = str(request.data.get("key") or "pro")

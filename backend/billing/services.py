@@ -127,7 +127,7 @@ def intent_payload(intent: RewardIntent) -> dict:
 
 
 # ---------------------------------------------------------------- entitlements
-def entitlement(user, key: str = "pro") -> Entitlement | None:
+def entitlement(user, key: str) -> Entitlement | None:
     """The active entitlement, else None."""
     ent = Entitlement.objects.filter(user=user, key=key).first()
     return ent if ent and ent.is_active else None
@@ -263,6 +263,9 @@ GRANTING_EVENTS = {"INITIAL_PURCHASE", "RENEWAL", "PRODUCT_CHANGE", "UNCANCELLAT
                    "SUBSCRIPTION_PAUSED", "EXPIRATION"}
 
 
+REFUND = "CUSTOMER_SUPPORT"  # RevenueCat cancel_reason of a refund
+
+
 def _ms(value) -> datetime | None:
     return datetime.fromtimestamp(int(value) / 1000, tz=UTC) if value else None
 
@@ -279,7 +282,8 @@ def _app_user(app_slug: str, user_id):
 def handle_revenuecat(app_slug: str, payload: dict) -> str:
     """
     One webhook body. app_user_id = our user id (the client logs in to RevenueCat with it). Each event carries the
-    entitlement's expiration; CANCELLATION keeps it until then, EXPIRATION ends it. Older events than the last one
+    entitlement's expiration (none = lifetime, e.g. a one-time purchase); CANCELLATION keeps it until then unless it
+    is a refund, EXPIRATION ends it. Older events than the last one
     applied are ignored; the same event id twice is a no-op.
     """
     event = payload.get("event") or {}
@@ -312,8 +316,8 @@ def handle_revenuecat(app_slug: str, payload: dict) -> str:
     else:
         event_at = _ms(event.get("event_timestamp_ms")) or timezone.now()
         expires = _ms(event.get("expiration_at_ms"))
-        if event_type == "EXPIRATION":
-            expires = min(expires or event_at, timezone.now())
+        if event_type == "EXPIRATION" or (event_type == "CANCELLATION" and event.get("cancel_reason") == REFUND):
+            expires = min(expires or event_at, timezone.now())  # a refund ends it now (a lifetime one too)
         keys = [k for k in event.get("entitlement_ids") or [] if k in settings.BILLING_REVENUECAT_ENTITLEMENTS]
         applied = []
         for key in keys:

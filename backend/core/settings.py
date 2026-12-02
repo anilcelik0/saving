@@ -85,11 +85,11 @@ ANDROID_APP_LINKS = {
 }
 
 # Shared billing: AdMob SSV keys, RevenueCat webhook secrets per client app ("lineup=secret,other=secret"),
-# store entitlement ids we act on, DEBUG-only dev endpoints (grant a test-ad reward / toggle Pro without a store).
+# store entitlement ids we act on, DEBUG-only dev endpoints (grant a test-ad reward / toggle Plus without a store).
 BILLING_ADMOB_KEYS_URL = env.str("BILLING_ADMOB_KEYS_URL",
                                  default="https://www.gstatic.com/admob/reward/verifier-keys.json")
 BILLING_REVENUECAT_WEBHOOK_SECRETS = env.dict("BILLING_REVENUECAT_WEBHOOK_SECRETS", default={})
-BILLING_REVENUECAT_ENTITLEMENTS = env.list("BILLING_REVENUECAT_ENTITLEMENTS", default=["pro"])
+BILLING_REVENUECAT_ENTITLEMENTS = env.list("BILLING_REVENUECAT_ENTITLEMENTS", default=["plus"])
 BILLING_DEV_TOOLS = DEBUG and env.bool("BILLING_DEV_TOOLS", default=True)
 
 # Firebase service account keys, one per client app: <dir>/firebase-<slug>.json (git-ignored, copied by hand)

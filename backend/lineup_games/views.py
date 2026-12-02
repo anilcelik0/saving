@@ -17,7 +17,7 @@ class StartRunSerializer(serializers.Serializer):
     attribute = serializers.SlugField(required=False, help_text="Attribute key; empty = random playable one")
     type = serializers.SlugField(required=False, default="", allow_blank=True, help_text="Card type filter (free)")
     tag = serializers.SlugField(required=False, default="", allow_blank=True,
-                                help_text="Tag filter (jeton unlock / Pro); filters need an attribute")
+                                help_text="Tag filter (jeton unlock / Plus); filters need an attribute")
 
 
 class MoveSerializer(serializers.Serializer):
@@ -100,7 +100,7 @@ class RunDetailView(APIView):
 
 
 class RunContinueView(APIView):
-    """POST: Pro continues a lost run without an ad (409 pro_required / cannot_continue)."""
+    """POST: Plus continues a lost run free (409 plus_required / cannot_continue)."""
 
     permission_classes = [IsLineupUser]
 
@@ -123,7 +123,7 @@ class RunMoveView(APIView):
 
 class DailyView(APIView):
     """
-    GET [?number=]: today's puzzle (new one at LINEUP_DAILY_RESET, Istanbul), or a past one for Pro, with the user's
+    GET [?number=]: today's puzzle (new one at LINEUP_DAILY_RESET, Istanbul), or a past unlocked one (Plus / jeton), with the user's
     attempts; values, solution and share text once finished.
     """
 
@@ -136,7 +136,7 @@ class DailyView(APIView):
 
 
 class DailyArchiveView(APIView):
-    """GET: past puzzles with the user's status and `unlocked` (Pro, or bought with jeton: lineup.archive)."""
+    """GET: past puzzles with the user's status and `unlocked` (Plus, or bought with jeton: lineup.archive)."""
 
     permission_classes = [IsLineupUser]
 
