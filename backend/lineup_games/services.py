@@ -284,12 +284,9 @@ def card_payload(card: Card, value: CardValue | None = None) -> dict:
     return data
 
 
-NO_JOKER = Q(jokers_used=0)  # runs with a joker never count as records
-
-
 def best_streak(user_id) -> int:
-    """Records count normal runs only (challenge runs are free, joker runs are helped)."""
-    runs = Run.objects.filter(NO_JOKER, user_id=user_id, mode=Run.Mode.STREAK, is_challenge=False)
+    """Records count normal runs only (challenge runs are free). Joker / continue runs count (by request)."""
+    runs = Run.objects.filter(user_id=user_id, mode=Run.Mode.STREAK, is_challenge=False)
     return runs.aggregate(best=Max("score"))["best"] or 0
 
 
@@ -545,7 +542,7 @@ def profile_payload(user) -> dict:
     runs = Run.objects.filter(user=user, status__in=done, is_challenge=False).aggregate(
         timeline_played=Count("id", filter=Q(mode=Run.Mode.TIMELINE)),
         timeline_wins=Count("id", filter=Q(mode=Run.Mode.TIMELINE, status=Run.Status.WON)),
-        timeline_best=Max("score", filter=Q(mode=Run.Mode.TIMELINE) & NO_JOKER),
+        timeline_best=Max("score", filter=Q(mode=Run.Mode.TIMELINE)),
         streak_played=Count("id", filter=Q(mode=Run.Mode.STREAK)),
     )
     plays = DailyPlay.objects.filter(user=user).exclude(status=DailyPlay.Status.PLAYING)
@@ -580,7 +577,7 @@ def home_payload(user) -> dict:
     playing = {mode: None for mode in Run.Mode.values}
     for run in runs.filter(status=Run.Status.PLAYING).order_by("created_at"):
         playing[run.mode] = {"id": str(run.pk), "score": run.score}
-    stats = runs.aggregate(best_streak=Max("score", filter=Q(mode=Run.Mode.STREAK) & NO_JOKER),
+    stats = runs.aggregate(best_streak=Max("score", filter=Q(mode=Run.Mode.STREAK)),
                            timeline_wins=Count("id", filter=Q(mode=Run.Mode.TIMELINE, status=Run.Status.WON)))
     return {
         "energy": energy_payload(user),

@@ -9,8 +9,7 @@ Legend: `[x]` done · `[~]` in progress / waiting on user · `[ ]` todo · Size:
 ## ⏳ Waiting on user (pending commands)
 
 ```powershell
-# Phase 10 on this PC (= production): 10.3 schema (Run.jokers_used / joker_at, Move.used_joker), then reload
-docker compose exec web python manage.py migrate lineup_games
+# Phase 10 on this PC (= production): after backend changes reload the code (and migrate when a phase says so)
 docker compose restart web
 
 # Left from Phase 6 (user tests on 2026-11-23):
@@ -320,8 +319,8 @@ Decided 2026-12-02 (see Notes): no subscription; one currency "jeton" (code: `co
   (to full); all through `POST billing/coins/spend/`, result = the updated run / number / energy. Joker:
   `timeline.hint` (valid gaps, ties → several) / `streak.hint` (`relation()` shared with guess) + 5 engine tests (71
   OK); `Run.jokers_used` + `joker_at` (one joker per card, `hint` in the run payload until the card is played),
-  `Move.used_joker` (migration 0007). Records (best streak, best timeline score, home best) ignore joker runs;
-  challenge payloads show `jokers_used` / `creator_jokers`. No joker in the daily puzzle (not a run). Archive list is
+  `Move.used_joker` (migration 0007). Records count joker and continue runs (by request 2026-12-02: a record set
+  with jokers takes more jokers to beat); challenge payloads show `jokers_used` / `creator_jokers`. No joker in the daily puzzle (not a run). Archive list is
   open to everyone with `unlocked`; a locked number → 409 `archive_locked`. Check 29/29 in a throwaway test DB
   (demo pool).
 - [ ] **10.4** Filters (M): API of playable filters per mode/difficulty (card type + attribute free; tag filters
@@ -339,6 +338,8 @@ Decided 2026-12-02 (see Notes): no subscription; one currency "jeton" (code: `co
   jeton counter, store screen (packs + Plus, `purchases_flutter`), joker button, filter picker with lock / unlock;
   plus 8.5: profile, challenges, login, archive in the Gündüz theme.
 - [ ] **10.9** FLOW updated (jeton, Plus, Play Games).
+- [ ] **10x** (later, scope to be planned with the user) Card mechanics and new cards: how cards / categories /
+  tags work and grow, new card sets (more tags with enough cards for filters, e.g. province regions, clubs).
 
 ## Phase 9: Release
 - [ ] **9.0** Server deploy (deferred from 0.7 by request; run when the user decides):
@@ -388,7 +389,8 @@ docker compose exec web python manage.py send_test_push lineup --title "Sunucuda
   bought in packs (no single micro purchase). Spent on joker, continue, archive, energy refill and **permanent** filter
   unlocks (general play stays free). **Plus** = one-time purchase of all of it. Prices tunable in admin. Sign-in: Play
   Games silent sign-in (per-app OAuth client, no blocker for several games on one backend); guest fallback; a guest
-  links an account before buying (consumables can't be restored by the store).
+  links an account before buying (consumables can't be restored by the store). Records count joker / continue runs
+  (beating a helped record takes more help).
 - Audience 13+. Package name decided at 5.0. Play developer account: handled by the user.
 - Ties: equal at the coarser date precision (or equal numbers) → either order is correct.
 - ~~Timer: 10 s (+2 s grace) on Streak and Timeline~~ → 2026-11-22: no move timer in any mode (by request).

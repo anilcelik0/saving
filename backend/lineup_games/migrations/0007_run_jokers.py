@@ -23,6 +23,6 @@ class Migration(migrations.Migration):
         migrations.AddField(
             model_name='run',
             name='jokers_used',
-            field=models.PositiveSmallIntegerField(default=0, help_text='Jokers bought (jeton): no records', verbose_name='joker'),
+            field=models.PositiveSmallIntegerField(default=0, help_text='Jokers bought with jeton', verbose_name='joker'),
         ),
     ]
