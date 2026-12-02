@@ -1,8 +1,8 @@
 """
 Line Up rewards and coins ("jeton") for the shared billing app (registered in apps.ready).
 Rewarded ads: +1 energy, one continue for a lost run, or jeton (lineup.coin). check() runs when the client asks and
-again when AdMob's verified callback arrives. Earnings (amounts editable in admin): ad, solved daily puzzle, every
-7th day of the daily streak, welcome. Spends (prices editable in admin; ref = run id / puzzle number): joker,
+again when AdMob's verified callback arrives. Earnings (amounts editable in admin): ad, welcome. The daily puzzle
+has no ads and no jeton (user, 2-12-2026). Spends (prices editable in admin; ref = run id / puzzle number): joker,
 continue, archive puzzle, energy refill, tag filter (permanent). A spend's check runs under the wallet lock,
 apply locks the run / row.
 """
@@ -23,10 +23,7 @@ CONTINUE = "lineup.continue"
 COIN = "lineup.coin"  # rewarded ad → jeton
 
 EARN_AD = "lineup.ad"
-EARN_DAILY = "lineup.daily_solved"
-EARN_DAILY_STREAK = "lineup.daily_streak"
 EARN_WELCOME = "lineup.welcome"
-DAILY_STREAK_EVERY = 7
 
 SPEND_JOKER = "lineup.joker"
 SPEND_CONTINUE = "lineup.continue"  # same name as the ad reward: the jeton way to the same continue
@@ -171,8 +168,6 @@ def register() -> None:
     register_reward(CONTINUE, check_continue, grant_continue)
     register_reward(COIN, check_coin, grant_coin)
     register_earning(EARN_AD, 1, "Reklam izlendi")
-    register_earning(EARN_DAILY, 1, "Günlük bulmaca çözüldü")
-    register_earning(EARN_DAILY_STREAK, 3, f"Günlük seri ({DAILY_STREAK_EVERY} günde bir)")
     register_earning(EARN_WELCOME, 5, "Hoş geldin")
     register_spend(SPEND_JOKER, 1, "Joker", check_joker, apply_joker)
     register_spend(SPEND_CONTINUE, 1, "Devam", check_continue, apply_continue)

@@ -36,9 +36,6 @@ class DailyScreen extends ConsumerWidget {
       final last = view.last;
       if (last != null && !identical(last, previous?.value?.last)) {
         last.solved ? HapticFeedback.lightImpact() : HapticFeedback.heavyImpact();
-        if (last.coinsEarned > 0) {
-          ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text('+${last.coinsEarned} jeton kazandın!')));
-        }
       }
     });
 

@@ -173,15 +173,6 @@ class _StoreScreenState extends ConsumerState<StoreScreen> {
               ),
             ),
             ]),
-            const SizedBox(height: 6),
-            if (info != null)
-              Text(
-                [
-                  if (info.earnings['lineup.daily_solved'] case final n?) 'Günlük bulmacayı çöz: +$n',
-                  if (info.earnings['lineup.daily_streak'] case final n?) 'her 7 günlük seride: +$n',
-                ].join(' · '),
-                style: theme.textTheme.bodySmall,
-              ),
             section('Jeton paketleri'),
             if (info != null && info.packs.isEmpty)
               const Text('Şu an satışta paket yok.')

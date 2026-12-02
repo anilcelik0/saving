@@ -2,7 +2,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../core/api_client.dart';
 import '../../core/providers.dart';
-import '../billing/coins_data.dart';
+import '../home/home_data.dart';
 import '../timeline/timeline_models.dart';
 import 'daily_api.dart';
 import 'daily_models.dart';
@@ -69,7 +69,7 @@ class DailyController extends AsyncNotifier<DailyView> {
       final (result, puzzle) =
           await _api.attempt(current.puzzle.number, [for (final c in current.order.reversed) c.id]);
       state = AsyncData(DailyView(puzzle: puzzle, order: _onScreen(puzzle.cards), last: result));
-      ref.read(coinServiceProvider).refresh(); // home (puzzle state) + jeton earned
+      ref.invalidate(homeProvider);
     } on ApiException catch (e) {
       // The day changed or the puzzle was finished elsewhere: show the fresh puzzle.
       final reload = e.code == 'daily_expired' || e.code == 'daily_over';
