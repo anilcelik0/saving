@@ -32,12 +32,11 @@ class Run(BaseModel):
     deck = models.JSONField(default=list, help_text="Frozen card ids in play order")
     line = models.JSONField(default=list, help_text="Timeline: placed card ids, ordered by value")
     next_index = models.PositiveSmallIntegerField(default=1)
-    lives = models.PositiveSmallIntegerField(default=timeline.LIVES)
     target = models.PositiveSmallIntegerField(default=timeline.TARGET, help_text="Timeline: line length that wins")
     score = models.PositiveSmallIntegerField("skor", default=0, help_text="Timeline: cards placed; Streak: streak length")
     is_challenge = models.BooleanField("meydan okuma", default=False,
                                        help_text="Free run on a challenge's deck: not resumed from home, no records")
-    continues_used = models.PositiveSmallIntegerField(default=0, help_text="Continues after a loss (ad / jeton / Plus)")
+    continues_used = models.PositiveSmallIntegerField(default=0, help_text="Continues after a mistake (jeton / ad / Plus)")
     jokers_used = models.PositiveSmallIntegerField("joker", default=0, help_text="Jokers bought with jeton")
     joker_at = models.PositiveSmallIntegerField(null=True, blank=True,
                                                 help_text="next_index of the card the last joker was bought for")
@@ -60,19 +59,18 @@ class Run(BaseModel):
 
     def timeline_state(self) -> timeline.TimelineState:
         return timeline.TimelineState(deck=tuple(self.deck), line=tuple(self.line), next_index=self.next_index,
-                                      lives=self.lives, target=self.target, status=self.status,
-                                      continues_used=self.continues_used)
+                                      target=self.target, status=self.status, continues_used=self.continues_used)
 
     def set_timeline_state(self, state: timeline.TimelineState) -> None:
-        self.line, self.next_index, self.lives, self.status = list(state.line), state.next_index, state.lives, state.status
+        self.line, self.next_index, self.status = list(state.line), state.next_index, state.status
         self.score, self.continues_used = state.score, state.continues_used
 
     def streak_state(self) -> streak.StreakState:
-        return streak.StreakState(deck=tuple(self.deck), next_index=self.next_index, lives=self.lives,
-                                  score=self.score, continues_used=self.continues_used, status=self.status)
+        return streak.StreakState(deck=tuple(self.deck), next_index=self.next_index, score=self.score,
+                                  continues_used=self.continues_used, status=self.status)
 
     def set_streak_state(self, state: streak.StreakState) -> None:
-        self.next_index, self.lives, self.score = state.next_index, state.lives, state.score
+        self.next_index, self.score = state.next_index, state.score
         self.continues_used, self.status = state.continues_used, state.status
 
 

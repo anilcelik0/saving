@@ -109,6 +109,8 @@ Planned later (decided in their phase): live race (Django Channels; see PROGRESS
      fields such as team or region) · `CardValue` (typed: Decimal number or date + precision, own source) · hierarchical `Tag`.
    - **Ties:** dates keep their precision (year/month/day); two values equal at the coarser precision, or equal numbers,
      accept either order.
+   - **No lives** (2026-12-03 by request): in Timeline and Streak a mistake stops the run; it can be continued up to 3 times
+     per run (`MAX_CONTINUES`: jeton, rewarded ad or Plus, all counted together).
    - **No move timer** (removed 2026-11-22 by request): moves are never judged by time. `Move.elapsed_ms` is only recorded.
    - **Energy:** lazy, no cron: `energy = min(max, stored + (now - last) / refill)`. Daily puzzle and accepting a challenge never cost energy.
    - **Card values come from sources, never invented** (`source_url` is optional, not a review warning). Exception: demo

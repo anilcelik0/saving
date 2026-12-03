@@ -355,7 +355,7 @@ def new_challenge_run(user, source: Run) -> Run:
 
 
 def resume_run(run: Run) -> None:
-    """One more life for a lost run (caller checked it can continue and holds the row lock)."""
+    """Play on after a mistake (caller checked it can continue and holds the row lock)."""
     if run.mode == Run.Mode.STREAK:
         run.set_streak_state(streak.resume(run.streak_state()))
     else:
@@ -412,11 +412,15 @@ def best_streak(user_id) -> int:
     return runs.aggregate(best=Max("score"))["best"] or 0
 
 
+MAX_CONTINUES = {Run.Mode.TIMELINE: timeline.MAX_CONTINUES, Run.Mode.STREAK: streak.MAX_CONTINUES}
+
+
 def run_payload(run: Run) -> dict:
     a = run.attribute
     data = {
         "id": str(run.pk), "mode": run.mode, "difficulty": run.difficulty, "status": run.status,
-        "lives": run.lives, "score": run.score, "continues_used": run.continues_used,
+        "score": run.score, "continues_used": run.continues_used, "max_continues": MAX_CONTINUES[run.mode],
+        "lives": int(run.status == Run.Status.PLAYING),  # only for builds before 2026-12-03 (drop before release)
         "is_challenge": run.is_challenge, "jokers_used": run.jokers_used, "hint": joker_hint(run),
         "filter": _filter_payload(run),
         "attribute": {"key": a.key, "name": a.name, "unit": a.unit,
@@ -434,6 +438,9 @@ def run_payload(run: Run) -> dict:
             "current": card_payload(cards[current][0]) if current and current in cards else None,
             "history": [card_payload(*cards[c]) for c in history if c in cards],
             "can_continue": streak.can_continue(state),
+            # cards guessed wrong (a continued run has several); shown on the end timeline
+            "missed": [] if run.status == Run.Status.PLAYING else
+            [str(c) for c in run.moves.filter(correct=False, card__isnull=False).values_list("card_id", flat=True)],
             "best": best_streak(run.user_id),
         })
     else:

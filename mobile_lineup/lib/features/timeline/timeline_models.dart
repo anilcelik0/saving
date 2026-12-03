@@ -56,7 +56,8 @@ class RunState {
   const RunState({
     required this.id,
     required this.status,
-    required this.lives,
+    required this.continuesUsed,
+    required this.maxContinues,
     required this.score,
     required this.target,
     required this.attribute,
@@ -71,7 +72,8 @@ class RunState {
   factory RunState.fromJson(Map<String, dynamic> json) => RunState(
         id: json['id'] as String,
         status: json['status'] as String,
-        lives: json['lives'] as int,
+        continuesUsed: json['continues_used'] as int,
+        maxContinues: json['max_continues'] as int,
         score: json['score'] as int,
         target: json['target'] as int,
         attribute: RunAttribute.fromJson(json['attribute'] as Map<String, dynamic>),
@@ -90,14 +92,17 @@ class RunState {
 
   /// playing | won | lost | finished
   final String status;
-  final int lives;
+
+  /// Continues after a mistake: used / allowed in this run.
+  final int continuesUsed;
+  final int maxContinues;
   final int score;
   final int target;
   final RunAttribute attribute;
   final List<GameCard> line;
   final GameCard? current;
 
-  /// Lost on lives, continue not used yet (rewarded ad / jeton / Plus).
+  /// Stopped by a mistake and a continue is left (jeton / rewarded ad / Plus).
   final bool canContinue;
 
   /// Jokers bought in this run (records still count; shown in challenges).
@@ -111,6 +116,8 @@ class RunState {
   final RunFilter? filter;
 
   bool get isPlaying => status == 'playing';
+
+  int get continuesLeft => maxContinues - continuesUsed;
 
   /// Cards to place correctly to win (the start card is already on the line).
   int get goal => target - 1;

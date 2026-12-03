@@ -6,7 +6,8 @@ class StreakRun {
   const StreakRun({
     required this.id,
     required this.status,
-    required this.lives,
+    required this.continuesUsed,
+    required this.maxContinues,
     required this.score,
     required this.best,
     required this.canContinue,
@@ -14,6 +15,7 @@ class StreakRun {
     required this.open,
     required this.current,
     required this.history,
+    this.missed = const {},
     this.jokersUsed = 0,
     this.hintAnswer,
     this.filter,
@@ -22,7 +24,8 @@ class StreakRun {
   factory StreakRun.fromJson(Map<String, dynamic> json) => StreakRun(
         id: json['id'] as String,
         status: json['status'] as String,
-        lives: json['lives'] as int,
+        continuesUsed: json['continues_used'] as int,
+        maxContinues: json['max_continues'] as int,
         score: json['score'] as int,
         best: json['best'] as int,
         canContinue: json['can_continue'] as bool,
@@ -30,6 +33,7 @@ class StreakRun {
         open: GameCard.fromJson(json['open'] as Map<String, dynamic>),
         current: json['current'] == null ? null : GameCard.fromJson(json['current'] as Map<String, dynamic>),
         history: [for (final c in json['history'] as List) GameCard.fromJson(c as Map<String, dynamic>)],
+        missed: {for (final id in json['missed'] as List? ?? const []) id as String},
         jokersUsed: json['jokers_used'] as int? ?? 0,
         hintAnswer: switch (json['hint']) {
           {'answer': final String answer} => answer,
@@ -42,11 +46,14 @@ class StreakRun {
 
   /// playing | lost | finished | abandoned
   final String status;
-  final int lives;
+
+  /// Continues after a mistake: used / allowed in this run.
+  final int continuesUsed;
+  final int maxContinues;
   final int score;
   final int best;
 
-  /// A continue after the loss is possible (rewarded ad / jeton / Plus).
+  /// Stopped by a mistake and a continue is left (jeton / rewarded ad / Plus).
   final bool canContinue;
   final RunAttribute attribute;
   final GameCard open;
@@ -54,6 +61,9 @@ class StreakRun {
 
   /// Revealed cards before [open], newest first.
   final List<GameCard> history;
+
+  /// Cards guessed wrong (sent once the run is over; several when it was continued).
+  final Set<String> missed;
 
   final int jokersUsed;
 
@@ -64,6 +74,8 @@ class StreakRun {
   final RunFilter? filter;
 
   bool get isPlaying => status == 'playing';
+
+  int get continuesLeft => maxContinues - continuesUsed;
 }
 
 class GuessResult {

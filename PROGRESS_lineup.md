@@ -428,6 +428,18 @@ of 5.3/5.4.
     thrown up / down (buttons stay); when a run ends a "Serinin kartları" page shows every revealed card on a
     timeline (highest on top, #order, the missed card red; also from the end panel). Backend: a finished Streak run
     sends its whole history (8 while playing). Device run 8/8, 0 issues.
+    Test APK for the user: debug build against production (`mobile_lineup/build/test-apk/`). Release builds and
+    `flutter test` can't run on this PC: Windows Application Control blocks gen_snapshot / flutter_tester. The test
+    guest got +20 jeton a second time (reset in 9.5).
+  - [x] **10.8h** No lives (user 2026-12-03): a mistake stops the run (Timeline and Streak), continue up to 3 times per
+    run for 1 jeton (also ad / Plus; one shared count). Engine `LIVES` gone, `MAX_CONTINUES` 3, Timeline deck 14 → 13;
+    `Run.lives` dropped (migration 0011); payload `max_continues`, finished Streak runs send `missed` ids. Mobile: coins
+    instead of hearts in the header, compact offer ("N jetonla devam et", "Reklamla", "Turu bitir"), the discarded
+    Timeline card with its value; the Streak timeline page opens only when the run is really over, every missed card
+    red. Engine tests 70 OK, throwaway check 22/22 (test DB), analyze clean, debug APK builds. Not seen on a phone yet
+    (none connected).
+    Compat key `lives` in the run payload (older test builds): drop before release. Known limit: a challenge's
+    result push goes out at the first mistake, before a continue.
 - [ ] **10.9** FLOW updated (jeton, Plus, Google sign-in).
 - [ ] **10x** (later, scope to be planned with the user) Card mechanics and new cards: how cards / categories /
   tags work and grow, new card sets (more tags with enough cards for filters, e.g. province regions, clubs).
@@ -492,8 +504,8 @@ docker compose exec web python manage.py send_test_push lineup --title "Sunucuda
 - Ties: equal at the coarser date precision (or equal numbers) → either order is correct.
 - ~~Timer: 10 s (+2 s grace) on Streak and Timeline~~ → 2026-11-22: no move timer in any mode (by request).
 - Streak has no difficulty picker: difficulty rises with the streak (2.1). New-player grace = 3 days (tunable).
-- Defaults to tune later: Timeline win = line reaches 10 cards (start card + 9), 3 lives; Streak 1 life + one ad
-  continue per run; energy max 5, +1 every 25 min, no limit for new players' first days.
+- Defaults to tune later: Timeline win = line reaches 10 cards (start card + 9), no lives; a mistake stops
+  the run, up to 3 continues per run (both modes, 2026-12-03); energy max 5, +1 every 25 min, no limit for new players' first days.
 - Fake test data is fine until Phase 7, flagged `is_demo`.
 - Daily puzzle: a new one at 07:30 Istanbul (by request); only the current puzzle is playable (archive = Pro, 5.3). Share text has no card names (no spoilers);
   the invite link joins it in Phase 6. Daily streak (consecutive days) comes with the profile stats (4.2).

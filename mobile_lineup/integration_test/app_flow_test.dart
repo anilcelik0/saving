@@ -84,7 +84,7 @@ Future<void> backHome(WidgetTester t) async {
   await idle(t, 1000);
 }
 
-const _endTitles = ['Çizgiyi tamamladın!', 'Hata hakkın bitti', 'Kartlar bitti'];
+const _endTitles = ['Çizgiyi tamamladın!', 'Yanlış yer!', 'Tur bitti', 'Kartlar bitti'];
 bool timelineOver() => _endTitles.any((s) => has(find.text(s)));
 
 /// Drags the card in the hand up by [dy] and waits for the server's answer.
@@ -118,11 +118,17 @@ Future<void> playStreak(WidgetTester t, {int maxGuesses = 40}) async {
   }
 }
 
+/// Ends a run stopped by a mistake (no more continues wanted).
+Future<void> endRun(WidgetTester t) async {
+  if (has(find.text('Turu bitir'))) await tapWait(t, find.text('Turu bitir'), ms: 1200);
+}
+
 /// A Streak run left over from an earlier run (or started by the filter step): play it out and close its timeline
 /// page, so the screen shows the intro (or the end panel) again.
 Future<void> finishStreak(WidgetTester t) async {
   if (!has(find.widgetWithIcon(FilledButton, Icons.arrow_upward))) return;
   await playStreak(t);
+  await endRun(t);
   await waitFor(t, find.text('Serinin kartları'), seconds: 10);
   await idle(t, 600);
   await tapWait(t, find.widgetWithText(FilledButton, 'Tamam'), ms: 1200);
@@ -194,6 +200,8 @@ void main() {
           if (timelineOver()) throw TestFailure('still over after the jeton continue: ${texts()}');
           await playTimeline(t);
           await shot(t, '11_timeline_end2');
+          await endRun(t);
+          await shot(t, '11b_timeline_given_up');
         } else {
           log('no jeton continue offered (won or cannot continue)');
         }
@@ -218,6 +226,15 @@ void main() {
         await t.drag(find.text('????'), const Offset(0, -220), touchSlopY: 20);
         await idle(t, 2000);
         await playStreak(t);
+        final streakCont = find.textContaining('jetonla devam et');
+        if (has(streakCont)) {
+          await shot(t, '13b_streak_mistake');
+          await tapWait(t, streakCont, ms: 3000);
+          await shot(t, '13c_streak_continued');
+          if (streakOver()) throw TestFailure('still over after the jeton continue: ${texts()}');
+          await playStreak(t);
+        }
+        await endRun(t);
         await waitFor(t, find.text('Serinin kartları'), seconds: 10);
         await idle(t, 800);
         await shot(t, '14_streak_timeline');

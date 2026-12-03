@@ -127,7 +127,7 @@ class _TimelineScreenState extends ConsumerState<TimelineScreen> with SingleTick
       run.isPlaying &&
       run.line.length == 1 &&
       run.score == 0 &&
-      run.lives >= 3 &&
+      run.continuesUsed == 0 &&
       view.last == null &&
       _introDone != run.id;
 
@@ -221,7 +221,7 @@ class _TimelineScreenState extends ConsumerState<TimelineScreen> with SingleTick
           children: [
             GameHeader(
               title: widget.challengeCode == null ? 'Zaman Çizgisi' : 'Meydan okuma',
-              trailing: run == null ? null : Hearts(lives: run.lives),
+              trailing: run == null ? null : ContinueCoins(left: run.continuesLeft, max: run.maxContinues),
             ),
             Expanded(
               child: switch (async) {
@@ -318,7 +318,7 @@ class _TimelineScreenState extends ConsumerState<TimelineScreen> with SingleTick
             ),
           )
         else
-          _EndPanel(run: run, provider: _provider, challengeCode: widget.challengeCode),
+          _EndPanel(run: run, last: view.last, provider: _provider, challengeCode: widget.challengeCode),
       ],
     );
   }
@@ -627,7 +627,8 @@ class _DifficultyPicker extends ConsumerWidget {
         Text('Kartları doğru sıraya diz', style: display(26)),
         const SizedBox(height: 8),
         const Text(
-          'Her yeni kartı çizgide doğru yere koy. 10 kartlık çizgiyi tamamla; 3 hata hakkın var.',
+          'Her yeni kartı çizgide doğru yere koy, 10 kartlık çizgiyi tamamla. Yanılınca tur durur; '
+          'jetonla en çok 3 kez devam edebilirsin.',
           style: TextStyle(fontSize: 15, color: LU.muted, height: 1.4),
         ),
         const SizedBox(height: 24),
@@ -690,20 +691,35 @@ class _DifficultyPicker extends ConsumerWidget {
   }
 }
 
-class _EndPanel extends ConsumerWidget {
-  const _EndPanel({required this.run, required this.provider, required this.challengeCode});
+class _EndPanel extends ConsumerStatefulWidget {
+  const _EndPanel({required this.run, required this.last, required this.provider, required this.challengeCode});
 
   final RunState run;
+
+  /// The last move (a mistake: the panel shows the discarded card with its value).
+  final MoveResult? last;
   final AsyncNotifierProvider<TimelineController, TimelineView> provider;
 
   /// Set for a challenge run: no new run from here, the result goes back to the challenge.
   final String? challengeCode;
 
   @override
-  Widget build(BuildContext context, WidgetRef ref) {
+  ConsumerState<_EndPanel> createState() => _EndPanelState();
+}
+
+class _EndPanelState extends ConsumerState<_EndPanel> {
+  bool _gaveUp = false;
+
+  @override
+  Widget build(BuildContext context) {
+    final run = widget.run;
+    final provider = widget.provider;
+    final challengeCode = widget.challengeCode;
+    final last = widget.last;
+    final offer = run.canContinue && !_gaveUp;
     final title = switch (run.status) {
       'won' => 'Çizgiyi tamamladın!',
-      'lost' => 'Hata hakkın bitti',
+      'lost' => offer ? 'Yanlış yer!' : 'Tur bitti',
       _ => 'Kartlar bitti',
     };
     return Panel(
@@ -713,35 +729,48 @@ class _EndPanel extends ConsumerWidget {
         children: [
           Text(title, style: display(22), textAlign: TextAlign.center),
           const SizedBox(height: 4),
+          if (run.status == 'lost' && last != null && !last.correct) ...[
+            Text('${last.card.title} · ${last.card.value ?? ''}',
+                textAlign: TextAlign.center,
+                style: const TextStyle(color: LU.wrong, fontWeight: FontWeight.w600)),
+            const SizedBox(height: 4),
+          ],
           Text('Skor ${run.score} / ${run.goal}', style: const TextStyle(color: LU.muted)),
-          if (run.canContinue) ...[
+          if (offer) ...[
             const SizedBox(height: 12),
-            ContinueOffer(runId: run.id, onResumed: ref.read(provider.notifier).reload),
-          ],
-          if (challengeCode == null && !run.isPlaying) ...[
-            const SizedBox(height: 8),
-            ChallengeFromRunButton(runId: run.id),
-          ],
-          const SizedBox(height: 12),
-          Row(
-            children: [
-              Expanded(
-                child: challengeCode != null
-                    ? FilledButton(
-                        onPressed: () => context.go('/home/challenges/$challengeCode'),
-                        child: const Text('Sonucu gör'),
-                      )
-                    : FilledButton(
-                        onPressed: () => ref.read(provider.notifier).newRun(),
-                        child: const Text('Yeni tur'),
-                      ),
-              ),
-              const SizedBox(width: 10),
-              Expanded(
-                child: OutlinedButton(onPressed: () => context.go('/home'), child: const Text('Ana menü')),
-              ),
+            ContinueOffer(
+              runId: run.id,
+              left: run.continuesLeft,
+              max: run.maxContinues,
+              onResumed: ref.read(provider.notifier).reload,
+              onGiveUp: () => setState(() => _gaveUp = true),
+            ),
+          ] else ...[
+            if (challengeCode == null && !run.isPlaying) ...[
+              const SizedBox(height: 8),
+              ChallengeFromRunButton(runId: run.id),
             ],
-          ),
+            const SizedBox(height: 12),
+            Row(
+              children: [
+                Expanded(
+                  child: challengeCode != null
+                      ? FilledButton(
+                          onPressed: () => context.go('/home/challenges/$challengeCode'),
+                          child: const Text('Sonucu gör'),
+                        )
+                      : FilledButton(
+                          onPressed: () => ref.read(provider.notifier).newRun(),
+                          child: const Text('Yeni tur'),
+                        ),
+                ),
+                const SizedBox(width: 10),
+                Expanded(
+                  child: OutlinedButton(onPressed: () => context.go('/home'), child: const Text('Ana menü')),
+                ),
+              ],
+            ),
+          ],
         ],
       ),
     );

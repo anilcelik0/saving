@@ -1,7 +1,7 @@
 """
 Timeline mode: one card starts the line, each next card is placed into a gap. A card is right when it fits between
-its neighbours (ties allowed). A wrong card costs a life and is discarded. The line wins at `target` cards.
-After losing every life the run can be continued once with one life (rewarded ad, jeton or Plus).
+its neighbours (ties allowed). A wrong card is discarded and stops the run (no lives); the run can be continued up to
+MAX_CONTINUES times (jeton, rewarded ad or Plus). The line wins at `target` cards.
 """
 
 from dataclasses import dataclass, replace
@@ -9,14 +9,12 @@ from .status import FINISHED, LOST, PLAYING, WON
 from .values import Value, compare
 
 TARGET = 10
-LIVES = 3
-MAX_CONTINUES = 1
-CONTINUE_LIVES = 1
+MAX_CONTINUES = 3
 
 
-def deck_size(target: int = TARGET, lives: int = LIVES, continues: int = MAX_CONTINUES) -> int:
-    """Start card + every card needed to reach the target + one card per life that can be lost (continues too)."""
-    return target + lives + continues * CONTINUE_LIVES
+def deck_size(target: int = TARGET, continues: int = MAX_CONTINUES) -> int:
+    """Start card + every card needed to reach the target + one discarded card per continue."""
+    return target + continues
 
 
 @dataclass(frozen=True)
@@ -24,7 +22,6 @@ class TimelineState:
     deck: tuple[str, ...]
     line: tuple[str, ...]  # placed cards, ordered by value
     next_index: int
-    lives: int
     target: int = TARGET
     status: str = PLAYING
     continues_used: int = 0
@@ -49,10 +46,10 @@ class PlaceResult:
     valid_slots: tuple[int, ...]
 
 
-def start(deck: list[str], target: int = TARGET, lives: int = LIVES) -> TimelineState:
+def start(deck: list[str], target: int = TARGET) -> TimelineState:
     if len(deck) < 2:
         raise ValueError("A timeline needs at least two cards.")
-    return TimelineState(deck=tuple(deck), line=(deck[0],), next_index=1, lives=lives, target=target)
+    return TimelineState(deck=tuple(deck), line=(deck[0],), next_index=1, target=target)
 
 
 def valid_slots(line_values: list[Value], value: Value) -> tuple[int, ...]:
@@ -84,31 +81,29 @@ def place(state: TimelineState, slot: int, values: dict[str, Value]) -> PlaceRes
         raise ValueError("Slot out of range.")
     correct = slot in slots
 
-    line, lives = state.line, state.lives
+    line = state.line
     if correct:
         line = line[:slot] + (card_id,) + line[slot:]
-    else:
-        lives -= 1
     next_index = state.next_index + 1
     if len(line) >= state.target:
         status = WON
-    elif lives <= 0:
+    elif not correct:
         status = LOST
     elif next_index >= len(state.deck):
         status = FINISHED
     else:
         status = PLAYING
-    new_state = replace(state, line=line, lives=lives, next_index=next_index, status=status)
+    new_state = replace(state, line=line, next_index=next_index, status=status)
     return PlaceResult(state=new_state, card_id=card_id, correct=correct, valid_slots=slots)
 
 
 def can_continue(state: TimelineState, max_continues: int = MAX_CONTINUES) -> bool:
-    """Lost on lives (not won / deck ended), continue left, and cards left to play."""
+    """Stopped by a mistake (not won / deck ended), a continue left, and cards left to play."""
     return state.status == LOST and state.continues_used < max_continues and state.next_index < len(state.deck)
 
 
 def resume(state: TimelineState, max_continues: int = MAX_CONTINUES) -> TimelineState:
-    """One more life after a loss; the line stays."""
+    """Play on after a mistake; the line stays."""
     if not can_continue(state, max_continues):
         raise ValueError("This run cannot be continued.")
-    return replace(state, lives=CONTINUE_LIVES, continues_used=state.continues_used + 1, status=PLAYING)
+    return replace(state, continues_used=state.continues_used + 1, status=PLAYING)

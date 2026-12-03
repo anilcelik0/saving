@@ -150,7 +150,7 @@ class TimelineTests(TestCase):
     def test_start(self):
         self.assertEqual(self.state.line, ("c0",))
         self.assertEqual(self.state.current, "c1")
-        self.assertEqual((self.state.lives, self.state.score, self.state.status), (3, 0, timeline.PLAYING))
+        self.assertEqual((self.state.score, self.state.status), (0, timeline.PLAYING))
 
     def test_hint_lists_the_valid_slots(self):
         self.assertEqual(timeline.hint(self.state, self.values), (0,))  # 1900 before 1950
@@ -182,52 +182,53 @@ class TimelineTests(TestCase):
             state = timeline.place(state, self.wrong_slot(state), self.values).state
         return state
 
-    def test_continue_once_after_losing(self):
-        lost = self.lose(self.state)
-        self.assertEqual((lost.status, lost.lives), (timeline.LOST, 0))
-        self.assertTrue(timeline.can_continue(lost))
-        resumed = timeline.resume(lost)
-        self.assertEqual((resumed.status, resumed.lives, resumed.continues_used), (timeline.PLAYING, 1, 1))
-        self.assertEqual(resumed.line, lost.line)
-        self.assertEqual(resumed.current, self.state.deck[lost.next_index])
-        lost_again = self.lose(resumed)
-        self.assertFalse(timeline.can_continue(lost_again))
+    def test_continue_three_times(self):
+        state = self.lose(self.state)
+        for used in range(1, timeline.MAX_CONTINUES + 1):
+            self.assertEqual(state.status, timeline.LOST)
+            self.assertTrue(timeline.can_continue(state))
+            resumed = timeline.resume(state)
+            self.assertEqual((resumed.status, resumed.continues_used), (timeline.PLAYING, used))
+            self.assertEqual(resumed.line, state.line)
+            self.assertEqual(resumed.current, self.state.deck[state.next_index])
+            state = self.lose(resumed)
+        self.assertFalse(timeline.can_continue(state))
         with self.assertRaises(ValueError):
-            timeline.resume(lost_again)
+            timeline.resume(state)
 
-    def test_no_continue_unless_lost_on_lives(self):
+    def test_no_continue_unless_stopped_by_a_mistake(self):
         self.assertFalse(timeline.can_continue(self.state))
-        short = timeline.start(["c0", "c1", "c2"])
-        for _ in range(2):
-            short = timeline.place(short, self.wrong_slot(short), self.values).state
-        self.assertEqual(short.status, timeline.FINISHED)  # deck ended with lives left
-        self.assertFalse(timeline.can_continue(short))
+        values = make_values([1950, 1900])
+        done = timeline.place(timeline.start(["c0", "c1"]), 0, values).state
+        self.assertEqual(done.status, timeline.FINISHED)
+        self.assertFalse(timeline.can_continue(done))
+        lost = timeline.place(timeline.start(["c0", "c1"]), 1, values).state
+        self.assertEqual(lost.status, timeline.LOST)
+        self.assertFalse(timeline.can_continue(lost))  # no cards left
 
-    def test_deck_has_room_for_the_continue(self):
-        self.assertEqual(timeline.deck_size(), 14)
-        # worst case: lost with 0 placed after 3 misses -> 1 + 3 used, 10 left >= 9 needed + 0 spare
-        self.assertGreaterEqual(timeline.deck_size() - 4, timeline.TARGET - 1)
+    def test_deck_has_room_for_every_continue(self):
+        values = {f"d{i}": year(1900 + i) for i in range(timeline.deck_size())}
+        state = timeline.start(list(values))
+        for _ in range(timeline.MAX_CONTINUES):  # ascending deck: slot 0 is always wrong
+            state = timeline.place(state, 0, values).state
+            self.assertTrue(timeline.can_continue(state))
+            state = timeline.resume(state)
+        while state.status == timeline.PLAYING:
+            state = timeline.place(state, len(state.line), values).state
+        self.assertEqual(state.status, timeline.WON)
 
-    def test_wrong_move_costs_a_life_and_discards(self):
+    def test_wrong_move_stops_and_discards(self):
         result = timeline.place(self.state, 1, self.values)  # 1900 after 1950: wrong
         self.assertFalse(result.correct)
         self.assertEqual(result.valid_slots, (0,))
-        self.assertEqual(result.state.line, ("c0",))
-        self.assertEqual(result.state.lives, 2)
-        self.assertEqual(result.state.current, "c2")
+        self.assertEqual((result.state.line, result.state.status), (("c0",), timeline.LOST))
+        self.assertIsNone(result.state.current)
+        with self.assertRaises(ValueError):
+            timeline.place(result.state, 0, self.values)
 
     def test_slot_out_of_range(self):
         with self.assertRaises(ValueError):
             timeline.place(self.state, 5, self.values)
-
-    def test_three_mistakes_lose(self):
-        state = self.state
-        for _ in range(3):
-            state = timeline.place(state, self.wrong_slot(state), self.values).state
-        self.assertEqual((state.status, state.lives), (timeline.LOST, 0))
-        self.assertIsNone(state.current)
-        with self.assertRaises(ValueError):
-            timeline.place(state, 0, self.values)
 
     def test_win_at_target(self):
         state = self.state
@@ -238,12 +239,11 @@ class TimelineTests(TestCase):
         line_years = [self.values[c].year for c in state.line]
         self.assertEqual(line_years, sorted(line_years))
 
-    def test_win_with_mistakes_on_the_way(self):
-        state = timeline.place(self.state, self.wrong_slot(self.state), self.values).state
-        state = timeline.place(state, self.wrong_slot(state), self.values).state
+    def test_win_after_a_continue(self):
+        state = timeline.resume(timeline.place(self.state, self.wrong_slot(self.state), self.values).state)
         while state.status == timeline.PLAYING:
             state = timeline.place(state, self.correct_slot(state), self.values).state
-        self.assertEqual((state.status, state.lives), (timeline.WON, 1))
+        self.assertEqual((state.status, state.continues_used), (timeline.WON, 1))
 
     def test_deck_runs_out(self):
         values = make_values([1950, 1900, 2000])
@@ -263,7 +263,7 @@ class TimelineTests(TestCase):
             timeline.start(["only"])
 
     def test_deck_size(self):
-        self.assertEqual(timeline.deck_size(), timeline.TARGET + timeline.LIVES + timeline.MAX_CONTINUES)
+        self.assertEqual(timeline.deck_size(), timeline.TARGET + timeline.MAX_CONTINUES)
 
 
 class StreakTests(TestCase):
@@ -273,7 +273,7 @@ class StreakTests(TestCase):
 
     def test_start(self):
         self.assertEqual((self.state.open, self.state.current), ("c0", "c1"))
-        self.assertEqual((self.state.lives, self.state.score, self.state.status), (1, 0, streak.PLAYING))
+        self.assertEqual((self.state.score, self.state.status), (0, streak.PLAYING))
 
     def test_right_guess_extends_and_moves_on(self):
         result = streak.guess(self.state, streak.LOWER, self.values)  # 1900 < 1950
@@ -281,10 +281,10 @@ class StreakTests(TestCase):
         self.assertEqual(result.relation, streak.LOWER)
         self.assertEqual((result.state.score, result.state.open, result.state.current), (1, "c1", "c2"))
 
-    def test_wrong_guess_loses_the_only_life(self):
+    def test_wrong_guess_stops_the_run(self):
         result = streak.guess(self.state, streak.HIGHER, self.values)
         self.assertFalse(result.correct)
-        self.assertEqual((result.state.status, result.state.lives, result.state.score), (streak.LOST, 0, 0))
+        self.assertEqual((result.state.status, result.state.score), (streak.LOST, 0))
         self.assertIsNone(result.state.current)
         with self.assertRaises(ValueError):
             streak.guess(result.state, streak.LOWER, self.values)
@@ -313,16 +313,19 @@ class StreakTests(TestCase):
         with self.assertRaises(ValueError):
             streak.guess(self.state, "same", self.values)
 
-    def test_continue_once(self):
-        lost = streak.guess(self.state, streak.HIGHER, self.values).state
-        self.assertTrue(streak.can_continue(lost))
-        resumed = streak.resume(lost)
-        self.assertEqual((resumed.status, resumed.lives, resumed.continues_used), (streak.PLAYING, 1, 1))
-        self.assertEqual(resumed.current, "c2")
-        lost_again = streak.guess(resumed, streak.LOWER, self.values).state  # 2000 after 1900: wrong
-        self.assertFalse(streak.can_continue(lost_again))
+    def test_continue_three_times(self):
+        values = make_values([1950, 1900, 1800, 1700, 1600, 1500])  # always lower
+        state = streak.start([f"c{i}" for i in range(6)])
+        for used in range(1, streak.MAX_CONTINUES + 1):
+            lost = streak.guess(state, streak.HIGHER, values).state
+            self.assertTrue(streak.can_continue(lost))
+            state = streak.resume(lost)
+            self.assertEqual((state.status, state.continues_used, state.score), (streak.PLAYING, used, 0))
+            self.assertEqual(state.current, f"c{used + 1}")
+        lost = streak.guess(state, streak.HIGHER, values).state
+        self.assertFalse(streak.can_continue(lost))
         with self.assertRaises(ValueError):
-            streak.resume(lost_again)
+            streak.resume(lost)
 
     def test_hint_is_the_right_answer(self):
         self.assertEqual(streak.hint(self.state, self.values), streak.LOWER)  # 1900 after 1950

@@ -137,14 +137,14 @@ sequenceDiagram
     participant E as Motor (saf Python)
     M->>S: POST /lineup/games/runs/ {mode: timeline, difficulty}
     S->>S: enerji −1 (yoksa 409 no_energy) · aynı moddaki açık tur yarıda bırakılır
-    S->>E: aday kartlar + tohum → deste (13 kart)
+    S->>E: aday kartlar + tohum → deste (13 kart: 10 + 3 devam)
     S-->>M: çizgi (değerleriyle) + yeni kart (değersiz)
     loop her kart (süre sınırı yok)
         M->>S: POST moves/ {slot}
         S->>E: doğru boşluklar (eşitlikte iki taraf da doğru)
         S-->>M: doğru/yanlış + kartın değeri + yeni durum
     end
-    Note over M,S: 10 kartlık çizgi = kazandın · 3 hata = kaybettin · deste biterse tur biter
+    Note over M,S: 10 kartlık çizgi = kazandın · hata turu durdurur: jeton / reklam / Plus ile en çok 3 kez devam (can yok)
 ```
 
 ## 5. Seri turu ve enerji
@@ -168,7 +168,7 @@ sequenceDiagram
             S->>E: karşılaştır (eşitse iki tahmin de doğru)
             S-->>M: doğru/yanlış + kartın değeri · açılan kart yeni açık kart olur
         end
-        Note over M,S: ilk hatada tur biter (1 can) · rekor = en uzun seri · devam hakkı Faz 5'te
+        Note over M,S: hata turu durdurur, en çok 3 kez devam (can yok) · rekor = en uzun seri
     end
 ```
 
@@ -216,7 +216,7 @@ sequenceDiagram
     else Geliştirme (DEBUG)
         M->>S: POST /billing/dev/rewards/<id>/grant/ (aynı ödül yolu, imzasız)
     end
-    S-->>M: verildi → +1 enerji / tur 1 canla devam
+    S-->>M: verildi → +1 enerji / tur devam eder
     Note over M,S: Pro: sınırsız enerji · POST runs/<id>/continue/ reklamsız · geçmiş bulmacalar (seriye sayılmaz)
     Note over S: RevenueCat webhook → Pro hakkı (bitiş tarihi) · satın alma ekranı yayından önce (9.2)
 ```

@@ -1,6 +1,6 @@
 """
 Line Up rewards and coins ("jeton") for the shared billing app (registered in apps.ready).
-Rewarded ads: +1 energy, one continue for a lost run, or jeton (lineup.coin). check() runs when the client asks and
+Rewarded ads: +1 energy, a continue for a run stopped by a mistake (3 per run, however paid), or jeton (lineup.coin). check() runs when the client asks and
 again when AdMob's verified callback arrives. Earnings (amounts editable in admin): ad, welcome, solved daily
 puzzle (+3; the puzzle itself has no ads and no paid help, user 2-12-2026). Spends (prices editable in admin; ref = run id / puzzle number): joker,
 continue, archive puzzle, energy refill, tag filter (permanent). A spend's check runs under the wallet lock,

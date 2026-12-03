@@ -17,7 +17,7 @@ import 'store_service.dart';
 /// What jeton buys (keys from the server's price list; the server's prices are shown).
 const _spendLabels = {
   spendJoker: ('Joker', 'Sıradaki kartın doğru yerini gösterir'),
-  spendContinue: ('Devam', 'Canın bitince +1 canla devam et'),
+  spendContinue: ('Devam', 'Yanılınca turu bitirme, devam et (turda en çok 3)'),
   spendEnergyRefill: ('Enerji doldur', 'Enerjin anında dolar'),
   spendArchive: ('Arşiv bulmacası', 'Geçmiş bir günün bulmacasını aç'),
   spendFilter: ('Konu filtresi', 'Bir filtreyi kalıcı olarak aç (ör. Galatasaray)'),
@@ -210,7 +210,7 @@ class _StoreScreenState extends ConsumerState<StoreScreen> {
                         style: display(18, color: plus ? LU.right : LU.ink)),
                     benefit(Icons.bolt, 'Sınırsız enerji', 'Zaman Çizgisi ve Seri turları enerji harcamaz.'),
                     benefit(Icons.filter_alt, 'Tüm filtreler', 'Her konu filtresi açık.'),
-                    benefit(Icons.replay, 'Ücretsiz devam', 'Can bitince reklamsız, jetonsuz devam et.'),
+                    benefit(Icons.replay, 'Ücretsiz devam', 'Yanılınca reklamsız, jetonsuz devam et.'),
                     benefit(Icons.history, 'Bulmaca arşivi', 'Geçmiş günlerin bulmacalarını çöz.'),
                     if (!plus) ...[
                       const SizedBox(height: 8),

@@ -5,7 +5,7 @@ import 'theme.dart';
 
 /// Pieces shared by the game screens (Phase 8 "Gündüz" design).
 
-/// Back button, title and an optional trailing widget (lives, streak counter, ...).
+/// Back button, title and an optional trailing widget (continues left, streak counter, ...).
 class GameHeader extends StatelessWidget {
   const GameHeader({super.key, required this.title, this.trailing, this.back = true});
 
@@ -35,48 +35,44 @@ class GameHeader extends StatelessWidget {
       );
 }
 
-/// Filled / empty hearts for the lives left.
-class Hearts extends StatelessWidget {
-  const Hearts({super.key, required this.lives, this.max = 3});
+/// The jeton continues left in the run (a coin per continue; a used one turns grey).
+class ContinueCoins extends StatelessWidget {
+  const ContinueCoins({super.key, required this.left, required this.max});
 
-  final int lives;
+  final int left;
   final int max;
 
   @override
-  Widget build(BuildContext context) {
-    final total = lives > max ? lives : max;
-    return Semantics(
-      label: '$total candan $lives can kaldı',
-      excludeSemantics: true,
-      child: Row(
-        mainAxisSize: MainAxisSize.min,
-        children: [
-          for (var i = 0; i < total; i++)
-            Padding(
-              padding: const EdgeInsets.only(left: 2),
-              // A lost life pops (the only sign of a wrong move on the timeline).
-              child: AnimatedSwitcher(
-                duration: const Duration(milliseconds: 450),
-                transitionBuilder: (child, animation) => FadeTransition(
-                  opacity: animation,
-                  child: ScaleTransition(
-                    scale: Tween(begin: 1.8, end: 1.0)
-                        .animate(CurvedAnimation(parent: animation, curve: Curves.easeOutBack)),
-                    child: child,
+  Widget build(BuildContext context) => Semantics(
+        label: '$max devam hakkından $left kaldı',
+        excludeSemantics: true,
+        child: Row(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            for (var i = 0; i < max; i++)
+              Padding(
+                padding: const EdgeInsets.only(left: 2),
+                child: AnimatedSwitcher(
+                  duration: const Duration(milliseconds: 450),
+                  transitionBuilder: (child, animation) => FadeTransition(
+                    opacity: animation,
+                    child: ScaleTransition(
+                      scale: Tween(begin: 1.8, end: 1.0)
+                          .animate(CurvedAnimation(parent: animation, curve: Curves.easeOutBack)),
+                      child: child,
+                    ),
+                  ),
+                  child: Icon(
+                    Icons.toll,
+                    key: ValueKey(i < left),
+                    size: 20,
+                    color: i < left ? LU.accent : LU.line,
                   ),
                 ),
-                child: Icon(
-                  i < lives ? Icons.favorite : Icons.favorite_border,
-                  key: ValueKey(i < lives),
-                  size: 20,
-                  color: const Color(0xFFD64545),
-                ),
               ),
-            ),
-        ],
-      ),
-    );
-  }
+          ],
+        ),
+      );
 }
 
 /// White rounded panel (end of a run, intro boxes).

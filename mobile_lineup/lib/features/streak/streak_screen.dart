@@ -30,7 +30,7 @@ String _cap(String s) {
 }
 
 /// Streak mode: the open card shows its value; swipe the next card up (higher) or down (lower), or use the buttons.
-/// One mistake ends the run. The server judges every guess. Full-width cards, no value axis while playing (by
+/// A mistake stops the run (jeton continues it up to 3 times). The server judges every guess. Full-width cards, no value axis while playing (by
 /// request 2026-12-02); when the run ends every revealed card is shown on a timeline page ([StreakTimelinePage]).
 class StreakScreen extends ConsumerWidget {
   const StreakScreen({super.key, this.runId, this.challengeCode});
@@ -54,9 +54,12 @@ class StreakScreen extends ConsumerWidget {
       if (last != null && !identical(last, previous?.value?.last)) {
         last.correct ? HapticFeedback.lightImpact() : HapticFeedback.heavyImpact();
       }
-      // The run just ended: its cards on a timeline, as a page of its own.
+      // The run just ended for good: its cards on a timeline, as a page of its own ("Turu bitir" opens it otherwise).
       final run = view.run;
-      if (run != null && !run.isPlaying && previous?.value?.run?.isPlaying == true) {
+      if (run != null &&
+          !run.isPlaying &&
+          !run.canContinue &&
+          previous?.value?.run?.isPlaying == true) {
         Future<void>.delayed(const Duration(milliseconds: 700), () {
           if (context.mounted) showStreakTimeline(context, run);
         });
@@ -72,7 +75,16 @@ class StreakScreen extends ConsumerWidget {
           children: [
             GameHeader(
               title: challengeCode == null ? 'Seri' : 'Meydan okuma',
-              trailing: run == null ? null : _Counter(score: run.score, best: run.best),
+              trailing: run == null
+                  ? null
+                  : Row(
+                      mainAxisSize: MainAxisSize.min,
+                      children: [
+                        ContinueCoins(left: run.continuesLeft, max: run.maxContinues),
+                        const SizedBox(width: 12),
+                        _Counter(score: run.score, best: run.best),
+                      ],
+                    ),
             ),
             Expanded(
               child: switch (async) {
@@ -129,7 +141,7 @@ class _Intro extends ConsumerWidget {
         const SizedBox(height: 8),
         const Text(
           'Açık kartın değerini görürsün. Sıradaki kartı yukarı (daha büyük) ya da aşağı (daha küçük) kaydır. '
-          'Her doğru tahmin serini uzatır; ilk hatada tur biter.',
+          'Her doğru tahmin serini uzatır. Yanılınca tur durur; jetonla en çok 3 kez devam edebilirsin.',
           style: TextStyle(fontSize: 15, color: LU.muted, height: 1.4),
         ),
         const SizedBox(height: 20),
@@ -300,7 +312,6 @@ class StreakTimelinePage extends StatelessWidget {
     final order = {for (final (i, c) in revealed.indexed) c.id: i + 1};
     final cards = <String, GameCard>{for (final c in revealed) c.id: c}.values.toList()
       ..sort((x, y) => (y.sort ?? 0).compareTo(x.sort ?? 0));
-    final missed = run.status == 'lost' ? run.open.id : null;
     return Scaffold(
       body: SafeArea(
         child: Column(
@@ -338,7 +349,7 @@ class StreakTimelinePage extends StatelessWidget {
                 padding: const EdgeInsets.fromLTRB(20, 6, 20, 6),
                 children: [
                   for (final card in cards)
-                    _TimelineRow(card: card, order: order[card.id] ?? 0, missed: card.id == missed),
+                    _TimelineRow(card: card, order: order[card.id] ?? 0, missed: run.missed.contains(card.id)),
                 ],
               ),
             ),
@@ -364,7 +375,7 @@ class StreakTimelinePage extends StatelessWidget {
   }
 }
 
-/// One card on the end timeline: value, title and when it came (#n); the card that ended the run is red.
+/// One card on the end timeline: value, title and when it came (#n); a card guessed wrong is red.
 class _TimelineRow extends StatelessWidget {
   const _TimelineRow({required this.card, required this.order, required this.missed});
 
@@ -575,7 +586,7 @@ class _SwipeCardState extends State<_SwipeCard> {
   }
 }
 
-class _EndPanel extends ConsumerWidget {
+class _EndPanel extends ConsumerStatefulWidget {
   const _EndPanel({required this.run, required this.busy, required this.provider, required this.challengeCode});
 
   final StreakRun run;
@@ -586,11 +597,23 @@ class _EndPanel extends ConsumerWidget {
   final String? challengeCode;
 
   @override
-  Widget build(BuildContext context, WidgetRef ref) {
+  ConsumerState<_EndPanel> createState() => _EndPanelState();
+}
+
+class _EndPanelState extends ConsumerState<_EndPanel> {
+  bool _gaveUp = false;
+
+  @override
+  Widget build(BuildContext context) {
+    final run = widget.run;
+    final provider = widget.provider;
+    final challengeCode = widget.challengeCode;
+    final busy = widget.busy;
+    final offer = run.canContinue && !_gaveUp;
     final record = run.score > 0 && run.score >= run.best;
     final title = switch (run.status) {
-      'finished' => 'Bütün kartları bildin!',
-      _ => 'Seri bitti',
+      'finished' => run.missed.isEmpty ? 'Bütün kartları bildin!' : 'Kartlar bitti',
+      _ => offer ? 'Yanlış tahmin!' : 'Seri bitti',
     };
     return Panel(
       margin: const EdgeInsets.only(top: 12),
@@ -601,38 +624,48 @@ class _EndPanel extends ConsumerWidget {
           const SizedBox(height: 4),
           Text(record ? 'Seri ${run.score} · yeni rekor!' : 'Seri ${run.score} · rekor ${run.best}',
               style: TextStyle(color: record ? LU.accentText : LU.muted, fontWeight: FontWeight.w600)),
-          if (run.canContinue) ...[
+          if (offer) ...[
             const SizedBox(height: 12),
-            ContinueOffer(runId: run.id, onResumed: ref.read(provider.notifier).reload),
+            ContinueOffer(
+              runId: run.id,
+              left: run.continuesLeft,
+              max: run.maxContinues,
+              onResumed: ref.read(provider.notifier).reload,
+              onGiveUp: () {
+                setState(() => _gaveUp = true);
+                showStreakTimeline(context, run);
+              },
+            ),
+          ] else ...[
+            const SizedBox(height: 8),
+            TextButton.icon(
+              onPressed: () => showStreakTimeline(context, run),
+              icon: const Icon(Icons.timeline),
+              label: const Text('Kartların sıralaması'),
+            ),
+            if (challengeCode == null && !run.isPlaying) ...[
+              const SizedBox(height: 4),
+              ChallengeFromRunButton(runId: run.id),
+            ],
+            const SizedBox(height: 12),
+            SizedBox(
+              width: double.infinity,
+              child: challengeCode != null
+                  ? FilledButton(
+                      onPressed: () => context.go('/home/challenges/$challengeCode'),
+                      child: const Text('Sonucu gör'),
+                    )
+                  : FilledButton(
+                      onPressed: busy ? null : () => ref.read(provider.notifier).start(filter: run.filter),
+                      child: const Text('Yeni tur · ⚡1'),
+                    ),
+            ),
+            const SizedBox(height: 8),
+            SizedBox(
+              width: double.infinity,
+              child: OutlinedButton(onPressed: () => context.go('/home'), child: const Text('Ana menü')),
+            ),
           ],
-          const SizedBox(height: 8),
-          TextButton.icon(
-            onPressed: () => showStreakTimeline(context, run),
-            icon: const Icon(Icons.timeline),
-            label: const Text('Kartların sıralaması'),
-          ),
-          if (challengeCode == null && !run.isPlaying) ...[
-            const SizedBox(height: 4),
-            ChallengeFromRunButton(runId: run.id),
-          ],
-          const SizedBox(height: 12),
-          SizedBox(
-            width: double.infinity,
-            child: challengeCode != null
-                ? FilledButton(
-                    onPressed: () => context.go('/home/challenges/$challengeCode'),
-                    child: const Text('Sonucu gör'),
-                  )
-                : FilledButton(
-                    onPressed: busy ? null : () => ref.read(provider.notifier).start(filter: run.filter),
-                    child: const Text('Yeni tur · ⚡1'),
-                  ),
-          ),
-          const SizedBox(height: 8),
-          SizedBox(
-            width: double.infinity,
-            child: OutlinedButton(onPressed: () => context.go('/home'), child: const Text('Ana menü')),
-          ),
         ],
       ),
     );
