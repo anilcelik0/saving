@@ -12,6 +12,10 @@ Legend: `[x]` done · `[~]` in progress / waiting on user · `[ ]` todo · Size:
 # Phase 10 on this PC (= production): after backend changes reload the code (and migrate when a phase says so)
 docker compose restart web
 
+# Phase 11: connect the phone, install mobile_lineup/build/test-apk/LineUp-test-2026-12-03c-faz11.apk and try it
+#  (or let Claude run mobile_lineup/tool/device_flow.sh): mixed / deck play, both jokers, continue, buying a deck,
+#  Plus on from admin (Entitlement `plus` with an end date): gift, own deck, invite between two Plus users
+
 # Left from Phase 6 (user tests on 2026-11-23):
 #  - Reminders: Profil > Bildirimler on. With LINEUP_ENERGY_GRACE_DAYS=0 + LINEUP_ENERGY_REFILL_MINUTES=2 in .env
 #    (`docker compose up -d web`) spend energy, close the app -> "Enerjin doldu" ~10 min later (inexact);
@@ -440,24 +444,32 @@ of 5.3/5.4.
     (none connected).
     Compat key `lives` in the run payload (older test builds): drop before release. Known limit: a challenge's
     result push goes out at the first mistake, before a continue.
-- [ ] **10.9** FLOW updated (jeton, Plus, Google sign-in).
+- [x] **10.9** FLOW updated (jeton, Plus, Google sign-in): with 11.8.
 - 10x → became Phase 11 (2026-12-03). Real card sets come later (during the 14-day closed test), by
   `docs/CARDS_lineup.md`.
 
 ## Phase 11: 12-card decks, two jokers, monthly Plus, own decks (approved 2026-12-03)
-Rules: CLAUDE.md rule 8, `docs/CARDS_lineup.md`. Stop for the user's test after 11.4. Pushes nothing; live-server care.
+Rules: CLAUDE.md rule 8, `docs/CARDS_lineup.md`. Done in one go by request; pushes nothing; live-server care.
 - [x] **11.0** `docs/CARDS_lineup.md`; CLAUDE.md rules.
-- [ ] **11.1** Engine + tests: `allocate.py`; Timeline 9-card line / 12-card deck, swap, continue places the missed card
-  (scores), sections; Streak swap (`open_index`), plain shuffle; difficulty gone.
-- [ ] **11.2** Catalog: `Category`, `Deck`, `Card.deck`, `Card.subject_key`, admin, import columns, demo decks (1-12).
-- [ ] **11.3** Game + sale API: scopes, `DeckUnlock`, `lineup.deck` / `lineup.swap`, joker limits, `games/catalog/`;
-  [shared] billing: per-ref price. Category bundle: later.
-- [ ] **11.4** Mobile: catalog, two jokers, no difficulty → APK, user's test.
-- [ ] **11.5** Plus as a monthly subscription: daily gift +5, daily puzzle x2, ads hidden, store texts.
-- [ ] **11.6** Own decks backend (Plus; typed cards, one attribute, no 12 rule, sections of at most 9, in-app deck invites
-  with preview / accept / decline, report + block).
-- [ ] **11.7** Own decks mobile.
-- [ ] **11.8** FLOW, final APK. Offline packs: own phase after the card sets.
+- [x] **11.1** Engine + tests (81): `allocate.py`; Timeline 9-card line / 12-card deck, swap, continue places the missed
+  card (scores), sections; Streak swap (`open_index`), plain shuffle; difficulty gone.
+- [x] **11.2** Catalog: `Category`, `Deck`, `Card.deck`, `Card.subject_key`, admin, import columns, demo decks (1-12)
+  (`seed_lineup_demo` run on the live server 2026-12-03: 6 decks / 72 cards). Migration `lineup_cards.0005`.
+- [x] **11.3** Game + sale API: scopes (`lineup_games/catalog.py`), `DeckUnlock`, `lineup.deck` / `lineup.swap`, joker
+  limits, `games/catalog/`, `runs/<id>/give-up/` (a stopped run counts as finished for challenges only after it, or with
+  no continue left); [shared] billing: `register_spend(price_for=)`. Migration `lineup_games.0012`. Category bundle: later.
+- [x] **11.4** Mobile: `features/catalog/` (start buttons, category › deck › attribute, buy), two jokers (`JokerBar`), no
+  difficulty; `features/filters/` deleted; challenge screens show jokers + continues.
+- [x] **11.5** Plus as a monthly subscription: daily gift +5 (`games/gift/`), daily puzzle x2, ads hidden with Plus, store
+  texts, restore; the offering's Monthly package.
+- [x] **11.6** Own decks backend (`custom_decks.py`): typed cards, one attribute, 4-200 cards, sections of at most 9,
+  in-app deck invites (preview / accept / decline / revoke), report (`lineup.custom_deck`) + block, admin "gizli".
+- [x] **11.7** Own decks mobile (`features/own_decks/`): list, editor, detail / preview, invites; shared summary page.
+- [x] **11.8** FLOW, APK `mobile_lineup/build/test-apk/LineUp-test-2026-12-03c-faz11.apk` (debug, production API).
+  Offline packs: own phase after the card sets.
+- Checked 2026-12-03: engine tests 81 OK; throwaway test-DB check 116 OK (allocation, locked / bought decks, joker limits,
+  4th continue refused, last-card continue wins, challenge same deck, gift once, expired Plus, invites, blocks, admin
+  pages); `makemigrations --check`, `flutter analyze` clean. **Not seen on a phone yet** (not connected).
 - 9.5 additions: drop the unused `Run.difficulty` / `filter_*` columns, `FilterUnlock`, the `lives` compat key.
 
 ## Phase 9: Release
@@ -495,7 +507,7 @@ docker compose exec web python manage.py send_test_push lineup --title "Sunucuda
   Play Store link on the invite page.
 - [ ] **9.5** Reset Line Up test data on the live server before release (device tests run against production on
   port 80 by request, 2026-12-02): test users (guests, Google test accounts) and their runs, moves, daily plays,
-  challenges, jeton ledger / wallets, filter unlocks, entitlements, devices; demo cards (`seed_lineup_demo --purge`).
+  challenges, jeton ledger / wallets, filter + deck unlocks, own decks + invites + blocks, entitlements, devices; demo cards (`seed_lineup_demo --purge`).
   Ask the user before running; list what will be deleted first (dry run), keep the admin / review accounts.
 - Icon/splash, signed AAB, Play forms (audience 13+, data safety: ads + advertising id + purchases), internal →
   closed test (personal account: 12+ testers for 14 days per app; start it as soon as the game is playable), metrics (D1/D7/D30, puzzle share rate, challenge accept rate).
@@ -522,7 +534,7 @@ docker compose exec web python manage.py send_test_push lineup --title "Sunucuda
 - Ties: equal at the coarser date precision (or equal numbers) → either order is correct.
 - ~~Timer: 10 s (+2 s grace) on Streak and Timeline~~ → 2026-11-22: no move timer in any mode (by request).
 - Streak has no difficulty picker: difficulty rises with the streak (2.1). New-player grace = 3 days (tunable).
-- Defaults to tune later: Timeline win = line reaches 10 cards (start card + 9), no lives; a mistake stops
+- Defaults to tune later: Timeline win = line reaches 9 cards (start card + 8), no lives; a mistake stops
   the run, up to 3 continues per run (both modes, 2026-12-03); energy max 5, +1 every 25 min, no limit for new players' first days.
 - Fake test data is fine until Phase 7, flagged `is_demo`.
 - Daily puzzle: a new one at 07:30 Istanbul (by request); only the current puzzle is playable (archive = Pro, 5.3). Share text has no card names (no spoilers);

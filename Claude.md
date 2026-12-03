@@ -54,7 +54,8 @@ app_manager/                          # repo root
 │   │                            #   datasets/: real sets as JSON (+ their type definition) built by build_sets.py
 │   │                            #   from the sources, loaded by `load_lineup_sets [--reset] [--dry-run]`
 │   ├── lineup_social/           # invite challenges from a finished run (link / code / username), public /lineup/c/<code>
-│   └── lineup_games/            # runs + moves, home/energy, daily puzzle API (/api/v1/lineup/games/); engine/ = pure-Python engine,
+│   └── lineup_games/            # runs + moves, catalog (deck access), home/energy, daily puzzle, own decks + invites
+│                                #   (custom_decks.py) API (/api/v1/lineup/games/); engine/ = pure-Python engine,
 │                                #   tests: `python manage.py test lineup_games`
 ├── mobile/                      # Saving: Flet 1.x Android client (pyproject.toml, own .venv)
 │   ├── main.py                  # entry: builds AppState, ft.run(main)
@@ -67,7 +68,7 @@ app_manager/                          # repo root
         ├── main.dart / router.dart  # ProviderScope + MaterialApp.router; go_router redirects follow the session
         ├── config.dart          # API URL: debug -> http://10.0.2.2 (emulator), release -> production, --dart-define=API_URL
         ├── core/                # api_client (dio, JWT renewal: refresh -> guest re-login), token_store, models, providers
-        └── features/<feature>/  # screens + Riverpod controllers + services (session/, home/ + energy, timeline/, streak/, daily/, profile/, billing/, social/, notifications/)
+        └── features/<feature>/  # screens + Riverpod controllers + services (session/, home/ + energy, catalog/, timeline/, streak/, daily/, own_decks/, profile/, billing/, social/, notifications/)
 ```
 Planned later (decided in their phase): live race (Django Channels; see PROGRESS "Later").
 
