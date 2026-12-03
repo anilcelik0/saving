@@ -12,9 +12,12 @@ Legend: `[x]` done · `[~]` in progress / waiting on user · `[ ]` todo · Size:
 # Phase 10 on this PC (= production): after backend changes reload the code (and migrate when a phase says so)
 docker compose restart web
 
-# Phase 11: connect the phone, install mobile_lineup/build/test-apk/LineUp-test-2026-12-03c-faz11.apk and try it
-#  (or let Claude run mobile_lineup/tool/device_flow.sh): mixed / deck play, both jokers, continue, buying a deck,
-#  Plus on from admin (Entitlement `plus` with an end date): gift, own deck, invite between two Plus users
+# Push is not delivered from this PC (= production): the Firebase key is missing; copy it, then restart
+#   copy firebase-lineup.json into  backend/secrets/   (old dev PC: backend/secrets/firebase-lineup.json)
+docker compose restart web celery_worker celery_beat
+
+# Try by hand on the phone (build/test-apk/LineUp-test-2026-12-03d.apk is installed; a test can't): rewarded ad, push
+#  (after the key), purchase and Google sign-in once their store / OAuth ids are set
 
 # Left from Phase 6 (user tests on 2026-11-23):
 #  - Reminders: Profil > Bildirimler on. With LINEUP_ENERGY_GRACE_DAYS=0 + LINEUP_ENERGY_REFILL_MINUTES=2 in .env
@@ -403,7 +406,7 @@ of 5.3/5.4.
   - [x] **10.8f** (approved 2026-12-02) data migration lineup_games 0010: Line Up `pro` entitlements → `plus` (the
     one live admin row; end date / source kept), then `LEGACY_PRO` dropped from `plus_until`. Live: 0 `pro`, 1 `plus`
     (no end, active), `plus_until` reads it; engine tests 71 OK.
-  - [ ] **10.8g** Device test of 10.8a-e, then fixes. Done so far (2026-12-02): Flutter 3.50.1 (Dart 3.14.0)
+  - [x] **10.8g** Device test of 10.8a-e, then fixes. Done so far (2026-12-02): Flutter 3.50.1 (Dart 3.14.0)
     installed at `C:\Users\anilc\flutter\3.50.1` (3.47.9 has Dart 3.13, too old); `flutter pub get` (google_sign_in
     7.2.0, purchases_flutter 12.1.0 → `Purchases.purchase(PurchaseParams...)`); `flutter analyze`: no issues;
     `flutter build apk --debug` compiles (with `ANDROID_HOME=C:\Users\anilc\Android\sdk`, the Flet SDK; Gradle
@@ -465,11 +468,25 @@ Rules: CLAUDE.md rule 8, `docs/CARDS_lineup.md`. Done in one go by request; push
 - [x] **11.6** Own decks backend (`custom_decks.py`): typed cards, one attribute, 4-200 cards, sections of at most 9,
   in-app deck invites (preview / accept / decline / revoke), report (`lineup.custom_deck`) + block, admin "gizli".
 - [x] **11.7** Own decks mobile (`features/own_decks/`): list, editor, detail / preview, invites; shared summary page.
-- [x] **11.8** FLOW, APK `mobile_lineup/build/test-apk/LineUp-test-2026-12-03c-faz11.apk` (debug, production API).
+- [x] **11.8** FLOW, APK `mobile_lineup/build/test-apk/LineUp-test-2026-12-03d.apk` (debug, production API).
   Offline packs: own phase after the card sets.
 - Checked 2026-12-03: engine tests 81 OK; throwaway test-DB check 116 OK (allocation, locked / bought decks, joker limits,
   4th continue refused, last-card continue wins, challenge same deck, gift once, expired Plus, invites, blocks, admin
-  pages); `makemigrations --check`, `flutter analyze` clean. **Not seen on a phone yet** (not connected).
+  pages); `makemigrations --check`, `flutter analyze` clean.
+- **Device run (2026-12-03, Redmi 10C, live server), 3 flows, all steps pass in the last run:** `tool/device_flow.sh`
+  (general), `tool/device_flow2.py OUT BUDDY_JSON` (`phase11_flow_test.dart`: Plus, own decks + sections, invites and
+  blocks with a second player, deck run by dragging, challenges both ways, joker / continue limits, deck purchase, no
+  jeton, offline, background, deep link, Plus expired) and `--target integration_test/account_flow_test.dart` (guest,
+  claim, logout / login, freeze, deletion + cancel, no server, font 1.3; puts the phone's own guest back). Normal build:
+  cold start keeps the session and both open runs, a cold invite link opens its challenge.
+  Fixed: "Sonucu gör" left a stale challenge page with a dead button; "rekor" shown without one (own decks,
+  challenges; payload `new_record`); buy dialog without the balance; editor error hidden under the keyboard; unfriendly
+  date / number errors; edit / invite offered without Plus; truncated helper texts; section message too long on screen;
+  large fonts (text scale capped at 1.3, fixed-height cards at 1.1).
+  Not tested: push (no Firebase key on this PC: `backend/secrets/` is empty), rewarded ad (native screen, taps blocked by
+  MIUI), purchases, Google sign-in (no client id in the build). Known: legal texts show raw markdown (5.5 / 9.3).
+  Left on the server for 9.5: guests `guest-96c392ebaaf2` (97 jeton) and `guest-f1cfe07b36ad` (second player),
+  `test_1796319639` (deletion pending until 2027-01-02); Plus of both players is off again.
 - 9.5 additions: drop the unused `Run.difficulty` / `filter_*` columns, `FilterUnlock`, the `lives` compat key.
 
 ## Phase 9: Release

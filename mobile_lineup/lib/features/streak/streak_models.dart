@@ -22,6 +22,8 @@ class StreakRun {
     this.hintAnswer,
     this.scope,
     this.ownDeck = false,
+    this.challenge = false,
+    this.newRecord = false,
   });
 
   factory StreakRun.fromJson(Map<String, dynamic> json) => StreakRun(
@@ -46,6 +48,8 @@ class StreakRun {
         },
         scope: RunScope.ofRun(json),
         ownDeck: json['own_deck'] as bool? ?? false,
+        challenge: json['is_challenge'] as bool? ?? false,
+        newRecord: json['new_record'] as bool? ?? false,
       );
 
   final String id;
@@ -84,6 +88,13 @@ class StreakRun {
 
   /// A Plus player's own deck: no challenge, no report of single cards.
   final bool ownDeck;
+  final bool challenge;
+
+  /// The run is over and beat every earlier run of its scope.
+  final bool newRecord;
+
+  /// Own decks and challenges keep no record.
+  bool get hasRecord => !ownDeck && !challenge;
 
   bool get isPlaying => status == 'playing';
 

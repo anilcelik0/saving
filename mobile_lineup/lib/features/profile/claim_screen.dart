@@ -63,7 +63,7 @@ class _ClaimScreenState extends ConsumerState<ClaimScreen> {
   @override
   Widget build(BuildContext context) {
     InputDecoration field(String label, {String? helper, Widget? suffix}) =>
-        InputDecoration(labelText: label, helperText: helper, suffixIcon: suffix);
+        InputDecoration(labelText: label, helperText: helper, helperMaxLines: 2, suffixIcon: suffix);
     return LuPage.list(
       title: 'Hesabını kaydet',
       children: [

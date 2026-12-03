@@ -11,6 +11,7 @@ import '../billing/coin_ui.dart';
 import '../billing/continue_offer.dart';
 import '../catalog/start_panel.dart';
 import '../home/energy_widgets.dart';
+import '../home/home_data.dart';
 import '../social/challenge_buttons.dart';
 import '../support/card_report_dialog.dart';
 import 'run_summary_page.dart';
@@ -216,7 +217,10 @@ class _TimelineScreenState extends ConsumerState<TimelineScreen> with SingleTick
       if (run == null || before == null || run.id != before.id) return;
       if (run.section > before.section) {
         ScaffoldMessenger.of(context).showSnackBar(
-          SnackBar(content: Text('${run.section}. bölüm tamam! Sıradaki: ${run.section + 1} / ${run.sections}')),
+          SnackBar(
+            duration: const Duration(milliseconds: 1500), // it covers the jokers
+            content: Text('${run.section}. bölüm tamam! Sıradaki: ${run.section + 1} / ${run.sections}'),
+          ),
         );
       }
       // An own deck ended: all its cards on a page (the line only holds the last section).
@@ -272,7 +276,8 @@ class _TimelineScreenState extends ConsumerState<TimelineScreen> with SingleTick
                   padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
                   decoration: BoxDecoration(color: LU.primarySoft, borderRadius: BorderRadius.circular(14)),
                   child: Text(
-                      '${a.name}${run.scope == null ? '' : ' · ${run.scope!.name}'} · üstte ${a.higherLabel}',
+                      // the ends of the line carry the labels too, so a scope name takes their place here
+                      run.scope == null ? '${a.name} · üstte ${a.higherLabel}' : '${a.name} · ${run.scope!.name}',
                       maxLines: 1,
                       overflow: TextOverflow.ellipsis,
                       style: const TextStyle(color: LU.onPrimarySoft, fontSize: 13, fontWeight: FontWeight.w600)),
@@ -575,6 +580,11 @@ class _LineCard extends StatelessWidget {
   Widget build(BuildContext context) {
     final fg = dark ? Colors.white : LU.ink;
     final sub = [if (card.subtitle.isNotEmpty) card.subtitle, if (card.type.isNotEmpty) card.type].join(' · ');
+    // the height is fixed: larger text would not fit
+    return MediaQuery.withClampedTextScaling(maxScaleFactor: 1.1, child: _body(context, fg, sub));
+  }
+
+  Widget _body(BuildContext context, Color fg, String sub) {
     return AnimatedContainer(
       duration: const Duration(milliseconds: 260),
       height: height,
@@ -635,7 +645,7 @@ void _showSummary(BuildContext context, RunState run) => showRunSummary(
       attribute: run.attribute,
       cards: run.cards.isEmpty ? run.line : run.cards,
       missed: run.missed,
-      result: '${run.score} / ${run.goal} doğru yerde',
+      result: '${run.score} / ${run.goal} kart',
     );
 
 class _Intro extends ConsumerWidget {
@@ -678,6 +688,7 @@ class _EndPanel extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final offer = run.canContinue;
     final missed = run.missedCard;
+    final unlimited = ref.watch(homeProvider).value?.energy.unlimited ?? false;
     final title = switch (run.status) {
       'won' => 'Çizgiyi tamamladın!',
       'lost' => offer ? 'Yanlış yer!' : 'Tur bitti',
@@ -722,12 +733,13 @@ class _EndPanel extends ConsumerWidget {
                 Expanded(
                   child: challengeCode != null
                       ? FilledButton(
-                          onPressed: () => context.go('/home/challenges/$challengeCode'),
+                          onPressed: () => showChallengeResult(context, ref, challengeCode!),
                           child: const Text('Sonucu gör'),
                         )
                       : FilledButton(
                           onPressed: busy ? null : () => ref.read(provider.notifier).start(scope: run.scope),
-                          child: const Text('Yeni tur'),
+                          child: FittedBox(
+                              fit: BoxFit.scaleDown, child: Text(unlimited ? 'Yeni tur' : 'Yeni tur · 1 enerji')),
                         ),
                 ),
                 const SizedBox(width: 10),

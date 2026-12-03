@@ -86,7 +86,7 @@ class StreakScreen extends ConsumerWidget {
                       children: [
                         ContinueCoins(left: run.continuesLeft, max: run.maxContinues),
                         const SizedBox(width: 12),
-                        _Counter(score: run.score, best: run.best),
+                        _Counter(score: run.score, best: run.hasRecord ? run.best : null),
                       ],
                     ),
             ),
@@ -114,17 +114,19 @@ class _Counter extends StatelessWidget {
   const _Counter({required this.score, required this.best});
 
   final int score;
-  final int best;
+
+  /// null = no record for this run (own deck, challenge).
+  final int? best;
 
   @override
   Widget build(BuildContext context) => Semantics(
-        label: 'Seri $score, rekor $best',
+        label: best == null ? 'Seri $score' : 'Seri $score, rekor $best',
         excludeSemantics: true,
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.end,
           children: [
             Text('$score', style: display(22, color: LU.accentText)),
-            Text('rekor $best', style: const TextStyle(fontSize: 12, color: LU.muted)),
+            if (best != null) Text('rekor $best', style: const TextStyle(fontSize: 12, color: LU.muted)),
           ],
         ),
       );
@@ -492,7 +494,8 @@ class _EndPanel extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final offer = run.canContinue;
-    final record = run.score > 0 && run.score >= run.best;
+    final record = run.newRecord;
+    final unlimited = ref.watch(homeProvider).value?.energy.unlimited ?? false;
     final title = switch (run.status) {
       'finished' => run.missed.isEmpty ? 'Bütün kartları bildin!' : 'Kartlar bitti',
       _ => offer ? 'Yanlış tahmin!' : 'Seri bitti',
@@ -504,7 +507,12 @@ class _EndPanel extends ConsumerWidget {
         children: [
           Text(title, style: display(22), textAlign: TextAlign.center),
           const SizedBox(height: 4),
-          Text(record ? 'Seri ${run.score} · yeni rekor!' : 'Seri ${run.score} · rekor ${run.best}',
+          Text(
+              record
+                  ? 'Seri ${run.score} · yeni rekor!'
+                  : run.hasRecord
+                      ? 'Seri ${run.score} · rekor ${run.best}'
+                      : 'Seri ${run.score}',
               style: TextStyle(color: record ? LU.accentText : LU.muted, fontWeight: FontWeight.w600)),
           if (offer) ...[
             const SizedBox(height: 12),
@@ -531,12 +539,12 @@ class _EndPanel extends ConsumerWidget {
               width: double.infinity,
               child: challengeCode != null
                   ? FilledButton(
-                      onPressed: () => context.go('/home/challenges/$challengeCode'),
+                      onPressed: () => showChallengeResult(context, ref, challengeCode!),
                       child: const Text('Sonucu gör'),
                     )
                   : FilledButton(
                       onPressed: busy ? null : () => ref.read(provider.notifier).start(scope: run.scope),
-                      child: const Text('Yeni tur · ⚡1'),
+                      child: Text(unlimited ? 'Yeni tur' : 'Yeni tur · 1 enerji'),
                     ),
             ),
             const SizedBox(height: 8),

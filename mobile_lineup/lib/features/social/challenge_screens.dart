@@ -149,6 +149,7 @@ class _ChallengeScreenState extends ConsumerState<ChallengeScreen> {
 
   Future<void> _play(Challenge c) => _run(() async {
         final runId = await ref.read(socialApiProvider).accept(c.code);
+        ref.invalidate(challengeListsProvider); // no longer a new one, also when the run is left with "Ana menü"
         if (!mounted) return;
         await context.push(c.playRoute(runId));
         ref.invalidate(challengeProvider(widget.code));
@@ -226,7 +227,7 @@ class _ChallengeScreenState extends ConsumerState<ChallengeScreen> {
                 child: TextField(
                   controller: _username,
                   autocorrect: false,
-                  decoration: const InputDecoration(labelText: 'Kullanıcı adına gönder'),
+                  decoration: const InputDecoration(labelText: 'Kullanıcı adı'),
                 ),
               ),
               const SizedBox(width: 8),
@@ -284,8 +285,8 @@ class _ChallengeScreenState extends ConsumerState<ChallengeScreen> {
                 title: Text(e.username),
                 subtitle: Text(e.finished
                     ? '${e.score} $unit${helpText(e.jokersUsed, e.continuesUsed)} · ${switch (e.outcome) {
-                        'win' => '${c.creator} kaybetti',
-                        'lose' => '${c.creator} kazandı',
+                        'win' => c.isCreator ? 'kaybettin' : '${c.creator} kaybetti',
+                        'lose' => c.isCreator ? 'kazandın' : '${c.creator} kazandı',
                         _ => 'berabere',
                       }}'
                     : 'oynuyor'),

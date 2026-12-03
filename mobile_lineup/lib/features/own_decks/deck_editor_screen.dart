@@ -85,10 +85,7 @@ class _DeckEditorScreenState extends ConsumerState<DeckEditorScreen> {
 
   /// The usual labels of the other value type, unless the user typed own ones.
   void _setType(String type) {
-    const words = {
-      'date': ('Yıl', 'daha önce', 'daha sonra'),
-      'number': ('Sayı', 'daha az', 'daha çok'),
-    };
+    const words = {'date': ('Yıl', 'daha önce', 'daha sonra'), 'number': ('Sayı', 'daha az', 'daha çok')};
     final (oldName, oldLower, oldHigher) = words[_type]!;
     final (name, lower, higher) = words[type]!;
     setState(() {
@@ -174,12 +171,12 @@ class _DeckEditorScreenState extends ConsumerState<DeckEditorScreen> {
     }
 
     Widget field(TextEditingController c, String label, int max) => TextField(
-          controller: c,
-          onChanged: touched,
-          decoration: InputDecoration(labelText: label),
-          maxLength: max,
-          buildCounter: (_, {required currentLength, required isFocused, maxLength}) => null,
-        );
+      controller: c,
+      onChanged: touched,
+      decoration: InputDecoration(labelText: label),
+      maxLength: max,
+      buildCounter: (_, {required currentLength, required isFocused, maxLength}) => null,
+    );
 
     return PopScope(
       canPop: !_dirty,
@@ -194,70 +191,82 @@ class _DeckEditorScreenState extends ConsumerState<DeckEditorScreen> {
         ),
         body: _loading
             ? const Center(child: CircularProgressIndicator())
-            : ListView(
-                padding: const EdgeInsets.fromLTRB(20, 8, 20, 24),
+            : Column(
+                crossAxisAlignment: CrossAxisAlignment.stretch,
                 children: [
+                  // above the list: seen wherever the list is scrolled to
                   if (_error != null)
                     Padding(
-                      padding: const EdgeInsets.only(bottom: 10),
+                      padding: const EdgeInsets.fromLTRB(20, 4, 20, 8),
                       child: Text(_error!, style: const TextStyle(color: LU.wrong)),
                     ),
-                  field(_name, 'Deste adı', 60),
-                  const SizedBox(height: 12),
-                  SegmentedButton<String>(
-                    segments: const [
-                      ButtonSegment(value: 'date', label: Text('Tarih')),
-                      ButtonSegment(value: 'number', label: Text('Sayı')),
-                    ],
-                    selected: {_type},
-                    onSelectionChanged: (s) => _setType(s.first),
-                  ),
-                  const SizedBox(height: 12),
-                  Row(
-                    children: [
-                      Expanded(child: field(_attribute, 'Değer adı (ör. Yıl)', 60)),
-                      if (!_date) ...[
-                        const SizedBox(width: 10),
-                        Expanded(child: field(_unit, 'Birim (isteğe bağlı)', 20)),
-                      ],
-                    ],
-                  ),
-                  const SizedBox(height: 10),
-                  Row(
-                    children: [
-                      Expanded(child: field(_lower, 'Küçük olan', 40)),
-                      const SizedBox(width: 10),
-                      Expanded(child: field(_higher, 'Büyük olan', 40)),
-                    ],
-                  ),
-                  SectionTitle('Kartlar (${_cards.length})'),
-                  if (_cards.isNotEmpty)
-                    PanelGroup(children: [
-                      for (final c in _cards)
-                        ListTile(
-                          dense: true,
-                          title: Text(c.title, style: const TextStyle(fontWeight: FontWeight.w600)),
-                          subtitle: Text(c.subtitle.isEmpty ? c.value : '${c.value} · ${c.subtitle}'),
-                          trailing: IconButton(
-                            icon: const Icon(Icons.delete_outline),
-                            tooltip: 'Kartı sil',
-                            onPressed: () => setState(() {
-                              _cards.remove(c);
-                              _dirty = true;
-                            }),
-                          ),
-                          onTap: () => _editCard(c),
+                  Expanded(
+                    child: ListView(
+                      padding: const EdgeInsets.fromLTRB(20, 8, 20, 24),
+                      children: [
+                        field(_name, 'Deste adı', 60),
+                        const SizedBox(height: 12),
+                        SegmentedButton<String>(
+                          segments: const [
+                            ButtonSegment(value: 'date', label: Text('Tarih')),
+                            ButtonSegment(value: 'number', label: Text('Sayı')),
+                          ],
+                          selected: {_type},
+                          onSelectionChanged: (s) => _setType(s.first),
                         ),
-                    ]),
-                  const SizedBox(height: 10),
-                  OutlinedButton.icon(
-                    onPressed: () => _editCard(),
-                    icon: const Icon(Icons.add),
-                    label: const Text('Kart ekle'),
+                        const SizedBox(height: 12),
+                        Row(
+                          children: [
+                            Expanded(child: field(_attribute, 'Değer adı (ör. Yıl)', 60)),
+                            if (!_date) ...[
+                              const SizedBox(width: 10),
+                              Expanded(child: field(_unit, 'Birim (isteğe bağlı)', 20)),
+                            ],
+                          ],
+                        ),
+                        const SizedBox(height: 14),
+                        Row(
+                          children: [
+                            Expanded(child: field(_lower, 'Küçük olan', 40)),
+                            const SizedBox(width: 10),
+                            Expanded(child: field(_higher, 'Büyük olan', 40)),
+                          ],
+                        ),
+                        SectionTitle('Kartlar (${_cards.length})'),
+                        if (_cards.isNotEmpty)
+                          PanelGroup(
+                            children: [
+                              for (final c in _cards)
+                                ListTile(
+                                  dense: true,
+                                  title: Text(c.title, style: const TextStyle(fontWeight: FontWeight.w600)),
+                                  subtitle: Text(c.subtitle.isEmpty ? c.value : '${c.value} · ${c.subtitle}'),
+                                  trailing: IconButton(
+                                    icon: const Icon(Icons.delete_outline),
+                                    tooltip: 'Kartı sil',
+                                    onPressed: () => setState(() {
+                                      _cards.remove(c);
+                                      _dirty = true;
+                                    }),
+                                  ),
+                                  onTap: () => _editCard(c),
+                                ),
+                            ],
+                          ),
+                        const SizedBox(height: 10),
+                        OutlinedButton.icon(
+                          onPressed: () => _editCard(),
+                          icon: const Icon(Icons.add),
+                          label: const Text('Kart ekle'),
+                        ),
+                        const SizedBox(height: 8),
+                        const Text(
+                          'Oynamak için en az 4 kart gerekir. 9 karttan uzun desteler Zaman Çizgisi’nde bölüm bölüm oynanır.',
+                          style: TextStyle(fontSize: 13, color: LU.muted),
+                        ),
+                      ],
+                    ),
                   ),
-                  const SizedBox(height: 8),
-                  const Text('Oynamak için en az 4 kart gerekir. 9 karttan uzun desteler Zaman Çizgisi’nde bölüm bölüm oynanır.',
-                      style: TextStyle(fontSize: 13, color: LU.muted)),
                 ],
               ),
       ),
@@ -297,48 +306,49 @@ class _CardDialogState extends State<_CardDialog> {
     Navigator.pop(
       context,
       _Draft(
-          id: widget.card?.id,
-          title: _title.text.trim(),
-          subtitle: _subtitle.text.trim(),
-          value: _value.text.trim()),
+        id: widget.card?.id,
+        title: _title.text.trim(),
+        subtitle: _subtitle.text.trim(),
+        value: _value.text.trim(),
+      ),
     );
   }
 
   @override
   Widget build(BuildContext context) => AlertDialog(
-        title: Text(widget.card == null ? 'Kart ekle' : 'Kartı düzenle'),
-        content: SingleChildScrollView(
-          child: Column(
-            mainAxisSize: MainAxisSize.min,
-            children: [
-              TextField(
-                controller: _title,
-                autofocus: true,
-                maxLength: 100,
-                textInputAction: TextInputAction.next,
-                decoration: InputDecoration(labelText: 'Başlık', errorText: _error),
-              ),
-              TextField(
-                controller: _value,
-                maxLength: 40,
-                textInputAction: TextInputAction.next,
-                decoration: InputDecoration(
-                  labelText: widget.date ? 'Tarih' : 'Sayı',
-                  hintText: widget.date ? '1453 ya da 29.05.1453' : '12,5',
-                ),
-              ),
-              TextField(
-                controller: _subtitle,
-                maxLength: 100,
-                onSubmitted: (_) => _ok(),
-                decoration: const InputDecoration(labelText: 'Alt başlık (isteğe bağlı)'),
-              ),
-            ],
+    title: Text(widget.card == null ? 'Kart ekle' : 'Kartı düzenle'),
+    content: SingleChildScrollView(
+      child: Column(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          TextField(
+            controller: _title,
+            autofocus: true,
+            maxLength: 100,
+            textInputAction: TextInputAction.next,
+            decoration: InputDecoration(labelText: 'Başlık', errorText: _error),
           ),
-        ),
-        actions: [
-          TextButton(onPressed: () => Navigator.pop(context), child: const Text('Vazgeç')),
-          FilledButton(onPressed: _ok, child: const Text('Tamam')),
+          TextField(
+            controller: _value,
+            maxLength: 40,
+            textInputAction: TextInputAction.next,
+            decoration: InputDecoration(
+              labelText: widget.date ? 'Tarih' : 'Sayı',
+              hintText: widget.date ? '1453 ya da 29.05.1453' : '12,5',
+            ),
+          ),
+          TextField(
+            controller: _subtitle,
+            maxLength: 100,
+            onSubmitted: (_) => _ok(),
+            decoration: const InputDecoration(labelText: 'Alt başlık (isteğe bağlı)'),
+          ),
         ],
-      );
+      ),
+    ),
+    actions: [
+      TextButton(onPressed: () => Navigator.pop(context), child: const Text('Vazgeç')),
+      FilledButton(onPressed: _ok, child: const Text('Tamam')),
+    ],
+  );
 }

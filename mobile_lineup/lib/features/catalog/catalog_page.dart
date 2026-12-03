@@ -112,6 +112,7 @@ class _CatalogPageState extends ConsumerState<CatalogPage> {
   @override
   Widget build(BuildContext context) {
     final catalog = ref.watch(catalogProvider);
+    ref.watch(coinsProvider); // the buy dialog shows the balance
     final open = catalog.value == null ? null : _open(catalog.value!);
     return PopScope(
       canPop: _path.isEmpty,
@@ -230,11 +231,14 @@ class _CatalogPageState extends ConsumerState<CatalogPage> {
       ].join(' · ')),
       trailing: d.owned
           ? const Icon(Icons.play_arrow)
-          : FilledButton.tonal(
-              style: FilledButton.styleFrom(
-                  minimumSize: const Size(0, 40), padding: const EdgeInsets.symmetric(horizontal: 14)),
-              onPressed: _busy ? null : () => _buy(d),
-              child: Text('${d.price} jeton'),
+          : MediaQuery.withClampedTextScaling(
+              maxScaleFactor: 1,
+              child: FilledButton.tonal(
+                style: FilledButton.styleFrom(
+                    minimumSize: const Size(0, 40), padding: const EdgeInsets.symmetric(horizontal: 14)),
+                onPressed: _busy ? null : () => _buy(d),
+                child: Text('${d.price} jeton'),
+              ),
             ),
       onTap: _busy
           ? null

@@ -363,6 +363,15 @@ def best_of(run: Run) -> int:
     return runs.aggregate(best=Max("score"))["best"] or 0
 
 
+def is_new_record(run: Run) -> bool:
+    """Better than every other run of its scope (an equal score is not a record; challenges / own decks have none)."""
+    if run.is_challenge or run.custom_deck_id or not run.score:
+        return False
+    others = _record_runs(run.user_id, run.mode).filter(scope_category_id=run.scope_category_id,
+                                                        scope_deck_id=run.scope_deck_id).exclude(pk=run.pk)
+    return not others.filter(score__gte=run.score).exists()
+
+
 MAX_CONTINUES = {Run.Mode.TIMELINE: timeline.MAX_CONTINUES, Run.Mode.STREAK: streak.MAX_CONTINUES}
 MAX_JOKERS = {Run.Mode.TIMELINE: timeline.MAX_JOKERS, Run.Mode.STREAK: streak.MAX_JOKERS}
 MAX_SWAPS = {Run.Mode.TIMELINE: timeline.MAX_SWAPS, Run.Mode.STREAK: streak.MAX_SWAPS}
@@ -405,7 +414,7 @@ def run_payload(run: Run) -> dict:
         "can_swap": can_swap(run), "hint": joker_hint(run),
         "scope": scope_payload(run), "attribute": _attribute_payload(run),
         "missed": [c for c, ok in played if not ok] if over else [],
-        "best": best_of(run),
+        "best": best_of(run), "new_record": over and is_new_record(run),
         "created_at": run.created_at.isoformat(),
     }
     if run.mode == Run.Mode.STREAK:

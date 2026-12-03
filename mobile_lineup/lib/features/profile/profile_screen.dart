@@ -352,7 +352,7 @@ class _Stats extends StatelessWidget {
           padding: const EdgeInsets.symmetric(vertical: 2),
           child: Row(
             children: [
-              SizedBox(width: 72, child: Text(label, style: theme.textTheme.bodySmall)),
+              SizedBox(width: 84, child: Text(label, style: theme.textTheme.bodySmall)),
               Expanded(
                 child: Align(
                   alignment: Alignment.centerLeft,

@@ -164,6 +164,7 @@ class _DeckDetailScreenState extends ConsumerState<DeckDetailScreen> {
     final pending = inviteId != null && d.myInviteStatus == 'pending';
     final decks = ref.watch(ownDecksProvider).value;
     final minCards = decks?.minCards ?? 4;
+    final plus = decks?.plus ?? true; // without Plus a deck can only be looked at and deleted
     return [
       Text([
         '${deck.cards} kart',
@@ -225,7 +226,7 @@ class _DeckDetailScreenState extends ConsumerState<DeckDetailScreen> {
           children: [
             Expanded(
               child: OutlinedButton.icon(
-                onPressed: _busy
+                onPressed: _busy || !plus
                     ? null
                     : () async {
                         await context.push('/home/decks/${deck.id}/edit');
@@ -252,15 +253,15 @@ class _DeckDetailScreenState extends ConsumerState<DeckDetailScreen> {
               child: TextField(
                 controller: _username,
                 autocorrect: false,
-                decoration: const InputDecoration(labelText: 'Plus oyuncusunun kullanıcı adı'),
+                decoration: const InputDecoration(labelText: 'Kullanıcı adı'),
               ),
             ),
             const SizedBox(width: 8),
-            FilledButton(onPressed: _busy ? null : _invite, child: const Text('Davet et')),
+            FilledButton(onPressed: _busy || !plus ? null : _invite, child: const Text('Davet et')),
           ],
         ),
         const SizedBox(height: 6),
-        const Text('Davet edilen oyuncu desteyi oynar, değiştiremez ve başkasıyla paylaşamaz.',
+        const Text('Yalnızca Plus oyuncusu davet edilebilir; desteyi oynar, değiştiremez ve başkasıyla paylaşamaz.',
             style: TextStyle(fontSize: 13, color: LU.muted)),
         if (d.invites.any((i) => i.status != 'revoked')) ...[
           const SizedBox(height: 8),

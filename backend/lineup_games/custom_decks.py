@@ -64,12 +64,18 @@ def playable(user, deck_id) -> CustomDeck:
 def _parse(value_type: str, raw) -> dict:
     """A typed value ("1453", "29.05.1453", "12,5") as CustomCard fields; ValueError (Turkish) when unclear."""
     if value_type == CustomDeck.ValueType.DATE:
-        year, month, day = importer.parse_date(raw)
+        try:
+            year, month, day = importer.parse_date(raw)
+        except ValueError:
+            raise ValueError(f"“{raw}” tarih olarak anlaşılamadı (ör. 1453, 29.05.1453, MÖ için -1200).") from None
         problems = values.date_problems(year, month, day)
         if problems:
             raise ValueError(" ".join(problems))
         return {"number": None, "year": year, "month": month, "day": day}
-    number = importer.parse_number(raw)
+    try:
+        number = importer.parse_number(raw)
+    except (ValueError, ArithmeticError):
+        raise ValueError(f"“{raw}” sayı olarak anlaşılamadı (ör. 12 ya da 12,5).") from None
     if not number.is_finite() or abs(number) >= MAX_NUMBER:
         raise ValueError("Sayı çok büyük.")
     if values.decimal_places_of(number) > MAX_DECIMALS:
