@@ -2,6 +2,7 @@
 
 Kart ya da deste hazırlayan herkes (insan veya Claude) bu kurallara uyar. Kurallar değişirse önce bu dosya güncellenir.
 Kullanıcının kendi destesi (Plus) bu dosyanın kapsamında değildir.
+Kategori ağacı: [HIERARCHY_lineup.md](HIERARCHY_lineup.md).
 
 ## 1. Yapı
 
@@ -68,7 +69,9 @@ Kategori (Futbol)
 - Destenin bir konusu olsun ("1990'lar", "Efsaneler", "Ege illeri"). Numara yalnızca konu ayrılamadığında kullanılır.
 - Deste adı kısa: "Galatasaray 1", "Ege illeri".
 - Hassas konular (güncel siyaset, trajedi, özel kişilerin verisi) deste olmaz.
-- Görsel, logo, arma kullanılmaz; yalnızca isim ve emoji (telif / marka).
+- Kartta **resim** olabilir; resmi olmayan kartta emoji gösterilir. Resim yalnızca kamu malı ya da ticari kullanıma açık
+  lisanslıysa kullanılır, lisansı ve sahibi yazılır. Logo, arma, film afişi ve albüm kapağı kullanılmaz. Resim cevabı
+  ele vermez (üzerinde yıl ya da sayı görünmez).
 
 ## 7. Dosya biçimi (JSON seti)
 
