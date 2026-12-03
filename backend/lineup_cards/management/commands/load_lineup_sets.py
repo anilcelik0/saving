@@ -4,10 +4,11 @@ from pathlib import Path
 from django.core.management.base import BaseCommand, CommandError
 from django.db import transaction
 from django.utils import timezone
+from django.utils.text import slugify
 
 from lineup_cards import importer, services
 from lineup_cards.models import (Attribute, Card, CardImport, CardType, CardTypeAttribute, CardTypeField, CardValue,
-                                 Tag)
+                                 Category, Deck, Tag)
 
 DATASETS = Path(__file__).resolve().parents[2] / "datasets"
 DATASET_ONLY_KEYS = {"sources"}  # per-value source links: set here, not import columns
@@ -65,6 +66,7 @@ class Command(BaseCommand):
     def _load(self, path: Path):
         data = json.loads(path.read_text(encoding="utf-8"))
         card_type = self._ensure_type(data["definition"])
+        decks = [self._ensure_deck(order, spec) for order, spec in enumerate(data.get("decks", []))]
         cards = data["cards"]
         sources = {c["external_key"]: c.get("sources", {}) for c in cards}
         rows_in = [{k: v for k, v in c.items() if k not in DATASET_ONLY_KEYS} for c in cards]
@@ -97,6 +99,25 @@ class Command(BaseCommand):
         warnings = [f"  {r.data['title']}: {w}" for r in results for w in r.warnings]
         for line in file_warnings + warnings:
             self.stdout.write(f"  uyarı: {line.strip()}")
+        for deck in decks:
+            problems = services.publish_if_ready(deck)
+            if problems:
+                self.stdout.write(self.style.ERROR(f"  deste yayına alınamadı: {deck}: {' '.join(problems)}"))
+
+    def _ensure_deck(self, order: int, spec: dict) -> Deck:
+        """A deck of the set ("decks") and its category path (names, root first)."""
+        category = None
+        for name in spec["category"]:
+            slug = slugify(" ".join([*(c.name for c in category.path()), name] if category else [name]).replace("ı", "i"))
+            category, _ = Category.objects.get_or_create(slug=slug, defaults={"name": name, "parent": category})
+        deck, _ = Deck.objects.update_or_create(slug=spec["key"], defaults={
+            "name": spec["name"], "category": category, "order": order, "price": spec.get("price")})
+        attributes = {a.key: a for a in Attribute.objects.filter(key__in=spec["attributes"])}
+        missing = sorted(set(spec["attributes"]) - set(attributes))
+        if missing:
+            raise CommandError(f"Deste {spec['key']}: böyle bir parametre yok: {', '.join(missing)}")
+        deck.attributes.set(attributes.values())
+        return deck
 
     def _ensure_type(self, definition: dict) -> CardType:
         """The card type, its attributes (shared by key) and display fields as the set file defines them."""

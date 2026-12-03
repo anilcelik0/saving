@@ -11,7 +11,9 @@ from django.utils import timezone
 from django.utils.html import format_html, format_html_join
 
 from . import importer, services
-from .models import Attribute, Card, CardImport, CardType, CardTypeAttribute, CardTypeField, CardValue, Tag
+from .models import (
+    Attribute, Card, CardImport, CardType, CardTypeAttribute, CardTypeField, CardValue, Category, Deck, Tag,
+)
 
 EXTRA_PREFIX = "extra__"
 
@@ -146,6 +148,88 @@ class TagAdmin(admin.ModelAdmin):
         return obj.card_total
 
 
+# ---------------------------------------------------------------- catalog
+class DeckInline(admin.TabularInline):
+    model = Deck
+    extra = 0
+    fields = ["name", "slug", "order", "price", "is_published"]
+    readonly_fields = ["is_published"]
+    prepopulated_fields = {"slug": ["name"]}
+    show_change_link = True
+
+
+@admin.register(Category)
+class CategoryAdmin(admin.ModelAdmin):
+    list_display = ["__str__", "slug", "order", "deck_count", "is_demo"]
+    list_editable = ["order"]
+    search_fields = ["name", "slug"]
+    autocomplete_fields = ["parent"]
+    prepopulated_fields = {"slug": ["name"]}
+    list_select_related = ["parent__parent"]
+    inlines = [DeckInline]
+
+    def get_queryset(self, request):
+        return super().get_queryset(request).annotate(deck_total=Count("decks"))
+
+    @admin.display(description="deste", ordering="deck_total")
+    def deck_count(self, obj):
+        return obj.deck_total
+
+
+@admin.register(Deck)
+class DeckAdmin(admin.ModelAdmin):
+    list_display = ["name", "category", "approved_count", "attribute_names", "price", "is_published", "is_demo"]
+    list_filter = ["is_published", "is_demo", "category"]
+    search_fields = ["name", "slug", "category__name"]
+    autocomplete_fields = ["category", "attributes"]
+    prepopulated_fields = {"slug": ["name"]}
+    list_select_related = ["category__parent__parent"]
+    readonly_fields = ["is_published", "review", "card_list"]
+    fields = ["category", "name", "slug", "order", "attributes", "price", "is_demo", "is_published", "review", "card_list"]
+    actions = ["publish", "unpublish"]
+
+    def get_queryset(self, request):
+        return super().get_queryset(request).prefetch_related("attributes").annotate(
+            approved_total=Count("cards", filter=Q(cards__status=Card.Status.APPROVED)))
+
+    @admin.display(description="onaylı kart", ordering="approved_total")
+    def approved_count(self, obj):
+        return f"{obj.approved_total} / {Deck.SIZE}"
+
+    @admin.display(description="parametreler")
+    def attribute_names(self, obj):
+        return ", ".join(a.name for a in obj.attributes.all()) or "-"
+
+    @admin.display(description="yayın kontrolü")
+    def review(self, obj):
+        if obj.pk is None:
+            return "-"
+        rows = [("⛔", p) for p in services.deck_problems(obj)] + [("⚠", w) for w in services.deck_warnings(obj)]
+        return format_html_join("\n", "<div>{} {}</div>", rows) if rows else "✔ Yayına hazır"
+
+    @admin.display(description="kartlar (kartı kart sayfasından desteye ekleyin)")
+    def card_list(self, obj):
+        if obj.pk is None:
+            return "-"
+        cards = obj.cards.prefetch_related("values__attribute").order_by("title")
+        return format_html_join("\n", '<div><a href="{}">{}</a> · {} · {}</div>', (
+            (reverse("admin:lineup_cards_card_change", args=[c.pk]), str(c), c.get_status_display(),
+             " · ".join(v.display() for v in c.values.all())) for c in cards)) or "-"
+
+    @admin.action(description="Yayına al (eksiği olanlar atlanır)")
+    def publish(self, request, queryset):
+        for deck in queryset.select_related("category"):
+            problems = services.publish_if_ready(deck)
+            if problems:
+                self.message_user(request, f"Atlandı: {deck}: {' '.join(problems)}", messages.WARNING)
+            else:
+                self.message_user(request, f"{deck} yayında.", messages.SUCCESS)
+
+    @admin.action(description="Yayından kaldır")
+    def unpublish(self, request, queryset):
+        self.message_user(request, f"{queryset.update(is_published=False)} deste yayından kaldırıldı.", messages.SUCCESS)
+
+
 # ---------------------------------------------------------------- cards
 class PopularityFilter(admin.SimpleListFilter):
     title = "tanınırlık"
@@ -207,11 +291,11 @@ class CardAdminForm(forms.ModelForm):
 @admin.register(Card)
 class CardAdmin(admin.ModelAdmin):
     form = CardAdminForm
-    list_display = ["__str__", "card_type", "values_summary", "popularity", "status", "is_demo", "review_flags"]
-    list_filter = ["status", "card_type", "is_demo", PopularityFilter, "title_lang", "tags"]
+    list_display = ["__str__", "card_type", "deck", "values_summary", "popularity", "status", "is_demo", "review_flags"]
+    list_filter = ["status", "card_type", "is_demo", PopularityFilter, "title_lang", "deck"]
     search_fields = ["title", "subtitle", "external_key"]
-    list_select_related = ["card_type"]
-    autocomplete_fields = ["tags"]
+    list_select_related = ["card_type", "deck"]
+    autocomplete_fields = ["tags", "deck"]
     readonly_fields = ["review", "created_at", "updated_at"]
     inlines = [CardValueInline]
     actions = ["approve", "reject", "back_to_staging"]
@@ -222,7 +306,8 @@ class CardAdmin(admin.ModelAdmin):
 
     def get_fieldsets(self, request, obj=None):
         fieldsets = [
-            (None, {"fields": ["card_type", "title", "subtitle", "title_lang", "popularity", "status", "tags"]}),
+            (None, {"fields": ["card_type", "title", "subtitle", "title_lang", "popularity", "status", "deck",
+                                "subject_key", "tags"]}),
         ]
         if obj is not None:
             names = [f"{EXTRA_PREFIX}{f.key}" for f in obj.card_type.fields.all()]

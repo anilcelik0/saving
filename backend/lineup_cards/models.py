@@ -106,7 +106,7 @@ class CardTypeField(BaseModel):
 
 
 class Tag(BaseModel):
-    """Hierarchical tag (Futbol > Galatasaray) for category mixes and difficulty."""
+    """Free label for the admin (not used by the game since 11.2; the hierarchy is Category > Deck)."""
 
     name = models.CharField("ad", max_length=100)
     slug = models.SlugField(max_length=100, unique=True, allow_unicode=False)
@@ -135,6 +135,76 @@ class Tag(BaseModel):
             tag = tag.parent
 
 
+class Category(BaseModel):
+    """Nested catalog category (Futbol > Galatasaray). Decks hang on the lowest level only."""
+
+    name = models.CharField("ad", max_length=100)
+    slug = models.SlugField(max_length=100, unique=True, allow_unicode=False)
+    parent = models.ForeignKey("self", on_delete=models.PROTECT, null=True, blank=True, related_name="children",
+                               verbose_name="üst kategori")
+    emoji = models.CharField(max_length=8, blank=True)
+    order = models.PositiveSmallIntegerField("sıra", default=0)
+    is_demo = models.BooleanField("demo", default=False, help_text="Test verisi; yayından önce silinir")
+
+    class Meta:
+        ordering = ["order", "name"]
+        verbose_name = "kategori"
+        verbose_name_plural = "kategoriler"
+
+    def __str__(self):
+        return " › ".join(c.name for c in self.path())
+
+    def path(self) -> list["Category"]:
+        """Root first, this one last."""
+        found, seen, category = [], set(), self
+        while category is not None and category.pk not in seen:
+            seen.add(category.pk)
+            found.append(category)
+            category = category.parent
+        return found[::-1]
+
+    def clean(self):
+        category, seen = self.parent, set()
+        while category is not None:
+            if category.pk == self.pk or category.pk in seen:
+                raise ValidationError({"parent": "Kategori kendi alt kategorisinin altına konamaz."})
+            seen.add(category.pk)
+            category = category.parent
+        if self.parent and self.parent.decks.exists():
+            raise ValidationError({"parent": "Bu kategoride deste var; altına kategori eklenemez."})
+
+
+class Deck(BaseModel):
+    """
+    Twelve cards sold and played as one unit (docs/CARDS_lineup.md). Playable while published and complete: exactly 12
+    approved cards, each with a value for the attribute played.
+    """
+
+    SIZE = 12
+
+    category = models.ForeignKey(Category, on_delete=models.PROTECT, related_name="decks", verbose_name="kategori")
+    name = models.CharField("ad", max_length=100)
+    slug = models.SlugField(max_length=100, unique=True, allow_unicode=False)
+    order = models.PositiveSmallIntegerField("sıra", default=0)
+    attributes = models.ManyToManyField(Attribute, related_name="decks", verbose_name="parametreler")
+    price = models.PositiveIntegerField("fiyat (jeton)", null=True, blank=True,
+                                        help_text="Boş = genel deste fiyatı (Jeton oranları), 0 = ücretsiz")
+    is_published = models.BooleanField("yayında", default=False)
+    is_demo = models.BooleanField("demo", default=False, help_text="Test verisi; yayından önce silinir")
+
+    class Meta:
+        ordering = ["category__order", "category__name", "order", "name"]
+        verbose_name = "deste"
+        verbose_name_plural = "desteler"
+
+    def __str__(self):
+        return self.name
+
+    def clean(self):
+        if self.category_id and self.category.children.exists():
+            raise ValidationError({"category": "Deste yalnızca en alt kategoriye bağlanır."})
+
+
 class Card(BaseModel):
     class Status(models.TextChoices):
         STAGING = "staging", "Onay bekliyor"
@@ -147,9 +217,13 @@ class Card(BaseModel):
                                   help_text="Kaynakta Türkçe ad yoksa ör. en; onay için Türkçe başlık (tr) gerekir")
     subtitle = models.CharField("alt başlık", max_length=200, blank=True, help_text="ör. şarkı için sanatçı")
     popularity = models.PositiveSmallIntegerField("tanınırlık", default=50, validators=[MaxValueValidator(100)],
-                                                  help_text="0-100; kolay modlar yüksek tanınırlıklı kartları seçer")
+                                                  help_text="0-100; günlük bulmaca tanınmış kartları seçer")
     status = models.CharField("durum", max_length=10, choices=Status.choices, default=Status.STAGING, db_index=True)
     tags = models.ManyToManyField(Tag, blank=True, related_name="cards", verbose_name="etiketler")
+    deck = models.ForeignKey(Deck, on_delete=models.SET_NULL, null=True, blank=True, related_name="cards",
+                             verbose_name="deste", help_text="Kart en çok bir destede olur")
+    subject_key = models.CharField("kişi / şey anahtarı", max_length=100, blank=True, default="", db_default="",
+                                   help_text="Aynı kişinin iki kartında aynı değer: bir turda birlikte çıkmazlar")
     extra = models.JSONField("ek bilgiler", default=dict, blank=True,
                              help_text="Kart türünün ek alanları (yalnızca gösterilir, karşılaştırılmaz)")
     external_key = models.CharField("dış anahtar", max_length=200, blank=True,

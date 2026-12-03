@@ -4,120 +4,107 @@ from decimal import Decimal
 from django.core.management.base import BaseCommand
 from django.db import transaction
 
-from lineup_cards.models import Attribute, Card, CardType, CardTypeAttribute, CardTypeField, CardValue, Tag
+from lineup_cards import services
+from lineup_cards.models import Attribute, Card, CardType, CardTypeAttribute, CardValue, Category, Deck, Tag
 
-DEMO_TAG = "demo"
-
-# Fictional names on purpose: demo values are random, so they must never look like facts about real places/works.
-PROVINCE_NAMES = [
-    "Yıldızkent", "Mavikıyı", "Gümüşova", "Altınyaka", "Serinköy", "Kızılsu", "Ayışığı", "Bulutdağ", "Çınarlı",
-    "Rüzgarbey", "Akpınar Yaylası", "Demirkapı", "Sarıçam", "Karlıtepe", "Yeşilvadi", "Taşköprü Ovası",
-    "Gökçeada Kıyısı", "Kartalyuva", "Ilgınlı", "Mercanbük",
+# (key, name, type, unit, lower label, higher label); get_or_create: an attribute that exists is left alone
+ATTRIBUTES = [
+    ("club_goals", "Kulüpte atılan gol", "number", "gol", "daha az gol", "daha çok gol"),
+    ("birth_date", "Doğum tarihi", "date", "", "daha yaşlı", "daha genç"),
+    ("population", "Nüfus", "number", "kişi", "daha az nüfuslu", "daha kalabalık"),
+    ("area", "Yüzölçümü", "number", "km²", "daha küçük", "daha büyük"),
 ]
-EVENT_NAMES = [
-    "Büyük Fener Bayramı", "Kayıp Kervanın Dönüşü", "Gümüş Köprü Açılışı", "Üç Dağ Antlaşması", "İlk Balon Uçuşu",
-    "Saat Kulesi Yangını", "Kuzey Yıldızı Seferi", "Mavi Liman Kuruluşu", "Bakır Madeni Keşfi", "Yedi Göl Barışı",
-    "Kum Fırtınası Yılı", "Telgraf Hattı Açılışı", "Altın Hasat Şenliği", "Demiryolu Birleşimi", "Kayalık Kalesi Kuşatması",
-    "Büyük Kütüphane Açılışı", "Rüzgar Değirmeni Yarışı", "Dokuz Ada Fuarı", "Fırtına Gecesi", "Son Kervansaray",
+TYPES = {
+    "demo_player": ("Demo oyuncu", "⚽", ["club_goals", "birth_date"]),
+    "demo_city": ("Demo şehir", "🏙️", ["population", "area"]),
+}
+# type, category path, deck name, price (None = the general price)
+DECKS = [
+    ("demo_player", ["Futbol", "Galatasaray"], "Galatasaray 1", 0),
+    ("demo_player", ["Futbol", "Galatasaray"], "Galatasaray 2", None),
+    ("demo_player", ["Futbol", "Fenerbahçe"], "Fenerbahçe 1", None),
+    ("demo_player", ["Futbol", "Fenerbahçe"], "Fenerbahçe 2", None),
+    ("demo_city", ["Coğrafya", "Şehirler"], "Şehirler 1", 0),
+    ("demo_city", ["Coğrafya", "Şehirler"], "Şehirler 2", 10),
 ]
-FILM_NAMES = [
-    "Kayıp Vadi", "Sisli Sokaklar", "Gece Yolcusu", "Kırmızı Balon", "Son Tren", "Rüzgarın Kızı", "Taş Bebek",
-    "Uzak Fener", "Gölgedeki Adam", "Sonbahar Mektubu", "Kuşların Dili", "Mavi Kapı", "Beyaz Atlı", "Eski Plak",
-    "Yaz Yağmuru", "Saklı Bahçe", "Kar Altında", "Dördüncü Kat", "Gizli Harita", "Ay Tutulması",
-]
+EMOJI = {"Futbol": "⚽", "Coğrafya": "🗺️"}
+PREFIX = "demo:"
 
 
 class Command(BaseCommand):
     help = (
-        "Line Up demo card pool for development: 60 approved cards over 3 types (İl, Olay, Film) with FICTIONAL names "
-        "and random values, all flagged is_demo and tagged 'demo'. Idempotent (same seed = same cards). "
-        "--purge deletes every demo card instead."
+        "Line Up demo catalog for tests: 2 categories with 6 decks of 12 cards. Names are made up and values are small "
+        "numbers on purpose (never facts about real things); everything is flagged is_demo and stays out of the daily "
+        "puzzle. Idempotent. --purge deletes every demo card, deck and (empty) demo category instead."
     )
 
     def add_arguments(self, parser):
-        parser.add_argument("--purge", action="store_true", help="Delete all demo cards (is_demo=True)")
+        parser.add_argument("--purge", action="store_true", help="Delete all demo cards, decks and categories")
 
     @transaction.atomic
     def handle(self, *args, purge=False, **options):
         if purge:
-            count, _ = Card.objects.filter(is_demo=True).delete()
-            Tag.objects.filter(slug=DEMO_TAG, cards__isnull=True, children__isnull=True).delete()
-            self.stdout.write(self.style.SUCCESS(f"Demo cards deleted ({count} rows incl. values)."))
+            self._purge()
             return
+        attributes = {}
+        for key, name, value_type, unit, lower, higher in ATTRIBUTES:
+            attributes[key], _ = Attribute.objects.get_or_create(key=key, defaults={
+                "name": name, "value_type": value_type, "unit": unit, "lower_label": lower, "higher_label": higher})
+        types = {}
+        for key, (name, emoji, keys) in TYPES.items():
+            types[key], _ = CardType.objects.get_or_create(key=key, defaults={"name": name, "emoji": emoji})
+            for order, a in enumerate(keys):
+                CardTypeAttribute.objects.get_or_create(card_type=types[key], attribute=attributes[a],
+                                                        defaults={"is_required": True, "order": order})
+        per_type = {key: [d for d in DECKS if d[0] == key] for key in TYPES}
+        for type_key, decks in per_type.items():
+            for index, (_, path, name, price) in enumerate(decks):
+                self._deck(types[type_key], [attributes[a] for a in TYPES[type_key][2]], path, name, price, index,
+                           len(decks))
+        self.stdout.write(self.style.SUCCESS(f"Demo catalog ready: {len(DECKS)} decks of {Deck.SIZE} cards (is_demo)."))
 
-        rng = random.Random(20261121)
-        date = self._attribute("date", "Tarih", "date", "", "daha eski", "daha yeni")
-        population = self._attribute("population", "Nüfus", "number", "kişi", "daha az nüfuslu", "daha kalabalık")
-        area = self._attribute("area", "Yüzölçümü", "number", "km²", "daha küçük", "daha büyük")
-        tag, _ = Tag.objects.get_or_create(slug=DEMO_TAG, defaults={"name": "Demo"})
+    def _deck(self, card_type, attributes, path, name, price, index, decks):
+        category = None
+        for order, part in enumerate(path):
+            slug = "demo-" + "-".join(self._slug(p) for p in path[:order + 1])
+            category, _ = Category.objects.get_or_create(slug=slug, defaults={
+                "name": part, "parent": category, "emoji": EMOJI.get(part, ""), "is_demo": True})
+        slug = f"demo-{self._slug(name)}"
+        deck, _ = Deck.objects.update_or_create(slug=slug, defaults={
+            "category": category, "name": name, "order": index, "price": price, "is_demo": True})
+        deck.attributes.set(attributes)
+        rng = random.Random(slug)
+        # values are unique over the type's decks: 1..12 for one deck, interleaved when there are several
+        orders = [rng.sample(range(Deck.SIZE), Deck.SIZE) for _ in attributes]
+        for i in range(Deck.SIZE):
+            # the first cards of the two clubs' first decks are "the same person" (subject_key rule)
+            subject = "demo-ortak" if i == 0 and name in ("Galatasaray 1", "Fenerbahçe 1") else ""
+            card, _ = Card.objects.update_or_create(card_type=card_type, external_key=f"{PREFIX}{slug}:{i + 1}", defaults={
+                "title": f"{name} · Kart {i + 1}", "subtitle": "test", "title_lang": "tr", "popularity": 60,
+                "status": Card.Status.APPROVED, "is_demo": True, "deck": deck, "subject_key": subject})
+            for attribute, order in zip(attributes, orders):
+                n = order[i] * decks + index + 1
+                value = {"number": None, "year": 1950 + n, "month": None, "day": None} \
+                    if attribute.value_type == Attribute.ValueType.DATE \
+                    else {"number": Decimal(n), "year": None, "month": None, "day": None}
+                CardValue.objects.update_or_create(card=card, attribute=attribute, defaults=value)
+        problems = services.publish_if_ready(deck)
+        if problems:
+            self.stdout.write(self.style.ERROR(f"{deck}: {' '.join(problems)}"))
 
-        province = self._type("province", "İl", "🏙️", [(population, True), (area, True)], [("region", "Bölge")])
-        event = self._type("event", "Olay", "📜", [(date, True)], [])
-        film = self._type("film", "Film", "🎬", [(date, True)], [("director", "Yönetmen")])
-
-        regions = ["Ege", "Marmara", "Akdeniz", "Karadeniz", "İç Anadolu", "Doğu Anadolu", "Güneydoğu Anadolu"]
-        directors = ["A. Demo", "B. Örnek", "C. Deneme", "D. Taslak"]
-        counts = {"created": 0, "updated": 0}
-
-        for i, name in enumerate(PROVINCE_NAMES, 1):
-            card = self._card(province, f"demo:province:{i}", name, rng, tag, counts,
-                              extra={"region": rng.choice(regions)})
-            self._value(card, population, number=Decimal(rng.randrange(80_000, 5_500_000, 1_000)))
-            self._value(card, area, number=Decimal(rng.randrange(1_500, 40_000)))
-
-        for i, name in enumerate(EVENT_NAMES, 1):
-            card = self._card(event, f"demo:event:{i}", name, rng, tag, counts)
-            year = rng.randint(1050, 2020)
-            precision = rng.choice(["year", "year", "month", "day"])
-            month = rng.randint(1, 12) if precision != "year" else None
-            day = rng.randint(1, 28) if precision == "day" else None
-            self._value(card, date, year=year, month=month, day=day)
-
-        for i, name in enumerate(FILM_NAMES, 1):
-            card = self._card(film, f"demo:film:{i}", name, rng, tag, counts, extra={"director": rng.choice(directors)})
-            self._value(card, date, year=rng.randint(1950, 2024))
-
-        # ties for the engine's equal-value rule: a film and an event in the same year, two films in the same year
-        Card.objects.get(card_type=film, external_key="demo:film:1").values.filter(attribute=date).update(
-            year=1999, month=None, day=None)
-        Card.objects.get(card_type=film, external_key="demo:film:2").values.filter(attribute=date).update(
-            year=1999, month=None, day=None)
-        Card.objects.get(card_type=event, external_key="demo:event:1").values.filter(attribute=date).update(
-            year=1999, month=8, day=17)
-
-        self.stdout.write(self.style.SUCCESS(
-            f"Demo pool ready: {counts['created']} created, {counts['updated']} updated "
-            f"(İl {len(PROVINCE_NAMES)}, Olay {len(EVENT_NAMES)}, Film {len(FILM_NAMES)}; all approved, is_demo)."))
-
-    @staticmethod
-    def _attribute(key, name, value_type, unit, lower, higher):
-        attribute, _ = Attribute.objects.get_or_create(key=key, defaults={
-            "name": name, "value_type": value_type, "unit": unit, "lower_label": lower, "higher_label": higher})
-        return attribute
-
-    @staticmethod
-    def _type(key, name, emoji, attributes, fields):
-        card_type, _ = CardType.objects.get_or_create(key=key, defaults={"name": name, "emoji": emoji})
-        for order, (attribute, required) in enumerate(attributes):
-            CardTypeAttribute.objects.get_or_create(card_type=card_type, attribute=attribute,
-                                                    defaults={"is_required": required, "order": order})
-        for order, (field_key, label) in enumerate(fields):
-            CardTypeField.objects.get_or_create(card_type=card_type, key=field_key,
-                                                defaults={"label": label, "order": order})
-        return card_type
+    def _purge(self):
+        cards, _ = Card.objects.filter(is_demo=True).delete()
+        Deck.objects.filter(is_demo=True, cards__isnull=True).delete()
+        while True:  # leaves first
+            empty = Category.objects.filter(is_demo=True, children__isnull=True, decks__isnull=True)
+            if not empty.delete()[0]:
+                break
+        CardType.objects.filter(key__in=TYPES, cards__isnull=True).delete()
+        Tag.objects.filter(slug="demo", cards__isnull=True, children__isnull=True).delete()
+        self.stdout.write(self.style.SUCCESS(f"Demo catalog deleted ({cards} card rows incl. values)."))
 
     @staticmethod
-    def _card(card_type, key, title, rng, tag, counts, extra=None):
-        card, created = Card.objects.update_or_create(
-            card_type=card_type, external_key=key,
-            defaults={"title": title, "title_lang": "tr", "popularity": rng.randint(25, 100),
-                      "status": Card.Status.APPROVED, "is_demo": True, "extra": extra or {}},
-        )
-        card.tags.add(tag)
-        counts["created" if created else "updated"] += 1
-        return card
+    def _slug(text):
+        from django.utils.text import slugify
 
-    @staticmethod
-    def _value(card, attribute, number=None, year=None, month=None, day=None):
-        CardValue.objects.update_or_create(card=card, attribute=attribute,
-                                           defaults={"number": number, "year": year, "month": month, "day": day})
+        return slugify(text.replace("ı", "i"))

@@ -24,7 +24,7 @@ from django.utils import timezone
 from django.utils.text import slugify
 
 from . import services, values
-from .models import Attribute, Card, CardType, CardValue, Tag
+from .models import Attribute, Card, CardType, CardValue, Deck, Tag
 
 MAX_ROWS = 5000
 BASE_COLUMNS = [
@@ -33,6 +33,8 @@ BASE_COLUMNS = [
     ("subtitle", "Alt başlık (ör. sanatçı)"),
     ("title_lang", "Başlık dili; boşsa tr. Onay için tr gerekir."),
     ("popularity", "Tanınırlık 0-100; boşsa 50"),
+    ("deck", "Deste anahtarı (slug), ör. galatasaray-1; boşsa destesi değişmez"),
+    ("subject_key", "Aynı kişi / şey başka destede de varsa ortak anahtar, ör. tanju-colak"),
     ("tags", "Etiketler, virgülle: Futbol, Galatasaray"),
     ("source_url", "Kaynak bağlantısı (isteğe bağlı)"),
 ]
@@ -215,13 +217,14 @@ def validate(card_type: CardType, raw_rows: list[dict]) -> tuple[list[RowResult]
         if "title" not in raw_rows[0]:
             file_warnings.append("'title' sütunu yok: şablonu kart türü sayfasından indirin.")
 
-    existing = list(card_type.cards.prefetch_related("values__attribute"))
+    existing = list(card_type.cards.select_related("deck").prefetch_related("values__attribute"))
     batch_titles = Counter(_text(r.get("title")).casefold() for r in raw_rows if _text(r.get("title")))
     by_key = {c.external_key: c for c in existing if c.external_key}
     by_title: dict[str, list[Card]] = {}
     for c in existing:
         by_title.setdefault(c.title.casefold(), []).append(c)
     url_validator = URLValidator()
+    deck_slugs = set(Deck.objects.values_list("slug", flat=True))
     seen = set()
     results = []
 
@@ -229,7 +232,8 @@ def validate(card_type: CardType, raw_rows: list[dict]) -> tuple[list[RowResult]
         row = RowResult(number=number)
         title = _text(raw.get("title"))
         key = _text(raw.get("external_key"))
-        data = {"external_key": key, "title": title, "subtitle": _text(raw.get("subtitle")),
+        data = {"external_key": key, "deck": _text(raw.get("deck")), "subject_key": _text(raw.get("subject_key")),
+                "title": title, "subtitle": _text(raw.get("subtitle")),
                 "title_lang": (_text(raw.get("title_lang")) or "tr").lower(), "source_url": _text(raw.get("source_url")),
                 "tags": [t.strip() for t in _text(raw.get("tags")).split(",") if t.strip()],
                 "extra": {k: _text(raw.get(k)) for k in field_keys if _text(raw.get(k))}}
@@ -239,6 +243,8 @@ def validate(card_type: CardType, raw_rows: list[dict]) -> tuple[list[RowResult]
         if identity and identity in seen:
             row.errors.append("Bu kart dosyada iki kez var.")
         seen.add(identity)
+        if data["deck"] and data["deck"] not in deck_slugs:
+            row.errors.append(f"Böyle bir deste yok: {data['deck']}")
         popularity = _text(raw.get("popularity"))
         try:
             data["popularity"] = int(parse_number(popularity)) if popularity else 50
@@ -345,6 +351,10 @@ def _changes(card: Card, data: dict, new_values: dict) -> bool:
         return True
     if data["source_url"] and data["source_url"] != card.source_url:
         return True
+    if data["deck"] and (card.deck is None or card.deck.slug != data["deck"]):
+        return True
+    if data["subject_key"] and data["subject_key"] != card.subject_key:
+        return True
     if any(card.extra.get(k) != v for k, v in data["extra"].items()):
         return True
     stored = {v.attribute.key: v for v in card.values.all()}
@@ -376,6 +386,7 @@ def to_json(results: list[RowResult]) -> list[dict]:
 def apply(card_type: CardType, rows: list[dict]) -> dict:
     """Create/update the cards of valid rows. New cards and changed approved cards go to staging (review again)."""
     attributes = {e.attribute.key: e.attribute for e in card_type.schema_attributes.select_related("attribute")}
+    decks = {d.slug: d for d in Deck.objects.filter(slug__in={r["data"].get("deck") or "" for r in rows if r["data"]})}
     now = timezone.now()
     counts = {"created": 0, "updated": 0}
     for row in rows:
@@ -388,6 +399,10 @@ def apply(card_type: CardType, rows: list[dict]) -> dict:
         card.popularity = data["popularity"]
         if data["source_url"]:
             card.source_url = data["source_url"]
+        if data.get("deck"):
+            card.deck = decks[data["deck"]]
+        if data.get("subject_key"):
+            card.subject_key = data["subject_key"]
         card.extra = {**(card.extra or {}), **data["extra"]}
         card.fetched_at = now
         card.status = Card.Status.STAGING

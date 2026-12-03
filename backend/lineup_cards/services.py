@@ -2,7 +2,7 @@
 
 import uuid
 
-from .models import Attribute, Card, CardTypeAttribute
+from .models import Attribute, Card, CardTypeAttribute, CardValue, Deck
 
 LOW_POPULARITY = 20
 
@@ -68,6 +68,62 @@ def extend_schema(card: Card) -> list[Attribute]:
             known.add(value.attribute_id)
             added.append(value.attribute)
     return added
+
+
+# ---------------------------------------------------------------- decks
+CLOSE_NUMBERS = 0.02  # neighbours closer than 2% are pointed out to the reviewer
+SAME_VALUE_LIMIT = 2
+
+
+def deck_problems(deck: Deck) -> list[str]:
+    """Blocking: what keeps a deck from being published."""
+    problems = []
+    if deck.category.children.exists():
+        problems.append("Deste en alt kategoride değil.")
+    attributes = list(deck.attributes.all())
+    if not attributes:
+        problems.append("Parametre seçilmemiş.")
+    approved = deck.cards.filter(status=Card.Status.APPROVED)
+    total, count = deck.cards.count(), approved.count()
+    if count != Deck.SIZE:
+        problems.append(f"{Deck.SIZE} onaylı kart gerekir (onaylı {count}, toplam {total}).")
+    for attribute in attributes:
+        have = CardValue.objects.filter(card__in=approved, attribute=attribute).count()
+        if have < count:
+            problems.append(f"{attribute.name}: {count - have} kartta değer yok.")
+    subjects = [s for s in approved.values_list("subject_key", flat=True) if s]
+    if len(subjects) != len(set(subjects)):
+        problems.append("Aynı kişi / şey destede iki kez var.")
+    return problems
+
+
+def deck_warnings(deck: Deck) -> list[str]:
+    """Not blocking, shown to the reviewer."""
+    warnings = []
+    attributes = list(deck.attributes.all())
+    if len(attributes) == 1:
+        warnings.append("Tek parametre: deste çabuk ezberlenir (hedef 2-3).")
+    for attribute in attributes:
+        values = list(CardValue.objects.filter(card__deck=deck, card__status=Card.Status.APPROVED,
+                                               attribute=attribute).select_related("attribute"))
+        shown = [v.display() for v in values]
+        repeated = sorted({d for d in shown if shown.count(d) > SAME_VALUE_LIMIT})
+        if repeated:
+            warnings.append(f"{attribute.name}: aynı değer {SAME_VALUE_LIMIT}'den çok kartta ({', '.join(repeated)}).")
+        numbers = sorted(v.number for v in values if v.number is not None)
+        close = sum(1 for a, b in zip(numbers, numbers[1:]) if a != b and abs(b - a) / max(abs(a), abs(b)) < CLOSE_NUMBERS)
+        if close:
+            warnings.append(f"{attribute.name}: {close} komşu değer çok yakın.")
+    return warnings
+
+
+def publish_if_ready(deck: Deck) -> list[str]:
+    """Publishes a deck without problems; unpublishes one that has them. Returns the problems."""
+    problems = deck_problems(deck)
+    if deck.is_published != (not problems):
+        deck.is_published = not problems
+        deck.save(update_fields=["is_published", "updated_at"])
+    return problems
 
 
 def card_snapshot(user, object_id: str):
