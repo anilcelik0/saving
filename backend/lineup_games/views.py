@@ -5,19 +5,19 @@ from rest_framework.views import APIView
 
 from accounts.permissions import app_permission
 
-from . import services
-from .models import Run
+from . import catalog, custom_decks, services
+from .models import CustomDeck, Run
 
 IsLineupUser = app_permission("lineup")
 
 
 class StartRunSerializer(serializers.Serializer):
     mode = serializers.ChoiceField(choices=Run.Mode.choices, default=Run.Mode.TIMELINE)
-    difficulty = serializers.ChoiceField(choices=list(services.DIFFICULTIES.items()), default="normal")
-    attribute = serializers.SlugField(required=False, help_text="Attribute key; empty = random playable one")
-    type = serializers.SlugField(required=False, default="", allow_blank=True, help_text="Card type filter (free)")
-    tag = serializers.SlugField(required=False, default="", allow_blank=True,
-                                help_text="Tag filter (jeton unlock / Plus); filters need an attribute")
+    category = serializers.SlugField(required=False, default="", allow_blank=True, help_text="Catalog category")
+    deck = serializers.SlugField(required=False, default="", allow_blank=True, help_text="Catalog deck")
+    attribute = serializers.SlugField(required=False, default="", allow_blank=True,
+                                      help_text="With a category / deck: attribute key; empty = a random common one")
+    custom_deck = serializers.UUIDField(required=False, allow_null=True, default=None, help_text="Own deck (Plus)")
 
 
 class MoveSerializer(serializers.Serializer):
@@ -52,14 +52,14 @@ class ProfileView(APIView):
 class RunListView(APIView):
     """
     GET ?mode=: the playing run of that mode (resume) + last finished runs.
-    POST {mode, difficulty, attribute?, type?, tag?}: new run for one energy point (409 no_energy, filter_locked,
-    not_enough_cards, filter_needs_attribute).
+    POST {mode, category?, deck?, attribute?, custom_deck?}: new run for one energy point; without a scope = mixed
+    (409 no_energy, deck_locked, no_common_attribute, plus_required, not_enough_cards).
     """
 
     permission_classes = [IsLineupUser]
 
     def get(self, request):
-        runs = Run.objects.filter(user=request.user, is_challenge=False).select_related("attribute")
+        runs = Run.objects.filter(user=request.user, is_challenge=False).select_related(*services.RUN_RELATED)
         mode = request.query_params.get("mode")
         if mode:
             runs = runs.filter(mode=mode)
@@ -68,44 +68,52 @@ class RunListView(APIView):
         return Response({
             "playing": services.run_payload(playing) if playing else None,
             "recent": [{"id": str(r.pk), "mode": r.mode, "status": r.status, "score": r.score,
-                        "attribute": r.attribute.name, "finished_at": r.finished_at} for r in recent],
+                        "attribute": r.attribute_name, "finished_at": r.finished_at} for r in recent],
         })
 
     def post(self, request):
         data = StartRunSerializer(data=request.data)
         data.is_valid(raise_exception=True)
         v = data.validated_data
-        run = services.start_run(request.user, v["mode"], v["difficulty"], v.get("attribute"), v["type"], v["tag"])
+        run = services.start_run(request.user, v["mode"], v["category"], v["deck"], v["attribute"], v["custom_deck"])
         return Response(services.run_payload(run), status=status.HTTP_201_CREATED)
 
 
-class RunFiltersView(APIView):
-    """GET ?mode=&difficulty=: playable topics and tag filters (locked / unlocked, own record), tag price."""
+class CatalogView(APIView):
+    """GET: the category tree with decks (owned / price), common attributes and the user's records."""
 
     permission_classes = [IsLineupUser]
 
     def get(self, request):
-        return Response(services.filters_payload(request.user, request.query_params.get("mode", Run.Mode.TIMELINE),
-                                                 request.query_params.get("difficulty", "normal")))
+        return Response(catalog.payload(request.user))
+
+
+class GiftView(APIView):
+    """POST: Plus daily jeton gift (409 plus_required / gift_claimed)."""
+
+    permission_classes = [IsLineupUser]
+
+    def post(self, request):
+        return Response(services.claim_gift(request.user))
 
 
 class RunDetailView(APIView):
     permission_classes = [IsLineupUser]
 
     def get(self, request, pk):
-        run = Run.objects.select_related("attribute").filter(user=request.user, pk=pk).first()
+        run = Run.objects.select_related(*services.RUN_RELATED).filter(user=request.user, pk=pk).first()
         if run is None:
             raise NotFound("Tur bulunamadı.", code="run_not_found")
         return Response(services.run_payload(run))
 
 
-class RunContinueView(APIView):
-    """POST: Plus continues a lost run free (409 plus_required / cannot_continue)."""
+class RunGiveUpView(APIView):
+    """POST: end a run stopped by a mistake (no more continues)."""
 
     permission_classes = [IsLineupUser]
 
     def post(self, request, pk):
-        return Response(services.run_payload(services.continue_run(request.user, pk)))
+        return Response(services.run_payload(services.give_up(request.user, pk)))
 
 
 class RunMoveView(APIView):
@@ -162,3 +170,118 @@ class DailyAttemptView(APIView):
                        "coins_earned": coins},
             "daily": services.daily_payload(request.user, play.puzzle, play),
         })
+
+
+# ---------------------------------------------------------------- own decks (Plus)
+class CustomCardSerializer(serializers.Serializer):
+    id = serializers.UUIDField(required=False, allow_null=True, help_text="Keep an existing card")
+    title = serializers.CharField(max_length=100)
+    subtitle = serializers.CharField(max_length=100, required=False, allow_blank=True, default="")
+    value = serializers.CharField(max_length=40, help_text='"1453", "29.05.1453", "12,5"')
+
+
+class CustomDeckSerializer(serializers.Serializer):
+    name = serializers.CharField(max_length=60)
+    attribute_name = serializers.CharField(max_length=60)
+    value_type = serializers.ChoiceField(choices=CustomDeck.ValueType.choices)
+    unit = serializers.CharField(max_length=20, required=False, allow_blank=True, default="")
+    lower_label = serializers.CharField(max_length=40)
+    higher_label = serializers.CharField(max_length=40)
+    cards = CustomCardSerializer(many=True, max_length=custom_decks.MAX_CARDS)
+
+
+class UsernameSerializer(serializers.Serializer):
+    username = serializers.CharField(max_length=30)
+
+
+class RespondSerializer(serializers.Serializer):
+    accept = serializers.BooleanField()
+
+
+class CustomDeckListView(APIView):
+    """GET: own and shared decks. POST: new deck (409 plus_required; 400 cards = unreadable values)."""
+
+    permission_classes = [IsLineupUser]
+
+    def get(self, request):
+        return Response(custom_decks.list_payload(request.user))
+
+    def post(self, request):
+        data = CustomDeckSerializer(data=request.data)
+        data.is_valid(raise_exception=True)
+        deck = custom_decks.save(request.user, data.validated_data)
+        return Response(custom_decks.detail_payload(request.user, deck.pk), status=status.HTTP_201_CREATED)
+
+
+class CustomDeckDetailView(APIView):
+    """GET: the deck with its cards (owner, or invited: preview). PUT: replace it. DELETE: delete it (owner)."""
+
+    permission_classes = [IsLineupUser]
+
+    def get(self, request, pk):
+        return Response(custom_decks.detail_payload(request.user, pk))
+
+    def put(self, request, pk):
+        data = CustomDeckSerializer(data=request.data)
+        data.is_valid(raise_exception=True)
+        custom_decks.save(request.user, data.validated_data, pk)
+        return Response(custom_decks.detail_payload(request.user, pk))
+
+    def delete(self, request, pk):
+        custom_decks.delete(request.user, pk)
+        return Response(status=status.HTTP_204_NO_CONTENT)
+
+
+class CustomDeckInviteView(APIView):
+    """POST {username}: invite a Plus player (409 target_not_plus / user_blocked / invite_declined)."""
+
+    permission_classes = [IsLineupUser]
+
+    def post(self, request, pk):
+        data = UsernameSerializer(data=request.data)
+        data.is_valid(raise_exception=True)
+        custom_decks.invite(request.user, pk, data.validated_data["username"])
+        return Response(custom_decks.detail_payload(request.user, pk))
+
+
+class DeckInviteListView(APIView):
+    """GET: incoming invites, sent ones, blocked players."""
+
+    permission_classes = [IsLineupUser]
+
+    def get(self, request):
+        return Response(custom_decks.invites_payload(request.user))
+
+
+class DeckInviteDetailView(APIView):
+    """POST {accept}: accept or decline (an accepted one can be left). DELETE: the owner takes the access back."""
+
+    permission_classes = [IsLineupUser]
+
+    def post(self, request, pk):
+        data = RespondSerializer(data=request.data)
+        data.is_valid(raise_exception=True)
+        custom_decks.respond(request.user, pk, data.validated_data["accept"])
+        return Response(custom_decks.invites_payload(request.user))
+
+    def delete(self, request, pk):
+        custom_decks.revoke(request.user, pk)
+        return Response(status=status.HTTP_204_NO_CONTENT)
+
+
+class BlockView(APIView):
+    """POST {username}: block a player (invites and challenges both ways). DELETE {username}: unblock."""
+
+    permission_classes = [IsLineupUser]
+
+    def post(self, request):
+        data = UsernameSerializer(data=request.data)
+        data.is_valid(raise_exception=True)
+        custom_decks.block(request.user, data.validated_data["username"])
+        return Response(custom_decks.invites_payload(request.user))
+
+    def delete(self, request):
+        data = UsernameSerializer(data=request.data)
+        data.is_valid(raise_exception=True)
+        custom_decks.unblock(request.user, data.validated_data["username"])
+        return Response(custom_decks.invites_payload(request.user))

@@ -13,8 +13,9 @@ from django.db import IntegrityError, transaction
 from django.utils import timezone
 from rest_framework.exceptions import NotFound
 
+from lineup_games.custom_decks import blocked
 from lineup_games.models import Run
-from lineup_games.services import GameConflict, new_challenge_run
+from lineup_games.services import GameConflict, can_continue, new_challenge_run
 from notifications.services import notify
 
 from .models import Challenge, ChallengeEntry, ChallengeInvite
@@ -46,7 +47,9 @@ def create_challenge(user, run_id) -> Challenge:
     run = Run.objects.filter(user=user, pk=run_id).select_related("attribute").first()
     if run is None:
         raise NotFound("Tur bulunamadı.", code="run_not_found")
-    if run.status not in DONE:
+    if run.custom_deck_id:
+        raise GameConflict("Kendi destenle meydan okunamaz.", code="own_deck")
+    if run.status not in DONE or can_continue(run):
         raise GameConflict("Meydan okumak için önce turu bitir.", code="run_not_finished")
     existing = Challenge.objects.filter(source_run=run).first()
     if existing:
@@ -82,6 +85,8 @@ def send_challenge(user, code: str, username: str) -> ChallengeInvite:
         raise NotFound("Bu kullanıcı adıyla bir oyuncu yok.", code="user_not_found")
     if target.pk == user.pk:
         raise GameConflict("Kendine meydan okuyamazsın.", code="own_challenge")
+    if blocked(user, target):
+        raise GameConflict("Bu oyuncuya meydan okuyamazsın.", code="user_blocked")
     invite, created = ChallengeInvite.objects.get_or_create(challenge=challenge, user=target)
     if created:
         notify(target, "Meydan okuma!", f"{user.username} sana meydan okudu: {_summary(challenge)}",
@@ -135,7 +140,7 @@ def _entry_payload(entry: ChallengeEntry, target: int) -> dict:
     run = entry.run
     finished = run.status in DONE
     return {"username": entry.user.username, "run_id": str(run.pk), "score": run.score, "status": run.status,
-            "jokers_used": run.jokers_used,
+            "jokers_used": run.jokers_used + run.swaps_used, "continues_used": run.continues_used,
             "finished": finished, "outcome": _outcome(run.score, target) if finished else None}
 
 
@@ -147,8 +152,8 @@ def challenge_payload(challenge: Challenge, viewer) -> dict:
     return {
         "code": challenge.code, "link": link(challenge.code), "mode": run.mode, "mode_label": MODE_LABELS[run.mode],
         "attribute": {"key": a.key, "name": a.name, "unit": a.unit},
-        "difficulty": run.difficulty, "creator": challenge.creator.username,
-        "creator_score": run.score, "creator_status": run.status, "creator_jokers": run.jokers_used,
+        "creator": challenge.creator.username, "creator_score": run.score, "creator_status": run.status,
+        "creator_jokers": run.jokers_used + run.swaps_used, "creator_continues": run.continues_used,
         "expires_at": challenge.expires_at.isoformat(), "expired": challenge.expired,
         "is_creator": challenge.creator_id == viewer.pk,
         "my_entry": _entry_payload(mine, run.score) if mine else None,

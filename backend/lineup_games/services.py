@@ -1,5 +1,6 @@
 """
-Django side of a game: loads cards into engine objects, creates runs with a frozen deck (paid with energy), applies
+Django side of a game: loads cards into engine objects, creates runs with a frozen deck (paid with energy; catalog.py
+says which cards), applies
 moves under a row lock and builds the payloads (a card's value is only ever sent after it was played). The daily
 puzzle is free and created by the first request of the day.
 """
@@ -12,52 +13,45 @@ from django.conf import settings
 from django.db import IntegrityError, transaction
 from django.db.models import Count, Max, Q
 from django.utils import timezone
-from rest_framework.exceptions import APIException, NotFound
+from rest_framework.exceptions import NotFound
 
 from billing import services as billing
-from lineup_cards.models import Attribute, Card, CardType, CardValue, Tag
+from billing.models import CoinEntry
+from lineup_cards.models import Attribute, Card, CardValue
 
-from .engine import daily, decks, energy, streak, timeline
+from . import catalog
+from .engine import allocate, daily, decks, energy, streak, timeline
 from .engine.decks import DeckCard
 from .engine.values import Value, sort_key
-from .models import DailyPlay, DailyPuzzle, Energy, FilterUnlock, Move, Run
+from .errors import GameConflict
+from .models import CustomCard, CustomDeck, DailyPlay, DailyPuzzle, DeckInvite, Energy, Move, Run
 from .signals import run_finished
 
-DIFFICULTIES = {"easy": "Kolay", "normal": "Normal", "hard": "Zor"}
 ENERGY_COST = 1  # per Timeline / Streak start; the daily puzzle and accepted challenges are free
 STREAK_HISTORY = 8  # revealed cards sent while playing; a finished run sends all of them (its end timeline)
 
 
-class GameConflict(APIException):
-    status_code = 409
-    default_detail = "Bu işlem şu an yapılamaz."
-    default_code = "game_conflict"
-
-
 # ---------------------------------------------------------------- cards -> engine
-def _value(cv: CardValue) -> Value:
+def _value(cv) -> Value:
+    """`cv`: a CardValue or a CustomCard."""
     return Value(number=cv.number, year=cv.year, month=cv.month, day=cv.day)
 
 
 def candidates(attribute: Attribute) -> list[DeckCard]:
-    """Approved cards that have a value for the attribute."""
-    rows = (CardValue.objects.filter(attribute=attribute, card__status=Card.Status.APPROVED)
-            .select_related("card__card_type").prefetch_related("card__tags"))
-    return [DeckCard(id=str(cv.card_id), value=_value(cv), popularity=cv.card.popularity,
-                     type_key=cv.card.card_type.key, tags=frozenset(t.slug for t in cv.card.tags.all()))
-            for cv in rows]
+    """Daily puzzle: approved cards (in a deck or not) that have a value for the attribute; demo cards stay out."""
+    rows = CardValue.objects.filter(attribute=attribute, card__status=Card.Status.APPROVED).select_related("card")
+    real = [cv for cv in rows if not cv.card.is_demo]
+    pool = real if len(real) >= daily.SIZE else list(rows)  # a development pool may hold only demo cards
+    return [DeckCard(id=str(cv.card_id), value=_value(cv), popularity=cv.card.popularity) for cv in pool]
 
 
-def playable_attribute(key: str | None, needed: int) -> Attribute:
-    """The requested attribute, else a random active one with enough approved cards (else the richest one)."""
-    attributes = Attribute.objects.filter(is_active=True).annotate(
-        cards=Count("card_values", filter=Q(card_values__card__status=Card.Status.APPROVED)))
-    if key:
-        attribute = attributes.filter(key=key).first()
-        if attribute is None:
-            raise GameConflict("Böyle bir nitelik yok.", code="unknown_attribute")
-        return attribute
-    rich = [a for a in attributes if a.cards >= needed]
+def daily_attribute() -> Attribute:
+    """A random active attribute with enough approved real cards (else the richest one, demo cards included)."""
+    approved = Q(card_values__card__status=Card.Status.APPROVED)
+    attributes = list(Attribute.objects.filter(is_active=True).annotate(
+        cards=Count("card_values", filter=approved),
+        real=Count("card_values", filter=approved & Q(card_values__card__is_demo=False))))
+    rich = [a for a in attributes if a.real >= daily.SIZE]
     if rich:
         return secrets.choice(rich)
     best = max(attributes, key=lambda a: a.cards, default=None)
@@ -66,8 +60,16 @@ def playable_attribute(key: str | None, needed: int) -> Attribute:
     return best
 
 
-def _values(attribute: Attribute, ids: list[str]) -> dict[str, Value]:
-    values = {str(cv.card_id): _value(cv) for cv in CardValue.objects.filter(attribute=attribute, card_id__in=ids)}
+def _rows(source, ids) -> dict:
+    """id -> the row that holds the value (CardValue of an attribute, or the own deck's card)."""
+    if isinstance(source, CustomDeck):
+        return {str(c.pk): c for c in CustomCard.objects.filter(deck=source, pk__in=ids).select_related("deck")}
+    return {str(v.card_id): v for v in CardValue.objects.filter(card_id__in=ids, attribute=source)
+            .select_related("attribute")}
+
+
+def _values(source, ids) -> dict[str, Value]:
+    values = {i: _value(row) for i, row in _rows(source, ids).items()}
     if len(values) != len(set(ids)):  # a card was deleted or lost its value after the deck was frozen
         raise GameConflict("Bu kart artık oyunda değil; lütfen yeni tur başlatın.", code="card_missing")
     return values
@@ -79,14 +81,14 @@ def energy_rules() -> energy.EnergyRules:
                               refill=timedelta(minutes=settings.LINEUP_ENERGY_REFILL_MINUTES))
 
 
-PLUS = "plus"  # one-time purchase, no end date
-PLUS_FOREVER = datetime.max.replace(tzinfo=UTC)  # Plus without an end date
+PLUS = "plus"  # monthly subscription
+PLUS_FOREVER = datetime.max.replace(tzinfo=UTC)  # an admin grant without an end date
 
 
 def plus_until(user) -> datetime | None:
     """
-    End of the user's Plus (unlimited energy, every filter, continue without jeton, daily archive); None = no Plus.
-    A store purchase has no end; an admin / dev grant may.
+    End of the user's Plus (no ads, unlimited energy, daily archive, daily jeton gift, own decks); None = no Plus.
+    A subscription ends when it is not renewed; an admin grant may have no end.
     """
     ent = billing.entitlement(user, PLUS)
     return None if ent is None else ent.expires_at or PLUS_FOREVER
@@ -133,164 +135,70 @@ def _spend_energy(user, now: datetime) -> None:
     row.save()
 
 
-# ---------------------------------------------------------------- filters
-FILTER_MIN_CARDS = timeline.deck_size()  # a filtered pool must hold a full Timeline game (Streak uses the same bar)
-
-
-def _tag_children() -> dict[str, list[str]]:
-    children: dict[str, list[str]] = {}
-    for child, parent in Tag.objects.filter(parent__isnull=False).values_list("slug", "parent__slug"):
-        children.setdefault(parent, []).append(child)
-    return children
-
-
-def tag_slugs(slug: str, children: dict[str, list[str]] | None = None) -> frozenset[str]:
-    """The tag and every sub-tag below it (Futbol > Galatasaray: Futbol matches both)."""
-    children = _tag_children() if children is None else children
-    found, todo = set(), [slug]
-    while todo:
-        current = todo.pop()
-        if current not in found:
-            found.add(current)
-            todo.extend(children.get(current, []))
-    return frozenset(found)
-
-
-def filter_params(mode: str, difficulty: str, is_date: bool, type_key: str = "",
-                  tags: frozenset[str] = frozenset()) -> decks.DeckParams:
-    """Which cards a filtered run may use: Timeline adds its difficulty's popularity floor, Streak takes them all."""
-    filters = {"type_keys": frozenset([type_key]) if type_key else frozenset(), "tags": tags}
-    if mode == Run.Mode.TIMELINE:
-        return decks.params_for(difficulty, timeline.deck_size(), is_date, **filters)
-    return decks.DeckParams(size=streak.DECK_SIZE, **filters)
-
-
-def filter_unlocked(user, tag: Tag) -> bool:
-    return plus_until(user) is not None or FilterUnlock.objects.filter(user=user, tag=tag).exists()
-
-
-def _checked_filters(user, attribute_key: str | None, type_key: str, tag_slug: str) -> frozenset[str]:
-    """Validates a filtered start; returns the tag slugs to match (empty = no tag filter)."""
-    if not (type_key or tag_slug):
-        return frozenset()
-    if not attribute_key:
-        raise GameConflict("Filtreli oyun için bir konu seç.", code="filter_needs_attribute")
-    if type_key and not CardType.objects.filter(key=type_key).exists():
-        raise GameConflict("Böyle bir kart türü yok.", code="unknown_type")
-    if not tag_slug:
-        return frozenset()
-    tag = Tag.objects.filter(slug=tag_slug).first()
-    if tag is None:
-        raise GameConflict("Böyle bir etiket yok.", code="unknown_tag")
-    if not filter_unlocked(user, tag):
-        raise GameConflict("Bu filtre kilitli; jetonla açabilirsin.", code="filter_locked")
-    return tag_slugs(tag_slug)
-
-
-def _pool(mode: str, difficulty: str, attribute: Attribute, type_key: str,
-          tags: frozenset[str]) -> tuple[list[DeckCard], bool]:
-    """(candidates for the deck generator, is_date); a filtered pool must reach FILTER_MIN_CARDS."""
-    is_date = attribute.value_type == Attribute.ValueType.DATE
-    pool = candidates(attribute)
-    if type_key or tags:
-        pool = decks.eligible(pool, filter_params(mode, difficulty, is_date, type_key, tags))
-        if len(pool) < FILTER_MIN_CARDS:
-            raise GameConflict("Bu filtrede oynamak için yeterli kart yok.", code="not_enough_cards")
-    return pool, is_date
-
-
-def filters_payload(user, mode: str, difficulty: str = "normal") -> dict:
-    """
-    What a run can be narrowed to, only choices with enough cards: topics (attribute, plus card type when the
-    attribute spans several types; free) and under them tags (locked unless bought with jeton or Plus). Tags matching
-    the whole topic are left out (they would not narrow it). `best` = the user's record with that tag.
-    """
-    from .rewards import SPEND_FILTER
-
-    if mode not in Run.Mode.values or (mode == Run.Mode.TIMELINE and difficulty not in DIFFICULTIES):
-        raise GameConflict("Geçersiz mod veya zorluk.", code="unknown_mode")
-    names = dict(Tag.objects.values_list("slug", "name"))
-    children = _tag_children()
-    type_names = dict(CardType.objects.values_list("key", "name"))
-    plus = plus_until(user) is not None
-    unlocked = set(FilterUnlock.objects.filter(user=user).values_list("tag__slug", flat=True))
-    best_rows = (Run.objects.filter(user=user, mode=mode, is_challenge=False).exclude(filter_tag="")
-                 .values_list("attribute__key", "filter_type", "filter_tag").annotate(best=Max("score")))
-    bests = {(a, t, g): b for a, t, g, b in best_rows}
-    topics = []
-    for attribute in Attribute.objects.filter(is_active=True).order_by("name"):
-        is_date = attribute.value_type == Attribute.ValueType.DATE
-        pool = candidates(attribute)
-        types = sorted({c.type_key for c in pool})
-        for type_key in ([""] + types if len(types) > 1 else [""]):
-            base = decks.eligible(pool, filter_params(mode, difficulty, is_date, type_key))
-            if len(base) < FILTER_MIN_CARDS:
-                continue
-            tag_rows = []
-            for slug in sorted({slug for c in base for slug in c.tags}):
-                matching = sum(1 for c in base if c.tags & tag_slugs(slug, children))
-                if FILTER_MIN_CARDS <= matching < len(base):
-                    tag_rows.append({"slug": slug, "name": names.get(slug, slug), "cards": matching,
-                                     "unlocked": plus or slug in unlocked,
-                                     "best": bests.get((attribute.key, type_key, slug))})
-            label_types = [type_names.get(t, t) for t in ([type_key] if type_key else types)]
-            topics.append({"attribute": attribute.key, "attribute_name": attribute.name, "type": type_key or None,
-                           "label": f"{' / '.join(label_types)} · {attribute.name}", "cards": len(base),
-                           "tags": sorted(tag_rows, key=lambda r: r["name"])})
-    return {"mode": mode, "difficulty": difficulty if mode == Run.Mode.TIMELINE else None,
-            "min_cards": FILTER_MIN_CARDS, "tag_price": billing.coin_rate(SPEND_FILTER), "topics": topics}
-
-
 # ---------------------------------------------------------------- runs
-def _new_timeline(user, difficulty: str, attribute_key: str | None, type_key: str = "",
-                  tags: frozenset[str] = frozenset()) -> Run:
-    size = timeline.deck_size()
-    attribute = playable_attribute(attribute_key, size)
-    pool, is_date = _pool(Run.Mode.TIMELINE, difficulty, attribute, type_key, tags)
-    seed = secrets.token_hex(8)
-    deck = decks.generate(seed, pool, decks.params_for(difficulty, size, is_date))
-    if len(deck) < 2:
-        raise GameConflict("Bu zorlukta oynamak için yeterli kart yok.", code="not_enough_cards")
-    run = Run(user=user, mode=Run.Mode.TIMELINE, difficulty=difficulty, attribute=attribute, seed=seed, deck=deck)
-    run.set_timeline_state(timeline.start(deck))
-    return run
+def _new_run(user, mode: str, category: str, deck: str, attribute: str) -> Run:
+    """Cards from the catalog scope, split evenly over its decks (Timeline) or all of them shuffled (Streak)."""
+    scope = catalog.resolve(user, category, deck, attribute)
+    run = Run(user=user, mode=mode, attribute=scope.attribute, scope_category=scope.category, scope_deck=scope.deck,
+              seed=secrets.token_hex(8))
+    if mode == Run.Mode.TIMELINE:
+        ids = allocate.allocate(run.seed, scope.root, timeline.deck_size())
+    else:
+        ids = allocate.shuffle(run.seed, scope.root, streak.DECK_SIZE)
+    return _dealt(run, ids)
 
 
-def _new_streak(user, attribute_key: str | None, type_key: str = "", tags: frozenset[str] = frozenset()) -> Run:
-    attribute = playable_attribute(attribute_key, timeline.deck_size())
-    pool, is_date = _pool(Run.Mode.STREAK, "", attribute, type_key, tags)
-    seed = secrets.token_hex(8)
-    deck = decks.streak_deck(seed, pool, streak.DECK_SIZE, is_date=is_date)
-    if len(deck) < 2:
+def _new_custom_run(user, mode: str, deck_id) -> Run:
+    """Every card of an own deck; a long Timeline is played in sections."""
+    from . import custom_decks
+
+    deck = custom_decks.playable(user, deck_id)
+    run = Run(user=user, mode=mode, custom_deck=deck, seed=secrets.token_hex(8))
+    root = allocate.Node("custom", cards=tuple(allocate.PoolCard(str(pk)) for pk in
+                                               deck.cards.values_list("pk", flat=True)))
+    ids = allocate.shuffle(run.seed, root, custom_decks.MAX_CARDS)
+    return _dealt(run, ids, timeline.split_sections(len(ids)))
+
+
+def _dealt(run: Run, ids: list[str], sections: tuple[int, ...] | None = None) -> Run:
+    if len(ids) < 2:
         raise GameConflict("Oynamak için yeterli kart yok.", code="not_enough_cards")
-    run = Run(user=user, mode=Run.Mode.STREAK, difficulty="", attribute=attribute, seed=seed, deck=deck, target=0)
-    run.set_streak_state(streak.start(deck))
+    run.deck = ids
+    if run.mode == Run.Mode.STREAK:
+        run.set_streak_state(streak.start(ids))
+        run.target = 0
+    else:
+        run.set_timeline_state(timeline.start(ids, sections))
     return run
 
 
 @transaction.atomic
-def start_run(user, mode: str, difficulty: str = "normal", attribute_key: str | None = None, type_key: str = "",
-              tag: str = "") -> Run:
+def start_run(user, mode: str, category: str = "", deck: str = "", attribute: str = "", custom_deck=None) -> Run:
     """
-    New run for one energy point; a run of the same mode still being played is abandoned. Optional filters: card
-    type (free) and tag (bought with jeton, or Plus); both need an attribute (the filter list gives all three).
+    New run for one energy point; a run of the same mode still being played is abandoned. Scope: an own deck (Plus),
+    a catalog deck or category the user owns decks of (with an optional attribute), else mixed (random).
     """
-    tags = _checked_filters(user, attribute_key, type_key, tag)
-    if mode == Run.Mode.TIMELINE:
-        if difficulty not in DIFFICULTIES:
-            raise GameConflict("Geçersiz zorluk.", code="unknown_difficulty")
-        run = _new_timeline(user, difficulty, attribute_key, type_key, tags)
-    elif mode == Run.Mode.STREAK:
-        run = _new_streak(user, attribute_key, type_key, tags)
-    else:
+    if mode not in Run.Mode.values:
         raise GameConflict("Geçersiz mod.", code="unknown_mode")
-    run.filter_type, run.filter_tag = type_key, tag
+    run = _new_custom_run(user, mode, custom_deck) if custom_deck else _new_run(user, mode, category, deck, attribute)
     now = timezone.now()
     _spend_energy(user, now)
     Run.objects.filter(user=user, mode=mode, status=Run.Status.PLAYING, is_challenge=False).update(
         status=Run.Status.ABANDONED, finished_at=now)
     run.dealt_at = now
     run.save()
+    return run
+
+
+RUN_RELATED = ("attribute", "scope_category", "scope_deck", "custom_deck")
+
+
+def locked_run(user, run_id) -> Run:
+    """The user's run, row locked (inside a transaction)."""
+    run = (Run.objects.select_for_update(of=("self",)).select_related(*RUN_RELATED)
+           .filter(user=user, pk=run_id).first())
+    if run is None:
+        raise NotFound("Tur bulunamadı.", code="run_not_found")
     return run
 
 
@@ -304,9 +212,7 @@ def _elapsed_ms(dealt_at, now) -> int:
 @transaction.atomic
 def play_move(user, run_id, slot: int | None = None, guess: str | None = None):
     """Timeline takes `slot`, Streak takes `guess`. Returns (run, engine result)."""
-    run = Run.objects.select_for_update().select_related("attribute").filter(user=user, pk=run_id).first()
-    if run is None:
-        raise NotFound("Tur bulunamadı.", code="run_not_found")
+    run = locked_run(user, run_id)
     if run.status != Run.Status.PLAYING:
         raise GameConflict("Bu tur bitti.", code="run_over")
     now = timezone.now()
@@ -316,7 +222,7 @@ def play_move(user, run_id, slot: int | None = None, guess: str | None = None):
         if guess not in streak.GUESSES:
             raise GameConflict("Geçersiz tahmin.", code="invalid_guess")
         state = run.streak_state()
-        result = streak.guess(state, guess, _values(run.attribute, [state.open, state.current]))
+        result = streak.guess(state, guess, _values(run.source, [state.open, state.current]))
         move.guess = guess
         run.set_streak_state(result.state)
     else:
@@ -324,31 +230,67 @@ def play_move(user, run_id, slot: int | None = None, guess: str | None = None):
             raise GameConflict("Geçersiz yer.", code="invalid_slot")
         state = run.timeline_state()
         try:
-            result = timeline.place(state, slot, _values(run.attribute, [*state.line, state.current]))
+            result = timeline.place(state, slot, _values(run.source, [*state.line, state.current]))
         except ValueError:
             raise GameConflict("Geçersiz yer.", code="invalid_slot") from None
         move.slot = slot
         run.set_timeline_state(result.state)
-    move.card_id, move.correct = result.card_id, result.correct
+    if run.custom_deck_id:
+        move.custom_card_id = result.card_id
+    else:
+        move.card_id = result.card_id
+    move.correct = result.correct
     move.save()
     playing = run.status == Run.Status.PLAYING
     run.dealt_at = now if playing else None
     run.finished_at = None if playing else now
     run.save()
-    if not playing:
+    if not playing and not can_continue(run):
         run_finished.send(sender=Run, run=run)
     return run, result
 
 
+def can_continue(run: Run) -> bool:
+    if run.given_up:
+        return False
+    if run.mode == Run.Mode.STREAK:
+        return streak.can_continue(run.streak_state())
+    return timeline.can_continue(run.timeline_state())
+
+
+def can_swap(run: Run) -> bool:
+    if run.mode == Run.Mode.STREAK:
+        return streak.can_swap(run.streak_state())
+    return timeline.can_swap(run.timeline_state())
+
+
+def swap_card(run: Run) -> None:
+    """Swap joker (caller checked it and holds the row lock)."""
+    if run.mode == Run.Mode.STREAK:
+        run.set_streak_state(streak.swap(run.streak_state()))
+    else:
+        run.set_timeline_state(timeline.swap(run.timeline_state()))
+    run.joker_at = None  # a hint bought for the old card
+    run.dealt_at = timezone.now()
+    run.save()
+
+
+@transaction.atomic
+def give_up(user, run_id) -> Run:
+    """"Turu bitir" after a mistake: no more continues, the result counts now."""
+    run = locked_run(user, run_id)
+    if can_continue(run):
+        run.given_up = True
+        run.save(update_fields=["given_up", "updated_at"])
+        run_finished.send(sender=Run, run=run)
+    return run
+
+
 def new_challenge_run(user, source: Run) -> Run:
     """A free run on another run's frozen deck (challenge accepted): same mode, attribute, deck and rules."""
-    run = Run(user=user, mode=source.mode, difficulty=source.difficulty, attribute=source.attribute,
-              seed=source.seed, deck=list(source.deck), target=source.target, is_challenge=True,
-              filter_type=source.filter_type, filter_tag=source.filter_tag)
-    if source.mode == Run.Mode.STREAK:
-        run.set_streak_state(streak.start(run.deck))
-    else:
-        run.set_timeline_state(timeline.start(run.deck, target=source.target))
+    run = Run(user=user, mode=source.mode, attribute=source.attribute, seed=source.seed, is_challenge=True,
+              scope_category=source.scope_category, scope_deck=source.scope_deck)
+    _dealt(run, list(source.deck), tuple(source.sections or [source.target]))
     run.dealt_at = timezone.now()
     run.save()
     return run
@@ -359,108 +301,141 @@ def resume_run(run: Run) -> None:
     if run.mode == Run.Mode.STREAK:
         run.set_streak_state(streak.resume(run.streak_state()))
     else:
-        run.set_timeline_state(timeline.resume(run.timeline_state()))
-    run.dealt_at, run.finished_at = timezone.now(), None
+        state = run.timeline_state()
+        run.set_timeline_state(timeline.resume(state, _values(run.source, [*state.line, state.missed])))
+    playing = run.status == Run.Status.PLAYING
+    run.dealt_at, run.finished_at = (timezone.now(), None) if playing else (None, timezone.now())
     run.save()
-
-
-@transaction.atomic
-def continue_run(user, run_id) -> Run:
-    """Plus: continue a lost run free (everyone else: rewarded ad or jeton)."""
-    run = Run.objects.select_for_update().select_related("attribute").filter(user=user, pk=run_id).first()
-    if run is None:
-        raise NotFound("Tur bulunamadı.", code="run_not_found")
-    if plus_until(user) is None:
-        raise GameConflict("Ücretsiz devam Plus'a özel.", code="plus_required")
-    state = run.streak_state() if run.mode == Run.Mode.STREAK else run.timeline_state()
-    engine = streak if run.mode == Run.Mode.STREAK else timeline
-    if not engine.can_continue(state):
-        raise GameConflict("Bu tur devam ettirilemez.", code="cannot_continue")
-    resume_run(run)
-    return run
+    if not playing:  # the missed card was the last one
+        run_finished.send(sender=Run, run=run)
 
 
 # ---------------------------------------------------------------- payloads
-def _cards(ids, attribute) -> dict[str, tuple[Card, CardValue | None]]:
+def _cards(ids, source) -> dict:
+    """id -> (card, value row); for an own deck both are the CustomCard."""
+    rows = _rows(source, ids)
+    if isinstance(source, CustomDeck):
+        return {i: (rows[i], rows[i]) for i in ids if i in rows}
     cards = Card.objects.filter(pk__in=ids).select_related("card_type").prefetch_related("card_type__fields")
     found = {str(c.pk): c for c in cards}
-    vals = {str(v.card_id): v for v in CardValue.objects.filter(card_id__in=ids, attribute=attribute)
-            .select_related("attribute")}
-    return {i: (found[i], vals.get(i)) for i in ids if i in found}
+    return {i: (found[i], rows.get(i)) for i in ids if i in found}
 
 
-def card_payload(card: Card, value: CardValue | None = None) -> dict:
+def card_payload(card, value=None) -> dict:
     """Public card. `value` only for cards already revealed (on the line, open, or just played)."""
-    labels = {f.key: f.label for f in card.card_type.fields.all()}
-    data = {
-        "id": str(card.pk), "title": card.title, "subtitle": card.subtitle, "emoji": card.card_type.emoji,
-        "type": card.card_type.name,
-        "details": [f"{labels[k]}: {v}" for k, v in (card.extra or {}).items() if k in labels],
-    }
+    if isinstance(card, CustomCard):
+        data = {"id": str(card.pk), "title": card.title, "subtitle": card.subtitle, "emoji": "", "type": "",
+                "details": []}
+    else:
+        labels = {f.key: f.label for f in card.card_type.fields.all()}
+        data = {
+            "id": str(card.pk), "title": card.title, "subtitle": card.subtitle, "emoji": card.card_type.emoji,
+            "type": card.card_type.name,
+            "details": [f"{labels[k]}: {v}" for k, v in (card.extra or {}).items() if k in labels],
+        }
     if value is not None:
         data["value"] = value.display()
         data["sort"] = sort_key(_value(value))  # display order for the value axes, never used to judge
     return data
 
 
+def _record_runs(user_id, mode: str):
+    """Runs that count for records: not challenges, not own decks."""
+    return Run.objects.filter(user_id=user_id, mode=mode, is_challenge=False, custom_deck__isnull=True, filter_tag="")
+
+
+def _mixed(runs):
+    return runs.filter(scope_category__isnull=True, scope_deck__isnull=True)
+
+
 def best_streak(user_id) -> int:
-    """
-    Records count normal runs only: challenge runs are free, tag-filtered runs keep their own record (filters list).
-    Joker / continue runs count (by request).
-    """
-    runs = Run.objects.filter(user_id=user_id, mode=Run.Mode.STREAK, is_challenge=False, filter_tag="")
+    """Record of mixed runs; a category / deck keeps its own (catalog). Joker / continue runs count (by request)."""
+    return _mixed(_record_runs(user_id, Run.Mode.STREAK)).aggregate(best=Max("score"))["best"] or 0
+
+
+def best_of(run: Run) -> int:
+    """The user's record on the same scope as the run."""
+    if run.custom_deck_id:
+        runs = Run.objects.filter(user_id=run.user_id, mode=run.mode, custom_deck_id=run.custom_deck_id)
+    else:
+        runs = _record_runs(run.user_id, run.mode).filter(scope_category_id=run.scope_category_id,
+                                                          scope_deck_id=run.scope_deck_id)
     return runs.aggregate(best=Max("score"))["best"] or 0
 
 
 MAX_CONTINUES = {Run.Mode.TIMELINE: timeline.MAX_CONTINUES, Run.Mode.STREAK: streak.MAX_CONTINUES}
+MAX_JOKERS = {Run.Mode.TIMELINE: timeline.MAX_JOKERS, Run.Mode.STREAK: streak.MAX_JOKERS}
+MAX_SWAPS = {Run.Mode.TIMELINE: timeline.MAX_SWAPS, Run.Mode.STREAK: streak.MAX_SWAPS}
+
+
+def _attribute_payload(run: Run) -> dict:
+    a = run.source
+    return {"key": "" if run.custom_deck else a.key, "name": run.attribute_name, "unit": a.unit,
+            "lower_label": a.lower_label, "higher_label": a.higher_label}
+
+
+def scope_payload(run: Run) -> dict | None:
+    """What the run was narrowed to ("Yeni tur" plays it again); None = mixed."""
+    if run.custom_deck:
+        return {"custom_deck": str(run.custom_deck_id), "name": run.custom_deck.name}
+    if run.scope_deck:
+        return {"deck": run.scope_deck.slug, "attribute": run.attribute.key, "name": run.scope_deck.name}
+    if run.scope_category:
+        return {"category": run.scope_category.slug, "attribute": run.attribute.key, "name": run.scope_category.name}
+    return None
+
+
+def _played(run: Run) -> list[tuple[str, bool]]:
+    """(card id, correct) of every move, in order."""
+    return [(str(c or k), ok) for c, k, ok in
+            run.moves.order_by("number").values_list("card_id", "custom_card_id", "correct") if c or k]
 
 
 def run_payload(run: Run) -> dict:
-    a = run.attribute
+    source = run.source
+    over = run.status != Run.Status.PLAYING
+    played = _played(run) if over or run.mode == Run.Mode.STREAK else []
     data = {
-        "id": str(run.pk), "mode": run.mode, "difficulty": run.difficulty, "status": run.status,
+        "id": str(run.pk), "mode": run.mode, "status": run.status,
         "score": run.score, "continues_used": run.continues_used, "max_continues": MAX_CONTINUES[run.mode],
-        "lives": int(run.status == Run.Status.PLAYING),  # only for builds before 2026-12-03 (drop before release)
-        "is_challenge": run.is_challenge, "jokers_used": run.jokers_used, "hint": joker_hint(run),
-        "filter": _filter_payload(run),
-        "attribute": {"key": a.key, "name": a.name, "unit": a.unit,
-                      "lower_label": a.lower_label, "higher_label": a.higher_label},
+        "can_continue": can_continue(run),
+        "is_challenge": run.is_challenge, "own_deck": run.custom_deck_id is not None,
+        "jokers_used": run.jokers_used, "jokers_left": max(0, MAX_JOKERS[run.mode] - run.jokers_used),
+        "swaps_used": run.swaps_used, "swaps_left": max(0, MAX_SWAPS[run.mode] - run.swaps_used),
+        "can_swap": can_swap(run), "hint": joker_hint(run),
+        "scope": scope_payload(run), "attribute": _attribute_payload(run),
+        "missed": [c for c, ok in played if not ok] if over else [],
+        "best": best_of(run),
         "created_at": run.created_at.isoformat(),
     }
     if run.mode == Run.Mode.STREAK:
         state = run.streak_state()
         current = state.current
-        keep = STREAK_HISTORY if run.status == Run.Status.PLAYING else state.next_index
-        history = list(reversed(run.deck[max(0, state.next_index - 1 - keep):state.next_index - 1]))
-        cards = _cards([state.open, *history, *([current] if current else [])], a)
+        # every revealed card before the open one, newest first (a few while playing)
+        history = [run.deck[0], *(c for c, _ in played)][:-1][::-1]
+        if not over:
+            history = history[:STREAK_HISTORY]
+        cards = _cards([state.open, *history, *([current] if current else [])], source)
         data.update({
             "open": card_payload(*cards[state.open]) if state.open in cards else None,
             "current": card_payload(cards[current][0]) if current and current in cards else None,
             "history": [card_payload(*cards[c]) for c in history if c in cards],
-            "can_continue": streak.can_continue(state),
-            # cards guessed wrong (a continued run has several); shown on the end timeline
-            "missed": [] if run.status == Run.Status.PLAYING else
-            [str(c) for c in run.moves.filter(correct=False, card__isnull=False).values_list("card_id", flat=True)],
-            "best": best_streak(run.user_id),
         })
     else:
         state = run.timeline_state()
         current = state.current
-        cards = _cards([*run.line, *([current] if current else [])], a)
+        # an own deck's whole run on its summary page (its line only holds the last section)
+        all_ids = list(run.deck[:run.next_index]) if over and run.custom_deck_id else []
+        cards = _cards([*run.line, *all_ids, *([current] if current else []), *([state.missed] if state.missed else [])],
+                       source)
         data.update({
-            "can_continue": timeline.can_continue(state),
-            "target": run.target,
+            "target": state.target, "goal": state.goal, "section": state.section, "sections": list(state.sections),
             "line": [card_payload(*cards[c]) for c in run.line if c in cards],
             "current": card_payload(cards[current][0]) if current and current in cards else None,
+            "missed_card": card_payload(*cards[state.missed]) if state.missed and state.missed in cards else None,
+            "cards": [card_payload(*cards[c]) for c in all_ids if c in cards],
         })
     return data
-
-
-def _filter_payload(run: Run) -> dict | None:
-    if not (run.filter_type or run.filter_tag):
-        return None
-    tag = Tag.objects.filter(slug=run.filter_tag).values_list("name", flat=True).first() if run.filter_tag else None
-    return {"type": run.filter_type or None, "tag": run.filter_tag or None, "tag_name": tag}
 
 
 def joker_hint(run: Run) -> dict | None:
@@ -469,13 +444,13 @@ def joker_hint(run: Run) -> dict | None:
         return None
     if run.mode == Run.Mode.STREAK:
         state = run.streak_state()
-        return {"answer": streak.hint(state, _values(run.attribute, [state.open, state.current]))}
+        return {"answer": streak.hint(state, _values(run.source, [state.open, state.current]))}
     state = run.timeline_state()
-    return {"slots": list(timeline.hint(state, _values(run.attribute, [*state.line, state.current])))}
+    return {"slots": list(timeline.hint(state, _values(run.source, [*state.line, state.current])))}
 
 
 def move_payload(run: Run, result, slot: int | None = None, guess: str | None = None) -> dict:
-    card, value = _cards([result.card_id], run.attribute)[result.card_id]
+    card, value = _cards([result.card_id], run.source)[result.card_id]
     if run.mode == Run.Mode.STREAK:
         outcome = {"correct": result.correct, "guess": guess, "relation": result.relation}
     else:
@@ -512,7 +487,7 @@ def daily_puzzle(day: date | None = None) -> DailyPuzzle:
     puzzle = DailyPuzzle.objects.select_related("attribute").filter(date=day).first()
     if puzzle:
         return puzzle
-    attribute = playable_attribute(None, daily.SIZE)
+    attribute = daily_attribute()
     seed = secrets.token_hex(8)
     deck = decks.daily_deck(seed, candidates(attribute), daily.SIZE,
                             is_date=attribute.value_type == Attribute.ValueType.DATE)
@@ -595,13 +570,15 @@ def submit_daily(user, number: int, order: list[str]):
 
 
 def _daily_coins(user, puzzle: DailyPuzzle, play: DailyPlay) -> int:
-    """Jeton for solving today's puzzle (not archive plays); the puzzle itself has no paid help."""
-    from .rewards import EARN_DAILY
+    """Jeton for solving today's puzzle (not archive plays), more with Plus; the puzzle itself has no paid help."""
+    from .rewards import EARN_DAILY, EARN_PLUS_DAILY_SOLVED
 
     if play.status != DailyPlay.Status.WON or play.late:
         return 0
-    entry = billing.earn(user, EARN_DAILY, ref=str(puzzle.number), idem_key=f"{EARN_DAILY}:{user.pk}:{puzzle.number}")
-    return entry.amount if entry else 0
+    keys = [EARN_DAILY, EARN_PLUS_DAILY_SOLVED] if plus_until(user) is not None else [EARN_DAILY]
+    entries = [billing.earn(user, key, ref=str(puzzle.number), idem_key=f"{key}:{user.pk}:{puzzle.number}")
+               for key in keys]
+    return sum(e.amount for e in entries if e)
 
 
 def share_text(puzzle: DailyPuzzle, play: DailyPlay) -> str:
@@ -672,10 +649,11 @@ def daily_streaks(user, puzzle: DailyPuzzle, play: DailyPlay | None) -> tuple[in
 def profile_payload(user) -> dict:
     """Stats per mode. Played = finished runs (abandoned ones and the run being played do not count)."""
     done = [Run.Status.WON, Run.Status.LOST, Run.Status.FINISHED]
-    runs = Run.objects.filter(user=user, status__in=done, is_challenge=False).aggregate(
+    runs = Run.objects.filter(user=user, status__in=done, is_challenge=False, custom_deck__isnull=True).aggregate(
         timeline_played=Count("id", filter=Q(mode=Run.Mode.TIMELINE)),
         timeline_wins=Count("id", filter=Q(mode=Run.Mode.TIMELINE, status=Run.Status.WON)),
-        timeline_best=Max("score", filter=Q(mode=Run.Mode.TIMELINE, filter_tag="")),
+        timeline_best=Max("score", filter=Q(mode=Run.Mode.TIMELINE, filter_tag="", scope_category__isnull=True,
+                                              scope_deck__isnull=True)),
         streak_played=Count("id", filter=Q(mode=Run.Mode.STREAK)),
     )
     plays = DailyPlay.objects.filter(user=user).exclude(status=DailyPlay.Status.PLAYING)
@@ -704,21 +682,51 @@ def welcome_coins(user) -> None:
     billing.earn(user, EARN_WELCOME, idem_key=f"{EARN_WELCOME}:{user.pk}")
 
 
+# ---------------------------------------------------------------- Plus daily gift
+def _gift_key(user) -> str:
+    from .rewards import EARN_PLUS_DAILY
+
+    return f"{EARN_PLUS_DAILY}:{user.pk}:{daily_date().isoformat()}"
+
+
+def gift_payload(user) -> dict | None:
+    """Plus: today's jeton gift (a new one with the new daily puzzle); None without Plus or when it is set to 0."""
+    from .rewards import EARN_PLUS_DAILY
+
+    amount = billing.coin_rate(EARN_PLUS_DAILY)
+    if plus_until(user) is None or not amount:
+        return None
+    return {"amount": amount, "available": not CoinEntry.objects.filter(idem_key=_gift_key(user)).exists()}
+
+
+def claim_gift(user) -> dict:
+    from .rewards import EARN_PLUS_DAILY
+
+    gift = gift_payload(user)
+    if gift is None:
+        raise GameConflict("Günlük hediye Plus'a özel.", code="plus_required")
+    if not gift["available"]:
+        raise GameConflict("Bugünkü hediyeni aldın.", code="gift_claimed")
+    entry = billing.earn(user, EARN_PLUS_DAILY, idem_key=_gift_key(user))
+    return {"amount": entry.amount, "balance": entry.balance_after}
+
+
 def home_payload(user) -> dict:
     welcome_coins(user)
     runs = Run.objects.filter(user=user, is_challenge=False)
     playing = {mode: None for mode in Run.Mode.values}
     for run in runs.filter(status=Run.Status.PLAYING).order_by("created_at"):
         playing[run.mode] = {"id": str(run.pk), "score": run.score}
-    stats = runs.aggregate(best_streak=Max("score", filter=Q(mode=Run.Mode.STREAK, filter_tag="")),
-                           timeline_wins=Count("id", filter=Q(mode=Run.Mode.TIMELINE, status=Run.Status.WON)))
+    wins = runs.filter(mode=Run.Mode.TIMELINE, status=Run.Status.WON, custom_deck__isnull=True).count()
     return {
         "energy": energy_payload(user),
         "playing": playing,
-        "best_streak": stats["best_streak"] or 0,
-        "timeline_wins": stats["timeline_wins"],
+        "best_streak": best_streak(user.pk),
+        "timeline_wins": wins,
         "daily": daily_home(user),
         "plus": plus_payload(user),
+        "gift": gift_payload(user),
+        "deck_invites": DeckInvite.objects.filter(user=user, status=DeckInvite.Status.PENDING).count(),
         "coins": billing.coin_balance(user),
         "ads_left_today": billing.ads_left_today(user),
     }

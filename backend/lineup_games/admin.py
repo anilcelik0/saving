@@ -1,24 +1,25 @@
 from django.contrib import admin
 from django.db.models import Count
 
-from .models import DailyPlay, DailyPuzzle, Energy, Move, Run
+from .models import CustomCard, CustomDeck, DailyPlay, DailyPuzzle, DeckInvite, DeckUnlock, Energy, Move, Run
 
 
 class MoveInline(admin.TabularInline):
     model = Move
     extra = 0
     can_delete = False
-    fields = ["number", "card", "slot", "guess", "correct", "elapsed_ms", "created_at"]
+    fields = ["number", "card", "custom_card", "slot", "guess", "correct", "elapsed_ms", "created_at"]
     readonly_fields = fields
 
 
 @admin.register(Run)
 class RunAdmin(admin.ModelAdmin):
-    list_display = ["created_at", "user", "mode", "difficulty", "attribute", "status", "score", "continues_used"]
-    list_filter = ["mode", "status", "difficulty", "attribute"]
+    list_display = ["created_at", "user", "mode", "attribute", "scope_category", "scope_deck", "custom_deck", "status",
+                    "score", "continues_used"]
+    list_filter = ["mode", "status", "attribute"]
     search_fields = ["user__username", "seed"]
-    list_select_related = ["user", "attribute"]
-    readonly_fields = ["user", "mode", "difficulty", "attribute", "seed", "deck", "line", "next_index",
+    list_select_related = ["user", "attribute", "scope_category", "scope_deck", "custom_deck__owner"]
+    readonly_fields = ["user", "mode", "attribute", "scope_category", "scope_deck", "custom_deck", "sections", "seed", "deck", "line", "next_index",
                        "target", "score", "continues_used", "status", "dealt_at", "finished_at", "created_at"]
     inlines = [MoveInline]
 
@@ -62,6 +63,60 @@ class DailyPuzzleAdmin(admin.ModelAdmin):
     @admin.display(description="oyun", ordering="play_count")
     def plays(self, obj):
         return obj.play_count
+
+    def has_add_permission(self, request):
+        return False
+
+
+@admin.register(DeckUnlock)
+class DeckUnlockAdmin(admin.ModelAdmin):
+    list_display = ["created_at", "user", "deck"]
+    list_filter = ["deck"]
+    search_fields = ["user__username"]
+    raw_id_fields = ["user"]
+    list_select_related = ["user", "deck"]
+
+
+class CustomCardInline(admin.TabularInline):
+    model = CustomCard
+    extra = 0
+    can_delete = False
+    fields = ["title", "subtitle", "number", "year", "month", "day"]
+    readonly_fields = fields
+
+    def has_add_permission(self, request, obj=None):
+        return False
+
+
+class DeckInviteInline(admin.TabularInline):
+    model = DeckInvite
+    extra = 0
+    can_delete = False
+    fields = ["user", "status", "created_at"]
+    readonly_fields = fields
+
+    def has_add_permission(self, request, obj=None):
+        return False
+
+
+@admin.register(CustomDeck)
+class CustomDeckAdmin(admin.ModelAdmin):
+    """User content: read-only here; a reported deck is closed with "gizli"."""
+
+    list_display = ["name", "owner", "attribute_name", "card_total", "is_hidden", "created_at"]
+    list_editable = ["is_hidden"]
+    list_filter = ["is_hidden"]
+    search_fields = ["name", "owner__username"]
+    readonly_fields = ["owner", "name", "attribute_name", "value_type", "unit", "lower_label", "higher_label"]
+    list_select_related = ["owner"]
+    inlines = [CustomCardInline, DeckInviteInline]
+
+    def get_queryset(self, request):
+        return super().get_queryset(request).annotate(cards_n=Count("cards"))
+
+    @admin.display(description="kart", ordering="cards_n")
+    def card_total(self, obj):
+        return obj.cards_n
 
     def has_add_permission(self, request):
         return False

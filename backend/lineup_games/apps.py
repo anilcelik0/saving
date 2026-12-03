@@ -10,3 +10,10 @@ class LineupGamesConfig(AppConfig):
 
         # rewarded ads (shared billing app): +1 energy, a continue (max 3 per run)
         register()
+
+        from support.registry import register_related_provider
+
+        from .custom_decks import deck_snapshot
+
+        # reporting an own deck someone shared
+        register_related_provider("lineup.custom_deck", deck_snapshot)
