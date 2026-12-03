@@ -218,7 +218,9 @@ def spend(user, key: str, ref: str = "") -> tuple[CoinEntry, dict | None]:
         use.check(user, ref)
     except registry.Refused as e:
         raise BillingConflict(e.message, code=e.code) from None
-    price = coin_rate(key)
+    price = use.price_for(user, ref) if use.price_for else None
+    if price is None:
+        price = coin_rate(key)
     if wallet.balance < price:
         raise BillingConflict("Yeterli jetonun yok.", code="not_enough_coins")
     wallet.balance -= price

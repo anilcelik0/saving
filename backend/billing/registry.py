@@ -42,6 +42,7 @@ class CoinUse:
     label: str
     check: Callable | None = None
     apply: Callable | None = None
+    price_for: Callable | None = None
 
     @property
     def is_spend(self) -> bool:
@@ -58,10 +59,14 @@ def _app_key(key: str) -> None:
         raise ValueError('Keys are "<app slug>.<name>".')
 
 
-def register_spend(key: str, price: int, label: str, check: Callable, apply: Callable) -> None:
-    """check(user, ref) raises Refused; apply(user, ref) -> dict | None (returned to the client as "result")."""
+def register_spend(key: str, price: int, label: str, check: Callable, apply: Callable,
+                   price_for: Callable | None = None) -> None:
+    """
+    check(user, ref) raises Refused; apply(user, ref) -> dict | None (returned to the client as "result").
+    price_for(user, ref) -> int | None: own price of that ref (None = the key's rate); called after check.
+    """
     _app_key(key)
-    _coin_uses[key] = CoinUse(key, price, label, check, apply)
+    _coin_uses[key] = CoinUse(key, price, label, check, apply, price_for)
 
 
 def register_earning(key: str, amount: int, label: str) -> None:
