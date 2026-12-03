@@ -4,7 +4,8 @@ from datetime import datetime, timedelta
 from decimal import Decimal
 from unittest import TestCase
 
-from lineup_games.engine import daily, decks, energy, streak, timeline
+from lineup_games.engine import allocate, daily, decks, energy, streak, timeline
+from lineup_games.engine.allocate import Node, PoolCard
 from lineup_games.engine.decks import DeckCard, DeckParams
 from lineup_games.engine.values import Value, compare, gap, sort_key
 
@@ -97,19 +98,83 @@ class DeckTests(TestCase):
         self.assertEqual(len(deck), 10)
         self.assertTrue(all(int(c[1:]) % 2 == 0 for c in deck))
 
-    def test_type_and_tag_filters(self):
-        cards = [DeckCard(id=f"f{i}", value=year(1950 + i), type_key="film") for i in range(5)] + \
-                [DeckCard(id=f"e{i}", value=year(1500 + i), type_key="event", tags=frozenset({"osmanli"}))
-                 for i in range(5)]
-        films = decks.generate("s", cards, DeckParams(size=10, type_keys=frozenset({"film"})))
-        self.assertEqual(sorted(films), [f"f{i}" for i in range(5)])
-        tagged = decks.generate("s", cards, DeckParams(size=10, tags=frozenset({"osmanli"})))
-        self.assertEqual(sorted(tagged), [f"e{i}" for i in range(5)])
 
-    def test_difficulty_presets(self):
-        self.assertEqual(decks.params_for("easy", 13, is_date=True).min_gap, 15)
-        self.assertEqual(decks.params_for("easy", 13, is_date=False).min_gap, 0.3)
-        self.assertEqual(decks.params_for("hard", 13, is_date=True).min_popularity, 0)
+def deck_node(key, cards=12, subjects=None):
+    return Node(key, cards=tuple(PoolCard(f"{key}:{i:02d}", (subjects or {}).get(i, "")) for i in range(cards)))
+
+
+def per_deck(ids):
+    counts = {}
+    for i in ids:
+        counts[i.split(":")[0]] = counts.get(i.split(":")[0], 0) + 1
+    return counts
+
+
+class AllocateTests(TestCase):
+    def test_single_deck_gives_all_its_cards(self):
+        ids = allocate.allocate("s", deck_node("a"), 12)
+        self.assertEqual(sorted(ids), [f"a:{i:02d}" for i in range(12)])
+
+    def test_two_and_four_decks(self):
+        gs = Node("gs", (deck_node("gs1"), deck_node("gs2")))
+        fb = Node("fb", (deck_node("fb1"), deck_node("fb2")))
+        self.assertEqual(per_deck(allocate.allocate("s", gs, 12)), {"gs1": 6, "gs2": 6})
+        football = Node("futbol", (gs, fb))
+        self.assertEqual(per_deck(allocate.allocate("s", football, 12)), {"gs1": 3, "gs2": 3, "fb1": 3, "fb2": 3})
+
+    def test_branches_first_then_decks(self):
+        root = Node("r", (Node("gs", tuple(deck_node(f"gs{i}") for i in range(5))), Node("fb", (deck_node("fb1"),))))
+        counts = per_deck(allocate.allocate("s", root, 12))
+        self.assertEqual(counts["fb1"], 6)
+        self.assertEqual(sum(v for k, v in counts.items() if k.startswith("gs")), 6)
+
+    def test_five_decks_remainder_is_random(self):
+        root = Node("r", tuple(deck_node(f"d{i}") for i in range(5)))
+        seen = set()
+        for seed in range(30):
+            counts = per_deck(allocate.allocate(str(seed), root, 12))
+            self.assertEqual(sorted(counts.values()), [2, 2, 2, 3, 3])
+            seen.add(tuple(sorted(k for k, v in counts.items() if v == 3)))
+        self.assertGreater(len(seen), 3)
+
+    def test_more_decks_than_cards(self):
+        root = Node("r", tuple(deck_node(f"d{i:02d}") for i in range(13)))
+        counts = per_deck(allocate.allocate("s", root, 12))
+        self.assertEqual(sorted(counts.values()), [1] * 12)
+
+    def test_small_branch_passes_its_share_on(self):
+        root = Node("r", (deck_node("a", 2), deck_node("b")))
+        self.assertEqual(per_deck(allocate.allocate("s", root, 12)), {"a": 2, "b": 10})
+        self.assertEqual(allocate.shares(12, [1, 1, 20]), [1, 1, 10])
+        self.assertEqual(allocate.shares(12, [2, 3]), [2, 3])
+
+    def test_same_seed_same_cards_any_order(self):
+        a, b = deck_node("a"), deck_node("b")
+        self.assertEqual(allocate.allocate("s", Node("r", (a, b)), 12), allocate.allocate("s", Node("r", (b, a)), 12))
+        self.assertNotEqual(allocate.allocate("s", Node("r", (a, b)), 12),
+                            allocate.allocate("t", Node("r", (a, b)), 12))
+
+    def test_a_subject_comes_once(self):
+        a = deck_node("a", subjects={i: f"p{i}" for i in range(12)})
+        b = deck_node("b", subjects={i: f"p{i}" for i in range(6)})  # the same six people
+        subject = {c.id: c.subject for c in (*a.cards, *b.cards)}
+        for seed in range(40):
+            ids = allocate.allocate(str(seed), Node("r", (a, b)), 12)
+            names = [subject[i] for i in ids if subject[i]]
+            self.assertEqual(len(names), len(set(names)))
+            self.assertEqual(len(ids), 12)
+
+    def test_too_few_different_cards(self):
+        a = deck_node("a", 4, {0: "x", 1: "x"})
+        self.assertEqual(len(allocate.allocate("s", a, 12)), 3)
+        self.assertEqual(allocate.allocate("s", Node("empty"), 12), [])
+
+    def test_shuffle_takes_the_whole_scope(self):
+        root = Node("r", (deck_node("a", subjects={0: "x"}), deck_node("b", subjects={0: "x"})))
+        ids = allocate.shuffle("s", root, 60)
+        self.assertEqual(len(ids), 23)
+        self.assertEqual(ids, allocate.shuffle("s", root, 60))
+        self.assertEqual(len(allocate.shuffle("s", root, 5)), 5)
 
 
 class ValidSlotsTests(TestCase):
@@ -151,6 +216,7 @@ class TimelineTests(TestCase):
         self.assertEqual(self.state.line, ("c0",))
         self.assertEqual(self.state.current, "c1")
         self.assertEqual((self.state.score, self.state.status), (0, timeline.PLAYING))
+        self.assertEqual((self.state.target, self.state.goal), (9, 8))
 
     def test_hint_lists_the_valid_slots(self):
         self.assertEqual(timeline.hint(self.state, self.values), (0,))  # 1900 before 1950
@@ -182,40 +248,103 @@ class TimelineTests(TestCase):
             state = timeline.place(state, self.wrong_slot(state), self.values).state
         return state
 
+    def resume(self, state):
+        return timeline.resume(state, self.values)
+
+    def test_continue_places_the_missed_card_and_scores(self):
+        state = timeline.place(self.state, 1, self.values).state  # 1900 after 1950: wrong
+        self.assertEqual((state.missed, state.score, state.line), ("c1", 0, ("c0",)))
+        state = self.resume(state)
+        self.assertEqual((state.line, state.score, state.status, state.continues_used),
+                         (("c1", "c0"), 1, timeline.PLAYING, 1))
+        self.assertEqual(state.current, "c2")
+
     def test_continue_three_times(self):
-        state = self.lose(self.state)
+        state = self.state
         for used in range(1, timeline.MAX_CONTINUES + 1):
-            self.assertEqual(state.status, timeline.LOST)
+            state = self.lose(state)
             self.assertTrue(timeline.can_continue(state))
-            resumed = timeline.resume(state)
-            self.assertEqual((resumed.status, resumed.continues_used), (timeline.PLAYING, used))
-            self.assertEqual(resumed.line, state.line)
-            self.assertEqual(resumed.current, self.state.deck[state.next_index])
-            state = self.lose(resumed)
+            state = self.resume(state)
+            self.assertEqual((state.status, state.continues_used, state.score), (timeline.PLAYING, used, used))
+        state = self.lose(state)
         self.assertFalse(timeline.can_continue(state))
         with self.assertRaises(ValueError):
-            timeline.resume(state)
+            self.resume(state)
+
+    def test_continue_with_the_last_card_wins(self):
+        state = self.state
+        while len(state.line) < timeline.TARGET - 1:
+            state = timeline.place(state, self.correct_slot(state), self.values).state
+        state = self.resume(self.lose(state))
+        self.assertEqual((state.status, state.score, len(state.line)), (timeline.WON, 8, 9))
 
     def test_no_continue_unless_stopped_by_a_mistake(self):
         self.assertFalse(timeline.can_continue(self.state))
         values = make_values([1950, 1900])
         done = timeline.place(timeline.start(["c0", "c1"]), 0, values).state
-        self.assertEqual(done.status, timeline.FINISHED)
+        self.assertEqual(done.status, timeline.WON)  # a two-card line
         self.assertFalse(timeline.can_continue(done))
-        lost = timeline.place(timeline.start(["c0", "c1"]), 1, values).state
-        self.assertEqual(lost.status, timeline.LOST)
-        self.assertFalse(timeline.can_continue(lost))  # no cards left
 
-    def test_deck_has_room_for_every_continue(self):
-        values = {f"d{i}": year(1900 + i) for i in range(timeline.deck_size())}
-        state = timeline.start(list(values))
-        for _ in range(timeline.MAX_CONTINUES):  # ascending deck: slot 0 is always wrong
-            state = timeline.place(state, 0, values).state
-            self.assertTrue(timeline.can_continue(state))
-            state = timeline.resume(state)
+    def test_twelve_cards_last_for_three_swaps_and_three_mistakes(self):
+        state = timeline.start(list(self.values)[:timeline.deck_size()])
+        for _ in range(timeline.MAX_SWAPS):
+            before = state.current
+            state = timeline.swap(state)
+            self.assertNotEqual(state.current, before)
+        self.assertFalse(timeline.can_swap(state))
+        with self.assertRaises(ValueError):
+            timeline.swap(state)
+        for _ in range(timeline.MAX_CONTINUES):
+            state = self.resume(self.lose(state))
         while state.status == timeline.PLAYING:
-            state = timeline.place(state, len(state.line), values).state
-        self.assertEqual(state.status, timeline.WON)
+            state = timeline.place(state, self.correct_slot(state), self.values).state
+        self.assertEqual((state.status, state.next_index, state.score), (timeline.WON, 12, 8))
+
+    def test_swap_without_spare_cards_moves_the_card_to_the_section_end(self):
+        deck = list(self.values)[:9]
+        state = timeline.start(deck)
+        self.assertEqual(timeline.spare(state), 0)
+        swapped = timeline.swap(state)
+        self.assertEqual((swapped.current, swapped.deck[-1], swapped.next_index), ("c2", "c1", 1))
+        self.assertEqual(sorted(swapped.deck), sorted(deck))
+        two = timeline.start(["c0", "c1"])
+        self.assertFalse(timeline.can_swap(two))  # nothing to swap with
+        with self.assertRaises(ValueError):
+            timeline.swap(two)
+
+    def test_split_sections(self):
+        self.assertEqual(timeline.split_sections(25), (9, 8, 8))
+        self.assertEqual(timeline.split_sections(9), (9,))
+        self.assertEqual(timeline.split_sections(10), (5, 5))
+        self.assertEqual(timeline.split_sections(4), (4,))
+        for n in range(4, 201):
+            sections = timeline.split_sections(n)
+            self.assertEqual(sum(sections), n)
+            self.assertTrue(all(2 <= x <= 9 for x in sections))
+
+    def test_sections(self):
+        values = make_values(range(1900, 1925))
+        state = timeline.start(list(values), timeline.split_sections(25))
+        self.assertEqual(state.goal, 22)
+        seen = [state.section]
+        while state.status == timeline.PLAYING:
+            line = [values[c] for c in state.line]
+            state = timeline.place(state, timeline.valid_slots(line, values[state.current])[0], values).state
+            if state.section != seen[-1]:
+                seen.append(state.section)
+                self.assertEqual(len(state.line), 1)
+        self.assertEqual((seen, state.status, state.score, state.next_index), ([0, 1, 2], timeline.WON, 22, 25))
+
+    def test_swap_stays_inside_its_section(self):
+        values = make_values(range(1900, 1925))
+        state = timeline.swap(timeline.start(list(values), (9, 8, 8)))
+        self.assertEqual(state.deck[8], "c1")
+        self.assertEqual(state.deck[9:], tuple(values)[9:])
+
+    def test_sections_must_fit(self):
+        for bad in ((9, 8), (1, 2)):
+            with self.assertRaises(ValueError):
+                timeline.start(["a", "b", "c"], bad)
 
     def test_wrong_move_stops_and_discards(self):
         result = timeline.place(self.state, 1, self.values)  # 1900 after 1950: wrong
@@ -239,19 +368,6 @@ class TimelineTests(TestCase):
         line_years = [self.values[c].year for c in state.line]
         self.assertEqual(line_years, sorted(line_years))
 
-    def test_win_after_a_continue(self):
-        state = timeline.resume(timeline.place(self.state, self.wrong_slot(self.state), self.values).state)
-        while state.status == timeline.PLAYING:
-            state = timeline.place(state, self.correct_slot(state), self.values).state
-        self.assertEqual((state.status, state.continues_used), (timeline.WON, 1))
-
-    def test_deck_runs_out(self):
-        values = make_values([1950, 1900, 2000])
-        state = timeline.start(["c0", "c1", "c2"])
-        state = timeline.place(state, 0, values).state
-        state = timeline.place(state, 2, values).state
-        self.assertEqual((state.status, state.score), (timeline.FINISHED, 2))
-
     def test_tie_accepted_on_either_side(self):
         values = {"a": year(1999), "b": year(1999, 8, 17), "c": year(1999)}
         left = timeline.place(timeline.start(["a", "b", "c"]), 0, values)
@@ -263,7 +379,7 @@ class TimelineTests(TestCase):
             timeline.start(["only"])
 
     def test_deck_size(self):
-        self.assertEqual(timeline.deck_size(), timeline.TARGET + timeline.MAX_CONTINUES)
+        self.assertEqual(timeline.deck_size(), 12)
 
 
 class StreakTests(TestCase):
@@ -348,38 +464,21 @@ class StreakTests(TestCase):
         self.assertEqual(lost.status, streak.LOST)
         self.assertFalse(streak.can_continue(lost))
 
+    def test_swap_skips_the_hidden_card(self):
+        state = streak.swap(self.state)
+        self.assertEqual((state.open, state.current, state.swaps_used, state.deck), ("c0", "c2", 1, self.state.deck))
+        result = streak.guess(state, streak.HIGHER, self.values)  # 2000 after 1950
+        self.assertTrue(result.correct)
+        self.assertEqual((result.state.open, result.state.current), ("c2", "c3"))
 
-class StreakDeckTests(TestCase):
-    def setUp(self):
-        self.pool = [DeckCard(id=f"y{1900 + i * 3}", value=year(1900 + i * 3), popularity=(90, 50, 10)[i % 3])
-                     for i in range(40)]
-
-    def test_same_seed_same_deck_any_input_order(self):
-        a = decks.streak_deck("s1", self.pool, 30, True)
-        b = decks.streak_deck("s1", list(reversed(self.pool)), 30, True)
-        self.assertEqual(a, b)
-        self.assertEqual(len(a), 30)
-        self.assertEqual(len(set(a)), 30)
-        self.assertNotEqual(a, decks.streak_deck("s2", self.pool, 30, True))
-
-    def test_famous_cards_and_wide_gaps_first(self):
-        by_id = {c.id: c for c in self.pool}
-        deck = [by_id[i] for i in decks.streak_deck("s1", self.pool, 30, True)]
-        self.assertTrue(all(c.popularity >= 60 for c in deck[:6]))
-        for previous, card in zip(deck[:5], deck[1:6]):  # positions 1..5 = easy stage
-            self.assertGreaterEqual(gap(previous.value, card.value), 15)
-
-    def test_small_pool_is_whole_pool(self):
-        deck = decks.streak_deck("s1", self.pool[:4], 60, True)
-        self.assertEqual(sorted(deck), sorted(c.id for c in self.pool[:4]))
-        self.assertEqual(decks.streak_deck("s1", [], 60, True), [])
-
-    def test_numbers_use_relative_gap(self):
-        pool = [DeckCard(id=f"n{i}", value=num(n), popularity=90) for i, n in enumerate([100, 105, 200, 110, 400])]
-        deck = decks.streak_deck("s1", pool, 3, False)
-        values = {c.id: c.value for c in pool}
-        for a, b in zip(deck, deck[1:]):
-            self.assertGreaterEqual(gap(values[a], values[b]), 0.3)
+    def test_swap_limits(self):
+        state = streak.start([f"c{i}" for i in range(10)])
+        for _ in range(streak.MAX_SWAPS):
+            state = streak.swap(state)
+        self.assertFalse(streak.can_swap(state))
+        with self.assertRaises(ValueError):
+            streak.swap(state)
+        self.assertFalse(streak.can_swap(streak.start(["c0", "c1"])))  # no card to come after it
 
 
 class EnergyTests(TestCase):
