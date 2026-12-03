@@ -1,0 +1,120 @@
+# Line Up kart kuralları
+
+Kart ya da deste hazırlayan herkes (insan veya Claude) bu kurallara uyar. Kurallar değişirse önce bu dosya güncellenir.
+Kullanıcının kendi destesi (Plus) bu dosyanın kapsamında değildir.
+
+## 1. Yapı
+
+```
+Kategori (Futbol)
+└── Alt kategori (Galatasaray)
+    ├── Deste (Galatasaray 1) → 12 kart
+    └── Deste (Galatasaray 2) → 12 kart
+```
+
+- Kategoriler iç içe olabilir. Deste yalnızca **en alt** kategoriye bağlanır; altında kategori olan kategoriye deste eklenmez.
+- Bir destede **tam 12 kart** vardır. 11 ya da 13 kartlı deste yayına alınamaz.
+- Artan kartlar (ör. 81 ilden kalan 9) bir deste dolana kadar destesiz bekler; tek deste oyununda çıkmaz.
+- Aynı kategoride 24 kart varsa iki deste olur: "Galatasaray 1", "Galatasaray 2".
+- Satış, kilit açma ve (ileride) çevrimdışı indirme birimi destedir.
+
+## 2. 12 nereden geliyor
+
+| Kart | Ne için |
+|---|---|
+| 1 | Çizgiyi başlatan açık kart |
+| 8 | Yerleştirilecek kartlar (çizgi 9 karta ulaşınca kazanılır) |
+| 3 | Kart değiştirme jokeri için yedek |
+
+12; 1, 2, 3, 4, 6 ve 12'ye bölündüğü için destelerden eşit kart çekilebilir: 1 desteden 12, 2 desteden 6+6, 4 desteden
+3+3+3+3. Üst kategoride pay önce alt kategorilere, sonra destelere bölünür; artan kartlar rastgele dağılır.
+
+## 3. Kart
+
+- Kart **tek bir desteye** aittir.
+- Başlık Türkçe, kısa ve tek başına anlaşılır olmalı (telefonda iki satırı geçmez). Alt başlık ayırt edici bilgi içindir
+  (yıllar, sanatçı).
+- Başlık ya da alt başlık **cevabı ele vermez** (ör. "1994 Dünya Kupası" tarih destesine konmaz).
+- **Aynı kişi / şey iki destede** olacaksa iki ayrı kart yapılır ve ikisine aynı `subject_key` verilir. Oyun bir turda
+  aynı `subject_key` değerini iki kez çıkarmaz.
+  Örnek: iki takımda oynamış futbolcu → "Galatasaray golü" ve "Fenerbahçe golü" için iki kart, `subject_key: tanju-colak`.
+- `external_key` kaynaktaki kimliktir ve kart türü içinde tektir (iki kartı olan kişide deste eki konur:
+  `enwiki:Tanju Çolak@galatasaray`).
+
+## 4. Parametre (nitelik)
+
+- Destenin her parametresi için **12 kartın hepsinde** değer bulunur.
+- Deste başına hedef **2-3 parametre**. Tek parametreli deste çabuk ezberlenir.
+- Aynı üst kategorideki destelerde **en az bir ortak parametre** olmalı; yoksa üst kategori topluca oynanamaz.
+- Aynı anlama gelen değer aynı parametre anahtarını kullanır. "Galatasaray golü" ile "lig golü" farklı anlamdadır: ortak
+  oynanacaksa tanım bir olmalı (ör. `club_goals` = kartın ait olduğu kulüpte atılan gol).
+- **Zamanla değişen değer yazılmaz.** Yaş yerine doğum tarihi, "kaç yıldır" yerine başlangıç tarihi.
+- Değişmesi kaçınılmaz değerlerde (nüfus, aktif oyuncunun golü) ölçüm tarihi parametre adında ya da açıklamada durur
+  ("Nüfus (2025)"). Mümkünse kariyeri bitmiş, sabit değerler seçilir.
+- Birim, ondalık ve karşılaştırma etiketleri (`lower_label`, `higher_label`) parametrede tanımlanır.
+
+## 5. Değer
+
+- Değer **kaynaktan** gelir, tahmin edilmez. Kart ya da değer başına kaynak bağlantısı (`source_url`) yazılır.
+- Aynı parametre için bütün destede **tek kaynak ve tek tarih** kullanılır; kaynak karıştırılmaz.
+- Tarihin bilinen kesinliği korunur: `1453`, `1453-05`, `1453-05-29`, MÖ için `-1200`. Bilinmeyen gün uydurulmaz.
+- Eşit değerler serbesttir (oyun iki sırayı da kabul eder) ama bir destede **aynı değer en çok 2 kartta** olsun.
+- Zorluk ayarı yok. Admin "değerler çok yakın" uyarısı verirse kart değiştirmek için bir işarettir, engel değildir.
+
+## 6. Deste seçimi
+
+- 12 kart **birbirine benzer tanınırlıkta** olsun: çoğunu ortalama bir oyuncu duymuş olmalı.
+- Değerler destenin aralığına yayılsın; hepsi bir uçta toplanmasın.
+- Destenin bir konusu olsun ("1990'lar", "Efsaneler", "Ege illeri"). Numara yalnızca konu ayrılamadığında kullanılır.
+- Deste adı kısa: "Galatasaray 1", "Ege illeri".
+- Hassas konular (güncel siyaset, trajedi, özel kişilerin verisi) deste olmaz.
+- Görsel, logo, arma kullanılmaz; yalnızca isim ve emoji (telif / marka).
+
+## 7. Dosya biçimi (JSON seti)
+
+```json
+{
+  "card_type": "footballer",
+  "definition": {
+    "key": "footballer", "name": "Futbolcu", "emoji": "⚽", "description": "...",
+    "attributes": [
+      {"key": "club_goals", "name": "Kulüpte atılan gol", "value_type": "number", "unit": "gol", "decimal_places": 0,
+       "lower_label": "daha az gol", "higher_label": "daha çok gol", "required": true},
+      {"key": "birth_date", "name": "Doğum tarihi", "value_type": "date", "unit": "", "decimal_places": 0,
+       "lower_label": "daha yaşlı", "higher_label": "daha genç", "required": true}
+    ],
+    "fields": []
+  },
+  "decks": [
+    {"key": "galatasaray-1", "name": "Galatasaray 1", "category": ["Futbol", "Galatasaray"],
+     "attributes": ["club_goals", "birth_date"], "price": null}
+  ],
+  "cards": [
+    {"external_key": "enwiki:Örnek Oyuncu@galatasaray", "subject_key": "ornek-oyuncu", "deck": "galatasaray-1",
+     "title": "Örnek Oyuncu", "subtitle": "1990–2001", "popularity": 80, "source_url": "https://...",
+     "club_goals": 120, "birth_date": "1971-09-01"}
+  ]
+}
+```
+
+- `price`: jeton; `null` = genel deste fiyatı, `0` = ücretsiz.
+- `club_goals` ve `birth_date` örnektir; parametre anahtarları bir kez seçilir ve bütün setlerde aynı kalır.
+- Yükleme: `manage.py load_lineup_sets <set> --dry-run`, kontrol, sonra `--dry-run` olmadan. Tek tek Excel / CSV / JSON
+  yüklemede de `deck` ve `subject_key` sütunları vardır.
+
+## 8. Test kartları
+
+`seed_lineup_demo` uydurma isim ve 1-12 arası değerlerle demo desteler kurar (`is_demo`). Günlük bulmacada çıkmazlar ve
+yayından önce `seed_lineup_demo --purge` ile silinirler. Gerçek kartlara asla uydurma değer yazılmaz.
+
+## 9. Yayın öncesi kontrol listesi
+
+- [ ] Destede tam 12 onaylı kart var, hiçbiri başka destede değil
+- [ ] Deste en alt kategoride
+- [ ] Her parametrede 12 değer var, tanımları ve kaynakları aynı
+- [ ] Kardeş destelerle en az bir ortak parametre var
+- [ ] Yaş gibi eskiyen değer yok
+- [ ] Başlıklar Türkçe, kısa, cevabı ele vermiyor
+- [ ] Tekrar eden kişilerde `subject_key` aynı
+- [ ] Aynı değer en çok 2 kartta
+- [ ] Rastgele 3 kartın değeri kaynağından elle doğrulandı

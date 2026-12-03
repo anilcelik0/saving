@@ -441,8 +441,24 @@ of 5.3/5.4.
     Compat key `lives` in the run payload (older test builds): drop before release. Known limit: a challenge's
     result push goes out at the first mistake, before a continue.
 - [ ] **10.9** FLOW updated (jeton, Plus, Google sign-in).
-- [ ] **10x** (later, scope to be planned with the user) Card mechanics and new cards: how cards / categories /
-  tags work and grow, new card sets (more tags with enough cards for filters, e.g. province regions, clubs).
+- 10x → became Phase 11 (2026-12-03). Real card sets come later (during the 14-day closed test), by
+  `docs/CARDS_lineup.md`.
+
+## Phase 11: 12-card decks, two jokers, monthly Plus, own decks (approved 2026-12-03)
+Rules: CLAUDE.md rule 8, `docs/CARDS_lineup.md`. Stop for the user's test after 11.4. Pushes nothing; live-server care.
+- [x] **11.0** `docs/CARDS_lineup.md`; CLAUDE.md rules.
+- [ ] **11.1** Engine + tests: `allocate.py`; Timeline 9-card line / 12-card deck, swap, continue places the missed card
+  (scores), sections; Streak swap (`open_index`), plain shuffle; difficulty gone.
+- [ ] **11.2** Catalog: `Category`, `Deck`, `Card.deck`, `Card.subject_key`, admin, import columns, demo decks (1-12).
+- [ ] **11.3** Game + sale API: scopes, `DeckUnlock`, `lineup.deck` / `lineup.swap`, joker limits, `games/catalog/`;
+  [shared] billing: per-ref price. Category bundle: later.
+- [ ] **11.4** Mobile: catalog, two jokers, no difficulty → APK, user's test.
+- [ ] **11.5** Plus as a monthly subscription: daily gift +5, daily puzzle x2, ads hidden, store texts.
+- [ ] **11.6** Own decks backend (Plus; typed cards, one attribute, no 12 rule, sections of at most 9, in-app deck invites
+  with preview / accept / decline, report + block).
+- [ ] **11.7** Own decks mobile.
+- [ ] **11.8** FLOW, final APK. Offline packs: own phase after the card sets.
+- 9.5 additions: drop the unused `Run.difficulty` / `filter_*` columns, `FilterUnlock`, the `lives` compat key.
 
 ## Phase 9: Release
 - [ ] **9.0** Server deploy (deferred from 0.7 by request; run when the user decides):
@@ -465,7 +481,7 @@ docker compose exec web python manage.py send_test_push lineup --title "Sunucuda
 - [ ] **9.1** (user) Play Console app `tr.com.appmanager.lineup`, AdMob app (replace Google's TEST app id in
   AndroidManifest) + rewarded unit with SSV callback `https://appmanager.com.tr/api/v1/billing/admob/ssv/`
   (AdMob "Verify URL" → 200), RevenueCat project + Play service credentials, entitlement `plus`, products: 3 jeton
-  packs (consumable) + Plus (one-time, no subscription), Google OAuth clients (Web: its id → server
+  packs (consumable) + Plus (monthly subscription, 11.5; the offering's Monthly package), Google OAuth clients (Web: its id → server
   `.env` `GOOGLE_OAUTH_CLIENT_IDS=lineup=<id>`; Android: package + upload and app signing SHA-1) + consent screen,
   webhook `https://appmanager.com.tr/api/v1/billing/revenuecat/lineup/` with an Authorization value =
   server `.env` `BILLING_REVENUECAT_WEBHOOK_SECRETS=lineup=<value>`.
@@ -500,6 +516,8 @@ docker compose exec web python manage.py send_test_push lineup --title "Sunucuda
   needed, one shared implementation with Saving); guest fallback; a guest links an account before buying
   (consumables can't be restored by the store). Records count joker / continue runs
   (beating a helped record takes more help).
+- 2026-12-03: monetization again: Plus = monthly subscription, decks bought with jeton for good (Phase 11; replaces filter
+  unlocks and the one-time Plus). Marketed as a knowledge / puzzle game.
 - Audience 13+. Package name decided at 5.0. Play developer account: handled by the user.
 - Ties: equal at the coarser date precision (or equal numbers) → either order is correct.
 - ~~Timer: 10 s (+2 s grace) on Streak and Timeline~~ → 2026-11-22: no move timer in any mode (by request).

@@ -8,6 +8,7 @@ One repo, one DB, one Docker Compose stack; clients are isolated by `ClientApp` 
 | **Saving** (`saving`, store name "Bütçe Defteri") | Budget/tracking, bank statement parsing, investments, reporting | Flet, `mobile/` | `PROGRESS_saving.md` | `docs/FLOW_saving.md` |
 | **Line Up** (`lineup`) | Data-driven card ordering game (timeline, streak, daily puzzle, invite challenges) | Flutter, `mobile_lineup/` | `PROGRESS_lineup.md` | `docs/FLOW_lineup.md` |
 
+`docs/CARDS_lineup.md` holds the card and deck rules (follow it whenever cards are created).
 `docs/BRIEF_lineup.md` is the original Line Up brief (input only). **CLAUDE.md wins over any brief.**
 
 ## Tech Stack
@@ -48,7 +49,7 @@ app_manager/                          # repo root
 │   ├── statement_samples/       # git/docker-ignored: masked statement fixtures + expected results (check_statements)
 │   ├── saving_invest/           # asset prices (gold, silver, USD, EUR), daily fetch, user portfolio
 │   ├── saving_reports/          # aggregated reporting endpoints
-│   ├── lineup_cards/            # card pool: flexible schema, importer.py (Excel / CSV / JSON template -> preview
+│   ├── lineup_cards/            # card pool: flexible schema, category tree + 12-card decks, importer.py (Excel / CSV / JSON template -> preview
 │   │                            #   with checks -> staging), distribution report, `seed_lineup_demo [--purge]`;
 │   │                            #   datasets/: real sets as JSON (+ their type definition) built by build_sets.py
 │   │                            #   from the sources, loaded by `load_lineup_sets [--reset] [--dry-run]`
@@ -109,8 +110,15 @@ Planned later (decided in their phase): live race (Django Channels; see PROGRESS
      fields such as team or region) · `CardValue` (typed: Decimal number or date + precision, own source) · hierarchical `Tag`.
    - **Ties:** dates keep their precision (year/month/day); two values equal at the coarser precision, or equal numbers,
      accept either order.
-   - **No lives** (2026-12-03 by request): in Timeline and Streak a mistake stops the run; it can be continued up to 3 times
-     per run (`MAX_CONTINUES`: jeton, rewarded ad or Plus, all counted together).
+   - **Decks (2026-12-03):** `Category` (nested) > `Deck` (exactly 12 cards, on a leaf category) > `Card` (in at most one deck).
+     12 = 1 start + 8 to place + 3 spare for the swap joker. A run on a scope (mixed / category / deck) splits its 12
+     cards evenly level by level over the tree (`engine/allocate.py`); the compared attribute is common to every
+     usable deck of the scope. Streak shuffles all cards of the scope. No difficulty. Cards: `docs/CARDS_lineup.md`.
+   - **Access:** decks are bought with jeton for good (price 0 = free). Choosing a category / deck / attribute works on owned
+     + free decks only; mixed play is random and includes paid decks. Plus opens no decks.
+   - **No lives:** a mistake stops the run; continue up to 3 times (`MAX_CONTINUES`; 1 jeton or a rewarded ad). Timeline puts
+     the missed card in its place and it scores. **Jokers** (jeton, 3 each per run, both modes): show the place, swap
+     the card.
    - **No move timer** (removed 2026-11-22 by request): moves are never judged by time. `Move.elapsed_ms` is only recorded.
    - **Energy:** lazy, no cron: `energy = min(max, stored + (now - last) / refill)`. Daily puzzle and accepting a challenge never cost energy.
    - **Card values come from sources, never invented** (`source_url` is optional, not a review warning). Exception: demo
@@ -123,11 +131,11 @@ Planned later (decided in their phase): live race (Django Channels; see PROGRESS
      dismissed → a guest user (empty email allowed; email unique per app only when set). A guest links Google or
      email + password before any purchase (bought jeton can't be restored by the store). Play Games is not used for
      sign-in (decided 2026-12-02: Google sign-in gives email recovery, needs no Play Games profile, serves Saving too).
-   - **Monetization (2026-12-02):** no subscription. One currency, **jeton** (code: `coins`), in a server-side ledger
-     (idempotent entries, atomic spend): earned by rewarded ads (daily cap), a welcome gift and a solved daily puzzle (+3; the puzzle itself has no ads and
-     no paid help), bought in packs. Spent on joker,
-     continue, archive puzzle, energy refill and **permanent** filter unlocks. **Plus** = one-time purchase of all of
-     it. Prices / amounts are tunable in admin, never hard-coded in the client.
+   - **Monetization (2026-12-03):** one currency, **jeton** (code: `coins`), in a server-side ledger (idempotent entries,
+     atomic spend): earned by rewarded ads (daily cap), a welcome gift and a solved daily puzzle (+3; the puzzle itself
+     has no ads and no paid help), bought in packs. Spent on jokers, continue, archive puzzle, energy refill and
+     **permanent** deck unlocks. **Plus** = monthly subscription: no ads, unlimited energy, archive, daily jeton gift,
+     double daily puzzle jeton, own decks (shared only by in-app invites between Plus users). Prices / amounts are tunable in admin, never hard-coded in the client.
    - Card error reports use the shared `support` app (registry key `lineup.card`).
 
 ## AI Operational Constraints (IMPORTANT)
