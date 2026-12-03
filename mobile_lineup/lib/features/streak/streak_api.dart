@@ -1,5 +1,5 @@
 import '../../core/api_client.dart';
-import '../filters/run_filters.dart';
+import '../catalog/catalog_data.dart';
 import 'streak_models.dart';
 
 /// Streak runs on the shared runs endpoints (/api/v1/lineup/games/runs/...).
@@ -17,10 +17,15 @@ class StreakApi {
   Future<StreakRun> get(String runId) async =>
       StreakRun.fromJson(await _api.get('lineup/games/runs/$runId/') as Map<String, dynamic>);
 
-  Future<StreakRun> start({RunFilter? filter}) async {
-    final data = await _api.post('lineup/games/runs/', data: {'mode': 'streak', ...?filter?.params});
+  /// [scope] null = mixed.
+  Future<StreakRun> start({RunScope? scope}) async {
+    final data = await _api.post('lineup/games/runs/', data: {'mode': 'streak', ...?scope?.params});
     return StreakRun.fromJson(data as Map<String, dynamic>);
   }
+
+  /// "Turu bitir": no more continues.
+  Future<StreakRun> giveUp(String runId) async =>
+      StreakRun.fromJson(await _api.post('lineup/games/runs/$runId/give-up/') as Map<String, dynamic>);
 
   /// [guess] = `higher` or `lower`.
   Future<(GuessResult, StreakRun)> guess(String runId, String guess) async {

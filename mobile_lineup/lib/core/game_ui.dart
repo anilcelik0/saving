@@ -24,7 +24,8 @@ class GameHeader extends StatelessWidget {
               CircleIconButton(
                 icon: Icons.chevron_left,
                 tooltip: 'Geri',
-                onPressed: () => context.canPop() ? context.pop() : context.go('/home'),
+                // maybePop: a screen may ask before leaving (PopScope)
+                onPressed: () => context.canPop() ? Navigator.of(context).maybePop() : context.go('/home'),
               ),
               const SizedBox(width: 12),
             ],

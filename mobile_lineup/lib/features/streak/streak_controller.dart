@@ -3,7 +3,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../core/api_client.dart';
 import '../../core/providers.dart';
 import '../billing/coins_data.dart';
-import '../filters/run_filters.dart';
+import '../catalog/catalog_data.dart';
 import '../home/home_data.dart';
 import 'streak_api.dart';
 import 'streak_models.dart';
@@ -43,13 +43,13 @@ class StreakController extends AsyncNotifier<StreakView> {
   Future<StreakView> build() async =>
       StreakView(run: runId == null ? await _api.playing() : await _api.get(runId!));
 
-  /// [filter]: a topic / tag from the filter sheet, or the finished run's own ("Yeni tur").
-  Future<void> start({RunFilter? filter}) async {
+  /// [scope]: a chosen category / deck, or the finished run's own ("Yeni tur"); null = mixed.
+  Future<void> start({RunScope? scope}) async {
     final current = state.value ?? const StreakView();
     if (current.busy) return;
     state = AsyncData(StreakView(run: current.run, busy: true));
     try {
-      state = AsyncData(StreakView(run: await _api.start(filter: filter)));
+      state = AsyncData(StreakView(run: await _api.start(scope: scope)));
       ref.invalidate(homeProvider);
     } on ApiException catch (e) {
       state = AsyncData(StreakView(
@@ -62,13 +62,18 @@ class StreakController extends AsyncNotifier<StreakView> {
   }
 
   /// Joker (jeton): the server returns the run with the right answer for the current card.
-  Future<void> joker() async {
+  Future<void> joker() => _joker(spendJoker);
+
+  /// Joker (jeton): another card instead of the hidden one.
+  Future<void> swap() => _joker(spendSwap);
+
+  Future<void> _joker(String key) async {
     final current = state.value;
     final run = current?.run;
-    if (current == null || run == null || !run.isPlaying || current.busy || run.hintAnswer != null) return;
+    if (current == null || run == null || !run.isPlaying || current.busy) return;
     state = AsyncData(StreakView(run: run, last: current.last, busy: true));
     try {
-      final result = await ref.read(coinServiceProvider).spend(spendJoker, target: run.id);
+      final result = await ref.read(coinServiceProvider).spend(key, target: run.id);
       state = AsyncData(StreakView(run: StreakRun.fromJson(result['run'] as Map<String, dynamic>), last: current.last));
     } on ApiException catch (e) {
       final noCoins = e.code == 'not_enough_coins';
@@ -76,11 +81,21 @@ class StreakController extends AsyncNotifier<StreakView> {
     }
   }
 
-  /// After a continue (rewarded ad / jeton / Plus) the server resumed the run: show it again.
+  /// After a continue (rewarded ad / jeton) the server resumed the run: show it again.
   Future<void> reload() async {
     final run = state.value?.run;
     if (run == null) return;
     state = AsyncData(StreakView(run: await _api.get(run.id)));
+  }
+
+  /// Ends a run stopped by a mistake.
+  Future<void> giveUp() async {
+    final current = state.value;
+    final run = current?.run;
+    if (current == null || run == null) return;
+    final ended = await _api.giveUp(run.id);
+    state = AsyncData(StreakView(run: ended, last: current.last));
+    ref.invalidate(homeProvider);
   }
 
   Future<void> guess(String guess) async {

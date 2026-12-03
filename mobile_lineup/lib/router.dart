@@ -7,6 +7,10 @@ import 'features/daily/archive_screen.dart';
 import 'features/daily/daily_screen.dart';
 import 'features/dev/dev_tools_screen.dart';
 import 'features/home/home_screen.dart';
+import 'features/own_decks/deck_detail_screen.dart';
+import 'features/own_decks/deck_editor_screen.dart';
+import 'features/own_decks/deck_invites_screen.dart';
+import 'features/own_decks/own_decks_screen.dart';
 import 'features/profile/claim_screen.dart';
 import 'features/profile/profile_screen.dart';
 import 'features/session/consent_screen.dart';
@@ -100,6 +104,24 @@ final routerProvider = Provider<GoRouter>((ref) {
               ),
             ],
           ),
+          GoRoute(
+            path: 'decks',
+            builder: (context, state) => const OwnDecksScreen(),
+            routes: [
+              GoRoute(path: 'new', builder: (context, state) => const DeckEditorScreen()),
+              GoRoute(
+                path: ':id',
+                builder: (context, state) => DeckDetailScreen(id: state.pathParameters['id']!),
+                routes: [
+                  GoRoute(
+                    path: 'edit',
+                    builder: (context, state) => DeckEditorScreen(id: state.pathParameters['id']),
+                  ),
+                ],
+              ),
+            ],
+          ),
+          GoRoute(path: 'deck-invites', builder: (context, state) => const DeckInvitesScreen()),
           GoRoute(path: 'store', builder: (context, state) => const StoreScreen()),
           GoRoute(path: 'login', builder: (context, state) => const LoginScreen(fromGuest: true)),
           GoRoute(

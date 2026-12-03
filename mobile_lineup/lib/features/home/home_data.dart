@@ -109,6 +109,8 @@ class HomeInfo {
     required this.plus,
     required this.coins,
     required this.adsLeftToday,
+    this.gift,
+    this.deckInvites = 0,
   });
 
   factory HomeInfo.fromJson(Map<String, dynamic> json) {
@@ -125,6 +127,11 @@ class HomeInfo {
       plus: PlusStatus.fromJson(json['plus'] as Map<String, dynamic>? ?? const {}),
       coins: json['coins'] as int? ?? 0,
       adsLeftToday: json['ads_left_today'] as int?,
+      gift: switch (json['gift']) {
+        {'amount': final int amount, 'available': true} => amount,
+        _ => null,
+      },
+      deckInvites: json['deck_invites'] as int? ?? 0,
     );
   }
 
@@ -144,9 +151,15 @@ class HomeInfo {
 
   /// Rewarded ads left today (null = no cap).
   final int? adsLeftToday;
+
+  /// Plus: today's jeton gift that can be taken now (null = none, or already taken).
+  final int? gift;
+
+  /// Deck invites waiting for an answer.
+  final int deckInvites;
 }
 
-/// Plus (one-time purchase): unlimited energy, every filter, free continue, daily archive.
+/// Plus (monthly subscription): no ads, unlimited energy, daily archive, daily jeton gift, own decks.
 class PlusStatus {
   const PlusStatus({required this.active, required this.expiresAt});
 
@@ -157,7 +170,7 @@ class PlusStatus {
 
   final bool active;
 
-  /// null = no end date (a bought Plus; admin / dev grants may end).
+  /// End of the paid period (renewed by the store); null = no end date (an admin grant).
   final DateTime? expiresAt;
 }
 

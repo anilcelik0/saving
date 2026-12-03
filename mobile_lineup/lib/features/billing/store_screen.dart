@@ -16,11 +16,12 @@ import 'store_service.dart';
 
 /// What jeton buys (keys from the server's price list; the server's prices are shown).
 const _spendLabels = {
-  spendJoker: ('Joker', 'Sıradaki kartın doğru yerini gösterir'),
+  spendJoker: ('Yer gösterme jokeri', 'Kartın doğru yerini gösterir (turda en çok 3)'),
+  spendSwap: ('Kart değiştirme jokeri', 'Kartı başkasıyla değiştirir (turda en çok 3)'),
   spendContinue: ('Devam', 'Yanılınca turu bitirme, devam et (turda en çok 3)'),
   spendEnergyRefill: ('Enerji doldur', 'Enerjin anında dolar'),
   spendArchive: ('Arşiv bulmacası', 'Geçmiş bir günün bulmacasını aç'),
-  spendFilter: ('Konu filtresi', 'Bir filtreyi kalıcı olarak aç (ör. Galatasaray)'),
+  spendDeck: ('Deste', '12 kartlık bir desteyi kalıcı al (fiyat desteye göre değişebilir)'),
 };
 
 /// Store prices of this device; null = purchases are off in this build.
@@ -90,6 +91,18 @@ class _StoreScreenState extends ConsumerState<StoreScreen> {
         _say(done ? 'Plus açıldı. İyi oyunlar!' : 'Ödeme alındı; Plus birkaç dakika içinde açılır.');
       });
 
+  Future<void> _restore() => _guard(() async {
+        final userId = ref.read(currentUserIdProvider);
+        if (userId == null) return;
+        if (!await ref.read(storeServiceProvider).restore(userId)) {
+          _say('Bu Google hesabında etkin Plus aboneliği bulunamadı.');
+          return;
+        }
+        final done = await _waitForServer((_, home) => home.plus.active);
+        ref.invalidate(profileProvider);
+        _say(done ? 'Plus aboneliğin geri yüklendi.' : 'Abonelik bulundu; Plus birkaç dakika içinde açılır.');
+      });
+
   Future<void> _watchAd() => _guard(() async {
         final granted = await ref.read(rewardAdsProvider).watch(rewardCoin);
         ref.read(coinServiceProvider).refresh();
@@ -148,7 +161,7 @@ class _StoreScreenState extends ConsumerState<StoreScreen> {
                           AsyncValue(hasError: true) => 'Bakiye yüklenemedi',
                           _ => '...',
                         }, style: display(28, color: Colors.white)),
-                        const Text('Joker, devam, enerji, arşiv ve filtrelerde kullanılır',
+                        const Text('Joker, devam, enerji, arşiv ve destelerde kullanılır',
                             style: TextStyle(fontSize: 13, color: Colors.white70)),
                       ],
                     ),
@@ -162,7 +175,7 @@ class _StoreScreenState extends ConsumerState<StoreScreen> {
               ),
             ),
             section('Jeton kazan'),
-            PanelGroup(children: [
+            if (!plus) PanelGroup(children: [
             ListTile(
               leading: const Icon(Icons.ondemand_video),
               title: Text('Reklam izle${adAmount == null ? '' : ', +$adAmount jeton'}'),
@@ -176,7 +189,12 @@ class _StoreScreenState extends ConsumerState<StoreScreen> {
             if (info?.earnings['lineup.daily_solved'] case final n?)
               Padding(
                 padding: const EdgeInsets.only(top: 6),
-                child: Text('Günlük bulmacayı çöz: +$n jeton', style: theme.textTheme.bodySmall),
+                child: Text(
+                    plus
+                        ? 'Günlük bulmacayı çöz: +${n + (info?.earnings['lineup.plus_daily_solved'] ?? 0)} jeton · '
+                            'her gün hediye: +${info?.earnings['lineup.plus_daily'] ?? 0} jeton'
+                        : 'Günlük bulmacayı çöz: +$n jeton',
+                    style: theme.textTheme.bodySmall),
               ),
             section('Jeton paketleri'),
             if (info != null && info.packs.isEmpty)
@@ -206,22 +224,35 @@ class _StoreScreenState extends ConsumerState<StoreScreen> {
               child: Column(
                   crossAxisAlignment: CrossAxisAlignment.stretch,
                   children: [
-                    Text(plus ? 'Plus açık ✓' : 'Bir kez al, hepsi açılsın',
+                    Text(plus ? 'Plus açık ✓' : 'Aylık abonelik',
                         style: display(18, color: plus ? LU.right : LU.ink)),
                     benefit(Icons.bolt, 'Sınırsız enerji', 'Zaman Çizgisi ve Seri turları enerji harcamaz.'),
-                    benefit(Icons.filter_alt, 'Tüm filtreler', 'Her konu filtresi açık.'),
-                    benefit(Icons.replay, 'Ücretsiz devam', 'Yanılınca reklamsız, jetonsuz devam et.'),
+                    benefit(Icons.block, 'Reklamsız', 'Hiçbir yerde reklam çıkmaz.'),
+                    benefit(Icons.redeem, 'Daha çok jeton',
+                        'Her gün +${info?.earnings['lineup.plus_daily'] ?? 5} jeton hediye, günlük bulmaca jetonu 2 kat.'),
+                    benefit(Icons.style, 'Kendi destelerin', 'Sınırsız deste yap, Plus arkadaşlarınla paylaş.'),
                     benefit(Icons.history, 'Bulmaca arşivi', 'Geçmiş günlerin bulmacalarını çöz.'),
                     if (!plus) ...[
                       const SizedBox(height: 8),
                       FilledButton(
                         onPressed: _busy || storePrices?.plus == null ? null : _buyPlus,
-                        child: Text(storePrices?.plus == null ? 'Plus' : 'Plus · ${storePrices!.plus}'),
+                        child: Text(storePrices?.plus == null ? 'Plus' : 'Plus · ${storePrices!.plus} / ay'),
                       ),
-                      const SizedBox(height: 4),
-                      Text('Tek seferlik ödeme, abonelik değil.',
-                          style: theme.textTheme.bodySmall, textAlign: TextAlign.center),
                     ],
+                    const SizedBox(height: 4),
+                    if (plus && home?.plus.expiresAt != null)
+                      Text('Dönem sonu: ${home!.plus.expiresAt!.day}.${home.plus.expiresAt!.month}.'
+                          '${home.plus.expiresAt!.year}',
+                          style: theme.textTheme.bodySmall, textAlign: TextAlign.center),
+                    Text(
+                      'İptal edilmezse her ay yenilenir. Google Play › Abonelikler bölümünden istediğin an iptal '
+                      'edebilirsin; dönem sonuna kadar Plus açık kalır. Desteler jetonla alınır, Plus ile açılmaz.',
+                      style: theme.textTheme.bodySmall,
+                      textAlign: TextAlign.center,
+                    ),
+                    if (!plus && storePrices != null)
+                      TextButton(
+                          onPressed: _busy ? null : _restore, child: const Text('Satın almayı geri yükle')),
                   ],
                 ),
             ),

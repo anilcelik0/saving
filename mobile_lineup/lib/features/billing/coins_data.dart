@@ -6,10 +6,11 @@ import '../session/session_controller.dart';
 
 /// Coin uses of the server (`billing.registry`, lineup_games/rewards.py). Prices / amounts come from the server.
 const spendJoker = 'lineup.joker';
+const spendSwap = 'lineup.swap';
 const spendContinue = 'lineup.continue';
 const spendArchive = 'lineup.archive';
 const spendEnergyRefill = 'lineup.energy_refill';
-const spendFilter = 'lineup.filter';
+const spendDeck = 'lineup.deck';
 const earnAd = 'lineup.ad';
 
 /// A store product that buys jeton (`CoinProduct` in admin; the id matches Play Console / RevenueCat).
@@ -80,7 +81,7 @@ class CoinService {
   final Ref _ref;
 
   /// Spends jeton on a registered use (the server checks and applies it atomically); [target] = run id / puzzle
-  /// number / tag. Returns the use's result (e.g. the joker's hint). Errors: ApiException `not_enough_coins`,
+  /// number / deck slug. Returns the use's result (e.g. the joker's hint). Errors: ApiException `not_enough_coins`,
   /// the use's own codes.
   Future<Map<String, dynamic>> spend(String key, {String target = ''}) async {
     final data = await _ref.read(apiClientProvider).post('billing/coins/spend/', data: {'key': key, 'ref': target});

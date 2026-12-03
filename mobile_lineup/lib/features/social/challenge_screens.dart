@@ -15,8 +15,11 @@ String outcomeText(String? outcome) => switch (outcome) {
       _ => 'Oynanıyor',
     };
 
-/// " · 2 joker" after a score (nothing without jokers).
-String jokerText(int jokers) => jokers == 0 ? '' : ' · $jokers joker';
+/// " · 2 joker, 1 devam" after a score (nothing without help).
+String helpText(int jokers, int continues) {
+  final parts = [if (jokers > 0) '$jokers joker', if (continues > 0) '$continues devam'];
+  return parts.isEmpty ? '' : ' · ${parts.join(', ')}';
+}
 
 /// Incoming, played and sent challenges + join by code.
 class ChallengesScreen extends ConsumerStatefulWidget {
@@ -93,7 +96,7 @@ class _ChallengesScreenState extends ConsumerState<ChallengesScreen> {
                         (r) => row(r, '${r.creator} · hedef ${r.creatorScore}'), 'Sana gönderilen meydan okuma yok.'),
                     section('Oynadıklarım', value.played,
                         (r) => row(r, '${r.creator}: ${r.creatorScore} · sen: ${r.myEntry?.score ?? '-'}'
-                            '${jokerText(r.myEntry?.jokersUsed ?? 0)} · ${outcomeText(r.myEntry?.outcome)}'),
+                            '${helpText(r.myEntry?.jokersUsed ?? 0, r.myEntry?.continuesUsed ?? 0)} · ${outcomeText(r.myEntry?.outcome)}'),
                         'Henüz bir meydan okuma oynamadın.'),
                     section('Gönderdiklerim', value.sent,
                         (r) => row(r, 'skorun ${r.creatorScore} · ${r.entries ?? 0} kişi oynadı'
@@ -201,7 +204,7 @@ class _ChallengeScreenState extends ConsumerState<ChallengeScreen> {
               const SizedBox(width: 16),
               Expanded(
                 child: Text(
-                  '$unit${jokerText(c.creatorJokers)}\n${c.expired ? 'Süresi doldu' : 'Son gün: '
+                  '$unit${helpText(c.creatorJokers, c.creatorContinues)}\n${c.expired ? 'Süresi doldu' : 'Son gün: '
                       '${c.expiresAt.day}.${c.expiresAt.month}.${c.expiresAt.year} · aynı kartlar, aynı sıra'}',
                   style: const TextStyle(fontSize: 13, color: LU.muted, height: 1.4),
                 ),
@@ -262,8 +265,8 @@ class _ChallengeScreenState extends ConsumerState<ChallengeScreen> {
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
                       Text('${outcomeText(mine.outcome)}!', style: display(22)),
-                      Text('Sen ${mine.score}${jokerText(mine.jokersUsed)} – ${c.creator} ${c.creatorScore}'
-                          '${jokerText(c.creatorJokers)}'),
+                      Text('Sen ${mine.score}${helpText(mine.jokersUsed, mine.continuesUsed)} – ${c.creator} ${c.creatorScore}'
+                          '${helpText(c.creatorJokers, c.creatorContinues)}'),
                     ],
                   ),
                 ),
@@ -280,7 +283,7 @@ class _ChallengeScreenState extends ConsumerState<ChallengeScreen> {
                 leading: Icon(e.finished ? Icons.check_circle_outline : Icons.hourglass_empty),
                 title: Text(e.username),
                 subtitle: Text(e.finished
-                    ? '${e.score} $unit${jokerText(e.jokersUsed)} · ${switch (e.outcome) {
+                    ? '${e.score} $unit${helpText(e.jokersUsed, e.continuesUsed)} · ${switch (e.outcome) {
                         'win' => '${c.creator} kaybetti',
                         'lose' => '${c.creator} kazandı',
                         _ => 'berabere',

@@ -4,8 +4,10 @@ import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../../config.dart';
+import '../../core/api_client.dart';
 import '../../core/providers.dart';
 import '../../core/theme.dart';
+import '../billing/coins_data.dart';
 import '../notifications/local_notices.dart';
 import '../session/session_controller.dart';
 import '../social/challenge_data.dart';
@@ -113,6 +115,10 @@ class HomeScreen extends ConsumerWidget {
                     ),
                   ),
                 ),
+              if (info?.gift case final gift?) ...[
+                const SizedBox(height: 14),
+                _GiftTile(amount: gift),
+              ],
               const SizedBox(height: 14),
               _DailyCard(daily: info?.daily, onTap: info?.daily == null ? null : () => context.go('/home/daily')),
               const SizedBox(height: 14),
@@ -167,6 +173,19 @@ class HomeScreen extends ConsumerWidget {
                 onTap: () async {
                   await context.push('/home/challenges');
                   ref.invalidate(challengeListsProvider);
+                },
+              ),
+              const SizedBox(height: 14),
+              _Tile(
+                icon: Icons.style,
+                iconBg: LU.accentSoft,
+                iconFg: LU.accentText,
+                title: 'Kendi destelerin',
+                subtitle: plus ? 'Deste yap, oyna, Plus arkadaşınla paylaş' : 'Plus ile kendi desteni yap',
+                badge: (info?.deckInvites ?? 0) > 0 ? '${info!.deckInvites} davet' : null,
+                onTap: () async {
+                  await context.push('/home/decks');
+                  ref.invalidate(homeProvider);
                 },
               ),
               const SizedBox(height: 14),
@@ -443,7 +462,7 @@ class _PlusTile extends StatelessWidget {
                   children: [
                     Text(active ? 'Line Up Plus açık' : 'Mağaza · Line Up Plus',
                         style: const TextStyle(fontWeight: FontWeight.w700, fontSize: 15)),
-                    Text(active ? 'Jeton paketleri ve geçmiş' : 'Jeton paketleri · Plus: hepsi bir kerede',
+                    Text(active ? 'Jeton paketleri ve geçmiş' : 'Jeton paketleri · Plus: reklamsız, sınırsız',
                         style: const TextStyle(fontSize: 13, color: LU.muted)),
                   ],
                 ),
@@ -488,5 +507,46 @@ class _CoinChip extends StatelessWidget {
             ),
           ),
         ),
+      );
+}
+
+/// Plus: today's jeton gift, taken with a tap.
+class _GiftTile extends ConsumerStatefulWidget {
+  const _GiftTile({required this.amount});
+
+  final int amount;
+
+  @override
+  ConsumerState<_GiftTile> createState() => _GiftTileState();
+}
+
+class _GiftTileState extends ConsumerState<_GiftTile> {
+  bool _busy = false;
+
+  Future<void> _claim() async {
+    if (_busy) return;
+    setState(() => _busy = true);
+    try {
+      final data = await ref.read(apiClientProvider).post('lineup/games/gift/');
+      ref.read(coinServiceProvider).refresh();
+      if (mounted) {
+        ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text('+${data['amount']} jeton hesabına yazıldı.')));
+      }
+    } on ApiException catch (e) {
+      if (mounted) ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(e.message)));
+      ref.invalidate(homeProvider);
+    } finally {
+      if (mounted) setState(() => _busy = false);
+    }
+  }
+
+  @override
+  Widget build(BuildContext context) => _Tile(
+        icon: Icons.redeem,
+        iconBg: LU.accentSoft,
+        iconFg: LU.accentText,
+        title: 'Günlük hediyen hazır',
+        subtitle: _busy ? 'Alınıyor...' : 'Plus: +${widget.amount} jeton, almak için dokun',
+        onTap: _claim,
       );
 }

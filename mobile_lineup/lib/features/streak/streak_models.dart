@@ -1,4 +1,4 @@
-import '../filters/run_filters.dart';
+import '../catalog/catalog_data.dart';
 import '../timeline/timeline_models.dart';
 
 /// A Streak run (`mode=streak`). [open] carries its value; [current] never does until it is guessed.
@@ -16,9 +16,12 @@ class StreakRun {
     required this.current,
     required this.history,
     this.missed = const {},
-    this.jokersUsed = 0,
+    this.hintsLeft = 0,
+    this.swapsLeft = 0,
+    this.canSwap = false,
     this.hintAnswer,
-    this.filter,
+    this.scope,
+    this.ownDeck = false,
   });
 
   factory StreakRun.fromJson(Map<String, dynamic> json) => StreakRun(
@@ -34,12 +37,15 @@ class StreakRun {
         current: json['current'] == null ? null : GameCard.fromJson(json['current'] as Map<String, dynamic>),
         history: [for (final c in json['history'] as List) GameCard.fromJson(c as Map<String, dynamic>)],
         missed: {for (final id in json['missed'] as List? ?? const []) id as String},
-        jokersUsed: json['jokers_used'] as int? ?? 0,
+        hintsLeft: json['jokers_left'] as int? ?? 0,
+        swapsLeft: json['swaps_left'] as int? ?? 0,
+        canSwap: json['can_swap'] as bool? ?? false,
         hintAnswer: switch (json['hint']) {
           {'answer': final String answer} => answer,
           _ => null,
         },
-        filter: RunFilter.ofRun(json),
+        scope: RunScope.ofRun(json),
+        ownDeck: json['own_deck'] as bool? ?? false,
       );
 
   final String id;
@@ -53,7 +59,7 @@ class StreakRun {
   final int score;
   final int best;
 
-  /// Stopped by a mistake and a continue is left (jeton / rewarded ad / Plus).
+  /// Stopped by a mistake and a continue is left (jeton / rewarded ad).
   final bool canContinue;
   final RunAttribute attribute;
   final GameCard open;
@@ -65,13 +71,19 @@ class StreakRun {
   /// Cards guessed wrong (sent once the run is over; several when it was continued).
   final Set<String> missed;
 
-  final int jokersUsed;
+  /// Jokers left in this run; a swap also needs another card.
+  final int hintsLeft;
+  final int swapsLeft;
+  final bool canSwap;
 
   /// Joker bought for the current card: higher | lower | equal (equal = either guess is right). null = none.
   final String? hintAnswer;
 
-  /// The topic / tag the run was narrowed to (null = mixed); "Yeni tur" keeps it.
-  final RunFilter? filter;
+  /// The category / deck the run was narrowed to (null = mixed); "Yeni tur" keeps it.
+  final RunScope? scope;
+
+  /// A Plus player's own deck: no challenge, no report of single cards.
+  final bool ownDeck;
 
   bool get isPlaying => status == 'playing';
 

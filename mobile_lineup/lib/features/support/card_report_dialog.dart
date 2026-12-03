@@ -6,10 +6,31 @@ import '../../core/providers.dart';
 import '../timeline/timeline_models.dart';
 
 /// "Hata bildir" for a card: shared support API, related object `lineup.card` (the server stores a card snapshot).
-Future<void> showCardReportDialog(BuildContext context, WidgetRef ref, GameCard card, {String screen = ''}) async {
+Future<void> showCardReportDialog(BuildContext context, WidgetRef ref, GameCard card, {String screen = ''}) =>
+    showReportDialog(
+      context,
+      title: 'Kartta hata bildir',
+      about: '${card.emoji} ${card.title}${card.value != null ? ' · ${card.value}' : ''}',
+      hint: 'Ne yanlış? (ör. yıl 1999 değil 2001)',
+      relatedType: 'lineup.card',
+      relatedId: card.id,
+      data: {'screen': screen, 'card_value': card.value ?? ''},
+    );
+
+/// A report about [relatedType] / [relatedId] (a card, or someone's own deck: `lineup.custom_deck`).
+Future<void> showReportDialog(
+  BuildContext context, {
+  required String title,
+  required String about,
+  required String hint,
+  required String relatedType,
+  required String relatedId,
+  Map<String, String> data = const {},
+}) async {
   final sent = await showDialog<bool>(
     context: context,
-    builder: (context) => _CardReportDialog(card: card, screen: screen),
+    builder: (context) => _ReportDialog(
+        title: title, about: about, hint: hint, relatedType: relatedType, relatedId: relatedId, data: data),
   );
   if (sent == true && context.mounted) {
     ScaffoldMessenger.of(context).showSnackBar(
@@ -18,17 +39,28 @@ Future<void> showCardReportDialog(BuildContext context, WidgetRef ref, GameCard 
   }
 }
 
-class _CardReportDialog extends ConsumerStatefulWidget {
-  const _CardReportDialog({required this.card, required this.screen});
+class _ReportDialog extends ConsumerStatefulWidget {
+  const _ReportDialog({
+    required this.title,
+    required this.about,
+    required this.hint,
+    required this.relatedType,
+    required this.relatedId,
+    required this.data,
+  });
 
-  final GameCard card;
-  final String screen;
+  final String title;
+  final String about;
+  final String hint;
+  final String relatedType;
+  final String relatedId;
+  final Map<String, String> data;
 
   @override
-  ConsumerState<_CardReportDialog> createState() => _CardReportDialogState();
+  ConsumerState<_ReportDialog> createState() => _ReportDialogState();
 }
 
-class _CardReportDialogState extends ConsumerState<_CardReportDialog> {
+class _ReportDialogState extends ConsumerState<_ReportDialog> {
   final _message = TextEditingController();
   bool _sending = false;
   String? _error;
@@ -48,9 +80,9 @@ class _CardReportDialogState extends ConsumerState<_CardReportDialog> {
       await ref.read(apiClientProvider).post('support/issues/', data: {
         'category': 'bug',
         'message': _message.text.trim(),
-        'related_type': 'lineup.card',
-        'related_id': widget.card.id,
-        'context': {'screen': widget.screen, 'card_value': widget.card.value ?? ''},
+        'related_type': widget.relatedType,
+        'related_id': widget.relatedId,
+        'context': widget.data,
       });
       if (mounted) Navigator.pop(context, true);
     } on ApiException catch (e) {
@@ -63,21 +95,20 @@ class _CardReportDialogState extends ConsumerState<_CardReportDialog> {
 
   @override
   Widget build(BuildContext context) {
-    final card = widget.card;
     return AlertDialog(
-      title: const Text('Kartta hata bildir'),
+      title: Text(widget.title),
       content: Column(
         mainAxisSize: MainAxisSize.min,
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Text('${card.emoji} ${card.title}${card.value != null ? ' · ${card.value}' : ''}'),
+          Text(widget.about),
           const SizedBox(height: 12),
           TextField(
             controller: _message,
             autofocus: true,
             maxLines: 3,
             decoration: InputDecoration(
-              hintText: 'Ne yanlış? (ör. yıl 1999 değil 2001)',
+              hintText: widget.hint,
               errorText: _error,
               border: const OutlineInputBorder(),
             ),

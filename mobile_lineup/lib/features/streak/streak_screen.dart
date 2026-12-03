@@ -7,11 +7,12 @@ import '../../core/game_ui.dart';
 import '../../core/theme.dart';
 import '../billing/coin_ui.dart';
 import '../billing/continue_offer.dart';
-import '../filters/run_filters.dart';
+import '../catalog/start_panel.dart';
 import '../home/energy_widgets.dart';
 import '../home/home_data.dart';
 import '../social/challenge_buttons.dart';
 import '../support/card_report_dialog.dart';
+import '../timeline/run_summary_page.dart';
 import '../timeline/timeline_models.dart';
 import 'streak_controller.dart';
 import 'streak_models.dart';
@@ -30,8 +31,9 @@ String _cap(String s) {
 }
 
 /// Streak mode: the open card shows its value; swipe the next card up (higher) or down (lower), or use the buttons.
-/// A mistake stops the run (jeton continues it up to 3 times). The server judges every guess. Full-width cards, no value axis while playing (by
-/// request 2026-12-02); when the run ends every revealed card is shown on a timeline page ([StreakTimelinePage]).
+/// A mistake stops the run (jeton continues it up to 3 times). The server judges every guess. Full-width cards, no
+/// value axis while playing (by request 2026-12-02); when the run ends every revealed card is shown on a timeline page
+/// ([RunSummaryPage]).
 class StreakScreen extends ConsumerWidget {
   const StreakScreen({super.key, this.runId, this.challengeCode});
 
@@ -54,12 +56,14 @@ class StreakScreen extends ConsumerWidget {
       if (last != null && !identical(last, previous?.value?.last)) {
         last.correct ? HapticFeedback.lightImpact() : HapticFeedback.heavyImpact();
       }
-      // The run just ended for good: its cards on a timeline, as a page of its own ("Turu bitir" opens it otherwise).
+      // The run just ended for good (the last mistake, the cards, or "Turu bitir"): its cards on a page of their own.
       final run = view.run;
+      final before = previous?.value?.run;
       if (run != null &&
+          before?.id == run.id &&
           !run.isPlaying &&
           !run.canContinue &&
-          previous?.value?.run?.isPlaying == true) {
+          (before!.isPlaying || before.canContinue)) {
         Future<void>.delayed(const Duration(milliseconds: 700), () {
           if (context.mounted) showStreakTimeline(context, run);
         });
@@ -155,25 +159,11 @@ class _Intro extends ConsumerWidget {
             ),
           ),
         const SizedBox(height: 20),
-        if (busy)
-          const Center(child: CircularProgressIndicator())
-        else
-          FilledButton.icon(
-            onPressed: () => ref.read(streakProvider(null).notifier).start(),
-            icon: const Icon(Icons.bolt),
-            label: const Text('Başla · 1 enerji'),
-          ),
-        if (!busy) ...[
-          const SizedBox(height: 8),
-          OutlinedButton.icon(
-            onPressed: () async {
-              final filter = await pickRunFilter(context, mode: 'streak');
-              if (filter != null) ref.read(streakProvider(null).notifier).start(filter: filter);
-            },
-            icon: const Icon(Icons.filter_alt_outlined),
-            label: const Text('Konu seçerek oyna'),
-          ),
-        ],
+        StartButtons(
+          mode: 'streak',
+          busy: busy,
+          onStart: (scope) => ref.read(streakProvider(null).notifier).start(scope: scope),
+        ),
       ],
     );
   }
@@ -192,11 +182,14 @@ class _Board extends ConsumerWidget {
     final controller = ref.read(provider.notifier);
     final a = run.attribute;
     final canGuess = run.isPlaying && run.current != null && !view.busy;
-    void report(GameCard card) => showCardReportDialog(context, ref, card, screen: 'streak');
+    void report(GameCard card) {
+      if (!run.ownDeck) showCardReportDialog(context, ref, card, screen: 'streak');
+    }
+
     final last = view.last;
     final hint = run.hintAnswer;
     final playing = run.isPlaying && run.current != null;
-    final topic = '${a.name}${run.filter?.tagName == null ? '' : ' · ${run.filter!.tagName}'}';
+    final topic = '${a.name}${run.scope == null ? '' : ' · ${run.scope!.name}'}';
     // The card just revealed: green when the guess was right, red when wrong.
     final tint = last == null || last.card.id != run.open.id
         ? null
@@ -206,28 +199,36 @@ class _Board extends ConsumerWidget {
 
     final header = Padding(
       padding: const EdgeInsets.fromLTRB(20, 0, 20, 10),
-      child: Row(
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
-          Expanded(
-            child: Text(
-              !playing
-                  ? topic
-                  : hint != null
-                      ? 'Joker: sıradaki kart ${switch (hint) {
-                          _higher => a.higherLabel,
-                          _lower => a.lowerLabel,
-                          _ => 'eşit; iki cevap da doğru',
-                        }}'
-                      : '$topic: sıradaki kart açık karttan…',
-              textAlign: playing ? TextAlign.start : TextAlign.center,
-              style: hint != null && playing
-                  ? const TextStyle(fontSize: 15, color: LU.accentText, fontWeight: FontWeight.w600)
-                  : const TextStyle(fontSize: 15, color: LU.muted),
-            ),
+          Text(
+            !playing
+                ? topic
+                : hint != null
+                    ? 'Joker: sıradaki kart ${switch (hint) {
+                        _higher => a.higherLabel,
+                        _lower => a.lowerLabel,
+                        _ => 'eşit; iki cevap da doğru',
+                      }}'
+                    : '$topic: sıradaki kart açık karttan…',
+            textAlign: TextAlign.center,
+            style: hint != null && playing
+                ? const TextStyle(fontSize: 15, color: LU.accentText, fontWeight: FontWeight.w600)
+                : const TextStyle(fontSize: 15, color: LU.muted),
           ),
           if (playing) ...[
-            const SizedBox(width: 8),
-            JokerButton(used: hint != null, onPressed: view.busy ? null : controller.joker),
+            const SizedBox(height: 8),
+            JokerBar(
+              hintLabel: 'Cevabı göster',
+              hintLeft: run.hintsLeft,
+              hintUsed: hint != null,
+              swapsLeft: run.swapsLeft,
+              canSwap: run.canSwap,
+              busy: view.busy,
+              onHint: controller.joker,
+              onSwap: controller.swap,
+            ),
           ],
         ],
       ),
@@ -294,124 +295,16 @@ class _Board extends ConsumerWidget {
   }
 }
 
-/// Every card of a finished run on a timeline (highest value on top, by `sort`), as a page of its own.
-Future<void> showStreakTimeline(BuildContext context, StreakRun run) => Navigator.of(context).push(
-      MaterialPageRoute<void>(fullscreenDialog: true, builder: (_) => StreakTimelinePage(run: run)),
+/// Every card of a finished run on a page of its own. `history` is newest first and holds every revealed card once
+/// the run is over; the open card is the last one.
+Future<void> showStreakTimeline(BuildContext context, StreakRun run) => showRunSummary(
+      context,
+      title: 'Serinin kartları',
+      attribute: run.attribute,
+      cards: [...run.history.reversed, run.open],
+      missed: run.missed,
+      result: 'seri ${run.score}',
     );
-
-class StreakTimelinePage extends StatelessWidget {
-  const StreakTimelinePage({super.key, required this.run});
-
-  final StreakRun run;
-
-  @override
-  Widget build(BuildContext context) {
-    final a = run.attribute;
-    // history is newest first and holds every revealed card once the run is over; the open card is the last one.
-    final revealed = [...run.history.reversed, run.open];
-    final order = {for (final (i, c) in revealed.indexed) c.id: i + 1};
-    final cards = <String, GameCard>{for (final c in revealed) c.id: c}.values.toList()
-      ..sort((x, y) => (y.sort ?? 0).compareTo(x.sort ?? 0));
-    return Scaffold(
-      body: SafeArea(
-        child: Column(
-          children: [
-            Padding(
-              padding: const EdgeInsets.fromLTRB(20, 12, 20, 4),
-              child: Row(
-                children: [
-                  Expanded(child: Text('Serinin kartları', style: display(22))),
-                  CircleIconButton(icon: Icons.close, tooltip: 'Kapat', onPressed: () => Navigator.of(context).pop()),
-                ],
-              ),
-            ),
-            Padding(
-              padding: const EdgeInsets.fromLTRB(20, 0, 20, 8),
-              child: Row(
-                children: [
-                  Expanded(
-                    child: Text('${a.name} · ${revealed.length} kart · seri ${run.score}',
-                        style: const TextStyle(color: LU.muted)),
-                  ),
-                ],
-              ),
-            ),
-            Padding(
-              padding: const EdgeInsets.symmetric(horizontal: 20),
-              child: Align(
-                alignment: Alignment.centerLeft,
-                child: Text('↑ ${a.higherLabel}',
-                    style: const TextStyle(fontSize: 12, fontWeight: FontWeight.w600, color: LU.onPrimarySoft)),
-              ),
-            ),
-            Expanded(
-              child: ListView(
-                padding: const EdgeInsets.fromLTRB(20, 6, 20, 6),
-                children: [
-                  for (final card in cards)
-                    _TimelineRow(card: card, order: order[card.id] ?? 0, missed: run.missed.contains(card.id)),
-                ],
-              ),
-            ),
-            Padding(
-              padding: const EdgeInsets.fromLTRB(20, 0, 20, 8),
-              child: Align(
-                alignment: Alignment.centerLeft,
-                child: Text('↓ ${a.lowerLabel}',
-                    style: const TextStyle(fontSize: 12, fontWeight: FontWeight.w600, color: LU.onAccentSoft)),
-              ),
-            ),
-            Padding(
-              padding: const EdgeInsets.fromLTRB(20, 0, 20, 16),
-              child: SizedBox(
-                width: double.infinity,
-                child: FilledButton(onPressed: () => Navigator.of(context).pop(), child: const Text('Tamam')),
-              ),
-            ),
-          ],
-        ),
-      ),
-    );
-  }
-}
-
-/// One card on the end timeline: value, title and when it came (#n); a card guessed wrong is red.
-class _TimelineRow extends StatelessWidget {
-  const _TimelineRow({required this.card, required this.order, required this.missed});
-
-  final GameCard card;
-  final int order;
-  final bool missed;
-
-  @override
-  Widget build(BuildContext context) => Container(
-        margin: const EdgeInsets.only(bottom: 8),
-        padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 10),
-        decoration: BoxDecoration(
-          color: missed ? const Color(0xFFFDE4E4) : LU.surface,
-          borderRadius: BorderRadius.circular(16),
-          boxShadow: LU.shadow,
-        ),
-        child: Row(
-          children: [
-            SizedBox(
-              width: 96,
-              child: FittedBox(
-                fit: BoxFit.scaleDown,
-                alignment: Alignment.centerLeft,
-                child: Text(card.value ?? '', style: display(18, color: missed ? LU.wrong : LU.primary)),
-              ),
-            ),
-            Expanded(
-              child: Text('${card.emoji.isEmpty ? '' : '${card.emoji} '}${card.title}',
-                  maxLines: 2, overflow: TextOverflow.ellipsis, style: const TextStyle(fontWeight: FontWeight.w600)),
-            ),
-            const SizedBox(width: 8),
-            Text(missed ? 'yanıldın' : '#$order', style: TextStyle(fontSize: 12, color: missed ? LU.wrong : LU.muted)),
-          ],
-        ),
-      );
-}
 
 class _GuessButton extends StatelessWidget {
   const _GuessButton(
@@ -586,7 +479,7 @@ class _SwipeCardState extends State<_SwipeCard> {
   }
 }
 
-class _EndPanel extends ConsumerStatefulWidget {
+class _EndPanel extends ConsumerWidget {
   const _EndPanel({required this.run, required this.busy, required this.provider, required this.challengeCode});
 
   final StreakRun run;
@@ -597,19 +490,8 @@ class _EndPanel extends ConsumerStatefulWidget {
   final String? challengeCode;
 
   @override
-  ConsumerState<_EndPanel> createState() => _EndPanelState();
-}
-
-class _EndPanelState extends ConsumerState<_EndPanel> {
-  bool _gaveUp = false;
-
-  @override
-  Widget build(BuildContext context) {
-    final run = widget.run;
-    final provider = widget.provider;
-    final challengeCode = widget.challengeCode;
-    final busy = widget.busy;
-    final offer = run.canContinue && !_gaveUp;
+  Widget build(BuildContext context, WidgetRef ref) {
+    final offer = run.canContinue;
     final record = run.score > 0 && run.score >= run.best;
     final title = switch (run.status) {
       'finished' => run.missed.isEmpty ? 'Bütün kartları bildin!' : 'Kartlar bitti',
@@ -631,10 +513,7 @@ class _EndPanelState extends ConsumerState<_EndPanel> {
               left: run.continuesLeft,
               max: run.maxContinues,
               onResumed: ref.read(provider.notifier).reload,
-              onGiveUp: () {
-                setState(() => _gaveUp = true);
-                showStreakTimeline(context, run);
-              },
+              onGiveUp: ref.read(provider.notifier).giveUp,
             ),
           ] else ...[
             const SizedBox(height: 8),
@@ -643,7 +522,7 @@ class _EndPanelState extends ConsumerState<_EndPanel> {
               icon: const Icon(Icons.timeline),
               label: const Text('Kartların sıralaması'),
             ),
-            if (challengeCode == null && !run.isPlaying) ...[
+            if (challengeCode == null && !run.ownDeck) ...[
               const SizedBox(height: 4),
               ChallengeFromRunButton(runId: run.id),
             ],
@@ -656,7 +535,7 @@ class _EndPanelState extends ConsumerState<_EndPanel> {
                       child: const Text('Sonucu gör'),
                     )
                   : FilledButton(
-                      onPressed: busy ? null : () => ref.read(provider.notifier).start(filter: run.filter),
+                      onPressed: busy ? null : () => ref.read(provider.notifier).start(scope: run.scope),
                       child: const Text('Yeni tur · ⚡1'),
                     ),
             ),

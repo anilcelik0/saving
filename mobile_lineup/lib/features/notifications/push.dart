@@ -25,7 +25,7 @@ final pushSessionProvider = Provider<void>((ref) {
 });
 
 /// FCM for the signed-in user: device token → server (`notifications/devices/`), a tapped push opens its screen
-/// (data {"type": "challenge", "code": ...}), a push while the app is open shows a SnackBar.
+/// (data {"type": "challenge", "code": ...} or {"type": "deck_invite"}), a push while the app is open shows a SnackBar.
 class PushService {
   PushService(this._ref);
 
@@ -84,6 +84,8 @@ class PushService {
     final code = message.data['code'];
     if (message.data['type'] == 'challenge' && code is String) {
       _ref.read(routerProvider).go('/home/challenges/$code');
+    } else if (message.data['type'] == 'deck_invite') {
+      _ref.read(routerProvider).go('/home/deck-invites');
     }
   }
 
@@ -95,7 +97,9 @@ class PushService {
       behavior: SnackBarBehavior.floating,
       duration: const Duration(seconds: 6),
       persist: false,
-      action: message.data['type'] == 'challenge' ? SnackBarAction(label: 'Aç', onPressed: () => _open(message)) : null,
+      action: const ['challenge', 'deck_invite'].contains(message.data['type'])
+          ? SnackBarAction(label: 'Aç', onPressed: () => _open(message))
+          : null,
     ));
   }
 

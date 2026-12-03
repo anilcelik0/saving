@@ -9,22 +9,23 @@ import '../../core/game_ui.dart';
 import '../../core/theme.dart';
 import '../billing/coin_ui.dart';
 import '../billing/continue_offer.dart';
-import '../filters/run_filters.dart';
+import '../catalog/start_panel.dart';
 import '../home/energy_widgets.dart';
 import '../social/challenge_buttons.dart';
 import '../support/card_report_dialog.dart';
+import 'run_summary_page.dart';
 import 'timeline_controller.dart';
 import 'timeline_models.dart';
 
 /// Timeline mode (Phase 8 design): the line fills the screen, highest value on top; the new card waits at the bottom
 /// with "?" for its value. Drag it up: it stays under the finger while the cards part smoothly where it would go
 /// (no magnet); letting go glides it into that gap and places it, and the next card slides in at the bottom. The start
-/// card is dragged onto the empty line first (display only: the server already put it there). A wrong card simply
-/// disappears and a life is lost. Every rule is checked by the server; there is no move timer.
+/// card is dragged onto the empty line first (display only: the server already put it there). A wrong card stops the
+/// run; a continue puts it in its place. Every rule is checked by the server; there is no move timer.
 class TimelineScreen extends ConsumerStatefulWidget {
   const TimelineScreen({super.key, this.runId, this.challengeCode});
 
-  /// A challenge run (null = the normal run being played, or the difficulty picker).
+  /// A challenge run (null = the normal run being played, or the start buttons).
   final String? runId;
   final String? challengeCode;
 
@@ -210,6 +211,20 @@ class _TimelineScreenState extends ConsumerState<TimelineScreen> with SingleTick
         last.correct ? HapticFeedback.lightImpact() : HapticFeedback.heavyImpact();
       }
       if (!view.busy && _pending != null) setState(() => _pending = null);
+      final run = view.run;
+      final before = previous?.value?.run;
+      if (run == null || before == null || run.id != before.id) return;
+      if (run.section > before.section) {
+        ScaffoldMessenger.of(context).showSnackBar(
+          SnackBar(content: Text('${run.section}. bölüm tamam! Sıradaki: ${run.section + 1} / ${run.sections}')),
+        );
+      }
+      // An own deck ended: all its cards on a page (the line only holds the last section).
+      if (run.cards.isNotEmpty && !run.isPlaying && !run.canContinue && (before.isPlaying || before.canContinue)) {
+        Future<void>.delayed(const Duration(milliseconds: 700), () {
+          if (context.mounted) _showSummary(context, run);
+        });
+      }
     });
 
     final async = ref.watch(_provider);
@@ -231,7 +246,7 @@ class _TimelineScreenState extends ConsumerState<TimelineScreen> with SingleTick
                     onAction: () => ref.invalidate(_provider),
                   ),
                 _ when view == null => const Center(child: CircularProgressIndicator()),
-                _ when run == null => _DifficultyPicker(busy: view.busy),
+                _ when run == null => _Intro(busy: view.busy),
                 _ => _board(context, view, run),
               },
             ),
@@ -257,7 +272,7 @@ class _TimelineScreenState extends ConsumerState<TimelineScreen> with SingleTick
                   padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
                   decoration: BoxDecoration(color: LU.primarySoft, borderRadius: BorderRadius.circular(14)),
                   child: Text(
-                      '${a.name}${run.filter?.tagName == null ? '' : ' · ${run.filter!.tagName}'} · üstte ${a.higherLabel}',
+                      '${a.name}${run.scope == null ? '' : ' · ${run.scope!.name}'} · üstte ${a.higherLabel}',
                       maxLines: 1,
                       overflow: TextOverflow.ellipsis,
                       style: const TextStyle(color: LU.onPrimarySoft, fontSize: 13, fontWeight: FontWeight.w600)),
@@ -268,6 +283,7 @@ class _TimelineScreenState extends ConsumerState<TimelineScreen> with SingleTick
                 TextSpan(children: [
                   TextSpan(text: '${run.score}', style: display(18)),
                   TextSpan(text: ' / ${run.goal} kart'),
+                  if (run.sections > 1) TextSpan(text: ' · bölüm ${run.section + 1}/${run.sections}'),
                 ]),
                 style: const TextStyle(fontSize: 14, color: LU.muted),
               ),
@@ -290,35 +306,40 @@ class _TimelineScreenState extends ConsumerState<TimelineScreen> with SingleTick
         if (playing)
           Padding(
             padding: const EdgeInsets.fromLTRB(20, 8, 20, 16),
-            child: Row(
+            child: Column(
+              mainAxisSize: MainAxisSize.min,
+              crossAxisAlignment: CrossAxisAlignment.stretch,
               children: [
-                Expanded(
-                  child: Text(
-                    intro
-                        ? 'İlk kartı yukarı, çizgiye sürükle'
-                        : view.busy || _pending != null
-                            ? 'Kontrol ediliyor...'
-                            : run.hintSlots != null
-                                ? _hintText(run, run.hintSlots!)
-                                : 'Kartı yukarı sürükle, kartlar aralanınca bırak',
-                    textAlign: intro ? TextAlign.center : TextAlign.start,
-                    style: run.hintSlots != null && !intro
-                        ? const TextStyle(fontSize: 13, color: LU.accentText, fontWeight: FontWeight.w600)
-                        : const TextStyle(fontSize: 13, color: LU.muted),
-                  ),
+                Text(
+                  intro
+                      ? 'İlk kartı yukarı, çizgiye sürükle'
+                      : view.busy || _pending != null
+                          ? 'Kontrol ediliyor...'
+                          : run.hintSlots != null
+                              ? _hintText(run, run.hintSlots!)
+                              : 'Kartı yukarı sürükle, kartlar aralanınca bırak',
+                  textAlign: TextAlign.center,
+                  style: run.hintSlots != null && !intro
+                      ? const TextStyle(fontSize: 13, color: LU.accentText, fontWeight: FontWeight.w600)
+                      : const TextStyle(fontSize: 13, color: LU.muted),
                 ),
                 if (!intro) ...[
-                  const SizedBox(width: 8),
-                  JokerButton(
-                    used: run.hintSlots != null,
-                    onPressed: view.busy || _pending != null ? null : ref.read(_provider.notifier).joker,
+                  const SizedBox(height: 8),
+                  JokerBar(
+                    hintLeft: run.hintsLeft,
+                    hintUsed: run.hintSlots != null,
+                    swapsLeft: run.swapsLeft,
+                    canSwap: run.canSwap,
+                    busy: view.busy || _pending != null,
+                    onHint: ref.read(_provider.notifier).joker,
+                    onSwap: ref.read(_provider.notifier).swap,
                   ),
                 ],
               ],
             ),
           )
         else
-          _EndPanel(run: run, last: view.last, provider: _provider, challengeCode: widget.challengeCode),
+          _EndPanel(run: run, busy: view.busy, provider: _provider, challengeCode: widget.challengeCode),
       ],
     );
   }
@@ -331,7 +352,8 @@ class _TimelineScreenState extends ConsumerState<TimelineScreen> with SingleTick
     final freshId = last != null
         ? (last.correct ? last.card.id : null)
         : (_introDone == run.id && run.line.length == 1 ? run.line.first.id : null);
-    void report(GameCard card) => showCardReportDialog(context, ref, card, screen: 'timeline');
+    final report =
+        run.ownDeck ? null : (GameCard card) => showCardReportDialog(context, ref, card, screen: 'timeline');
 
     const labelHeight = 20.0;
     final home = Rect.fromLTWH(0, size.height - _handHeight, size.width, _handHeight);
@@ -412,7 +434,7 @@ class _TimelineScreenState extends ConsumerState<TimelineScreen> with SingleTick
           card: card,
           height: row,
           tint: card.id == freshId ? _rightTint : null,
-          onReport: () => report(card),
+          onReport: report == null ? null : () => report(card),
         ),
       ));
     }
@@ -607,116 +629,55 @@ class _LineCard extends StatelessWidget {
   }
 }
 
-class _DifficultyPicker extends ConsumerWidget {
-  const _DifficultyPicker({required this.busy});
+void _showSummary(BuildContext context, RunState run) => showRunSummary(
+      context,
+      title: run.scope?.name ?? 'Turun kartları',
+      attribute: run.attribute,
+      cards: run.cards.isEmpty ? run.line : run.cards,
+      missed: run.missed,
+      result: '${run.score} / ${run.goal} doğru yerde',
+    );
+
+class _Intro extends ConsumerWidget {
+  const _Intro({required this.busy});
 
   final bool busy;
 
-  static const _levels = [
-    ('easy', 'Kolay', 'Tanınmış kartlar, değerler birbirinden uzak'),
-    ('normal', 'Normal', 'Daha geniş kart havuzu, daha yakın değerler'),
-    ('hard', 'Zor', 'Bütün kartlar, değerler çok yakın olabilir'),
-  ];
-
   @override
-  Widget build(BuildContext context, WidgetRef ref) {
-    final controller = ref.read(timelineProvider(null).notifier);
-    return ListView(
-      padding: const EdgeInsets.fromLTRB(20, 16, 20, 24),
-      children: [
-        Text('Kartları doğru sıraya diz', style: display(26)),
-        const SizedBox(height: 8),
-        const Text(
-          'Her yeni kartı çizgide doğru yere koy, 10 kartlık çizgiyi tamamla. Yanılınca tur durur; '
-          'jetonla en çok 3 kez devam edebilirsin.',
-          style: TextStyle(fontSize: 15, color: LU.muted, height: 1.4),
-        ),
-        const SizedBox(height: 24),
-        if (busy)
-          const Center(child: CircularProgressIndicator())
-        else
-          for (final (key, label, info) in _levels)
-            Padding(
-              padding: const EdgeInsets.only(bottom: 10),
-              child: Material(
-                color: LU.surface,
-                borderRadius: BorderRadius.circular(20),
-                child: InkWell(
-                  borderRadius: BorderRadius.circular(20),
-                  onTap: () => controller.start(key),
-                  child: Padding(
-                    padding: const EdgeInsets.all(18),
-                    child: Row(
-                      children: [
-                        Expanded(
-                          child: Column(
-                            crossAxisAlignment: CrossAxisAlignment.start,
-                            children: [
-                              Text(label, style: display(20)),
-                              const SizedBox(height: 2),
-                              Text(info, style: const TextStyle(fontSize: 13, color: LU.muted)),
-                            ],
-                          ),
-                        ),
-                        Container(
-                          padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 6),
-                          decoration: BoxDecoration(color: LU.accentSoft, borderRadius: BorderRadius.circular(12)),
-                          child: const Row(
-                            mainAxisSize: MainAxisSize.min,
-                            children: [
-                              Icon(Icons.bolt, size: 16, color: LU.onAccentSoft),
-                              Text('1', style: TextStyle(color: LU.onAccentSoft, fontWeight: FontWeight.w700)),
-                            ],
-                          ),
-                        ),
-                      ],
-                    ),
-                  ),
-                ),
-              ),
-            ),
-        if (!busy) ...[
-          const SizedBox(height: 6),
-          OutlinedButton.icon(
-            onPressed: () async {
-              final filter = await pickRunFilter(context, mode: 'timeline');
-              if (filter != null) controller.start(filter.difficulty, filter: filter);
-            },
-            icon: const Icon(Icons.filter_alt_outlined),
-            label: const Text('Konu seçerek oyna'),
+  Widget build(BuildContext context, WidgetRef ref) => ListView(
+        padding: const EdgeInsets.fromLTRB(20, 16, 20, 24),
+        children: [
+          Text('Kartları doğru sıraya diz', style: display(26)),
+          const SizedBox(height: 8),
+          const Text(
+            'Her yeni kartı çizgide doğru yere koy, 9 kartlık çizgiyi tamamla. Yanılınca tur durur; jetonla en çok '
+            '3 kez devam edebilirsin. İki jokerin var: kartın yerini göster, kartı değiştir.',
+            style: TextStyle(fontSize: 15, color: LU.muted, height: 1.4),
+          ),
+          const SizedBox(height: 24),
+          StartButtons(
+            mode: 'timeline',
+            busy: busy,
+            onStart: (scope) => ref.read(timelineProvider(null).notifier).start(scope: scope),
           ),
         ],
-      ],
-    );
-  }
+      );
 }
 
-class _EndPanel extends ConsumerStatefulWidget {
-  const _EndPanel({required this.run, required this.last, required this.provider, required this.challengeCode});
+class _EndPanel extends ConsumerWidget {
+  const _EndPanel({required this.run, required this.busy, required this.provider, required this.challengeCode});
 
   final RunState run;
-
-  /// The last move (a mistake: the panel shows the discarded card with its value).
-  final MoveResult? last;
+  final bool busy;
   final AsyncNotifierProvider<TimelineController, TimelineView> provider;
 
   /// Set for a challenge run: no new run from here, the result goes back to the challenge.
   final String? challengeCode;
 
   @override
-  ConsumerState<_EndPanel> createState() => _EndPanelState();
-}
-
-class _EndPanelState extends ConsumerState<_EndPanel> {
-  bool _gaveUp = false;
-
-  @override
-  Widget build(BuildContext context) {
-    final run = widget.run;
-    final provider = widget.provider;
-    final challengeCode = widget.challengeCode;
-    final last = widget.last;
-    final offer = run.canContinue && !_gaveUp;
+  Widget build(BuildContext context, WidgetRef ref) {
+    final offer = run.canContinue;
+    final missed = run.missedCard;
     final title = switch (run.status) {
       'won' => 'Çizgiyi tamamladın!',
       'lost' => offer ? 'Yanlış yer!' : 'Tur bitti',
@@ -729,10 +690,9 @@ class _EndPanelState extends ConsumerState<_EndPanel> {
         children: [
           Text(title, style: display(22), textAlign: TextAlign.center),
           const SizedBox(height: 4),
-          if (run.status == 'lost' && last != null && !last.correct) ...[
-            Text('${last.card.title} · ${last.card.value ?? ''}',
-                textAlign: TextAlign.center,
-                style: const TextStyle(color: LU.wrong, fontWeight: FontWeight.w600)),
+          if (missed != null) ...[
+            Text('${missed.title} · ${missed.value ?? ''}',
+                textAlign: TextAlign.center, style: const TextStyle(color: LU.wrong, fontWeight: FontWeight.w600)),
             const SizedBox(height: 4),
           ],
           Text('Skor ${run.score} / ${run.goal}', style: const TextStyle(color: LU.muted)),
@@ -743,10 +703,16 @@ class _EndPanelState extends ConsumerState<_EndPanel> {
               left: run.continuesLeft,
               max: run.maxContinues,
               onResumed: ref.read(provider.notifier).reload,
-              onGiveUp: () => setState(() => _gaveUp = true),
+              onGiveUp: ref.read(provider.notifier).giveUp,
             ),
           ] else ...[
-            if (challengeCode == null && !run.isPlaying) ...[
+            if (run.cards.isNotEmpty)
+              TextButton.icon(
+                onPressed: () => _showSummary(context, run),
+                icon: const Icon(Icons.timeline),
+                label: const Text('Kartların sıralaması'),
+              ),
+            if (challengeCode == null && !run.ownDeck) ...[
               const SizedBox(height: 8),
               ChallengeFromRunButton(runId: run.id),
             ],
@@ -760,7 +726,7 @@ class _EndPanelState extends ConsumerState<_EndPanel> {
                           child: const Text('Sonucu gör'),
                         )
                       : FilledButton(
-                          onPressed: () => ref.read(provider.notifier).newRun(),
+                          onPressed: busy ? null : () => ref.read(provider.notifier).start(scope: run.scope),
                           child: const Text('Yeni tur'),
                         ),
                 ),

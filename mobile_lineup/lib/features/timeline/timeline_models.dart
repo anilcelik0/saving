@@ -1,4 +1,4 @@
-import '../filters/run_filters.dart';
+import '../catalog/catalog_data.dart';
 
 /// Shapes of the `/lineup/games/runs/` payloads. A card's [GameCard.value] is only present after it was played.
 class GameCard {
@@ -64,9 +64,18 @@ class RunState {
     required this.line,
     required this.current,
     required this.canContinue,
-    this.jokersUsed = 0,
+    this.goal = 8,
+    this.section = 0,
+    this.sections = 1,
+    this.hintsLeft = 0,
+    this.swapsLeft = 0,
+    this.canSwap = false,
     this.hintSlots,
-    this.filter,
+    this.scope,
+    this.ownDeck = false,
+    this.missedCard,
+    this.missed = const {},
+    this.cards = const [],
   });
 
   factory RunState.fromJson(Map<String, dynamic> json) => RunState(
@@ -80,12 +89,24 @@ class RunState {
         line: [for (final c in json['line'] as List) GameCard.fromJson(c as Map<String, dynamic>)],
         current: json['current'] == null ? null : GameCard.fromJson(json['current'] as Map<String, dynamic>),
         canContinue: json['can_continue'] as bool? ?? false,
-        jokersUsed: json['jokers_used'] as int? ?? 0,
+        goal: json['goal'] as int? ?? (json['target'] as int) - 1,
+        section: json['section'] as int? ?? 0,
+        sections: (json['sections'] as List?)?.length ?? 1,
+        hintsLeft: json['jokers_left'] as int? ?? 0,
+        swapsLeft: json['swaps_left'] as int? ?? 0,
+        canSwap: json['can_swap'] as bool? ?? false,
         hintSlots: switch (json['hint']) {
           {'slots': final List slots} => [for (final s in slots) s as int],
           _ => null,
         },
-        filter: RunFilter.ofRun(json),
+        scope: RunScope.ofRun(json),
+        ownDeck: json['own_deck'] as bool? ?? false,
+        missedCard: switch (json['missed_card']) {
+          final Map<String, dynamic> card => GameCard.fromJson(card),
+          _ => null,
+        },
+        missed: {for (final id in json['missed'] as List? ?? const []) id as String},
+        cards: [for (final c in json['cards'] as List? ?? const []) GameCard.fromJson(c as Map<String, dynamic>)],
       );
 
   final String id;
@@ -97,30 +118,50 @@ class RunState {
   final int continuesUsed;
   final int maxContinues;
   final int score;
+
+  /// Cards on a full line (of the current section).
   final int target;
+
+  /// Cards to place in the whole run.
+  final int goal;
+
+  /// Long own decks are played in sections (0-based).
+  final int section;
+  final int sections;
   final RunAttribute attribute;
   final List<GameCard> line;
   final GameCard? current;
 
-  /// Stopped by a mistake and a continue is left (jeton / rewarded ad / Plus).
+  /// Stopped by a mistake and a continue is left (jeton / rewarded ad).
   final bool canContinue;
 
-  /// Jokers bought in this run (records still count; shown in challenges).
-  final int jokersUsed;
+  /// Jokers left in this run; a swap also needs another card.
+  final int hintsLeft;
+  final int swapsLeft;
+  final bool canSwap;
 
   /// Joker bought for the current card: the server slots (gaps counted from the lowest card) where it fits;
   /// several on a tie. null = no joker for this card.
   final List<int>? hintSlots;
 
-  /// The topic / tag the run was narrowed to (null = mixed).
-  final RunFilter? filter;
+  /// The category / deck the run was narrowed to (null = mixed); "Yeni tur" keeps it.
+  final RunScope? scope;
+
+  /// A Plus player's own deck: no challenge, no report of single cards.
+  final bool ownDeck;
+
+  /// The wrongly placed card of a stopped run, with its value.
+  final GameCard? missedCard;
+
+  /// Cards placed wrong (sent once the run is over).
+  final Set<String> missed;
+
+  /// Own deck, run over: every card that came (its line only holds the last section).
+  final List<GameCard> cards;
 
   bool get isPlaying => status == 'playing';
 
   int get continuesLeft => maxContinues - continuesUsed;
-
-  /// Cards to place correctly to win (the start card is already on the line).
-  int get goal => target - 1;
 }
 
 class MoveResult {

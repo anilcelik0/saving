@@ -3,14 +3,13 @@ import 'package:material_ui/material_ui.dart';
 
 import '../../core/api_client.dart';
 import '../../core/game_ui.dart';
-import '../../core/providers.dart';
 import '../../core/theme.dart';
 import '../home/home_data.dart';
 import 'coin_ui.dart';
 import 'coins_data.dart';
 import 'reward_ads.dart';
 
-/// After a mistake: play on for jeton or a rewarded ad (free for Plus), up to [max] times per run, or end the run.
+/// After a mistake: play on for jeton or a rewarded ad (no ads with Plus), up to [max] times per run, or end the run.
 /// The server resumes the run; [onResumed] reloads it.
 class ContinueOffer extends ConsumerStatefulWidget {
   const ContinueOffer({
@@ -29,8 +28,8 @@ class ContinueOffer extends ConsumerStatefulWidget {
   final int max;
   final Future<void> Function() onResumed;
 
-  /// "Turu bitir": the player ends the run here.
-  final VoidCallback onGiveUp;
+  /// "Turu bitir": the player ends the run here (told to the server).
+  final Future<void> Function() onGiveUp;
 
   @override
   ConsumerState<ContinueOffer> createState() => _ContinueOfferState();
@@ -39,17 +38,10 @@ class ContinueOffer extends ConsumerStatefulWidget {
 class _ContinueOfferState extends ConsumerState<ContinueOffer> {
   bool _busy = false;
 
-  Future<void> _run(Future<bool> Function() action) async {
+  Future<void> _guard(Future<void> Function() action) async {
     setState(() => _busy = true);
     try {
-      if (await action()) {
-        await widget.onResumed();
-        ref.invalidate(homeProvider);
-      } else if (mounted) {
-        ScaffoldMessenger.of(context).showSnackBar(
-          const SnackBar(content: Text('Reklam bitmeden kapatıldı; devam hakkı verilmedi.')),
-        );
-      }
+      await action();
     } on ApiException catch (e) {
       if (!mounted) return;
       if (e.code == 'not_enough_coins') {
@@ -62,27 +54,35 @@ class _ContinueOfferState extends ConsumerState<ContinueOffer> {
     }
   }
 
+  Future<void> _resumed() async {
+    ref.invalidate(homeProvider);
+    await widget.onResumed();
+  }
+
+  Future<void> _jeton() => _guard(() async {
+        await ref.read(coinServiceProvider).spend(spendContinue, target: widget.runId);
+        await _resumed();
+      });
+
+  Future<void> _ad() => _guard(() async {
+        if (await ref.read(rewardAdsProvider).watch(rewardContinue, ref: widget.runId)) {
+          await _resumed();
+        } else if (mounted) {
+          ScaffoldMessenger.of(context).showSnackBar(
+            const SnackBar(content: Text('Reklam bitmeden kapatıldı; devam hakkı verilmedi.')),
+          );
+        }
+      });
+
   @override
   Widget build(BuildContext context) {
     final home = ref.watch(homeProvider).value;
     final plus = home?.plus.active ?? false;
     final adsLeft = home?.adsLeftToday;
     final ads = ref.read(rewardAdsProvider);
-    final price = ref.watch(coinsProvider).value?.price(spendContinue);
-    final icon = _busy
-        ? const SizedBox.square(dimension: 18, child: CircularProgressIndicator(strokeWidth: 2))
-        : const Icon(Icons.workspace_premium);
-    final balance = ref.watch(coinsProvider).value?.balance;
-    Future<bool> spendJeton() async {
-      await ref.read(coinServiceProvider).spend(spendContinue, target: widget.runId);
-      return true;
-    }
-
-    Future<bool> plusContinue() async {
-      await ref.read(apiClientProvider).post('lineup/games/runs/${widget.runId}/continue/');
-      return true;
-    }
-
+    final coins = ref.watch(coinsProvider).value;
+    final price = coins?.price(spendContinue);
+    final balance = coins?.balance;
     return Column(
       mainAxisSize: MainAxisSize.min,
       crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -94,23 +94,19 @@ class _ContinueOfferState extends ConsumerState<ContinueOffer> {
             const SizedBox(width: 8),
             Flexible(
               child: Text(
-                '${widget.left} devam hakkın${plus || balance == null ? '' : ' · $balance jetonun'} var',
+                '${widget.left} devam hakkın${balance == null ? '' : ' · $balance jetonun'} var',
                 style: const TextStyle(fontSize: 13, color: LU.muted),
               ),
             ),
           ],
         ),
         const SizedBox(height: 10),
-        if (plus)
+        if (price != null)
           FilledButton.icon(
-            onPressed: _busy ? null : () => _run(plusContinue),
-            icon: icon,
-            label: const Text('Devam et (Plus)'),
-          )
-        else if (price != null)
-          FilledButton.icon(
-            onPressed: _busy ? null : () => _run(spendJeton),
-            icon: _busy ? icon : const Icon(Icons.toll),
+            onPressed: _busy ? null : _jeton,
+            icon: _busy
+                ? const SizedBox.square(dimension: 18, child: CircularProgressIndicator(strokeWidth: 2))
+                : const Icon(Icons.toll),
             label: Text('$price jetonla devam et'),
           ),
         const SizedBox(height: 6),
@@ -121,9 +117,7 @@ class _ContinueOfferState extends ConsumerState<ContinueOffer> {
               Expanded(
                 child: OutlinedButton.icon(
                   style: OutlinedButton.styleFrom(padding: const EdgeInsets.symmetric(horizontal: 8)),
-                  onPressed: _busy || !ads.available || adsLeft == 0
-                      ? null
-                      : () => _run(() => ads.watch(rewardContinue, ref: widget.runId)),
+                  onPressed: _busy || !ads.available || adsLeft == 0 ? null : _ad,
                   icon: const Icon(Icons.ondemand_video),
                   label: const FittedBox(fit: BoxFit.scaleDown, child: Text('Reklamla')),
                 ),
@@ -131,7 +125,8 @@ class _ContinueOfferState extends ConsumerState<ContinueOffer> {
               const SizedBox(width: 10),
             ],
             Expanded(
-              child: TextButton(onPressed: _busy ? null : widget.onGiveUp, child: const Text('Turu bitir')),
+              child: TextButton(
+                  onPressed: _busy ? null : () => _guard(widget.onGiveUp), child: const Text('Turu bitir')),
             ),
           ],
         ),

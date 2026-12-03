@@ -1,4 +1,4 @@
-// Device walkthrough of the jeton / joker / filter / archive / store flows (10.8g) against the backend the build
+// Device walkthrough of the jeton / joker / catalog / archive / store flows (10.8g, 11.4) against the backend the build
 // points at (API_URL). Not a unit test: it drives the real app on a phone and logs `LUTEST` lines to logcat
 // (STEP / PASS / FAIL / SHOT / ISSUE / DONE); tool/device_flow.sh takes a screenshot at every SHOT.
 // Every run on a cleared app creates a new guest on that backend.
@@ -74,6 +74,9 @@ Future<void> popTop(WidgetTester t) async {
 bool atHome() => has(find.text('Meydan okumalar')) && has(find.text('GÜNLÜK BULMACA', skipOffstage: false)) ||
     has(find.textContaining('GÜNLÜK BULMACA #'));
 
+/// Taps the joker whose label is [label] (it shows "price jeton · n kaldı" below).
+Future<void> joker(WidgetTester t, String label) => tapWait(t, find.text(label), ms: 2500);
+
 /// Back to the menu, scrolled to the top (the jeton / profile buttons live in its header).
 Future<void> backHome(WidgetTester t) async {
   for (var i = 0; i < 6 && !atHome(); i++) {
@@ -123,7 +126,7 @@ Future<void> endRun(WidgetTester t) async {
   if (has(find.text('Turu bitir'))) await tapWait(t, find.text('Turu bitir'), ms: 1200);
 }
 
-/// A Streak run left over from an earlier run (or started by the filter step): play it out and close its timeline
+/// A Streak run left over from an earlier run (or started by the catalog step): play it out and close its timeline
 /// page, so the screen shows the intro (or the end panel) again.
 Future<void> finishStreak(WidgetTester t) async {
   if (!has(find.widgetWithIcon(FilledButton, Icons.arrow_upward))) return;
@@ -182,11 +185,14 @@ void main() {
       await step('timeline: joker, play, continue with jeton', () async {
         await backHome(t);
         await tapWait(t, find.text('Zaman Çizgisi'), ms: 2000);
-        await shot(t, '06_timeline_picker');
-        await tapWait(t, find.text('Kolay'), ms: 3000);
+        await shot(t, '06_timeline_start');
+        await tapWait(t, find.textContaining('Karışık oyna'), ms: 3000);
         await place(t, 300); // the intro: start card onto the empty line
         await shot(t, '07_timeline_board');
-        await tapWait(t, find.textContaining('Joker ·'), ms: 2500);
+        await joker(t, 'Kartı değiştir');
+        await waitFor(t, find.textContaining('2 kaldı'));
+        await shot(t, '07b_timeline_swapped');
+        await joker(t, 'Yerini göster');
         await waitFor(t, find.textContaining('Joker: '));
         await shot(t, '08_timeline_joker');
         log('hint: ${(find.textContaining('Joker: ').evaluate().first.widget as Text).data}');
@@ -211,15 +217,15 @@ void main() {
       await step('streak: joker + play', () async {
         await backHome(t);
         await tapWait(t, find.text('Seri'), ms: 2500);
-        if (!has(find.textContaining('Başla'))) {
+        if (!has(find.textContaining('Karışık oyna'))) {
           await finishStreak(t);
           await backHome(t);
           await tapWait(t, find.text('Seri'), ms: 2500);
         }
-        await tapWait(t, find.textContaining('Başla'), ms: 3000);
+        await tapWait(t, find.textContaining('Karışık oyna'), ms: 3000);
         await waitFor(t, find.widgetWithIcon(FilledButton, Icons.arrow_upward));
         await shot(t, '12_streak_board');
-        await tapWait(t, find.textContaining('Joker ·'), ms: 2500);
+        await joker(t, 'Cevabı göster');
         await waitFor(t, find.textContaining('Joker: sıradaki kart'));
         await shot(t, '13_streak_joker');
         // the first guess by throwing the card up (the swipe), the rest with the buttons
@@ -245,36 +251,47 @@ void main() {
         await backHome(t);
       });
 
-      await step('filters: sheet, locked tag, topic run', () async {
+      await step('catalog: category, locked deck, deck run', () async {
         await backHome(t);
         await tapWait(t, find.text('Seri'), ms: 2500);
-        if (!has(find.text('Konu seçerek oyna'))) {
+        if (!has(find.text('Deste seçerek oyna'))) {
           await finishStreak(t);
           await backHome(t);
           await tapWait(t, find.text('Seri'), ms: 2500);
         }
-        await tapWait(t, find.text('Konu seçerek oyna'), ms: 3000);
-        await waitFor(t, find.text('Konu seç'));
+        await tapWait(t, find.text('Deste seçerek oyna'), ms: 3000);
+        await waitFor(t, find.text('Deste seç'));
         await idle(t, 1500);
-        await shot(t, '15_filter_sheet');
-        log('filter texts: ${texts()}');
-        final locked = find.byIcon(Icons.lock_outline);
-        if (has(locked)) {
-          await tapWait(t, locked, ms: 1200);
-          await shot(t, '16_filter_unlock_dialog');
-          await tapWait(t, find.text('Aç ve oyna'), ms: 2500);
-          await shot(t, '17_filter_after_unlock');
-          log('after unlock texts: ${texts()}');
-        } else {
-          log('no locked tag in the sheet');
+        await shot(t, '15_catalog');
+        log('catalog texts: ${texts()}');
+        await tapWait(t, find.byIcon(Icons.chevron_right), ms: 1200); // first category
+        await shot(t, '16_category');
+        await tapWait(t, find.byIcon(Icons.chevron_right), ms: 1200); // its first sub-category
+        await shot(t, '17_decks');
+        log('decks texts: ${texts()}');
+        if (has(find.byIcon(Icons.lock_outline))) {
+          await tapWait(t, find.byIcon(Icons.lock_outline), ms: 1200);
+          await shot(t, '17b_buy_dialog');
+          await tapWait(t, find.text('Vazgeç'), ms: 800);
         }
-        if (has(find.text('Konu seç'))) {
-          await tapWait(t, find.widgetWithIcon(ListTile, Icons.play_arrow), ms: 4000);
+        await tapWait(t, find.widgetWithIcon(ListTile, Icons.style), ms: 1500); // an owned deck
+        if (has(find.text('Rastgele'))) {
+          await shot(t, '18_attribute');
+          await tapWait(t, find.text('Rastgele'), ms: 4000);
         }
-        if (has(find.text('Konu seç'))) throw TestFailure('topic tap did not start a run: ${texts()}');
-        await shot(t, '18_filter_run');
-        log('filtered run texts: ${texts()}');
+        if (has(find.text('Deste seç'))) throw TestFailure('deck tap did not start a run: ${texts()}');
+        await shot(t, '18b_deck_run');
+        log('deck run texts: ${texts()}');
         await finishStreak(t); // leave no run behind for the next test run
+        await backHome(t);
+      });
+
+      await step('own decks page', () async {
+        await backHome(t);
+        await t.scrollUntilVisible(find.text('Kendi destelerin'), 300, scrollable: find.byType(Scrollable).first);
+        await tapWait(t, find.text('Kendi destelerin'), ms: 2500);
+        await shot(t, '18c_own_decks');
+        log('own decks texts: ${texts()}');
         await backHome(t);
       });
 

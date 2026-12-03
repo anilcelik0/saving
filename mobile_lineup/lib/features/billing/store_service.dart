@@ -21,7 +21,8 @@ class StorePrices {
 
 /// Google Play purchases through RevenueCat. The app user id is the server user id, so RevenueCat's webhook
 /// credits the right account (jeton packs: `CoinProduct`; Plus: entitlement `plus`). The client never grants
-/// anything itself: after a purchase it waits for the server. Plus is the current offering's Lifetime package.
+/// anything itself: after a purchase it waits for the server. Plus is the current offering's Monthly package
+/// (auto-renewing subscription; cancelled in Google Play).
 class StoreService {
   String? _userId;
 
@@ -44,7 +45,7 @@ class StoreService {
         for (final p in packs) p.productId,
       ], productCategory: ProductCategory.nonSubscription);
       final offerings = await Purchases.getOfferings();
-      return StorePrices({for (final p in products) p.identifier: p}, offerings.current?.lifetime);
+      return StorePrices({for (final p in products) p.identifier: p}, offerings.current?.monthly);
     } on PlatformException catch (e) {
       throw _error(e);
     }
@@ -68,12 +69,23 @@ class StoreService {
   Future<bool> buyPlus(String userId) async {
     await _ensure(userId);
     try {
-      final package = (await Purchases.getOfferings()).current?.lifetime;
+      final package = (await Purchases.getOfferings()).current?.monthly;
       if (package == null) throw ApiException('Plus mağazada bulunamadı.', code: 'product_missing');
       await Purchases.purchase(PurchaseParams.package(package));
       return true;
     } on PlatformException catch (e) {
       if (PurchasesErrorHelper.getErrorCode(e) == PurchasesErrorCode.purchaseCancelledError) return false;
+      throw _error(e);
+    }
+  }
+
+  /// Asks the store for this Google account's subscription again (RevenueCat then tells the server). True = a Plus
+  /// subscription was found.
+  Future<bool> restore(String userId) async {
+    await _ensure(userId);
+    try {
+      return (await Purchases.restorePurchases()).entitlements.active.containsKey('plus');
+    } on PlatformException catch (e) {
       throw _error(e);
     }
   }

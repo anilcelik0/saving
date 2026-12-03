@@ -1,5 +1,5 @@
 import '../../core/api_client.dart';
-import '../filters/run_filters.dart';
+import '../catalog/catalog_data.dart';
 import 'timeline_models.dart';
 
 /// `lineup_games` endpoints (/api/v1/lineup/games/runs/...).
@@ -18,11 +18,15 @@ class TimelineApi {
   Future<RunState> get(String runId) async =>
       RunState.fromJson(await _api.get('lineup/games/runs/$runId/') as Map<String, dynamic>);
 
-  Future<RunState> start({required String difficulty, RunFilter? filter}) async {
-    final data = await _api.post('lineup/games/runs/',
-        data: {'mode': 'timeline', 'difficulty': filter?.difficulty ?? difficulty, ...?filter?.params});
+  /// [scope] null = mixed.
+  Future<RunState> start({RunScope? scope}) async {
+    final data = await _api.post('lineup/games/runs/', data: {'mode': 'timeline', ...?scope?.params});
     return RunState.fromJson(data as Map<String, dynamic>);
   }
+
+  /// "Turu bitir": no more continues.
+  Future<RunState> giveUp(String runId) async =>
+      RunState.fromJson(await _api.post('lineup/games/runs/$runId/give-up/') as Map<String, dynamic>);
 
   /// [slot] = gap index (0 = above the first card).
   Future<(MoveResult, RunState)> move(String runId, int slot) async {
