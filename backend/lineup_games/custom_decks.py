@@ -142,11 +142,13 @@ def detail_payload(user, deck_id) -> dict:
         DeckInvite.Status.PENDING, DeckInvite.Status.ACCEPTED]), pk=deck_id).select_related("owner").distinct().first())
     if deck is None:
         raise NotFound("Deste bulunamadı.", code="deck_not_found")
+    mine = deck.invites.filter(user=user).first()
     return {
         **_summary(deck, user, _plus(user)), "unit": deck.unit, "lower_label": deck.lower_label,
         "higher_label": deck.higher_label,
         "card_list": [{"id": str(c.pk), "title": c.title, "subtitle": c.subtitle, "value": c.input_value(),
                        "display": c.display()} for c in deck.cards.all()],
+        "my_invite": {"id": str(mine.pk), "status": mine.status} if mine else None,
         "invites": [_invite_row(i) for i in deck.invites.select_related("user", "deck__owner")]
         if deck.owner_id == user.pk else [],
     }

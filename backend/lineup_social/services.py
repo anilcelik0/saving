@@ -138,7 +138,7 @@ def on_run_finished(sender, run: Run, **kwargs) -> None:
 # ---------------------------------------------------------------- payloads
 def _entry_payload(entry: ChallengeEntry, target: int) -> dict:
     run = entry.run
-    finished = run.status in DONE
+    finished = run.status in DONE and not can_continue(run)  # a stopped run may still go on
     return {"username": entry.user.username, "run_id": str(run.pk), "score": run.score, "status": run.status,
             "jokers_used": run.jokers_used + run.swaps_used, "continues_used": run.continues_used,
             "finished": finished, "outcome": _outcome(run.score, target) if finished else None}
