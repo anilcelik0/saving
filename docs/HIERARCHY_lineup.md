@@ -4,7 +4,7 @@ Kategori ağacının karar dosyası. Ağaç yukarıdan aşağıya kararlaştır�
 Kart ve deste kuralları: [CARDS_lineup.md](CARDS_lineup.md).
 
 - **Çizim:** https://claude.ai/artifact/T58aVtL623KriRxwaNnjAV (beyaz tahta; her karar oraya ve bu dosyaya birlikte işlenir)
-- **Şu anki adım:** 2. Ana kategorilerin tek tek incelenmesi, Kültür için modern kategori önerileri, sonra 7 Bilim
+- **Şu anki adım:** 2. Ana kategorilerin tek tek incelenmesi, sıradaki 7 Bilim
 - Son güncelleme: 2026-12-04
 
 ## Ana kategoriler
@@ -15,7 +15,7 @@ Kart ve deste kuralları: [CARDS_lineup.md](CARDS_lineup.md).
 | 2 | 🌍 Coğrafya | Türkiye (İller · Dağlar · Göller ve barajlar · Nehirler), Dünya ülkeleri (Ülkeler), Dünyanın doğası (Dağlar · Nehirler · Göller · Adalar · Çöller) | kararlı |
 | 3 | 📚 Edebiyat | Türk edebiyatı (Eserler · Şair ve yazarlar), Dünya edebiyatı (Eserler · Şair ve yazarlar · Nobel Edebiyat Ödülü) | kararlı |
 | 4 | 🎨 Sanat | Resim ve heykel (Ünlü eserler · Ressam ve heykeltıraşlar), Mimari (Türkiye'nin yapıları · Dünyanın yapıları) | kararlı |
-| 5 | 🎭 Kültür | Mutfak (Türk mutfağı · Dünya mutfağı), Kültürel miras (UNESCO Dünya Mirası), Diller (Dünya dilleri) | kararlı |
+| 5 | 🎭 Kültür | Mutfak (Türk mutfağı · Dünya mutfağı), Kültürel miras (UNESCO Dünya Mirası), Diller (Dünya dilleri), Popüler kültür (Çizgi roman ve animasyon karakterleri · Oyuncaklar ve kutu oyunları · Festivaller · Emojiler) | kararlı |
 | 6 | 👥 Sosyal | Markalar (Markalar), İnternet (Viral videolar), Toplum ve ekonomi (Ülkelerde yaşam) | kararlı |
 | 7 | 🔬 Bilim | 📐 Matematik | bekliyor |
 | 8 | ⚽ Spor | | bekliyor |
@@ -124,9 +124,14 @@ Oynanış kategorisi = 3. kat (tahtada yeşil, ortak parametresiyle), konular = 
 | Mutfak | Dünya mutfağı | Kalori / 100 g (USDA) | ek: Protein, Yağ; 1 deste, bilinen yemekler |
 | Kültürel miras | UNESCO Dünya Mirası | Listeye giriş yılı | Türkiye'den · Dünyadan |
 | Diller | Dünya dilleri | Konuşan sayısı (Ethnologue 2025) | Dünya dilleri · Türk dilleri (ağızlar yok) |
+| Popüler kültür | Çizgi roman ve animasyon karakterleri | İlk çıkış yılı | Süper kahramanlar · Avrupa çizgi romanları · Çizgi film karakterleri · Türk karakterleri |
+| Popüler kültür | Oyuncaklar ve kutu oyunları | Çıkış yılı | 1–2 deste |
+| Popüler kültür | Festivaller | İlk düzenlenme yılı | Türkiye · Dünya |
+| Popüler kültür | Emojiler | Unicode'a eklenme yılı | 1 deste |
 
 - Sınır: Kültür = mutfak, miras, dil; bugünün toplumu (markalar, viral, istatistik) Sosyal'de.
 - Somut olmayan miras ve coğrafi işaretli lezzetler yok.
+- Çizgi film karakteri burada, animasyon filmi Sinema'da; video oyunları Teknoloji'de. Festivalde ziyaretçi sayısı yok (yıldan yıla değişir).
 - Mutfak: deste başına tek kaynak, standart tarif.
 - Hem Mimari'de hem UNESCO'da olan yapı (Ayasofya): iki kart, aynı `subject_key`.
 - Sınıf etiketleri: `Bölge: ...`, `Tür: ...` (ör. Tatlı), `Kıta: ...`.
@@ -154,6 +159,7 @@ Oynanış kategorisi = 3. kat (tahtada yeşil, ortak parametresiyle), konular = 
 - 2026-12-04: Deste serisi: büyük set aynı adlı destelere bölünür, son deste 12'den az olabilir, oyuncu tek deste görür.
 - 2026-12-04: Coğrafya ağacı (yukarıdaki tablo). Tek desteli doğa kategorileri en büyük / en yüksek 12 ile.
 - 2026-12-04: Edebiyat ağacı (yukarıdaki tablo). Türk eserleri döneme göre bölünür; Divan ve halk edebiyatı kalır.
+- 2026-12-04: Kültür'e Popüler kültür eklendi (karakterler, oyuncaklar, festivaller, emojiler); başka modern kategori yok.
 - 2026-12-04: Sosyal ağacı (yukarıdaki tablo); uygulamalar Teknoloji'ye.
 - 2026-12-04: Kültür ağacı (yukarıdaki tablo); somut olmayan miras ve coğrafi işaret yok, mutfak 1'er deste.
 - 2026-12-04: Sanat ağacı (yukarıdaki tablo); yapım yılı = bitiş yılı.
