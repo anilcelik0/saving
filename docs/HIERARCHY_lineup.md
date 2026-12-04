@@ -46,13 +46,14 @@ Karar değildir; sırası gelen kategoride konuşulur.
    kategorinin kartları sık tekrar eder.
 3. **Kart tek destede:** kart yalnızca bir destede durur. Konu (4. kat) birden çok oynanış kategorisinde görünebilir;
    desteleri aynıdır.
-4. **Oynanış kategorisi:** admin'de işaretlenir ve ortak parametresi vardır; altındaki bütün desteler bunu taşır. Üst
+4. **Oynanış kategorisi:** her ana kategoride **3. kat**tır (ana > grup > oynanış kategorisi > isteğe bağlı konu);
+   3. katı olmayan ana kategori kaldırılır. Ortak parametresi vardır; altındaki bütün desteler bunu taşır. Üst
    kategori seçilince rastgele bir oynanış kategorisi gelir. Altında isteğe bağlı konular (en az bir tam deste) ek
    parametre ekleyebilir; konu doğrudan da oynanır.
 
 ## 1 Tarih: oynanış kategorileri ve konular
 
-Oynanış kategorisi = 3. kat. Konuya özel ek parametreler ortak parametreye eklenir.
+Oynanış kategorisi = 3. kat (tahtada yeşil, ortak parametresiyle), konular = 4. kat (sarı, ek parametresiyle). Konuya özel ek parametreler ortak parametreye eklenir.
 
 | Oynanış kategorisi | Ortak parametre | Konular (4. kat) | Konuya özel ek parametre |
 |---|---|---|---|
@@ -76,5 +77,5 @@ Oynanış kategorisi = 3. kat. Konuya özel ek parametreler ortak parametreye ek
 - 2026-12-03: 12 ana kategori belirlendi. Oyunlar ve diğer isteğe bağlı öneriler ana kategori değil. Matematik, Bilim'in altında.
 - 2026-12-03: Sosyal geniş kapsamlı kalır; içeriği sırası gelince belirlenir.
 - 2026-12-04: Yalnızca en alt kategori oynanır; üst kategori rastgele bir en alt kategori seçer (CLAUDE.md). Sıra: önce kart toplama ve hiyerarşi, sonra backend + mobil, sonra kartlar DB'ye.
-- 2026-12-04: Oynanış kategorisi admin'de işaretlenir; konular (4. kat) isteğe bağlı, birden çok oynanış kategorisinde görünebilir (tek yer kuralı kalktı, kart yine tek destede). Tartışmalı tarihte Türk resmî kaynakları esas; yine tartışmalıysa kart alınmaz. Dünya savaşları ayrı oynanış kategorisi.
+- 2026-12-04: Oynanış kategorisi her ana kategoride 3. kattır; 3. katı çıkmayan ana kategori kaldırılır. Parametreler ve konular tahtada ayrı kutular; konular (4. kat) isteğe bağlı, birden çok oynanış kategorisinde görünebilir (tek yer kuralı kalktı, kart yine tek destede). Tartışmalı tarihte Türk resmî kaynakları esas; yine tartışmalıysa kart alınmaz. Dünya savaşları ayrı oynanış kategorisi.
 - 2026-12-04: Tarih ağacı: Türk tarihi / Dünya tarihi (çağlara göre) / Tarihî kişiler. Savaş ve antlaşmalar dönemine dağılır. Yaşayan siyasetçi ve güncel siyasi olay yok. Sosyal'den "Ünlü kişiler" çıkarıldı.

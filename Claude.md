@@ -115,8 +115,9 @@ Planned later (decided in their phase): live race (Django Channels; see PROGRESS
      12 = 1 start + 8 to place + 3 spare for the swap joker. A run on a scope (mixed / category / deck) splits its 12
      cards evenly level by level over the tree (`engine/allocate.py`); the compared attribute is common to every
      usable deck of the scope. Streak shuffles all cards of the scope. No difficulty. Cards: `docs/CARDS_lineup.md`.
-   - **Play categories (decided 2026-12-04, not built yet):** a category ticked in admin as a *play category* carries
-     the common attribute(s); every deck below it has them (checked when a deck is published); no attribute is needed
+   - **Play categories (decided 2026-12-04, not built yet):** the **3rd level** of the tree is always the *play
+     category* (main > group > play category > optional topic); a main category without a 3rd level is dropped. A play
+     category carries the common attribute(s); every deck below it has them (checked when a deck is published); no attribute is needed
      across play categories. Below a play category optional *topics* (e.g. Savaşlar, Antlaşmalar) hold the decks; a
      topic may add its own attributes on top and may sit under **several** play categories (shown in each, same decks;
      its decks then carry the common attributes of every parent). A topic exists only with at least one full deck.
