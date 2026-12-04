@@ -4,7 +4,7 @@ Kategori ağacının karar dosyası. Ağaç yukarıdan aşağıya kararlaştır�
 Kart ve deste kuralları: [CARDS_lineup.md](CARDS_lineup.md).
 
 - **Çizim:** https://claude.ai/artifact/T58aVtL623KriRxwaNnjAV (beyaz tahta; her karar oraya ve bu dosyaya birlikte işlenir)
-- **Şu anki adım:** 2. Ana kategorilerin tek tek incelenmesi, sıradaki 4 Sanat
+- **Şu anki adım:** 2. Ana kategorilerin tek tek incelenmesi, sıradaki 5 Kültür
 - Son güncelleme: 2026-12-04
 
 ## Ana kategoriler
@@ -14,7 +14,7 @@ Kart ve deste kuralları: [CARDS_lineup.md](CARDS_lineup.md).
 | 1 | 📜 Tarih | Türk tarihi (İlk Türk devletleri ve Selçuklular · Osmanlı · Kurtuluş Savaşı ve Cumhuriyet), Dünya tarihi (İlk Çağ · Orta Çağ · Yeni Çağ · Yakın Çağ · Dünya savaşları), Tarihî kişiler (Türk tarihinden · Dünya tarihinden) | kararlı (konular aşağıda) |
 | 2 | 🌍 Coğrafya | Türkiye (İller · Dağlar · Göller ve barajlar · Nehirler), Dünya ülkeleri (Ülkeler), Dünyanın doğası (Dağlar · Nehirler · Göller · Adalar · Çöller) | kararlı |
 | 3 | 📚 Edebiyat | Türk edebiyatı (Eserler · Şair ve yazarlar), Dünya edebiyatı (Eserler · Şair ve yazarlar · Nobel Edebiyat Ödülü) | kararlı |
-| 4 | 🎨 Sanat | | bekliyor |
+| 4 | 🎨 Sanat | Resim ve heykel (Ünlü eserler · Ressam ve heykeltıraşlar), Mimari (Türkiye'nin yapıları · Dünyanın yapıları) | kararlı |
 | 5 | 🎭 Kültür | | bekliyor |
 | 6 | 👥 Sosyal | | bekliyor |
 | 7 | 🔬 Bilim | 📐 Matematik | bekliyor |
@@ -31,7 +31,6 @@ Karar değildir; sırası gelen kategoride konuşulur.
 | Kategori | Konuşulacak |
 |---|---|
 | Coğrafya | Hazır kart: 81 il |
-| Sanat | Mimari ve yapılar |
 | Kültür | Yemek; Sosyal ile sınırı |
 | Sosyal | Kullanıcının fikirleri: viral videolar (çıkış yılı), ünlü kişiler, toplumun ekonomik ve çevresel dağılımları (inanç tahtadan çıkarıldı). Öneri: markalar. Dikkat: ünlülerde sporcu / yazar / oyuncu ile çakışma; dağılım verisinde ölçüm yılı |
 | Bilim | Matematik (karar verildi), uzay, insan vücudu |
@@ -104,6 +103,21 @@ Oynanış kategorisi = 3. kat (tahtada yeşil, ortak parametresiyle), konular = 
 - Nobel kartı yazar kartından ayrıdır; aynı kişi bir turda bir kez gelir (`subject_key`).
 - Bir eser tek destede: Fantastik ve bilimkurgu dönem konularıyla çakışırsa kart yalnızca birine konur.
 
+## 4 Sanat: oynanış kategorileri ve konular
+
+| 2. kat | Oynanış kategorisi | Ortak parametre | Konular / ek parametre |
+|---|---|---|---|
+| Resim ve heykel | Ünlü eserler | Yapım yılı | Rönesans ve Barok · 18–19. yüzyıl · Modern sanat (1900 sonrası) · Türk resmi |
+| Resim ve heykel | Ressam ve heykeltıraşlar | Doğum tarihi | Türk sanatçılar · Dünya sanatçıları; ek: Ölüm tarihi, Ömür (vefat etmişler destesinde) |
+| Mimari | Türkiye'nin yapıları | Yapım yılı | Selçuklu ve Osmanlı (Mimar Sinan dahil) · Cumhuriyet dönemi |
+| Mimari | Dünyanın yapıları | Yapım yılı | Antik yapılar · Orta Çağ ve sonrası · Gökdelenler (ek: Yükseklik) |
+
+- Sanat = görsel sanatlar + mimari; Müzik ve Sinema ayrı ana kategoriler.
+- Yapım yılı = bitiş yılı (Mona Lisa, katedraller gibi yıllara yayılan eserde de); alt yazıya ek söz gerekmez.
+  Kaynakta bitiş yılı yoksa kart alınmaz.
+- Sınıf etiketi: `Akım: ...` (ör. `Akım: Empresyonizm`).
+- Mimar Sinan ayrı konu değil; kart yeterse sonra ortak konu olabilir.
+
 ## Kararlar
 
 - 2026-12-03: Kartlar resimli olabilir; resmi olmayan kartta emoji gösterilir.
@@ -114,6 +128,7 @@ Oynanış kategorisi = 3. kat (tahtada yeşil, ortak parametresiyle), konular = 
 - 2026-12-04: Deste serisi: büyük set aynı adlı destelere bölünür, son deste 12'den az olabilir, oyuncu tek deste görür.
 - 2026-12-04: Coğrafya ağacı (yukarıdaki tablo). Tek desteli doğa kategorileri en büyük / en yüksek 12 ile.
 - 2026-12-04: Edebiyat ağacı (yukarıdaki tablo). Türk eserleri döneme göre bölünür; Divan ve halk edebiyatı kalır.
+- 2026-12-04: Sanat ağacı (yukarıdaki tablo); yapım yılı = bitiş yılı.
 - 2026-12-04: Sınıflandırma modu (ileride, zamansız): kart iki sınıftan hangisine ait (ör. "İslamiyet öncesi mi?",
   "göl mü nehir mi?"). Kart toplanırken sınıf etiketleri de yazılır (CARDS_lineup.md §3); iki hazır deste de
   karşılaştırılabilir.
