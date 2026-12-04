@@ -4,7 +4,7 @@ Kategori ağacının karar dosyası. Ağaç yukarıdan aşağıya kararlaştır�
 Kart ve deste kuralları: [CARDS_lineup.md](CARDS_lineup.md).
 
 - **Çizim:** https://claude.ai/artifact/T58aVtL623KriRxwaNnjAV (beyaz tahta; her karar oraya ve bu dosyaya birlikte işlenir)
-- **Şu anki adım:** 2. Ana kategorilerin tek tek incelenmesi, sıradaki 5 Kültür
+- **Şu anki adım:** 2. Ana kategorilerin tek tek incelenmesi, sıradaki 6 Sosyal
 - Son güncelleme: 2026-12-04
 
 ## Ana kategoriler
@@ -15,7 +15,7 @@ Kart ve deste kuralları: [CARDS_lineup.md](CARDS_lineup.md).
 | 2 | 🌍 Coğrafya | Türkiye (İller · Dağlar · Göller ve barajlar · Nehirler), Dünya ülkeleri (Ülkeler), Dünyanın doğası (Dağlar · Nehirler · Göller · Adalar · Çöller) | kararlı |
 | 3 | 📚 Edebiyat | Türk edebiyatı (Eserler · Şair ve yazarlar), Dünya edebiyatı (Eserler · Şair ve yazarlar · Nobel Edebiyat Ödülü) | kararlı |
 | 4 | 🎨 Sanat | Resim ve heykel (Ünlü eserler · Ressam ve heykeltıraşlar), Mimari (Türkiye'nin yapıları · Dünyanın yapıları) | kararlı |
-| 5 | 🎭 Kültür | | bekliyor |
+| 5 | 🎭 Kültür | Mutfak (Türk mutfağı · Dünya mutfağı), Kültürel miras (UNESCO Dünya Mirası), Diller (Dünya dilleri) | kararlı |
 | 6 | 👥 Sosyal | | bekliyor |
 | 7 | 🔬 Bilim | 📐 Matematik | bekliyor |
 | 8 | ⚽ Spor | | bekliyor |
@@ -31,7 +31,6 @@ Karar değildir; sırası gelen kategoride konuşulur.
 | Kategori | Konuşulacak |
 |---|---|
 | Coğrafya | Hazır kart: 81 il |
-| Kültür | Yemek; Sosyal ile sınırı |
 | Sosyal | Kullanıcının fikirleri: viral videolar (çıkış yılı), ünlü kişiler, toplumun ekonomik ve çevresel dağılımları (inanç tahtadan çıkarıldı). Öneri: markalar. Dikkat: ünlülerde sporcu / yazar / oyuncu ile çakışma; dağılım verisinde ölçüm yılı |
 | Bilim | Matematik (karar verildi), uzay, insan vücudu |
 | Spor | Hazır kart: 35 futbolcu |
@@ -118,6 +117,21 @@ Oynanış kategorisi = 3. kat (tahtada yeşil, ortak parametresiyle), konular = 
 - Sınıf etiketi: `Akım: ...` (ör. `Akım: Empresyonizm`).
 - Mimar Sinan ayrı konu değil; kart yeterse sonra ortak konu olabilir.
 
+## 5 Kültür: oynanış kategorileri ve konular
+
+| 2. kat | Oynanış kategorisi | Ortak parametre | Konular / ek parametre |
+|---|---|---|---|
+| Mutfak | Türk mutfağı | Kalori / 100 g (TürKomp) | ek: Protein, Yağ; 1 deste, bilinen yemekler |
+| Mutfak | Dünya mutfağı | Kalori / 100 g (USDA) | ek: Protein, Yağ; 1 deste, bilinen yemekler |
+| Kültürel miras | UNESCO Dünya Mirası | Listeye giriş yılı | Türkiye'den · Dünyadan |
+| Diller | Dünya dilleri | Konuşan sayısı (Ethnologue 2025) | Dünya dilleri · Türk dilleri (ağızlar yok) |
+
+- Sınır: Kültür = mutfak, miras, dil; bugünün toplumu (markalar, viral, istatistik) Sosyal'de.
+- Somut olmayan miras ve coğrafi işaretli lezzetler yok.
+- Mutfak: deste başına tek kaynak, standart tarif.
+- Hem Mimari'de hem UNESCO'da olan yapı (Ayasofya): iki kart, aynı `subject_key`.
+- Sınıf etiketleri: `Bölge: ...`, `Tür: ...` (ör. Tatlı), `Kıta: ...`.
+
 ## Kararlar
 
 - 2026-12-03: Kartlar resimli olabilir; resmi olmayan kartta emoji gösterilir.
@@ -128,6 +142,7 @@ Oynanış kategorisi = 3. kat (tahtada yeşil, ortak parametresiyle), konular = 
 - 2026-12-04: Deste serisi: büyük set aynı adlı destelere bölünür, son deste 12'den az olabilir, oyuncu tek deste görür.
 - 2026-12-04: Coğrafya ağacı (yukarıdaki tablo). Tek desteli doğa kategorileri en büyük / en yüksek 12 ile.
 - 2026-12-04: Edebiyat ağacı (yukarıdaki tablo). Türk eserleri döneme göre bölünür; Divan ve halk edebiyatı kalır.
+- 2026-12-04: Kültür ağacı (yukarıdaki tablo); somut olmayan miras ve coğrafi işaret yok, mutfak 1'er deste.
 - 2026-12-04: Sanat ağacı (yukarıdaki tablo); yapım yılı = bitiş yılı.
 - 2026-12-04: Sınıflandırma modu (ileride, zamansız): kart iki sınıftan hangisine ait (ör. "İslamiyet öncesi mi?",
   "göl mü nehir mi?"). Kart toplanırken sınıf etiketleri de yazılır (CARDS_lineup.md §3); iki hazır deste de
