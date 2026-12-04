@@ -550,6 +550,12 @@ Requested 2026-12-04. Plan in detail when its turn comes.
 ## Later
 - Live race (Django Channels): `web` moves to ASGI, which also affects Saving, so plan it separately.
 - iOS.
+- **Classification mode** (idea 2026-12-04, no date): the player sorts cards into two classes instead of ordering
+  values, e.g. "before Islam or after?", "lake or river?". Classes come from (a) a tag dimension (`Tag` parent =
+  dimension, child = value; cards already carry `Boyut: Değer` tags, CARDS §3) or (b) two existing decks (class =
+  deck). Keep ready now: cards collected with class tags; the importer keeps tags; the engine stays one rules module
+  per mode (later `engine/classify.py`, server-authoritative, the answer revealed by the move response); mobile card
+  widgets must not assume every reveal is a number or date.
 
 ---
 

@@ -4,7 +4,7 @@ Kategori ağacının karar dosyası. Ağaç yukarıdan aşağıya kararlaştır�
 Kart ve deste kuralları: [CARDS_lineup.md](CARDS_lineup.md).
 
 - **Çizim:** https://claude.ai/artifact/T58aVtL623KriRxwaNnjAV (beyaz tahta; her karar oraya ve bu dosyaya birlikte işlenir)
-- **Şu anki adım:** 2. Ana kategorilerin tek tek incelenmesi, sıradaki 3 Edebiyat
+- **Şu anki adım:** 2. Ana kategorilerin tek tek incelenmesi, sıradaki 4 Sanat
 - Son güncelleme: 2026-12-04
 
 ## Ana kategoriler
@@ -13,7 +13,7 @@ Kart ve deste kuralları: [CARDS_lineup.md](CARDS_lineup.md).
 |---|---|---|---|
 | 1 | 📜 Tarih | Türk tarihi (İlk Türk devletleri ve Selçuklular · Osmanlı · Kurtuluş Savaşı ve Cumhuriyet), Dünya tarihi (İlk Çağ · Orta Çağ · Yeni Çağ · Yakın Çağ · Dünya savaşları), Tarihî kişiler (Türk tarihinden · Dünya tarihinden) | kararlı (konular aşağıda) |
 | 2 | 🌍 Coğrafya | Türkiye (İller · Dağlar · Göller ve barajlar · Nehirler), Dünya ülkeleri (Ülkeler), Dünyanın doğası (Dağlar · Nehirler · Göller · Adalar · Çöller) | kararlı |
-| 3 | 📚 Edebiyat | | bekliyor |
+| 3 | 📚 Edebiyat | Türk edebiyatı (Eserler · Şair ve yazarlar), Dünya edebiyatı (Eserler · Şair ve yazarlar · Nobel Edebiyat Ödülü) | kararlı |
 | 4 | 🎨 Sanat | | bekliyor |
 | 5 | 🎭 Kültür | | bekliyor |
 | 6 | 👥 Sosyal | | bekliyor |
@@ -87,6 +87,23 @@ Oynanış kategorisi = 3. kat (tahtada yeşil, ortak parametresiyle), konular = 
   dakika olarak (ör. 06:26 = 386); "daha erken / daha geç". Kaynak: il merkezi koordinatı + standart hesap.
 - İller rastgele dağıtılır; yakın iller aynı destede toplanmaz.
 
+## 3 Edebiyat: oynanış kategorileri ve konular
+
+| 2. kat | Oynanış kategorisi | Ortak parametre | Konular / ek parametre |
+|---|---|---|---|
+| Türk edebiyatı | Türk edebiyatından eserler | Yayın yılı | Divan ve halk edebiyatı (1860 öncesi) · Tanzimat'tan Millî Edebiyat'a (1860–1923) · Cumhuriyet dönemi (1923–1980) · 1980 sonrası |
+| Türk edebiyatı | Türk şair ve yazarları | Doğum tarihi | Divan ve halk şairleri · Şairler · Romancılar ve öykücüler; ek: Ölüm tarihi, Ömür |
+| Dünya edebiyatı | Dünya edebiyatından eserler | Yayın yılı | Klasikler (1900 öncesi; ek: Yazarın yaşı, yayımlandığında) · Modern klasikler (1900–1980) · Fantastik ve bilimkurgu · Çağdaş romanlar (1980 sonrası) |
+| Dünya edebiyatı | Dünya şair ve yazarları | Doğum tarihi | Şairler · Romancılar; ek: Ölüm tarihi, Ömür |
+| Dünya edebiyatı | Nobel Edebiyat Ödülü | Ödül yılı | 1 deste |
+
+- Yayın yılı = ilk baskı. Divan / halk eserinde yazılış ya da tamamlanış yılı; Türk resmî kaynağında (MEB, TDK, TTK)
+  geçen yıl esas, tartışmalıysa kart alınmaz.
+- Ölüm tarihi ve Ömür, değer 12 kartın hepsinde olmalı: yalnızca bütün yazarları vefat etmiş destelerde ek parametre.
+- Sayfa sayısı (baskıya göre değişir) ve satış (güvenilir kaynak yok) parametre olmaz.
+- Nobel kartı yazar kartından ayrıdır; aynı kişi bir turda bir kez gelir (`subject_key`).
+- Bir eser tek destede: Fantastik ve bilimkurgu dönem konularıyla çakışırsa kart yalnızca birine konur.
+
 ## Kararlar
 
 - 2026-12-03: Kartlar resimli olabilir; resmi olmayan kartta emoji gösterilir.
@@ -96,4 +113,8 @@ Oynanış kategorisi = 3. kat (tahtada yeşil, ortak parametresiyle), konular = 
 - 2026-12-04: Oynanış kategorisi her ana kategoride 3. kattır; 3. katı çıkmayan ana kategori kaldırılır. Parametreler ve konular tahtada ayrı kutular; konular (4. kat) isteğe bağlı, birden çok oynanış kategorisinde görünebilir (tek yer kuralı kalktı, kart yine tek destede). Tartışmalı tarihte Türk resmî kaynakları esas; yine tartışmalıysa kart alınmaz. Dünya savaşları ayrı oynanış kategorisi.
 - 2026-12-04: Deste serisi: büyük set aynı adlı destelere bölünür, son deste 12'den az olabilir, oyuncu tek deste görür.
 - 2026-12-04: Coğrafya ağacı (yukarıdaki tablo). Tek desteli doğa kategorileri en büyük / en yüksek 12 ile.
+- 2026-12-04: Edebiyat ağacı (yukarıdaki tablo). Türk eserleri döneme göre bölünür; Divan ve halk edebiyatı kalır.
+- 2026-12-04: Sınıflandırma modu (ileride, zamansız): kart iki sınıftan hangisine ait (ör. "İslamiyet öncesi mi?",
+  "göl mü nehir mi?"). Kart toplanırken sınıf etiketleri de yazılır (CARDS_lineup.md §3); iki hazır deste de
+  karşılaştırılabilir.
 - 2026-12-04: Tarih ağacı: Türk tarihi / Dünya tarihi (çağlara göre) / Tarihî kişiler. Savaş ve antlaşmalar dönemine dağılır. Yaşayan siyasetçi ve güncel siyasi olay yok. Sosyal'den "Ünlü kişiler" çıkarıldı.

@@ -42,6 +42,10 @@ Kategori (Futbol)
 - **Aynı kişi / şey iki destede** olacaksa iki ayrı kart yapılır ve ikisine aynı `subject_key` verilir. Oyun bir turda
   aynı `subject_key` değerini iki kez çıkarmaz.
   Örnek: iki takımda oynamış futbolcu → "Galatasaray golü" ve "Fenerbahçe golü" için iki kart, `subject_key: tanju-colak`.
+- **Sınıf etiketleri** (ileride sınıflandırma modu için, şimdiden yazılır): kartın kaynaktan bilinen kategorik
+  özellikleri `tags` içinde `Boyut: Değer` biçiminde yazılır, ör. `Dönem: İslamiyet öncesi`, `Tür: Roman`,
+  `Su: Göl`. Boyut ve değer adları bütün setlerde aynıdır; kart bir boyutta tek değer alır; tahmin edilmez,
+  bilinmiyorsa yazılmaz. Konu / deste adını tekrar eden etiket gerekmez (iki deste karşılaştırması desteden okunur).
 - `external_key` kaynaktaki kimliktir ve kart türü içinde tektir (iki kartı olan kişide deste eki konur:
   `enwiki:Tanju Çolak@galatasaray`).
 
@@ -100,7 +104,7 @@ Kategori (Futbol)
   "cards": [
     {"external_key": "enwiki:Örnek Oyuncu@galatasaray", "subject_key": "ornek-oyuncu", "deck": "galatasaray-1",
      "title": "Örnek Oyuncu", "subtitle": "1990–2001", "popularity": 80, "source_url": "https://...",
-     "club_goals": 120, "birth_date": "1971-09-01"}
+     "club_goals": 120, "birth_date": "1971-09-01", "tags": ["Mevki: Forvet"]}
   ]
 }
 ```

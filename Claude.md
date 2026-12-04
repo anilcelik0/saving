@@ -153,6 +153,9 @@ Planned later (decided in their phase): live race (Django Channels; see PROGRESS
      has no ads and no paid help), bought in packs. Spent on jokers, continue, archive puzzle, energy refill and
      **permanent** deck unlocks. **Plus** = monthly subscription: no ads, unlimited energy, archive, daily jeton gift,
      double daily puzzle jeton, own decks (shared only by in-app invites between Plus users). Prices / amounts are tunable in admin, never hard-coded in the client.
+   - **Classification mode (later, no date, 2026-12-04):** sort cards into two classes (a tag dimension such as
+     `Dönem: İslamiyet öncesi`, or two decks). Not built; cards are collected with class tags now (CARDS §3) and
+     backend / mobile changes must not assume every mode orders numeric or date values.
    - Card error reports use the shared `support` app (registry key `lineup.card`).
 
 ## AI Operational Constraints (IMPORTANT)
