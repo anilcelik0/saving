@@ -4,7 +4,7 @@ Kategori ağacının karar dosyası. Ağaç yukarıdan aşağıya kararlaştır�
 Kart ve deste kuralları: [CARDS_lineup.md](CARDS_lineup.md).
 
 - **Çizim:** https://claude.ai/artifact/T58aVtL623KriRxwaNnjAV (beyaz tahta; her karar oraya ve bu dosyaya birlikte işlenir)
-- **Şu anki adım:** 2. Ana kategorilerin tek tek incelenmesi, sıradaki 7 Bilim
+- **Şu anki adım:** 2. Ana kategorilerin tek tek incelenmesi, sıradaki 8 Spor
 - Son güncelleme: 2026-12-04
 
 ## Ana kategoriler
@@ -17,7 +17,7 @@ Kart ve deste kuralları: [CARDS_lineup.md](CARDS_lineup.md).
 | 4 | 🎨 Sanat | Resim ve heykel (Ünlü eserler · Ressam ve heykeltıraşlar), Mimari (Türkiye'nin yapıları · Dünyanın yapıları) | kararlı |
 | 5 | 🎭 Kültür | Mutfak (Türk mutfağı · Dünya mutfağı), Kültürel miras (UNESCO Dünya Mirası), Diller (Dünya dilleri), Popüler kültür (Çizgi roman ve animasyon karakterleri · Oyuncaklar ve kutu oyunları · Festivaller · Emojiler) | kararlı |
 | 6 | 👥 Sosyal | Markalar (Markalar), İnternet (Viral videolar), Toplum ve ekonomi (Ülkelerde yaşam) | kararlı |
-| 7 | 🔬 Bilim | 📐 Matematik | bekliyor |
+| 7 | 🔬 Bilim | 📐 Matematik (İşlem sıralama · Matematikçiler), Uzay (Gök cisimleri · Uzay görevleri), Kimya (Elementler), Bilim insanları ve keşifler (Bilim insanları · Bilimsel keşifler) | kararlı |
 | 8 | ⚽ Spor | | bekliyor |
 | 9 | 🎬 Sinema ve Dizi | | bekliyor |
 | 10 | 🎵 Müzik | | bekliyor |
@@ -31,7 +31,6 @@ Karar değildir; sırası gelen kategoride konuşulur.
 | Kategori | Konuşulacak |
 |---|---|
 | Coğrafya | Hazır kart: 81 il |
-| Bilim | Matematik (karar verildi), uzay, insan vücudu |
 | Spor | Hazır kart: 35 futbolcu |
 | Sinema ve Dizi | Hazır kart: 25 film |
 | Teknoloji ve İcatlar | Taşıtlar, video oyunları, uygulamalar ve sosyal medya (çıkış yılı; Sosyal'den taşındı) |
@@ -149,6 +148,26 @@ Oynanış kategorisi = 3. kat (tahtada yeşil, ortak parametresiyle), konular = 
 - Uygulamalar ve sosyal medya Teknoloji'ye taşındı.
 - Sınıf etiketleri: `Sektör: ...`, `Ülke: ...`, `Platform: ...`.
 
+## 7 Bilim: oynanış kategorileri ve konular
+
+| 2. kat | Oynanış kategorisi | Ortak parametre | Konular / ek parametre |
+|---|---|---|---|
+| 📐 Matematik | İşlem sıralama | Sonuç | Üslü ifadeler · Köklü ifadeler · Karışık işlemler; her konuda 2 tabanlı ve 3 tabanlı desteler |
+| 📐 Matematik | Matematikçiler | Doğum tarihi | 1–2 deste; ek: Ölüm tarihi, Ömür |
+| Uzay | Gök cisimleri | Çap | Gezegenler ve cüce gezegenler (ek: Güneş'e uzaklık) · Uydular (ek: gezegenine uzaklık) |
+| Uzay | Uzay görevleri | Fırlatma tarihi | İnsanlı uçuşlar · İnsansız keşif araçları · Türkiye uzayda |
+| Kimya | Elementler | Atom numarası | ilk 24 element, deste serisi 2 × 12; ek parametre yok |
+| Bilim insanları ve keşifler | Bilim insanları | Doğum tarihi | Türk ve İslam bilginleri · Fizikçiler · Kimyacılar ve biyologlar; ek: Ölüm tarihi, Ömür |
+| Bilim insanları ve keşifler | Bilimsel keşifler | Keşif yılı | Fizik ve kimya · Biyoloji ve tıp |
+
+- **İşlem sıralama:** kart temel matematik (üslü, köklü, çarpma / bölme) ifadesidir, sonuca göre sıralanır:
+  `2¹⁵ ÷ 8`, `√(2²⁶)`, `512 × 128`. Kartlar betikle üretilir, sonuç kesin hesaplanır; her ifade destenin tabanının
+  (2 ya da 3) tam kuvvetine sadeleşir, sonuç tam sayı. Bilinmeyen (x) ve ondalık yok. Kaynak kuralının istisnası
+  (CARDS_lineup.md §5).
+- Ünlü sabitler, insan vücudu, elementlerde erime noktası ve yoğunluk yok.
+- Keşif / icat sınırı: doğada bulunan (penisilin, DNA, elektron) Bilim'de, yapılan (telefon, ampul) Teknoloji'de.
+- Sınıf etiketleri: `Alan: Fizik`, `Element grubu: Soy gaz`, `Gök cismi: Uydu`.
+
 ## Kararlar
 
 - 2026-12-03: Kartlar resimli olabilir; resmi olmayan kartta emoji gösterilir.
@@ -159,6 +178,7 @@ Oynanış kategorisi = 3. kat (tahtada yeşil, ortak parametresiyle), konular = 
 - 2026-12-04: Deste serisi: büyük set aynı adlı destelere bölünür, son deste 12'den az olabilir, oyuncu tek deste görür.
 - 2026-12-04: Coğrafya ağacı (yukarıdaki tablo). Tek desteli doğa kategorileri en büyük / en yüksek 12 ile.
 - 2026-12-04: Edebiyat ağacı (yukarıdaki tablo). Türk eserleri döneme göre bölünür; Divan ve halk edebiyatı kalır.
+- 2026-12-04: Bilim ağacı (yukarıdaki tablo); Matematik'te üretilmiş işlem kartları, Kimya ilk 24 element.
 - 2026-12-04: Kültür'e Popüler kültür eklendi (karakterler, oyuncaklar, festivaller, emojiler); başka modern kategori yok.
 - 2026-12-04: Sosyal ağacı (yukarıdaki tablo); uygulamalar Teknoloji'ye.
 - 2026-12-04: Kültür ağacı (yukarıdaki tablo); somut olmayan miras ve coğrafi işaret yok, mutfak 1'er deste.

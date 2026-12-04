@@ -65,6 +65,9 @@ Kategori (Futbol)
 
 - Değer **kaynaktan** gelir, tahmin edilmez. Kart ya da değer başına kaynak bağlantısı (`source_url`) yazılır.
 - Aynı parametre için bütün destede **tek kaynak ve tek tarih** kullanılır; kaynak karıştırılmaz.
+- İstisna, **işlem kartları** (Bilim > İşlem sıralama): değer kaynaktan değil, kartın kendi ifadesinden kesin
+  hesapla (betik, `Fraction`) çıkar; `source_url` gerekmez. Sonuç tam sayıdır ve destenin tabanının (2 ya da 3) tam
+  kuvvetine sadeleşir; ondalık ya da bilinmeyen (x) yok. Örnek: `2¹⁵ ÷ 8`, `√(2²⁶)`, `512 × 128`.
 - Tarihi tartışmalı değerde (ör. doğum yılı) Türk resmî kaynakları (MEB, TTK, devlet arşivleri) esas alınır; onlarda da
   tartışmalıysa kart alınmaz.
 - Tarihin bilinen kesinliği korunur: `1453`, `1453-05`, `1453-05-29`, MÖ için `-1200`. Bilinmeyen gün uydurulmaz.
