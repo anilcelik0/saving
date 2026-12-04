@@ -127,6 +127,10 @@ Planned later (decided in their phase): live race (Django Channels; see PROGRESS
      topic and deck. A card is still in one deck only. This replaces the level-by-level split above.
    - **Order of work (2026-12-04):** first finish card collection and the hierarchy (`docs/HIERARCHY_lineup.md`), then
      update backend + mobile for play categories, then load the real decks into the DB.
+   - **Deck series (decided 2026-12-04, not built yet):** a large set is stored as several 12-card decks under one name
+     (e.g. İller = 6 × 12 + a last deck of 9); the player sees and buys one deck ("İller · 81 kart"); a run takes its
+     cards evenly from all decks of the series. Only the last deck of a series may have fewer than 12 cards. Cards are
+     spread over the decks at random (no neighbouring / similar cards in one deck).
    - **Access:** decks are bought with jeton for good (price 0 = free). Choosing a category / deck / attribute works on owned
      + free decks only; mixed play is random and includes paid decks. Plus opens no decks.
    - **No lives:** a mistake stops the run; continue up to 3 times (`MAX_CONTINUES`; 1 jeton or a rewarded ad). Timeline puts

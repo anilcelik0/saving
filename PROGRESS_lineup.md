@@ -493,7 +493,10 @@ Rules: CLAUDE.md rule 8, `docs/CARDS_lineup.md`. Done in one go by request; push
   topics below depth 4) + `common_attributes` (M2M `Attribute`, on depth-3 categories); topics under several parents need a second link, e.g. `Category.also_under` (M2M to play categories)
   next to the tree `parent` (catalog lists the topic under each; scope queries collect decks through both links and
   de-duplicate); publish check: a deck has the common attributes of every play category its topic is under; `Run`
-  records keep `scope_category` (play category or topic). **After** the card hierarchy and card collection are finished (`docs/HIERARCHY_lineup.md`); then the real
+  records keep `scope_category` (play category or topic). Deck series: `Deck.series` (e.g. a `DeckSeries` FK with the
+  shown name, price and order; all decks of a series bought together, catalog shows one entry with the total card
+  count, a run on it splits over its decks; publish check allows fewer than 12 only on the series' last deck).
+  Clock values (Gün doğumu) are stored as numbers (minutes); no new value type. **After** the card hierarchy and card collection are finished (`docs/HIERARCHY_lineup.md`); then the real
   decks are loaded.
 - 9.5 additions: drop the unused `Run.difficulty` / `filter_*` columns, `FilterUnlock`, the `lives` compat key.
 

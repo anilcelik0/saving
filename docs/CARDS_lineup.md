@@ -15,6 +15,9 @@ Kategori (Futbol)
 
 - Kategoriler iç içe olabilir. Deste yalnızca **en alt** kategoriye bağlanır; altında kategori olan kategoriye deste eklenmez.
 - Bir destede **tam 12 kart** vardır. 11 ya da 13 kartlı deste yayına alınamaz.
+- **Deste serisi:** büyük bir set aynı adlı birkaç desteye bölünür (İller: 6 × 12 + son deste 9). Oyuncu tek deste görür
+  ("İller · 81 kart") ve tek seferde alır. Yalnızca serinin son destesi 12'den az olabilir. Kartlar destelere
+  **rastgele** dağıtılır; birbirine yakın ya da benzer kartlar aynı destede toplanmaz.
 - Artan kartlar (ör. 81 ilden kalan 9) bir deste dolana kadar destesiz bekler; tek deste oyununda çıkmaz.
 - Aynı kategoride 24 kart varsa iki deste olur: "Galatasaray 1", "Galatasaray 2".
 - Satış, kilit açma ve (ileride) çevrimdışı indirme birimi destedir.
@@ -114,7 +117,7 @@ yayından önce `seed_lineup_demo --purge` ile silinirler. Gerçek kartlara asla
 
 ## 9. Yayın öncesi kontrol listesi
 
-- [ ] Destede tam 12 onaylı kart var, hiçbiri başka destede değil
+- [ ] Destede tam 12 onaylı kart var (serinin son destesi daha az olabilir), hiçbiri başka destede değil
 - [ ] Deste en alt kategoride
 - [ ] Her parametrede 12 değer var, tanımları ve kaynakları aynı
 - [ ] Oynanış kategorisinin (konu birden çok yerdeyse hepsinin) ortak parametreleri var
