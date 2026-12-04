@@ -4,7 +4,7 @@ Kategori ağacının karar dosyası. Ağaç yukarıdan aşağıya kararlaştır�
 Kart ve deste kuralları: [CARDS_lineup.md](CARDS_lineup.md).
 
 - **Çizim:** https://claude.ai/artifact/T58aVtL623KriRxwaNnjAV (beyaz tahta; her karar oraya ve bu dosyaya birlikte işlenir)
-- **Şu anki adım:** 2. Ana kategorilerin tek tek incelenmesi, sıradaki 6 Sosyal
+- **Şu anki adım:** 2. Ana kategorilerin tek tek incelenmesi, Kültür için modern kategori önerileri, sonra 7 Bilim
 - Son güncelleme: 2026-12-04
 
 ## Ana kategoriler
@@ -16,7 +16,7 @@ Kart ve deste kuralları: [CARDS_lineup.md](CARDS_lineup.md).
 | 3 | 📚 Edebiyat | Türk edebiyatı (Eserler · Şair ve yazarlar), Dünya edebiyatı (Eserler · Şair ve yazarlar · Nobel Edebiyat Ödülü) | kararlı |
 | 4 | 🎨 Sanat | Resim ve heykel (Ünlü eserler · Ressam ve heykeltıraşlar), Mimari (Türkiye'nin yapıları · Dünyanın yapıları) | kararlı |
 | 5 | 🎭 Kültür | Mutfak (Türk mutfağı · Dünya mutfağı), Kültürel miras (UNESCO Dünya Mirası), Diller (Dünya dilleri) | kararlı |
-| 6 | 👥 Sosyal | | bekliyor |
+| 6 | 👥 Sosyal | Markalar (Markalar), İnternet (Viral videolar), Toplum ve ekonomi (Ülkelerde yaşam) | kararlı |
 | 7 | 🔬 Bilim | 📐 Matematik | bekliyor |
 | 8 | ⚽ Spor | | bekliyor |
 | 9 | 🎬 Sinema ve Dizi | | bekliyor |
@@ -31,11 +31,10 @@ Karar değildir; sırası gelen kategoride konuşulur.
 | Kategori | Konuşulacak |
 |---|---|
 | Coğrafya | Hazır kart: 81 il |
-| Sosyal | Kullanıcının fikirleri: viral videolar (çıkış yılı), ünlü kişiler, toplumun ekonomik ve çevresel dağılımları (inanç tahtadan çıkarıldı). Öneri: markalar. Dikkat: ünlülerde sporcu / yazar / oyuncu ile çakışma; dağılım verisinde ölçüm yılı |
 | Bilim | Matematik (karar verildi), uzay, insan vücudu |
 | Spor | Hazır kart: 35 futbolcu |
 | Sinema ve Dizi | Hazır kart: 25 film |
-| Teknoloji ve İcatlar | Taşıtlar, video oyunları |
+| Teknoloji ve İcatlar | Taşıtlar, video oyunları, uygulamalar ve sosyal medya (çıkış yılı; Sosyal'den taşındı) |
 
 ## Kategori ölçütleri
 
@@ -132,6 +131,19 @@ Oynanış kategorisi = 3. kat (tahtada yeşil, ortak parametresiyle), konular = 
 - Hem Mimari'de hem UNESCO'da olan yapı (Ayasofya): iki kart, aynı `subject_key`.
 - Sınıf etiketleri: `Bölge: ...`, `Tür: ...` (ör. Tatlı), `Kıta: ...`.
 
+## 6 Sosyal: oynanış kategorileri ve konular
+
+| 2. kat | Oynanış kategorisi | Ortak parametre | Konular / ek parametre |
+|---|---|---|---|
+| Markalar | Markalar | Kuruluş yılı | Türk markaları · Dünya markaları |
+| İnternet | Viral videolar | Yayın tarihi | Türkiye'den · Dünyadan; ek: İzlenme (2026-12) |
+| Toplum ve ekonomi | Ülkelerde yaşam | Ortalama yaşam süresi (WHO) | G20 ülkeleri · Avrupa · Türkiye'nin komşuları; ek: Kişi başı gelir (IMF 2025), Kişi başı CO₂ (Dünya Bankası) |
+
+- Ülke kartları Coğrafya > Ülkeler'den ayrıdır, aynı `subject_key`.
+- İzlenme değişen değer: ölçüm tarihi parametre adında.
+- Uygulamalar ve sosyal medya Teknoloji'ye taşındı.
+- Sınıf etiketleri: `Sektör: ...`, `Ülke: ...`, `Platform: ...`.
+
 ## Kararlar
 
 - 2026-12-03: Kartlar resimli olabilir; resmi olmayan kartta emoji gösterilir.
@@ -142,6 +154,7 @@ Oynanış kategorisi = 3. kat (tahtada yeşil, ortak parametresiyle), konular = 
 - 2026-12-04: Deste serisi: büyük set aynı adlı destelere bölünür, son deste 12'den az olabilir, oyuncu tek deste görür.
 - 2026-12-04: Coğrafya ağacı (yukarıdaki tablo). Tek desteli doğa kategorileri en büyük / en yüksek 12 ile.
 - 2026-12-04: Edebiyat ağacı (yukarıdaki tablo). Türk eserleri döneme göre bölünür; Divan ve halk edebiyatı kalır.
+- 2026-12-04: Sosyal ağacı (yukarıdaki tablo); uygulamalar Teknoloji'ye.
 - 2026-12-04: Kültür ağacı (yukarıdaki tablo); somut olmayan miras ve coğrafi işaret yok, mutfak 1'er deste.
 - 2026-12-04: Sanat ağacı (yukarıdaki tablo); yapım yılı = bitiş yılı.
 - 2026-12-04: Sınıflandırma modu (ileride, zamansız): kart iki sınıftan hangisine ait (ör. "İslamiyet öncesi mi?",
