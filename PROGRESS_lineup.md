@@ -487,9 +487,13 @@ Rules: CLAUDE.md rule 8, `docs/CARDS_lineup.md`. Done in one go by request; push
   MIUI), purchases, Google sign-in (no client id in the build). Known: legal texts show raw markdown (5.5 / 9.3).
   Left on the server for 9.5: guests `guest-96c392ebaaf2` (97 jeton) and `guest-f1cfe07b36ad` (second player),
   `test_1796319639` (deletion pending until 2027-01-02); Plus of both players is off again.
-- [ ] **11.9** Leaf-only play (decided 2026-12-04, CLAUDE.md): backend (start run / catalog: an upper category picks a
-  random leaf, leaf decks share an attribute, records per leaf / deck), admin publish check, mobile labels, engine
-  tests. **After** the card hierarchy and card collection are finished (`docs/HIERARCHY_lineup.md`); then the real
+- [ ] **11.9** Play categories + topics (decided 2026-12-04, CLAUDE.md): backend (start run / catalog: an upper
+  category picks a random play category, records per play category / topic / deck), admin publish check, mobile
+  labels, engine tests. Model notes: `Category.is_play` (bool) + `common_attributes` (M2M `Attribute`, on play
+  categories); topics under several parents need a second link, e.g. `Category.also_under` (M2M to play categories)
+  next to the tree `parent` (catalog lists the topic under each; scope queries collect decks through both links and
+  de-duplicate); publish check: a deck has the common attributes of every play category its topic is under; `Run`
+  records keep `scope_category` (play category or topic). **After** the card hierarchy and card collection are finished (`docs/HIERARCHY_lineup.md`); then the real
   decks are loaded.
 - 9.5 additions: drop the unused `Run.difficulty` / `filter_*` columns, `FilterUnlock`, the `lives` compat key.
 

@@ -46,7 +46,7 @@ Kategori (Futbol)
 
 - Destenin her parametresi için **12 kartın hepsinde** değer bulunur.
 - Deste başına hedef **2-3 parametre**. Tek parametreli deste çabuk ezberlenir.
-- Aynı **en alt kategorideki** destelerde **en az bir ortak parametre** olmalı. Oyun en alt kategoride oynanır; üst kategori seçilince rastgele bir en alt kategori gelir, bu yüzden kategoriler arası ortak parametre gerekmez.
+- Deste, bağlı olduğu **oynanış kategorisinin** (ör. Osmanlı) ortak parametrelerini taşır. Konu (ör. Savaşlar) bunlara ek parametre ekleyebilir; konu birden çok oynanış kategorisinde görünüyorsa hepsinin ortak parametrelerini taşır. Kategoriler arası ortak parametre gerekmez.
 - Aynı anlama gelen değer aynı parametre anahtarını kullanır. "Galatasaray golü" ile "lig golü" farklı anlamdadır: ortak
   oynanacaksa tanım bir olmalı (ör. `club_goals` = kartın ait olduğu kulüpte atılan gol).
 - **Zamanla değişen değer yazılmaz.** Yaş yerine doğum tarihi, "kaç yıldır" yerine başlangıç tarihi.
@@ -58,6 +58,8 @@ Kategori (Futbol)
 
 - Değer **kaynaktan** gelir, tahmin edilmez. Kart ya da değer başına kaynak bağlantısı (`source_url`) yazılır.
 - Aynı parametre için bütün destede **tek kaynak ve tek tarih** kullanılır; kaynak karıştırılmaz.
+- Tarihi tartışmalı değerde (ör. doğum yılı) Türk resmî kaynakları (MEB, TTK, devlet arşivleri) esas alınır; onlarda da
+  tartışmalıysa kart alınmaz.
 - Tarihin bilinen kesinliği korunur: `1453`, `1453-05`, `1453-05-29`, MÖ için `-1200`. Bilinmeyen gün uydurulmaz.
 - Eşit değerler serbesttir (oyun iki sırayı da kabul eder) ama bir destede **aynı değer en çok 2 kartta** olsun.
 - Zorluk ayarı yok. Admin "değerler çok yakın" uyarısı verirse kart değiştirmek için bir işarettir, engel değildir.
@@ -115,7 +117,7 @@ yayından önce `seed_lineup_demo --purge` ile silinirler. Gerçek kartlara asla
 - [ ] Destede tam 12 onaylı kart var, hiçbiri başka destede değil
 - [ ] Deste en alt kategoride
 - [ ] Her parametrede 12 değer var, tanımları ve kaynakları aynı
-- [ ] Aynı en alt kategorideki destelerle en az bir ortak parametre var
+- [ ] Oynanış kategorisinin (konu birden çok yerdeyse hepsinin) ortak parametreleri var
 - [ ] Yaş gibi eskiyen değer yok
 - [ ] Başlıklar Türkçe, kısa, cevabı ele vermiyor
 - [ ] Tekrar eden kişilerde `subject_key` aynı

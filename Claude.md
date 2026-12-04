@@ -115,6 +115,17 @@ Planned later (decided in their phase): live race (Django Channels; see PROGRESS
      12 = 1 start + 8 to place + 3 spare for the swap joker. A run on a scope (mixed / category / deck) splits its 12
      cards evenly level by level over the tree (`engine/allocate.py`); the compared attribute is common to every
      usable deck of the scope. Streak shuffles all cards of the scope. No difficulty. Cards: `docs/CARDS_lineup.md`.
+   - **Play categories (decided 2026-12-04, not built yet):** a category ticked in admin as a *play category* carries
+     the common attribute(s); every deck below it has them (checked when a deck is published); no attribute is needed
+     across play categories. Below a play category optional *topics* (e.g. Savaşlar, Antlaşmalar) hold the decks; a
+     topic may add its own attributes on top and may sit under **several** play categories (shown in each, same decks;
+     its decks then carry the common attributes of every parent). A topic exists only with at least one full deck.
+     An upper category (or "Karışık oyna" from the root) picks a random play category with usable decks and plays all
+     its decks mixed on the common attribute (header "Tarih › Osmanlı"; a shared topic's decks counted once); a topic
+     or deck can also be chosen directly. Mixed from the root still includes paid decks. Records per play category,
+     topic and deck. A card is still in one deck only. This replaces the level-by-level split above.
+   - **Order of work (2026-12-04):** first finish card collection and the hierarchy (`docs/HIERARCHY_lineup.md`), then
+     update backend + mobile for play categories, then load the real decks into the DB.
    - **Access:** decks are bought with jeton for good (price 0 = free). Choosing a category / deck / attribute works on owned
      + free decks only; mixed play is random and includes paid decks. Plus opens no decks.
    - **No lives:** a mistake stops the run; continue up to 3 times (`MAX_CONTINUES`; 1 jeton or a rewarded ad). Timeline puts

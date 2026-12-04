@@ -4,14 +4,14 @@ Kategori ağacının karar dosyası. Ağaç yukarıdan aşağıya kararlaştır�
 Kart ve deste kuralları: [CARDS_lineup.md](CARDS_lineup.md).
 
 - **Çizim:** https://claude.ai/artifact/T58aVtL623KriRxwaNnjAV (beyaz tahta; her karar oraya ve bu dosyaya birlikte işlenir)
-- **Şu anki adım:** 2. Ana kategorilerin tek tek incelenmesi, inceleniyor: 1 Tarih (ağaç kararlı, oynanış parametreleri)
+- **Şu anki adım:** 2. Ana kategorilerin tek tek incelenmesi, sıradaki 2 Coğrafya
 - Son güncelleme: 2026-12-04
 
 ## Ana kategoriler
 
 | # | Kategori | Alt kategoriler | İnceleme |
 |---|---|---|---|
-| 1 | 📜 Tarih | Türk tarihi (İlk Türk devletleri ve Selçuklular · Osmanlı · Kurtuluş Savaşı ve Cumhuriyet), Dünya tarihi (İlk Çağ · Orta Çağ · Yeni Çağ · Yakın Çağ), Tarihî kişiler (Türk tarihinden · Dünya tarihinden) | ağaç kararlı; parametreler konuşuluyor |
+| 1 | 📜 Tarih | Türk tarihi (İlk Türk devletleri ve Selçuklular · Osmanlı · Kurtuluş Savaşı ve Cumhuriyet), Dünya tarihi (İlk Çağ · Orta Çağ · Yeni Çağ · Yakın Çağ · Dünya savaşları), Tarihî kişiler (Türk tarihinden · Dünya tarihinden) | kararlı (konular aşağıda) |
 | 2 | 🌍 Coğrafya | | bekliyor |
 | 3 | 📚 Edebiyat | | bekliyor |
 | 4 | 🎨 Sanat | | bekliyor |
@@ -44,9 +44,31 @@ Karar değildir; sırası gelen kategoride konuşulur.
 1. **Sıralanabilir değer:** tarih ya da sayı, kaynağı belli.
 2. **Yeterli kart:** ana kategoride en az 4 deste (48 kart) hedeflenir. Karışık oyunda kartlar dallara eşit bölünür; küçük
    kategorinin kartları sık tekrar eder.
-3. **Örtüşmeme:** bir konunun tek yeri olmalı, çünkü kart tek destede durur.
-4. **Ortak parametre:** yalnızca en alt kategori oynanır; içindeki bütün destelerin en az bir ortak parametresi olur.
-   Üst kategori seçilince rastgele bir en alt kategori gelir. Kategoriler arası ortak parametre gerekmez.
+3. **Kart tek destede:** kart yalnızca bir destede durur. Konu (4. kat) birden çok oynanış kategorisinde görünebilir;
+   desteleri aynıdır.
+4. **Oynanış kategorisi:** admin'de işaretlenir ve ortak parametresi vardır; altındaki bütün desteler bunu taşır. Üst
+   kategori seçilince rastgele bir oynanış kategorisi gelir. Altında isteğe bağlı konular (en az bir tam deste) ek
+   parametre ekleyebilir; konu doğrudan da oynanır.
+
+## 1 Tarih: oynanış kategorileri ve konular
+
+Oynanış kategorisi = 3. kat. Konuya özel ek parametreler ortak parametreye eklenir.
+
+| Oynanış kategorisi | Ortak parametre | Konular (4. kat) | Konuya özel ek parametre |
+|---|---|---|---|
+| İlk Türk devletleri ve Selçuklular | Tarih | Devletler ve uygarlıklar · Savaşlar · Önemli olaylar | Devletler: Yıkılış tarihi, Ömür (yıl) |
+| Osmanlı | Tarih | Savaşlar ve kuşatmalar · Antlaşmalar · Önemli olaylar ve ıslahatlar | — |
+| Kurtuluş Savaşı ve Cumhuriyet | Tarih | Kurtuluş Savaşı · Cumhuriyet ve inkılaplar | — |
+| İlk Çağ | Tarih | Uygarlıklar · Önemli olaylar | Uygarlıklar: Yıkılış tarihi, Ömür (yıl) |
+| Orta Çağ / Yeni Çağ | Tarih | Savaşlar · Antlaşmalar · Önemli olaylar | — |
+| Yakın Çağ | Tarih | Savaşlar · Antlaşmalar · Önemli olaylar · I. Dünya Savaşı · II. Dünya Savaşı (ortak) | — |
+| Dünya savaşları | Tarih | I. Dünya Savaşı · II. Dünya Savaşı (ortak; kart yetmezse tek konu "Dünya savaşları") | — |
+| Türk tarihinden kişiler | Doğum tarihi | Hükümdarlar · Devlet adamları ve komutanlar | Hükümdarlar: Tahta çıkış tarihi, Hüküm süresi (yıl); hepsi: Ölüm tarihi, Ömür (yıl) |
+| Dünya tarihinden kişiler | Doğum tarihi | Hükümdarlar · Liderler ve kâşifler | aynı |
+
+- Olay destelerinde tek parametre (Tarih) yeterli; 2-3 parametre hedefinin istisnası.
+- Devlet / uygarlık kartında Tarih kuruluş tarihidir; kartın alt yazısında "kuruluş" yazar.
+- Bilim insanları ve sanatçılar Bilim'e ve Sanat'a gider.
 
 ## Kararlar
 
@@ -54,4 +76,5 @@ Karar değildir; sırası gelen kategoride konuşulur.
 - 2026-12-03: 12 ana kategori belirlendi. Oyunlar ve diğer isteğe bağlı öneriler ana kategori değil. Matematik, Bilim'in altında.
 - 2026-12-03: Sosyal geniş kapsamlı kalır; içeriği sırası gelince belirlenir.
 - 2026-12-04: Yalnızca en alt kategori oynanır; üst kategori rastgele bir en alt kategori seçer (CLAUDE.md). Sıra: önce kart toplama ve hiyerarşi, sonra backend + mobil, sonra kartlar DB'ye.
+- 2026-12-04: Oynanış kategorisi admin'de işaretlenir; konular (4. kat) isteğe bağlı, birden çok oynanış kategorisinde görünebilir (tek yer kuralı kalktı, kart yine tek destede). Tartışmalı tarihte Türk resmî kaynakları esas; yine tartışmalıysa kart alınmaz. Dünya savaşları ayrı oynanış kategorisi.
 - 2026-12-04: Tarih ağacı: Türk tarihi / Dünya tarihi (çağlara göre) / Tarihî kişiler. Savaş ve antlaşmalar dönemine dağılır. Yaşayan siyasetçi ve güncel siyasi olay yok. Sosyal'den "Ünlü kişiler" çıkarıldı.
