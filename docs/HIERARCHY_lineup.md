@@ -4,7 +4,7 @@ Kategori ağacının karar dosyası. Ağaç yukarıdan aşağıya kararlaştır�
 Kart ve deste kuralları: [CARDS_lineup.md](CARDS_lineup.md).
 
 - **Çizim:** https://claude.ai/artifact/T58aVtL623KriRxwaNnjAV (beyaz tahta; her karar oraya ve bu dosyaya birlikte işlenir)
-- **Şu anki adım:** 2. Ana kategorilerin tek tek incelenmesi, sıradaki 2 Coğrafya
+- **Şu anki adım:** 2. Ana kategorilerin tek tek incelenmesi, sıradaki 3 Edebiyat
 - Son güncelleme: 2026-12-04
 
 ## Ana kategoriler
@@ -12,7 +12,7 @@ Kart ve deste kuralları: [CARDS_lineup.md](CARDS_lineup.md).
 | # | Kategori | Alt kategoriler | İnceleme |
 |---|---|---|---|
 | 1 | 📜 Tarih | Türk tarihi (İlk Türk devletleri ve Selçuklular · Osmanlı · Kurtuluş Savaşı ve Cumhuriyet), Dünya tarihi (İlk Çağ · Orta Çağ · Yeni Çağ · Yakın Çağ · Dünya savaşları), Tarihî kişiler (Türk tarihinden · Dünya tarihinden) | kararlı (konular aşağıda) |
-| 2 | 🌍 Coğrafya | | bekliyor |
+| 2 | 🌍 Coğrafya | Türkiye (İller · Dağlar · Göller ve barajlar · Nehirler), Dünya ülkeleri (Ülkeler), Dünyanın doğası (Dağlar · Nehirler · Göller · Adalar · Çöller) | kararlı; açık: il desteleri, Saat |
 | 3 | 📚 Edebiyat | | bekliyor |
 | 4 | 🎨 Sanat | | bekliyor |
 | 5 | 🎭 Kültür | | bekliyor |
@@ -71,6 +71,20 @@ Oynanış kategorisi = 3. kat (tahtada yeşil, ortak parametresiyle), konular = 
 - Devlet / uygarlık kartında Tarih kuruluş tarihidir; kartın alt yazısında "kuruluş" yazar.
 - Bilim insanları ve sanatçılar Bilim'e ve Sanat'a gider.
 
+## 2 Coğrafya: oynanış kategorileri ve konular
+
+| 2. kat | Oynanış kategorisi | Ortak parametre | Konular / ek parametre |
+|---|---|---|---|
+| Türkiye | İller (81, hazır kart) | Nüfus 2025 (TÜİK) | ek: Yüzölçümü, Saat (tanımı açık); konu yok |
+| Türkiye | Türkiye'nin dağları | Yükseklik | 1 deste, en yüksek 12 |
+| Türkiye | Türkiye'nin gölleri ve barajları | Yüzölçümü | 1 deste, en büyük 12; konu yok |
+| Türkiye | Türkiye'nin nehirleri | Uzunluk | 1 deste, en uzun 12 |
+| Dünya ülkeleri | Ülkeler | Nüfus | ek: Yüzölçümü; konular: Avrupa · Asya · Afrika · Amerika · Okyanusya |
+| Dünyanın doğası | Dağlar / Nehirler / Göller / Adalar / Çöller | Yükseklik / Uzunluk / Yüzölçümü | her biri 1 deste, ilk 12 |
+
+- Rakım yok, şehirler yok (şehir nüfusunun tanımı kaynaktan kaynağa değişiyor).
+- Açık: 81 il 12'lik destelere tam bölünmüyor (6 × 12 + 9).
+
 ## Kararlar
 
 - 2026-12-03: Kartlar resimli olabilir; resmi olmayan kartta emoji gösterilir.
@@ -78,4 +92,5 @@ Oynanış kategorisi = 3. kat (tahtada yeşil, ortak parametresiyle), konular = 
 - 2026-12-03: Sosyal geniş kapsamlı kalır; içeriği sırası gelince belirlenir.
 - 2026-12-04: Yalnızca en alt kategori oynanır; üst kategori rastgele bir en alt kategori seçer (CLAUDE.md). Sıra: önce kart toplama ve hiyerarşi, sonra backend + mobil, sonra kartlar DB'ye.
 - 2026-12-04: Oynanış kategorisi her ana kategoride 3. kattır; 3. katı çıkmayan ana kategori kaldırılır. Parametreler ve konular tahtada ayrı kutular; konular (4. kat) isteğe bağlı, birden çok oynanış kategorisinde görünebilir (tek yer kuralı kalktı, kart yine tek destede). Tartışmalı tarihte Türk resmî kaynakları esas; yine tartışmalıysa kart alınmaz. Dünya savaşları ayrı oynanış kategorisi.
+- 2026-12-04: Coğrafya ağacı (yukarıdaki tablo). Tek desteli doğa kategorileri en büyük / en yüksek 12 ile.
 - 2026-12-04: Tarih ağacı: Türk tarihi / Dünya tarihi (çağlara göre) / Tarihî kişiler. Savaş ve antlaşmalar dönemine dağılır. Yaşayan siyasetçi ve güncel siyasi olay yok. Sosyal'den "Ünlü kişiler" çıkarıldı.
