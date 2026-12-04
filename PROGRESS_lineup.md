@@ -487,6 +487,10 @@ Rules: CLAUDE.md rule 8, `docs/CARDS_lineup.md`. Done in one go by request; push
   MIUI), purchases, Google sign-in (no client id in the build). Known: legal texts show raw markdown (5.5 / 9.3).
   Left on the server for 9.5: guests `guest-96c392ebaaf2` (97 jeton) and `guest-f1cfe07b36ad` (second player),
   `test_1796319639` (deletion pending until 2027-01-02); Plus of both players is off again.
+- [ ] **11.9** Leaf-only play (decided 2026-12-04, CLAUDE.md): backend (start run / catalog: an upper category picks a
+  random leaf, leaf decks share an attribute, records per leaf / deck), admin publish check, mobile labels, engine
+  tests. **After** the card hierarchy and card collection are finished (`docs/HIERARCHY_lineup.md`); then the real
+  decks are loaded.
 - 9.5 additions: drop the unused `Run.difficulty` / `filter_*` columns, `FilterUnlock`, the `lives` compat key.
 
 ## Phase 9: Release
@@ -528,6 +532,13 @@ docker compose exec web python manage.py send_test_push lineup --title "Sunucuda
   Ask the user before running; list what will be deleted first (dry run), keep the admin / review accounts.
 - Icon/splash, signed AAB, Play forms (audience 13+, data safety: ads + advertising id + purchases), internal →
   closed test (personal account: 12+ testers for 14 days per app; start it as soon as the game is playable), metrics (D1/D7/D30, puzzle share rate, challenge accept rate).
+
+## Phase 12: Usage statistics (toward the end of testing, before release)
+Requested 2026-12-04. Plan in detail when its turn comes.
+- [ ] **12.1** What to measure: plays per card (shown / placed right / missed), per deck and leaf category, per mode
+  (runs, finished, average length), joker / continue / ad use, daily puzzle results. Much of it can be read from the
+  existing `Run` / `Move` rows; add only what is missing.
+- [ ] **12.2** Anonymous aggregates only (no per-user report); admin report pages; check the privacy text (5.5 / 9.3).
 
 ## Later
 - Live race (Django Channels): `web` moves to ASGI, which also affects Saving, so plan it separately.

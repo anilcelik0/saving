@@ -46,7 +46,7 @@ Kategori (Futbol)
 
 - Destenin her parametresi için **12 kartın hepsinde** değer bulunur.
 - Deste başına hedef **2-3 parametre**. Tek parametreli deste çabuk ezberlenir.
-- Aynı üst kategorideki destelerde **en az bir ortak parametre** olmalı; yoksa üst kategori topluca oynanamaz.
+- Aynı **en alt kategorideki** destelerde **en az bir ortak parametre** olmalı. Oyun en alt kategoride oynanır; üst kategori seçilince rastgele bir en alt kategori gelir, bu yüzden kategoriler arası ortak parametre gerekmez.
 - Aynı anlama gelen değer aynı parametre anahtarını kullanır. "Galatasaray golü" ile "lig golü" farklı anlamdadır: ortak
   oynanacaksa tanım bir olmalı (ör. `club_goals` = kartın ait olduğu kulüpte atılan gol).
 - **Zamanla değişen değer yazılmaz.** Yaş yerine doğum tarihi, "kaç yıldır" yerine başlangıç tarihi.
@@ -115,7 +115,7 @@ yayından önce `seed_lineup_demo --purge` ile silinirler. Gerçek kartlara asla
 - [ ] Destede tam 12 onaylı kart var, hiçbiri başka destede değil
 - [ ] Deste en alt kategoride
 - [ ] Her parametrede 12 değer var, tanımları ve kaynakları aynı
-- [ ] Kardeş destelerle en az bir ortak parametre var
+- [ ] Aynı en alt kategorideki destelerle en az bir ortak parametre var
 - [ ] Yaş gibi eskiyen değer yok
 - [ ] Başlıklar Türkçe, kısa, cevabı ele vermiyor
 - [ ] Tekrar eden kişilerde `subject_key` aynı
