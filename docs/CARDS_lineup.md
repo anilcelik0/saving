@@ -83,9 +83,18 @@ Kategori (Futbol)
 - Destenin bir konusu olsun ("1990'lar", "Efsaneler", "Ege illeri"). Numara yalnızca konu ayrılamadığında kullanılır.
 - Deste adı kısa: "Galatasaray 1", "Ege illeri".
 - Hassas konular (güncel siyaset, trajedi, özel kişilerin verisi) deste olmaz.
-- Kartta **resim** olabilir; resmi olmayan kartta emoji gösterilir. Resim yalnızca kamu malı ya da ticari kullanıma açık
-  lisanslıysa kullanılır, lisansı ve sahibi yazılır. Logo, arma, film afişi ve albüm kapağı kullanılmaz. Resim cevabı
-  ele vermez (üzerinde yıl ya da sayı görünmez).
+- Kartta **resim** olabilir; resim bulunamazsa emoji gösterilir. Sıra (2026-12-07):
+  1. **Kartın kendi resmi**, ücretsiz kaynaktan: Wikimedia Commons (kamu malı / CC), NASA, Unsplash, Pexels, Pixabay;
+     aramak için Openverse (lisansa göre süzer). Lisans atıf istiyorsa (CC BY, CC BY-SA) sahibi ve lisansı yazılır;
+     Unsplash / Pexels / Pixabay / kamu malı atıf istemez.
+  2. Bulunamazsa **temsilî resim**: konuyu anlatan genel bir görsel (ör. savaş kartına kılıç ve kalkan çizimi, dağ
+     kartına genel bir dağ fotoğrafı), aynı ücretsiz kaynaklardan ya da kendi çizimimiz / üretilmiş görsel. Temsilî
+     resim başka bir **belirli** şeyi göstermez (Erciyes kartında Ağrı'nın fotoğrafı olmaz); kişi kartında başka birinin
+     yüzü olmaz (silüet ya da emoji).
+  3. Hiçbiri yoksa emoji.
+- Google'da çıkan her resim serbest değildir: lisansı belirtilmemiş resim (haber sitesi, blog, film sitesi) kullanılmaz.
+  Logo, arma, film afişi ve albüm kapağı (marka / telif) kullanılmaz; bu kartlarda temsilî resim ya da emoji.
+- Resim cevabı ele vermez (üzerinde yıl ya da sayı görünmez).
 
 ## 7. Dosya biçimi (JSON seti)
 

@@ -501,7 +501,10 @@ Rules: CLAUDE.md rule 8, `docs/CARDS_lineup.md`. Done in one go by request; push
   number; the expression is the card title (Unicode ², √, ×, ÷), the power form (`2¹³`) goes to `extra` for the reveal;
   check that large results (2⁴⁰) fit the number field and display well. Age display (Spor, 2026-12-07): birth date
   stays the stored value; an attribute flag (e.g. `display_as_age`) makes the server show the age on the day the run
-  starts (frozen on the run, Europe/Istanbul) and judge on that age, so equal ages accept either order. **After** the card hierarchy and card collection are finished (`docs/HIERARCHY_lineup.md`); then the real
+  starts (frozen on the run, Europe/Istanbul) and judge on that age, so equal ages accept either order. Card images
+  (2026-12-07, CARDS §6): `Card.image` (upload or stored file), `image_credit` (shown only when the license asks for
+  attribution, e.g. in the long-press menu), `image_kind` own / representative; emoji stays the fallback; the line
+  card shows the image on the left and the value on the right (design canvas 6mR91PT1pZZ5icE5snvsoL). **After** the card hierarchy and card collection are finished (`docs/HIERARCHY_lineup.md`); then the real
   decks are loaded.
 - 9.5 additions: drop the unused `Run.difficulty` / `filter_*` columns, `FilterUnlock`, the `lives` compat key.
 
