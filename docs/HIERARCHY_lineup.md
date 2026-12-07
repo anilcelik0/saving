@@ -4,7 +4,7 @@ Kategori ağacının karar dosyası. Ağaç yukarıdan aşağıya kararlaştır�
 Kart ve deste kuralları: [CARDS_lineup.md](CARDS_lineup.md).
 
 - **Çizim:** https://claude.ai/artifact/T58aVtL623KriRxwaNnjAV (beyaz tahta; her karar oraya ve bu dosyaya birlikte işlenir)
-- **Şu anki adım:** 2. Ana kategorilerin tek tek incelenmesi, sıradaki 10 Müzik
+- **Şu anki adım:** 2. Ana kategorilerin tek tek incelenmesi, sıradaki 11 Doğa ve Hayvanlar
 - Son güncelleme: 2026-12-04
 
 ## Ana kategoriler
@@ -20,7 +20,7 @@ Kart ve deste kuralları: [CARDS_lineup.md](CARDS_lineup.md).
 | 7 | 🔬 Bilim | 📐 Matematik (İşlem sıralama · Matematikçiler), Uzay (Gök cisimleri · Uzay görevleri), Kimya (Elementler), Bilim insanları ve keşifler (Bilim insanları · Bilimsel keşifler) | kararlı |
 | 8 | ⚽ Spor | Futbol (Futbolcular · Kulüpler · Stadyumlar), Diğer sporlar (Sporcular) | kararlı |
 | 9 | 🎬 Sinema ve Dizi | Sinema (Filmler · Oscar En İyi Film · Yönetmenler), Dizi (Diziler), Oyuncular (Oyuncular) | kararlı |
-| 10 | 🎵 Müzik | | bekliyor |
+| 10 | 🎵 Müzik | Şarkılar (Şarkılar · Albümler), Sanatçılar (Şarkıcılar · Gruplar), Klasik müzik (Besteciler) | kararlı |
 | 11 | 🐾 Doğa ve Hayvanlar | | bekliyor |
 | 12 | 💡 Teknoloji ve İcatlar | | bekliyor |
 
@@ -198,6 +198,21 @@ Oynanış kategorisi = 3. kat (tahtada yeşil, ortak parametresiyle), konular = 
 - Süren dizi yalnızca İlk yayın yılı ile oynanır.
 - Sınıf etiketleri: `Tür: Komedi`, `Ülke: ...`, `Platform: Netflix`.
 
+## 10 Müzik: oynanış kategorileri ve konular
+
+| 2. kat | Oynanış kategorisi | Ortak parametre | Konular / ek parametre |
+|---|---|---|---|
+| Şarkılar | Şarkılar | Çıkış yılı | 90'lar Türk pop · 2000 sonrası Türk pop · Arabesk ve fantezi · Anadolu rock ve Türk rock · Yabancı pop · Yabancı rock · Türkiye'nin Eurovision şarkıları 1975–2012 (ek: Eurovision sırası) |
+| Şarkılar | Albümler | Çıkış yılı | Türk albümleri · Dünya albümleri |
+| Sanatçılar | Şarkıcılar | Yaş | Türk şarkıcılar · Dünya şarkıcıları |
+| Sanatçılar | Gruplar | Kuruluş yılı | Türk grupları · Dünya grupları |
+| Klasik müzik | Besteciler | Doğum tarihi | 1–2 deste; ek: Ölüm tarihi, Ömür |
+
+- Dinlenme / izlenme sayısı yok (hızla değişir, platformlar arasında tutarsız).
+- Eurovision'da çıkış yılı = yarışma yılı.
+- Besteciler vefat etmiş: doğum tarihi gösterilir.
+- Sınıf etiketleri: `Tür: Rock`, `Dil: ...`, `Ülke: ...`.
+
 ## Kararlar
 
 - 2026-12-03: Kartlar resimli olabilir; resmi olmayan kartta emoji gösterilir.
@@ -208,6 +223,7 @@ Oynanış kategorisi = 3. kat (tahtada yeşil, ortak parametresiyle), konular = 
 - 2026-12-04: Deste serisi: büyük set aynı adlı destelere bölünür, son deste 12'den az olabilir, oyuncu tek deste görür.
 - 2026-12-04: Coğrafya ağacı (yukarıdaki tablo). Tek desteli doğa kategorileri en büyük / en yüksek 12 ile.
 - 2026-12-04: Edebiyat ağacı (yukarıdaki tablo). Türk eserleri döneme göre bölünür; Divan ve halk edebiyatı kalır.
+- 2026-12-07: Müzik ağacı (yukarıdaki tablo); dinlenme sayısı yok.
 - 2026-12-07: Sinema ve Dizi ağacı (yukarıdaki tablo).
 - 2026-12-07: Spor ağacı (yukarıdaki tablo); olimpiyatlar yok. Kişilerde doğum tarihi saklanır, yaş gösterilir.
 - 2026-12-07: Kararlarda yorum yapılmayan madde önerildiği gibi onaylanmış sayılır.
