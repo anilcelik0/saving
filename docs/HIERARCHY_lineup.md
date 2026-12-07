@@ -4,7 +4,7 @@ Kategori ağacının karar dosyası. Ağaç yukarıdan aşağıya kararlaştır�
 Kart ve deste kuralları: [CARDS_lineup.md](CARDS_lineup.md).
 
 - **Çizim:** https://claude.ai/artifact/T58aVtL623KriRxwaNnjAV (beyaz tahta; her karar oraya ve bu dosyaya birlikte işlenir)
-- **Şu anki adım:** 2. Ana kategorilerin tek tek incelenmesi, sıradaki 9 Sinema ve Dizi
+- **Şu anki adım:** 2. Ana kategorilerin tek tek incelenmesi, sıradaki 10 Müzik
 - Son güncelleme: 2026-12-04
 
 ## Ana kategoriler
@@ -19,7 +19,7 @@ Kart ve deste kuralları: [CARDS_lineup.md](CARDS_lineup.md).
 | 6 | 👥 Sosyal | Markalar (Markalar), İnternet (Viral videolar), Toplum ve ekonomi (Ülkelerde yaşam) | kararlı |
 | 7 | 🔬 Bilim | 📐 Matematik (İşlem sıralama · Matematikçiler), Uzay (Gök cisimleri · Uzay görevleri), Kimya (Elementler), Bilim insanları ve keşifler (Bilim insanları · Bilimsel keşifler) | kararlı |
 | 8 | ⚽ Spor | Futbol (Futbolcular · Kulüpler · Stadyumlar), Diğer sporlar (Sporcular) | kararlı |
-| 9 | 🎬 Sinema ve Dizi | | bekliyor |
+| 9 | 🎬 Sinema ve Dizi | Sinema (Filmler · Oscar En İyi Film · Yönetmenler), Dizi (Diziler), Oyuncular (Oyuncular) | kararlı |
 | 10 | 🎵 Müzik | | bekliyor |
 | 11 | 🐾 Doğa ve Hayvanlar | | bekliyor |
 | 12 | 💡 Teknoloji ve İcatlar | | bekliyor |
@@ -31,7 +31,6 @@ Karar değildir; sırası gelen kategoride konuşulur.
 | Kategori | Konuşulacak |
 |---|---|
 | Coğrafya | Hazır kart: 81 il |
-| Sinema ve Dizi | Hazır kart: 25 film |
 | Teknoloji ve İcatlar | Taşıtlar, video oyunları, uygulamalar ve sosyal medya (çıkış yılı; Sosyal'den taşındı) |
 
 ## Kategori ölçütleri
@@ -184,6 +183,21 @@ Oynanış kategorisi = 3. kat (tahtada yeşil, ortak parametresiyle), konular = 
 - Olimpiyatlar yok.
 - Sınıf etiketleri: `Mevki: Forvet`, `Ülke: ...`, `Branş: ...`.
 
+## 9 Sinema ve Dizi: oynanış kategorileri ve konular
+
+| 2. kat | Oynanış kategorisi | Ortak parametre | Konular / ek parametre |
+|---|---|---|---|
+| Sinema | Filmler | Vizyon yılı | Dünya klasikleri (25 hazır kart) · Yeşilçam · 2000 sonrası Türk filmleri · Animasyon filmleri · Gişe rekortmenleri (ek: Gişe hasılatı); hepsinde ek: Süre (dk) |
+| Sinema | Oscar En İyi Film | Ödül yılı | 1–2 deste |
+| Sinema | Yönetmenler | Yaş | Türk yönetmenler · Dünya yönetmenleri |
+| Dizi | Diziler | İlk yayın yılı | Türk dizileri · Yabancı diziler; ek: Bölüm sayısı (yalnızca bitmiş diziler) |
+| Oyuncular | Oyuncular | Yaş | Türk oyuncular · Dünya oyuncuları |
+
+- Gişe hasılatı: dolar, enflasyon düzeltmesiz, tek kaynak (Box Office Mojo), ölçüm tarihi parametre adında.
+- Oscar kartı film kartından ayrı, aynı `subject_key`.
+- Süren dizi yalnızca İlk yayın yılı ile oynanır.
+- Sınıf etiketleri: `Tür: Komedi`, `Ülke: ...`, `Platform: Netflix`.
+
 ## Kararlar
 
 - 2026-12-03: Kartlar resimli olabilir; resmi olmayan kartta emoji gösterilir.
@@ -194,6 +208,7 @@ Oynanış kategorisi = 3. kat (tahtada yeşil, ortak parametresiyle), konular = 
 - 2026-12-04: Deste serisi: büyük set aynı adlı destelere bölünür, son deste 12'den az olabilir, oyuncu tek deste görür.
 - 2026-12-04: Coğrafya ağacı (yukarıdaki tablo). Tek desteli doğa kategorileri en büyük / en yüksek 12 ile.
 - 2026-12-04: Edebiyat ağacı (yukarıdaki tablo). Türk eserleri döneme göre bölünür; Divan ve halk edebiyatı kalır.
+- 2026-12-07: Sinema ve Dizi ağacı (yukarıdaki tablo).
 - 2026-12-07: Spor ağacı (yukarıdaki tablo); olimpiyatlar yok. Kişilerde doğum tarihi saklanır, yaş gösterilir.
 - 2026-12-07: Kararlarda yorum yapılmayan madde önerildiği gibi onaylanmış sayılır.
 - 2026-12-04: Bilim ağacı (yukarıdaki tablo); Matematik'te üretilmiş işlem kartları, Kimya ilk 24 element.
