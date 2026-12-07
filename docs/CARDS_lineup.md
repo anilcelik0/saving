@@ -57,6 +57,8 @@ Kategori (Futbol)
 - Aynı anlama gelen değer aynı parametre anahtarını kullanır. "Galatasaray golü" ile "lig golü" farklı anlamdadır: ortak
   oynanacaksa tanım bir olmalı (ör. `club_goals` = kartın ait olduğu kulüpte atılan gol).
 - **Zamanla değişen değer yazılmaz.** Yaş yerine doğum tarihi, "kaç yıldır" yerine başlangıç tarihi.
+- **Yaş gösterimi:** yaşayan kişilerin destesinde doğum tarihi saklanır ama oyuncuya **yaş** gösterilir (o günün
+  tarihinden sunucu hesaplar; "daha genç / daha yaşlı"). Destede vefat etmiş biri varsa doğum tarihi gösterilir.
 - Değişmesi kaçınılmaz değerlerde (nüfus, aktif oyuncunun golü) ölçüm tarihi parametre adında ya da açıklamada durur
   ("Nüfus (2025)"). Mümkünse kariyeri bitmiş, sabit değerler seçilir.
 - Birim, ondalık ve karşılaştırma etiketleri (`lower_label`, `higher_label`) parametrede tanımlanır.

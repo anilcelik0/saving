@@ -4,7 +4,7 @@ Kategori ağacının karar dosyası. Ağaç yukarıdan aşağıya kararlaştır�
 Kart ve deste kuralları: [CARDS_lineup.md](CARDS_lineup.md).
 
 - **Çizim:** https://claude.ai/artifact/T58aVtL623KriRxwaNnjAV (beyaz tahta; her karar oraya ve bu dosyaya birlikte işlenir)
-- **Şu anki adım:** 2. Ana kategorilerin tek tek incelenmesi, sıradaki 8 Spor
+- **Şu anki adım:** 2. Ana kategorilerin tek tek incelenmesi, sıradaki 9 Sinema ve Dizi
 - Son güncelleme: 2026-12-04
 
 ## Ana kategoriler
@@ -18,7 +18,7 @@ Kart ve deste kuralları: [CARDS_lineup.md](CARDS_lineup.md).
 | 5 | 🎭 Kültür | Mutfak (Türk mutfağı · Dünya mutfağı), Kültürel miras (UNESCO Dünya Mirası), Diller (Dünya dilleri), Popüler kültür (Çizgi roman ve animasyon karakterleri · Oyuncaklar ve kutu oyunları · Festivaller · Emojiler) | kararlı |
 | 6 | 👥 Sosyal | Markalar (Markalar), İnternet (Viral videolar), Toplum ve ekonomi (Ülkelerde yaşam) | kararlı |
 | 7 | 🔬 Bilim | 📐 Matematik (İşlem sıralama · Matematikçiler), Uzay (Gök cisimleri · Uzay görevleri), Kimya (Elementler), Bilim insanları ve keşifler (Bilim insanları · Bilimsel keşifler) | kararlı |
-| 8 | ⚽ Spor | | bekliyor |
+| 8 | ⚽ Spor | Futbol (Futbolcular · Kulüpler · Stadyumlar), Diğer sporlar (Sporcular) | kararlı |
 | 9 | 🎬 Sinema ve Dizi | | bekliyor |
 | 10 | 🎵 Müzik | | bekliyor |
 | 11 | 🐾 Doğa ve Hayvanlar | | bekliyor |
@@ -31,7 +31,6 @@ Karar değildir; sırası gelen kategoride konuşulur.
 | Kategori | Konuşulacak |
 |---|---|
 | Coğrafya | Hazır kart: 81 il |
-| Spor | Hazır kart: 35 futbolcu |
 | Sinema ve Dizi | Hazır kart: 25 film |
 | Teknoloji ve İcatlar | Taşıtlar, video oyunları, uygulamalar ve sosyal medya (çıkış yılı; Sosyal'den taşındı) |
 
@@ -168,6 +167,23 @@ Oynanış kategorisi = 3. kat (tahtada yeşil, ortak parametresiyle), konular = 
 - Keşif / icat sınırı: doğada bulunan (penisilin, DNA, elektron) Bilim'de, yapılan (telefon, ampul) Teknoloji'de.
 - Sınıf etiketleri: `Alan: Fizik`, `Element grubu: Soy gaz`, `Gök cismi: Uydu`.
 
+## 8 Spor: oynanış kategorileri ve konular
+
+| 2. kat | Oynanış kategorisi | Ortak parametre | Konular / ek parametre |
+|---|---|---|---|
+| Futbol | Futbolcular | Yaş (doğum tarihi saklanır) | Galatasaray · Fenerbahçe · Beşiktaş · Trabzonspor (ek: Kulüpte atılan gol) · Dünya yıldızları (ek: Milli takım golü) |
+| Futbol | Kulüpler | Kuruluş yılı | Türk kulüpleri · Avrupa kulüpleri |
+| Futbol | Stadyumlar | Kapasite | Türkiye · Dünya; ek: Açılış yılı |
+| Diğer sporlar | Sporcular | Yaş (doğum tarihi saklanır) | Basketbol · Tenis · Formula 1 · Türk sporcular (voleybol, güreş, halter); ek: branşa göre kariyer sayısı (Grand Slam, NBA sayı, F1 galibiyeti) |
+
+- Hazır 35 futbolcu kartı Futbolcular'a girer.
+- **Yaş:** doğum tarihi saklanır, oyuncuya o günkü yaşı gösterilir (CARDS_lineup.md §4). Destede vefat etmiş biri
+  varsa doğum tarihi gösterilir.
+- Gol ve kariyer sayısı yalnızca kariyeri bitmiş oyuncularda; aktif yıldız yalnızca yaşla oynanır.
+- İki kulüpte oynamış oyuncu: iki kart, aynı `subject_key`.
+- Olimpiyatlar yok.
+- Sınıf etiketleri: `Mevki: Forvet`, `Ülke: ...`, `Branş: ...`.
+
 ## Kararlar
 
 - 2026-12-03: Kartlar resimli olabilir; resmi olmayan kartta emoji gösterilir.
@@ -178,6 +194,8 @@ Oynanış kategorisi = 3. kat (tahtada yeşil, ortak parametresiyle), konular = 
 - 2026-12-04: Deste serisi: büyük set aynı adlı destelere bölünür, son deste 12'den az olabilir, oyuncu tek deste görür.
 - 2026-12-04: Coğrafya ağacı (yukarıdaki tablo). Tek desteli doğa kategorileri en büyük / en yüksek 12 ile.
 - 2026-12-04: Edebiyat ağacı (yukarıdaki tablo). Türk eserleri döneme göre bölünür; Divan ve halk edebiyatı kalır.
+- 2026-12-07: Spor ağacı (yukarıdaki tablo); olimpiyatlar yok. Kişilerde doğum tarihi saklanır, yaş gösterilir.
+- 2026-12-07: Kararlarda yorum yapılmayan madde önerildiği gibi onaylanmış sayılır.
 - 2026-12-04: Bilim ağacı (yukarıdaki tablo); Matematik'te üretilmiş işlem kartları, Kimya ilk 24 element.
 - 2026-12-04: Kültür'e Popüler kültür eklendi (karakterler, oyuncaklar, festivaller, emojiler); başka modern kategori yok.
 - 2026-12-04: Sosyal ağacı (yukarıdaki tablo); uygulamalar Teknoloji'ye.
