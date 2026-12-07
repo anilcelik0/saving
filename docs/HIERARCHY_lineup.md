@@ -4,7 +4,7 @@ Kategori ağacının karar dosyası. Ağaç yukarıdan aşağıya kararlaştır�
 Kart ve deste kuralları: [CARDS_lineup.md](CARDS_lineup.md).
 
 - **Çizim:** https://claude.ai/artifact/T58aVtL623KriRxwaNnjAV (beyaz tahta; her karar oraya ve bu dosyaya birlikte işlenir)
-- **Şu anki adım:** 2. Ana kategorilerin tek tek incelenmesi, sıradaki 11 Doğa ve Hayvanlar
+- **Şu anki adım:** 2. Ana kategorilerin tek tek incelenmesi, sıradaki 12 Teknoloji ve İcatlar
 - Son güncelleme: 2026-12-04
 
 ## Ana kategoriler
@@ -21,7 +21,7 @@ Kart ve deste kuralları: [CARDS_lineup.md](CARDS_lineup.md).
 | 8 | ⚽ Spor | Futbol (Futbolcular · Kulüpler · Stadyumlar), Diğer sporlar (Sporcular) | kararlı |
 | 9 | 🎬 Sinema ve Dizi | Sinema (Filmler · Oscar En İyi Film · Yönetmenler), Dizi (Diziler), Oyuncular (Oyuncular) | kararlı |
 | 10 | 🎵 Müzik | Şarkılar (Şarkılar · Albümler), Sanatçılar (Şarkıcılar · Gruplar), Klasik müzik (Besteciler) | kararlı |
-| 11 | 🐾 Doğa ve Hayvanlar | | bekliyor |
+| 11 | 🐾 Doğa ve Hayvanlar | Hayvanlar (Hayvanlar), Dinozorlar (Dinozorlar) | kararlı |
 | 12 | 💡 Teknoloji ve İcatlar | | bekliyor |
 
 ## İncelerken hatırlatılacaklar
@@ -213,6 +213,17 @@ Oynanış kategorisi = 3. kat (tahtada yeşil, ortak parametresiyle), konular = 
 - Besteciler vefat etmiş: doğum tarihi gösterilir.
 - Sınıf etiketleri: `Tür: Rock`, `Dil: ...`, `Ülke: ...`.
 
+## 11 Doğa ve Hayvanlar: oynanış kategorileri ve konular
+
+| 2. kat | Oynanış kategorisi | Ortak parametre | Konular / ek parametre |
+|---|---|---|---|
+| Hayvanlar | Hayvanlar | Ortalama yetişkin ağırlığı | Memeliler · Kuşlar · Deniz canlıları · Sürüngenler ve amfibiler · Türkiye'nin hayvanları; ek: En yüksek hız, Ortalama ömür |
+| Dinozorlar | Dinozorlar | Yaşadığı dönem (milyon yıl önce; daha eski / daha yeni) | 1–2 deste; ek: Uzunluk |
+
+- Hayvan değeri aralıksa ortası alınır, deste başına tek kaynak; aralığı çok geniş tür (ör. köpek) kart olmaz.
+- Bitkiler yok; deprem ve afet yok (hassas konu).
+- Sınıf etiketleri: `Sınıf: Memeli`, `Beslenme: Etçil`, `Kıta: ...`.
+
 ## Kararlar
 
 - 2026-12-03: Kartlar resimli olabilir; resmi olmayan kartta emoji gösterilir.
@@ -223,6 +234,7 @@ Oynanış kategorisi = 3. kat (tahtada yeşil, ortak parametresiyle), konular = 
 - 2026-12-04: Deste serisi: büyük set aynı adlı destelere bölünür, son deste 12'den az olabilir, oyuncu tek deste görür.
 - 2026-12-04: Coğrafya ağacı (yukarıdaki tablo). Tek desteli doğa kategorileri en büyük / en yüksek 12 ile.
 - 2026-12-04: Edebiyat ağacı (yukarıdaki tablo). Türk eserleri döneme göre bölünür; Divan ve halk edebiyatı kalır.
+- 2026-12-07: Doğa ve Hayvanlar ağacı (yukarıdaki tablo); bitkiler yok.
 - 2026-12-07: Müzik ağacı (yukarıdaki tablo); dinlenme sayısı yok.
 - 2026-12-07: Sinema ve Dizi ağacı (yukarıdaki tablo).
 - 2026-12-07: Spor ağacı (yukarıdaki tablo); olimpiyatlar yok. Kişilerde doğum tarihi saklanır, yaş gösterilir.
