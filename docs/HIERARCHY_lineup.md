@@ -4,8 +4,8 @@ Kategori ağacının karar dosyası. Ağaç yukarıdan aşağıya kararlaştır�
 Kart ve deste kuralları: [CARDS_lineup.md](CARDS_lineup.md).
 
 - **Çizim:** https://claude.ai/artifact/T58aVtL623KriRxwaNnjAV (beyaz tahta; her karar oraya ve bu dosyaya birlikte işlenir)
-- **Şu anki adım:** 2. Ana kategorilerin tek tek incelenmesi, sıradaki 12 Teknoloji ve İcatlar
-- Son güncelleme: 2026-12-04
+- **Şu anki adım:** 3. Kart toplama (ağaç 2026-12-07'de tamamlandı)
+- Son güncelleme: 2026-12-07
 
 ## Ana kategoriler
 
@@ -22,16 +22,7 @@ Kart ve deste kuralları: [CARDS_lineup.md](CARDS_lineup.md).
 | 9 | 🎬 Sinema ve Dizi | Sinema (Filmler · Oscar En İyi Film · Yönetmenler), Dizi (Diziler), Oyuncular (Oyuncular) | kararlı |
 | 10 | 🎵 Müzik | Şarkılar (Şarkılar · Albümler), Sanatçılar (Şarkıcılar · Gruplar), Klasik müzik (Besteciler) | kararlı |
 | 11 | 🐾 Doğa ve Hayvanlar | Hayvanlar (Hayvanlar), Dinozorlar (Dinozorlar) | kararlı |
-| 12 | 💡 Teknoloji ve İcatlar | | bekliyor |
-
-## İncelerken hatırlatılacaklar
-
-Karar değildir; sırası gelen kategoride konuşulur.
-
-| Kategori | Konuşulacak |
-|---|---|
-| Coğrafya | Hazır kart: 81 il |
-| Teknoloji ve İcatlar | Taşıtlar, video oyunları, uygulamalar ve sosyal medya (çıkış yılı; Sosyal'den taşındı) |
+| 12 | 💡 Teknoloji ve İcatlar | İcatlar (İcatlar), Dijital dünya (Video oyunları · Oyun konsolları · Uygulamalar ve sosyal medya · Cep telefonları) | kararlı |
 
 ## Kategori ölçütleri
 
@@ -224,6 +215,20 @@ Oynanış kategorisi = 3. kat (tahtada yeşil, ortak parametresiyle), konular = 
 - Bitkiler yok; deprem ve afet yok (hassas konu).
 - Sınıf etiketleri: `Sınıf: Memeli`, `Beslenme: Etçil`, `Kıta: ...`.
 
+## 12 Teknoloji ve İcatlar: oynanış kategorileri ve konular
+
+| 2. kat | Oynanış kategorisi | Ortak parametre | Konular / ek parametre |
+|---|---|---|---|
+| İcatlar | İcatlar | İcat yılı | Antik ve Orta Çağ · Sanayi devrimi (1750–1900) · 20. yüzyıl · Türkiye'de ilkler (Türkiye'ye giriş yılı) |
+| Dijital dünya | Video oyunları | Çıkış yılı | Klasikler (2000 öncesi) · Modern oyunlar · Türk yapımı oyunlar |
+| Dijital dünya | Oyun konsolları | Çıkış yılı | 1 deste; ek: Satış adedi (yalnızca üretimi bitmiş konsollar) |
+| Dijital dünya | Uygulamalar ve sosyal medya | Çıkış yılı | 1–2 deste |
+| Dijital dünya | Cep telefonları | Çıkış yılı | 1 deste |
+
+- Taşıtlar yok. Kullanıcı sayısı ve Metacritic puanı yok (değişir).
+- Yapılan şey burada, doğada bulunan Bilim'de.
+- Sınıf etiketleri: `Tür: ...`, `Üretici: ...`, `Ülke: ...`.
+
 ## Kararlar
 
 - 2026-12-03: Kartlar resimli olabilir; resmi olmayan kartta emoji gösterilir.
@@ -234,6 +239,7 @@ Oynanış kategorisi = 3. kat (tahtada yeşil, ortak parametresiyle), konular = 
 - 2026-12-04: Deste serisi: büyük set aynı adlı destelere bölünür, son deste 12'den az olabilir, oyuncu tek deste görür.
 - 2026-12-04: Coğrafya ağacı (yukarıdaki tablo). Tek desteli doğa kategorileri en büyük / en yüksek 12 ile.
 - 2026-12-04: Edebiyat ağacı (yukarıdaki tablo). Türk eserleri döneme göre bölünür; Divan ve halk edebiyatı kalır.
+- 2026-12-07: Teknoloji ve İcatlar ağacı (yukarıdaki tablo); taşıtlar yok. **12 ana kategorinin ağacı tamamlandı**; sıradaki adım kart toplama.
 - 2026-12-07: Doğa ve Hayvanlar ağacı (yukarıdaki tablo); bitkiler yok.
 - 2026-12-07: Müzik ağacı (yukarıdaki tablo); dinlenme sayısı yok.
 - 2026-12-07: Sinema ve Dizi ağacı (yukarıdaki tablo).
