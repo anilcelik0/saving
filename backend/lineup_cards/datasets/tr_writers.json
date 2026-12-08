@@ -1,0 +1,1012 @@
+{
+  "card_type": "tr_writers",
+  "definition": {
+    "key": "tr_writers",
+    "name": "Türk şair ve yazarı",
+    "emoji": "🖋️",
+    "description": "Divan ve halk şairleri, şairler, romancılar ve öykücüler (vefat etmiş kişiler). Doğum ve ölüm tarihleri: Divan ve halk şairleri, Şairler, Romancılar ve öykücüler destelerinde TDV İslâm Ansiklopedisi; Şairler 2 ve Romancılar ve öykücüler 2 destelerinde Türk Edebiyatı İsimler Sözlüğü (TEİS). Ömür: doğum ve ölüm tarihinden tamamlanan yıl (biri yalnızca yıl ise yıl farkı).",
+    "attributes": [
+      {
+        "key": "birth_date",
+        "name": "Doğum tarihi",
+        "value_type": "date",
+        "unit": "",
+        "decimal_places": 0,
+        "lower_label": "daha yaşlı",
+        "higher_label": "daha genç",
+        "required": true
+      },
+      {
+        "key": "death_date",
+        "name": "Ölüm tarihi",
+        "value_type": "date",
+        "unit": "",
+        "decimal_places": 0,
+        "lower_label": "daha önce",
+        "higher_label": "daha sonra",
+        "required": false
+      },
+      {
+        "key": "lifespan_years",
+        "name": "Ömür",
+        "value_type": "number",
+        "unit": "yıl",
+        "decimal_places": 0,
+        "lower_label": "daha kısa",
+        "higher_label": "daha uzun",
+        "required": false
+      }
+    ],
+    "fields": []
+  },
+  "decks": [
+    {
+      "key": "tr-writers-classic-1",
+      "name": "Divan ve halk şairleri",
+      "category": [
+        "Edebiyat",
+        "Türk edebiyatı",
+        "Türk şair ve yazarları",
+        "Divan ve halk şairleri"
+      ],
+      "attributes": [
+        "birth_date",
+        "death_date",
+        "lifespan_years"
+      ],
+      "price": null
+    },
+    {
+      "key": "tr-writers-poets-1",
+      "name": "Şairler",
+      "category": [
+        "Edebiyat",
+        "Türk edebiyatı",
+        "Türk şair ve yazarları",
+        "Şairler"
+      ],
+      "attributes": [
+        "birth_date",
+        "death_date",
+        "lifespan_years"
+      ],
+      "price": null
+    },
+    {
+      "key": "tr-writers-poets-2",
+      "name": "Şairler 2",
+      "category": [
+        "Edebiyat",
+        "Türk edebiyatı",
+        "Türk şair ve yazarları",
+        "Şairler"
+      ],
+      "attributes": [
+        "birth_date",
+        "death_date",
+        "lifespan_years"
+      ],
+      "price": null
+    },
+    {
+      "key": "tr-writers-novelists-1",
+      "name": "Romancılar ve öykücüler",
+      "category": [
+        "Edebiyat",
+        "Türk edebiyatı",
+        "Türk şair ve yazarları",
+        "Romancılar ve öykücüler"
+      ],
+      "attributes": [
+        "birth_date",
+        "death_date",
+        "lifespan_years"
+      ],
+      "price": null
+    },
+    {
+      "key": "tr-writers-novelists-2",
+      "name": "Romancılar ve öykücüler 2",
+      "category": [
+        "Edebiyat",
+        "Türk edebiyatı",
+        "Türk şair ve yazarları",
+        "Romancılar ve öykücüler"
+      ],
+      "attributes": [
+        "birth_date",
+        "death_date",
+        "lifespan_years"
+      ],
+      "price": null
+    }
+  ],
+  "cards": [
+    {
+      "external_key": "tdv:ali-sir-nevai",
+      "subject_key": "ali-sir-nevai",
+      "deck": "tr-writers-classic-1",
+      "title": "Ali Şîr Nevâî",
+      "subtitle": "Muhâkemetü'l-lugateyn",
+      "title_lang": "tr",
+      "popularity": 55,
+      "tags": [
+        "Edebiyat: Divan"
+      ],
+      "source_url": "https://islamansiklopedisi.org.tr/ali-sir-nevai",
+      "birth_date": "1441-02-09",
+      "death_date": "1501-01-03",
+      "lifespan_years": 59
+    },
+    {
+      "external_key": "tdv:baki--sair",
+      "subject_key": "baki",
+      "deck": "tr-writers-classic-1",
+      "title": "Bâkî",
+      "subtitle": "Sultânü'ş-şuarâ",
+      "title_lang": "tr",
+      "popularity": 70,
+      "tags": [
+        "Edebiyat: Divan"
+      ],
+      "source_url": "https://islamansiklopedisi.org.tr/baki--sair",
+      "birth_date": "1526",
+      "death_date": "1600-04-07",
+      "lifespan_years": 74
+    },
+    {
+      "external_key": "tdv:seyh-galib",
+      "subject_key": "seyh-galib",
+      "deck": "tr-writers-classic-1",
+      "title": "Şeyh Gâlib",
+      "subtitle": "Hüsn ü Aşk",
+      "title_lang": "tr",
+      "popularity": 65,
+      "tags": [
+        "Edebiyat: Divan"
+      ],
+      "source_url": "https://islamansiklopedisi.org.tr/seyh-galib",
+      "birth_date": "1757",
+      "death_date": "1799-01-04",
+      "lifespan_years": 42
+    },
+    {
+      "external_key": "tdv:nabi",
+      "subject_key": "nabi",
+      "deck": "tr-writers-classic-1",
+      "title": "Nâbî",
+      "subtitle": "Hayriyye",
+      "title_lang": "tr",
+      "popularity": 55,
+      "tags": [
+        "Edebiyat: Divan"
+      ],
+      "source_url": "https://islamansiklopedisi.org.tr/nabi",
+      "birth_date": "1642",
+      "death_date": "1712-04-13",
+      "lifespan_years": 70
+    },
+    {
+      "external_key": "tdv:niyazi-i-misri",
+      "subject_key": "niyazi-i-misri",
+      "deck": "tr-writers-classic-1",
+      "title": "Niyâzî-i Mısrî",
+      "subtitle": "Mutasavvıf şair, Malatyalı",
+      "title_lang": "tr",
+      "popularity": 40,
+      "tags": [
+        "Edebiyat: Tekke"
+      ],
+      "source_url": "https://islamansiklopedisi.org.tr/niyazi-i-misri",
+      "birth_date": "1618-03-09",
+      "death_date": "1694-03-16",
+      "lifespan_years": 76
+    },
+    {
+      "external_key": "tdv:asik-veysel",
+      "subject_key": "asik-veysel",
+      "deck": "tr-writers-classic-1",
+      "title": "Âşık Veysel",
+      "subtitle": "Uzun ince bir yoldayım",
+      "title_lang": "tr",
+      "popularity": 90,
+      "tags": [
+        "Edebiyat: Halk"
+      ],
+      "source_url": "https://islamansiklopedisi.org.tr/asik-veysel",
+      "birth_date": "1894",
+      "death_date": "1973-03-21",
+      "lifespan_years": 79
+    },
+    {
+      "external_key": "tdv:asik-pasa",
+      "subject_key": "asik-pasa",
+      "deck": "tr-writers-classic-1",
+      "title": "Âşık Paşa",
+      "subtitle": "Garîbnâme",
+      "title_lang": "tr",
+      "popularity": 35,
+      "tags": [
+        "Edebiyat: Tekke"
+      ],
+      "source_url": "https://islamansiklopedisi.org.tr/asik-pasa",
+      "birth_date": "1272",
+      "death_date": "1332-11-03",
+      "lifespan_years": 60
+    },
+    {
+      "external_key": "tdv:bayburtlu-zihni",
+      "subject_key": "bayburtlu-zihni",
+      "deck": "tr-writers-classic-1",
+      "title": "Bayburtlu Zihnî",
+      "subtitle": "Âşık ve divan şairi",
+      "title_lang": "tr",
+      "popularity": 30,
+      "tags": [
+        "Edebiyat: Halk"
+      ],
+      "source_url": "https://islamansiklopedisi.org.tr/bayburtlu-zihni",
+      "birth_date": "1797",
+      "death_date": "1859",
+      "lifespan_years": 62
+    },
+    {
+      "external_key": "tdv:lamii-celebi",
+      "subject_key": "lamii-celebi",
+      "deck": "tr-writers-classic-1",
+      "title": "Lâmiî Çelebi",
+      "subtitle": "Bursalı divan şairi",
+      "title_lang": "tr",
+      "popularity": 25,
+      "tags": [
+        "Edebiyat: Divan"
+      ],
+      "source_url": "https://islamansiklopedisi.org.tr/lamii-celebi",
+      "birth_date": "1473",
+      "death_date": "1532",
+      "lifespan_years": 59
+    },
+    {
+      "external_key": "tdv:kadi-burhaneddin",
+      "subject_key": "kadi-burhaneddin",
+      "deck": "tr-writers-classic-1",
+      "title": "Kadı Burhâneddin",
+      "subtitle": "Şair hükümdar, Sivas",
+      "title_lang": "tr",
+      "popularity": 40,
+      "tags": [
+        "Edebiyat: Divan"
+      ],
+      "source_url": "https://islamansiklopedisi.org.tr/kadi-burhaneddin",
+      "birth_date": "1345-01-08",
+      "death_date": "1398",
+      "lifespan_years": 53
+    },
+    {
+      "external_key": "tdv:ibrahim-hakki-erzurumi",
+      "subject_key": "ibrahim-hakki-erzurumi",
+      "deck": "tr-writers-classic-1",
+      "title": "Erzurumlu İbrahim Hakkı",
+      "subtitle": "Mârifetnâme",
+      "title_lang": "tr",
+      "popularity": 50,
+      "tags": [
+        "Edebiyat: Tekke"
+      ],
+      "source_url": "https://islamansiklopedisi.org.tr/ibrahim-hakki-erzurumi",
+      "birth_date": "1703-05-18",
+      "death_date": "1780-06-22",
+      "lifespan_years": 77
+    },
+    {
+      "external_key": "tdv:aziz-mahmud-hudayi",
+      "subject_key": "aziz-mahmud-hudayi",
+      "deck": "tr-writers-classic-1",
+      "title": "Aziz Mahmud Hüdâyî",
+      "subtitle": "Üsküdarlı mutasavvıf şair",
+      "title_lang": "tr",
+      "popularity": 45,
+      "tags": [
+        "Edebiyat: Tekke"
+      ],
+      "source_url": "https://islamansiklopedisi.org.tr/aziz-mahmud-hudayi",
+      "birth_date": "1541",
+      "death_date": "1628-10",
+      "lifespan_years": 87
+    },
+    {
+      "external_key": "tdv:namik-kemal",
+      "subject_key": "namik-kemal",
+      "deck": "tr-writers-poets-1",
+      "title": "Namık Kemal",
+      "subtitle": "Hürriyet Kasidesi",
+      "title_lang": "tr",
+      "popularity": 90,
+      "tags": [
+        "Akım: Tanzimat"
+      ],
+      "source_url": "https://islamansiklopedisi.org.tr/namik-kemal",
+      "birth_date": "1840-12-21",
+      "death_date": "1888-12-02",
+      "lifespan_years": 47
+    },
+    {
+      "external_key": "tdv:abdulhak-hamid-tarhan",
+      "subject_key": "abdulhak-hamid-tarhan",
+      "deck": "tr-writers-poets-1",
+      "title": "Abdülhak Hâmid Tarhan",
+      "subtitle": "Şâir-i Âzam · Makber",
+      "title_lang": "tr",
+      "popularity": 60,
+      "tags": [
+        "Akım: Tanzimat"
+      ],
+      "source_url": "https://islamansiklopedisi.org.tr/abdulhak-hamid-tarhan",
+      "birth_date": "1852-01-02",
+      "death_date": "1937-04-13",
+      "lifespan_years": 85
+    },
+    {
+      "external_key": "tdv:riza-tevfik-bolukbasi",
+      "subject_key": "riza-tevfik-bolukbasi",
+      "deck": "tr-writers-poets-1",
+      "title": "Rıza Tevfik Bölükbaşı",
+      "subtitle": "Serâb-ı Ömrüm",
+      "title_lang": "tr",
+      "popularity": 45,
+      "tags": [],
+      "source_url": "https://islamansiklopedisi.org.tr/riza-tevfik-bolukbasi",
+      "birth_date": "1869",
+      "death_date": "1949-12-30",
+      "lifespan_years": 80
+    },
+    {
+      "external_key": "tdv:yurdakul-mehmet-emin",
+      "subject_key": "mehmet-emin-yurdakul",
+      "deck": "tr-writers-poets-1",
+      "title": "Mehmet Emin Yurdakul",
+      "subtitle": "Türk şairi · Türkçe Şiirler",
+      "title_lang": "tr",
+      "popularity": 55,
+      "tags": [
+        "Akım: Millî Edebiyat"
+      ],
+      "source_url": "https://islamansiklopedisi.org.tr/yurdakul-mehmet-emin",
+      "birth_date": "1869-05-13",
+      "death_date": "1944-01-14",
+      "lifespan_years": 74
+    },
+    {
+      "external_key": "tdv:tevfik-fikret",
+      "subject_key": "tevfik-fikret",
+      "deck": "tr-writers-poets-1",
+      "title": "Tevfik Fikret",
+      "subtitle": "Sis · Rübâb-ı Şikeste",
+      "title_lang": "tr",
+      "popularity": 85,
+      "tags": [
+        "Akım: Servet-i Fünun"
+      ],
+      "source_url": "https://islamansiklopedisi.org.tr/tevfik-fikret",
+      "birth_date": "1867-12-24",
+      "death_date": "1915-08",
+      "lifespan_years": 47
+    },
+    {
+      "external_key": "tdv:mehmed-akif-ersoy",
+      "subject_key": "mehmet-akif-ersoy",
+      "deck": "tr-writers-poets-1",
+      "title": "Mehmet Âkif Ersoy",
+      "subtitle": "Safahat",
+      "title_lang": "tr",
+      "popularity": 98,
+      "tags": [],
+      "source_url": "https://islamansiklopedisi.org.tr/mehmed-akif-ersoy",
+      "birth_date": "1873-12",
+      "death_date": "1936-12-27",
+      "lifespan_years": 63
+    },
+    {
+      "external_key": "tdv:gokalp-ziya",
+      "subject_key": "ziya-gokalp",
+      "deck": "tr-writers-poets-1",
+      "title": "Ziya Gökalp",
+      "subtitle": "Türkçülüğün Esasları",
+      "title_lang": "tr",
+      "popularity": 80,
+      "tags": [
+        "Akım: Millî Edebiyat"
+      ],
+      "source_url": "https://islamansiklopedisi.org.tr/gokalp-ziya",
+      "birth_date": "1876-03-23",
+      "death_date": "1924-10-25",
+      "lifespan_years": 48
+    },
+    {
+      "external_key": "tdv:beyatli-yahya-kemal",
+      "subject_key": "yahya-kemal-beyatli",
+      "deck": "tr-writers-poets-1",
+      "title": "Yahya Kemal Beyatlı",
+      "subtitle": "Kendi Gök Kubbemiz",
+      "title_lang": "tr",
+      "popularity": 90,
+      "tags": [],
+      "source_url": "https://islamansiklopedisi.org.tr/beyatli-yahya-kemal",
+      "birth_date": "1884-12-02",
+      "death_date": "1958-11-01",
+      "lifespan_years": 73
+    },
+    {
+      "external_key": "tdv:ozansoy-halit-fahri",
+      "subject_key": "halit-fahri-ozansoy",
+      "deck": "tr-writers-poets-1",
+      "title": "Halit Fahri Ozansoy",
+      "subtitle": "Beş Hececiler'den",
+      "title_lang": "tr",
+      "popularity": 40,
+      "tags": [
+        "Akım: Beş Hececiler"
+      ],
+      "source_url": "https://islamansiklopedisi.org.tr/ozansoy-halit-fahri",
+      "birth_date": "1891-07-13",
+      "death_date": "1971-02-23",
+      "lifespan_years": 79
+    },
+    {
+      "external_key": "tdv:camlibel-faruk-nafiz",
+      "subject_key": "faruk-nafiz-camlibel",
+      "deck": "tr-writers-poets-1",
+      "title": "Faruk Nafiz Çamlıbel",
+      "subtitle": "Han Duvarları",
+      "title_lang": "tr",
+      "popularity": 75,
+      "tags": [
+        "Akım: Beş Hececiler"
+      ],
+      "source_url": "https://islamansiklopedisi.org.tr/camlibel-faruk-nafiz",
+      "birth_date": "1898-05-18",
+      "death_date": "1973-11-08",
+      "lifespan_years": 75
+    },
+    {
+      "external_key": "tdv:tecer-ahmet-kutsi",
+      "subject_key": "ahmet-kutsi-tecer",
+      "deck": "tr-writers-poets-1",
+      "title": "Ahmet Kutsi Tecer",
+      "subtitle": "Orda bir köy var uzakta",
+      "title_lang": "tr",
+      "popularity": 65,
+      "tags": [],
+      "source_url": "https://islamansiklopedisi.org.tr/tecer-ahmet-kutsi",
+      "birth_date": "1901-09-04",
+      "death_date": "1967-07-22",
+      "lifespan_years": 65
+    },
+    {
+      "external_key": "tdv:asya-arif-nihat",
+      "subject_key": "arif-nihat-asya",
+      "deck": "tr-writers-poets-1",
+      "title": "Arif Nihat Asya",
+      "subtitle": "Bayrak şairi",
+      "title_lang": "tr",
+      "popularity": 65,
+      "tags": [],
+      "source_url": "https://islamansiklopedisi.org.tr/asya-arif-nihat",
+      "birth_date": "1904-02-07",
+      "death_date": "1975-01-05",
+      "lifespan_years": 70
+    },
+    {
+      "external_key": "teis:cahit-sitki-taranci",
+      "subject_key": "cahit-sitki-taranci",
+      "deck": "tr-writers-poets-2",
+      "title": "Cahit Sıtkı Tarancı",
+      "subtitle": "Otuz Beş Yaş",
+      "title_lang": "tr",
+      "popularity": 85,
+      "tags": [],
+      "source_url": "https://teis.yesevi.edu.tr/madde-detay/cahit-sitki-taranci",
+      "birth_date": "1910-10-02",
+      "death_date": "1956-10-12",
+      "lifespan_years": 46
+    },
+    {
+      "external_key": "teis:orhan-veli-kanik",
+      "subject_key": "orhan-veli-kanik",
+      "deck": "tr-writers-poets-2",
+      "title": "Orhan Veli Kanık",
+      "subtitle": "İstanbul'u Dinliyorum",
+      "title_lang": "tr",
+      "popularity": 92,
+      "tags": [
+        "Akım: Garip"
+      ],
+      "source_url": "https://teis.yesevi.edu.tr/madde-detay/orhan-veli-kanik",
+      "birth_date": "1914-04-13",
+      "death_date": "1950-11-14",
+      "lifespan_years": 36
+    },
+    {
+      "external_key": "teis:fazil-husnu-daglarca",
+      "subject_key": "fazil-husnu-daglarca",
+      "deck": "tr-writers-poets-2",
+      "title": "Fazıl Hüsnü Dağlarca",
+      "subtitle": "Çocuk ve Allah",
+      "title_lang": "tr",
+      "popularity": 60,
+      "tags": [],
+      "source_url": "https://teis.yesevi.edu.tr/madde-detay/fazil-husnu-daglarca",
+      "birth_date": "1914-08-26",
+      "death_date": "2008-10-15",
+      "lifespan_years": 94
+    },
+    {
+      "external_key": "teis:behcet-necatigil",
+      "subject_key": "behcet-necatigil",
+      "deck": "tr-writers-poets-2",
+      "title": "Behçet Necatigil",
+      "subtitle": "Evler · Kapalı Çarşı",
+      "title_lang": "tr",
+      "popularity": 55,
+      "tags": [],
+      "source_url": "https://teis.yesevi.edu.tr/madde-detay/behcet-necatigil",
+      "birth_date": "1916-04-14",
+      "death_date": "1979-12-13",
+      "lifespan_years": 63
+    },
+    {
+      "external_key": "teis:kulebi-cahit",
+      "subject_key": "cahit-kulebi",
+      "deck": "tr-writers-poets-2",
+      "title": "Cahit Külebi",
+      "subtitle": "Hikâye · Türkiye",
+      "title_lang": "tr",
+      "popularity": 50,
+      "tags": [],
+      "source_url": "https://teis.yesevi.edu.tr/madde-detay/kulebi-cahit",
+      "birth_date": "1917-01-10",
+      "death_date": "1997-06-20",
+      "lifespan_years": 80
+    },
+    {
+      "external_key": "teis:ozdemir-asaf",
+      "subject_key": "ozdemir-asaf",
+      "deck": "tr-writers-poets-2",
+      "title": "Özdemir Asaf",
+      "subtitle": "Lavinia",
+      "title_lang": "tr",
+      "popularity": 80,
+      "tags": [],
+      "source_url": "https://teis.yesevi.edu.tr/madde-detay/ozdemir-asaf",
+      "birth_date": "1923-06-11",
+      "death_date": "1981-01-28",
+      "lifespan_years": 57
+    },
+    {
+      "external_key": "teis:attila-ilhan",
+      "subject_key": "attila-ilhan",
+      "deck": "tr-writers-poets-2",
+      "title": "Attilâ İlhan",
+      "subtitle": "Ben Sana Mecburum",
+      "title_lang": "tr",
+      "popularity": 88,
+      "tags": [],
+      "source_url": "https://teis.yesevi.edu.tr/madde-detay/attila-ilhan",
+      "birth_date": "1925-06-15",
+      "death_date": "2005-10-10",
+      "lifespan_years": 80
+    },
+    {
+      "external_key": "teis:can-yucel",
+      "subject_key": "can-yucel",
+      "deck": "tr-writers-poets-2",
+      "title": "Can Yücel",
+      "subtitle": "Sevgi Duvarı",
+      "title_lang": "tr",
+      "popularity": 85,
+      "tags": [],
+      "source_url": "https://teis.yesevi.edu.tr/madde-detay/can-yucel",
+      "birth_date": "1926-08-21",
+      "death_date": "1999-08-12",
+      "lifespan_years": 72
+    },
+    {
+      "external_key": "teis:ahmed-arif",
+      "subject_key": "ahmed-arif",
+      "deck": "tr-writers-poets-2",
+      "title": "Ahmed Arif",
+      "subtitle": "Hasretinden Prangalar Eskittim",
+      "title_lang": "tr",
+      "popularity": 80,
+      "tags": [],
+      "source_url": "https://teis.yesevi.edu.tr/madde-detay/ahmed-arif",
+      "birth_date": "1927-04-21",
+      "death_date": "1991-06-02",
+      "lifespan_years": 64
+    },
+    {
+      "external_key": "teis:turgut-uyar",
+      "subject_key": "turgut-uyar",
+      "deck": "tr-writers-poets-2",
+      "title": "Turgut Uyar",
+      "subtitle": "Göğe Bakma Durağı",
+      "title_lang": "tr",
+      "popularity": 55,
+      "tags": [
+        "Akım: İkinci Yeni"
+      ],
+      "source_url": "https://teis.yesevi.edu.tr/madde-detay/turgut-uyar",
+      "birth_date": "1927-08-04",
+      "death_date": "1985-08-22",
+      "lifespan_years": 58
+    },
+    {
+      "external_key": "teis:cansever-edip",
+      "subject_key": "edip-cansever",
+      "deck": "tr-writers-poets-2",
+      "title": "Edip Cansever",
+      "subtitle": "Masa da Masaymış Ha",
+      "title_lang": "tr",
+      "popularity": 55,
+      "tags": [
+        "Akım: İkinci Yeni"
+      ],
+      "source_url": "https://teis.yesevi.edu.tr/madde-detay/cansever-edip",
+      "birth_date": "1928-08-08",
+      "death_date": "1986-05-28",
+      "lifespan_years": 57
+    },
+    {
+      "external_key": "teis:karakoc-sezai",
+      "subject_key": "sezai-karakoc",
+      "deck": "tr-writers-poets-2",
+      "title": "Sezai Karakoç",
+      "subtitle": "Monna Rosa",
+      "title_lang": "tr",
+      "popularity": 70,
+      "tags": [
+        "Akım: İkinci Yeni"
+      ],
+      "source_url": "https://teis.yesevi.edu.tr/madde-detay/karakoc-sezai",
+      "birth_date": "1933",
+      "death_date": "2021-11-16",
+      "lifespan_years": 88
+    },
+    {
+      "external_key": "tdv:ahmed-midhat-efendi",
+      "subject_key": "ahmet-mithat-efendi",
+      "deck": "tr-writers-novelists-1",
+      "title": "Ahmet Mithat Efendi",
+      "subtitle": "Felâtun Bey ile Râkım Efendi",
+      "title_lang": "tr",
+      "popularity": 70,
+      "tags": [],
+      "source_url": "https://islamansiklopedisi.org.tr/ahmed-midhat-efendi",
+      "birth_date": "1844",
+      "death_date": "1912-12-28",
+      "lifespan_years": 68
+    },
+    {
+      "external_key": "tdv:recaizade-mahmud-ekrem",
+      "subject_key": "recaizade-mahmut-ekrem",
+      "deck": "tr-writers-novelists-1",
+      "title": "Recâizâde Mahmut Ekrem",
+      "subtitle": "Araba Sevdası",
+      "title_lang": "tr",
+      "popularity": 65,
+      "tags": [],
+      "source_url": "https://islamansiklopedisi.org.tr/recaizade-mahmud-ekrem",
+      "birth_date": "1847-03-01",
+      "death_date": "1914-01-31",
+      "lifespan_years": 66
+    },
+    {
+      "external_key": "tdv:gurpinar-huseyin-rahmi",
+      "subject_key": "huseyin-rahmi-gurpinar",
+      "deck": "tr-writers-novelists-1",
+      "title": "Hüseyin Rahmi Gürpınar",
+      "subtitle": "Şıpsevdi",
+      "title_lang": "tr",
+      "popularity": 65,
+      "tags": [],
+      "source_url": "https://islamansiklopedisi.org.tr/gurpinar-huseyin-rahmi",
+      "birth_date": "1864-08-17",
+      "death_date": "1944-03-08",
+      "lifespan_years": 79
+    },
+    {
+      "external_key": "tdv:omer-seyfeddin",
+      "subject_key": "omer-seyfettin",
+      "deck": "tr-writers-novelists-1",
+      "title": "Ömer Seyfettin",
+      "subtitle": "Kaşağı · Forsa",
+      "title_lang": "tr",
+      "popularity": 92,
+      "tags": [],
+      "source_url": "https://islamansiklopedisi.org.tr/omer-seyfeddin",
+      "birth_date": "1884",
+      "death_date": "1920-03-06",
+      "lifespan_years": 36
+    },
+    {
+      "external_key": "tdv:esendal-memduh-sevket",
+      "subject_key": "memduh-sevket-esendal",
+      "deck": "tr-writers-novelists-1",
+      "title": "Memduh Şevket Esendal",
+      "subtitle": "Ayaşlı ile Kiracıları",
+      "title_lang": "tr",
+      "popularity": 50,
+      "tags": [],
+      "source_url": "https://islamansiklopedisi.org.tr/esendal-memduh-sevket",
+      "birth_date": "1884-03-28",
+      "death_date": "1952-05-17",
+      "lifespan_years": 68
+    },
+    {
+      "external_key": "tdv:karay-refik-halit",
+      "subject_key": "refik-halit-karay",
+      "deck": "tr-writers-novelists-1",
+      "title": "Refik Halit Karay",
+      "subtitle": "Memleket Hikâyeleri",
+      "title_lang": "tr",
+      "popularity": 65,
+      "tags": [],
+      "source_url": "https://islamansiklopedisi.org.tr/karay-refik-halit",
+      "birth_date": "1888-03-14",
+      "death_date": "1965-07-18",
+      "lifespan_years": 77
+    },
+    {
+      "external_key": "tdv:karaosmanoglu-yakup-kadri",
+      "subject_key": "yakup-kadri-karaosmanoglu",
+      "deck": "tr-writers-novelists-1",
+      "title": "Yakup Kadri Karaosmanoğlu",
+      "subtitle": "Yaban",
+      "title_lang": "tr",
+      "popularity": 80,
+      "tags": [],
+      "source_url": "https://islamansiklopedisi.org.tr/karaosmanoglu-yakup-kadri",
+      "birth_date": "1889-03-27",
+      "death_date": "1974-12-13",
+      "lifespan_years": 85
+    },
+    {
+      "external_key": "tdv:guntekin-resat-nuri",
+      "subject_key": "resat-nuri-guntekin",
+      "deck": "tr-writers-novelists-1",
+      "title": "Reşat Nuri Güntekin",
+      "subtitle": "Çalıkuşu",
+      "title_lang": "tr",
+      "popularity": 92,
+      "tags": [],
+      "source_url": "https://islamansiklopedisi.org.tr/guntekin-resat-nuri",
+      "birth_date": "1889-11-26",
+      "death_date": "1956-12-07",
+      "lifespan_years": 67
+    },
+    {
+      "external_key": "tdv:safa-peyami",
+      "subject_key": "peyami-safa",
+      "deck": "tr-writers-novelists-1",
+      "title": "Peyami Safa",
+      "subtitle": "Dokuzuncu Hariciye Koğuşu",
+      "title_lang": "tr",
+      "popularity": 80,
+      "tags": [],
+      "source_url": "https://islamansiklopedisi.org.tr/safa-peyami",
+      "birth_date": "1899-04-02",
+      "death_date": "1961-06-15",
+      "lifespan_years": 62
+    },
+    {
+      "external_key": "tdv:tanpinar-ahmet-hamdi",
+      "subject_key": "ahmet-hamdi-tanpinar",
+      "deck": "tr-writers-novelists-1",
+      "title": "Ahmet Hamdi Tanpınar",
+      "subtitle": "Saatleri Ayarlama Enstitüsü",
+      "title_lang": "tr",
+      "popularity": 85,
+      "tags": [],
+      "source_url": "https://islamansiklopedisi.org.tr/tanpinar-ahmet-hamdi",
+      "birth_date": "1901-06-23",
+      "death_date": "1962-01-23",
+      "lifespan_years": 60
+    },
+    {
+      "external_key": "tdv:sabahattin-ali",
+      "subject_key": "sabahattin-ali",
+      "deck": "tr-writers-novelists-1",
+      "title": "Sabahattin Ali",
+      "subtitle": "Kürk Mantolu Madonna",
+      "title_lang": "tr",
+      "popularity": 95,
+      "tags": [],
+      "source_url": "https://islamansiklopedisi.org.tr/sabahattin-ali",
+      "birth_date": "1907-02-25",
+      "death_date": "1948-04-02",
+      "lifespan_years": 41
+    },
+    {
+      "external_key": "tdv:bugra-tarik",
+      "subject_key": "tarik-bugra",
+      "deck": "tr-writers-novelists-1",
+      "title": "Tarık Buğra",
+      "subtitle": "Küçük Ağa",
+      "title_lang": "tr",
+      "popularity": 65,
+      "tags": [],
+      "source_url": "https://islamansiklopedisi.org.tr/bugra-tarik",
+      "birth_date": "1918-09-02",
+      "death_date": "1994-02-26",
+      "lifespan_years": 75
+    },
+    {
+      "external_key": "teis:sait-faik-abasiyanik",
+      "subject_key": "sait-faik-abasiyanik",
+      "deck": "tr-writers-novelists-2",
+      "title": "Sait Faik Abasıyanık",
+      "subtitle": "Semaver · Son Kuşlar",
+      "title_lang": "tr",
+      "popularity": 85,
+      "tags": [],
+      "source_url": "https://teis.yesevi.edu.tr/madde-detay/sait-faik-abasiyanik",
+      "birth_date": "1906-11-18",
+      "death_date": "1954-05-11",
+      "lifespan_years": 47
+    },
+    {
+      "external_key": "teis:bilbasar-kemal",
+      "subject_key": "kemal-bilbasar",
+      "deck": "tr-writers-novelists-2",
+      "title": "Kemal Bilbaşar",
+      "subtitle": "Cemo",
+      "title_lang": "tr",
+      "popularity": 40,
+      "tags": [],
+      "source_url": "https://teis.yesevi.edu.tr/madde-detay/bilbasar-kemal",
+      "birth_date": "1910-02-01",
+      "death_date": "1983-01-21",
+      "lifespan_years": 72
+    },
+    {
+      "external_key": "teis:kemal-tahir-demir",
+      "subject_key": "kemal-tahir",
+      "deck": "tr-writers-novelists-2",
+      "title": "Kemal Tahir",
+      "subtitle": "Devlet Ana",
+      "title_lang": "tr",
+      "popularity": 75,
+      "tags": [],
+      "source_url": "https://teis.yesevi.edu.tr/madde-detay/kemal-tahir-demir",
+      "birth_date": "1910-03-13",
+      "death_date": "1973-04-21",
+      "lifespan_years": 63
+    },
+    {
+      "external_key": "teis:rifat-ilgaz",
+      "subject_key": "rifat-ilgaz",
+      "deck": "tr-writers-novelists-2",
+      "title": "Rıfat Ilgaz",
+      "subtitle": "Hababam Sınıfı",
+      "title_lang": "tr",
+      "popularity": 85,
+      "tags": [],
+      "source_url": "https://teis.yesevi.edu.tr/madde-detay/rifat-ilgaz",
+      "birth_date": "1911-05-07",
+      "death_date": "1993-07-07",
+      "lifespan_years": 82
+    },
+    {
+      "external_key": "teis:orhan-kemal",
+      "subject_key": "orhan-kemal",
+      "deck": "tr-writers-novelists-2",
+      "title": "Orhan Kemal",
+      "subtitle": "Bereketli Topraklar Üzerinde",
+      "title_lang": "tr",
+      "popularity": 85,
+      "tags": [],
+      "source_url": "https://teis.yesevi.edu.tr/madde-detay/orhan-kemal",
+      "birth_date": "1914-09-15",
+      "death_date": "1970-06-04",
+      "lifespan_years": 55
+    },
+    {
+      "external_key": "teis:haldun-taner",
+      "subject_key": "haldun-taner",
+      "deck": "tr-writers-novelists-2",
+      "title": "Haldun Taner",
+      "subtitle": "Keşanlı Ali Destanı",
+      "title_lang": "tr",
+      "popularity": 65,
+      "tags": [],
+      "source_url": "https://teis.yesevi.edu.tr/madde-detay/haldun-taner",
+      "birth_date": "1915-03-16",
+      "death_date": "1986-05-07",
+      "lifespan_years": 71
+    },
+    {
+      "external_key": "teis:cumali-necati",
+      "subject_key": "necati-cumali",
+      "deck": "tr-writers-novelists-2",
+      "title": "Necati Cumalı",
+      "subtitle": "Tütün Zamanı",
+      "title_lang": "tr",
+      "popularity": 55,
+      "tags": [],
+      "source_url": "https://teis.yesevi.edu.tr/madde-detay/cumali-necati",
+      "birth_date": "1921-01-13",
+      "death_date": "2001-01-10",
+      "lifespan_years": 79
+    },
+    {
+      "external_key": "teis:yusuf-atilgan",
+      "subject_key": "yusuf-atilgan",
+      "deck": "tr-writers-novelists-2",
+      "title": "Yusuf Atılgan",
+      "subtitle": "Anayurt Oteli",
+      "title_lang": "tr",
+      "popularity": 60,
+      "tags": [],
+      "source_url": "https://teis.yesevi.edu.tr/madde-detay/yusuf-atilgan",
+      "birth_date": "1921-06-27",
+      "death_date": "1989-10-09",
+      "lifespan_years": 68
+    },
+    {
+      "external_key": "teis:baykurt-fakir",
+      "subject_key": "fakir-baykurt",
+      "deck": "tr-writers-novelists-2",
+      "title": "Fakir Baykurt",
+      "subtitle": "Yılanların Öcü",
+      "title_lang": "tr",
+      "popularity": 60,
+      "tags": [],
+      "source_url": "https://teis.yesevi.edu.tr/madde-detay/baykurt-fakir",
+      "birth_date": "1929-06-15",
+      "death_date": "1999-10-11",
+      "lifespan_years": 70
+    },
+    {
+      "external_key": "teis:adalet-agaoglu",
+      "subject_key": "adalet-agaoglu",
+      "deck": "tr-writers-novelists-2",
+      "title": "Adalet Ağaoğlu",
+      "subtitle": "Ölmeye Yatmak",
+      "title_lang": "tr",
+      "popularity": 55,
+      "tags": [],
+      "source_url": "https://teis.yesevi.edu.tr/madde-detay/adalet-agaoglu",
+      "birth_date": "1929-10-23",
+      "death_date": "2020-07-14",
+      "lifespan_years": 90
+    },
+    {
+      "external_key": "teis:atay-oguz",
+      "subject_key": "oguz-atay",
+      "deck": "tr-writers-novelists-2",
+      "title": "Oğuz Atay",
+      "subtitle": "Tutunamayanlar",
+      "title_lang": "tr",
+      "popularity": 85,
+      "tags": [],
+      "source_url": "https://teis.yesevi.edu.tr/madde-detay/atay-oguz",
+      "birth_date": "1934-10-12",
+      "death_date": "1977-12-13",
+      "lifespan_years": 43
+    },
+    {
+      "external_key": "teis:soysal-sevgi",
+      "subject_key": "sevgi-soysal",
+      "deck": "tr-writers-novelists-2",
+      "title": "Sevgi Soysal",
+      "subtitle": "Tante Rosa · Yenişehir'de Bir Öğle Vakti",
+      "title_lang": "tr",
+      "popularity": 50,
+      "tags": [],
+      "source_url": "https://teis.yesevi.edu.tr/madde-detay/soysal-sevgi",
+      "birth_date": "1936-09-30",
+      "death_date": "1976-11-22",
+      "lifespan_years": 40
+    }
+  ]
+}
