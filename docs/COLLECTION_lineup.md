@@ -126,7 +126,7 @@ Durum: bekliyor · toplanıyor · yüklendi (deste / kart). Sıra = HIERARCHY s�
 | 1.8 | world_wars | Dünya savaşları | yüklendi (4 / 48) |
 | 1.9 | tr_figures | Türk tarihinden kişiler | toplanıyor |
 | 1.10 | world_figures | Dünya tarihinden kişiler | yüklendi (4 / 48) |
-| 2.1 | provinces | İller (seri 6 × 12 + 9) | toplanıyor |
+| 2.1 | provinces | İller (seri 6 × 12 + 9) | yüklendi (6 + 1 / 81; son deste 11.9'u bekliyor) |
 | 2.2 | tr_nature | Türkiye'nin dağları / gölleri ve barajları / nehirleri (3 set dosyası: tr_mountains, tr_lakes, tr_rivers) | toplanıyor |
 | 2.3 | countries | Ülkeler | bekliyor |
 | 2.4 | world_nature | Dağlar / Nehirler / Göller / Adalar / Çöller (5 dosya: world_mountains, world_rivers, world_lakes, islands, deserts) | bekliyor |

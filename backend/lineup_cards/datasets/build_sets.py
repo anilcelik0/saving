@@ -9,7 +9,9 @@ A development tool, run by hand when a source publishes new figures; the app its
 Sources (every compared value is read from these, never typed in):
 - provinces.json: population on 31.12.2025 from TÜİK's Address Based Population Registration System (Nüfus
   İstatistikleri Portalı, bulletin 53899 of 9 Feb 2026; the 81 provinces must add up to TÜİK's Türkiye total);
-  area from Harita Genel Müdürlüğü "İl ve ilçe yüz ölçümleri" (2026 map, km²; TÜİK publishes density, not area).
+  area from Harita Genel Müdürlüğü "İl ve ilçe yüz ölçümleri" (2026 map, km²; TÜİK publishes density, not area);
+  geographic region (7 regions) and province-centre coordinates from Turkish Wikipedia "Türkiye'nin illeri" (pinned
+  revision); sunrise on 21 March 2026 computed from those coordinates with NOAA's solar position equations.
 - footballers.json: Süper Lig players with 100+ league goals, English Wikipedia "List of Süper Lig top scorers"
   (its table cites Mackolik), pinned to the revision that was read.
 - films.json: rating and vote count from IMDb's dataset title.ratings.tsv.gz (IMDb's terms allow personal and
@@ -24,12 +26,13 @@ import html
 import io
 import json
 import math
+import random
 import re
 import sys
 import time
 import urllib.parse
 import urllib.request
-from datetime import UTC, datetime
+from datetime import UTC, date, datetime
 from pathlib import Path
 
 OUT = Path(__file__).resolve().parent
@@ -58,9 +61,12 @@ def clamp(value: float, low: int, high: int) -> int:
     return max(low, min(high, round(value)))
 
 
-def write(name: str, definition: dict, cards: list[dict], meta: dict) -> None:
+def write(name: str, definition: dict, cards: list[dict], meta: dict, decks: list[dict] | None = None) -> None:
     data = {"card_type": definition["key"], "definition": definition,
-            "meta": {"built_at": datetime.now(UTC).isoformat(timespec="seconds"), **meta}, "cards": cards}
+            "meta": {"built_at": datetime.now(UTC).isoformat(timespec="seconds"), **meta}}
+    if decks is not None:
+        data["decks"] = decks
+    data["cards"] = cards
     (OUT / name).write_text(json.dumps(data, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     print(f"{name}: {len(cards)} cards")
 
@@ -71,15 +77,30 @@ TUIK_YEAR = "2025"
 TUIK_SOURCE = "https://data.tuik.gov.tr/Bulten/Index?p=Adrese-Dayali-Nufus-Kayit-Sistemi-Sonuclari-2025-53899"
 HGM_SOURCE = "https://www.harita.gov.tr/il-ve-ilce-yuzolcumleri"
 HGM_XLSX = "https://www.harita.gov.tr/uploads/files-folder/il_ilce_alanlari.xlsx"
+WIKI_TR = "https://tr.wikipedia.org/w/api.php"
+PROVINCES_PAGE = "Türkiye'nin illeri"
+PROVINCES_REVISION = 38784655  # 2026-12-07; its list table holds the region and a centre coordinate per province
+PROVINCES_SOURCE = f"https://tr.wikipedia.org/w/index.php?oldid={PROVINCES_REVISION}"
+REGIONS = {"Marmara", "Ege", "Akdeniz", "İç Anadolu", "Karadeniz", "Doğu Anadolu", "Güneydoğu Anadolu"}
+SUNRISE_DATE = date(2026, 3, 21)
+TURKEY_UTC_OFFSET_MIN = 180
+# Series "İller": 6 × 12 + 9, cards spread at random; a seed is kept only if no deck holds more than
+# MAX_PER_REGION provinces of one region (start at DECK_SEED, take the next seed until it holds).
+DECK_SIZES = [12, 12, 12, 12, 12, 12, 9]
+DECK_SEED = 20261208
+MAX_PER_REGION = 3
 
 PROVINCE = {
     "key": "province", "name": "İl", "emoji": "🏙️",
-    "description": "Türkiye'nin 81 ili: nüfus (TÜİK ADNKS) ve yüzölçümü (Harita Genel Müdürlüğü).",
+    "description": "Türkiye'nin 81 ili: nüfus (TÜİK ADNKS), yüzölçümü (Harita Genel Müdürlüğü) ve 21 Mart'ta "
+                   "il merkezinde gün doğumu (Türkiye saati, gece yarısından dakika).",
     "attributes": [
         {"key": "population", "name": "Nüfus", "value_type": "number", "unit": "kişi", "decimal_places": 0,
          "lower_label": "daha az nüfuslu", "higher_label": "daha kalabalık", "required": True},
         {"key": "area", "name": "Yüzölçümü", "value_type": "number", "unit": "km²", "decimal_places": 0,
          "lower_label": "daha küçük", "higher_label": "daha büyük", "required": True},
+        {"key": "sunrise_minutes", "name": "Gün doğumu (21 Mart)", "value_type": "number", "unit": "dk",
+         "decimal_places": 0, "lower_label": "daha erken", "higher_label": "daha geç", "required": False},
     ],
     "fields": [],
 }
@@ -102,6 +123,72 @@ def _tuik_population(level: str) -> int:
         if year == TUIK_YEAR and name == level:
             return int(total.replace(".", ""))
     raise SystemExit(f"TÜİK: {TUIK_YEAR} nüfusu bulunamadı: {level}")
+
+
+def _province_centres() -> dict[str, tuple[str, float, float]]:
+    """{province title: (region, latitude, longitude)} from the list table of the pinned Wikipedia revision."""
+    page = get_json(WIKI_TR, action="parse", oldid=PROVINCES_REVISION, prop="wikitext", format="json", formatversion=2)
+    table = page["parse"]["wikitext"].split('{| class="wikitable sortable')[1].split("\n|}")[0]
+    centres = {}
+    for row in table.split("\n|-")[1:]:
+        name = re.search(r"'''\[\[([^|\]]+)(?:\|([^\]]+))?\]\]'''", row)
+        region = re.search(r"\[\[([^|\]]+) Bölgesi\|", row)
+        point = re.search(r"params=([\d_.]+)_N_([\d_.]+)_E", row)
+        if not (name and region and point) or region.group(1) not in REGIONS:
+            raise SystemExit(f"Vikipedi il satırı okunamadı: {row[:80]!r}")
+        lat, lon = (sum(float(x) / 60 ** i for i, x in enumerate(p.split("_"))) for p in point.groups())
+        centres[name.group(2) or name.group(1)] = (region.group(1), lat, lon)
+    if len(centres) != 81:
+        raise SystemExit(f"Vikipedi il listesi 81 değil: {len(centres)}")
+    return centres
+
+
+def _sun(jd: float) -> tuple[float, float]:
+    """Solar declination (degrees) and equation of time (minutes) at a Julian day (NOAA solar calculator)."""
+    t = (jd - 2451545) / 36525
+    l0 = (280.46646 + t * (36000.76983 + 0.0003032 * t)) % 360
+    m = math.radians(357.52911 + t * (35999.05029 - 0.0001537 * t))
+    e = 0.016708634 - t * (0.000042037 + 0.0000001267 * t)
+    c = (math.sin(m) * (1.914602 - t * (0.004817 + 0.000014 * t)) + math.sin(2 * m) * (0.019993 - 0.000101 * t)
+         + math.sin(3 * m) * 0.000289)
+    omega = math.radians(125.04 - 1934.136 * t)
+    apparent = math.radians(l0 + c - 0.00569 - 0.00478 * math.sin(omega))
+    mean_obliquity = 23 + (26 + (21.448 - t * (46.815 + t * (0.00059 - t * 0.001813))) / 60) / 60
+    obliquity = math.radians(mean_obliquity + 0.00256 * math.cos(omega))
+    declination = math.degrees(math.asin(math.sin(obliquity) * math.sin(apparent)))
+    y = math.tan(obliquity / 2) ** 2
+    l0 = math.radians(l0)
+    eq_time = 4 * math.degrees(y * math.sin(2 * l0) - 2 * e * math.sin(m) + 4 * e * y * math.sin(m) * math.cos(2 * l0)
+                               - 0.5 * y * y * math.sin(4 * l0) - 1.25 * e * e * math.sin(2 * m))
+    return declination, eq_time
+
+
+def sunrise_minutes(day: date, lat: float, lon: float, utc_offset_min: int) -> int:
+    """Local clock minutes after midnight when the sun's centre is at -0.833° (refraction + radius), NOAA method."""
+    jd0 = day.toordinal() + 1721424.5  # Julian day at 0h UTC
+    utc = 720 - 4 * lon  # start at solar noon, then refine at the sunrise instant
+    for _ in range(3):
+        declination, eq_time = _sun(jd0 + utc / 1440)
+        phi, delta = math.radians(lat), math.radians(declination)
+        cos_ha = math.cos(math.radians(90.833)) / (math.cos(phi) * math.cos(delta)) - math.tan(phi) * math.tan(delta)
+        utc = 720 - 4 * (lon + math.degrees(math.acos(cos_ha))) - eq_time
+    return round(utc + utc_offset_min)
+
+
+def _province_decks(regions: dict[str, str]) -> tuple[int, dict[str, int]]:
+    """(seed, {province: deck index}): a random split into DECK_SIZES with at most MAX_PER_REGION per region."""
+    names = sorted(regions)
+    for seed in range(DECK_SEED, DECK_SEED + 10000):
+        order = names[:]
+        random.Random(seed).shuffle(order)
+        deck_of = {name: deck for deck, size in enumerate(DECK_SIZES)
+                   for name in order[sum(DECK_SIZES[:deck]):sum(DECK_SIZES[:deck]) + size]}
+        counts = {}
+        for name, deck in deck_of.items():
+            counts[deck, regions[name]] = counts.get((deck, regions[name]), 0) + 1
+        if max(counts.values()) <= MAX_PER_REGION:
+            return seed, deck_of
+    raise SystemExit("İller: bölge koşulunu sağlayan dağılım bulunamadı")
 
 
 def build_provinces() -> None:
@@ -127,26 +214,43 @@ def build_provinces() -> None:
     if sum(populations.values()) != total:
         raise SystemExit(f"İllerin toplamı ({sum(populations.values())}) TÜİK Türkiye toplamı ({total}) değil")
 
+    centres = _province_centres()
+    titles = {name: turkish_title(name) for name in areas}
+    if mismatch := set(titles.values()) ^ set(centres):
+        raise SystemExit(f"HGM ve Vikipedi il adları uyuşmuyor: {sorted(mismatch)}")
+    seed, deck_of = _province_decks({title: centres[title][0] for title in titles.values()})
+    decks = [{"key": f"provinces-{i + 1}", "name": "İller", "category": ["Coğrafya", "Türkiye", "İller"],
+              "attributes": ["population", "area", "sunrise_minutes"], "price": None} for i in range(len(DECK_SIZES))]
+
     cards = []
     for name in areas:
         population = populations[name]
+        region, lat, lon = centres[titles[name]]
         cards.append({
             "external_key": f"il:{name}",
-            "title": turkish_title(name),
+            "deck": decks[deck_of[titles[name]]]["key"],
+            "title": titles[name],
             "title_lang": "tr",
             # 50 at 100 000 people, +12 per tenfold (İstanbul ~76, Bayburt ~49): every province is known in Türkiye
             "popularity": clamp(50 + 12 * (math.log10(population) - 5), 30, 95),
-            "tags": ["Türkiye", "İller"],
+            "tags": [f"Bölge: {region}"],
             "source_url": TUIK_SOURCE,
             "population": population,
             "area": round(areas[name]),
-            "sources": {"area": HGM_SOURCE},
+            "sunrise_minutes": sunrise_minutes(SUNRISE_DATE, lat, lon, TURKEY_UTC_OFFSET_MIN),
+            "sources": {"area": HGM_SOURCE, "sunrise_minutes": PROVINCES_SOURCE},
         })
     write("provinces.json", PROVINCE, cards, {
         "sources": {"population": f"TÜİK ADNKS, 31.12.{TUIK_YEAR} ({TUIK_SOURCE}; nip.tuik.gov.tr)",
-                    "area": f"Harita Genel Müdürlüğü, il yüz ölçümleri 2026 ({HGM_SOURCE})"},
+                    "area": f"Harita Genel Müdürlüğü, il yüz ölçümleri 2026 ({HGM_SOURCE})",
+                    "sunrise_minutes": f"il merkezi koordinatı: Vikipedi \"{PROVINCES_PAGE}\" ({PROVINCES_SOURCE}); "
+                                       f"{SUNRISE_DATE:%d.%m.%Y} gün doğumu NOAA güneş konumu denklemleriyle "
+                                       "(güneş merkezi -0,833°), UTC+3, gece yarısından dakika",
+                    "region": f"coğrafi bölge: Vikipedi \"{PROVINCES_PAGE}\" ({PROVINCES_SOURCE})"},
         "check": f"81 il toplamı = TÜİK Türkiye toplamı {total}",
-    })
+        "deck_seed": seed,
+        "deck_rule": f"rastgele dağılım; bir destede bir bölgeden en çok {MAX_PER_REGION} il",
+    }, decks)
 
 
 # ---------------------------------------------------------------- footballers (Süper Lig 100+ goals)

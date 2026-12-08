@@ -4,7 +4,7 @@
     "key": "province",
     "name": "İl",
     "emoji": "🏙️",
-    "description": "Türkiye'nin 81 ili: nüfus (TÜİK ADNKS) ve yüzölçümü (Harita Genel Müdürlüğü).",
+    "description": "Türkiye'nin 81 ili: nüfus (TÜİK ADNKS), yüzölçümü (Harita Genel Müdürlüğü) ve 21 Mart'ta il merkezinde gün doğumu (Türkiye saati, gece yarısından dakika).",
     "attributes": [
       {
         "key": "population",
@@ -25,1313 +25,1596 @@
         "lower_label": "daha küçük",
         "higher_label": "daha büyük",
         "required": true
+      },
+      {
+        "key": "sunrise_minutes",
+        "name": "Gün doğumu (21 Mart)",
+        "value_type": "number",
+        "unit": "dk",
+        "decimal_places": 0,
+        "lower_label": "daha erken",
+        "higher_label": "daha geç",
+        "required": false
       }
     ],
     "fields": []
   },
   "meta": {
-    "built_at": "2026-11-23T22:01:18+00:00",
+    "built_at": "2026-12-08T19:16:24+00:00",
     "sources": {
       "population": "TÜİK ADNKS, 31.12.2025 (https://data.tuik.gov.tr/Bulten/Index?p=Adrese-Dayali-Nufus-Kayit-Sistemi-Sonuclari-2025-53899; nip.tuik.gov.tr)",
-      "area": "Harita Genel Müdürlüğü, il yüz ölçümleri 2026 (https://www.harita.gov.tr/il-ve-ilce-yuzolcumleri)"
+      "area": "Harita Genel Müdürlüğü, il yüz ölçümleri 2026 (https://www.harita.gov.tr/il-ve-ilce-yuzolcumleri)",
+      "sunrise_minutes": "il merkezi koordinatı: Vikipedi \"Türkiye'nin illeri\" (https://tr.wikipedia.org/w/index.php?oldid=38784655); 21.03.2026 gün doğumu NOAA güneş konumu denklemleriyle (güneş merkezi -0,833°), UTC+3, gece yarısından dakika",
+      "region": "coğrafi bölge: Vikipedi \"Türkiye'nin illeri\" (https://tr.wikipedia.org/w/index.php?oldid=38784655)"
     },
-    "check": "81 il toplamı = TÜİK Türkiye toplamı 86092168"
+    "check": "81 il toplamı = TÜİK Türkiye toplamı 86092168",
+    "deck_seed": 20261441,
+    "deck_rule": "rastgele dağılım; bir destede bir bölgeden en çok 3 il"
   },
+  "decks": [
+    {
+      "key": "provinces-1",
+      "name": "İller",
+      "category": [
+        "Coğrafya",
+        "Türkiye",
+        "İller"
+      ],
+      "attributes": [
+        "population",
+        "area",
+        "sunrise_minutes"
+      ],
+      "price": null
+    },
+    {
+      "key": "provinces-2",
+      "name": "İller",
+      "category": [
+        "Coğrafya",
+        "Türkiye",
+        "İller"
+      ],
+      "attributes": [
+        "population",
+        "area",
+        "sunrise_minutes"
+      ],
+      "price": null
+    },
+    {
+      "key": "provinces-3",
+      "name": "İller",
+      "category": [
+        "Coğrafya",
+        "Türkiye",
+        "İller"
+      ],
+      "attributes": [
+        "population",
+        "area",
+        "sunrise_minutes"
+      ],
+      "price": null
+    },
+    {
+      "key": "provinces-4",
+      "name": "İller",
+      "category": [
+        "Coğrafya",
+        "Türkiye",
+        "İller"
+      ],
+      "attributes": [
+        "population",
+        "area",
+        "sunrise_minutes"
+      ],
+      "price": null
+    },
+    {
+      "key": "provinces-5",
+      "name": "İller",
+      "category": [
+        "Coğrafya",
+        "Türkiye",
+        "İller"
+      ],
+      "attributes": [
+        "population",
+        "area",
+        "sunrise_minutes"
+      ],
+      "price": null
+    },
+    {
+      "key": "provinces-6",
+      "name": "İller",
+      "category": [
+        "Coğrafya",
+        "Türkiye",
+        "İller"
+      ],
+      "attributes": [
+        "population",
+        "area",
+        "sunrise_minutes"
+      ],
+      "price": null
+    },
+    {
+      "key": "provinces-7",
+      "name": "İller",
+      "category": [
+        "Coğrafya",
+        "Türkiye",
+        "İller"
+      ],
+      "attributes": [
+        "population",
+        "area",
+        "sunrise_minutes"
+      ],
+      "price": null
+    }
+  ],
   "cards": [
     {
       "external_key": "il:ADANA",
+      "deck": "provinces-1",
       "title": "Adana",
       "title_lang": "tr",
       "popularity": 66,
       "tags": [
-        "Türkiye",
-        "İller"
+        "Bölge: Akdeniz"
       ],
       "source_url": "https://data.tuik.gov.tr/Bulten/Index?p=Adrese-Dayali-Nufus-Kayit-Sistemi-Sonuclari-2025-53899",
       "population": 2283609,
       "area": 13847,
+      "sunrise_minutes": 401,
       "sources": {
-        "area": "https://www.harita.gov.tr/il-ve-ilce-yuzolcumleri"
+        "area": "https://www.harita.gov.tr/il-ve-ilce-yuzolcumleri",
+        "sunrise_minutes": "https://tr.wikipedia.org/w/index.php?oldid=38784655"
       }
     },
     {
       "external_key": "il:ADIYAMAN",
+      "deck": "provinces-1",
       "title": "Adıyaman",
       "title_lang": "tr",
       "popularity": 59,
       "tags": [
-        "Türkiye",
-        "İller"
+        "Bölge: Güneydoğu Anadolu"
       ],
       "source_url": "https://data.tuik.gov.tr/Bulten/Index?p=Adrese-Dayali-Nufus-Kayit-Sistemi-Sonuclari-2025-53899",
       "population": 617821,
       "area": 7351,
+      "sunrise_minutes": 389,
       "sources": {
-        "area": "https://www.harita.gov.tr/il-ve-ilce-yuzolcumleri"
+        "area": "https://www.harita.gov.tr/il-ve-ilce-yuzolcumleri",
+        "sunrise_minutes": "https://tr.wikipedia.org/w/index.php?oldid=38784655"
       }
     },
     {
       "external_key": "il:AFYONKARAHİSAR",
+      "deck": "provinces-4",
       "title": "Afyonkarahisar",
       "title_lang": "tr",
       "popularity": 61,
       "tags": [
-        "Türkiye",
-        "İller"
+        "Bölge: Ege"
       ],
       "source_url": "https://data.tuik.gov.tr/Bulten/Index?p=Adrese-Dayali-Nufus-Kayit-Sistemi-Sonuclari-2025-53899",
       "population": 751808,
       "area": 14016,
+      "sunrise_minutes": 420,
       "sources": {
-        "area": "https://www.harita.gov.tr/il-ve-ilce-yuzolcumleri"
+        "area": "https://www.harita.gov.tr/il-ve-ilce-yuzolcumleri",
+        "sunrise_minutes": "https://tr.wikipedia.org/w/index.php?oldid=38784655"
       }
     },
     {
       "external_key": "il:AĞRI",
+      "deck": "provinces-3",
       "title": "Ağrı",
       "title_lang": "tr",
       "popularity": 58,
       "tags": [
-        "Türkiye",
-        "İller"
+        "Bölge: Doğu Anadolu"
       ],
       "source_url": "https://data.tuik.gov.tr/Bulten/Index?p=Adrese-Dayali-Nufus-Kayit-Sistemi-Sonuclari-2025-53899",
       "population": 491489,
       "area": 11095,
+      "sunrise_minutes": 370,
       "sources": {
-        "area": "https://www.harita.gov.tr/il-ve-ilce-yuzolcumleri"
+        "area": "https://www.harita.gov.tr/il-ve-ilce-yuzolcumleri",
+        "sunrise_minutes": "https://tr.wikipedia.org/w/index.php?oldid=38784655"
       }
     },
     {
       "external_key": "il:AKSARAY",
+      "deck": "provinces-1",
       "title": "Aksaray",
       "title_lang": "tr",
       "popularity": 58,
       "tags": [
-        "Türkiye",
-        "İller"
+        "Bölge: İç Anadolu"
       ],
       "source_url": "https://data.tuik.gov.tr/Bulten/Index?p=Adrese-Dayali-Nufus-Kayit-Sistemi-Sonuclari-2025-53899",
       "population": 441136,
       "area": 7671,
+      "sunrise_minutes": 406,
       "sources": {
-        "area": "https://www.harita.gov.tr/il-ve-ilce-yuzolcumleri"
+        "area": "https://www.harita.gov.tr/il-ve-ilce-yuzolcumleri",
+        "sunrise_minutes": "https://tr.wikipedia.org/w/index.php?oldid=38784655"
       }
     },
     {
       "external_key": "il:AMASYA",
+      "deck": "provinces-6",
       "title": "Amasya",
       "title_lang": "tr",
       "popularity": 56,
       "tags": [
-        "Türkiye",
-        "İller"
+        "Bölge: Karadeniz"
       ],
       "source_url": "https://data.tuik.gov.tr/Bulten/Index?p=Adrese-Dayali-Nufus-Kayit-Sistemi-Sonuclari-2025-53899",
       "population": 342242,
       "area": 5672,
+      "sunrise_minutes": 399,
       "sources": {
-        "area": "https://www.harita.gov.tr/il-ve-ilce-yuzolcumleri"
+        "area": "https://www.harita.gov.tr/il-ve-ilce-yuzolcumleri",
+        "sunrise_minutes": "https://tr.wikipedia.org/w/index.php?oldid=38784655"
       }
     },
     {
       "external_key": "il:ANKARA",
+      "deck": "provinces-4",
       "title": "Ankara",
       "title_lang": "tr",
       "popularity": 71,
       "tags": [
-        "Türkiye",
-        "İller"
+        "Bölge: İç Anadolu"
       ],
       "source_url": "https://data.tuik.gov.tr/Bulten/Index?p=Adrese-Dayali-Nufus-Kayit-Sistemi-Sonuclari-2025-53899",
       "population": 5910320,
       "area": 25664,
+      "sunrise_minutes": 411,
       "sources": {
-        "area": "https://www.harita.gov.tr/il-ve-ilce-yuzolcumleri"
+        "area": "https://www.harita.gov.tr/il-ve-ilce-yuzolcumleri",
+        "sunrise_minutes": "https://tr.wikipedia.org/w/index.php?oldid=38784655"
       }
     },
     {
       "external_key": "il:ANTALYA",
+      "deck": "provinces-3",
       "title": "Antalya",
       "title_lang": "tr",
       "popularity": 67,
       "tags": [
-        "Türkiye",
-        "İller"
+        "Bölge: Akdeniz"
       ],
       "source_url": "https://data.tuik.gov.tr/Bulten/Index?p=Adrese-Dayali-Nufus-Kayit-Sistemi-Sonuclari-2025-53899",
       "population": 2777677,
       "area": 20171,
+      "sunrise_minutes": 420,
       "sources": {
-        "area": "https://www.harita.gov.tr/il-ve-ilce-yuzolcumleri"
+        "area": "https://www.harita.gov.tr/il-ve-ilce-yuzolcumleri",
+        "sunrise_minutes": "https://tr.wikipedia.org/w/index.php?oldid=38784655"
       }
     },
     {
       "external_key": "il:ARDAHAN",
+      "deck": "provinces-2",
       "title": "Ardahan",
       "title_lang": "tr",
       "popularity": 49,
       "tags": [
-        "Türkiye",
-        "İller"
+        "Bölge: Doğu Anadolu"
       ],
       "source_url": "https://data.tuik.gov.tr/Bulten/Index?p=Adrese-Dayali-Nufus-Kayit-Sistemi-Sonuclari-2025-53899",
       "population": 90392,
       "area": 4932,
+      "sunrise_minutes": 371,
       "sources": {
-        "area": "https://www.harita.gov.tr/il-ve-ilce-yuzolcumleri"
+        "area": "https://www.harita.gov.tr/il-ve-ilce-yuzolcumleri",
+        "sunrise_minutes": "https://tr.wikipedia.org/w/index.php?oldid=38784655"
       }
     },
     {
       "external_key": "il:ARTVİN",
+      "deck": "provinces-4",
       "title": "Artvin",
       "title_lang": "tr",
       "popularity": 53,
       "tags": [
-        "Türkiye",
-        "İller"
+        "Bölge: Karadeniz"
       ],
       "source_url": "https://data.tuik.gov.tr/Bulten/Index?p=Adrese-Dayali-Nufus-Kayit-Sistemi-Sonuclari-2025-53899",
       "population": 167531,
       "area": 7394,
+      "sunrise_minutes": 375,
       "sources": {
-        "area": "https://www.harita.gov.tr/il-ve-ilce-yuzolcumleri"
+        "area": "https://www.harita.gov.tr/il-ve-ilce-yuzolcumleri",
+        "sunrise_minutes": "https://tr.wikipedia.org/w/index.php?oldid=38784655"
       }
     },
     {
       "external_key": "il:AYDIN",
+      "deck": "provinces-2",
       "title": "Aydın",
       "title_lang": "tr",
       "popularity": 63,
       "tags": [
-        "Türkiye",
-        "İller"
+        "Bölge: Ege"
       ],
       "source_url": "https://data.tuik.gov.tr/Bulten/Index?p=Adrese-Dayali-Nufus-Kayit-Sistemi-Sonuclari-2025-53899",
       "population": 1172107,
       "area": 8130,
+      "sunrise_minutes": 431,
       "sources": {
-        "area": "https://www.harita.gov.tr/il-ve-ilce-yuzolcumleri"
+        "area": "https://www.harita.gov.tr/il-ve-ilce-yuzolcumleri",
+        "sunrise_minutes": "https://tr.wikipedia.org/w/index.php?oldid=38784655"
       }
     },
     {
       "external_key": "il:BALIKESİR",
+      "deck": "provinces-3",
       "title": "Balıkesir",
       "title_lang": "tr",
       "popularity": 63,
       "tags": [
-        "Türkiye",
-        "İller"
+        "Bölge: Marmara"
       ],
       "source_url": "https://data.tuik.gov.tr/Bulten/Index?p=Adrese-Dayali-Nufus-Kayit-Sistemi-Sonuclari-2025-53899",
       "population": 1284517,
       "area": 14573,
+      "sunrise_minutes": 431,
       "sources": {
-        "area": "https://www.harita.gov.tr/il-ve-ilce-yuzolcumleri"
+        "area": "https://www.harita.gov.tr/il-ve-ilce-yuzolcumleri",
+        "sunrise_minutes": "https://tr.wikipedia.org/w/index.php?oldid=38784655"
       }
     },
     {
       "external_key": "il:BARTIN",
+      "deck": "provinces-4",
       "title": "Bartın",
       "title_lang": "tr",
       "popularity": 54,
       "tags": [
-        "Türkiye",
-        "İller"
+        "Bölge: Karadeniz"
       ],
       "source_url": "https://data.tuik.gov.tr/Bulten/Index?p=Adrese-Dayali-Nufus-Kayit-Sistemi-Sonuclari-2025-53899",
       "population": 206663,
       "area": 2329,
+      "sunrise_minutes": 413,
       "sources": {
-        "area": "https://www.harita.gov.tr/il-ve-ilce-yuzolcumleri"
+        "area": "https://www.harita.gov.tr/il-ve-ilce-yuzolcumleri",
+        "sunrise_minutes": "https://tr.wikipedia.org/w/index.php?oldid=38784655"
       }
     },
     {
       "external_key": "il:BATMAN",
+      "deck": "provinces-4",
       "title": "Batman",
       "title_lang": "tr",
       "popularity": 60,
       "tags": [
-        "Türkiye",
-        "İller"
+        "Bölge: Güneydoğu Anadolu"
       ],
       "source_url": "https://data.tuik.gov.tr/Bulten/Index?p=Adrese-Dayali-Nufus-Kayit-Sistemi-Sonuclari-2025-53899",
       "population": 662626,
       "area": 4559,
+      "sunrise_minutes": 378,
       "sources": {
-        "area": "https://www.harita.gov.tr/il-ve-ilce-yuzolcumleri"
+        "area": "https://www.harita.gov.tr/il-ve-ilce-yuzolcumleri",
+        "sunrise_minutes": "https://tr.wikipedia.org/w/index.php?oldid=38784655"
       }
     },
     {
       "external_key": "il:BAYBURT",
+      "deck": "provinces-5",
       "title": "Bayburt",
       "title_lang": "tr",
       "popularity": 49,
       "tags": [
-        "Türkiye",
-        "İller"
+        "Bölge: Karadeniz"
       ],
       "source_url": "https://data.tuik.gov.tr/Bulten/Index?p=Adrese-Dayali-Nufus-Kayit-Sistemi-Sonuclari-2025-53899",
       "population": 82836,
       "area": 3746,
+      "sunrise_minutes": 381,
       "sources": {
-        "area": "https://www.harita.gov.tr/il-ve-ilce-yuzolcumleri"
+        "area": "https://www.harita.gov.tr/il-ve-ilce-yuzolcumleri",
+        "sunrise_minutes": "https://tr.wikipedia.org/w/index.php?oldid=38784655"
       }
     },
     {
       "external_key": "il:BİLECİK",
+      "deck": "provinces-6",
       "title": "Bilecik",
       "title_lang": "tr",
       "popularity": 54,
       "tags": [
-        "Türkiye",
-        "İller"
+        "Bölge: Marmara"
       ],
       "source_url": "https://data.tuik.gov.tr/Bulten/Index?p=Adrese-Dayali-Nufus-Kayit-Sistemi-Sonuclari-2025-53899",
       "population": 228995,
       "area": 4180,
+      "sunrise_minutes": 422,
       "sources": {
-        "area": "https://www.harita.gov.tr/il-ve-ilce-yuzolcumleri"
+        "area": "https://www.harita.gov.tr/il-ve-ilce-yuzolcumleri",
+        "sunrise_minutes": "https://tr.wikipedia.org/w/index.php?oldid=38784655"
       }
     },
     {
       "external_key": "il:BİNGÖL",
+      "deck": "provinces-6",
       "title": "Bingöl",
       "title_lang": "tr",
       "popularity": 55,
       "tags": [
-        "Türkiye",
-        "İller"
+        "Bölge: Doğu Anadolu"
       ],
       "source_url": "https://data.tuik.gov.tr/Bulten/Index?p=Adrese-Dayali-Nufus-Kayit-Sistemi-Sonuclari-2025-53899",
       "population": 282299,
       "area": 8015,
+      "sunrise_minutes": 380,
       "sources": {
-        "area": "https://www.harita.gov.tr/il-ve-ilce-yuzolcumleri"
+        "area": "https://www.harita.gov.tr/il-ve-ilce-yuzolcumleri",
+        "sunrise_minutes": "https://tr.wikipedia.org/w/index.php?oldid=38784655"
       }
     },
     {
       "external_key": "il:BİTLİS",
+      "deck": "provinces-2",
       "title": "Bitlis",
       "title_lang": "tr",
       "popularity": 57,
       "tags": [
-        "Türkiye",
-        "İller"
+        "Bölge: Doğu Anadolu"
       ],
       "source_url": "https://data.tuik.gov.tr/Bulten/Index?p=Adrese-Dayali-Nufus-Kayit-Sistemi-Sonuclari-2025-53899",
       "population": 360423,
       "area": 8329,
+      "sunrise_minutes": 374,
       "sources": {
-        "area": "https://www.harita.gov.tr/il-ve-ilce-yuzolcumleri"
+        "area": "https://www.harita.gov.tr/il-ve-ilce-yuzolcumleri",
+        "sunrise_minutes": "https://tr.wikipedia.org/w/index.php?oldid=38784655"
       }
     },
     {
       "external_key": "il:BOLU",
+      "deck": "provinces-3",
       "title": "Bolu",
       "title_lang": "tr",
       "popularity": 56,
       "tags": [
-        "Türkiye",
-        "İller"
+        "Bölge: Karadeniz"
       ],
       "source_url": "https://data.tuik.gov.tr/Bulten/Index?p=Adrese-Dayali-Nufus-Kayit-Sistemi-Sonuclari-2025-53899",
       "population": 327173,
       "area": 8317,
+      "sunrise_minutes": 416,
       "sources": {
-        "area": "https://www.harita.gov.tr/il-ve-ilce-yuzolcumleri"
+        "area": "https://www.harita.gov.tr/il-ve-ilce-yuzolcumleri",
+        "sunrise_minutes": "https://tr.wikipedia.org/w/index.php?oldid=38784655"
       }
     },
     {
       "external_key": "il:BURDUR",
+      "deck": "provinces-6",
       "title": "Burdur",
       "title_lang": "tr",
       "popularity": 55,
       "tags": [
-        "Türkiye",
-        "İller"
+        "Bölge: Akdeniz"
       ],
       "source_url": "https://data.tuik.gov.tr/Bulten/Index?p=Adrese-Dayali-Nufus-Kayit-Sistemi-Sonuclari-2025-53899",
       "population": 277226,
       "area": 7174,
+      "sunrise_minutes": 421,
       "sources": {
-        "area": "https://www.harita.gov.tr/il-ve-ilce-yuzolcumleri"
+        "area": "https://www.harita.gov.tr/il-ve-ilce-yuzolcumleri",
+        "sunrise_minutes": "https://tr.wikipedia.org/w/index.php?oldid=38784655"
       }
     },
     {
       "external_key": "il:BURSA",
+      "deck": "provinces-4",
       "title": "Bursa",
       "title_lang": "tr",
       "popularity": 68,
       "tags": [
-        "Türkiye",
-        "İller"
+        "Bölge: Marmara"
       ],
       "source_url": "https://data.tuik.gov.tr/Bulten/Index?p=Adrese-Dayali-Nufus-Kayit-Sistemi-Sonuclari-2025-53899",
       "population": 3263011,
       "area": 10817,
+      "sunrise_minutes": 426,
       "sources": {
-        "area": "https://www.harita.gov.tr/il-ve-ilce-yuzolcumleri"
+        "area": "https://www.harita.gov.tr/il-ve-ilce-yuzolcumleri",
+        "sunrise_minutes": "https://tr.wikipedia.org/w/index.php?oldid=38784655"
       }
     },
     {
       "external_key": "il:ÇANAKKALE",
+      "deck": "provinces-1",
       "title": "Çanakkale",
       "title_lang": "tr",
       "popularity": 59,
       "tags": [
-        "Türkiye",
-        "İller"
+        "Bölge: Marmara"
       ],
       "source_url": "https://data.tuik.gov.tr/Bulten/Index?p=Adrese-Dayali-Nufus-Kayit-Sistemi-Sonuclari-2025-53899",
       "population": 573976,
       "area": 9804,
+      "sunrise_minutes": 436,
       "sources": {
-        "area": "https://www.harita.gov.tr/il-ve-ilce-yuzolcumleri"
+        "area": "https://www.harita.gov.tr/il-ve-ilce-yuzolcumleri",
+        "sunrise_minutes": "https://tr.wikipedia.org/w/index.php?oldid=38784655"
       }
     },
     {
       "external_key": "il:ÇANKIRI",
+      "deck": "provinces-5",
       "title": "Çankırı",
       "title_lang": "tr",
       "popularity": 54,
       "tags": [
-        "Türkiye",
-        "İller"
+        "Bölge: İç Anadolu"
       ],
       "source_url": "https://data.tuik.gov.tr/Bulten/Index?p=Adrese-Dayali-Nufus-Kayit-Sistemi-Sonuclari-2025-53899",
       "population": 200549,
       "area": 7550,
+      "sunrise_minutes": 408,
       "sources": {
-        "area": "https://www.harita.gov.tr/il-ve-ilce-yuzolcumleri"
+        "area": "https://www.harita.gov.tr/il-ve-ilce-yuzolcumleri",
+        "sunrise_minutes": "https://tr.wikipedia.org/w/index.php?oldid=38784655"
       }
     },
     {
       "external_key": "il:ÇORUM",
+      "deck": "provinces-5",
       "title": "Çorum",
       "title_lang": "tr",
       "popularity": 59,
       "tags": [
-        "Türkiye",
-        "İller"
+        "Bölge: Karadeniz"
       ],
       "source_url": "https://data.tuik.gov.tr/Bulten/Index?p=Adrese-Dayali-Nufus-Kayit-Sistemi-Sonuclari-2025-53899",
       "population": 519590,
       "area": 12425,
+      "sunrise_minutes": 402,
       "sources": {
-        "area": "https://www.harita.gov.tr/il-ve-ilce-yuzolcumleri"
+        "area": "https://www.harita.gov.tr/il-ve-ilce-yuzolcumleri",
+        "sunrise_minutes": "https://tr.wikipedia.org/w/index.php?oldid=38784655"
       }
     },
     {
       "external_key": "il:DENİZLİ",
+      "deck": "provinces-5",
       "title": "Denizli",
       "title_lang": "tr",
       "popularity": 62,
       "tags": [
-        "Türkiye",
-        "İller"
+        "Bölge: Ege"
       ],
       "source_url": "https://data.tuik.gov.tr/Bulten/Index?p=Adrese-Dayali-Nufus-Kayit-Sistemi-Sonuclari-2025-53899",
       "population": 1060975,
       "area": 12141,
+      "sunrise_minutes": 426,
       "sources": {
-        "area": "https://www.harita.gov.tr/il-ve-ilce-yuzolcumleri"
+        "area": "https://www.harita.gov.tr/il-ve-ilce-yuzolcumleri",
+        "sunrise_minutes": "https://tr.wikipedia.org/w/index.php?oldid=38784655"
       }
     },
     {
       "external_key": "il:DİYARBAKIR",
+      "deck": "provinces-5",
       "title": "Diyarbakır",
       "title_lang": "tr",
       "popularity": 65,
       "tags": [
-        "Türkiye",
-        "İller"
+        "Bölge: Güneydoğu Anadolu"
       ],
       "source_url": "https://data.tuik.gov.tr/Bulten/Index?p=Adrese-Dayali-Nufus-Kayit-Sistemi-Sonuclari-2025-53899",
       "population": 1852356,
       "area": 15071,
+      "sunrise_minutes": 381,
       "sources": {
-        "area": "https://www.harita.gov.tr/il-ve-ilce-yuzolcumleri"
+        "area": "https://www.harita.gov.tr/il-ve-ilce-yuzolcumleri",
+        "sunrise_minutes": "https://tr.wikipedia.org/w/index.php?oldid=38784655"
       }
     },
     {
       "external_key": "il:DÜZCE",
+      "deck": "provinces-3",
       "title": "Düzce",
       "title_lang": "tr",
       "popularity": 57,
       "tags": [
-        "Türkiye",
-        "İller"
+        "Bölge: Karadeniz"
       ],
       "source_url": "https://data.tuik.gov.tr/Bulten/Index?p=Adrese-Dayali-Nufus-Kayit-Sistemi-Sonuclari-2025-53899",
       "population": 415622,
       "area": 2505,
+      "sunrise_minutes": 417,
       "sources": {
-        "area": "https://www.harita.gov.tr/il-ve-ilce-yuzolcumleri"
+        "area": "https://www.harita.gov.tr/il-ve-ilce-yuzolcumleri",
+        "sunrise_minutes": "https://tr.wikipedia.org/w/index.php?oldid=38784655"
       }
     },
     {
       "external_key": "il:EDİRNE",
+      "deck": "provinces-4",
       "title": "Edirne",
       "title_lang": "tr",
       "popularity": 58,
       "tags": [
-        "Türkiye",
-        "İller"
+        "Bölge: Marmara"
       ],
       "source_url": "https://data.tuik.gov.tr/Bulten/Index?p=Adrese-Dayali-Nufus-Kayit-Sistemi-Sonuclari-2025-53899",
       "population": 422438,
       "area": 6149,
+      "sunrise_minutes": 436,
       "sources": {
-        "area": "https://www.harita.gov.tr/il-ve-ilce-yuzolcumleri"
+        "area": "https://www.harita.gov.tr/il-ve-ilce-yuzolcumleri",
+        "sunrise_minutes": "https://tr.wikipedia.org/w/index.php?oldid=38784655"
       }
     },
     {
       "external_key": "il:ELAZIĞ",
+      "deck": "provinces-5",
       "title": "Elazığ",
       "title_lang": "tr",
       "popularity": 59,
       "tags": [
-        "Türkiye",
-        "İller"
+        "Bölge: Doğu Anadolu"
       ],
       "source_url": "https://data.tuik.gov.tr/Bulten/Index?p=Adrese-Dayali-Nufus-Kayit-Sistemi-Sonuclari-2025-53899",
       "population": 605678,
       "area": 9339,
+      "sunrise_minutes": 385,
       "sources": {
-        "area": "https://www.harita.gov.tr/il-ve-ilce-yuzolcumleri"
+        "area": "https://www.harita.gov.tr/il-ve-ilce-yuzolcumleri",
+        "sunrise_minutes": "https://tr.wikipedia.org/w/index.php?oldid=38784655"
       }
     },
     {
       "external_key": "il:ERZİNCAN",
+      "deck": "provinces-3",
       "title": "Erzincan",
       "title_lang": "tr",
       "popularity": 55,
       "tags": [
-        "Türkiye",
-        "İller"
+        "Bölge: Doğu Anadolu"
       ],
       "source_url": "https://data.tuik.gov.tr/Bulten/Index?p=Adrese-Dayali-Nufus-Kayit-Sistemi-Sonuclari-2025-53899",
       "population": 239625,
       "area": 11818,
+      "sunrise_minutes": 384,
       "sources": {
-        "area": "https://www.harita.gov.tr/il-ve-ilce-yuzolcumleri"
+        "area": "https://www.harita.gov.tr/il-ve-ilce-yuzolcumleri",
+        "sunrise_minutes": "https://tr.wikipedia.org/w/index.php?oldid=38784655"
       }
     },
     {
       "external_key": "il:ERZURUM",
+      "deck": "provinces-2",
       "title": "Erzurum",
       "title_lang": "tr",
       "popularity": 60,
       "tags": [
-        "Türkiye",
-        "İller"
+        "Bölge: Doğu Anadolu"
       ],
       "source_url": "https://data.tuik.gov.tr/Bulten/Index?p=Adrese-Dayali-Nufus-Kayit-Sistemi-Sonuclari-2025-53899",
       "population": 736877,
       "area": 25011,
+      "sunrise_minutes": 377,
       "sources": {
-        "area": "https://www.harita.gov.tr/il-ve-ilce-yuzolcumleri"
+        "area": "https://www.harita.gov.tr/il-ve-ilce-yuzolcumleri",
+        "sunrise_minutes": "https://tr.wikipedia.org/w/index.php?oldid=38784655"
       }
     },
     {
       "external_key": "il:ESKİŞEHİR",
+      "deck": "provinces-1",
       "title": "Eskişehir",
       "title_lang": "tr",
       "popularity": 62,
       "tags": [
-        "Türkiye",
-        "İller"
+        "Bölge: İç Anadolu"
       ],
       "source_url": "https://data.tuik.gov.tr/Bulten/Index?p=Adrese-Dayali-Nufus-Kayit-Sistemi-Sonuclari-2025-53899",
       "population": 927956,
       "area": 13954,
+      "sunrise_minutes": 420,
       "sources": {
-        "area": "https://www.harita.gov.tr/il-ve-ilce-yuzolcumleri"
+        "area": "https://www.harita.gov.tr/il-ve-ilce-yuzolcumleri",
+        "sunrise_minutes": "https://tr.wikipedia.org/w/index.php?oldid=38784655"
       }
     },
     {
       "external_key": "il:GAZİANTEP",
+      "deck": "provinces-1",
       "title": "Gaziantep",
       "title_lang": "tr",
       "popularity": 66,
       "tags": [
-        "Türkiye",
-        "İller"
+        "Bölge: Güneydoğu Anadolu"
       ],
       "source_url": "https://data.tuik.gov.tr/Bulten/Index?p=Adrese-Dayali-Nufus-Kayit-Sistemi-Sonuclari-2025-53899",
       "population": 2222415,
       "area": 6805,
+      "sunrise_minutes": 393,
       "sources": {
-        "area": "https://www.harita.gov.tr/il-ve-ilce-yuzolcumleri"
+        "area": "https://www.harita.gov.tr/il-ve-ilce-yuzolcumleri",
+        "sunrise_minutes": "https://tr.wikipedia.org/w/index.php?oldid=38784655"
       }
     },
     {
       "external_key": "il:GİRESUN",
+      "deck": "provinces-2",
       "title": "Giresun",
       "title_lang": "tr",
       "popularity": 58,
       "tags": [
-        "Türkiye",
-        "İller"
+        "Bölge: Karadeniz"
       ],
       "source_url": "https://data.tuik.gov.tr/Bulten/Index?p=Adrese-Dayali-Nufus-Kayit-Sistemi-Sonuclari-2025-53899",
       "population": 455074,
       "area": 6977,
+      "sunrise_minutes": 389,
       "sources": {
-        "area": "https://www.harita.gov.tr/il-ve-ilce-yuzolcumleri"
+        "area": "https://www.harita.gov.tr/il-ve-ilce-yuzolcumleri",
+        "sunrise_minutes": "https://tr.wikipedia.org/w/index.php?oldid=38784655"
       }
     },
     {
       "external_key": "il:GÜMÜŞHANE",
+      "deck": "provinces-2",
       "title": "Gümüşhane",
       "title_lang": "tr",
       "popularity": 52,
       "tags": [
-        "Türkiye",
-        "İller"
+        "Bölge: Karadeniz"
       ],
       "source_url": "https://data.tuik.gov.tr/Bulten/Index?p=Adrese-Dayali-Nufus-Kayit-Sistemi-Sonuclari-2025-53899",
       "population": 138807,
       "area": 6666,
+      "sunrise_minutes": 384,
       "sources": {
-        "area": "https://www.harita.gov.tr/il-ve-ilce-yuzolcumleri"
+        "area": "https://www.harita.gov.tr/il-ve-ilce-yuzolcumleri",
+        "sunrise_minutes": "https://tr.wikipedia.org/w/index.php?oldid=38784655"
       }
     },
     {
       "external_key": "il:HAKKÂRİ",
+      "deck": "provinces-7",
       "title": "Hakkâri",
       "title_lang": "tr",
       "popularity": 55,
       "tags": [
-        "Türkiye",
-        "İller"
+        "Bölge: Doğu Anadolu"
       ],
       "source_url": "https://data.tuik.gov.tr/Bulten/Index?p=Adrese-Dayali-Nufus-Kayit-Sistemi-Sonuclari-2025-53899",
       "population": 279681,
       "area": 7094,
+      "sunrise_minutes": 367,
       "sources": {
-        "area": "https://www.harita.gov.tr/il-ve-ilce-yuzolcumleri"
+        "area": "https://www.harita.gov.tr/il-ve-ilce-yuzolcumleri",
+        "sunrise_minutes": "https://tr.wikipedia.org/w/index.php?oldid=38784655"
       }
     },
     {
       "external_key": "il:HATAY",
+      "deck": "provinces-2",
       "title": "Hatay",
       "title_lang": "tr",
       "popularity": 64,
       "tags": [
-        "Türkiye",
-        "İller"
+        "Bölge: Akdeniz"
       ],
       "source_url": "https://data.tuik.gov.tr/Bulten/Index?p=Adrese-Dayali-Nufus-Kayit-Sistemi-Sonuclari-2025-53899",
       "population": 1577531,
       "area": 5525,
+      "sunrise_minutes": 398,
       "sources": {
-        "area": "https://www.harita.gov.tr/il-ve-ilce-yuzolcumleri"
+        "area": "https://www.harita.gov.tr/il-ve-ilce-yuzolcumleri",
+        "sunrise_minutes": "https://tr.wikipedia.org/w/index.php?oldid=38784655"
       }
     },
     {
       "external_key": "il:IĞDIR",
+      "deck": "provinces-1",
       "title": "Iğdır",
       "title_lang": "tr",
       "popularity": 54,
       "tags": [
-        "Türkiye",
-        "İller"
+        "Bölge: Doğu Anadolu"
       ],
       "source_url": "https://data.tuik.gov.tr/Bulten/Index?p=Adrese-Dayali-Nufus-Kayit-Sistemi-Sonuclari-2025-53899",
       "population": 205071,
       "area": 3657,
+      "sunrise_minutes": 366,
       "sources": {
-        "area": "https://www.harita.gov.tr/il-ve-ilce-yuzolcumleri"
+        "area": "https://www.harita.gov.tr/il-ve-ilce-yuzolcumleri",
+        "sunrise_minutes": "https://tr.wikipedia.org/w/index.php?oldid=38784655"
       }
     },
     {
       "external_key": "il:ISPARTA",
+      "deck": "provinces-5",
       "title": "Isparta",
       "title_lang": "tr",
       "popularity": 58,
       "tags": [
-        "Türkiye",
-        "İller"
+        "Bölge: Akdeniz"
       ],
       "source_url": "https://data.tuik.gov.tr/Bulten/Index?p=Adrese-Dayali-Nufus-Kayit-Sistemi-Sonuclari-2025-53899",
       "population": 445303,
       "area": 8948,
+      "sunrise_minutes": 420,
       "sources": {
-        "area": "https://www.harita.gov.tr/il-ve-ilce-yuzolcumleri"
+        "area": "https://www.harita.gov.tr/il-ve-ilce-yuzolcumleri",
+        "sunrise_minutes": "https://tr.wikipedia.org/w/index.php?oldid=38784655"
       }
     },
     {
       "external_key": "il:İSTANBUL",
+      "deck": "provinces-2",
       "title": "İstanbul",
       "title_lang": "tr",
       "popularity": 76,
       "tags": [
-        "Türkiye",
-        "İller"
+        "Bölge: Marmara"
       ],
       "source_url": "https://data.tuik.gov.tr/Bulten/Index?p=Adrese-Dayali-Nufus-Kayit-Sistemi-Sonuclari-2025-53899",
       "population": 15754053,
       "area": 5469,
+      "sunrise_minutes": 426,
       "sources": {
-        "area": "https://www.harita.gov.tr/il-ve-ilce-yuzolcumleri"
+        "area": "https://www.harita.gov.tr/il-ve-ilce-yuzolcumleri",
+        "sunrise_minutes": "https://tr.wikipedia.org/w/index.php?oldid=38784655"
       }
     },
     {
       "external_key": "il:İZMİR",
+      "deck": "provinces-7",
       "title": "İzmir",
       "title_lang": "tr",
       "popularity": 70,
       "tags": [
-        "Türkiye",
-        "İller"
+        "Bölge: Ege"
       ],
       "source_url": "https://data.tuik.gov.tr/Bulten/Index?p=Adrese-Dayali-Nufus-Kayit-Sistemi-Sonuclari-2025-53899",
       "population": 4504185,
       "area": 11880,
+      "sunrise_minutes": 434,
       "sources": {
-        "area": "https://www.harita.gov.tr/il-ve-ilce-yuzolcumleri"
+        "area": "https://www.harita.gov.tr/il-ve-ilce-yuzolcumleri",
+        "sunrise_minutes": "https://tr.wikipedia.org/w/index.php?oldid=38784655"
       }
     },
     {
       "external_key": "il:KAHRAMANMARAŞ",
+      "deck": "provinces-1",
       "title": "Kahramanmaraş",
       "title_lang": "tr",
       "popularity": 63,
       "tags": [
-        "Türkiye",
-        "İller"
+        "Bölge: Akdeniz"
       ],
       "source_url": "https://data.tuik.gov.tr/Bulten/Index?p=Adrese-Dayali-Nufus-Kayit-Sistemi-Sonuclari-2025-53899",
       "population": 1146278,
       "area": 14524,
+      "sunrise_minutes": 395,
       "sources": {
-        "area": "https://www.harita.gov.tr/il-ve-ilce-yuzolcumleri"
+        "area": "https://www.harita.gov.tr/il-ve-ilce-yuzolcumleri",
+        "sunrise_minutes": "https://tr.wikipedia.org/w/index.php?oldid=38784655"
       }
     },
     {
       "external_key": "il:KARABÜK",
+      "deck": "provinces-7",
       "title": "Karabük",
       "title_lang": "tr",
       "popularity": 55,
       "tags": [
-        "Türkiye",
-        "İller"
+        "Bölge: Karadeniz"
       ],
       "source_url": "https://data.tuik.gov.tr/Bulten/Index?p=Adrese-Dayali-Nufus-Kayit-Sistemi-Sonuclari-2025-53899",
       "population": 249614,
       "area": 4145,
+      "sunrise_minutes": 412,
       "sources": {
-        "area": "https://www.harita.gov.tr/il-ve-ilce-yuzolcumleri"
+        "area": "https://www.harita.gov.tr/il-ve-ilce-yuzolcumleri",
+        "sunrise_minutes": "https://tr.wikipedia.org/w/index.php?oldid=38784655"
       }
     },
     {
       "external_key": "il:KARAMAN",
+      "deck": "provinces-2",
       "title": "Karaman",
       "title_lang": "tr",
       "popularity": 55,
       "tags": [
-        "Türkiye",
-        "İller"
+        "Bölge: İç Anadolu"
       ],
       "source_url": "https://data.tuik.gov.tr/Bulten/Index?p=Adrese-Dayali-Nufus-Kayit-Sistemi-Sonuclari-2025-53899",
       "population": 262355,
       "area": 8657,
+      "sunrise_minutes": 410,
       "sources": {
-        "area": "https://www.harita.gov.tr/il-ve-ilce-yuzolcumleri"
+        "area": "https://www.harita.gov.tr/il-ve-ilce-yuzolcumleri",
+        "sunrise_minutes": "https://tr.wikipedia.org/w/index.php?oldid=38784655"
       }
     },
     {
       "external_key": "il:KARS",
+      "deck": "provinces-6",
       "title": "Kars",
       "title_lang": "tr",
       "popularity": 55,
       "tags": [
-        "Türkiye",
-        "İller"
+        "Bölge: Doğu Anadolu"
       ],
       "source_url": "https://data.tuik.gov.tr/Bulten/Index?p=Adrese-Dayali-Nufus-Kayit-Sistemi-Sonuclari-2025-53899",
       "population": 268991,
       "area": 10200,
+      "sunrise_minutes": 370,
       "sources": {
-        "area": "https://www.harita.gov.tr/il-ve-ilce-yuzolcumleri"
+        "area": "https://www.harita.gov.tr/il-ve-ilce-yuzolcumleri",
+        "sunrise_minutes": "https://tr.wikipedia.org/w/index.php?oldid=38784655"
       }
     },
     {
       "external_key": "il:KASTAMONU",
+      "deck": "provinces-1",
       "title": "Kastamonu",
       "title_lang": "tr",
       "popularity": 57,
       "tags": [
-        "Türkiye",
-        "İller"
+        "Bölge: Karadeniz"
       ],
       "source_url": "https://data.tuik.gov.tr/Bulten/Index?p=Adrese-Dayali-Nufus-Kayit-Sistemi-Sonuclari-2025-53899",
       "population": 379934,
       "area": 13063,
+      "sunrise_minutes": 407,
       "sources": {
-        "area": "https://www.harita.gov.tr/il-ve-ilce-yuzolcumleri"
+        "area": "https://www.harita.gov.tr/il-ve-ilce-yuzolcumleri",
+        "sunrise_minutes": "https://tr.wikipedia.org/w/index.php?oldid=38784655"
       }
     },
     {
       "external_key": "il:KAYSERİ",
+      "deck": "provinces-2",
       "title": "Kayseri",
       "title_lang": "tr",
       "popularity": 64,
       "tags": [
-        "Türkiye",
-        "İller"
+        "Bölge: İç Anadolu"
       ],
       "source_url": "https://data.tuik.gov.tr/Bulten/Index?p=Adrese-Dayali-Nufus-Kayit-Sistemi-Sonuclari-2025-53899",
       "population": 1458991,
       "area": 16936,
+      "sunrise_minutes": 400,
       "sources": {
-        "area": "https://www.harita.gov.tr/il-ve-ilce-yuzolcumleri"
+        "area": "https://www.harita.gov.tr/il-ve-ilce-yuzolcumleri",
+        "sunrise_minutes": "https://tr.wikipedia.org/w/index.php?oldid=38784655"
       }
     },
     {
       "external_key": "il:KIRIKKALE",
+      "deck": "provinces-3",
       "title": "Kırıkkale",
       "title_lang": "tr",
       "popularity": 55,
       "tags": [
-        "Türkiye",
-        "İller"
+        "Bölge: İç Anadolu"
       ],
       "source_url": "https://data.tuik.gov.tr/Bulten/Index?p=Adrese-Dayali-Nufus-Kayit-Sistemi-Sonuclari-2025-53899",
       "population": 282830,
       "area": 4792,
+      "sunrise_minutes": 408,
       "sources": {
-        "area": "https://www.harita.gov.tr/il-ve-ilce-yuzolcumleri"
+        "area": "https://www.harita.gov.tr/il-ve-ilce-yuzolcumleri",
+        "sunrise_minutes": "https://tr.wikipedia.org/w/index.php?oldid=38784655"
       }
     },
     {
       "external_key": "il:KIRKLARELİ",
+      "deck": "provinces-3",
       "title": "Kırklareli",
       "title_lang": "tr",
       "popularity": 57,
       "tags": [
-        "Türkiye",
-        "İller"
+        "Bölge: Marmara"
       ],
       "source_url": "https://data.tuik.gov.tr/Bulten/Index?p=Adrese-Dayali-Nufus-Kayit-Sistemi-Sonuclari-2025-53899",
       "population": 379595,
       "area": 6417,
+      "sunrise_minutes": 433,
       "sources": {
-        "area": "https://www.harita.gov.tr/il-ve-ilce-yuzolcumleri"
+        "area": "https://www.harita.gov.tr/il-ve-ilce-yuzolcumleri",
+        "sunrise_minutes": "https://tr.wikipedia.org/w/index.php?oldid=38784655"
       }
     },
     {
       "external_key": "il:KIRŞEHİR",
+      "deck": "provinces-5",
       "title": "Kırşehir",
       "title_lang": "tr",
       "popularity": 55,
       "tags": [
-        "Türkiye",
-        "İller"
+        "Bölge: İç Anadolu"
       ],
       "source_url": "https://data.tuik.gov.tr/Bulten/Index?p=Adrese-Dayali-Nufus-Kayit-Sistemi-Sonuclari-2025-53899",
       "population": 242777,
       "area": 6582,
+      "sunrise_minutes": 406,
       "sources": {
-        "area": "https://www.harita.gov.tr/il-ve-ilce-yuzolcumleri"
+        "area": "https://www.harita.gov.tr/il-ve-ilce-yuzolcumleri",
+        "sunrise_minutes": "https://tr.wikipedia.org/w/index.php?oldid=38784655"
       }
     },
     {
       "external_key": "il:KİLİS",
+      "deck": "provinces-2",
       "title": "Kilis",
       "title_lang": "tr",
       "popularity": 52,
       "tags": [
-        "Türkiye",
-        "İller"
+        "Bölge: Güneydoğu Anadolu"
       ],
       "source_url": "https://data.tuik.gov.tr/Bulten/Index?p=Adrese-Dayali-Nufus-Kayit-Sistemi-Sonuclari-2025-53899",
       "population": 157363,
       "area": 1413,
+      "sunrise_minutes": 394,
       "sources": {
-        "area": "https://www.harita.gov.tr/il-ve-ilce-yuzolcumleri"
+        "area": "https://www.harita.gov.tr/il-ve-ilce-yuzolcumleri",
+        "sunrise_minutes": "https://tr.wikipedia.org/w/index.php?oldid=38784655"
       }
     },
     {
       "external_key": "il:KOCAELİ",
+      "deck": "provinces-6",
       "title": "Kocaeli",
       "title_lang": "tr",
       "popularity": 66,
       "tags": [
-        "Türkiye",
-        "İller"
+        "Bölge: Marmara"
       ],
       "source_url": "https://data.tuik.gov.tr/Bulten/Index?p=Adrese-Dayali-Nufus-Kayit-Sistemi-Sonuclari-2025-53899",
       "population": 2161171,
       "area": 3423,
+      "sunrise_minutes": 422,
       "sources": {
-        "area": "https://www.harita.gov.tr/il-ve-ilce-yuzolcumleri"
+        "area": "https://www.harita.gov.tr/il-ve-ilce-yuzolcumleri",
+        "sunrise_minutes": "https://tr.wikipedia.org/w/index.php?oldid=38784655"
       }
     },
     {
       "external_key": "il:KONYA",
+      "deck": "provinces-3",
       "title": "Konya",
       "title_lang": "tr",
       "popularity": 66,
       "tags": [
-        "Türkiye",
-        "İller"
+        "Bölge: İç Anadolu"
       ],
       "source_url": "https://data.tuik.gov.tr/Bulten/Index?p=Adrese-Dayali-Nufus-Kayit-Sistemi-Sonuclari-2025-53899",
       "population": 2343409,
       "area": 40824,
+      "sunrise_minutes": 412,
       "sources": {
-        "area": "https://www.harita.gov.tr/il-ve-ilce-yuzolcumleri"
+        "area": "https://www.harita.gov.tr/il-ve-ilce-yuzolcumleri",
+        "sunrise_minutes": "https://tr.wikipedia.org/w/index.php?oldid=38784655"
       }
     },
     {
       "external_key": "il:KÜTAHYA",
+      "deck": "provinces-7",
       "title": "Kütahya",
       "title_lang": "tr",
       "popularity": 59,
       "tags": [
-        "Türkiye",
-        "İller"
+        "Bölge: Ege"
       ],
       "source_url": "https://data.tuik.gov.tr/Bulten/Index?p=Adrese-Dayali-Nufus-Kayit-Sistemi-Sonuclari-2025-53899",
       "population": 570478,
       "area": 11638,
+      "sunrise_minutes": 422,
       "sources": {
-        "area": "https://www.harita.gov.tr/il-ve-ilce-yuzolcumleri"
+        "area": "https://www.harita.gov.tr/il-ve-ilce-yuzolcumleri",
+        "sunrise_minutes": "https://tr.wikipedia.org/w/index.php?oldid=38784655"
       }
     },
     {
       "external_key": "il:MALATYA",
+      "deck": "provinces-1",
       "title": "Malatya",
       "title_lang": "tr",
       "popularity": 61,
       "tags": [
-        "Türkiye",
-        "İller"
+        "Bölge: Doğu Anadolu"
       ],
       "source_url": "https://data.tuik.gov.tr/Bulten/Index?p=Adrese-Dayali-Nufus-Kayit-Sistemi-Sonuclari-2025-53899",
       "population": 755854,
       "area": 12282,
+      "sunrise_minutes": 389,
       "sources": {
-        "area": "https://www.harita.gov.tr/il-ve-ilce-yuzolcumleri"
+        "area": "https://www.harita.gov.tr/il-ve-ilce-yuzolcumleri",
+        "sunrise_minutes": "https://tr.wikipedia.org/w/index.php?oldid=38784655"
       }
     },
     {
       "external_key": "il:MANİSA",
+      "deck": "provinces-4",
       "title": "Manisa",
       "title_lang": "tr",
       "popularity": 64,
       "tags": [
-        "Türkiye",
-        "İller"
+        "Bölge: Ege"
       ],
       "source_url": "https://data.tuik.gov.tr/Bulten/Index?p=Adrese-Dayali-Nufus-Kayit-Sistemi-Sonuclari-2025-53899",
       "population": 1477756,
       "area": 13337,
+      "sunrise_minutes": 433,
       "sources": {
-        "area": "https://www.harita.gov.tr/il-ve-ilce-yuzolcumleri"
+        "area": "https://www.harita.gov.tr/il-ve-ilce-yuzolcumleri",
+        "sunrise_minutes": "https://tr.wikipedia.org/w/index.php?oldid=38784655"
       }
     },
     {
       "external_key": "il:MARDİN",
+      "deck": "provinces-4",
       "title": "Mardin",
       "title_lang": "tr",
       "popularity": 61,
       "tags": [
-        "Türkiye",
-        "İller"
+        "Bölge: Güneydoğu Anadolu"
       ],
       "source_url": "https://data.tuik.gov.tr/Bulten/Index?p=Adrese-Dayali-Nufus-Kayit-Sistemi-Sonuclari-2025-53899",
       "population": 903576,
       "area": 8788,
+      "sunrise_minutes": 379,
       "sources": {
-        "area": "https://www.harita.gov.tr/il-ve-ilce-yuzolcumleri"
+        "area": "https://www.harita.gov.tr/il-ve-ilce-yuzolcumleri",
+        "sunrise_minutes": "https://tr.wikipedia.org/w/index.php?oldid=38784655"
       }
     },
     {
       "external_key": "il:MERSİN",
+      "deck": "provinces-5",
       "title": "Mersin",
       "title_lang": "tr",
       "popularity": 65,
       "tags": [
-        "Türkiye",
-        "İller"
+        "Bölge: Akdeniz"
       ],
       "source_url": "https://data.tuik.gov.tr/Bulten/Index?p=Adrese-Dayali-Nufus-Kayit-Sistemi-Sonuclari-2025-53899",
       "population": 1956428,
       "area": 16011,
+      "sunrise_minutes": 404,
       "sources": {
-        "area": "https://www.harita.gov.tr/il-ve-ilce-yuzolcumleri"
+        "area": "https://www.harita.gov.tr/il-ve-ilce-yuzolcumleri",
+        "sunrise_minutes": "https://tr.wikipedia.org/w/index.php?oldid=38784655"
       }
     },
     {
       "external_key": "il:MUĞLA",
+      "deck": "provinces-7",
       "title": "Muğla",
       "title_lang": "tr",
       "popularity": 62,
       "tags": [
-        "Türkiye",
-        "İller"
+        "Bölge: Ege"
       ],
       "source_url": "https://data.tuik.gov.tr/Bulten/Index?p=Adrese-Dayali-Nufus-Kayit-Sistemi-Sonuclari-2025-53899",
       "population": 1099547,
       "area": 12652,
+      "sunrise_minutes": 429,
       "sources": {
-        "area": "https://www.harita.gov.tr/il-ve-ilce-yuzolcumleri"
+        "area": "https://www.harita.gov.tr/il-ve-ilce-yuzolcumleri",
+        "sunrise_minutes": "https://tr.wikipedia.org/w/index.php?oldid=38784655"
       }
     },
     {
       "external_key": "il:MUŞ",
+      "deck": "provinces-5",
       "title": "Muş",
       "title_lang": "tr",
       "popularity": 57,
       "tags": [
-        "Türkiye",
-        "İller"
+        "Bölge: Doğu Anadolu"
       ],
       "source_url": "https://data.tuik.gov.tr/Bulten/Index?p=Adrese-Dayali-Nufus-Kayit-Sistemi-Sonuclari-2025-53899",
       "population": 389127,
       "area": 8679,
+      "sunrise_minutes": 376,
       "sources": {
-        "area": "https://www.harita.gov.tr/il-ve-ilce-yuzolcumleri"
+        "area": "https://www.harita.gov.tr/il-ve-ilce-yuzolcumleri",
+        "sunrise_minutes": "https://tr.wikipedia.org/w/index.php?oldid=38784655"
       }
     },
     {
       "external_key": "il:NEVŞEHİR",
+      "deck": "provinces-7",
       "title": "Nevşehir",
       "title_lang": "tr",
       "popularity": 56,
       "tags": [
-        "Türkiye",
-        "İller"
+        "Bölge: İç Anadolu"
       ],
       "source_url": "https://data.tuik.gov.tr/Bulten/Index?p=Adrese-Dayali-Nufus-Kayit-Sistemi-Sonuclari-2025-53899",
       "population": 320150,
       "area": 5564,
+      "sunrise_minutes": 403,
       "sources": {
-        "area": "https://www.harita.gov.tr/il-ve-ilce-yuzolcumleri"
+        "area": "https://www.harita.gov.tr/il-ve-ilce-yuzolcumleri",
+        "sunrise_minutes": "https://tr.wikipedia.org/w/index.php?oldid=38784655"
       }
     },
     {
       "external_key": "il:NİĞDE",
+      "deck": "provinces-6",
       "title": "Niğde",
       "title_lang": "tr",
       "popularity": 57,
       "tags": [
-        "Türkiye",
-        "İller"
+        "Bölge: İç Anadolu"
       ],
       "source_url": "https://data.tuik.gov.tr/Bulten/Index?p=Adrese-Dayali-Nufus-Kayit-Sistemi-Sonuclari-2025-53899",
       "population": 374492,
       "area": 7252,
+      "sunrise_minutes": 404,
       "sources": {
-        "area": "https://www.harita.gov.tr/il-ve-ilce-yuzolcumleri"
+        "area": "https://www.harita.gov.tr/il-ve-ilce-yuzolcumleri",
+        "sunrise_minutes": "https://tr.wikipedia.org/w/index.php?oldid=38784655"
       }
     },
     {
       "external_key": "il:ORDU",
+      "deck": "provinces-6",
       "title": "Ordu",
       "title_lang": "tr",
       "popularity": 61,
       "tags": [
-        "Türkiye",
-        "İller"
+        "Bölge: Karadeniz"
       ],
       "source_url": "https://data.tuik.gov.tr/Bulten/Index?p=Adrese-Dayali-Nufus-Kayit-Sistemi-Sonuclari-2025-53899",
       "population": 768087,
       "area": 5910,
+      "sunrise_minutes": 391,
       "sources": {
-        "area": "https://www.harita.gov.tr/il-ve-ilce-yuzolcumleri"
+        "area": "https://www.harita.gov.tr/il-ve-ilce-yuzolcumleri",
+        "sunrise_minutes": "https://tr.wikipedia.org/w/index.php?oldid=38784655"
       }
     },
     {
       "external_key": "il:OSMANİYE",
+      "deck": "provinces-7",
       "title": "Osmaniye",
       "title_lang": "tr",
       "popularity": 59,
       "tags": [
-        "Türkiye",
-        "İller"
+        "Bölge: Akdeniz"
       ],
       "source_url": "https://data.tuik.gov.tr/Bulten/Index?p=Adrese-Dayali-Nufus-Kayit-Sistemi-Sonuclari-2025-53899",
       "population": 564123,
       "area": 3316,
+      "sunrise_minutes": 397,
       "sources": {
-        "area": "https://www.harita.gov.tr/il-ve-ilce-yuzolcumleri"
+        "area": "https://www.harita.gov.tr/il-ve-ilce-yuzolcumleri",
+        "sunrise_minutes": "https://tr.wikipedia.org/w/index.php?oldid=38784655"
       }
     },
     {
       "external_key": "il:RİZE",
+      "deck": "provinces-5",
       "title": "Rize",
       "title_lang": "tr",
       "popularity": 56,
       "tags": [
-        "Türkiye",
-        "İller"
+        "Bölge: Karadeniz"
       ],
       "source_url": "https://data.tuik.gov.tr/Bulten/Index?p=Adrese-Dayali-Nufus-Kayit-Sistemi-Sonuclari-2025-53899",
       "population": 346947,
       "area": 3835,
+      "sunrise_minutes": 380,
       "sources": {
-        "area": "https://www.harita.gov.tr/il-ve-ilce-yuzolcumleri"
+        "area": "https://www.harita.gov.tr/il-ve-ilce-yuzolcumleri",
+        "sunrise_minutes": "https://tr.wikipedia.org/w/index.php?oldid=38784655"
       }
     },
     {
       "external_key": "il:SAKARYA",
+      "deck": "provinces-1",
       "title": "Sakarya",
       "title_lang": "tr",
       "popularity": 63,
       "tags": [
-        "Türkiye",
-        "İller"
+        "Bölge: Marmara"
       ],
       "source_url": "https://data.tuik.gov.tr/Bulten/Index?p=Adrese-Dayali-Nufus-Kayit-Sistemi-Sonuclari-2025-53899",
       "population": 1123693,
       "area": 4784,
+      "sunrise_minutes": 420,
       "sources": {
-        "area": "https://www.harita.gov.tr/il-ve-ilce-yuzolcumleri"
+        "area": "https://www.harita.gov.tr/il-ve-ilce-yuzolcumleri",
+        "sunrise_minutes": "https://tr.wikipedia.org/w/index.php?oldid=38784655"
       }
     },
     {
       "external_key": "il:SAMSUN",
+      "deck": "provinces-3",
       "title": "Samsun",
       "title_lang": "tr",
       "popularity": 64,
       "tags": [
-        "Türkiye",
-        "İller"
+        "Bölge: Karadeniz"
       ],
       "source_url": "https://data.tuik.gov.tr/Bulten/Index?p=Adrese-Dayali-Nufus-Kayit-Sistemi-Sonuclari-2025-53899",
       "population": 1392403,
       "area": 9688,
+      "sunrise_minutes": 397,
       "sources": {
-        "area": "https://www.harita.gov.tr/il-ve-ilce-yuzolcumleri"
+        "area": "https://www.harita.gov.tr/il-ve-ilce-yuzolcumleri",
+        "sunrise_minutes": "https://tr.wikipedia.org/w/index.php?oldid=38784655"
       }
     },
     {
       "external_key": "il:SİİRT",
+      "deck": "provinces-4",
       "title": "Siirt",
       "title_lang": "tr",
       "popularity": 56,
       "tags": [
-        "Türkiye",
-        "İller"
+        "Bölge: Güneydoğu Anadolu"
       ],
       "source_url": "https://data.tuik.gov.tr/Bulten/Index?p=Adrese-Dayali-Nufus-Kayit-Sistemi-Sonuclari-2025-53899",
       "population": 332369,
       "area": 5658,
+      "sunrise_minutes": 375,
       "sources": {
-        "area": "https://www.harita.gov.tr/il-ve-ilce-yuzolcumleri"
+        "area": "https://www.harita.gov.tr/il-ve-ilce-yuzolcumleri",
+        "sunrise_minutes": "https://tr.wikipedia.org/w/index.php?oldid=38784655"
       }
     },
     {
       "external_key": "il:SİNOP",
+      "deck": "provinces-2",
       "title": "Sinop",
       "title_lang": "tr",
       "popularity": 54,
       "tags": [
-        "Türkiye",
-        "İller"
+        "Bölge: Karadeniz"
       ],
       "source_url": "https://data.tuik.gov.tr/Bulten/Index?p=Adrese-Dayali-Nufus-Kayit-Sistemi-Sonuclari-2025-53899",
       "population": 225848,
       "area": 5720,
+      "sunrise_minutes": 401,
       "sources": {
-        "area": "https://www.harita.gov.tr/il-ve-ilce-yuzolcumleri"
+        "area": "https://www.harita.gov.tr/il-ve-ilce-yuzolcumleri",
+        "sunrise_minutes": "https://tr.wikipedia.org/w/index.php?oldid=38784655"
       }
     },
     {
       "external_key": "il:SİVAS",
+      "deck": "provinces-6",
       "title": "Sivas",
       "title_lang": "tr",
       "popularity": 60,
       "tags": [
-        "Türkiye",
-        "İller"
+        "Bölge: İç Anadolu"
       ],
       "source_url": "https://data.tuik.gov.tr/Bulten/Index?p=Adrese-Dayali-Nufus-Kayit-Sistemi-Sonuclari-2025-53899",
       "population": 631401,
       "area": 28138,
+      "sunrise_minutes": 394,
       "sources": {
-        "area": "https://www.harita.gov.tr/il-ve-ilce-yuzolcumleri"
+        "area": "https://www.harita.gov.tr/il-ve-ilce-yuzolcumleri",
+        "sunrise_minutes": "https://tr.wikipedia.org/w/index.php?oldid=38784655"
       }
     },
     {
       "external_key": "il:ŞANLIURFA",
+      "deck": "provinces-6",
       "title": "Şanlıurfa",
       "title_lang": "tr",
       "popularity": 66,
       "tags": [
-        "Türkiye",
-        "İller"
+        "Bölge: Güneydoğu Anadolu"
       ],
       "source_url": "https://data.tuik.gov.tr/Bulten/Index?p=Adrese-Dayali-Nufus-Kayit-Sistemi-Sonuclari-2025-53899",
       "population": 2265800,
       "area": 19225,
+      "sunrise_minutes": 387,
       "sources": {
-        "area": "https://www.harita.gov.tr/il-ve-ilce-yuzolcumleri"
+        "area": "https://www.harita.gov.tr/il-ve-ilce-yuzolcumleri",
+        "sunrise_minutes": "https://tr.wikipedia.org/w/index.php?oldid=38784655"
       }
     },
     {
       "external_key": "il:ŞIRNAK",
+      "deck": "provinces-6",
       "title": "Şırnak",
       "title_lang": "tr",
       "popularity": 59,
       "tags": [
-        "Türkiye",
-        "İller"
+        "Bölge: Güneydoğu Anadolu"
       ],
       "source_url": "https://data.tuik.gov.tr/Bulten/Index?p=Adrese-Dayali-Nufus-Kayit-Sistemi-Sonuclari-2025-53899",
       "population": 573666,
       "area": 7083,
+      "sunrise_minutes": 373,
       "sources": {
-        "area": "https://www.harita.gov.tr/il-ve-ilce-yuzolcumleri"
+        "area": "https://www.harita.gov.tr/il-ve-ilce-yuzolcumleri",
+        "sunrise_minutes": "https://tr.wikipedia.org/w/index.php?oldid=38784655"
       }
     },
     {
       "external_key": "il:TEKİRDAĞ",
+      "deck": "provinces-7",
       "title": "Tekirdağ",
       "title_lang": "tr",
       "popularity": 63,
       "tags": [
-        "Türkiye",
-        "İller"
+        "Bölge: Marmara"
       ],
       "source_url": "https://data.tuik.gov.tr/Bulten/Index?p=Adrese-Dayali-Nufus-Kayit-Sistemi-Sonuclari-2025-53899",
       "population": 1208441,
       "area": 6228,
+      "sunrise_minutes": 432,
       "sources": {
-        "area": "https://www.harita.gov.tr/il-ve-ilce-yuzolcumleri"
+        "area": "https://www.harita.gov.tr/il-ve-ilce-yuzolcumleri",
+        "sunrise_minutes": "https://tr.wikipedia.org/w/index.php?oldid=38784655"
       }
     },
     {
       "external_key": "il:TOKAT",
+      "deck": "provinces-4",
       "title": "Tokat",
       "title_lang": "tr",
       "popularity": 59,
       "tags": [
-        "Türkiye",
-        "İller"
+        "Bölge: Karadeniz"
       ],
       "source_url": "https://data.tuik.gov.tr/Bulten/Index?p=Adrese-Dayali-Nufus-Kayit-Sistemi-Sonuclari-2025-53899",
       "population": 614141,
       "area": 10029,
+      "sunrise_minutes": 396,
       "sources": {
-        "area": "https://www.harita.gov.tr/il-ve-ilce-yuzolcumleri"
+        "area": "https://www.harita.gov.tr/il-ve-ilce-yuzolcumleri",
+        "sunrise_minutes": "https://tr.wikipedia.org/w/index.php?oldid=38784655"
       }
     },
     {
       "external_key": "il:TRABZON",
+      "deck": "provinces-1",
       "title": "Trabzon",
       "title_lang": "tr",
       "popularity": 61,
       "tags": [
-        "Türkiye",
-        "İller"
+        "Bölge: Karadeniz"
       ],
       "source_url": "https://data.tuik.gov.tr/Bulten/Index?p=Adrese-Dayali-Nufus-Kayit-Sistemi-Sonuclari-2025-53899",
       "population": 823323,
       "area": 4627,
+      "sunrise_minutes": 383,
       "sources": {
-        "area": "https://www.harita.gov.tr/il-ve-ilce-yuzolcumleri"
+        "area": "https://www.harita.gov.tr/il-ve-ilce-yuzolcumleri",
+        "sunrise_minutes": "https://tr.wikipedia.org/w/index.php?oldid=38784655"
       }
     },
     {
       "external_key": "il:TUNCELİ",
+      "deck": "provinces-4",
       "title": "Tunceli",
       "title_lang": "tr",
       "popularity": 49,
       "tags": [
-        "Türkiye",
-        "İller"
+        "Bölge: Doğu Anadolu"
       ],
       "source_url": "https://data.tuik.gov.tr/Bulten/Index?p=Adrese-Dayali-Nufus-Kayit-Sistemi-Sonuclari-2025-53899",
       "population": 85083,
       "area": 7590,
+      "sunrise_minutes": 384,
       "sources": {
-        "area": "https://www.harita.gov.tr/il-ve-ilce-yuzolcumleri"
+        "area": "https://www.harita.gov.tr/il-ve-ilce-yuzolcumleri",
+        "sunrise_minutes": "https://tr.wikipedia.org/w/index.php?oldid=38784655"
       }
     },
     {
       "external_key": "il:UŞAK",
+      "deck": "provinces-6",
       "title": "Uşak",
       "title_lang": "tr",
       "popularity": 57,
       "tags": [
-        "Türkiye",
-        "İller"
+        "Bölge: Ege"
       ],
       "source_url": "https://data.tuik.gov.tr/Bulten/Index?p=Adrese-Dayali-Nufus-Kayit-Sistemi-Sonuclari-2025-53899",
       "population": 374405,
       "area": 5556,
+      "sunrise_minutes": 425,
       "sources": {
-        "area": "https://www.harita.gov.tr/il-ve-ilce-yuzolcumleri"
+        "area": "https://www.harita.gov.tr/il-ve-ilce-yuzolcumleri",
+        "sunrise_minutes": "https://tr.wikipedia.org/w/index.php?oldid=38784655"
       }
     },
     {
       "external_key": "il:VAN",
+      "deck": "provinces-5",
       "title": "Van",
       "title_lang": "tr",
       "popularity": 63,
       "tags": [
-        "Türkiye",
-        "İller"
+        "Bölge: Doğu Anadolu"
       ],
       "source_url": "https://data.tuik.gov.tr/Bulten/Index?p=Adrese-Dayali-Nufus-Kayit-Sistemi-Sonuclari-2025-53899",
       "population": 1112013,
       "area": 20920,
+      "sunrise_minutes": 369,
       "sources": {
-        "area": "https://www.harita.gov.tr/il-ve-ilce-yuzolcumleri"
+        "area": "https://www.harita.gov.tr/il-ve-ilce-yuzolcumleri",
+        "sunrise_minutes": "https://tr.wikipedia.org/w/index.php?oldid=38784655"
       }
     },
     {
       "external_key": "il:YALOVA",
+      "deck": "provinces-3",
       "title": "Yalova",
       "title_lang": "tr",
       "popularity": 56,
       "tags": [
-        "Türkiye",
-        "İller"
+        "Bölge: Marmara"
       ],
       "source_url": "https://data.tuik.gov.tr/Bulten/Index?p=Adrese-Dayali-Nufus-Kayit-Sistemi-Sonuclari-2025-53899",
       "population": 311635,
       "area": 799,
+      "sunrise_minutes": 425,
       "sources": {
-        "area": "https://www.harita.gov.tr/il-ve-ilce-yuzolcumleri"
+        "area": "https://www.harita.gov.tr/il-ve-ilce-yuzolcumleri",
+        "sunrise_minutes": "https://tr.wikipedia.org/w/index.php?oldid=38784655"
       }
     },
     {
       "external_key": "il:YOZGAT",
+      "deck": "provinces-3",
       "title": "Yozgat",
       "title_lang": "tr",
       "popularity": 57,
       "tags": [
-        "Türkiye",
-        "İller"
+        "Bölge: İç Anadolu"
       ],
       "source_url": "https://data.tuik.gov.tr/Bulten/Index?p=Adrese-Dayali-Nufus-Kayit-Sistemi-Sonuclari-2025-53899",
       "population": 413208,
       "area": 13650,
+      "sunrise_minutes": 403,
       "sources": {
-        "area": "https://www.harita.gov.tr/il-ve-ilce-yuzolcumleri"
+        "area": "https://www.harita.gov.tr/il-ve-ilce-yuzolcumleri",
+        "sunrise_minutes": "https://tr.wikipedia.org/w/index.php?oldid=38784655"
       }
     },
     {
       "external_key": "il:ZONGULDAK",
+      "deck": "provinces-7",
       "title": "Zonguldak",
       "title_lang": "tr",
       "popularity": 59,
       "tags": [
-        "Türkiye",
-        "İller"
+        "Bölge: Karadeniz"
       ],
       "source_url": "https://data.tuik.gov.tr/Bulten/Index?p=Adrese-Dayali-Nufus-Kayit-Sistemi-Sonuclari-2025-53899",
       "population": 585203,
       "area": 3338,
+      "sunrise_minutes": 415,
       "sources": {
-        "area": "https://www.harita.gov.tr/il-ve-ilce-yuzolcumleri"
+        "area": "https://www.harita.gov.tr/il-ve-ilce-yuzolcumleri",
+        "sunrise_minutes": "https://tr.wikipedia.org/w/index.php?oldid=38784655"
       }
     }
   ]
