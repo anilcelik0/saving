@@ -25,6 +25,8 @@ CARDS §7 biçimi. Ek kurallar:
   `attributes` = o destenin bütün parametreleri (ortak + konu eki; 12 kartın hepsinde değeri olanlar), `price: null`.
 - Deste tam **12** kart (seride yalnızca son deste eksik olabilir). Konu başına hedef **2 deste**; iyi bilinen yeterli
   kart yoksa 1. HIERARCHY "1 deste" / "1–2 deste" / seri dediyse ona uyulur.
+- **Çakışma yok:** aynı olay / kişi / şey iki sette kart olmaz (aynı parametreyle). Yazmadan önce
+  `grep -il "<anahtar kelime>" backend/lineup_cards/datasets/*.json` ile diğer setlere bakılır; varsa yeni sete alınmaz.
 - Kart: `external_key` (kaynak kimliği, ör. `enwiki:Battle of Mohács`, setler arası benzersiz), `subject_key` (aynı kişi
   / şey başka sette de kart olacaksa ortak, ör. `ayasofya`, `fatih-sultan-mehmet`), `deck`, `title` (Türkçe, kısa),
   `subtitle` (ayırt edici, cevabı ele vermeyen), `title_lang: "tr"`, `popularity` (0-100, ortalama Türk oyuncunun
@@ -119,7 +121,7 @@ Durum: bekliyor · toplanıyor · yüklendi (deste / kart). Sıra = HIERARCHY s�
 | 1.3 | tr_republic | Kurtuluş Savaşı ve Cumhuriyet | yüklendi (6 / 72) |
 | 1.4 | ancient | İlk Çağ | yüklendi (4 / 48) |
 | 1.5 | medieval | Orta Çağ | yüklendi (5 / 60) |
-| 1.6 | early_modern | Yeni Çağ | toplanıyor |
+| 1.6 | early_modern | Yeni Çağ | yüklendi (6 / 72) |
 | 1.7 | late_modern | Yakın Çağ | yüklendi (6 / 72) |
 | 1.8 | world_wars | Dünya savaşları | yüklendi (4 / 48) |
 | 1.9 | tr_figures | Türk tarihinden kişiler | toplanıyor |

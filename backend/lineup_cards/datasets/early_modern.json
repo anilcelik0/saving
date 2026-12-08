@@ -1,0 +1,1149 @@
+{
+  "card_type": "early_modern",
+  "definition": {
+    "key": "early_modern",
+    "name": "Yeni Çağ",
+    "emoji": "⚓",
+    "description": "Yeni Çağ (1453–1789) savaşları, antlaşmaları ve önemli olayları; Osmanlı'nın taraf olduğu savaş ve antlaşmalar Osmanlı setindedir.",
+    "attributes": [
+      {
+        "key": "event_date",
+        "name": "Tarih",
+        "value_type": "date",
+        "unit": "",
+        "decimal_places": 0,
+        "lower_label": "daha eski",
+        "higher_label": "daha yeni",
+        "required": true
+      }
+    ],
+    "fields": []
+  },
+  "meta": {
+    "built_at": "2026-12-08",
+    "sources": {
+      "event_date (Savaşlar)": "https://en.wikipedia.org/wiki/List_of_battles_1301%E2%80%931600 (1453–1600), https://en.wikipedia.org/wiki/List_of_battles_1601%E2%80%931800 (1601–1789)",
+      "event_date (Antlaşmalar)": "https://en.wikipedia.org/wiki/List_of_treaties (yıl)",
+      "event_date (Önemli olaylar)": "Wikipedia 15th/16th/17th/18th century sayfalarının olay listeleri (yıl); Vasco da Gama makalesi (gün)"
+    }
+  },
+  "decks": [
+    {
+      "key": "early_modern-wars-1",
+      "name": "Savaşlar",
+      "category": [
+        "Tarih",
+        "Dünya tarihi",
+        "Yeni Çağ",
+        "Savaşlar"
+      ],
+      "attributes": [
+        "event_date"
+      ],
+      "price": null
+    },
+    {
+      "key": "early_modern-wars-2",
+      "name": "Savaşlar 2",
+      "category": [
+        "Tarih",
+        "Dünya tarihi",
+        "Yeni Çağ",
+        "Savaşlar"
+      ],
+      "attributes": [
+        "event_date"
+      ],
+      "price": null
+    },
+    {
+      "key": "early_modern-treaties-1",
+      "name": "Antlaşmalar",
+      "category": [
+        "Tarih",
+        "Dünya tarihi",
+        "Yeni Çağ",
+        "Antlaşmalar"
+      ],
+      "attributes": [
+        "event_date"
+      ],
+      "price": null
+    },
+    {
+      "key": "early_modern-treaties-2",
+      "name": "Antlaşmalar 2",
+      "category": [
+        "Tarih",
+        "Dünya tarihi",
+        "Yeni Çağ",
+        "Antlaşmalar"
+      ],
+      "attributes": [
+        "event_date"
+      ],
+      "price": null
+    },
+    {
+      "key": "early_modern-events-1",
+      "name": "Önemli olaylar",
+      "category": [
+        "Tarih",
+        "Dünya tarihi",
+        "Yeni Çağ",
+        "Önemli olaylar"
+      ],
+      "attributes": [
+        "event_date"
+      ],
+      "price": null
+    },
+    {
+      "key": "early_modern-events-2",
+      "name": "Önemli olaylar 2",
+      "category": [
+        "Tarih",
+        "Dünya tarihi",
+        "Yeni Çağ",
+        "Önemli olaylar"
+      ],
+      "attributes": [
+        "event_date"
+      ],
+      "price": null
+    }
+  ],
+  "cards": [
+    {
+      "external_key": "enwiki:Battle of Flodden Field",
+      "subject_key": "flodden-muharebesi",
+      "deck": "early_modern-wars-1",
+      "title": "Flodden Muharebesi",
+      "subtitle": "İngiltere–İskoçya · IV. James ölür",
+      "title_lang": "tr",
+      "popularity": 35,
+      "tags": [
+        "Bölge: Avrupa"
+      ],
+      "source_url": "https://en.wikipedia.org/wiki/List_of_battles_1301%E2%80%931600",
+      "event_date": "1513-09-09"
+    },
+    {
+      "external_key": "enwiki:Battle of Bosworth Field",
+      "subject_key": "bosworth-muharebesi",
+      "deck": "early_modern-wars-1",
+      "title": "Bosworth Muharebesi",
+      "subtitle": "Güller Savaşları · III. Richard'ın yenilgisi",
+      "title_lang": "tr",
+      "popularity": 45,
+      "tags": [
+        "Bölge: Avrupa"
+      ],
+      "source_url": "https://en.wikipedia.org/wiki/List_of_battles_1301%E2%80%931600",
+      "event_date": "1485-08-22"
+    },
+    {
+      "external_key": "enwiki:Battle of Granada",
+      "subject_key": "girnatanin-dusmesi",
+      "deck": "early_modern-wars-1",
+      "title": "Gırnata'nın düşüşü",
+      "subtitle": "Reconquista'nın sonu · Endülüs",
+      "title_lang": "tr",
+      "popularity": 60,
+      "tags": [
+        "Bölge: Avrupa"
+      ],
+      "source_url": "https://en.wikipedia.org/wiki/List_of_battles_1301%E2%80%931600",
+      "event_date": "1492-01-02"
+    },
+    {
+      "external_key": "enwiki:Battle of Marignano",
+      "subject_key": "marignano-muharebesi",
+      "deck": "early_modern-wars-1",
+      "title": "Marignano Muharebesi",
+      "subtitle": "İtalyan Savaşları · Fransa–Milano",
+      "title_lang": "tr",
+      "popularity": 35,
+      "tags": [
+        "Bölge: Avrupa"
+      ],
+      "source_url": "https://en.wikipedia.org/wiki/List_of_battles_1301%E2%80%931600",
+      "event_date": "1515-09"
+    },
+    {
+      "external_key": "enwiki:Fall of Tenochtitlan",
+      "subject_key": "tenochtitlanin-dusmesi",
+      "deck": "early_modern-wars-1",
+      "title": "Tenochtitlan'ın düşüşü",
+      "subtitle": "Aztek İmparatorluğu'nun sonu · Cortés",
+      "title_lang": "tr",
+      "popularity": 60,
+      "tags": [
+        "Bölge: Amerika"
+      ],
+      "source_url": "https://en.wikipedia.org/wiki/List_of_battles_1301%E2%80%931600",
+      "event_date": "1521-08-13"
+    },
+    {
+      "external_key": "enwiki:Battle of Pavia",
+      "subject_key": "pavia-muharebesi",
+      "deck": "early_modern-wars-1",
+      "title": "Pavia Muharebesi",
+      "subtitle": "I. François esir düşer · İtalya",
+      "title_lang": "tr",
+      "popularity": 50,
+      "tags": [
+        "Bölge: Avrupa"
+      ],
+      "source_url": "https://en.wikipedia.org/wiki/List_of_battles_1301%E2%80%931600",
+      "event_date": "1525-02-24"
+    },
+    {
+      "external_key": "enwiki:First battle of Panipat",
+      "subject_key": "birinci-panipat-muharebesi",
+      "deck": "early_modern-wars-1",
+      "title": "I. Panipat Muharebesi",
+      "subtitle": "Babür, İbrahim Lodi'yi yener · Hindistan",
+      "title_lang": "tr",
+      "popularity": 50,
+      "tags": [
+        "Bölge: Asya"
+      ],
+      "source_url": "https://en.wikipedia.org/wiki/List_of_battles_1301%E2%80%931600",
+      "event_date": "1526-04-21"
+    },
+    {
+      "external_key": "enwiki:Battle of Cajamarca",
+      "subject_key": "cajamarca-muharebesi",
+      "deck": "early_modern-wars-1",
+      "title": "Cajamarca Muharebesi",
+      "subtitle": "Pizarro, İnka hükümdarı Atahualpa'yı esir alır",
+      "title_lang": "tr",
+      "popularity": 45,
+      "tags": [
+        "Bölge: Amerika"
+      ],
+      "source_url": "https://en.wikipedia.org/wiki/List_of_battles_1301%E2%80%931600",
+      "event_date": "1532-11-16"
+    },
+    {
+      "external_key": "enwiki:Battle of Mühlberg",
+      "subject_key": "muhlberg-muharebesi",
+      "deck": "early_modern-wars-1",
+      "title": "Mühlberg Muharebesi",
+      "subtitle": "Şmalkalden Savaşı · V. Karl'ın zaferi",
+      "title_lang": "tr",
+      "popularity": 35,
+      "tags": [
+        "Bölge: Avrupa"
+      ],
+      "source_url": "https://en.wikipedia.org/wiki/List_of_battles_1301%E2%80%931600",
+      "event_date": "1547-04-24"
+    },
+    {
+      "external_key": "enwiki:Battle of Gravelines (1588)",
+      "subject_key": "ispanyol-armadasi",
+      "deck": "early_modern-wars-1",
+      "title": "İspanyol Armadası'nın yenilgisi",
+      "subtitle": "Gravelines deniz savaşı · İngiltere–İspanya",
+      "title_lang": "tr",
+      "popularity": 70,
+      "tags": [
+        "Bölge: Avrupa"
+      ],
+      "source_url": "https://en.wikipedia.org/wiki/List_of_battles_1301%E2%80%931600",
+      "event_date": "1588"
+    },
+    {
+      "external_key": "enwiki:Battle of Hansan Island",
+      "subject_key": "hansan-adasi-muharebesi",
+      "deck": "early_modern-wars-1",
+      "title": "Hansan Adası Deniz Muharebesi",
+      "subtitle": "Kore donanması Japon donanmasını yener",
+      "title_lang": "tr",
+      "popularity": 35,
+      "tags": [
+        "Bölge: Asya"
+      ],
+      "source_url": "https://en.wikipedia.org/wiki/List_of_battles_1301%E2%80%931600",
+      "event_date": "1592-08-14"
+    },
+    {
+      "external_key": "enwiki:Battle of Sekigahara",
+      "subject_key": "sekigahara-muharebesi",
+      "deck": "early_modern-wars-1",
+      "title": "Sekigahara Muharebesi",
+      "subtitle": "Tokugawa Ieyasu'nun zaferi · Japonya",
+      "title_lang": "tr",
+      "popularity": 50,
+      "tags": [
+        "Bölge: Asya"
+      ],
+      "source_url": "https://en.wikipedia.org/wiki/List_of_battles_1301%E2%80%931600",
+      "event_date": "1600-10-21"
+    },
+    {
+      "external_key": "enwiki:Battle of Breitenfeld (1631)",
+      "subject_key": "breitenfeld-muharebesi",
+      "deck": "early_modern-wars-2",
+      "title": "Breitenfeld Muharebesi",
+      "subtitle": "Otuz Yıl Savaşları · Gustav Adolf'un zaferi",
+      "title_lang": "tr",
+      "popularity": 40,
+      "tags": [
+        "Bölge: Avrupa"
+      ],
+      "source_url": "https://en.wikipedia.org/wiki/List_of_battles_1601%E2%80%931800",
+      "event_date": "1631-09-17"
+    },
+    {
+      "external_key": "enwiki:Battle of Lützen (1632)",
+      "subject_key": "lutzen-muharebesi",
+      "deck": "early_modern-wars-2",
+      "title": "Lützen Muharebesi",
+      "subtitle": "Otuz Yıl Savaşları · Gustav Adolf ölür",
+      "title_lang": "tr",
+      "popularity": 40,
+      "tags": [
+        "Bölge: Avrupa"
+      ],
+      "source_url": "https://en.wikipedia.org/wiki/List_of_battles_1601%E2%80%931800",
+      "event_date": "1632-11-16"
+    },
+    {
+      "external_key": "enwiki:Battle of Rocroi",
+      "subject_key": "rocroi-muharebesi",
+      "deck": "early_modern-wars-2",
+      "title": "Rocroi Muharebesi",
+      "subtitle": "Fransa, İspanyol ordusunu yener",
+      "title_lang": "tr",
+      "popularity": 40,
+      "tags": [
+        "Bölge: Avrupa"
+      ],
+      "source_url": "https://en.wikipedia.org/wiki/List_of_battles_1601%E2%80%931800",
+      "event_date": "1643-05-19"
+    },
+    {
+      "external_key": "enwiki:Battle of Naseby",
+      "subject_key": "naseby-muharebesi",
+      "deck": "early_modern-wars-2",
+      "title": "Naseby Muharebesi",
+      "subtitle": "İngiliz İç Savaşı · Cromwell'in süvarileri",
+      "title_lang": "tr",
+      "popularity": 45,
+      "tags": [
+        "Bölge: Avrupa"
+      ],
+      "source_url": "https://en.wikipedia.org/wiki/List_of_battles_1601%E2%80%931800",
+      "event_date": "1645-06-14"
+    },
+    {
+      "external_key": "enwiki:Battle of the Boyne",
+      "subject_key": "boyne-muharebesi",
+      "deck": "early_modern-wars-2",
+      "title": "Boyne Muharebesi",
+      "subtitle": "Orange'lı William, II. James'i yener · İrlanda",
+      "title_lang": "tr",
+      "popularity": 40,
+      "tags": [
+        "Bölge: Avrupa"
+      ],
+      "source_url": "https://en.wikipedia.org/wiki/List_of_battles_1601%E2%80%931800",
+      "event_date": "1690-07-01"
+    },
+    {
+      "external_key": "enwiki:Battle of Narva (1700)",
+      "subject_key": "narva-muharebesi-1700",
+      "deck": "early_modern-wars-2",
+      "title": "Narva Muharebesi",
+      "subtitle": "Büyük Kuzey Savaşı · XII. Karl, Rusları yener",
+      "title_lang": "tr",
+      "popularity": 45,
+      "tags": [
+        "Bölge: Avrupa"
+      ],
+      "source_url": "https://en.wikipedia.org/wiki/List_of_battles_1601%E2%80%931800",
+      "event_date": "1700-11-30"
+    },
+    {
+      "external_key": "enwiki:Battle of Blenheim",
+      "subject_key": "blenheim-muharebesi",
+      "deck": "early_modern-wars-2",
+      "title": "Blenheim Muharebesi",
+      "subtitle": "İspanya Veraset Savaşı · Marlborough Dükü",
+      "title_lang": "tr",
+      "popularity": 40,
+      "tags": [
+        "Bölge: Avrupa"
+      ],
+      "source_url": "https://en.wikipedia.org/wiki/List_of_battles_1601%E2%80%931800",
+      "event_date": "1704-08-14"
+    },
+    {
+      "external_key": "enwiki:Battle of Poltava",
+      "subject_key": "poltava-muharebesi",
+      "deck": "early_modern-wars-2",
+      "title": "Poltava Muharebesi",
+      "subtitle": "Deli Petro, XII. Karl'ı yener",
+      "title_lang": "tr",
+      "popularity": 65,
+      "tags": [
+        "Bölge: Avrupa"
+      ],
+      "source_url": "https://en.wikipedia.org/wiki/List_of_battles_1601%E2%80%931800",
+      "event_date": "1709"
+    },
+    {
+      "external_key": "enwiki:Battle of Plassey",
+      "subject_key": "plassey-muharebesi",
+      "deck": "early_modern-wars-2",
+      "title": "Plassey Muharebesi",
+      "subtitle": "Robert Clive · Bengal'de İngiliz hâkimiyeti",
+      "title_lang": "tr",
+      "popularity": 45,
+      "tags": [
+        "Bölge: Asya"
+      ],
+      "source_url": "https://en.wikipedia.org/wiki/List_of_battles_1601%E2%80%931800",
+      "event_date": "1757-06-23"
+    },
+    {
+      "external_key": "enwiki:Battle of the Plains of Abraham",
+      "subject_key": "abraham-ovasi-muharebesi",
+      "deck": "early_modern-wars-2",
+      "title": "Abraham Ovası Muharebesi",
+      "subtitle": "Quebec önünde İngiltere–Fransa · Kanada",
+      "title_lang": "tr",
+      "popularity": 40,
+      "tags": [
+        "Bölge: Amerika"
+      ],
+      "source_url": "https://en.wikipedia.org/wiki/List_of_battles_1601%E2%80%931800",
+      "event_date": "1759-09-13"
+    },
+    {
+      "external_key": "enwiki:Battle of Bemis Heights",
+      "subject_key": "saratoga-muharebesi",
+      "deck": "early_modern-wars-2",
+      "title": "Saratoga Muharebesi",
+      "subtitle": "Bemis Tepeleri · Amerikan Bağımsızlık Savaşı",
+      "title_lang": "tr",
+      "popularity": 50,
+      "tags": [
+        "Bölge: Amerika"
+      ],
+      "source_url": "https://en.wikipedia.org/wiki/List_of_battles_1601%E2%80%931800",
+      "event_date": "1777-10-07"
+    },
+    {
+      "external_key": "enwiki:Battle of Yorktown (1781)",
+      "subject_key": "yorktown-kusatmasi",
+      "deck": "early_modern-wars-2",
+      "title": "Yorktown Kuşatması",
+      "subtitle": "Cornwallis teslim olur · Amerikan Bağımsızlık Savaşı",
+      "title_lang": "tr",
+      "popularity": 55,
+      "tags": [
+        "Bölge: Amerika"
+      ],
+      "source_url": "https://en.wikipedia.org/wiki/List_of_battles_1601%E2%80%931800",
+      "event_date": "1781"
+    },
+    {
+      "external_key": "enwiki:Treaty of Tordesillas",
+      "subject_key": "tordesillas-antlasmasi",
+      "deck": "early_modern-treaties-1",
+      "title": "Tordesillas Antlaşması",
+      "subtitle": "Dünya İspanya ile Portekiz arasında paylaşılır",
+      "title_lang": "tr",
+      "popularity": 60,
+      "tags": [
+        "Bölge: Avrupa"
+      ],
+      "source_url": "https://en.wikipedia.org/wiki/List_of_treaties",
+      "event_date": "1494"
+    },
+    {
+      "external_key": "enwiki:Peace of Augsburg",
+      "subject_key": "augsburg-barisi",
+      "deck": "early_modern-treaties-1",
+      "title": "Augsburg Barışı",
+      "subtitle": "V. Karl ile Lutherci prensler",
+      "title_lang": "tr",
+      "popularity": 55,
+      "tags": [
+        "Bölge: Avrupa"
+      ],
+      "source_url": "https://en.wikipedia.org/wiki/List_of_treaties",
+      "event_date": "1555"
+    },
+    {
+      "external_key": "enwiki:Peace of Cateau-Cambrésis",
+      "subject_key": "cateau-cambresis-barisi",
+      "deck": "early_modern-treaties-1",
+      "title": "Cateau-Cambrésis Barışı",
+      "subtitle": "İtalyan Savaşları'nı bitirir",
+      "title_lang": "tr",
+      "popularity": 30,
+      "tags": [
+        "Bölge: Avrupa"
+      ],
+      "source_url": "https://en.wikipedia.org/wiki/List_of_treaties",
+      "event_date": "1559"
+    },
+    {
+      "external_key": "enwiki:Union of Lublin",
+      "subject_key": "lublin-birligi",
+      "deck": "early_modern-treaties-1",
+      "title": "Lublin Birliği",
+      "subtitle": "Lehistan ve Litvanya birleşir",
+      "title_lang": "tr",
+      "popularity": 40,
+      "tags": [
+        "Bölge: Avrupa"
+      ],
+      "source_url": "https://en.wikipedia.org/wiki/List_of_treaties",
+      "event_date": "1569"
+    },
+    {
+      "external_key": "enwiki:Peace of Westphalia",
+      "subject_key": "vestfalya-barisi",
+      "deck": "early_modern-treaties-1",
+      "title": "Vestfalya Barışı",
+      "subtitle": "Otuz Yıl Savaşları'nı bitirir",
+      "title_lang": "tr",
+      "popularity": 75,
+      "tags": [
+        "Bölge: Avrupa"
+      ],
+      "source_url": "https://en.wikipedia.org/wiki/List_of_treaties",
+      "event_date": "1648"
+    },
+    {
+      "external_key": "enwiki:Treaty of the Pyrenees",
+      "subject_key": "pireneler-antlasmasi",
+      "deck": "early_modern-treaties-1",
+      "title": "Pireneler Antlaşması",
+      "subtitle": "Fransa–İspanya savaşını bitirir",
+      "title_lang": "tr",
+      "popularity": 40,
+      "tags": [
+        "Bölge: Avrupa"
+      ],
+      "source_url": "https://en.wikipedia.org/wiki/List_of_treaties",
+      "event_date": "1659"
+    },
+    {
+      "external_key": "enwiki:Treaty of Nerchinsk",
+      "subject_key": "nercinsk-antlasmasi",
+      "deck": "early_modern-treaties-1",
+      "title": "Nerçinsk Antlaşması",
+      "subtitle": "Rusya ile Çing Çini arasında",
+      "title_lang": "tr",
+      "popularity": 35,
+      "tags": [
+        "Bölge: Asya"
+      ],
+      "source_url": "https://en.wikipedia.org/wiki/List_of_treaties",
+      "event_date": "1689"
+    },
+    {
+      "external_key": "enwiki:Treaty of Utrecht",
+      "subject_key": "utrecht-antlasmasi",
+      "deck": "early_modern-treaties-1",
+      "title": "Utrecht Antlaşması",
+      "subtitle": "İspanya Veraset Savaşı'nı bitirir",
+      "title_lang": "tr",
+      "popularity": 50,
+      "tags": [
+        "Bölge: Avrupa"
+      ],
+      "source_url": "https://en.wikipedia.org/wiki/List_of_treaties",
+      "event_date": "1713"
+    },
+    {
+      "external_key": "enwiki:Treaty of Nystad",
+      "subject_key": "nystad-antlasmasi",
+      "deck": "early_modern-treaties-1",
+      "title": "Nystad Antlaşması",
+      "subtitle": "Büyük Kuzey Savaşı · İsveç–Rusya",
+      "title_lang": "tr",
+      "popularity": 40,
+      "tags": [
+        "Bölge: Avrupa"
+      ],
+      "source_url": "https://en.wikipedia.org/wiki/List_of_treaties",
+      "event_date": "1721"
+    },
+    {
+      "external_key": "enwiki:Treaty of Aix-la-Chapelle (1748)",
+      "subject_key": "aachen-antlasmasi-1748",
+      "deck": "early_modern-treaties-1",
+      "title": "Aachen Antlaşması",
+      "subtitle": "Avusturya Veraset Savaşı'nı bitirir",
+      "title_lang": "tr",
+      "popularity": 35,
+      "tags": [
+        "Bölge: Avrupa"
+      ],
+      "source_url": "https://en.wikipedia.org/wiki/List_of_treaties",
+      "event_date": "1748"
+    },
+    {
+      "external_key": "enwiki:Treaty of Paris (1763)",
+      "subject_key": "paris-antlasmasi-1763",
+      "deck": "early_modern-treaties-1",
+      "title": "Paris Antlaşması (Yedi Yıl Savaşları)",
+      "subtitle": "İngiltere, Fransa ve İspanya arasında",
+      "title_lang": "tr",
+      "popularity": 50,
+      "tags": [
+        "Bölge: Avrupa"
+      ],
+      "source_url": "https://en.wikipedia.org/wiki/List_of_treaties",
+      "event_date": "1763"
+    },
+    {
+      "external_key": "enwiki:Treaty of Paris (1783)",
+      "subject_key": "paris-antlasmasi-1783",
+      "deck": "early_modern-treaties-1",
+      "title": "Paris Antlaşması (ABD bağımsızlığı)",
+      "subtitle": "Amerikan Bağımsızlık Savaşı'nı bitirir",
+      "title_lang": "tr",
+      "popularity": 55,
+      "tags": [
+        "Bölge: Avrupa"
+      ],
+      "source_url": "https://en.wikipedia.org/wiki/List_of_treaties",
+      "event_date": "1783"
+    },
+    {
+      "external_key": "enwiki:Treaty of Lodi",
+      "subject_key": "lodi-barisi",
+      "deck": "early_modern-treaties-2",
+      "title": "Lodi Barışı",
+      "subtitle": "Milano, Floransa ve Venedik barışır",
+      "title_lang": "tr",
+      "popularity": 30,
+      "tags": [
+        "Bölge: Avrupa"
+      ],
+      "source_url": "https://en.wikipedia.org/wiki/List_of_treaties",
+      "event_date": "1454"
+    },
+    {
+      "external_key": "enwiki:Treaty of Cambrai",
+      "subject_key": "cambrai-antlasmasi",
+      "deck": "early_modern-treaties-2",
+      "title": "Cambrai Antlaşması",
+      "subtitle": "\"Hanımlar Barışı\" · Fransa–V. Karl",
+      "title_lang": "tr",
+      "popularity": 30,
+      "tags": [
+        "Bölge: Avrupa"
+      ],
+      "source_url": "https://en.wikipedia.org/wiki/List_of_treaties",
+      "event_date": "1529"
+    },
+    {
+      "external_key": "enwiki:Union of Utrecht",
+      "subject_key": "utrecht-birligi",
+      "deck": "early_modern-treaties-2",
+      "title": "Utrecht Birliği",
+      "subtitle": "Kuzey Hollanda eyaletleri birleşir",
+      "title_lang": "tr",
+      "popularity": 35,
+      "tags": [
+        "Bölge: Avrupa"
+      ],
+      "source_url": "https://en.wikipedia.org/wiki/List_of_treaties",
+      "event_date": "1579"
+    },
+    {
+      "external_key": "enwiki:Treaty of London (1604)",
+      "subject_key": "londra-antlasmasi-1604",
+      "deck": "early_modern-treaties-2",
+      "title": "Londra Antlaşması",
+      "subtitle": "İngiltere–İspanya savaşını bitirir",
+      "title_lang": "tr",
+      "popularity": 30,
+      "tags": [
+        "Bölge: Avrupa"
+      ],
+      "source_url": "https://en.wikipedia.org/wiki/List_of_treaties",
+      "event_date": "1604"
+    },
+    {
+      "external_key": "enwiki:Treaty of Stolbovo",
+      "subject_key": "stolbovo-antlasmasi",
+      "deck": "early_modern-treaties-2",
+      "title": "Stolbovo Antlaşması",
+      "subtitle": "İngria Savaşı · İsveç–Rusya",
+      "title_lang": "tr",
+      "popularity": 25,
+      "tags": [
+        "Bölge: Avrupa"
+      ],
+      "source_url": "https://en.wikipedia.org/wiki/List_of_treaties",
+      "event_date": "1617"
+    },
+    {
+      "external_key": "enwiki:Peace of Prague (1635)",
+      "subject_key": "prag-barisi-1635",
+      "deck": "early_modern-treaties-2",
+      "title": "Prag Barışı",
+      "subtitle": "II. Ferdinand ile Protestan devletler",
+      "title_lang": "tr",
+      "popularity": 30,
+      "tags": [
+        "Bölge: Avrupa"
+      ],
+      "source_url": "https://en.wikipedia.org/wiki/List_of_treaties",
+      "event_date": "1635"
+    },
+    {
+      "external_key": "enwiki:Treaty of Breda (1667)",
+      "subject_key": "breda-antlasmasi-1667",
+      "deck": "early_modern-treaties-2",
+      "title": "Breda Antlaşması",
+      "subtitle": "İkinci İngiliz–Hollanda Savaşı'nı bitirir",
+      "title_lang": "tr",
+      "popularity": 30,
+      "tags": [
+        "Bölge: Avrupa"
+      ],
+      "source_url": "https://en.wikipedia.org/wiki/List_of_treaties",
+      "event_date": "1667"
+    },
+    {
+      "external_key": "enwiki:Treaties of Nijmegen",
+      "subject_key": "nijmegen-antlasmalari",
+      "deck": "early_modern-treaties-2",
+      "title": "Nijmegen Antlaşmaları",
+      "subtitle": "Fransa–Hollanda Savaşı'nı bitirir",
+      "title_lang": "tr",
+      "popularity": 30,
+      "tags": [
+        "Bölge: Avrupa"
+      ],
+      "source_url": "https://en.wikipedia.org/wiki/List_of_treaties",
+      "event_date": "1678"
+    },
+    {
+      "external_key": "enwiki:Treaty of Ryswick",
+      "subject_key": "ryswick-antlasmasi",
+      "deck": "early_modern-treaties-2",
+      "title": "Ryswick Antlaşması",
+      "subtitle": "Büyük İttifak Savaşı'nı bitirir",
+      "title_lang": "tr",
+      "popularity": 30,
+      "tags": [
+        "Bölge: Avrupa"
+      ],
+      "source_url": "https://en.wikipedia.org/wiki/List_of_treaties",
+      "event_date": "1697"
+    },
+    {
+      "external_key": "enwiki:Treaty of Union",
+      "subject_key": "birlik-antlasmasi-1707",
+      "deck": "early_modern-treaties-2",
+      "title": "İngiltere–İskoçya Birlik Antlaşması",
+      "subtitle": "Büyük Britanya Krallığı doğar",
+      "title_lang": "tr",
+      "popularity": 45,
+      "tags": [
+        "Bölge: Avrupa"
+      ],
+      "source_url": "https://en.wikipedia.org/wiki/List_of_treaties",
+      "event_date": "1707"
+    },
+    {
+      "external_key": "enwiki:Treaty of Kyakhta",
+      "subject_key": "kyahta-antlasmasi",
+      "deck": "early_modern-treaties-2",
+      "title": "Kyahta Antlaşması",
+      "subtitle": "Rusya–Çin sınırını yeniden çizer",
+      "title_lang": "tr",
+      "popularity": 25,
+      "tags": [
+        "Bölge: Asya"
+      ],
+      "source_url": "https://en.wikipedia.org/wiki/List_of_treaties",
+      "event_date": "1727"
+    },
+    {
+      "external_key": "enwiki:Treaty of Alliance (1778)",
+      "subject_key": "abd-fransa-ittifaki-1778",
+      "deck": "early_modern-treaties-2",
+      "title": "ABD–Fransa İttifak Antlaşması",
+      "subtitle": "Fransa, Amerikan bağımsızlığını destekler",
+      "title_lang": "tr",
+      "popularity": 40,
+      "tags": [
+        "Bölge: Amerika"
+      ],
+      "source_url": "https://en.wikipedia.org/wiki/List_of_treaties",
+      "event_date": "1778"
+    },
+    {
+      "external_key": "enwiki:Voyages of Christopher Columbus",
+      "subject_key": "kolomb-amerika",
+      "deck": "early_modern-events-1",
+      "title": "Kolomb'un Amerika'ya ulaşması",
+      "subtitle": "İspanya adına batıya sefer",
+      "title_lang": "tr",
+      "popularity": 95,
+      "tags": [
+        "Bölge: Amerika",
+        "Tür: Keşif"
+      ],
+      "source_url": "https://en.wikipedia.org/wiki/15th_century",
+      "event_date": "1492"
+    },
+    {
+      "external_key": "enwiki:Vasco da Gama",
+      "subject_key": "vasco-da-gama-hindistan",
+      "deck": "early_modern-events-1",
+      "title": "Vasco da Gama Hindistan'a ulaşır",
+      "subtitle": "Kalikut · Ümit Burnu yolu",
+      "title_lang": "tr",
+      "popularity": 75,
+      "tags": [
+        "Bölge: Asya",
+        "Tür: Keşif"
+      ],
+      "source_url": "https://en.wikipedia.org/wiki/Vasco_da_Gama",
+      "event_date": "1498-05-20"
+    },
+    {
+      "external_key": "enwiki:Ninety-five Theses",
+      "subject_key": "luther-95-tez",
+      "deck": "early_modern-events-1",
+      "title": "Luther'in 95 Tezi",
+      "subtitle": "Reform hareketi başlar · Saksonya",
+      "title_lang": "tr",
+      "popularity": 75,
+      "tags": [
+        "Bölge: Avrupa",
+        "Tür: Din"
+      ],
+      "source_url": "https://en.wikipedia.org/wiki/16th_century",
+      "event_date": "1517"
+    },
+    {
+      "external_key": "enwiki:Magellan expedition",
+      "subject_key": "macellan-dunya-turu",
+      "deck": "early_modern-events-1",
+      "title": "Macellan seferi dünyayı dolaşır",
+      "subtitle": "Macellan ve Elcano · ilk dünya turu tamamlanır",
+      "title_lang": "tr",
+      "popularity": 80,
+      "tags": [
+        "Bölge: Dünya",
+        "Tür: Keşif"
+      ],
+      "source_url": "https://en.wikipedia.org/wiki/16th_century",
+      "event_date": "1522"
+    },
+    {
+      "external_key": "enwiki:De revolutionibus orbium coelestium",
+      "subject_key": "kopernik-gunes-merkezli",
+      "deck": "early_modern-events-1",
+      "title": "Kopernik güneş merkezli sistemi yayımlar",
+      "subtitle": "Dünya Güneş'in etrafında döner",
+      "title_lang": "tr",
+      "popularity": 75,
+      "tags": [
+        "Bölge: Avrupa",
+        "Tür: Bilim"
+      ],
+      "source_url": "https://en.wikipedia.org/wiki/16th_century",
+      "event_date": "1543"
+    },
+    {
+      "external_key": "enwiki:Gregorian calendar",
+      "subject_key": "gregoryen-takvim",
+      "deck": "early_modern-events-1",
+      "title": "Gregoryen takvimin ilanı",
+      "subtitle": "Papa XIII. Gregorius",
+      "title_lang": "tr",
+      "popularity": 65,
+      "tags": [
+        "Bölge: Avrupa"
+      ],
+      "source_url": "https://en.wikipedia.org/wiki/16th_century",
+      "event_date": "1582"
+    },
+    {
+      "external_key": "enwiki:Edict of Nantes",
+      "subject_key": "nantes-fermani",
+      "deck": "early_modern-events-1",
+      "title": "Nantes Fermanı",
+      "subtitle": "IV. Henri, Huguenotlara haklar tanır",
+      "title_lang": "tr",
+      "popularity": 45,
+      "tags": [
+        "Bölge: Avrupa",
+        "Tür: Din"
+      ],
+      "source_url": "https://en.wikipedia.org/wiki/16th_century",
+      "event_date": "1598"
+    },
+    {
+      "external_key": "enwiki:Mayflower",
+      "subject_key": "mayflower",
+      "deck": "early_modern-events-1",
+      "title": "Mayflower yola çıkar",
+      "subtitle": "Plymouth'tan Yeni İngiltere'ye",
+      "title_lang": "tr",
+      "popularity": 60,
+      "tags": [
+        "Bölge: Amerika",
+        "Tür: Keşif"
+      ],
+      "source_url": "https://en.wikipedia.org/wiki/17th_century",
+      "event_date": "1620"
+    },
+    {
+      "external_key": "enwiki:Execution of Charles I",
+      "subject_key": "i-charles-idami",
+      "deck": "early_modern-events-1",
+      "title": "İngiltere Kralı I. Charles idam edilir",
+      "subtitle": "İngiliz İç Savaşı'nın sonu",
+      "title_lang": "tr",
+      "popularity": 50,
+      "tags": [
+        "Bölge: Avrupa",
+        "Tür: Devrim"
+      ],
+      "source_url": "https://en.wikipedia.org/wiki/17th_century",
+      "event_date": "1649"
+    },
+    {
+      "external_key": "enwiki:Glorious Revolution",
+      "subject_key": "sanli-devrim",
+      "deck": "early_modern-events-1",
+      "title": "Şanlı Devrim",
+      "subtitle": "İngiltere meşruti monarşi olur",
+      "title_lang": "tr",
+      "popularity": 60,
+      "tags": [
+        "Bölge: Avrupa",
+        "Tür: Devrim"
+      ],
+      "source_url": "https://en.wikipedia.org/wiki/17th_century",
+      "event_date": "1688"
+    },
+    {
+      "external_key": "enwiki:United States Declaration of Independence",
+      "subject_key": "abd-bagimsizlik-bildirgesi",
+      "deck": "early_modern-events-1",
+      "title": "ABD Bağımsızlık Bildirgesi",
+      "subtitle": "Philadelphia · Kıta Kongresi",
+      "title_lang": "tr",
+      "popularity": 90,
+      "tags": [
+        "Bölge: Amerika",
+        "Tür: Devrim"
+      ],
+      "source_url": "https://en.wikipedia.org/wiki/18th_century",
+      "event_date": "1776"
+    },
+    {
+      "external_key": "enwiki:James Cook@hawaii-1778",
+      "subject_key": "cook-hawaii",
+      "deck": "early_modern-events-1",
+      "title": "James Cook Hawaii'ye ulaşır",
+      "subtitle": "Adalara ayak basan ilk Avrupalı",
+      "title_lang": "tr",
+      "popularity": 55,
+      "tags": [
+        "Bölge: Okyanusya",
+        "Tür: Keşif"
+      ],
+      "source_url": "https://en.wikipedia.org/wiki/18th_century",
+      "event_date": "1778"
+    },
+    {
+      "external_key": "enwiki:Bartolomeu Dias",
+      "subject_key": "dias-umit-burnu",
+      "deck": "early_modern-events-2",
+      "title": "Bartolomeu Dias Ümit Burnu'nu dolaşır",
+      "subtitle": "Portekizli denizci · Afrika'nın güney ucu",
+      "title_lang": "tr",
+      "popularity": 60,
+      "tags": [
+        "Bölge: Afrika",
+        "Tür: Keşif"
+      ],
+      "source_url": "https://en.wikipedia.org/wiki/15th_century",
+      "event_date": "1488"
+    },
+    {
+      "external_key": "enwiki:Sistine Chapel ceiling",
+      "subject_key": "sistina-sapeli-tavani",
+      "deck": "early_modern-events-2",
+      "title": "Michelangelo Sistina Şapeli tavanına başlar",
+      "subtitle": "Vatikan · freskler",
+      "title_lang": "tr",
+      "popularity": 65,
+      "tags": [
+        "Bölge: Avrupa",
+        "Tür: Sanat"
+      ],
+      "source_url": "https://en.wikipedia.org/wiki/16th_century",
+      "event_date": "1508"
+    },
+    {
+      "external_key": "enwiki:Society of Jesus",
+      "subject_key": "cizvit-tarikati",
+      "deck": "early_modern-events-2",
+      "title": "Cizvit tarikatının kuruluşu",
+      "subtitle": "Ignatius Loyola · papa onayı",
+      "title_lang": "tr",
+      "popularity": 40,
+      "tags": [
+        "Bölge: Avrupa",
+        "Tür: Din"
+      ],
+      "source_url": "https://en.wikipedia.org/wiki/16th_century",
+      "event_date": "1540"
+    },
+    {
+      "external_key": "enwiki:Council of Trent",
+      "subject_key": "trento-konsili",
+      "deck": "early_modern-events-2",
+      "title": "Trento Konsili toplanır",
+      "subtitle": "Karşı Reform · Kuzey İtalya",
+      "title_lang": "tr",
+      "popularity": 35,
+      "tags": [
+        "Bölge: Avrupa",
+        "Tür: Din"
+      ],
+      "source_url": "https://en.wikipedia.org/wiki/16th_century",
+      "event_date": "1545"
+    },
+    {
+      "external_key": "enwiki:East India Company",
+      "subject_key": "ingiliz-dogu-hindistan-sirketi",
+      "deck": "early_modern-events-2",
+      "title": "İngiliz Doğu Hindistan Şirketi kurulur",
+      "subtitle": "I. Elizabeth'in fermanı",
+      "title_lang": "tr",
+      "popularity": 60,
+      "tags": [
+        "Bölge: Asya",
+        "Tür: Ticaret"
+      ],
+      "source_url": "https://en.wikipedia.org/wiki/16th_century",
+      "event_date": "1600"
+    },
+    {
+      "external_key": "enwiki:Tokugawa shogunate",
+      "subject_key": "tokugawa-sogunlugu",
+      "deck": "early_modern-events-2",
+      "title": "Tokugawa şogunluğu kurulur",
+      "subtitle": "Edo dönemi başlar · Japonya",
+      "title_lang": "tr",
+      "popularity": 45,
+      "tags": [
+        "Bölge: Asya",
+        "Tür: Devlet"
+      ],
+      "source_url": "https://en.wikipedia.org/wiki/17th_century",
+      "event_date": "1603"
+    },
+    {
+      "external_key": "enwiki:Galilean moons",
+      "subject_key": "galileo-jupiter-uydulari",
+      "deck": "early_modern-events-2",
+      "title": "Galileo Jüpiter'in uydularını gözler",
+      "subtitle": "Teleskopla gözlem",
+      "title_lang": "tr",
+      "popularity": 70,
+      "tags": [
+        "Bölge: Avrupa",
+        "Tür: Bilim"
+      ],
+      "source_url": "https://en.wikipedia.org/wiki/17th_century",
+      "event_date": "1610"
+    },
+    {
+      "external_key": "enwiki:Taj Mahal",
+      "subject_key": "tac-mahal",
+      "deck": "early_modern-events-2",
+      "title": "Tac Mahal'in inşaatı başlar",
+      "subtitle": "Şah Cihan · Agra",
+      "title_lang": "tr",
+      "popularity": 70,
+      "tags": [
+        "Bölge: Asya",
+        "Tür: Yapı"
+      ],
+      "source_url": "https://en.wikipedia.org/wiki/17th_century",
+      "event_date": "1632"
+    },
+    {
+      "external_key": "enwiki:Great Fire of London",
+      "subject_key": "buyuk-londra-yangini",
+      "deck": "early_modern-events-2",
+      "title": "Büyük Londra Yangını",
+      "subtitle": "Londra",
+      "title_lang": "tr",
+      "popularity": 60,
+      "tags": [
+        "Bölge: Avrupa",
+        "Tür: Afet"
+      ],
+      "source_url": "https://en.wikipedia.org/wiki/17th_century",
+      "event_date": "1666"
+    },
+    {
+      "external_key": "enwiki:Philosophiæ Naturalis Principia Mathematica",
+      "subject_key": "newton-principia",
+      "deck": "early_modern-events-2",
+      "title": "Newton Principia'yı yayımlar",
+      "subtitle": "Hareket yasaları ve evrensel çekim",
+      "title_lang": "tr",
+      "popularity": 70,
+      "tags": [
+        "Bölge: Avrupa",
+        "Tür: Bilim"
+      ],
+      "source_url": "https://en.wikipedia.org/wiki/17th_century",
+      "event_date": "1687"
+    },
+    {
+      "external_key": "enwiki:Saint Petersburg",
+      "subject_key": "st-petersburg-kurulusu",
+      "deck": "early_modern-events-2",
+      "title": "St. Petersburg kurulur",
+      "subtitle": "Deli Petro · Rusya'nın yeni başkenti",
+      "title_lang": "tr",
+      "popularity": 60,
+      "tags": [
+        "Bölge: Avrupa",
+        "Tür: Yapı"
+      ],
+      "source_url": "https://en.wikipedia.org/wiki/18th_century",
+      "event_date": "1703"
+    },
+    {
+      "external_key": "enwiki:1755 Lisbon earthquake",
+      "subject_key": "lizbon-depremi-1755",
+      "deck": "early_modern-events-2",
+      "title": "Büyük Lizbon Depremi",
+      "subtitle": "Portekiz'in başkenti yıkılır",
+      "title_lang": "tr",
+      "popularity": 50,
+      "tags": [
+        "Bölge: Avrupa",
+        "Tür: Afet"
+      ],
+      "source_url": "https://en.wikipedia.org/wiki/18th_century",
+      "event_date": "1755"
+    }
+  ]
+}
