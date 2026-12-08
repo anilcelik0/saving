@@ -1,0 +1,881 @@
+{
+  "card_type": "ancient",
+  "definition": {
+    "key": "ancient",
+    "name": "İlk Çağ",
+    "emoji": "🏛️",
+    "description": "İlk Çağ uygarlıkları (kuruluş, yıkılış, ömür: Wikipedia List of empires) ve önemli olaylar (Wikipedia Timeline of ancient history).",
+    "attributes": [
+      {
+        "key": "event_date",
+        "name": "Tarih",
+        "value_type": "date",
+        "unit": "",
+        "decimal_places": 0,
+        "lower_label": "daha eski",
+        "higher_label": "daha yeni",
+        "required": true
+      },
+      {
+        "key": "end_date",
+        "name": "Yıkılış tarihi",
+        "value_type": "date",
+        "unit": "",
+        "decimal_places": 0,
+        "lower_label": "daha eski",
+        "higher_label": "daha yeni",
+        "required": false
+      },
+      {
+        "key": "lifespan_years",
+        "name": "Ömür",
+        "value_type": "number",
+        "unit": "yıl",
+        "decimal_places": 0,
+        "lower_label": "daha kısa",
+        "higher_label": "daha uzun",
+        "required": false
+      }
+    ],
+    "fields": []
+  },
+  "meta": {
+    "built_at": "2026-12-08",
+    "sources": {
+      "event_date/end_date/lifespan_years (Uygarlıklar)": "https://en.wikipedia.org/wiki/List_of_empires (Start year / End year / Duration sütunları)",
+      "event_date (Önemli olaylar)": "https://en.wikipedia.org/wiki/Timeline_of_ancient_history"
+    }
+  },
+  "decks": [
+    {
+      "key": "ancient-civilizations-1",
+      "name": "Uygarlıklar",
+      "category": [
+        "Tarih",
+        "Dünya tarihi",
+        "İlk Çağ",
+        "Uygarlıklar"
+      ],
+      "attributes": [
+        "event_date",
+        "end_date",
+        "lifespan_years"
+      ],
+      "price": null
+    },
+    {
+      "key": "ancient-civilizations-2",
+      "name": "Uygarlıklar 2",
+      "category": [
+        "Tarih",
+        "Dünya tarihi",
+        "İlk Çağ",
+        "Uygarlıklar"
+      ],
+      "attributes": [
+        "event_date",
+        "end_date",
+        "lifespan_years"
+      ],
+      "price": null
+    },
+    {
+      "key": "ancient-events-1",
+      "name": "Önemli olaylar",
+      "category": [
+        "Tarih",
+        "Dünya tarihi",
+        "İlk Çağ",
+        "Önemli olaylar"
+      ],
+      "attributes": [
+        "event_date"
+      ],
+      "price": null
+    },
+    {
+      "key": "ancient-events-2",
+      "name": "Önemli olaylar 2",
+      "category": [
+        "Tarih",
+        "Dünya tarihi",
+        "İlk Çağ",
+        "Önemli olaylar"
+      ],
+      "attributes": [
+        "event_date"
+      ],
+      "price": null
+    }
+  ],
+  "cards": [
+    {
+      "external_key": "enwiki:Third Dynasty of Ur",
+      "subject_key": "ur-3-hanedani",
+      "deck": "ancient-civilizations-1",
+      "title": "Ur III Hanedanı (Yeni Sümer)",
+      "subtitle": "kuruluş · Mezopotamya",
+      "title_lang": "tr",
+      "popularity": 45,
+      "tags": [
+        "Bölge: Mezopotamya",
+        "Tür: Devlet"
+      ],
+      "source_url": "https://en.wikipedia.org/wiki/List_of_empires",
+      "event_date": "-2112",
+      "end_date": "-2004",
+      "lifespan_years": 108
+    },
+    {
+      "external_key": "enwiki:Akkadian Empire",
+      "subject_key": "akad-imparatorlugu",
+      "deck": "ancient-civilizations-1",
+      "title": "Akad İmparatorluğu",
+      "subtitle": "kuruluş · Mezopotamya",
+      "title_lang": "tr",
+      "popularity": 55,
+      "tags": [
+        "Bölge: Mezopotamya",
+        "Tür: Devlet"
+      ],
+      "source_url": "https://en.wikipedia.org/wiki/List_of_empires",
+      "event_date": "-2334",
+      "end_date": "-2154",
+      "lifespan_years": 180
+    },
+    {
+      "external_key": "enwiki:Old Babylonian Empire",
+      "subject_key": "eski-babil",
+      "deck": "ancient-civilizations-1",
+      "title": "Eski Babil Devleti",
+      "subtitle": "kuruluş · Mezopotamya",
+      "title_lang": "tr",
+      "popularity": 60,
+      "tags": [
+        "Bölge: Mezopotamya",
+        "Tür: Devlet"
+      ],
+      "source_url": "https://en.wikipedia.org/wiki/List_of_empires",
+      "event_date": "-1894",
+      "end_date": "-1595",
+      "lifespan_years": 299
+    },
+    {
+      "external_key": "enwiki:Hittite Empire",
+      "subject_key": "hititler",
+      "deck": "ancient-civilizations-1",
+      "title": "Hitit İmparatorluğu",
+      "subtitle": "kuruluş · Anadolu",
+      "title_lang": "tr",
+      "popularity": 80,
+      "tags": [
+        "Bölge: Anadolu",
+        "Tür: Devlet"
+      ],
+      "source_url": "https://en.wikipedia.org/wiki/List_of_empires",
+      "event_date": "-1650",
+      "end_date": "-1200",
+      "lifespan_years": 450
+    },
+    {
+      "external_key": "enwiki:New Kingdom of Egypt",
+      "subject_key": "misir-yeni-krallik",
+      "deck": "ancient-civilizations-1",
+      "title": "Mısır Yeni Krallık",
+      "subtitle": "kuruluş · Afrika",
+      "title_lang": "tr",
+      "popularity": 60,
+      "tags": [
+        "Bölge: Afrika",
+        "Tür: Devlet"
+      ],
+      "source_url": "https://en.wikipedia.org/wiki/List_of_empires",
+      "event_date": "-1570",
+      "end_date": "-1069",
+      "lifespan_years": 501
+    },
+    {
+      "external_key": "enwiki:Neo-Assyrian Empire",
+      "subject_key": "yeni-asur",
+      "deck": "ancient-civilizations-1",
+      "title": "Yeni Asur İmparatorluğu",
+      "subtitle": "kuruluş · Mezopotamya",
+      "title_lang": "tr",
+      "popularity": 55,
+      "tags": [
+        "Bölge: Mezopotamya",
+        "Tür: Devlet"
+      ],
+      "source_url": "https://en.wikipedia.org/wiki/List_of_empires",
+      "event_date": "-911",
+      "end_date": "-609",
+      "lifespan_years": 302
+    },
+    {
+      "external_key": "enwiki:Carthaginian Empire",
+      "subject_key": "kartaca",
+      "deck": "ancient-civilizations-1",
+      "title": "Kartaca",
+      "subtitle": "kuruluş · Akdeniz",
+      "title_lang": "tr",
+      "popularity": 65,
+      "tags": [
+        "Bölge: Akdeniz",
+        "Tür: Devlet"
+      ],
+      "source_url": "https://en.wikipedia.org/wiki/List_of_empires",
+      "event_date": "-814",
+      "end_date": "-146",
+      "lifespan_years": 668
+    },
+    {
+      "external_key": "enwiki:Achaemenid Empire",
+      "subject_key": "ahamenis-imparatorlugu",
+      "deck": "ancient-civilizations-1",
+      "title": "Pers İmparatorluğu (Ahameniş)",
+      "subtitle": "kuruluş · Asya",
+      "title_lang": "tr",
+      "popularity": 70,
+      "tags": [
+        "Bölge: Asya",
+        "Tür: Devlet"
+      ],
+      "source_url": "https://en.wikipedia.org/wiki/List_of_empires",
+      "event_date": "-550",
+      "end_date": "-330",
+      "lifespan_years": 220
+    },
+    {
+      "external_key": "enwiki:Maurya Empire",
+      "subject_key": "maurya-imparatorlugu",
+      "deck": "ancient-civilizations-1",
+      "title": "Maurya İmparatorluğu",
+      "subtitle": "kuruluş · Asya",
+      "title_lang": "tr",
+      "popularity": 35,
+      "tags": [
+        "Bölge: Asya",
+        "Tür: Devlet"
+      ],
+      "source_url": "https://en.wikipedia.org/wiki/List_of_empires",
+      "event_date": "-321",
+      "end_date": "-185",
+      "lifespan_years": 136
+    },
+    {
+      "external_key": "enwiki:Parthian Empire",
+      "subject_key": "part-imparatorlugu",
+      "deck": "ancient-civilizations-1",
+      "title": "Part İmparatorluğu",
+      "subtitle": "kuruluş · Asya",
+      "title_lang": "tr",
+      "popularity": 45,
+      "tags": [
+        "Bölge: Asya",
+        "Tür: Devlet"
+      ],
+      "source_url": "https://en.wikipedia.org/wiki/List_of_empires",
+      "event_date": "-247",
+      "end_date": "224",
+      "lifespan_years": 471
+    },
+    {
+      "external_key": "enwiki:Han dynasty",
+      "subject_key": "han-hanedani",
+      "deck": "ancient-civilizations-1",
+      "title": "Han Hanedanı",
+      "subtitle": "kuruluş · Asya",
+      "title_lang": "tr",
+      "popularity": 50,
+      "tags": [
+        "Bölge: Asya",
+        "Tür: Devlet"
+      ],
+      "source_url": "https://en.wikipedia.org/wiki/List_of_empires",
+      "event_date": "-202",
+      "end_date": "220",
+      "lifespan_years": 422
+    },
+    {
+      "external_key": "enwiki:Roman Empire",
+      "subject_key": "roma-imparatorlugu",
+      "deck": "ancient-civilizations-1",
+      "title": "Roma İmparatorluğu",
+      "subtitle": "kuruluş · Akdeniz",
+      "title_lang": "tr",
+      "popularity": 90,
+      "tags": [
+        "Bölge: Akdeniz",
+        "Tür: Devlet"
+      ],
+      "source_url": "https://en.wikipedia.org/wiki/List_of_empires",
+      "event_date": "-27",
+      "end_date": "395",
+      "lifespan_years": 422
+    },
+    {
+      "external_key": "enwiki:Middle Assyrian Empire",
+      "subject_key": "orta-asur",
+      "deck": "ancient-civilizations-2",
+      "title": "Orta Asur İmparatorluğu",
+      "subtitle": "kuruluş · Mezopotamya",
+      "title_lang": "tr",
+      "popularity": 40,
+      "tags": [
+        "Bölge: Mezopotamya",
+        "Tür: Devlet"
+      ],
+      "source_url": "https://en.wikipedia.org/wiki/List_of_empires",
+      "event_date": "-1363",
+      "end_date": "-912",
+      "lifespan_years": 451
+    },
+    {
+      "external_key": "enwiki:Elamite Empire",
+      "subject_key": "elam",
+      "deck": "ancient-civilizations-2",
+      "title": "Elam İmparatorluğu",
+      "subtitle": "kuruluş · Asya",
+      "title_lang": "tr",
+      "popularity": 30,
+      "tags": [
+        "Bölge: Asya",
+        "Tür: Devlet"
+      ],
+      "source_url": "https://en.wikipedia.org/wiki/List_of_empires",
+      "event_date": "-1210",
+      "end_date": "-1100",
+      "lifespan_years": 110
+    },
+    {
+      "external_key": "enwiki:Zhou dynasty",
+      "subject_key": "zhou-hanedani",
+      "deck": "ancient-civilizations-2",
+      "title": "Zhou Hanedanı",
+      "subtitle": "kuruluş · Asya",
+      "title_lang": "tr",
+      "popularity": 30,
+      "tags": [
+        "Bölge: Asya",
+        "Tür: Devlet"
+      ],
+      "source_url": "https://en.wikipedia.org/wiki/List_of_empires",
+      "event_date": "-1046",
+      "end_date": "-256",
+      "lifespan_years": 790
+    },
+    {
+      "external_key": "enwiki:Kingdom of Kush",
+      "subject_key": "kus-kralligi",
+      "deck": "ancient-civilizations-2",
+      "title": "Kuş Krallığı",
+      "subtitle": "kuruluş · Afrika",
+      "title_lang": "tr",
+      "popularity": 25,
+      "tags": [
+        "Bölge: Afrika",
+        "Tür: Devlet"
+      ],
+      "source_url": "https://en.wikipedia.org/wiki/List_of_empires",
+      "event_date": "-780",
+      "end_date": "350",
+      "lifespan_years": 1130
+    },
+    {
+      "external_key": "enwiki:Neo-Babylonian Empire",
+      "subject_key": "yeni-babil",
+      "deck": "ancient-civilizations-2",
+      "title": "Yeni Babil İmparatorluğu",
+      "subtitle": "kuruluş · Mezopotamya",
+      "title_lang": "tr",
+      "popularity": 45,
+      "tags": [
+        "Bölge: Mezopotamya",
+        "Tür: Devlet"
+      ],
+      "source_url": "https://en.wikipedia.org/wiki/List_of_empires",
+      "event_date": "-626",
+      "end_date": "-539",
+      "lifespan_years": 87
+    },
+    {
+      "external_key": "enwiki:Odrysian kingdom",
+      "subject_key": "odrys-kralligi",
+      "deck": "ancient-civilizations-2",
+      "title": "Odrys Krallığı",
+      "subtitle": "kuruluş · Avrupa",
+      "title_lang": "tr",
+      "popularity": 20,
+      "tags": [
+        "Bölge: Avrupa",
+        "Tür: Devlet"
+      ],
+      "source_url": "https://en.wikipedia.org/wiki/List_of_empires",
+      "event_date": "-480",
+      "end_date": "-30",
+      "lifespan_years": 450
+    },
+    {
+      "external_key": "enwiki:Athenian Empire",
+      "subject_key": "atina-imparatorlugu",
+      "deck": "ancient-civilizations-2",
+      "title": "Atina İmparatorluğu (Delos Birliği)",
+      "subtitle": "kuruluş · Akdeniz",
+      "title_lang": "tr",
+      "popularity": 45,
+      "tags": [
+        "Bölge: Akdeniz",
+        "Tür: Devlet"
+      ],
+      "source_url": "https://en.wikipedia.org/wiki/List_of_empires",
+      "event_date": "-478",
+      "end_date": "-404",
+      "lifespan_years": 74
+    },
+    {
+      "external_key": "enwiki:Seleucid Empire",
+      "subject_key": "selevkos-imparatorlugu",
+      "deck": "ancient-civilizations-2",
+      "title": "Selevkos İmparatorluğu",
+      "subtitle": "kuruluş · Asya",
+      "title_lang": "tr",
+      "popularity": 35,
+      "tags": [
+        "Bölge: Asya",
+        "Tür: Devlet"
+      ],
+      "source_url": "https://en.wikipedia.org/wiki/List_of_empires",
+      "event_date": "-312",
+      "end_date": "-63",
+      "lifespan_years": 249
+    },
+    {
+      "external_key": "enwiki:Ptolemaic Kingdom",
+      "subject_key": "ptolemaios-kralligi",
+      "deck": "ancient-civilizations-2",
+      "title": "Ptolemaios Krallığı",
+      "subtitle": "kuruluş · Afrika",
+      "title_lang": "tr",
+      "popularity": 35,
+      "tags": [
+        "Bölge: Afrika",
+        "Tür: Devlet"
+      ],
+      "source_url": "https://en.wikipedia.org/wiki/List_of_empires",
+      "event_date": "-305",
+      "end_date": "-30",
+      "lifespan_years": 275
+    },
+    {
+      "external_key": "enwiki:Kingdom of Pontus",
+      "subject_key": "pontus-kralligi",
+      "deck": "ancient-civilizations-2",
+      "title": "Pontus Krallığı",
+      "subtitle": "kuruluş · Anadolu",
+      "title_lang": "tr",
+      "popularity": 40,
+      "tags": [
+        "Bölge: Anadolu",
+        "Tür: Devlet"
+      ],
+      "source_url": "https://en.wikipedia.org/wiki/List_of_empires",
+      "event_date": "-281",
+      "end_date": "62",
+      "lifespan_years": 342
+    },
+    {
+      "external_key": "enwiki:Kushan Empire",
+      "subject_key": "kusan-imparatorlugu",
+      "deck": "ancient-civilizations-2",
+      "title": "Kuşan İmparatorluğu",
+      "subtitle": "kuruluş · Asya",
+      "title_lang": "tr",
+      "popularity": 25,
+      "tags": [
+        "Bölge: Asya",
+        "Tür: Devlet"
+      ],
+      "source_url": "https://en.wikipedia.org/wiki/List_of_empires",
+      "event_date": "30",
+      "end_date": "375",
+      "lifespan_years": 345
+    },
+    {
+      "external_key": "enwiki:Western Roman Empire",
+      "subject_key": "bati-roma-imparatorlugu",
+      "deck": "ancient-civilizations-2",
+      "title": "Batı Roma İmparatorluğu",
+      "subtitle": "kuruluş · Akdeniz",
+      "title_lang": "tr",
+      "popularity": 75,
+      "tags": [
+        "Bölge: Akdeniz",
+        "Tür: Devlet"
+      ],
+      "source_url": "https://en.wikipedia.org/wiki/List_of_empires",
+      "event_date": "395",
+      "end_date": "476",
+      "lifespan_years": 81
+    },
+    {
+      "external_key": "enwiki:Great Pyramid of Giza",
+      "subject_key": "giza-buyuk-piramidi",
+      "deck": "ancient-events-1",
+      "title": "Büyük Piramit'in tamamlanması",
+      "subtitle": "Firavun Keops (Hufu) · Mısır",
+      "title_lang": "tr",
+      "popularity": 80,
+      "tags": [
+        "Bölge: Afrika",
+        "Tür: Yapı"
+      ],
+      "source_url": "https://en.wikipedia.org/wiki/Timeline_of_ancient_history",
+      "event_date": "-2560"
+    },
+    {
+      "external_key": "enwiki:Code of Hammurabi",
+      "subject_key": "hammurabi-kanunlari",
+      "deck": "ancient-events-1",
+      "title": "Hammurabi Kanunları",
+      "subtitle": "en eski kaydı · Babil",
+      "title_lang": "tr",
+      "popularity": 70,
+      "tags": [
+        "Bölge: Mezopotamya",
+        "Tür: Hukuk"
+      ],
+      "source_url": "https://en.wikipedia.org/wiki/Timeline_of_ancient_history",
+      "event_date": "-1780"
+    },
+    {
+      "external_key": "enwiki:Ancient Olympic Games",
+      "subject_key": "antik-olimpiyat-oyunlari",
+      "deck": "ancient-events-1",
+      "title": "İlk Olimpiyat Oyunları",
+      "subtitle": "Olympia · Yunanistan",
+      "title_lang": "tr",
+      "popularity": 75,
+      "tags": [
+        "Bölge: Akdeniz",
+        "Tür: Kültür"
+      ],
+      "source_url": "https://en.wikipedia.org/wiki/Timeline_of_ancient_history",
+      "event_date": "-776"
+    },
+    {
+      "external_key": "enwiki:Founding of Rome",
+      "subject_key": "roma-kurulusu",
+      "deck": "ancient-events-1",
+      "title": "Roma'nın kuruluşu",
+      "subtitle": "geleneksel tarih · Romulus",
+      "title_lang": "tr",
+      "popularity": 75,
+      "tags": [
+        "Bölge: Akdeniz",
+        "Tür: Kuruluş"
+      ],
+      "source_url": "https://en.wikipedia.org/wiki/Timeline_of_ancient_history",
+      "event_date": "-753"
+    },
+    {
+      "external_key": "enwiki:Battle of Marathon",
+      "subject_key": "maraton-savasi",
+      "deck": "ancient-events-1",
+      "title": "Maraton Savaşı",
+      "subtitle": "Yunanlar – Persler",
+      "title_lang": "tr",
+      "popularity": 70,
+      "tags": [
+        "Bölge: Akdeniz",
+        "Tür: Savaş"
+      ],
+      "source_url": "https://en.wikipedia.org/wiki/Timeline_of_ancient_history",
+      "event_date": "-490"
+    },
+    {
+      "external_key": "enwiki:Trial of Socrates",
+      "subject_key": "sokrates-yargilanmasi",
+      "deck": "ancient-events-1",
+      "title": "Sokrates'in yargılanması",
+      "subtitle": "Atina",
+      "title_lang": "tr",
+      "popularity": 60,
+      "tags": [
+        "Bölge: Akdeniz",
+        "Tür: Hukuk"
+      ],
+      "source_url": "https://en.wikipedia.org/wiki/Timeline_of_ancient_history",
+      "event_date": "-399"
+    },
+    {
+      "external_key": "enwiki:Battle of Gaugamela",
+      "subject_key": "gavgamela-savasi",
+      "deck": "ancient-events-1",
+      "title": "Gavgamela Savaşı",
+      "subtitle": "Büyük İskender – III. Darius",
+      "title_lang": "tr",
+      "popularity": 50,
+      "tags": [
+        "Bölge: Asya",
+        "Tür: Savaş"
+      ],
+      "source_url": "https://en.wikipedia.org/wiki/Timeline_of_ancient_history",
+      "event_date": "-331"
+    },
+    {
+      "external_key": "enwiki:Qin Shi Huang",
+      "subject_key": "qin-cin-birligi",
+      "deck": "ancient-events-1",
+      "title": "Çin'in birleştirilmesi",
+      "subtitle": "Qin Shi Huang · Çin Seddi'nin yapımı",
+      "title_lang": "tr",
+      "popularity": 50,
+      "tags": [
+        "Bölge: Asya",
+        "Tür: Kuruluş"
+      ],
+      "source_url": "https://en.wikipedia.org/wiki/Timeline_of_ancient_history",
+      "event_date": "-221"
+    },
+    {
+      "external_key": "enwiki:Assassination of Julius Caesar",
+      "subject_key": "sezar-oldurulmesi",
+      "deck": "ancient-events-1",
+      "title": "Sezar'ın öldürülmesi",
+      "subtitle": "Brütüs ve senatörler · Roma",
+      "title_lang": "tr",
+      "popularity": 80,
+      "tags": [
+        "Bölge: Akdeniz",
+        "Tür: Siyaset"
+      ],
+      "source_url": "https://en.wikipedia.org/wiki/Timeline_of_ancient_history",
+      "event_date": "-44"
+    },
+    {
+      "external_key": "enwiki:Pompeii",
+      "subject_key": "pompeii",
+      "deck": "ancient-events-1",
+      "title": "Pompeii'nin yok oluşu",
+      "subtitle": "Vezüv yanardağı",
+      "title_lang": "tr",
+      "popularity": 70,
+      "tags": [
+        "Bölge: Akdeniz",
+        "Tür: Afet"
+      ],
+      "source_url": "https://en.wikipedia.org/wiki/Timeline_of_ancient_history",
+      "event_date": "79"
+    },
+    {
+      "external_key": "enwiki:Constantinople",
+      "subject_key": "konstantinopolis-baskent",
+      "deck": "ancient-events-1",
+      "title": "Konstantinopolis'in başkent olması",
+      "subtitle": "Doğu Roma",
+      "title_lang": "tr",
+      "popularity": 65,
+      "tags": [
+        "Bölge: Anadolu",
+        "Tür: Kuruluş"
+      ],
+      "source_url": "https://en.wikipedia.org/wiki/Timeline_of_ancient_history",
+      "event_date": "330"
+    },
+    {
+      "external_key": "enwiki:Fall of the Western Roman Empire",
+      "subject_key": "bati-roma-yikilisi",
+      "deck": "ancient-events-1",
+      "title": "Batı Roma'nın yıkılışı",
+      "subtitle": "son imparator Romulus Augustus",
+      "title_lang": "tr",
+      "popularity": 85,
+      "tags": [
+        "Bölge: Akdeniz",
+        "Tür: Yıkılış"
+      ],
+      "source_url": "https://en.wikipedia.org/wiki/Timeline_of_ancient_history",
+      "event_date": "476"
+    },
+    {
+      "external_key": "enwiki:Stonehenge",
+      "subject_key": "stonehenge",
+      "deck": "ancient-events-2",
+      "title": "Stonehenge'in tamamlanması",
+      "subtitle": "İngiltere",
+      "title_lang": "tr",
+      "popularity": 55,
+      "tags": [
+        "Bölge: Avrupa",
+        "Tür: Yapı"
+      ],
+      "source_url": "https://en.wikipedia.org/wiki/Timeline_of_ancient_history",
+      "event_date": "-2200"
+    },
+    {
+      "external_key": "enwiki:Phoenician alphabet",
+      "subject_key": "fenike-alfabesi",
+      "deck": "ancient-events-2",
+      "title": "Fenike alfabesinin ortaya çıkışı",
+      "subtitle": "Fenikeliler",
+      "title_lang": "tr",
+      "popularity": 55,
+      "tags": [
+        "Bölge: Akdeniz",
+        "Tür: Kültür"
+      ],
+      "source_url": "https://en.wikipedia.org/wiki/Timeline_of_ancient_history",
+      "event_date": "-1050"
+    },
+    {
+      "external_key": "enwiki:Fall of Nineveh",
+      "subject_key": "ninova-dusus",
+      "deck": "ancient-events-2",
+      "title": "Ninova'nın düşüşü",
+      "subtitle": "Babil, Med ve İskit ittifakı · Asur",
+      "title_lang": "tr",
+      "popularity": 35,
+      "tags": [
+        "Bölge: Mezopotamya",
+        "Tür: Savaş"
+      ],
+      "source_url": "https://en.wikipedia.org/wiki/Timeline_of_ancient_history",
+      "event_date": "-612"
+    },
+    {
+      "external_key": "enwiki:Croesus",
+      "subject_key": "kroisos-yenilgisi",
+      "deck": "ancient-events-2",
+      "title": "Lidya Kralı Karun'un yenilgisi",
+      "subtitle": "Büyük Kiros · Lidya",
+      "title_lang": "tr",
+      "popularity": 50,
+      "tags": [
+        "Bölge: Anadolu",
+        "Tür: Savaş"
+      ],
+      "source_url": "https://en.wikipedia.org/wiki/Timeline_of_ancient_history",
+      "event_date": "-546"
+    },
+    {
+      "external_key": "enwiki:Roman Republic",
+      "subject_key": "roma-cumhuriyeti-kurulusu",
+      "deck": "ancient-events-2",
+      "title": "Roma Cumhuriyeti'nin kuruluşu",
+      "subtitle": "son kral Tarquinius'un kovulması",
+      "title_lang": "tr",
+      "popularity": 60,
+      "tags": [
+        "Bölge: Akdeniz",
+        "Tür: Kuruluş"
+      ],
+      "source_url": "https://en.wikipedia.org/wiki/Timeline_of_ancient_history",
+      "event_date": "-509"
+    },
+    {
+      "external_key": "enwiki:Battle of Thermopylae",
+      "subject_key": "termopylai-savasi",
+      "deck": "ancient-events-2",
+      "title": "Termopylai Savaşı",
+      "subtitle": "300 Spartalı · Kserkses",
+      "title_lang": "tr",
+      "popularity": 70,
+      "tags": [
+        "Bölge: Akdeniz",
+        "Tür: Savaş"
+      ],
+      "source_url": "https://en.wikipedia.org/wiki/Timeline_of_ancient_history",
+      "event_date": "-480"
+    },
+    {
+      "external_key": "enwiki:Peloponnesian War",
+      "subject_key": "peloponez-savasi",
+      "deck": "ancient-events-2",
+      "title": "Peloponez Savaşı'nın başlaması",
+      "subtitle": "Atina – Sparta",
+      "title_lang": "tr",
+      "popularity": 55,
+      "tags": [
+        "Bölge: Akdeniz",
+        "Tür: Savaş"
+      ],
+      "source_url": "https://en.wikipedia.org/wiki/Timeline_of_ancient_history",
+      "event_date": "-431"
+    },
+    {
+      "external_key": "enwiki:Death of Alexander the Great",
+      "subject_key": "buyuk-iskender-olumu",
+      "deck": "ancient-events-2",
+      "title": "Büyük İskender'in ölümü",
+      "subtitle": "Babil",
+      "title_lang": "tr",
+      "popularity": 70,
+      "tags": [
+        "Bölge: Mezopotamya",
+        "Tür: Siyaset"
+      ],
+      "source_url": "https://en.wikipedia.org/wiki/Timeline_of_ancient_history",
+      "event_date": "-323"
+    },
+    {
+      "external_key": "enwiki:Battle of Cannae",
+      "subject_key": "kannai-savasi",
+      "deck": "ancient-events-2",
+      "title": "Kannai Savaşı",
+      "subtitle": "Hannibal – Roma · II. Pön Savaşı",
+      "title_lang": "tr",
+      "popularity": 50,
+      "tags": [
+        "Bölge: Akdeniz",
+        "Tür: Savaş"
+      ],
+      "source_url": "https://en.wikipedia.org/wiki/Timeline_of_ancient_history",
+      "event_date": "-216"
+    },
+    {
+      "external_key": "enwiki:Third Punic War",
+      "subject_key": "kartaca-yikilisi",
+      "deck": "ancient-events-2",
+      "title": "Kartaca'nın yıkılışı",
+      "subtitle": "III. Pön Savaşı · Roma",
+      "title_lang": "tr",
+      "popularity": 55,
+      "tags": [
+        "Bölge: Akdeniz",
+        "Tür: Yıkılış"
+      ],
+      "source_url": "https://en.wikipedia.org/wiki/Timeline_of_ancient_history",
+      "event_date": "-146"
+    },
+    {
+      "external_key": "enwiki:Edict of Milan",
+      "subject_key": "milano-fermani",
+      "deck": "ancient-events-2",
+      "title": "Milano Fermanı",
+      "subtitle": "Konstantin · din serbestliği",
+      "title_lang": "tr",
+      "popularity": 55,
+      "tags": [
+        "Bölge: Akdeniz",
+        "Tür: Din"
+      ],
+      "source_url": "https://en.wikipedia.org/wiki/Timeline_of_ancient_history",
+      "event_date": "313"
+    },
+    {
+      "external_key": "enwiki:Sack of Rome (410)",
+      "subject_key": "roma-yagmasi-410",
+      "deck": "ancient-events-2",
+      "title": "Vizigotların Roma'yı yağmalaması",
+      "subtitle": "Kral Alarik",
+      "title_lang": "tr",
+      "popularity": 45,
+      "tags": [
+        "Bölge: Akdeniz",
+        "Tür: Savaş"
+      ],
+      "source_url": "https://en.wikipedia.org/wiki/Timeline_of_ancient_history",
+      "event_date": "410"
+    }
+  ]
+}
