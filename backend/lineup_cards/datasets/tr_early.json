@@ -1,0 +1,1051 @@
+{
+  "card_type": "tr_early",
+  "definition": {
+    "key": "tr_early",
+    "name": "İlk Türk devletleri ve Selçuklular",
+    "emoji": "🏹",
+    "description": "Osmanlı öncesi Türk devletleri (kuruluş, yıkılış, ömür), savaşları ve önemli olayları. Kaynak: Cumhurbaşkanlığı forsu listesi ve TDV İslâm Ansiklopedisi.",
+    "attributes": [
+      {
+        "key": "event_date",
+        "name": "Tarih",
+        "value_type": "date",
+        "unit": "",
+        "decimal_places": 0,
+        "lower_label": "daha eski",
+        "higher_label": "daha yeni",
+        "required": true
+      },
+      {
+        "key": "end_date",
+        "name": "Yıkılış tarihi",
+        "value_type": "date",
+        "unit": "",
+        "decimal_places": 0,
+        "lower_label": "daha eski",
+        "higher_label": "daha yeni",
+        "required": false
+      },
+      {
+        "key": "lifespan_years",
+        "name": "Ömür",
+        "value_type": "number",
+        "unit": "yıl",
+        "decimal_places": 0,
+        "lower_label": "daha kısa",
+        "higher_label": "daha uzun",
+        "required": false
+      }
+    ],
+    "fields": []
+  },
+  "meta": {
+    "sources": {
+      "tr_early-states-1": "Cumhurbaşkanlığı forsu, 16 Türk devleti listesi (https://www.tccb.gov.tr/cumhurbaskanligi/resmi-simgeler/fors/)",
+      "tr_early-states-2": "TDV İslâm Ansiklopedisi, madde başlarındaki tarih aralığı",
+      "tr_early-wars-1 / events": "TDV İslâm Ansiklopedisi maddeleri (kart başına source_url)"
+    }
+  },
+  "decks": [
+    {
+      "key": "tr_early-states-1",
+      "name": "Devletler ve uygarlıklar",
+      "category": [
+        "Tarih",
+        "Türk tarihi",
+        "İlk Türk devletleri ve Selçuklular",
+        "Devletler ve uygarlıklar"
+      ],
+      "attributes": [
+        "event_date",
+        "end_date",
+        "lifespan_years"
+      ],
+      "price": null
+    },
+    {
+      "key": "tr_early-states-2",
+      "name": "Devletler ve uygarlıklar 2",
+      "category": [
+        "Tarih",
+        "Türk tarihi",
+        "İlk Türk devletleri ve Selçuklular",
+        "Devletler ve uygarlıklar"
+      ],
+      "attributes": [
+        "event_date",
+        "end_date",
+        "lifespan_years"
+      ],
+      "price": null
+    },
+    {
+      "key": "tr_early-wars-1",
+      "name": "Savaşlar",
+      "category": [
+        "Tarih",
+        "Türk tarihi",
+        "İlk Türk devletleri ve Selçuklular",
+        "Savaşlar"
+      ],
+      "attributes": [
+        "event_date"
+      ],
+      "price": null
+    },
+    {
+      "key": "tr_early-events-1",
+      "name": "Önemli olaylar",
+      "category": [
+        "Tarih",
+        "Türk tarihi",
+        "İlk Türk devletleri ve Selçuklular",
+        "Önemli olaylar"
+      ],
+      "attributes": [
+        "event_date"
+      ],
+      "price": null
+    },
+    {
+      "key": "tr_early-events-2",
+      "name": "Önemli olaylar 2",
+      "category": [
+        "Tarih",
+        "Türk tarihi",
+        "İlk Türk devletleri ve Selçuklular",
+        "Önemli olaylar"
+      ],
+      "attributes": [
+        "event_date"
+      ],
+      "price": null
+    }
+  ],
+  "cards": [
+    {
+      "external_key": "tccb-fors:Büyük Hun İmparatorluğu",
+      "subject_key": "buyuk-hun-imparatorlugu",
+      "deck": "tr_early-states-1",
+      "title": "Büyük Hun İmparatorluğu",
+      "subtitle": "kuruluş · Orta Asya",
+      "title_lang": "tr",
+      "popularity": 80,
+      "tags": [
+        "Dönem: İslamiyet öncesi",
+        "Bölge: Orta Asya"
+      ],
+      "source_url": "https://www.tccb.gov.tr/cumhurbaskanligi/resmi-simgeler/fors/",
+      "event_date": "-204",
+      "end_date": "216",
+      "lifespan_years": 419
+    },
+    {
+      "external_key": "tccb-fors:Avrupa Hun İmparatorluğu",
+      "subject_key": "avrupa-hun-imparatorlugu",
+      "deck": "tr_early-states-1",
+      "title": "Avrupa Hun İmparatorluğu",
+      "subtitle": "kuruluş · Avrupa",
+      "title_lang": "tr",
+      "popularity": 70,
+      "tags": [
+        "Dönem: İslamiyet öncesi",
+        "Bölge: Avrupa"
+      ],
+      "source_url": "https://www.tccb.gov.tr/cumhurbaskanligi/resmi-simgeler/fors/",
+      "event_date": "375",
+      "end_date": "469",
+      "lifespan_years": 94
+    },
+    {
+      "external_key": "tccb-fors:Ak Hun İmparatorluğu",
+      "subject_key": "ak-hun-imparatorlugu",
+      "deck": "tr_early-states-1",
+      "title": "Ak Hun İmparatorluğu",
+      "subtitle": "kuruluş · Orta Asya",
+      "title_lang": "tr",
+      "popularity": 50,
+      "tags": [
+        "Dönem: İslamiyet öncesi",
+        "Bölge: Orta Asya"
+      ],
+      "source_url": "https://www.tccb.gov.tr/cumhurbaskanligi/resmi-simgeler/fors/",
+      "event_date": "420",
+      "end_date": "552",
+      "lifespan_years": 132
+    },
+    {
+      "external_key": "tccb-fors:Göktürk İmparatorluğu",
+      "subject_key": "gokturk-devleti",
+      "deck": "tr_early-states-1",
+      "title": "Göktürk İmparatorluğu",
+      "subtitle": "kuruluş · Orta Asya",
+      "title_lang": "tr",
+      "popularity": 85,
+      "tags": [
+        "Dönem: İslamiyet öncesi",
+        "Bölge: Orta Asya"
+      ],
+      "source_url": "https://www.tccb.gov.tr/cumhurbaskanligi/resmi-simgeler/fors/",
+      "event_date": "552",
+      "end_date": "745",
+      "lifespan_years": 193
+    },
+    {
+      "external_key": "tccb-fors:Avar İmparatorluğu",
+      "subject_key": "avar-kaganligi",
+      "deck": "tr_early-states-1",
+      "title": "Avar İmparatorluğu",
+      "subtitle": "kuruluş · Avrupa",
+      "title_lang": "tr",
+      "popularity": 50,
+      "tags": [
+        "Dönem: İslamiyet öncesi",
+        "Bölge: Avrupa"
+      ],
+      "source_url": "https://www.tccb.gov.tr/cumhurbaskanligi/resmi-simgeler/fors/",
+      "event_date": "565",
+      "end_date": "835",
+      "lifespan_years": 270
+    },
+    {
+      "external_key": "tccb-fors:Hazar İmparatorluğu",
+      "subject_key": "hazar-kaganligi",
+      "deck": "tr_early-states-1",
+      "title": "Hazar İmparatorluğu",
+      "subtitle": "kuruluş · Kafkasya",
+      "title_lang": "tr",
+      "popularity": 55,
+      "tags": [
+        "Dönem: İslamiyet öncesi",
+        "Bölge: Kafkasya"
+      ],
+      "source_url": "https://www.tccb.gov.tr/cumhurbaskanligi/resmi-simgeler/fors/",
+      "event_date": "651",
+      "end_date": "983",
+      "lifespan_years": 332
+    },
+    {
+      "external_key": "tccb-fors:Gazneliler",
+      "subject_key": "gazneliler",
+      "deck": "tr_early-states-1",
+      "title": "Gazneliler",
+      "subtitle": "kuruluş · Afganistan",
+      "title_lang": "tr",
+      "popularity": 60,
+      "tags": [
+        "Dönem: İslamiyet sonrası",
+        "Bölge: Afganistan"
+      ],
+      "source_url": "https://www.tccb.gov.tr/cumhurbaskanligi/resmi-simgeler/fors/",
+      "event_date": "962",
+      "end_date": "1183",
+      "lifespan_years": 221
+    },
+    {
+      "external_key": "tccb-fors:Büyük Selçuklu İmparatorluğu",
+      "subject_key": "buyuk-selcuklu-devleti",
+      "deck": "tr_early-states-1",
+      "title": "Büyük Selçuklu İmparatorluğu",
+      "subtitle": "kuruluş · İran",
+      "title_lang": "tr",
+      "popularity": 90,
+      "tags": [
+        "Dönem: İslamiyet sonrası",
+        "Bölge: İran"
+      ],
+      "source_url": "https://www.tccb.gov.tr/cumhurbaskanligi/resmi-simgeler/fors/",
+      "event_date": "1040",
+      "end_date": "1157",
+      "lifespan_years": 117
+    },
+    {
+      "external_key": "tccb-fors:Harzemşahlar",
+      "subject_key": "harzemsahlar",
+      "deck": "tr_early-states-1",
+      "title": "Harzemşahlar",
+      "subtitle": "kuruluş · Orta Asya",
+      "title_lang": "tr",
+      "popularity": 50,
+      "tags": [
+        "Dönem: İslamiyet sonrası",
+        "Bölge: Orta Asya"
+      ],
+      "source_url": "https://www.tccb.gov.tr/cumhurbaskanligi/resmi-simgeler/fors/",
+      "event_date": "1097",
+      "end_date": "1231",
+      "lifespan_years": 134
+    },
+    {
+      "external_key": "tccb-fors:Altınordu Devleti",
+      "subject_key": "altin-orda-devleti",
+      "deck": "tr_early-states-1",
+      "title": "Altın Orda Devleti",
+      "subtitle": "kuruluş · İdil boyu",
+      "title_lang": "tr",
+      "popularity": 55,
+      "tags": [
+        "Bölge: İdil boyu"
+      ],
+      "source_url": "https://www.tccb.gov.tr/cumhurbaskanligi/resmi-simgeler/fors/",
+      "event_date": "1236",
+      "end_date": "1502",
+      "lifespan_years": 266
+    },
+    {
+      "external_key": "tccb-fors:Büyük Timur İmparatorluğu",
+      "subject_key": "timur-imparatorlugu",
+      "deck": "tr_early-states-1",
+      "title": "Timur İmparatorluğu",
+      "subtitle": "kuruluş · Orta Asya",
+      "title_lang": "tr",
+      "popularity": 70,
+      "tags": [
+        "Dönem: İslamiyet sonrası",
+        "Bölge: Orta Asya"
+      ],
+      "source_url": "https://www.tccb.gov.tr/cumhurbaskanligi/resmi-simgeler/fors/",
+      "event_date": "1368",
+      "end_date": "1501",
+      "lifespan_years": 133
+    },
+    {
+      "external_key": "tccb-fors:Babür İmparatorluğu",
+      "subject_key": "babur-imparatorlugu",
+      "deck": "tr_early-states-1",
+      "title": "Babür İmparatorluğu",
+      "subtitle": "kuruluş · Hindistan",
+      "title_lang": "tr",
+      "popularity": 65,
+      "tags": [
+        "Dönem: İslamiyet sonrası",
+        "Bölge: Hindistan"
+      ],
+      "source_url": "https://www.tccb.gov.tr/cumhurbaskanligi/resmi-simgeler/fors/",
+      "event_date": "1526",
+      "end_date": "1858",
+      "lifespan_years": 332
+    },
+    {
+      "external_key": "tdv:uygurlar",
+      "subject_key": "uygur-kaganligi",
+      "deck": "tr_early-states-2",
+      "title": "Uygur Kağanlığı",
+      "subtitle": "kuruluş · Orta Asya",
+      "title_lang": "tr",
+      "popularity": 70,
+      "tags": [
+        "Dönem: İslamiyet öncesi",
+        "Bölge: Orta Asya"
+      ],
+      "source_url": "https://islamansiklopedisi.org.tr/uygurlar",
+      "event_date": "745",
+      "end_date": "840",
+      "lifespan_years": 95
+    },
+    {
+      "external_key": "tdv:karahanlilar",
+      "subject_key": "karahanlilar",
+      "deck": "tr_early-states-2",
+      "title": "Karahanlılar",
+      "subtitle": "kuruluş · Orta Asya",
+      "title_lang": "tr",
+      "popularity": 75,
+      "tags": [
+        "Bölge: Orta Asya"
+      ],
+      "source_url": "https://islamansiklopedisi.org.tr/karahanlilar",
+      "event_date": "840",
+      "end_date": "1212",
+      "lifespan_years": 372
+    },
+    {
+      "external_key": "tdv:tolunogullari",
+      "subject_key": "tolunogullari",
+      "deck": "tr_early-states-2",
+      "title": "Tolunoğulları",
+      "subtitle": "kuruluş · Mısır",
+      "title_lang": "tr",
+      "popularity": 45,
+      "tags": [
+        "Dönem: İslamiyet sonrası",
+        "Bölge: Mısır"
+      ],
+      "source_url": "https://islamansiklopedisi.org.tr/tolunogullari",
+      "event_date": "868",
+      "end_date": "905",
+      "lifespan_years": 37
+    },
+    {
+      "external_key": "tdv:danismendliler",
+      "subject_key": "danismendliler",
+      "deck": "tr_early-states-2",
+      "title": "Danişmendliler",
+      "subtitle": "kuruluş · Anadolu",
+      "title_lang": "tr",
+      "popularity": 55,
+      "tags": [
+        "Dönem: İslamiyet sonrası",
+        "Bölge: Anadolu"
+      ],
+      "source_url": "https://islamansiklopedisi.org.tr/danismendliler",
+      "event_date": "1071",
+      "end_date": "1178",
+      "lifespan_years": 107
+    },
+    {
+      "external_key": "tdv:saltuklular",
+      "subject_key": "saltuklular",
+      "deck": "tr_early-states-2",
+      "title": "Saltuklular",
+      "subtitle": "kuruluş · Anadolu",
+      "title_lang": "tr",
+      "popularity": 50,
+      "tags": [
+        "Dönem: İslamiyet sonrası",
+        "Bölge: Anadolu"
+      ],
+      "source_url": "https://islamansiklopedisi.org.tr/saltuklular",
+      "event_date": "1071",
+      "end_date": "1202",
+      "lifespan_years": 131
+    },
+    {
+      "external_key": "tdv:selcuklular#anadolu",
+      "subject_key": "turkiye-selcuklu-devleti",
+      "deck": "tr_early-states-2",
+      "title": "Türkiye Selçuklu Devleti",
+      "subtitle": "kuruluş · Anadolu",
+      "title_lang": "tr",
+      "popularity": 85,
+      "tags": [
+        "Dönem: İslamiyet sonrası",
+        "Bölge: Anadolu"
+      ],
+      "source_url": "https://islamansiklopedisi.org.tr/selcuklular",
+      "event_date": "1075",
+      "end_date": "1308",
+      "lifespan_years": 233
+    },
+    {
+      "external_key": "tdv:artuklular",
+      "subject_key": "artuklular",
+      "deck": "tr_early-states-2",
+      "title": "Artuklular",
+      "subtitle": "kuruluş · Anadolu",
+      "title_lang": "tr",
+      "popularity": 55,
+      "tags": [
+        "Dönem: İslamiyet sonrası",
+        "Bölge: Anadolu"
+      ],
+      "source_url": "https://islamansiklopedisi.org.tr/artuklular",
+      "event_date": "1102",
+      "end_date": "1409",
+      "lifespan_years": 307
+    },
+    {
+      "external_key": "tdv:zengiler",
+      "subject_key": "zengiler",
+      "deck": "tr_early-states-2",
+      "title": "Zengiler",
+      "subtitle": "kuruluş · Orta Doğu",
+      "title_lang": "tr",
+      "popularity": 45,
+      "tags": [
+        "Dönem: İslamiyet sonrası",
+        "Bölge: Orta Doğu"
+      ],
+      "source_url": "https://islamansiklopedisi.org.tr/zengiler",
+      "event_date": "1127",
+      "end_date": "1233",
+      "lifespan_years": 106
+    },
+    {
+      "external_key": "tdv:memlukler",
+      "subject_key": "memlukler",
+      "deck": "tr_early-states-2",
+      "title": "Memlükler",
+      "subtitle": "kuruluş · Mısır",
+      "title_lang": "tr",
+      "popularity": 60,
+      "tags": [
+        "Dönem: İslamiyet sonrası",
+        "Bölge: Mısır"
+      ],
+      "source_url": "https://islamansiklopedisi.org.tr/memlukler",
+      "event_date": "1250",
+      "end_date": "1517",
+      "lifespan_years": 267
+    },
+    {
+      "external_key": "tdv:karamanogullari",
+      "subject_key": "karamanogullari",
+      "deck": "tr_early-states-2",
+      "title": "Karamanoğulları",
+      "subtitle": "kuruluş · Anadolu",
+      "title_lang": "tr",
+      "popularity": 65,
+      "tags": [
+        "Dönem: İslamiyet sonrası",
+        "Bölge: Anadolu"
+      ],
+      "source_url": "https://islamansiklopedisi.org.tr/karamanogullari",
+      "event_date": "1256",
+      "end_date": "1474",
+      "lifespan_years": 218
+    },
+    {
+      "external_key": "tdv:akkoyunlular",
+      "subject_key": "akkoyunlular",
+      "deck": "tr_early-states-2",
+      "title": "Akkoyunlular",
+      "subtitle": "kuruluş · Doğu Anadolu",
+      "title_lang": "tr",
+      "popularity": 60,
+      "tags": [
+        "Dönem: İslamiyet sonrası",
+        "Bölge: Anadolu"
+      ],
+      "source_url": "https://islamansiklopedisi.org.tr/akkoyunlular",
+      "event_date": "1340",
+      "end_date": "1514",
+      "lifespan_years": 174
+    },
+    {
+      "external_key": "tdv:karakoyunlular",
+      "subject_key": "karakoyunlular",
+      "deck": "tr_early-states-2",
+      "title": "Karakoyunlular",
+      "subtitle": "kuruluş · Doğu Anadolu",
+      "title_lang": "tr",
+      "popularity": 55,
+      "tags": [
+        "Dönem: İslamiyet sonrası",
+        "Bölge: Anadolu"
+      ],
+      "source_url": "https://islamansiklopedisi.org.tr/karakoyunlular",
+      "event_date": "1351",
+      "end_date": "1469",
+      "lifespan_years": 118
+    },
+    {
+      "external_key": "tdv:talas-savasi",
+      "deck": "tr_early-wars-1",
+      "title": "Talas Savaşı",
+      "subtitle": "Karluklar ve Araplar – Çin",
+      "title_lang": "tr",
+      "popularity": 75,
+      "tags": [
+        "Bölge: Orta Asya"
+      ],
+      "source_url": "https://islamansiklopedisi.org.tr/talas-savasi",
+      "event_date": "751-07"
+    },
+    {
+      "external_key": "tdv:selcuklular#dandanakan",
+      "deck": "tr_early-wars-1",
+      "title": "Dandanakan Savaşı",
+      "subtitle": "Selçuklular – Gazneliler",
+      "title_lang": "tr",
+      "popularity": 80,
+      "tags": [
+        "Dönem: İslamiyet sonrası",
+        "Bölge: Orta Asya"
+      ],
+      "source_url": "https://islamansiklopedisi.org.tr/selcuklular",
+      "event_date": "1040-05-23"
+    },
+    {
+      "external_key": "tdv:aras#pasinler",
+      "deck": "tr_early-wars-1",
+      "title": "Pasinler Savaşı",
+      "subtitle": "Selçuklular – Bizans",
+      "title_lang": "tr",
+      "popularity": 60,
+      "tags": [
+        "Dönem: İslamiyet sonrası",
+        "Bölge: Anadolu"
+      ],
+      "source_url": "https://islamansiklopedisi.org.tr/aras",
+      "event_date": "1048-09-18"
+    },
+    {
+      "external_key": "tdv:selcuklular#malazgirt",
+      "deck": "tr_early-wars-1",
+      "title": "Malazgirt Savaşı",
+      "subtitle": "Alparslan – Romen Diyojen",
+      "title_lang": "tr",
+      "popularity": 95,
+      "tags": [
+        "Dönem: İslamiyet sonrası",
+        "Bölge: Anadolu"
+      ],
+      "source_url": "https://islamansiklopedisi.org.tr/selcuklular",
+      "event_date": "1071-08-26"
+    },
+    {
+      "external_key": "tdv:selcuklular#eskisehir",
+      "deck": "tr_early-wars-1",
+      "title": "Eskişehir Savaşı",
+      "subtitle": "I. Kılıçarslan – Haçlılar",
+      "title_lang": "tr",
+      "popularity": 45,
+      "tags": [
+        "Dönem: İslamiyet sonrası",
+        "Bölge: Anadolu"
+      ],
+      "source_url": "https://islamansiklopedisi.org.tr/selcuklular",
+      "event_date": "1097-07"
+    },
+    {
+      "external_key": "tdv:burhan-ailesi#katvan",
+      "deck": "tr_early-wars-1",
+      "title": "Katvan Savaşı",
+      "subtitle": "Sultan Sencer – Karahıtaylar",
+      "title_lang": "tr",
+      "popularity": 55,
+      "tags": [
+        "Dönem: İslamiyet sonrası",
+        "Bölge: Orta Asya"
+      ],
+      "source_url": "https://islamansiklopedisi.org.tr/burhan-ailesi",
+      "event_date": "1141-09-09"
+    },
+    {
+      "external_key": "tdv:haclilar#urfa",
+      "deck": "tr_early-wars-1",
+      "title": "Urfa'nın fethi",
+      "subtitle": "İmadüddin Zengi – Haçlılar",
+      "title_lang": "tr",
+      "popularity": 45,
+      "tags": [
+        "Dönem: İslamiyet sonrası",
+        "Bölge: Anadolu"
+      ],
+      "source_url": "https://islamansiklopedisi.org.tr/haclilar",
+      "event_date": "1144-12-24"
+    },
+    {
+      "external_key": "tdv:selcuklular#miryokefalon",
+      "deck": "tr_early-wars-1",
+      "title": "Miryokefalon Savaşı",
+      "subtitle": "II. Kılıçarslan – Bizans",
+      "title_lang": "tr",
+      "popularity": 75,
+      "tags": [
+        "Dönem: İslamiyet sonrası",
+        "Bölge: Anadolu"
+      ],
+      "source_url": "https://islamansiklopedisi.org.tr/selcuklular",
+      "event_date": "1176-09-17"
+    },
+    {
+      "external_key": "tdv:celaleddin-harizmsah#sind",
+      "deck": "tr_early-wars-1",
+      "title": "Sind Savaşı",
+      "subtitle": "Celâleddin Harzemşah – Cengiz Han",
+      "title_lang": "tr",
+      "popularity": 45,
+      "tags": [
+        "Dönem: İslamiyet sonrası",
+        "Bölge: Hindistan"
+      ],
+      "source_url": "https://islamansiklopedisi.org.tr/celaleddin-harizmsah",
+      "event_date": "1221-11-26"
+    },
+    {
+      "external_key": "tdv:celaleddin-harizmsah#yassicemen",
+      "deck": "tr_early-wars-1",
+      "title": "Yassıçemen Savaşı",
+      "subtitle": "Alâeddin Keykubad – Celâleddin Harzemşah",
+      "title_lang": "tr",
+      "popularity": 60,
+      "tags": [
+        "Dönem: İslamiyet sonrası",
+        "Bölge: Anadolu"
+      ],
+      "source_url": "https://islamansiklopedisi.org.tr/celaleddin-harizmsah",
+      "event_date": "1230-08"
+    },
+    {
+      "external_key": "tdv:selcuklular#kosedag",
+      "deck": "tr_early-wars-1",
+      "title": "Kösedağ Savaşı",
+      "subtitle": "Türkiye Selçukluları – Moğollar",
+      "title_lang": "tr",
+      "popularity": 70,
+      "tags": [
+        "Dönem: İslamiyet sonrası",
+        "Bölge: Anadolu"
+      ],
+      "source_url": "https://islamansiklopedisi.org.tr/selcuklular",
+      "event_date": "1243-07"
+    },
+    {
+      "external_key": "tdv:babur#hanua",
+      "deck": "tr_early-wars-1",
+      "title": "Hanua Savaşı",
+      "subtitle": "Babür – Rânâ Sangâ",
+      "title_lang": "tr",
+      "popularity": 40,
+      "tags": [
+        "Dönem: İslamiyet sonrası",
+        "Bölge: Hindistan"
+      ],
+      "source_url": "https://islamansiklopedisi.org.tr/babur",
+      "event_date": "1527-03"
+    },
+    {
+      "external_key": "tdv:turk#mete",
+      "deck": "tr_early-events-1",
+      "title": "Mete Han tahta çıkıyor",
+      "subtitle": "Asya Hunları",
+      "title_lang": "tr",
+      "popularity": 75,
+      "tags": [
+        "Dönem: İslamiyet öncesi",
+        "Bölge: Orta Asya"
+      ],
+      "source_url": "https://islamansiklopedisi.org.tr/turk",
+      "event_date": "-209",
+      "subject_key": "mete-han"
+    },
+    {
+      "external_key": "tdv:turk#attila",
+      "deck": "tr_early-events-1",
+      "title": "Attila'nın ölümü",
+      "subtitle": "Avrupa Hunları",
+      "title_lang": "tr",
+      "popularity": 70,
+      "tags": [
+        "Dönem: İslamiyet öncesi",
+        "Bölge: Avrupa"
+      ],
+      "source_url": "https://islamansiklopedisi.org.tr/turk",
+      "event_date": "453",
+      "subject_key": "attila"
+    },
+    {
+      "external_key": "tdv:orhon-yazitlari#kul-tigin",
+      "deck": "tr_early-events-1",
+      "title": "Kül Tigin yazıtı dikiliyor",
+      "subtitle": "Orhun yazıtları · Göktürkler",
+      "title_lang": "tr",
+      "popularity": 80,
+      "tags": [
+        "Dönem: İslamiyet öncesi",
+        "Bölge: Orta Asya"
+      ],
+      "source_url": "https://islamansiklopedisi.org.tr/orhon-yazitlari",
+      "event_date": "732"
+    },
+    {
+      "external_key": "tdv:ibn-fadlan",
+      "deck": "tr_early-events-1",
+      "title": "İbn Fazlan İdil Bulgarlarında",
+      "subtitle": "Abbasi elçiliği",
+      "title_lang": "tr",
+      "popularity": 45,
+      "tags": [
+        "Bölge: İdil boyu"
+      ],
+      "source_url": "https://islamansiklopedisi.org.tr/ibn-fadlan",
+      "event_date": "922-05-12"
+    },
+    {
+      "external_key": "tdv:mahmud-i-gaznevi#somnat",
+      "deck": "tr_early-events-1",
+      "title": "Gazneli Mahmud Somnat'ı alıyor",
+      "subtitle": "Hindistan seferleri",
+      "title_lang": "tr",
+      "popularity": 50,
+      "tags": [
+        "Dönem: İslamiyet sonrası",
+        "Bölge: Hindistan"
+      ],
+      "source_url": "https://islamansiklopedisi.org.tr/mahmud-i-gaznevi",
+      "event_date": "1026-01-08",
+      "subject_key": "gazneli-mahmud"
+    },
+    {
+      "external_key": "tdv:selcuklular#bagdat",
+      "deck": "tr_early-events-1",
+      "title": "Tuğrul Bey Bağdat'a giriyor",
+      "subtitle": "Halifenin daveti",
+      "title_lang": "tr",
+      "popularity": 70,
+      "tags": [
+        "Dönem: İslamiyet sonrası",
+        "Bölge: Orta Doğu"
+      ],
+      "source_url": "https://islamansiklopedisi.org.tr/selcuklular",
+      "event_date": "1055-12-18",
+      "subject_key": "tugrul-bey"
+    },
+    {
+      "external_key": "tdv:selcuklular#alparslan",
+      "deck": "tr_early-events-1",
+      "title": "Alparslan'ın ölümü",
+      "subtitle": "Ceyhun seferi",
+      "title_lang": "tr",
+      "popularity": 70,
+      "tags": [
+        "Dönem: İslamiyet sonrası",
+        "Bölge: Orta Asya"
+      ],
+      "source_url": "https://islamansiklopedisi.org.tr/selcuklular",
+      "event_date": "1072-11-24",
+      "subject_key": "alparslan"
+    },
+    {
+      "external_key": "tdv:selcuklular#nisabur",
+      "deck": "tr_early-events-1",
+      "title": "Tuğrul Bey Nişabur'a giriyor",
+      "subtitle": "Selçuklular · Horasan",
+      "title_lang": "tr",
+      "popularity": 55,
+      "tags": [
+        "Dönem: İslamiyet sonrası",
+        "Bölge: İran"
+      ],
+      "source_url": "https://islamansiklopedisi.org.tr/selcuklular",
+      "event_date": "1038"
+    },
+    {
+      "external_key": "tdv:selcuklular#sinop",
+      "deck": "tr_early-events-1",
+      "title": "Sinop'un fethi",
+      "subtitle": "I. İzzeddin Keykâvus",
+      "title_lang": "tr",
+      "popularity": 55,
+      "tags": [
+        "Dönem: İslamiyet sonrası",
+        "Bölge: Anadolu"
+      ],
+      "source_url": "https://islamansiklopedisi.org.tr/selcuklular",
+      "event_date": "1214"
+    },
+    {
+      "external_key": "tdv:selcuklular#babai",
+      "deck": "tr_early-events-1",
+      "title": "Babaî İsyanı",
+      "subtitle": "Türkiye Selçukluları",
+      "title_lang": "tr",
+      "popularity": 60,
+      "tags": [
+        "Dönem: İslamiyet sonrası",
+        "Bölge: Anadolu"
+      ],
+      "source_url": "https://islamansiklopedisi.org.tr/selcuklular",
+      "event_date": "1240"
+    },
+    {
+      "external_key": "tdv:mevlana-celaleddin-i-rumi#olum",
+      "deck": "tr_early-events-1",
+      "title": "Mevlânâ'nın ölümü",
+      "subtitle": "Konya",
+      "title_lang": "tr",
+      "popularity": 80,
+      "tags": [
+        "Dönem: İslamiyet sonrası",
+        "Bölge: Anadolu"
+      ],
+      "source_url": "https://islamansiklopedisi.org.tr/mevlana-celaleddin-i-rumi",
+      "event_date": "1273-12-17",
+      "subject_key": "mevlana-celaleddin-rumi"
+    },
+    {
+      "external_key": "tdv:babur#olum",
+      "deck": "tr_early-events-1",
+      "title": "Babür Şah'ın ölümü",
+      "subtitle": "Agra",
+      "title_lang": "tr",
+      "popularity": 45,
+      "tags": [
+        "Dönem: İslamiyet sonrası",
+        "Bölge: Hindistan"
+      ],
+      "source_url": "https://islamansiklopedisi.org.tr/babur",
+      "event_date": "1530-12-26",
+      "subject_key": "babur-sah"
+    },
+    {
+      "external_key": "tdv:turk#hun-bolunme",
+      "deck": "tr_early-events-2",
+      "title": "Hunlar ikiye ayrılıyor",
+      "subtitle": "Kuzey ve Güney Hunları",
+      "title_lang": "tr",
+      "popularity": 55,
+      "tags": [
+        "Dönem: İslamiyet öncesi",
+        "Bölge: Orta Asya"
+      ],
+      "source_url": "https://islamansiklopedisi.org.tr/turk",
+      "event_date": "48"
+    },
+    {
+      "external_key": "tdv:orhon-yazitlari#bilge-kagan",
+      "deck": "tr_early-events-2",
+      "title": "Bilge Kağan yazıtı dikiliyor",
+      "subtitle": "Orhun yazıtları · Göktürkler",
+      "title_lang": "tr",
+      "popularity": 70,
+      "tags": [
+        "Dönem: İslamiyet öncesi",
+        "Bölge: Orta Asya"
+      ],
+      "source_url": "https://islamansiklopedisi.org.tr/orhon-yazitlari",
+      "event_date": "735"
+    },
+    {
+      "external_key": "tdv:mahmud-i-gaznevi#tahta",
+      "deck": "tr_early-events-2",
+      "title": "Gazneli Mahmud tahta çıkıyor",
+      "subtitle": "Gazneliler",
+      "title_lang": "tr",
+      "popularity": 55,
+      "tags": [
+        "Dönem: İslamiyet sonrası",
+        "Bölge: Afganistan"
+      ],
+      "source_url": "https://islamansiklopedisi.org.tr/mahmud-i-gaznevi",
+      "event_date": "998-03",
+      "subject_key": "gazneli-mahmud"
+    },
+    {
+      "external_key": "tdv:selcuklular#meliksah",
+      "deck": "tr_early-events-2",
+      "title": "Melikşah'ın ölümü",
+      "subtitle": "Büyük Selçuklu",
+      "title_lang": "tr",
+      "popularity": 60,
+      "tags": [
+        "Dönem: İslamiyet sonrası",
+        "Bölge: İran"
+      ],
+      "source_url": "https://islamansiklopedisi.org.tr/selcuklular",
+      "event_date": "1092",
+      "subject_key": "meliksah"
+    },
+    {
+      "external_key": "tdv:selcuklular#unvan",
+      "deck": "tr_early-events-2",
+      "title": "Tuğrul Bey'e \"Doğunun ve Batının hükümdarı\" unvanı",
+      "subtitle": "Abbasi halifesi",
+      "title_lang": "tr",
+      "popularity": 50,
+      "tags": [
+        "Dönem: İslamiyet sonrası",
+        "Bölge: Orta Doğu"
+      ],
+      "source_url": "https://islamansiklopedisi.org.tr/selcuklular",
+      "event_date": "1058-01",
+      "subject_key": "tugrul-bey"
+    },
+    {
+      "external_key": "tdv:celaleddin-harizmsah#olum",
+      "deck": "tr_early-events-2",
+      "title": "Celâleddin Harzemşah'ın ölümü",
+      "subtitle": "Âmid dağları",
+      "title_lang": "tr",
+      "popularity": 50,
+      "tags": [
+        "Dönem: İslamiyet sonrası",
+        "Bölge: Anadolu"
+      ],
+      "source_url": "https://islamansiklopedisi.org.tr/celaleddin-harizmsah",
+      "event_date": "1231",
+      "subject_key": "celaleddin-harzemsah"
+    },
+    {
+      "external_key": "tdv:selcuklular#sencer",
+      "deck": "tr_early-events-2",
+      "title": "Sultan Sencer Oğuzlara esir düşüyor",
+      "subtitle": "Büyük Selçuklu",
+      "title_lang": "tr",
+      "popularity": 55,
+      "tags": [
+        "Dönem: İslamiyet sonrası",
+        "Bölge: Orta Asya"
+      ],
+      "source_url": "https://islamansiklopedisi.org.tr/selcuklular",
+      "event_date": "1153-04",
+      "subject_key": "sultan-sencer"
+    },
+    {
+      "external_key": "tdv:selcuklular#antalya",
+      "deck": "tr_early-events-2",
+      "title": "Antalya'nın fethi",
+      "subtitle": "I. Gıyaseddin Keyhüsrev",
+      "title_lang": "tr",
+      "popularity": 55,
+      "tags": [
+        "Dönem: İslamiyet sonrası",
+        "Bölge: Anadolu"
+      ],
+      "source_url": "https://islamansiklopedisi.org.tr/selcuklular",
+      "event_date": "1207"
+    },
+    {
+      "external_key": "tdv:mevlana-celaleddin-i-rumi#sems",
+      "deck": "tr_early-events-2",
+      "title": "Mevlânâ ile Şems buluşuyor",
+      "subtitle": "Konya",
+      "title_lang": "tr",
+      "popularity": 60,
+      "tags": [
+        "Dönem: İslamiyet sonrası",
+        "Bölge: Anadolu"
+      ],
+      "source_url": "https://islamansiklopedisi.org.tr/mevlana-celaleddin-i-rumi",
+      "event_date": "1244",
+      "subject_key": "mevlana-celaleddin-rumi"
+    },
+    {
+      "external_key": "tdv:mehmed-bey-karamanoglu#turkce",
+      "deck": "tr_early-events-2",
+      "title": "Karamanoğlu Mehmed Bey'in Türkçe kararı",
+      "subtitle": "Konya",
+      "title_lang": "tr",
+      "popularity": 70,
+      "tags": [
+        "Dönem: İslamiyet sonrası",
+        "Bölge: Anadolu"
+      ],
+      "source_url": "https://islamansiklopedisi.org.tr/mehmed-bey-karamanoglu",
+      "event_date": "1277",
+      "subject_key": "karamanoglu-mehmed-bey"
+    },
+    {
+      "external_key": "tdv:ulug-bey#olum",
+      "deck": "tr_early-events-2",
+      "title": "Uluğ Bey'in ölümü",
+      "subtitle": "Timurlular · Semerkant",
+      "title_lang": "tr",
+      "popularity": 50,
+      "tags": [
+        "Dönem: İslamiyet sonrası",
+        "Bölge: Orta Asya"
+      ],
+      "source_url": "https://islamansiklopedisi.org.tr/ulug-bey",
+      "event_date": "1449",
+      "subject_key": "ulug-bey"
+    },
+    {
+      "external_key": "tdv:babur#kabil",
+      "deck": "tr_early-events-2",
+      "title": "Babür Kâbil'i alıyor",
+      "subtitle": "Babür Şah",
+      "title_lang": "tr",
+      "popularity": 40,
+      "tags": [
+        "Dönem: İslamiyet sonrası",
+        "Bölge: Afganistan"
+      ],
+      "source_url": "https://islamansiklopedisi.org.tr/babur",
+      "event_date": "1504",
+      "subject_key": "babur-sah"
+    }
+  ]
+}

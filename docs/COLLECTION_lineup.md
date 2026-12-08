@@ -116,7 +116,7 @@ Durum: bekliyor · toplanıyor · yüklendi (deste / kart). Sıra = HIERARCHY s�
 
 | # | Set | Oynanış kategorisi | Durum |
 |---|---|---|---|
-| 1.1 | tr_early | İlk Türk devletleri ve Selçuklular | toplanıyor |
+| 1.1 | tr_early | İlk Türk devletleri ve Selçuklular | yüklendi (5 / 60) |
 | 1.2 | ottoman | Osmanlı | yüklendi (6 / 72) |
 | 1.3 | tr_republic | Kurtuluş Savaşı ve Cumhuriyet | yüklendi (6 / 72) |
 | 1.4 | ancient | İlk Çağ | yüklendi (4 / 48) |
