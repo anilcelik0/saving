@@ -1,0 +1,974 @@
+{
+ "card_type": "world_figures",
+ "definition": {
+  "key": "world_figures",
+  "name": "Dünya tarihinden kişi",
+  "emoji": "🌍",
+  "description": "Dünya tarihinin hükümdarları, liderleri ve kâşifleri (vefat etmiş kişiler).",
+  "attributes": [
+   {
+    "key": "birth_date",
+    "name": "Doğum tarihi",
+    "value_type": "date",
+    "unit": "",
+    "decimal_places": 0,
+    "lower_label": "daha yaşlı",
+    "higher_label": "daha genç",
+    "required": true
+   },
+   {
+    "key": "reign_start",
+    "name": "Tahta çıkış",
+    "value_type": "date",
+    "unit": "",
+    "decimal_places": 0,
+    "lower_label": "daha önce",
+    "higher_label": "daha sonra",
+    "required": false
+   },
+   {
+    "key": "reign_years",
+    "name": "Hüküm süresi",
+    "value_type": "number",
+    "unit": "yıl",
+    "decimal_places": 0,
+    "lower_label": "daha kısa",
+    "higher_label": "daha uzun",
+    "required": false
+   },
+   {
+    "key": "death_date",
+    "name": "Ölüm tarihi",
+    "value_type": "date",
+    "unit": "",
+    "decimal_places": 0,
+    "lower_label": "daha önce",
+    "higher_label": "daha sonra",
+    "required": false
+   },
+   {
+    "key": "lifespan_years",
+    "name": "Ömür",
+    "value_type": "number",
+    "unit": "yıl",
+    "decimal_places": 0,
+    "lower_label": "daha kısa",
+    "higher_label": "daha uzun",
+    "required": false
+   }
+  ],
+  "fields": []
+ },
+ "decks": [
+  {
+   "key": "world-figures-rulers-1",
+   "name": "Hükümdarlar",
+   "category": [
+    "Tarih",
+    "Tarihî kişiler",
+    "Dünya tarihinden kişiler",
+    "Hükümdarlar"
+   ],
+   "attributes": [
+    "birth_date",
+    "reign_start",
+    "reign_years",
+    "death_date",
+    "lifespan_years"
+   ],
+   "price": null
+  },
+  {
+   "key": "world-figures-rulers-2",
+   "name": "Hükümdarlar 2",
+   "category": [
+    "Tarih",
+    "Tarihî kişiler",
+    "Dünya tarihinden kişiler",
+    "Hükümdarlar"
+   ],
+   "attributes": [
+    "birth_date",
+    "reign_start",
+    "reign_years",
+    "death_date",
+    "lifespan_years"
+   ],
+   "price": null
+  },
+  {
+   "key": "world-figures-leaders-1",
+   "name": "Liderler ve kâşifler",
+   "category": [
+    "Tarih",
+    "Tarihî kişiler",
+    "Dünya tarihinden kişiler",
+    "Liderler ve kâşifler"
+   ],
+   "attributes": [
+    "birth_date",
+    "death_date",
+    "lifespan_years"
+   ],
+   "price": null
+  },
+  {
+   "key": "world-figures-leaders-2",
+   "name": "Liderler ve kâşifler 2",
+   "category": [
+    "Tarih",
+    "Tarihî kişiler",
+    "Dünya tarihinden kişiler",
+    "Liderler ve kâşifler"
+   ],
+   "attributes": [
+    "birth_date",
+    "death_date",
+    "lifespan_years"
+   ],
+   "price": null
+  }
+ ],
+ "cards": [
+  {
+   "external_key": "enwiki:Alexander the Great",
+   "subject_key": "buyuk-iskender",
+   "deck": "world-figures-rulers-1",
+   "title": "Büyük İskender",
+   "subtitle": "Makedonya kralı",
+   "title_lang": "tr",
+   "popularity": 95,
+   "tags": [
+    "Kıta: Avrupa"
+   ],
+   "source_url": "https://en.wikipedia.org/wiki/Alexander_the_Great",
+   "birth_date": "-356-07",
+   "reign_start": "-336-10",
+   "reign_years": 12,
+   "death_date": "-323-06",
+   "lifespan_years": 32
+  },
+  {
+   "external_key": "enwiki:Augustus",
+   "subject_key": "augustus",
+   "deck": "world-figures-rulers-1",
+   "title": "Augustus",
+   "subtitle": "İlk Roma imparatoru",
+   "title_lang": "tr",
+   "popularity": 65,
+   "tags": [
+    "Kıta: Avrupa"
+   ],
+   "source_url": "https://en.wikipedia.org/wiki/Augustus",
+   "birth_date": "-63-09-23",
+   "reign_start": "-27-01-16",
+   "reign_years": 40,
+   "death_date": "14-08-19",
+   "lifespan_years": 75
+  },
+  {
+   "external_key": "enwiki:Caligula",
+   "subject_key": "caligula",
+   "deck": "world-figures-rulers-1",
+   "title": "Caligula",
+   "subtitle": "Roma imparatoru",
+   "title_lang": "tr",
+   "popularity": 55,
+   "tags": [
+    "Kıta: Avrupa"
+   ],
+   "source_url": "https://en.wikipedia.org/wiki/Caligula",
+   "birth_date": "12-08-31",
+   "reign_start": "37-03-16",
+   "reign_years": 3,
+   "death_date": "41-01-24",
+   "lifespan_years": 28
+  },
+  {
+   "external_key": "enwiki:Nero",
+   "subject_key": "neron",
+   "deck": "world-figures-rulers-1",
+   "title": "Neron",
+   "subtitle": "Roma imparatoru",
+   "title_lang": "tr",
+   "popularity": 75,
+   "tags": [
+    "Kıta: Avrupa"
+   ],
+   "source_url": "https://en.wikipedia.org/wiki/Nero",
+   "birth_date": "37-12-15",
+   "reign_start": "54-10-13",
+   "reign_years": 13,
+   "death_date": "68-06-09",
+   "lifespan_years": 30
+  },
+  {
+   "external_key": "enwiki:Marcus Aurelius",
+   "subject_key": "marcus-aurelius",
+   "deck": "world-figures-rulers-1",
+   "title": "Marcus Aurelius",
+   "subtitle": "Filozof Roma imparatoru",
+   "title_lang": "tr",
+   "popularity": 55,
+   "tags": [
+    "Kıta: Avrupa"
+   ],
+   "source_url": "https://en.wikipedia.org/wiki/Marcus_Aurelius",
+   "birth_date": "121-04-26",
+   "reign_start": "161-03-07",
+   "reign_years": 19,
+   "death_date": "180-03-17",
+   "lifespan_years": 58
+  },
+  {
+   "external_key": "enwiki:Kublai Khan",
+   "subject_key": "kubilay-han",
+   "deck": "world-figures-rulers-1",
+   "title": "Kubilay Han",
+   "subtitle": "Moğol kağanı, Yuan hanedanı",
+   "title_lang": "tr",
+   "popularity": 60,
+   "tags": [
+    "Kıta: Asya"
+   ],
+   "source_url": "https://en.wikipedia.org/wiki/Kublai_Khan",
+   "birth_date": "1215-09-23",
+   "reign_start": "1260-04-15",
+   "reign_years": 33,
+   "death_date": "1294-02-18",
+   "lifespan_years": 78
+  },
+  {
+   "external_key": "enwiki:Richard I of England",
+   "subject_key": "aslan-yurekli-richard",
+   "deck": "world-figures-rulers-1",
+   "title": "Aslan Yürekli Richard",
+   "subtitle": "İngiltere kralı, Haçlı komutanı",
+   "title_lang": "tr",
+   "popularity": 65,
+   "tags": [
+    "Kıta: Avrupa"
+   ],
+   "source_url": "https://en.wikipedia.org/wiki/Richard_I_of_England",
+   "birth_date": "1157-09-08",
+   "reign_start": "1189-07-06",
+   "reign_years": 9,
+   "death_date": "1199-04-06",
+   "lifespan_years": 41
+  },
+  {
+   "external_key": "enwiki:Isabella I of Castile",
+   "subject_key": "kastilyali-isabel",
+   "deck": "world-figures-rulers-1",
+   "title": "Kraliçe Isabel",
+   "subtitle": "Kastilya kraliçesi",
+   "title_lang": "tr",
+   "popularity": 50,
+   "tags": [
+    "Kıta: Avrupa"
+   ],
+   "source_url": "https://en.wikipedia.org/wiki/Isabella_I_of_Castile",
+   "birth_date": "1451-04-22",
+   "reign_start": "1474-12-11",
+   "reign_years": 29,
+   "death_date": "1504-11-26",
+   "lifespan_years": 53
+  },
+  {
+   "external_key": "enwiki:Henry VIII",
+   "subject_key": "viii-henry",
+   "deck": "world-figures-rulers-1",
+   "title": "VIII. Henry",
+   "subtitle": "İngiltere kralı",
+   "title_lang": "tr",
+   "popularity": 65,
+   "tags": [
+    "Kıta: Avrupa"
+   ],
+   "source_url": "https://en.wikipedia.org/wiki/Henry_VIII",
+   "birth_date": "1491-06-28",
+   "reign_start": "1509-04-22",
+   "reign_years": 37,
+   "death_date": "1547-01-28",
+   "lifespan_years": 55
+  },
+  {
+   "external_key": "enwiki:Elizabeth I",
+   "subject_key": "i-elizabeth",
+   "deck": "world-figures-rulers-1",
+   "title": "I. Elizabeth",
+   "subtitle": "İngiltere kraliçesi",
+   "title_lang": "tr",
+   "popularity": 65,
+   "tags": [
+    "Kıta: Avrupa"
+   ],
+   "source_url": "https://en.wikipedia.org/wiki/Elizabeth_I",
+   "birth_date": "1533-09-07",
+   "reign_start": "1558-11-17",
+   "reign_years": 44,
+   "death_date": "1603-03-24",
+   "lifespan_years": 69
+  },
+  {
+   "external_key": "enwiki:Akbar",
+   "subject_key": "ekber-sah",
+   "deck": "world-figures-rulers-1",
+   "title": "Ekber Şah",
+   "subtitle": "Babür imparatoru",
+   "title_lang": "tr",
+   "popularity": 45,
+   "tags": [
+    "Kıta: Asya"
+   ],
+   "source_url": "https://en.wikipedia.org/wiki/Akbar",
+   "birth_date": "1542-10-15",
+   "reign_start": "1556-02-11",
+   "reign_years": 49,
+   "death_date": "1605-10-27",
+   "lifespan_years": 63
+  },
+  {
+   "external_key": "enwiki:Ivan the Terrible",
+   "subject_key": "korkunc-ivan",
+   "deck": "world-figures-rulers-1",
+   "title": "Korkunç İvan",
+   "subtitle": "İlk Rus çarı",
+   "title_lang": "tr",
+   "popularity": 65,
+   "tags": [
+    "Kıta: Avrupa"
+   ],
+   "source_url": "https://en.wikipedia.org/wiki/Ivan_the_Terrible",
+   "birth_date": "1530-08-25",
+   "reign_start": "1547-01-16",
+   "reign_years": 37,
+   "death_date": "1584-03-28",
+   "lifespan_years": 53
+  },
+  {
+   "external_key": "enwiki:Louis XIV",
+   "subject_key": "xiv-louis",
+   "deck": "world-figures-rulers-2",
+   "title": "XIV. Louis",
+   "subtitle": "Güneş Kral, Fransa kralı",
+   "title_lang": "tr",
+   "popularity": 75,
+   "tags": [
+    "Kıta: Avrupa"
+   ],
+   "source_url": "https://en.wikipedia.org/wiki/Louis_XIV",
+   "birth_date": "1638-09-05",
+   "reign_start": "1643-05-14",
+   "reign_years": 72,
+   "death_date": "1715-09-01",
+   "lifespan_years": 76
+  },
+  {
+   "external_key": "enwiki:Peter the Great",
+   "subject_key": "buyuk-petro",
+   "deck": "world-figures-rulers-2",
+   "title": "Büyük Petro",
+   "subtitle": "Rus çarı ve imparatoru",
+   "title_lang": "tr",
+   "popularity": 75,
+   "tags": [
+    "Kıta: Avrupa"
+   ],
+   "source_url": "https://en.wikipedia.org/wiki/Peter_the_Great",
+   "birth_date": "1672-06-09",
+   "reign_start": "1682-05-07",
+   "reign_years": 42,
+   "death_date": "1725-02-08",
+   "lifespan_years": 52
+  },
+  {
+   "external_key": "enwiki:Catherine the Great",
+   "subject_key": "ii-katerina",
+   "deck": "world-figures-rulers-2",
+   "title": "II. Katerina",
+   "subtitle": "Rus imparatoriçesi",
+   "title_lang": "tr",
+   "popularity": 70,
+   "tags": [
+    "Kıta: Avrupa"
+   ],
+   "source_url": "https://en.wikipedia.org/wiki/Catherine_the_Great",
+   "birth_date": "1729-05-02",
+   "reign_start": "1762-07-09",
+   "reign_years": 34,
+   "death_date": "1796-11-17",
+   "lifespan_years": 67
+  },
+  {
+   "external_key": "enwiki:Napoleon",
+   "subject_key": "napolyon",
+   "deck": "world-figures-rulers-2",
+   "title": "Napolyon Bonapart",
+   "subtitle": "Fransız imparatoru",
+   "title_lang": "tr",
+   "popularity": 95,
+   "tags": [
+    "Kıta: Avrupa"
+   ],
+   "source_url": "https://en.wikipedia.org/wiki/Napoleon",
+   "birth_date": "1769-08-15",
+   "reign_start": "1804-05-18",
+   "reign_years": 10,
+   "death_date": "1821-05-05",
+   "lifespan_years": 51
+  },
+  {
+   "external_key": "enwiki:Queen Victoria",
+   "subject_key": "kralice-victoria",
+   "deck": "world-figures-rulers-2",
+   "title": "Kraliçe Victoria",
+   "subtitle": "Birleşik Krallık kraliçesi",
+   "title_lang": "tr",
+   "popularity": 75,
+   "tags": [
+    "Kıta: Avrupa"
+   ],
+   "source_url": "https://en.wikipedia.org/wiki/Queen_Victoria",
+   "birth_date": "1819-05-24",
+   "reign_start": "1837-06-20",
+   "reign_years": 63,
+   "death_date": "1901-01-22",
+   "lifespan_years": 81
+  },
+  {
+   "external_key": "enwiki:Frederick the Great",
+   "subject_key": "buyuk-friedrich",
+   "deck": "world-figures-rulers-2",
+   "title": "Büyük Friedrich",
+   "subtitle": "Prusya kralı",
+   "title_lang": "tr",
+   "popularity": 55,
+   "tags": [
+    "Kıta: Avrupa"
+   ],
+   "source_url": "https://en.wikipedia.org/wiki/Frederick_the_Great",
+   "birth_date": "1712-01-24",
+   "reign_start": "1740-05-31",
+   "reign_years": 46,
+   "death_date": "1786-08-17",
+   "lifespan_years": 74
+  },
+  {
+   "external_key": "enwiki:Maria Theresa",
+   "subject_key": "maria-theresia",
+   "deck": "world-figures-rulers-2",
+   "title": "Maria Theresia",
+   "subtitle": "Habsburg hükümdarı",
+   "title_lang": "tr",
+   "popularity": 55,
+   "tags": [
+    "Kıta: Avrupa"
+   ],
+   "source_url": "https://en.wikipedia.org/wiki/Maria_Theresa",
+   "birth_date": "1717-05-13",
+   "reign_start": "1740-10-20",
+   "reign_years": 40,
+   "death_date": "1780-11-29",
+   "lifespan_years": 63
+  },
+  {
+   "external_key": "enwiki:Louis XVI",
+   "subject_key": "xvi-louis",
+   "deck": "world-figures-rulers-2",
+   "title": "XVI. Louis",
+   "subtitle": "Fransa kralı, Fransız Devrimi",
+   "title_lang": "tr",
+   "popularity": 70,
+   "tags": [
+    "Kıta: Avrupa"
+   ],
+   "source_url": "https://en.wikipedia.org/wiki/Louis_XVI",
+   "birth_date": "1754-08-23",
+   "reign_start": "1774-05-10",
+   "reign_years": 18,
+   "death_date": "1793-01-21",
+   "lifespan_years": 38
+  },
+  {
+   "external_key": "enwiki:Franz Joseph I of Austria",
+   "subject_key": "franz-joseph",
+   "deck": "world-figures-rulers-2",
+   "title": "Franz Joseph",
+   "subtitle": "Avusturya imparatoru",
+   "title_lang": "tr",
+   "popularity": 55,
+   "tags": [
+    "Kıta: Avrupa"
+   ],
+   "source_url": "https://en.wikipedia.org/wiki/Franz_Joseph_I_of_Austria",
+   "birth_date": "1830-08-18",
+   "reign_start": "1848-12-02",
+   "reign_years": 67,
+   "death_date": "1916-11-21",
+   "lifespan_years": 86
+  },
+  {
+   "external_key": "enwiki:Wilhelm II",
+   "subject_key": "ii-wilhelm",
+   "deck": "world-figures-rulers-2",
+   "title": "II. Wilhelm",
+   "subtitle": "Alman imparatoru (Kayzer)",
+   "title_lang": "tr",
+   "popularity": 65,
+   "tags": [
+    "Kıta: Avrupa"
+   ],
+   "source_url": "https://en.wikipedia.org/wiki/Wilhelm_II",
+   "birth_date": "1859-01-27",
+   "reign_start": "1888-06-15",
+   "reign_years": 30,
+   "death_date": "1941-06-04",
+   "lifespan_years": 82
+  },
+  {
+   "external_key": "enwiki:Nicholas II",
+   "subject_key": "ii-nikolay",
+   "deck": "world-figures-rulers-2",
+   "title": "II. Nikolay",
+   "subtitle": "Son Rus çarı",
+   "title_lang": "tr",
+   "popularity": 65,
+   "tags": [
+    "Kıta: Avrupa"
+   ],
+   "source_url": "https://en.wikipedia.org/wiki/Nicholas_II",
+   "birth_date": "1868-05-18",
+   "reign_start": "1894-11-01",
+   "reign_years": 22,
+   "death_date": "1918-07-17",
+   "lifespan_years": 50
+  },
+  {
+   "external_key": "enwiki:Elizabeth II",
+   "subject_key": "ii-elizabeth",
+   "deck": "world-figures-rulers-2",
+   "title": "II. Elizabeth",
+   "subtitle": "Birleşik Krallık kraliçesi",
+   "title_lang": "tr",
+   "popularity": 85,
+   "tags": [
+    "Kıta: Avrupa"
+   ],
+   "source_url": "https://en.wikipedia.org/wiki/Elizabeth_II",
+   "birth_date": "1926-04-21",
+   "reign_start": "1952-02-06",
+   "reign_years": 70,
+   "death_date": "2022-09-08",
+   "lifespan_years": 96
+  },
+  {
+   "external_key": "enwiki:Julius Caesar",
+   "subject_key": "jul-sezar",
+   "deck": "world-figures-leaders-1",
+   "title": "Jül Sezar",
+   "subtitle": "Romalı komutan ve devlet adamı",
+   "title_lang": "tr",
+   "popularity": 90,
+   "tags": [
+    "Kıta: Avrupa",
+    "Rol: Devlet adamı"
+   ],
+   "source_url": "https://en.wikipedia.org/wiki/Julius_Caesar",
+   "birth_date": "-100",
+   "death_date": "-44-03-15",
+   "lifespan_years": 55
+  },
+  {
+   "external_key": "enwiki:James Cook",
+   "subject_key": "james-cook",
+   "deck": "world-figures-leaders-1",
+   "title": "James Cook",
+   "subtitle": "İngiliz denizci, Pasifik keşifleri",
+   "title_lang": "tr",
+   "popularity": 60,
+   "tags": [
+    "Kıta: Avrupa",
+    "Rol: Kâşif"
+   ],
+   "source_url": "https://en.wikipedia.org/wiki/James_Cook",
+   "birth_date": "1728-11-07",
+   "death_date": "1779-02-14",
+   "lifespan_years": 50
+  },
+  {
+   "external_key": "enwiki:George Washington",
+   "subject_key": "george-washington",
+   "deck": "world-figures-leaders-1",
+   "title": "George Washington",
+   "subtitle": "ABD'nin ilk başkanı",
+   "title_lang": "tr",
+   "popularity": 85,
+   "tags": [
+    "Kıta: Amerika",
+    "Rol: Devlet adamı"
+   ],
+   "source_url": "https://en.wikipedia.org/wiki/George_Washington",
+   "birth_date": "1732-02-22",
+   "death_date": "1799-12-14",
+   "lifespan_years": 67
+  },
+  {
+   "external_key": "enwiki:Thomas Jefferson",
+   "subject_key": "thomas-jefferson",
+   "deck": "world-figures-leaders-1",
+   "title": "Thomas Jefferson",
+   "subtitle": "ABD Bağımsızlık Bildirgesi'nin yazarı",
+   "title_lang": "tr",
+   "popularity": 55,
+   "tags": [
+    "Kıta: Amerika",
+    "Rol: Devlet adamı"
+   ],
+   "source_url": "https://en.wikipedia.org/wiki/Thomas_Jefferson",
+   "birth_date": "1743-04-13",
+   "death_date": "1826-07-04",
+   "lifespan_years": 83
+  },
+  {
+   "external_key": "enwiki:Simón Bolívar",
+   "subject_key": "simon-bolivar",
+   "deck": "world-figures-leaders-1",
+   "title": "Simón Bolívar",
+   "subtitle": "Güney Amerika'nın kurtarıcısı",
+   "title_lang": "tr",
+   "popularity": 60,
+   "tags": [
+    "Kıta: Amerika",
+    "Rol: Devlet adamı"
+   ],
+   "source_url": "https://en.wikipedia.org/wiki/Sim%C3%B3n_Bol%C3%ADvar",
+   "birth_date": "1783-07-24",
+   "death_date": "1830-12-17",
+   "lifespan_years": 47
+  },
+  {
+   "external_key": "enwiki:Giuseppe Garibaldi",
+   "subject_key": "giuseppe-garibaldi",
+   "deck": "world-figures-leaders-1",
+   "title": "Giuseppe Garibaldi",
+   "subtitle": "İtalyan birliğinin komutanı",
+   "title_lang": "tr",
+   "popularity": 55,
+   "tags": [
+    "Kıta: Avrupa",
+    "Rol: Devlet adamı"
+   ],
+   "source_url": "https://en.wikipedia.org/wiki/Giuseppe_Garibaldi",
+   "birth_date": "1807-07-04",
+   "death_date": "1882-06-02",
+   "lifespan_years": 74
+  },
+  {
+   "external_key": "enwiki:Abraham Lincoln",
+   "subject_key": "abraham-lincoln",
+   "deck": "world-figures-leaders-1",
+   "title": "Abraham Lincoln",
+   "subtitle": "ABD başkanı, köleliğin kaldırılması",
+   "title_lang": "tr",
+   "popularity": 85,
+   "tags": [
+    "Kıta: Amerika",
+    "Rol: Devlet adamı"
+   ],
+   "source_url": "https://en.wikipedia.org/wiki/Abraham_Lincoln",
+   "birth_date": "1809-02-12",
+   "death_date": "1865-04-15",
+   "lifespan_years": 56
+  },
+  {
+   "external_key": "enwiki:David Livingstone",
+   "subject_key": "david-livingstone",
+   "deck": "world-figures-leaders-1",
+   "title": "David Livingstone",
+   "subtitle": "İskoç kâşif, Afrika keşifleri",
+   "title_lang": "tr",
+   "popularity": 45,
+   "tags": [
+    "Kıta: Avrupa",
+    "Rol: Kâşif"
+   ],
+   "source_url": "https://en.wikipedia.org/wiki/David_Livingstone",
+   "birth_date": "1813-03-19",
+   "death_date": "1873-05-01",
+   "lifespan_years": 60
+  },
+  {
+   "external_key": "enwiki:Otto von Bismarck",
+   "subject_key": "otto-von-bismarck",
+   "deck": "world-figures-leaders-1",
+   "title": "Otto von Bismarck",
+   "subtitle": "Demir Şansölye",
+   "title_lang": "tr",
+   "popularity": 70,
+   "tags": [
+    "Kıta: Avrupa",
+    "Rol: Devlet adamı"
+   ],
+   "source_url": "https://en.wikipedia.org/wiki/Otto_von_Bismarck",
+   "birth_date": "1815-04-01",
+   "death_date": "1898-07-30",
+   "lifespan_years": 83
+  },
+  {
+   "external_key": "enwiki:Mahatma Gandhi",
+   "subject_key": "mahatma-gandhi",
+   "deck": "world-figures-leaders-1",
+   "title": "Mahatma Gandhi",
+   "subtitle": "Hindistan bağımsızlık önderi",
+   "title_lang": "tr",
+   "popularity": 90,
+   "tags": [
+    "Kıta: Asya",
+    "Rol: Devlet adamı"
+   ],
+   "source_url": "https://en.wikipedia.org/wiki/Mahatma_Gandhi",
+   "birth_date": "1869-10-02",
+   "death_date": "1948-01-30",
+   "lifespan_years": 78
+  },
+  {
+   "external_key": "enwiki:Roald Amundsen",
+   "subject_key": "roald-amundsen",
+   "deck": "world-figures-leaders-1",
+   "title": "Roald Amundsen",
+   "subtitle": "Güney Kutbu'na ilk ulaşan",
+   "title_lang": "tr",
+   "popularity": 55,
+   "tags": [
+    "Kıta: Avrupa",
+    "Rol: Kâşif"
+   ],
+   "source_url": "https://en.wikipedia.org/wiki/Roald_Amundsen",
+   "birth_date": "1872-07-16",
+   "death_date": "1928",
+   "lifespan_years": 55
+  },
+  {
+   "external_key": "enwiki:Ernest Shackleton",
+   "subject_key": "ernest-shackleton",
+   "deck": "world-figures-leaders-1",
+   "title": "Ernest Shackleton",
+   "subtitle": "Antarktika kâşifi",
+   "title_lang": "tr",
+   "popularity": 40,
+   "tags": [
+    "Kıta: Avrupa",
+    "Rol: Kâşif"
+   ],
+   "source_url": "https://en.wikipedia.org/wiki/Ernest_Shackleton",
+   "birth_date": "1874-02-15",
+   "death_date": "1922-01-05",
+   "lifespan_years": 47
+  },
+  {
+   "external_key": "enwiki:Vladimir Lenin",
+   "subject_key": "lenin",
+   "deck": "world-figures-leaders-2",
+   "title": "Lenin",
+   "subtitle": "Sovyetler Birliği'nin kurucusu",
+   "title_lang": "tr",
+   "popularity": 80,
+   "tags": [
+    "Kıta: Avrupa",
+    "Rol: Devlet adamı"
+   ],
+   "source_url": "https://en.wikipedia.org/wiki/Vladimir_Lenin",
+   "birth_date": "1870-04-22",
+   "death_date": "1924-01-21",
+   "lifespan_years": 53
+  },
+  {
+   "external_key": "enwiki:Winston Churchill",
+   "subject_key": "winston-churchill",
+   "deck": "world-figures-leaders-2",
+   "title": "Winston Churchill",
+   "subtitle": "İngiltere başbakanı",
+   "title_lang": "tr",
+   "popularity": 85,
+   "tags": [
+    "Kıta: Avrupa",
+    "Rol: Devlet adamı"
+   ],
+   "source_url": "https://en.wikipedia.org/wiki/Winston_Churchill",
+   "birth_date": "1874-11-30",
+   "death_date": "1965-01-24",
+   "lifespan_years": 90
+  },
+  {
+   "external_key": "enwiki:Franklin D. Roosevelt",
+   "subject_key": "franklin-d-roosevelt",
+   "deck": "world-figures-leaders-2",
+   "title": "Franklin D. Roosevelt",
+   "subtitle": "ABD başkanı, II. Dünya Savaşı",
+   "title_lang": "tr",
+   "popularity": 65,
+   "tags": [
+    "Kıta: Amerika",
+    "Rol: Devlet adamı"
+   ],
+   "source_url": "https://en.wikipedia.org/wiki/Franklin_D._Roosevelt",
+   "birth_date": "1882-01-30",
+   "death_date": "1945-04-12",
+   "lifespan_years": 63
+  },
+  {
+   "external_key": "enwiki:Charles de Gaulle",
+   "subject_key": "charles-de-gaulle",
+   "deck": "world-figures-leaders-2",
+   "title": "Charles de Gaulle",
+   "subtitle": "Fransız general ve cumhurbaşkanı",
+   "title_lang": "tr",
+   "popularity": 65,
+   "tags": [
+    "Kıta: Avrupa",
+    "Rol: Devlet adamı"
+   ],
+   "source_url": "https://en.wikipedia.org/wiki/Charles_de_Gaulle",
+   "birth_date": "1890-11-22",
+   "death_date": "1970-11-09",
+   "lifespan_years": 79
+  },
+  {
+   "external_key": "enwiki:Mao Zedong",
+   "subject_key": "mao-zedong",
+   "deck": "world-figures-leaders-2",
+   "title": "Mao Zedong",
+   "subtitle": "Çin Halk Cumhuriyeti'nin kurucusu",
+   "title_lang": "tr",
+   "popularity": 75,
+   "tags": [
+    "Kıta: Asya",
+    "Rol: Devlet adamı"
+   ],
+   "source_url": "https://en.wikipedia.org/wiki/Mao_Zedong",
+   "birth_date": "1893-12-26",
+   "death_date": "1976-09-09",
+   "lifespan_years": 82
+  },
+  {
+   "external_key": "enwiki:John F. Kennedy",
+   "subject_key": "john-f-kennedy",
+   "deck": "world-figures-leaders-2",
+   "title": "John F. Kennedy",
+   "subtitle": "ABD başkanı",
+   "title_lang": "tr",
+   "popularity": 85,
+   "tags": [
+    "Kıta: Amerika",
+    "Rol: Devlet adamı"
+   ],
+   "source_url": "https://en.wikipedia.org/wiki/John_F._Kennedy",
+   "birth_date": "1917-05-29",
+   "death_date": "1963-11-22",
+   "lifespan_years": 46
+  },
+  {
+   "external_key": "enwiki:Martin Luther King Jr.",
+   "subject_key": "martin-luther-king",
+   "deck": "world-figures-leaders-2",
+   "title": "Martin Luther King",
+   "subtitle": "Sivil haklar önderi",
+   "title_lang": "tr",
+   "popularity": 75,
+   "tags": [
+    "Kıta: Amerika",
+    "Rol: Aktivist"
+   ],
+   "source_url": "https://en.wikipedia.org/wiki/Martin_Luther_King_Jr.",
+   "birth_date": "1929-01-15",
+   "death_date": "1968-04-04",
+   "lifespan_years": 39
+  },
+  {
+   "external_key": "enwiki:Nelson Mandela",
+   "subject_key": "nelson-mandela",
+   "deck": "world-figures-leaders-2",
+   "title": "Nelson Mandela",
+   "subtitle": "Güney Afrika'nın ilk siyah devlet başkanı",
+   "title_lang": "tr",
+   "popularity": 85,
+   "tags": [
+    "Kıta: Afrika",
+    "Rol: Devlet adamı"
+   ],
+   "source_url": "https://en.wikipedia.org/wiki/Nelson_Mandela",
+   "birth_date": "1918-07-18",
+   "death_date": "2013-12-05",
+   "lifespan_years": 95
+  },
+  {
+   "external_key": "enwiki:Edmund Hillary",
+   "subject_key": "edmund-hillary",
+   "deck": "world-figures-leaders-2",
+   "title": "Edmund Hillary",
+   "subtitle": "Everest'e ilk çıkan dağcı",
+   "title_lang": "tr",
+   "popularity": 55,
+   "tags": [
+    "Kıta: Okyanusya",
+    "Rol: Kâşif"
+   ],
+   "source_url": "https://en.wikipedia.org/wiki/Edmund_Hillary",
+   "birth_date": "1919-07-20",
+   "death_date": "2008-01-11",
+   "lifespan_years": 88
+  },
+  {
+   "external_key": "enwiki:Yuri Gagarin",
+   "subject_key": "yuri-gagarin",
+   "deck": "world-figures-leaders-2",
+   "title": "Yuri Gagarin",
+   "subtitle": "Uzaya çıkan ilk insan",
+   "title_lang": "tr",
+   "popularity": 75,
+   "tags": [
+    "Kıta: Avrupa",
+    "Rol: Kâşif"
+   ],
+   "source_url": "https://en.wikipedia.org/wiki/Yuri_Gagarin",
+   "birth_date": "1934-03-09",
+   "death_date": "1968-03-27",
+   "lifespan_years": 34
+  },
+  {
+   "external_key": "enwiki:Neil Armstrong",
+   "subject_key": "neil-armstrong",
+   "deck": "world-figures-leaders-2",
+   "title": "Neil Armstrong",
+   "subtitle": "Ay'a ayak basan ilk insan",
+   "title_lang": "tr",
+   "popularity": 85,
+   "tags": [
+    "Kıta: Amerika",
+    "Rol: Kâşif"
+   ],
+   "source_url": "https://en.wikipedia.org/wiki/Neil_Armstrong",
+   "birth_date": "1930-08-05",
+   "death_date": "2012-08-25",
+   "lifespan_years": 82
+  },
+  {
+   "external_key": "enwiki:Mikhail Gorbachev",
+   "subject_key": "mihail-gorbacov",
+   "deck": "world-figures-leaders-2",
+   "title": "Mihail Gorbaçov",
+   "subtitle": "Son Sovyet lideri",
+   "title_lang": "tr",
+   "popularity": 70,
+   "tags": [
+    "Kıta: Avrupa",
+    "Rol: Devlet adamı"
+   ],
+   "source_url": "https://en.wikipedia.org/wiki/Mikhail_Gorbachev",
+   "birth_date": "1931-03-02",
+   "death_date": "2022-08-30",
+   "lifespan_years": 91
+  }
+ ]
+}
