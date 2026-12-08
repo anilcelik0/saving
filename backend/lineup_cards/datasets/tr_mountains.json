@@ -1,0 +1,111 @@
+{
+  "card_type": "tr_mountains",
+  "definition": {
+    "key": "tr_mountains",
+    "name": "Türkiye'nin dağları",
+    "emoji": "⛰️",
+    "description": "Türkiye'nin en yüksek 12 dağı (her dağ kütlesinden yalnızca en yüksek zirve); yükseklikler Türkçe Vikipedi \"Türkiye'deki dağlar listesi\" tablosundan (kaynağı: Kültür ve Turizm Bakanlığı), okunma 2026-12-08.",
+    "attributes": [
+      {
+        "key": "elevation",
+        "name": "Yükseklik",
+        "value_type": "number",
+        "unit": "m",
+        "decimal_places": 0,
+        "lower_label": "daha alçak",
+        "higher_label": "daha yüksek",
+        "required": true
+      }
+    ],
+    "fields": []
+  },
+  "meta": {
+    "built_at": "2026-12-08",
+    "sources": {
+      "elevation": "https://tr.wikipedia.org/wiki/Türkiye'deki_dağlar_listesi (Rakım sütunu), read 2026-12-08"
+    }
+  },
+  "decks": [
+    {
+      "key": "tr-mountains-1",
+      "name": "Türkiye'nin dağları",
+      "category": ["Coğrafya", "Türkiye", "Türkiye'nin dağları"],
+      "attributes": ["elevation"],
+      "price": null
+    }
+  ],
+  "cards": [
+    {
+      "external_key": "trwiki:Ağrı Dağı", "subject_key": "agri-dagi", "deck": "tr-mountains-1",
+      "title": "Ağrı Dağı", "subtitle": "Ağrı – Iğdır", "title_lang": "tr", "popularity": 98,
+      "tags": ["Bölge: Doğu Anadolu", "Tür: Volkanik"],
+      "source_url": "https://tr.wikipedia.org/wiki/Türkiye'deki_dağlar_listesi", "elevation": 5137
+    },
+    {
+      "external_key": "trwiki:Cilo Dağı", "subject_key": "cilo-dagi", "deck": "tr-mountains-1",
+      "title": "Cilo Dağı", "subtitle": "Uludoruk (Reşko) zirvesi, Hakkari", "title_lang": "tr", "popularity": 70,
+      "tags": ["Bölge: Doğu Anadolu"],
+      "source_url": "https://tr.wikipedia.org/wiki/Türkiye'deki_dağlar_listesi", "elevation": 4135
+    },
+    {
+      "external_key": "trwiki:Süphan Dağı", "subject_key": "suphan-dagi", "deck": "tr-mountains-1",
+      "title": "Süphan Dağı", "subtitle": "Van Gölü'nün kuzeyi, Bitlis", "title_lang": "tr", "popularity": 72,
+      "tags": ["Bölge: Doğu Anadolu", "Tür: Volkanik"],
+      "source_url": "https://tr.wikipedia.org/wiki/Türkiye'deki_dağlar_listesi", "elevation": 4058
+    },
+    {
+      "external_key": "trwiki:Kaçkar Dağı", "subject_key": "kackar-dagi", "deck": "tr-mountains-1",
+      "title": "Kaçkar Dağı", "subtitle": "Kaçkar Dağları, Rize", "title_lang": "tr", "popularity": 85,
+      "tags": ["Bölge: Karadeniz"],
+      "source_url": "https://tr.wikipedia.org/wiki/Türkiye'deki_dağlar_listesi", "elevation": 3937
+    },
+    {
+      "external_key": "trwiki:Erciyes Dağı", "subject_key": "erciyes-dagi", "deck": "tr-mountains-1",
+      "title": "Erciyes Dağı", "subtitle": "Kayseri", "title_lang": "tr", "popularity": 92,
+      "tags": ["Bölge: İç Anadolu", "Tür: Volkanik"],
+      "source_url": "https://tr.wikipedia.org/wiki/Türkiye'deki_dağlar_listesi", "elevation": 3917
+    },
+    {
+      "external_key": "trwiki:Mor Dağı", "subject_key": "mor-dagi", "deck": "tr-mountains-1",
+      "title": "Mor Dağı", "subtitle": "Yüksekova, Hakkari", "title_lang": "tr", "popularity": 30,
+      "tags": ["Bölge: Doğu Anadolu"],
+      "source_url": "https://tr.wikipedia.org/wiki/Türkiye'deki_dağlar_listesi", "elevation": 3807
+    },
+    {
+      "external_key": "trwiki:Kızılkaya Dağı", "subject_key": "kizilkaya-dagi", "deck": "tr-mountains-1",
+      "title": "Kızılkaya (Aladağlar)", "subtitle": "Aladağlar'ın zirvesi, Niğde", "title_lang": "tr", "popularity": 55,
+      "tags": ["Bölge: İç Anadolu"],
+      "source_url": "https://tr.wikipedia.org/wiki/Türkiye'deki_dağlar_listesi", "elevation": 3771
+    },
+    {
+      "external_key": "trwiki:Verçenik Dağı", "subject_key": "vercenik-dagi", "deck": "tr-mountains-1",
+      "title": "Verçenik Dağı", "subtitle": "Kaçkar Dağları, Çamlıhemşin – Rize", "title_lang": "tr", "popularity": 35,
+      "tags": ["Bölge: Karadeniz"],
+      "source_url": "https://tr.wikipedia.org/wiki/Türkiye'deki_dağlar_listesi", "elevation": 3711
+    },
+    {
+      "external_key": "trwiki:Artos Dağı", "subject_key": "artos-dagi", "deck": "tr-mountains-1",
+      "title": "Artos Dağı", "subtitle": "Van Gölü'nün güneyi, Van", "title_lang": "tr", "popularity": 40,
+      "tags": ["Bölge: Doğu Anadolu", "Tür: Volkanik"],
+      "source_url": "https://tr.wikipedia.org/wiki/Türkiye'deki_dağlar_listesi", "elevation": 3550
+    },
+    {
+      "external_key": "trwiki:Tendürek Dağı", "subject_key": "tendurek-dagi", "deck": "tr-mountains-1",
+      "title": "Tendürek Dağı", "subtitle": "Ağrı – Van", "title_lang": "tr", "popularity": 40,
+      "tags": ["Bölge: Doğu Anadolu", "Tür: Volkanik"],
+      "source_url": "https://tr.wikipedia.org/wiki/Türkiye'deki_dağlar_listesi", "elevation": 3533
+    },
+    {
+      "external_key": "trwiki:Medetsiz Dağı", "subject_key": "medetsiz-dagi", "deck": "tr-mountains-1",
+      "title": "Medetsiz Dağı", "subtitle": "Bolkar Dağları'nın zirvesi", "title_lang": "tr", "popularity": 35,
+      "tags": ["Bölge: Akdeniz"],
+      "source_url": "https://tr.wikipedia.org/wiki/Türkiye'deki_dağlar_listesi", "elevation": 3524
+    },
+    {
+      "external_key": "trwiki:Kösedağ", "subject_key": "kosedag-agri", "deck": "tr-mountains-1",
+      "title": "Kösedağ", "subtitle": "Eleşkirt, Ağrı", "title_lang": "tr", "popularity": 35,
+      "tags": ["Bölge: Doğu Anadolu"],
+      "source_url": "https://tr.wikipedia.org/wiki/Türkiye'deki_dağlar_listesi", "elevation": 3433
+    }
+  ]
+}

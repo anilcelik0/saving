@@ -1,0 +1,2121 @@
+{
+ "card_type": "countries",
+ "definition": {
+  "key": "countries",
+  "name": "Ülke",
+  "emoji": "🌐",
+  "description": "Dünya ülkeleri: nüfus (BM Dünya Nüfus Beklentileri 2024, 1 Temmuz 2024 tahmini) ve toplam yüzölçümü (kara + iç sular; Vikipedi ülke yüzölçümü listesi).",
+  "attributes": [
+   {
+    "key": "country_population",
+    "name": "Nüfus (BM, 2024)",
+    "value_type": "number",
+    "unit": "kişi",
+    "decimal_places": 0,
+    "lower_label": "daha az nüfuslu",
+    "higher_label": "daha kalabalık",
+    "required": true
+   },
+   {
+    "key": "area",
+    "name": "Yüzölçümü",
+    "value_type": "number",
+    "unit": "km²",
+    "decimal_places": 0,
+    "lower_label": "daha küçük",
+    "higher_label": "daha büyük",
+    "required": false
+   }
+  ],
+  "fields": []
+ },
+ "meta": {
+  "sources": {
+   "country_population": "UN DESA Population Division, World Population Prospects 2024, Medium variant, PopTotal 1 July 2024 (https://population.un.org/wpp/assets/Excel%20Files/1_Indicator%20(Standard)/CSV_FILES/WPP2024_TotalPopulationBySex.csv.gz)",
+   "area": "Wikipedia, List of countries and dependencies by area, total area km² (fetched 2026-12-08; https://en.wikipedia.org/wiki/List_of_countries_and_dependencies_by_area)"
+  }
+ },
+ "decks": [
+  {
+   "key": "countries-avrupa-1",
+   "name": "Avrupa",
+   "category": [
+    "Coğrafya",
+    "Dünya ülkeleri",
+    "Ülkeler",
+    "Avrupa"
+   ],
+   "attributes": [
+    "country_population",
+    "area"
+   ],
+   "price": null
+  },
+  {
+   "key": "countries-avrupa-2",
+   "name": "Avrupa 2",
+   "category": [
+    "Coğrafya",
+    "Dünya ülkeleri",
+    "Ülkeler",
+    "Avrupa"
+   ],
+   "attributes": [
+    "country_population",
+    "area"
+   ],
+   "price": null
+  },
+  {
+   "key": "countries-asya-1",
+   "name": "Asya",
+   "category": [
+    "Coğrafya",
+    "Dünya ülkeleri",
+    "Ülkeler",
+    "Asya"
+   ],
+   "attributes": [
+    "country_population",
+    "area"
+   ],
+   "price": null
+  },
+  {
+   "key": "countries-asya-2",
+   "name": "Asya 2",
+   "category": [
+    "Coğrafya",
+    "Dünya ülkeleri",
+    "Ülkeler",
+    "Asya"
+   ],
+   "attributes": [
+    "country_population",
+    "area"
+   ],
+   "price": null
+  },
+  {
+   "key": "countries-afrika-1",
+   "name": "Afrika",
+   "category": [
+    "Coğrafya",
+    "Dünya ülkeleri",
+    "Ülkeler",
+    "Afrika"
+   ],
+   "attributes": [
+    "country_population",
+    "area"
+   ],
+   "price": null
+  },
+  {
+   "key": "countries-afrika-2",
+   "name": "Afrika 2",
+   "category": [
+    "Coğrafya",
+    "Dünya ülkeleri",
+    "Ülkeler",
+    "Afrika"
+   ],
+   "attributes": [
+    "country_population",
+    "area"
+   ],
+   "price": null
+  },
+  {
+   "key": "countries-amerika-1",
+   "name": "Amerika",
+   "category": [
+    "Coğrafya",
+    "Dünya ülkeleri",
+    "Ülkeler",
+    "Amerika"
+   ],
+   "attributes": [
+    "country_population",
+    "area"
+   ],
+   "price": null
+  },
+  {
+   "key": "countries-amerika-2",
+   "name": "Amerika 2",
+   "category": [
+    "Coğrafya",
+    "Dünya ülkeleri",
+    "Ülkeler",
+    "Amerika"
+   ],
+   "attributes": [
+    "country_population",
+    "area"
+   ],
+   "price": null
+  },
+  {
+   "key": "countries-okyanusya-1",
+   "name": "Okyanusya",
+   "category": [
+    "Coğrafya",
+    "Dünya ülkeleri",
+    "Ülkeler",
+    "Okyanusya"
+   ],
+   "attributes": [
+    "country_population",
+    "area"
+   ],
+   "price": null
+  }
+ ],
+ "cards": [
+  {
+   "external_key": "iso3:RUS",
+   "subject_key": "rusya",
+   "deck": "countries-avrupa-1",
+   "title": "Rusya",
+   "subtitle": "Başkent: Moskova",
+   "title_lang": "tr",
+   "popularity": 95,
+   "tags": [
+    "Bölge: Doğu Avrupa"
+   ],
+   "source_url": "https://population.un.org/wpp/",
+   "country_population": 144820423,
+   "area": 17098246,
+   "sources": {
+    "area": "https://en.wikipedia.org/wiki/List_of_countries_and_dependencies_by_area"
+   }
+  },
+  {
+   "external_key": "iso3:DEU",
+   "subject_key": "almanya",
+   "deck": "countries-avrupa-2",
+   "title": "Almanya",
+   "subtitle": "Başkent: Berlin",
+   "title_lang": "tr",
+   "popularity": 97,
+   "tags": [
+    "Bölge: Batı Avrupa"
+   ],
+   "source_url": "https://population.un.org/wpp/",
+   "country_population": 84552242,
+   "area": 357581,
+   "sources": {
+    "area": "https://en.wikipedia.org/wiki/List_of_countries_and_dependencies_by_area"
+   }
+  },
+  {
+   "external_key": "iso3:GBR",
+   "subject_key": "birlesik-krallik",
+   "deck": "countries-avrupa-1",
+   "title": "Birleşik Krallık",
+   "subtitle": "Başkent: Londra",
+   "title_lang": "tr",
+   "popularity": 93,
+   "tags": [
+    "Bölge: Kuzey Avrupa"
+   ],
+   "source_url": "https://population.un.org/wpp/",
+   "country_population": 69138192,
+   "area": 244376,
+   "sources": {
+    "area": "https://en.wikipedia.org/wiki/List_of_countries_and_dependencies_by_area"
+   }
+  },
+  {
+   "external_key": "iso3:FRA",
+   "subject_key": "fransa",
+   "deck": "countries-avrupa-2",
+   "title": "Fransa",
+   "subtitle": "Başkent: Paris",
+   "title_lang": "tr",
+   "popularity": 96,
+   "tags": [
+    "Bölge: Batı Avrupa"
+   ],
+   "source_url": "https://population.un.org/wpp/",
+   "country_population": 66548530,
+   "area": 643801,
+   "sources": {
+    "area": "https://en.wikipedia.org/wiki/List_of_countries_and_dependencies_by_area"
+   }
+  },
+  {
+   "external_key": "iso3:ITA",
+   "subject_key": "italya",
+   "deck": "countries-avrupa-1",
+   "title": "İtalya",
+   "subtitle": "Başkent: Roma",
+   "title_lang": "tr",
+   "popularity": 95,
+   "tags": [
+    "Bölge: Güney Avrupa"
+   ],
+   "source_url": "https://population.un.org/wpp/",
+   "country_population": 59342867,
+   "area": 302068,
+   "sources": {
+    "area": "https://en.wikipedia.org/wiki/List_of_countries_and_dependencies_by_area"
+   }
+  },
+  {
+   "external_key": "iso3:ESP",
+   "subject_key": "ispanya",
+   "deck": "countries-avrupa-2",
+   "title": "İspanya",
+   "subtitle": "Başkent: Madrid",
+   "title_lang": "tr",
+   "popularity": 94,
+   "tags": [
+    "Bölge: Güney Avrupa"
+   ],
+   "source_url": "https://population.un.org/wpp/",
+   "country_population": 47910526,
+   "area": 505370,
+   "sources": {
+    "area": "https://en.wikipedia.org/wiki/List_of_countries_and_dependencies_by_area"
+   }
+  },
+  {
+   "external_key": "iso3:POL",
+   "subject_key": "polonya",
+   "deck": "countries-avrupa-1",
+   "title": "Polonya",
+   "subtitle": "Başkent: Varşova",
+   "title_lang": "tr",
+   "popularity": 85,
+   "tags": [
+    "Bölge: Doğu Avrupa"
+   ],
+   "source_url": "https://population.un.org/wpp/",
+   "country_population": 38539201,
+   "area": 312685,
+   "sources": {
+    "area": "https://en.wikipedia.org/wiki/List_of_countries_and_dependencies_by_area"
+   }
+  },
+  {
+   "external_key": "iso3:UKR",
+   "subject_key": "ukrayna",
+   "deck": "countries-avrupa-2",
+   "title": "Ukrayna",
+   "subtitle": "Başkent: Kiev",
+   "title_lang": "tr",
+   "popularity": 88,
+   "tags": [
+    "Bölge: Doğu Avrupa"
+   ],
+   "source_url": "https://population.un.org/wpp/",
+   "country_population": 37860221,
+   "area": 603550,
+   "sources": {
+    "area": "https://en.wikipedia.org/wiki/List_of_countries_and_dependencies_by_area"
+   }
+  },
+  {
+   "external_key": "iso3:ROU",
+   "subject_key": "romanya",
+   "deck": "countries-avrupa-1",
+   "title": "Romanya",
+   "subtitle": "Başkent: Bükreş",
+   "title_lang": "tr",
+   "popularity": 84,
+   "tags": [
+    "Bölge: Doğu Avrupa"
+   ],
+   "source_url": "https://population.un.org/wpp/",
+   "country_population": 19015088,
+   "area": 238398,
+   "sources": {
+    "area": "https://en.wikipedia.org/wiki/List_of_countries_and_dependencies_by_area"
+   }
+  },
+  {
+   "external_key": "iso3:NLD",
+   "subject_key": "hollanda",
+   "deck": "countries-avrupa-2",
+   "title": "Hollanda",
+   "subtitle": "Başkent: Amsterdam",
+   "title_lang": "tr",
+   "popularity": 92,
+   "tags": [
+    "Bölge: Batı Avrupa"
+   ],
+   "source_url": "https://population.un.org/wpp/",
+   "country_population": 18228742,
+   "area": 41865,
+   "sources": {
+    "area": "https://en.wikipedia.org/wiki/List_of_countries_and_dependencies_by_area"
+   }
+  },
+  {
+   "external_key": "iso3:BEL",
+   "subject_key": "belcika",
+   "deck": "countries-avrupa-1",
+   "title": "Belçika",
+   "subtitle": "Başkent: Brüksel",
+   "title_lang": "tr",
+   "popularity": 88,
+   "tags": [
+    "Bölge: Batı Avrupa"
+   ],
+   "source_url": "https://population.un.org/wpp/",
+   "country_population": 11738763,
+   "area": 30528,
+   "sources": {
+    "area": "https://en.wikipedia.org/wiki/List_of_countries_and_dependencies_by_area"
+   }
+  },
+  {
+   "external_key": "iso3:SWE",
+   "subject_key": "isvec",
+   "deck": "countries-avrupa-2",
+   "title": "İsveç",
+   "subtitle": "Başkent: Stockholm",
+   "title_lang": "tr",
+   "popularity": 87,
+   "tags": [
+    "Bölge: Kuzey Avrupa"
+   ],
+   "source_url": "https://population.un.org/wpp/",
+   "country_population": 10606999,
+   "area": 450295,
+   "sources": {
+    "area": "https://en.wikipedia.org/wiki/List_of_countries_and_dependencies_by_area"
+   }
+  },
+  {
+   "external_key": "iso3:PRT",
+   "subject_key": "portekiz",
+   "deck": "countries-avrupa-1",
+   "title": "Portekiz",
+   "subtitle": "Başkent: Lizbon",
+   "title_lang": "tr",
+   "popularity": 88,
+   "tags": [
+    "Bölge: Güney Avrupa"
+   ],
+   "source_url": "https://population.un.org/wpp/",
+   "country_population": 10425292,
+   "area": 92090,
+   "sources": {
+    "area": "https://en.wikipedia.org/wiki/List_of_countries_and_dependencies_by_area"
+   }
+  },
+  {
+   "external_key": "iso3:GRC",
+   "subject_key": "yunanistan",
+   "deck": "countries-avrupa-2",
+   "title": "Yunanistan",
+   "subtitle": "Başkent: Atina",
+   "title_lang": "tr",
+   "popularity": 95,
+   "tags": [
+    "Bölge: Güney Avrupa"
+   ],
+   "source_url": "https://population.un.org/wpp/",
+   "country_population": 10047817,
+   "area": 131957,
+   "sources": {
+    "area": "https://en.wikipedia.org/wiki/List_of_countries_and_dependencies_by_area"
+   }
+  },
+  {
+   "external_key": "iso3:HUN",
+   "subject_key": "macaristan",
+   "deck": "countries-avrupa-1",
+   "title": "Macaristan",
+   "subtitle": "Başkent: Budapeşte",
+   "title_lang": "tr",
+   "popularity": 84,
+   "tags": [
+    "Bölge: Doğu Avrupa"
+   ],
+   "source_url": "https://population.un.org/wpp/",
+   "country_population": 9676135,
+   "area": 93025,
+   "sources": {
+    "area": "https://en.wikipedia.org/wiki/List_of_countries_and_dependencies_by_area"
+   }
+  },
+  {
+   "external_key": "iso3:AUT",
+   "subject_key": "avusturya",
+   "deck": "countries-avrupa-2",
+   "title": "Avusturya",
+   "subtitle": "Başkent: Viyana",
+   "title_lang": "tr",
+   "popularity": 88,
+   "tags": [
+    "Bölge: Batı Avrupa"
+   ],
+   "source_url": "https://population.un.org/wpp/",
+   "country_population": 9120813,
+   "area": 83878,
+   "sources": {
+    "area": "https://en.wikipedia.org/wiki/List_of_countries_and_dependencies_by_area"
+   }
+  },
+  {
+   "external_key": "iso3:CHE",
+   "subject_key": "isvicre",
+   "deck": "countries-avrupa-1",
+   "title": "İsviçre",
+   "subtitle": "Başkent: Bern",
+   "title_lang": "tr",
+   "popularity": 90,
+   "tags": [
+    "Bölge: Batı Avrupa"
+   ],
+   "source_url": "https://population.un.org/wpp/",
+   "country_population": 8921981,
+   "area": 41291,
+   "sources": {
+    "area": "https://en.wikipedia.org/wiki/List_of_countries_and_dependencies_by_area"
+   }
+  },
+  {
+   "external_key": "iso3:BGR",
+   "subject_key": "bulgaristan",
+   "deck": "countries-avrupa-2",
+   "title": "Bulgaristan",
+   "subtitle": "Başkent: Sofya",
+   "title_lang": "tr",
+   "popularity": 90,
+   "tags": [
+    "Bölge: Doğu Avrupa"
+   ],
+   "source_url": "https://population.un.org/wpp/",
+   "country_population": 6757689,
+   "area": 110879,
+   "sources": {
+    "area": "https://en.wikipedia.org/wiki/List_of_countries_and_dependencies_by_area"
+   }
+  },
+  {
+   "external_key": "iso3:DNK",
+   "subject_key": "danimarka",
+   "deck": "countries-avrupa-1",
+   "title": "Danimarka",
+   "subtitle": "Başkent: Kopenhag",
+   "title_lang": "tr",
+   "popularity": 85,
+   "tags": [
+    "Bölge: Kuzey Avrupa"
+   ],
+   "source_url": "https://population.un.org/wpp/",
+   "country_population": 5977412,
+   "area": 42947,
+   "sources": {
+    "area": "https://en.wikipedia.org/wiki/List_of_countries_and_dependencies_by_area"
+   }
+  },
+  {
+   "external_key": "iso3:NOR",
+   "subject_key": "norvec",
+   "deck": "countries-avrupa-2",
+   "title": "Norveç",
+   "subtitle": "Başkent: Oslo",
+   "title_lang": "tr",
+   "popularity": 86,
+   "tags": [
+    "Bölge: Kuzey Avrupa"
+   ],
+   "source_url": "https://population.un.org/wpp/",
+   "country_population": 5576660,
+   "area": 386224,
+   "sources": {
+    "area": "https://en.wikipedia.org/wiki/List_of_countries_and_dependencies_by_area"
+   }
+  },
+  {
+   "external_key": "iso3:IRL",
+   "subject_key": "irlanda",
+   "deck": "countries-avrupa-1",
+   "title": "İrlanda",
+   "subtitle": "Başkent: Dublin",
+   "title_lang": "tr",
+   "popularity": 80,
+   "tags": [
+    "Bölge: Kuzey Avrupa"
+   ],
+   "source_url": "https://population.un.org/wpp/",
+   "country_population": 5255017,
+   "area": 70273,
+   "sources": {
+    "area": "https://en.wikipedia.org/wiki/List_of_countries_and_dependencies_by_area"
+   }
+  },
+  {
+   "external_key": "iso3:ALB",
+   "subject_key": "arnavutluk",
+   "deck": "countries-avrupa-2",
+   "title": "Arnavutluk",
+   "subtitle": "Başkent: Tiran",
+   "title_lang": "tr",
+   "popularity": 83,
+   "tags": [
+    "Bölge: Güney Avrupa"
+   ],
+   "source_url": "https://population.un.org/wpp/",
+   "country_population": 2791765,
+   "area": 28748,
+   "sources": {
+    "area": "https://en.wikipedia.org/wiki/List_of_countries_and_dependencies_by_area"
+   }
+  },
+  {
+   "external_key": "iso3:LUX",
+   "subject_key": "luksemburg",
+   "deck": "countries-avrupa-1",
+   "title": "Lüksemburg",
+   "subtitle": "Başkent: Lüksemburg",
+   "title_lang": "tr",
+   "popularity": 72,
+   "tags": [
+    "Bölge: Batı Avrupa"
+   ],
+   "source_url": "https://population.un.org/wpp/",
+   "country_population": 673036,
+   "area": 2586,
+   "sources": {
+    "area": "https://en.wikipedia.org/wiki/List_of_countries_and_dependencies_by_area"
+   }
+  },
+  {
+   "external_key": "iso3:ISL",
+   "subject_key": "izlanda",
+   "deck": "countries-avrupa-2",
+   "title": "İzlanda",
+   "subtitle": "Başkent: Reykjavik",
+   "title_lang": "tr",
+   "popularity": 78,
+   "tags": [
+    "Bölge: Kuzey Avrupa"
+   ],
+   "source_url": "https://population.un.org/wpp/",
+   "country_population": 393396,
+   "area": 103000,
+   "sources": {
+    "area": "https://en.wikipedia.org/wiki/List_of_countries_and_dependencies_by_area"
+   }
+  },
+  {
+   "external_key": "iso3:IND",
+   "subject_key": "hindistan",
+   "deck": "countries-asya-1",
+   "title": "Hindistan",
+   "subtitle": "Başkent: Yeni Delhi",
+   "title_lang": "tr",
+   "popularity": 95,
+   "tags": [
+    "Bölge: Güney Asya"
+   ],
+   "source_url": "https://population.un.org/wpp/",
+   "country_population": 1450935791,
+   "area": 3287263,
+   "sources": {
+    "area": "https://en.wikipedia.org/wiki/List_of_countries_and_dependencies_by_area"
+   }
+  },
+  {
+   "external_key": "iso3:CHN",
+   "subject_key": "cin",
+   "deck": "countries-asya-2",
+   "title": "Çin",
+   "subtitle": "Başkent: Pekin",
+   "title_lang": "tr",
+   "popularity": 97,
+   "tags": [
+    "Bölge: Doğu Asya"
+   ],
+   "source_url": "https://population.un.org/wpp/",
+   "country_population": 1419321278,
+   "area": 9596960,
+   "sources": {
+    "area": "https://en.wikipedia.org/wiki/List_of_countries_and_dependencies_by_area"
+   }
+  },
+  {
+   "external_key": "iso3:IDN",
+   "subject_key": "endonezya",
+   "deck": "countries-asya-1",
+   "title": "Endonezya",
+   "subtitle": "Başkent: Cakarta",
+   "title_lang": "tr",
+   "popularity": 82,
+   "tags": [
+    "Bölge: Güneydoğu Asya"
+   ],
+   "source_url": "https://population.un.org/wpp/",
+   "country_population": 283487931,
+   "area": 1904569,
+   "sources": {
+    "area": "https://en.wikipedia.org/wiki/List_of_countries_and_dependencies_by_area"
+   }
+  },
+  {
+   "external_key": "iso3:PAK",
+   "subject_key": "pakistan",
+   "deck": "countries-asya-2",
+   "title": "Pakistan",
+   "subtitle": "Başkent: İslamabad",
+   "title_lang": "tr",
+   "popularity": 88,
+   "tags": [
+    "Bölge: Güney Asya"
+   ],
+   "source_url": "https://population.un.org/wpp/",
+   "country_population": 251269164,
+   "area": 882363,
+   "sources": {
+    "area": "https://en.wikipedia.org/wiki/List_of_countries_and_dependencies_by_area"
+   }
+  },
+  {
+   "external_key": "iso3:BGD",
+   "subject_key": "banglades",
+   "deck": "countries-asya-1",
+   "title": "Bangladeş",
+   "subtitle": "Başkent: Dakka",
+   "title_lang": "tr",
+   "popularity": 75,
+   "tags": [
+    "Bölge: Güney Asya"
+   ],
+   "source_url": "https://population.un.org/wpp/",
+   "country_population": 173562364,
+   "area": 148460,
+   "sources": {
+    "area": "https://en.wikipedia.org/wiki/List_of_countries_and_dependencies_by_area"
+   }
+  },
+  {
+   "external_key": "iso3:JPN",
+   "subject_key": "japonya",
+   "deck": "countries-asya-2",
+   "title": "Japonya",
+   "subtitle": "Başkent: Tokyo",
+   "title_lang": "tr",
+   "popularity": 96,
+   "tags": [
+    "Bölge: Doğu Asya"
+   ],
+   "source_url": "https://population.un.org/wpp/",
+   "country_population": 123753041,
+   "area": 377915,
+   "sources": {
+    "area": "https://en.wikipedia.org/wiki/List_of_countries_and_dependencies_by_area"
+   }
+  },
+  {
+   "external_key": "iso3:PHL",
+   "subject_key": "filipinler",
+   "deck": "countries-asya-1",
+   "title": "Filipinler",
+   "subtitle": "Başkent: Manila",
+   "title_lang": "tr",
+   "popularity": 78,
+   "tags": [
+    "Bölge: Güneydoğu Asya"
+   ],
+   "source_url": "https://population.un.org/wpp/",
+   "country_population": 115843670,
+   "area": 300000,
+   "sources": {
+    "area": "https://en.wikipedia.org/wiki/List_of_countries_and_dependencies_by_area"
+   }
+  },
+  {
+   "external_key": "iso3:VNM",
+   "subject_key": "vietnam",
+   "deck": "countries-asya-2",
+   "title": "Vietnam",
+   "subtitle": "Başkent: Hanoi",
+   "title_lang": "tr",
+   "popularity": 82,
+   "tags": [
+    "Bölge: Güneydoğu Asya"
+   ],
+   "source_url": "https://population.un.org/wpp/",
+   "country_population": 100987686,
+   "area": 331340,
+   "sources": {
+    "area": "https://en.wikipedia.org/wiki/List_of_countries_and_dependencies_by_area"
+   }
+  },
+  {
+   "external_key": "iso3:IRN",
+   "subject_key": "iran",
+   "deck": "countries-asya-1",
+   "title": "İran",
+   "subtitle": "Başkent: Tahran",
+   "title_lang": "tr",
+   "popularity": 94,
+   "tags": [
+    "Bölge: Güney Asya"
+   ],
+   "source_url": "https://population.un.org/wpp/",
+   "country_population": 91567738,
+   "area": 1648195,
+   "sources": {
+    "area": "https://en.wikipedia.org/wiki/List_of_countries_and_dependencies_by_area"
+   }
+  },
+  {
+   "external_key": "iso3:TUR",
+   "subject_key": "turkiye",
+   "deck": "countries-asya-2",
+   "title": "Türkiye",
+   "subtitle": "Başkent: Ankara",
+   "title_lang": "tr",
+   "popularity": 99,
+   "tags": [
+    "Bölge: Batı Asya"
+   ],
+   "source_url": "https://population.un.org/wpp/",
+   "country_population": 87473805,
+   "area": 783562,
+   "sources": {
+    "area": "https://en.wikipedia.org/wiki/List_of_countries_and_dependencies_by_area"
+   }
+  },
+  {
+   "external_key": "iso3:THA",
+   "subject_key": "tayland",
+   "deck": "countries-asya-1",
+   "title": "Tayland",
+   "subtitle": "Başkent: Bangkok",
+   "title_lang": "tr",
+   "popularity": 84,
+   "tags": [
+    "Bölge: Güneydoğu Asya"
+   ],
+   "source_url": "https://population.un.org/wpp/",
+   "country_population": 71668011,
+   "area": 513120,
+   "sources": {
+    "area": "https://en.wikipedia.org/wiki/List_of_countries_and_dependencies_by_area"
+   }
+  },
+  {
+   "external_key": "iso3:KOR",
+   "subject_key": "guney-kore",
+   "deck": "countries-asya-2",
+   "title": "Güney Kore",
+   "subtitle": "Başkent: Seul",
+   "title_lang": "tr",
+   "popularity": 92,
+   "tags": [
+    "Bölge: Doğu Asya"
+   ],
+   "source_url": "https://population.un.org/wpp/",
+   "country_population": 51717590,
+   "area": 100432,
+   "sources": {
+    "area": "https://en.wikipedia.org/wiki/List_of_countries_and_dependencies_by_area"
+   }
+  },
+  {
+   "external_key": "iso3:IRQ",
+   "subject_key": "irak",
+   "deck": "countries-asya-1",
+   "title": "Irak",
+   "subtitle": "Başkent: Bağdat",
+   "title_lang": "tr",
+   "popularity": 92,
+   "tags": [
+    "Bölge: Batı Asya"
+   ],
+   "source_url": "https://population.un.org/wpp/",
+   "country_population": 46042015,
+   "area": 438317,
+   "sources": {
+    "area": "https://en.wikipedia.org/wiki/List_of_countries_and_dependencies_by_area"
+   }
+  },
+  {
+   "external_key": "iso3:AFG",
+   "subject_key": "afganistan",
+   "deck": "countries-asya-2",
+   "title": "Afganistan",
+   "subtitle": "Başkent: Kabil",
+   "title_lang": "tr",
+   "popularity": 88,
+   "tags": [
+    "Bölge: Güney Asya"
+   ],
+   "source_url": "https://population.un.org/wpp/",
+   "country_population": 42647492,
+   "area": 652864,
+   "sources": {
+    "area": "https://en.wikipedia.org/wiki/List_of_countries_and_dependencies_by_area"
+   }
+  },
+  {
+   "external_key": "iso3:UZB",
+   "subject_key": "ozbekistan",
+   "deck": "countries-asya-2",
+   "title": "Özbekistan",
+   "subtitle": "Başkent: Taşkent",
+   "title_lang": "tr",
+   "popularity": 88,
+   "tags": [
+    "Bölge: Orta Asya"
+   ],
+   "source_url": "https://population.un.org/wpp/",
+   "country_population": 36361859,
+   "area": 447400,
+   "sources": {
+    "area": "https://en.wikipedia.org/wiki/List_of_countries_and_dependencies_by_area"
+   }
+  },
+  {
+   "external_key": "iso3:MYS",
+   "subject_key": "malezya",
+   "deck": "countries-asya-1",
+   "title": "Malezya",
+   "subtitle": "Başkent: Kuala Lumpur",
+   "title_lang": "tr",
+   "popularity": 80,
+   "tags": [
+    "Bölge: Güneydoğu Asya"
+   ],
+   "source_url": "https://population.un.org/wpp/",
+   "country_population": 35557673,
+   "area": 330621,
+   "sources": {
+    "area": "https://en.wikipedia.org/wiki/List_of_countries_and_dependencies_by_area"
+   }
+  },
+  {
+   "external_key": "iso3:SAU",
+   "subject_key": "suudi-arabistan",
+   "deck": "countries-asya-1",
+   "title": "Suudi Arabistan",
+   "subtitle": "Başkent: Riyad",
+   "title_lang": "tr",
+   "popularity": 92,
+   "tags": [
+    "Bölge: Batı Asya"
+   ],
+   "source_url": "https://population.un.org/wpp/",
+   "country_population": 33962757,
+   "area": 2149690,
+   "sources": {
+    "area": "https://en.wikipedia.org/wiki/List_of_countries_and_dependencies_by_area"
+   }
+  },
+  {
+   "external_key": "iso3:KAZ",
+   "subject_key": "kazakistan",
+   "deck": "countries-asya-2",
+   "title": "Kazakistan",
+   "subtitle": "Başkent: Astana",
+   "title_lang": "tr",
+   "popularity": 90,
+   "tags": [
+    "Bölge: Orta Asya"
+   ],
+   "source_url": "https://population.un.org/wpp/",
+   "country_population": 20592571,
+   "area": 2724910,
+   "sources": {
+    "area": "https://en.wikipedia.org/wiki/List_of_countries_and_dependencies_by_area"
+   }
+  },
+  {
+   "external_key": "iso3:ARE",
+   "subject_key": "birlesik-arap-emirlikleri",
+   "deck": "countries-asya-1",
+   "title": "Birleşik Arap Emirlikleri",
+   "subtitle": "Başkent: Abu Dabi",
+   "title_lang": "tr",
+   "popularity": 88,
+   "tags": [
+    "Bölge: Batı Asya"
+   ],
+   "source_url": "https://population.un.org/wpp/",
+   "country_population": 11027129,
+   "area": 83600,
+   "sources": {
+    "area": "https://en.wikipedia.org/wiki/List_of_countries_and_dependencies_by_area"
+   }
+  },
+  {
+   "external_key": "iso3:AZE",
+   "subject_key": "azerbaycan",
+   "deck": "countries-asya-2",
+   "title": "Azerbaycan",
+   "subtitle": "Başkent: Bakü",
+   "title_lang": "tr",
+   "popularity": 97,
+   "tags": [
+    "Bölge: Batı Asya"
+   ],
+   "source_url": "https://population.un.org/wpp/",
+   "country_population": 10336577,
+   "area": 86600,
+   "sources": {
+    "area": "https://en.wikipedia.org/wiki/List_of_countries_and_dependencies_by_area"
+   }
+  },
+  {
+   "external_key": "iso3:LBN",
+   "subject_key": "lubnan",
+   "deck": "countries-asya-1",
+   "title": "Lübnan",
+   "subtitle": "Başkent: Beyrut",
+   "title_lang": "tr",
+   "popularity": 85,
+   "tags": [
+    "Bölge: Batı Asya"
+   ],
+   "source_url": "https://population.un.org/wpp/",
+   "country_population": 5805962,
+   "area": 10452,
+   "sources": {
+    "area": "https://en.wikipedia.org/wiki/List_of_countries_and_dependencies_by_area"
+   }
+  },
+  {
+   "external_key": "iso3:GEO",
+   "subject_key": "gurcistan",
+   "deck": "countries-asya-2",
+   "title": "Gürcistan",
+   "subtitle": "Başkent: Tiflis",
+   "title_lang": "tr",
+   "popularity": 92,
+   "tags": [
+    "Bölge: Batı Asya"
+   ],
+   "source_url": "https://population.un.org/wpp/",
+   "country_population": 3807670,
+   "area": 69700,
+   "sources": {
+    "area": "https://en.wikipedia.org/wiki/List_of_countries_and_dependencies_by_area"
+   }
+  },
+  {
+   "external_key": "iso3:MNG",
+   "subject_key": "mogolistan",
+   "deck": "countries-asya-1",
+   "title": "Moğolistan",
+   "subtitle": "Başkent: Ulan Batur",
+   "title_lang": "tr",
+   "popularity": 82,
+   "tags": [
+    "Bölge: Doğu Asya"
+   ],
+   "source_url": "https://population.un.org/wpp/",
+   "country_population": 3475540,
+   "area": 1564116,
+   "sources": {
+    "area": "https://en.wikipedia.org/wiki/List_of_countries_and_dependencies_by_area"
+   }
+  },
+  {
+   "external_key": "iso3:QAT",
+   "subject_key": "katar",
+   "deck": "countries-asya-2",
+   "title": "Katar",
+   "subtitle": "Başkent: Doha",
+   "title_lang": "tr",
+   "popularity": 88,
+   "tags": [
+    "Bölge: Batı Asya"
+   ],
+   "source_url": "https://population.un.org/wpp/",
+   "country_population": 3048423,
+   "area": 11586,
+   "sources": {
+    "area": "https://en.wikipedia.org/wiki/List_of_countries_and_dependencies_by_area"
+   }
+  },
+  {
+   "external_key": "iso3:NGA",
+   "subject_key": "nijerya",
+   "deck": "countries-afrika-1",
+   "title": "Nijerya",
+   "subtitle": "Başkent: Abuja",
+   "title_lang": "tr",
+   "popularity": 78,
+   "tags": [
+    "Bölge: Batı Afrika"
+   ],
+   "source_url": "https://population.un.org/wpp/",
+   "country_population": 232679478,
+   "area": 923768,
+   "sources": {
+    "area": "https://en.wikipedia.org/wiki/List_of_countries_and_dependencies_by_area"
+   }
+  },
+  {
+   "external_key": "iso3:ETH",
+   "subject_key": "etiyopya",
+   "deck": "countries-afrika-2",
+   "title": "Etiyopya",
+   "subtitle": "Başkent: Addis Ababa",
+   "title_lang": "tr",
+   "popularity": 74,
+   "tags": [
+    "Bölge: Doğu Afrika"
+   ],
+   "source_url": "https://population.un.org/wpp/",
+   "country_population": 132059767,
+   "area": 1104300,
+   "sources": {
+    "area": "https://en.wikipedia.org/wiki/List_of_countries_and_dependencies_by_area"
+   }
+  },
+  {
+   "external_key": "iso3:EGY",
+   "subject_key": "misir",
+   "deck": "countries-afrika-1",
+   "title": "Mısır",
+   "subtitle": "Başkent: Kahire",
+   "title_lang": "tr",
+   "popularity": 96,
+   "tags": [
+    "Bölge: Kuzey Afrika"
+   ],
+   "source_url": "https://population.un.org/wpp/",
+   "country_population": 116538258,
+   "area": 1001450,
+   "sources": {
+    "area": "https://en.wikipedia.org/wiki/List_of_countries_and_dependencies_by_area"
+   }
+  },
+  {
+   "external_key": "iso3:COD",
+   "subject_key": "kongo-demokratik-cumhuriyeti",
+   "deck": "countries-afrika-2",
+   "title": "Kongo Demokratik Cumhuriyeti",
+   "subtitle": "Başkent: Kinşasa",
+   "title_lang": "tr",
+   "popularity": 62,
+   "tags": [
+    "Bölge: Orta Afrika"
+   ],
+   "source_url": "https://population.un.org/wpp/",
+   "country_population": 109276265,
+   "area": 2344858,
+   "sources": {
+    "area": "https://en.wikipedia.org/wiki/List_of_countries_and_dependencies_by_area"
+   }
+  },
+  {
+   "external_key": "iso3:TZA",
+   "subject_key": "tanzanya",
+   "deck": "countries-afrika-2",
+   "title": "Tanzanya",
+   "subtitle": "Başkent: Dodoma",
+   "title_lang": "tr",
+   "popularity": 68,
+   "tags": [
+    "Bölge: Doğu Afrika"
+   ],
+   "source_url": "https://population.un.org/wpp/",
+   "country_population": 68560157,
+   "area": 947303,
+   "sources": {
+    "area": "https://en.wikipedia.org/wiki/List_of_countries_and_dependencies_by_area"
+   }
+  },
+  {
+   "external_key": "iso3:ZAF",
+   "subject_key": "guney-afrika",
+   "deck": "countries-afrika-1",
+   "title": "Güney Afrika",
+   "subtitle": "Başkent: Pretorya",
+   "title_lang": "tr",
+   "popularity": 85,
+   "tags": [
+    "Bölge: Güney Afrika"
+   ],
+   "source_url": "https://population.un.org/wpp/",
+   "country_population": 64007187,
+   "area": 1219090,
+   "sources": {
+    "area": "https://en.wikipedia.org/wiki/List_of_countries_and_dependencies_by_area"
+   }
+  },
+  {
+   "external_key": "iso3:KEN",
+   "subject_key": "kenya",
+   "deck": "countries-afrika-1",
+   "title": "Kenya",
+   "subtitle": "Başkent: Nairobi",
+   "title_lang": "tr",
+   "popularity": 78,
+   "tags": [
+    "Bölge: Doğu Afrika"
+   ],
+   "source_url": "https://population.un.org/wpp/",
+   "country_population": 56432944,
+   "area": 580367,
+   "sources": {
+    "area": "https://en.wikipedia.org/wiki/List_of_countries_and_dependencies_by_area"
+   }
+  },
+  {
+   "external_key": "iso3:SDN",
+   "subject_key": "sudan",
+   "deck": "countries-afrika-2",
+   "title": "Sudan",
+   "subtitle": "Başkent: Hartum",
+   "title_lang": "tr",
+   "popularity": 76,
+   "tags": [
+    "Bölge: Kuzey Afrika"
+   ],
+   "source_url": "https://population.un.org/wpp/",
+   "country_population": 50448963,
+   "area": 1878000,
+   "sources": {
+    "area": "https://en.wikipedia.org/wiki/List_of_countries_and_dependencies_by_area"
+   }
+  },
+  {
+   "external_key": "iso3:UGA",
+   "subject_key": "uganda",
+   "deck": "countries-afrika-1",
+   "title": "Uganda",
+   "subtitle": "Başkent: Kampala",
+   "title_lang": "tr",
+   "popularity": 66,
+   "tags": [
+    "Bölge: Doğu Afrika"
+   ],
+   "source_url": "https://population.un.org/wpp/",
+   "country_population": 50015092,
+   "area": 241550,
+   "sources": {
+    "area": "https://en.wikipedia.org/wiki/List_of_countries_and_dependencies_by_area"
+   }
+  },
+  {
+   "external_key": "iso3:DZA",
+   "subject_key": "cezayir",
+   "deck": "countries-afrika-2",
+   "title": "Cezayir",
+   "subtitle": "Başkent: Cezayir",
+   "title_lang": "tr",
+   "popularity": 88,
+   "tags": [
+    "Bölge: Kuzey Afrika"
+   ],
+   "source_url": "https://population.un.org/wpp/",
+   "country_population": 46814308,
+   "area": 2381741,
+   "sources": {
+    "area": "https://en.wikipedia.org/wiki/List_of_countries_and_dependencies_by_area"
+   }
+  },
+  {
+   "external_key": "iso3:MAR",
+   "subject_key": "fas",
+   "deck": "countries-afrika-1",
+   "title": "Fas",
+   "subtitle": "Başkent: Rabat",
+   "title_lang": "tr",
+   "popularity": 90,
+   "tags": [
+    "Bölge: Kuzey Afrika"
+   ],
+   "source_url": "https://population.un.org/wpp/",
+   "country_population": 38081173,
+   "area": 446550,
+   "sources": {
+    "area": "https://en.wikipedia.org/wiki/List_of_countries_and_dependencies_by_area"
+   }
+  },
+  {
+   "external_key": "iso3:AGO",
+   "subject_key": "angola",
+   "deck": "countries-afrika-2",
+   "title": "Angola",
+   "subtitle": "Başkent: Luanda",
+   "title_lang": "tr",
+   "popularity": 66,
+   "tags": [
+    "Bölge: Orta Afrika"
+   ],
+   "source_url": "https://population.un.org/wpp/",
+   "country_population": 37885849,
+   "area": 1246700,
+   "sources": {
+    "area": "https://en.wikipedia.org/wiki/List_of_countries_and_dependencies_by_area"
+   }
+  },
+  {
+   "external_key": "iso3:MOZ",
+   "subject_key": "mozambik",
+   "deck": "countries-afrika-1",
+   "title": "Mozambik",
+   "subtitle": "Başkent: Maputo",
+   "title_lang": "tr",
+   "popularity": 62,
+   "tags": [
+    "Bölge: Doğu Afrika"
+   ],
+   "source_url": "https://population.un.org/wpp/",
+   "country_population": 34631766,
+   "area": 799380,
+   "sources": {
+    "area": "https://en.wikipedia.org/wiki/List_of_countries_and_dependencies_by_area"
+   }
+  },
+  {
+   "external_key": "iso3:GHA",
+   "subject_key": "gana",
+   "deck": "countries-afrika-2",
+   "title": "Gana",
+   "subtitle": "Başkent: Akra",
+   "title_lang": "tr",
+   "popularity": 72,
+   "tags": [
+    "Bölge: Batı Afrika"
+   ],
+   "source_url": "https://population.un.org/wpp/",
+   "country_population": 34427414,
+   "area": 238537,
+   "sources": {
+    "area": "https://en.wikipedia.org/wiki/List_of_countries_and_dependencies_by_area"
+   }
+  },
+  {
+   "external_key": "iso3:MDG",
+   "subject_key": "madagaskar",
+   "deck": "countries-afrika-2",
+   "title": "Madagaskar",
+   "subtitle": "Başkent: Antananarivo",
+   "title_lang": "tr",
+   "popularity": 80,
+   "tags": [
+    "Bölge: Doğu Afrika"
+   ],
+   "source_url": "https://population.un.org/wpp/",
+   "country_population": 31964956,
+   "area": 587041,
+   "sources": {
+    "area": "https://en.wikipedia.org/wiki/List_of_countries_and_dependencies_by_area"
+   }
+  },
+  {
+   "external_key": "iso3:CIV",
+   "subject_key": "fildisi-sahili",
+   "deck": "countries-afrika-1",
+   "title": "Fildişi Sahili",
+   "subtitle": "Başkent: Yamoussoukro",
+   "title_lang": "tr",
+   "popularity": 74,
+   "tags": [
+    "Bölge: Batı Afrika"
+   ],
+   "source_url": "https://population.un.org/wpp/",
+   "country_population": 31934230,
+   "area": 322462,
+   "sources": {
+    "area": "https://en.wikipedia.org/wiki/List_of_countries_and_dependencies_by_area"
+   }
+  },
+  {
+   "external_key": "iso3:CMR",
+   "subject_key": "kamerun",
+   "deck": "countries-afrika-1",
+   "title": "Kamerun",
+   "subtitle": "Başkent: Yaoundé",
+   "title_lang": "tr",
+   "popularity": 75,
+   "tags": [
+    "Bölge: Orta Afrika"
+   ],
+   "source_url": "https://population.un.org/wpp/",
+   "country_population": 29123744,
+   "area": 475650,
+   "sources": {
+    "area": "https://en.wikipedia.org/wiki/List_of_countries_and_dependencies_by_area"
+   }
+  },
+  {
+   "external_key": "iso3:SOM",
+   "subject_key": "somali",
+   "deck": "countries-afrika-2",
+   "title": "Somali",
+   "subtitle": "Başkent: Mogadişu",
+   "title_lang": "tr",
+   "popularity": 80,
+   "tags": [
+    "Bölge: Doğu Afrika"
+   ],
+   "source_url": "https://population.un.org/wpp/",
+   "country_population": 19009151,
+   "area": 637657,
+   "sources": {
+    "area": "https://en.wikipedia.org/wiki/List_of_countries_and_dependencies_by_area"
+   }
+  },
+  {
+   "external_key": "iso3:SEN",
+   "subject_key": "senegal",
+   "deck": "countries-afrika-1",
+   "title": "Senegal",
+   "subtitle": "Başkent: Dakar",
+   "title_lang": "tr",
+   "popularity": 78,
+   "tags": [
+    "Bölge: Batı Afrika"
+   ],
+   "source_url": "https://population.un.org/wpp/",
+   "country_population": 18501984,
+   "area": 196712,
+   "sources": {
+    "area": "https://en.wikipedia.org/wiki/List_of_countries_and_dependencies_by_area"
+   }
+  },
+  {
+   "external_key": "iso3:ZWE",
+   "subject_key": "zimbabve",
+   "deck": "countries-afrika-2",
+   "title": "Zimbabve",
+   "subtitle": "Başkent: Harare",
+   "title_lang": "tr",
+   "popularity": 66,
+   "tags": [
+    "Bölge: Doğu Afrika"
+   ],
+   "source_url": "https://population.un.org/wpp/",
+   "country_population": 16634373,
+   "area": 390757,
+   "sources": {
+    "area": "https://en.wikipedia.org/wiki/List_of_countries_and_dependencies_by_area"
+   }
+  },
+  {
+   "external_key": "iso3:RWA",
+   "subject_key": "ruanda",
+   "deck": "countries-afrika-1",
+   "title": "Ruanda",
+   "subtitle": "Başkent: Kigali",
+   "title_lang": "tr",
+   "popularity": 62,
+   "tags": [
+    "Bölge: Doğu Afrika"
+   ],
+   "source_url": "https://population.un.org/wpp/",
+   "country_population": 14256567,
+   "area": 26338,
+   "sources": {
+    "area": "https://en.wikipedia.org/wiki/List_of_countries_and_dependencies_by_area"
+   }
+  },
+  {
+   "external_key": "iso3:TUN",
+   "subject_key": "tunus",
+   "deck": "countries-afrika-2",
+   "title": "Tunus",
+   "subtitle": "Başkent: Tunus",
+   "title_lang": "tr",
+   "popularity": 90,
+   "tags": [
+    "Bölge: Kuzey Afrika"
+   ],
+   "source_url": "https://population.un.org/wpp/",
+   "country_population": 12277109,
+   "area": 163610,
+   "sources": {
+    "area": "https://en.wikipedia.org/wiki/List_of_countries_and_dependencies_by_area"
+   }
+  },
+  {
+   "external_key": "iso3:LBY",
+   "subject_key": "libya",
+   "deck": "countries-afrika-1",
+   "title": "Libya",
+   "subtitle": "Başkent: Trablus",
+   "title_lang": "tr",
+   "popularity": 88,
+   "tags": [
+    "Bölge: Kuzey Afrika"
+   ],
+   "source_url": "https://population.un.org/wpp/",
+   "country_population": 7381023,
+   "area": 1759540,
+   "sources": {
+    "area": "https://en.wikipedia.org/wiki/List_of_countries_and_dependencies_by_area"
+   }
+  },
+  {
+   "external_key": "iso3:NAM",
+   "subject_key": "namibya",
+   "deck": "countries-afrika-2",
+   "title": "Namibya",
+   "subtitle": "Başkent: Windhoek",
+   "title_lang": "tr",
+   "popularity": 58,
+   "tags": [
+    "Bölge: Güney Afrika"
+   ],
+   "source_url": "https://population.un.org/wpp/",
+   "country_population": 3030131,
+   "area": 824292,
+   "sources": {
+    "area": "https://en.wikipedia.org/wiki/List_of_countries_and_dependencies_by_area"
+   }
+  },
+  {
+   "external_key": "iso3:USA",
+   "subject_key": "amerika-birlesik-devletleri",
+   "deck": "countries-amerika-1",
+   "title": "Amerika Birleşik Devletleri",
+   "subtitle": "Başkent: Washington",
+   "title_lang": "tr",
+   "popularity": 99,
+   "tags": [
+    "Bölge: Kuzey Amerika"
+   ],
+   "source_url": "https://population.un.org/wpp/",
+   "country_population": 345426571,
+   "area": 9525067,
+   "sources": {
+    "area": "https://en.wikipedia.org/wiki/List_of_countries_and_dependencies_by_area"
+   }
+  },
+  {
+   "external_key": "iso3:BRA",
+   "subject_key": "brezilya",
+   "deck": "countries-amerika-2",
+   "title": "Brezilya",
+   "subtitle": "Başkent: Brasília",
+   "title_lang": "tr",
+   "popularity": 95,
+   "tags": [
+    "Bölge: Güney Amerika"
+   ],
+   "source_url": "https://population.un.org/wpp/",
+   "country_population": 211998573,
+   "area": 8510346,
+   "sources": {
+    "area": "https://en.wikipedia.org/wiki/List_of_countries_and_dependencies_by_area"
+   }
+  },
+  {
+   "external_key": "iso3:MEX",
+   "subject_key": "meksika",
+   "deck": "countries-amerika-1",
+   "title": "Meksika",
+   "subtitle": "Başkent: Meksiko",
+   "title_lang": "tr",
+   "popularity": 92,
+   "tags": [
+    "Bölge: Orta Amerika"
+   ],
+   "source_url": "https://population.un.org/wpp/",
+   "country_population": 130861007,
+   "area": 1964375,
+   "sources": {
+    "area": "https://en.wikipedia.org/wiki/List_of_countries_and_dependencies_by_area"
+   }
+  },
+  {
+   "external_key": "iso3:COL",
+   "subject_key": "kolombiya",
+   "deck": "countries-amerika-2",
+   "title": "Kolombiya",
+   "subtitle": "Başkent: Bogota",
+   "title_lang": "tr",
+   "popularity": 84,
+   "tags": [
+    "Bölge: Güney Amerika"
+   ],
+   "source_url": "https://population.un.org/wpp/",
+   "country_population": 52886363,
+   "area": 1138910,
+   "sources": {
+    "area": "https://en.wikipedia.org/wiki/List_of_countries_and_dependencies_by_area"
+   }
+  },
+  {
+   "external_key": "iso3:ARG",
+   "subject_key": "arjantin",
+   "deck": "countries-amerika-1",
+   "title": "Arjantin",
+   "subtitle": "Başkent: Buenos Aires",
+   "title_lang": "tr",
+   "popularity": 92,
+   "tags": [
+    "Bölge: Güney Amerika"
+   ],
+   "source_url": "https://population.un.org/wpp/",
+   "country_population": 45696159,
+   "area": 2780400,
+   "sources": {
+    "area": "https://en.wikipedia.org/wiki/List_of_countries_and_dependencies_by_area"
+   }
+  },
+  {
+   "external_key": "iso3:CAN",
+   "subject_key": "kanada",
+   "deck": "countries-amerika-2",
+   "title": "Kanada",
+   "subtitle": "Başkent: Ottawa",
+   "title_lang": "tr",
+   "popularity": 94,
+   "tags": [
+    "Bölge: Kuzey Amerika"
+   ],
+   "source_url": "https://population.un.org/wpp/",
+   "country_population": 39742430,
+   "area": 9984670,
+   "sources": {
+    "area": "https://en.wikipedia.org/wiki/List_of_countries_and_dependencies_by_area"
+   }
+  },
+  {
+   "external_key": "iso3:PER",
+   "subject_key": "peru",
+   "deck": "countries-amerika-1",
+   "title": "Peru",
+   "subtitle": "Başkent: Lima",
+   "title_lang": "tr",
+   "popularity": 80,
+   "tags": [
+    "Bölge: Güney Amerika"
+   ],
+   "source_url": "https://population.un.org/wpp/",
+   "country_population": 34217848,
+   "area": 1285216,
+   "sources": {
+    "area": "https://en.wikipedia.org/wiki/List_of_countries_and_dependencies_by_area"
+   }
+  },
+  {
+   "external_key": "iso3:VEN",
+   "subject_key": "venezuela",
+   "deck": "countries-amerika-2",
+   "title": "Venezuela",
+   "subtitle": "Başkent: Karakas",
+   "title_lang": "tr",
+   "popularity": 80,
+   "tags": [
+    "Bölge: Güney Amerika"
+   ],
+   "source_url": "https://population.un.org/wpp/",
+   "country_population": 28405543,
+   "area": 912050,
+   "sources": {
+    "area": "https://en.wikipedia.org/wiki/List_of_countries_and_dependencies_by_area"
+   }
+  },
+  {
+   "external_key": "iso3:CHL",
+   "subject_key": "sili",
+   "deck": "countries-amerika-1",
+   "title": "Şili",
+   "subtitle": "Başkent: Santiago",
+   "title_lang": "tr",
+   "popularity": 84,
+   "tags": [
+    "Bölge: Güney Amerika"
+   ],
+   "source_url": "https://population.un.org/wpp/",
+   "country_population": 19764771,
+   "area": 756102,
+   "sources": {
+    "area": "https://en.wikipedia.org/wiki/List_of_countries_and_dependencies_by_area"
+   }
+  },
+  {
+   "external_key": "iso3:GTM",
+   "subject_key": "guatemala",
+   "deck": "countries-amerika-2",
+   "title": "Guatemala",
+   "subtitle": "Başkent: Guatemala",
+   "title_lang": "tr",
+   "popularity": 60,
+   "tags": [
+    "Bölge: Orta Amerika"
+   ],
+   "source_url": "https://population.un.org/wpp/",
+   "country_population": 18406359,
+   "area": 108889,
+   "sources": {
+    "area": "https://en.wikipedia.org/wiki/List_of_countries_and_dependencies_by_area"
+   }
+  },
+  {
+   "external_key": "iso3:ECU",
+   "subject_key": "ekvador",
+   "deck": "countries-amerika-1",
+   "title": "Ekvador",
+   "subtitle": "Başkent: Quito",
+   "title_lang": "tr",
+   "popularity": 72,
+   "tags": [
+    "Bölge: Güney Amerika"
+   ],
+   "source_url": "https://population.un.org/wpp/",
+   "country_population": 18135478,
+   "area": 283561,
+   "sources": {
+    "area": "https://en.wikipedia.org/wiki/List_of_countries_and_dependencies_by_area"
+   }
+  },
+  {
+   "external_key": "iso3:BOL",
+   "subject_key": "bolivya",
+   "deck": "countries-amerika-2",
+   "title": "Bolivya",
+   "subtitle": "Başkent: Sucre",
+   "title_lang": "tr",
+   "popularity": 70,
+   "tags": [
+    "Bölge: Güney Amerika"
+   ],
+   "source_url": "https://population.un.org/wpp/",
+   "country_population": 12413315,
+   "area": 1098581,
+   "sources": {
+    "area": "https://en.wikipedia.org/wiki/List_of_countries_and_dependencies_by_area"
+   }
+  },
+  {
+   "external_key": "iso3:HTI",
+   "subject_key": "haiti",
+   "deck": "countries-amerika-1",
+   "title": "Haiti",
+   "subtitle": "Başkent: Port-au-Prince",
+   "title_lang": "tr",
+   "popularity": 66,
+   "tags": [
+    "Bölge: Karayipler"
+   ],
+   "source_url": "https://population.un.org/wpp/",
+   "country_population": 11772557,
+   "area": 27750,
+   "sources": {
+    "area": "https://en.wikipedia.org/wiki/List_of_countries_and_dependencies_by_area"
+   }
+  },
+  {
+   "external_key": "iso3:DOM",
+   "subject_key": "dominik-cumhuriyeti",
+   "deck": "countries-amerika-2",
+   "title": "Dominik Cumhuriyeti",
+   "subtitle": "Başkent: Santo Domingo",
+   "title_lang": "tr",
+   "popularity": 62,
+   "tags": [
+    "Bölge: Karayipler"
+   ],
+   "source_url": "https://population.un.org/wpp/",
+   "country_population": 11427557,
+   "area": 48670,
+   "sources": {
+    "area": "https://en.wikipedia.org/wiki/List_of_countries_and_dependencies_by_area"
+   }
+  },
+  {
+   "external_key": "iso3:CUB",
+   "subject_key": "kuba",
+   "deck": "countries-amerika-1",
+   "title": "Küba",
+   "subtitle": "Başkent: Havana",
+   "title_lang": "tr",
+   "popularity": 88,
+   "tags": [
+    "Bölge: Karayipler"
+   ],
+   "source_url": "https://population.un.org/wpp/",
+   "country_population": 10979783,
+   "area": 109884,
+   "sources": {
+    "area": "https://en.wikipedia.org/wiki/List_of_countries_and_dependencies_by_area"
+   }
+  },
+  {
+   "external_key": "iso3:HND",
+   "subject_key": "honduras",
+   "deck": "countries-amerika-2",
+   "title": "Honduras",
+   "subtitle": "Başkent: Tegucigalpa",
+   "title_lang": "tr",
+   "popularity": 58,
+   "tags": [
+    "Bölge: Orta Amerika"
+   ],
+   "source_url": "https://population.un.org/wpp/",
+   "country_population": 10825703,
+   "area": 112492,
+   "sources": {
+    "area": "https://en.wikipedia.org/wiki/List_of_countries_and_dependencies_by_area"
+   }
+  },
+  {
+   "external_key": "iso3:PRY",
+   "subject_key": "paraguay",
+   "deck": "countries-amerika-1",
+   "title": "Paraguay",
+   "subtitle": "Başkent: Asunción",
+   "title_lang": "tr",
+   "popularity": 70,
+   "tags": [
+    "Bölge: Güney Amerika"
+   ],
+   "source_url": "https://population.un.org/wpp/",
+   "country_population": 6929153,
+   "area": 406752,
+   "sources": {
+    "area": "https://en.wikipedia.org/wiki/List_of_countries_and_dependencies_by_area"
+   }
+  },
+  {
+   "external_key": "iso3:NIC",
+   "subject_key": "nikaragua",
+   "deck": "countries-amerika-2",
+   "title": "Nikaragua",
+   "subtitle": "Başkent: Managua",
+   "title_lang": "tr",
+   "popularity": 58,
+   "tags": [
+    "Bölge: Orta Amerika"
+   ],
+   "source_url": "https://population.un.org/wpp/",
+   "country_population": 6916140,
+   "area": 130373,
+   "sources": {
+    "area": "https://en.wikipedia.org/wiki/List_of_countries_and_dependencies_by_area"
+   }
+  },
+  {
+   "external_key": "iso3:SLV",
+   "subject_key": "el-salvador",
+   "deck": "countries-amerika-1",
+   "title": "El Salvador",
+   "subtitle": "Başkent: San Salvador",
+   "title_lang": "tr",
+   "popularity": 62,
+   "tags": [
+    "Bölge: Orta Amerika"
+   ],
+   "source_url": "https://population.un.org/wpp/",
+   "country_population": 6338193,
+   "area": 21041,
+   "sources": {
+    "area": "https://en.wikipedia.org/wiki/List_of_countries_and_dependencies_by_area"
+   }
+  },
+  {
+   "external_key": "iso3:CRI",
+   "subject_key": "kosta-rika",
+   "deck": "countries-amerika-2",
+   "title": "Kosta Rika",
+   "subtitle": "Başkent: San José",
+   "title_lang": "tr",
+   "popularity": 66,
+   "tags": [
+    "Bölge: Orta Amerika"
+   ],
+   "source_url": "https://population.un.org/wpp/",
+   "country_population": 5129910,
+   "area": 51180,
+   "sources": {
+    "area": "https://en.wikipedia.org/wiki/List_of_countries_and_dependencies_by_area"
+   }
+  },
+  {
+   "external_key": "iso3:PAN",
+   "subject_key": "panama",
+   "deck": "countries-amerika-1",
+   "title": "Panama",
+   "subtitle": "Başkent: Panama",
+   "title_lang": "tr",
+   "popularity": 74,
+   "tags": [
+    "Bölge: Orta Amerika"
+   ],
+   "source_url": "https://population.un.org/wpp/",
+   "country_population": 4515577,
+   "area": 75320,
+   "sources": {
+    "area": "https://en.wikipedia.org/wiki/List_of_countries_and_dependencies_by_area"
+   }
+  },
+  {
+   "external_key": "iso3:URY",
+   "subject_key": "uruguay",
+   "deck": "countries-amerika-2",
+   "title": "Uruguay",
+   "subtitle": "Başkent: Montevideo",
+   "title_lang": "tr",
+   "popularity": 78,
+   "tags": [
+    "Bölge: Güney Amerika"
+   ],
+   "source_url": "https://population.un.org/wpp/",
+   "country_population": 3386588,
+   "area": 176215,
+   "sources": {
+    "area": "https://en.wikipedia.org/wiki/List_of_countries_and_dependencies_by_area"
+   }
+  },
+  {
+   "external_key": "iso3:JAM",
+   "subject_key": "jamaika",
+   "deck": "countries-amerika-1",
+   "title": "Jamaika",
+   "subtitle": "Başkent: Kingston",
+   "title_lang": "tr",
+   "popularity": 78,
+   "tags": [
+    "Bölge: Karayipler"
+   ],
+   "source_url": "https://population.un.org/wpp/",
+   "country_population": 2839175,
+   "area": 10991,
+   "sources": {
+    "area": "https://en.wikipedia.org/wiki/List_of_countries_and_dependencies_by_area"
+   }
+  },
+  {
+   "external_key": "iso3:TTO",
+   "subject_key": "trinidad-ve-tobago",
+   "deck": "countries-amerika-2",
+   "title": "Trinidad ve Tobago",
+   "subtitle": "Başkent: Port of Spain",
+   "title_lang": "tr",
+   "popularity": 50,
+   "tags": [
+    "Bölge: Karayipler"
+   ],
+   "source_url": "https://population.un.org/wpp/",
+   "country_population": 1507782,
+   "area": 5127,
+   "sources": {
+    "area": "https://en.wikipedia.org/wiki/List_of_countries_and_dependencies_by_area"
+   }
+  },
+  {
+   "external_key": "iso3:AUS",
+   "subject_key": "avustralya",
+   "deck": "countries-okyanusya-1",
+   "title": "Avustralya",
+   "subtitle": "Başkent: Canberra",
+   "title_lang": "tr",
+   "popularity": 96,
+   "tags": [
+    "Bölge: Avustralya ve Yeni Zelanda"
+   ],
+   "source_url": "https://population.un.org/wpp/",
+   "country_population": 26713205,
+   "area": 7741220,
+   "sources": {
+    "area": "https://en.wikipedia.org/wiki/List_of_countries_and_dependencies_by_area"
+   }
+  },
+  {
+   "external_key": "iso3:PNG",
+   "subject_key": "papua-yeni-gine",
+   "deck": "countries-okyanusya-1",
+   "title": "Papua Yeni Gine",
+   "subtitle": "Başkent: Port Moresby",
+   "title_lang": "tr",
+   "popularity": 60,
+   "tags": [
+    "Bölge: Melanezya"
+   ],
+   "source_url": "https://population.un.org/wpp/",
+   "country_population": 10576502,
+   "area": 462840,
+   "sources": {
+    "area": "https://en.wikipedia.org/wiki/List_of_countries_and_dependencies_by_area"
+   }
+  },
+  {
+   "external_key": "iso3:NZL",
+   "subject_key": "yeni-zelanda",
+   "deck": "countries-okyanusya-1",
+   "title": "Yeni Zelanda",
+   "subtitle": "Başkent: Wellington",
+   "title_lang": "tr",
+   "popularity": 90,
+   "tags": [
+    "Bölge: Avustralya ve Yeni Zelanda"
+   ],
+   "source_url": "https://population.un.org/wpp/",
+   "country_population": 5213944,
+   "area": 268838,
+   "sources": {
+    "area": "https://en.wikipedia.org/wiki/List_of_countries_and_dependencies_by_area"
+   }
+  },
+  {
+   "external_key": "iso3:FJI",
+   "subject_key": "fiji",
+   "deck": "countries-okyanusya-1",
+   "title": "Fiji",
+   "subtitle": "Başkent: Suva",
+   "title_lang": "tr",
+   "popularity": 62,
+   "tags": [
+    "Bölge: Melanezya"
+   ],
+   "source_url": "https://population.un.org/wpp/",
+   "country_population": 928784,
+   "area": 18272,
+   "sources": {
+    "area": "https://en.wikipedia.org/wiki/List_of_countries_and_dependencies_by_area"
+   }
+  },
+  {
+   "external_key": "iso3:SLB",
+   "subject_key": "solomon-adalari",
+   "deck": "countries-okyanusya-1",
+   "title": "Solomon Adaları",
+   "subtitle": "Başkent: Honiara",
+   "title_lang": "tr",
+   "popularity": 45,
+   "tags": [
+    "Bölge: Melanezya"
+   ],
+   "source_url": "https://population.un.org/wpp/",
+   "country_population": 819198,
+   "area": 28896,
+   "sources": {
+    "area": "https://en.wikipedia.org/wiki/List_of_countries_and_dependencies_by_area"
+   }
+  },
+  {
+   "external_key": "iso3:VUT",
+   "subject_key": "vanuatu",
+   "deck": "countries-okyanusya-1",
+   "title": "Vanuatu",
+   "subtitle": "Başkent: Port Vila",
+   "title_lang": "tr",
+   "popularity": 38,
+   "tags": [
+    "Bölge: Melanezya"
+   ],
+   "source_url": "https://population.un.org/wpp/",
+   "country_population": 327777,
+   "area": 12189,
+   "sources": {
+    "area": "https://en.wikipedia.org/wiki/List_of_countries_and_dependencies_by_area"
+   }
+  },
+  {
+   "external_key": "iso3:WSM",
+   "subject_key": "samoa",
+   "deck": "countries-okyanusya-1",
+   "title": "Samoa",
+   "subtitle": "Başkent: Apia",
+   "title_lang": "tr",
+   "popularity": 48,
+   "tags": [
+    "Bölge: Polinezya"
+   ],
+   "source_url": "https://population.un.org/wpp/",
+   "country_population": 218019,
+   "area": 2842,
+   "sources": {
+    "area": "https://en.wikipedia.org/wiki/List_of_countries_and_dependencies_by_area"
+   }
+  },
+  {
+   "external_key": "iso3:KIR",
+   "subject_key": "kiribati",
+   "deck": "countries-okyanusya-1",
+   "title": "Kiribati",
+   "subtitle": "Başkent: Güney Tarawa",
+   "title_lang": "tr",
+   "popularity": 35,
+   "tags": [
+    "Bölge: Mikronezya"
+   ],
+   "source_url": "https://population.un.org/wpp/",
+   "country_population": 134518,
+   "area": 811,
+   "sources": {
+    "area": "https://en.wikipedia.org/wiki/List_of_countries_and_dependencies_by_area"
+   }
+  },
+  {
+   "external_key": "iso3:FSM",
+   "subject_key": "mikronezya",
+   "deck": "countries-okyanusya-1",
+   "title": "Mikronezya",
+   "subtitle": "Başkent: Palikir",
+   "title_lang": "tr",
+   "popularity": 40,
+   "tags": [
+    "Bölge: Mikronezya"
+   ],
+   "source_url": "https://population.un.org/wpp/",
+   "country_population": 113160,
+   "area": 702,
+   "sources": {
+    "area": "https://en.wikipedia.org/wiki/List_of_countries_and_dependencies_by_area"
+   }
+  },
+  {
+   "external_key": "iso3:TON",
+   "subject_key": "tonga",
+   "deck": "countries-okyanusya-1",
+   "title": "Tonga",
+   "subtitle": "Başkent: Nukuʻalofa",
+   "title_lang": "tr",
+   "popularity": 42,
+   "tags": [
+    "Bölge: Polinezya"
+   ],
+   "source_url": "https://population.un.org/wpp/",
+   "country_population": 104175,
+   "area": 747,
+   "sources": {
+    "area": "https://en.wikipedia.org/wiki/List_of_countries_and_dependencies_by_area"
+   }
+  },
+  {
+   "external_key": "iso3:MHL",
+   "subject_key": "marshall-adalari",
+   "deck": "countries-okyanusya-1",
+   "title": "Marshall Adaları",
+   "subtitle": "Başkent: Majuro",
+   "title_lang": "tr",
+   "popularity": 40,
+   "tags": [
+    "Bölge: Mikronezya"
+   ],
+   "source_url": "https://population.un.org/wpp/",
+   "country_population": 37548,
+   "area": 181,
+   "sources": {
+    "area": "https://en.wikipedia.org/wiki/List_of_countries_and_dependencies_by_area"
+   }
+  },
+  {
+   "external_key": "iso3:PLW",
+   "subject_key": "palau",
+   "deck": "countries-okyanusya-1",
+   "title": "Palau",
+   "subtitle": "Başkent: Ngerulmud",
+   "title_lang": "tr",
+   "popularity": 35,
+   "tags": [
+    "Bölge: Mikronezya"
+   ],
+   "source_url": "https://population.un.org/wpp/",
+   "country_population": 17695,
+   "area": 459,
+   "sources": {
+    "area": "https://en.wikipedia.org/wiki/List_of_countries_and_dependencies_by_area"
+   }
+  }
+ ]
+}

@@ -1,0 +1,111 @@
+{
+  "card_type": "tr_rivers",
+  "definition": {
+    "key": "tr_rivers",
+    "name": "Türkiye'nin nehirleri",
+    "emoji": "🌊",
+    "description": "Türkiye'nin en uzun 12 akarsuyu; uzunluk Türkiye sınırları içindeki uzunluktur (sınır aşan nehirlerde yalnızca Türkiye bölümü). Değerler Türkçe Vikipedi \"Türkiye'deki nehirler listesi\" sayfasından, okunma 2026-12-08.",
+    "attributes": [
+      {
+        "key": "length_km",
+        "name": "Uzunluk",
+        "value_type": "number",
+        "unit": "km",
+        "decimal_places": 0,
+        "lower_label": "daha kısa",
+        "higher_label": "daha uzun",
+        "required": true
+      }
+    ],
+    "fields": []
+  },
+  "meta": {
+    "built_at": "2026-12-08",
+    "sources": {
+      "length_km": "https://tr.wikipedia.org/wiki/Türkiye'deki_nehirler_listesi (Uzunluk sütunu; parantezsiz değer = Türkiye içindeki uzunluk), read 2026-12-08"
+    }
+  },
+  "decks": [
+    {
+      "key": "tr-rivers-1",
+      "name": "Türkiye'nin nehirleri",
+      "category": ["Coğrafya", "Türkiye", "Türkiye'nin nehirleri"],
+      "attributes": ["length_km"],
+      "price": null
+    }
+  ],
+  "cards": [
+    {
+      "external_key": "trwiki:Kızılırmak", "subject_key": "kizilirmak", "deck": "tr-rivers-1",
+      "title": "Kızılırmak", "subtitle": "Sivas'tan Karadeniz'e", "title_lang": "tr", "popularity": 98,
+      "tags": [],
+      "source_url": "https://tr.wikipedia.org/wiki/Türkiye'deki_nehirler_listesi", "length_km": 1355
+    },
+    {
+      "external_key": "trwiki:Fırat", "subject_key": "firat", "deck": "tr-rivers-1",
+      "title": "Fırat (Türkiye bölümü)", "subtitle": "Erzincan'dan Basra Körfezi'ne", "title_lang": "tr", "popularity": 95,
+      "tags": [],
+      "source_url": "https://tr.wikipedia.org/wiki/Türkiye'deki_nehirler_listesi", "length_km": 1263
+    },
+    {
+      "external_key": "trwiki:Sakarya Nehri", "subject_key": "sakarya-nehri", "deck": "tr-rivers-1",
+      "title": "Sakarya Nehri", "subtitle": "Eskişehir'den Karadeniz'e", "title_lang": "tr", "popularity": 90,
+      "tags": [],
+      "source_url": "https://tr.wikipedia.org/wiki/Türkiye'deki_nehirler_listesi", "length_km": 824
+    },
+    {
+      "external_key": "trwiki:Murat Nehri", "subject_key": "murat-nehri", "deck": "tr-rivers-1",
+      "title": "Murat Nehri", "subtitle": "Ağrı'dan Fırat'a", "title_lang": "tr", "popularity": 60,
+      "tags": ["Bölge: Doğu Anadolu"],
+      "source_url": "https://tr.wikipedia.org/wiki/Türkiye'deki_nehirler_listesi", "length_km": 722
+    },
+    {
+      "external_key": "trwiki:Seyhan Nehri", "subject_key": "seyhan-nehri", "deck": "tr-rivers-1",
+      "title": "Seyhan Nehri", "subtitle": "Adana'dan Akdeniz'e", "title_lang": "tr", "popularity": 85,
+      "tags": ["Bölge: Akdeniz"],
+      "source_url": "https://tr.wikipedia.org/wiki/Türkiye'deki_nehirler_listesi", "length_km": 560
+    },
+    {
+      "external_key": "trwiki:Aras", "subject_key": "aras", "deck": "tr-rivers-1",
+      "title": "Aras (Türkiye bölümü)", "subtitle": "Erzurum'dan Hazar Denizi'ne", "title_lang": "tr", "popularity": 75,
+      "tags": ["Bölge: Doğu Anadolu"],
+      "source_url": "https://tr.wikipedia.org/wiki/Türkiye'deki_nehirler_listesi", "length_km": 548
+    },
+    {
+      "external_key": "trwiki:Büyük Menderes", "subject_key": "buyuk-menderes", "deck": "tr-rivers-1",
+      "title": "Büyük Menderes", "subtitle": "Afyonkarahisar'dan Ege Denizi'ne", "title_lang": "tr", "popularity": 85,
+      "tags": ["Bölge: Ege"],
+      "source_url": "https://tr.wikipedia.org/wiki/Türkiye'deki_nehirler_listesi", "length_km": 548
+    },
+    {
+      "external_key": "trwiki:Dicle", "subject_key": "dicle", "deck": "tr-rivers-1",
+      "title": "Dicle (Türkiye bölümü)", "subtitle": "Elazığ'dan Basra Körfezi'ne", "title_lang": "tr", "popularity": 92,
+      "tags": [],
+      "source_url": "https://tr.wikipedia.org/wiki/Türkiye'deki_nehirler_listesi", "length_km": 523
+    },
+    {
+      "external_key": "trwiki:Ceyhan Nehri", "subject_key": "ceyhan-nehri", "deck": "tr-rivers-1",
+      "title": "Ceyhan Nehri", "subtitle": "Kahramanmaraş'tan Akdeniz'e", "title_lang": "tr", "popularity": 82,
+      "tags": ["Bölge: Akdeniz"],
+      "source_url": "https://tr.wikipedia.org/wiki/Türkiye'deki_nehirler_listesi", "length_km": 509
+    },
+    {
+      "external_key": "trwiki:Porsuk Çayı", "subject_key": "porsuk-cayi", "deck": "tr-rivers-1",
+      "title": "Porsuk Çayı", "subtitle": "Kütahya'dan Sakarya'ya", "title_lang": "tr", "popularity": 55,
+      "tags": [],
+      "source_url": "https://tr.wikipedia.org/wiki/Türkiye'deki_nehirler_listesi", "length_km": 448
+    },
+    {
+      "external_key": "trwiki:Delice Irmağı", "subject_key": "delice-irmagi", "deck": "tr-rivers-1",
+      "title": "Delice Irmağı", "subtitle": "Yozgat'tan Kızılırmak'a", "title_lang": "tr", "popularity": 40,
+      "tags": [],
+      "source_url": "https://tr.wikipedia.org/wiki/Türkiye'deki_nehirler_listesi", "length_km": 426
+    },
+    {
+      "external_key": "trwiki:Zap Suyu", "subject_key": "zap-suyu", "deck": "tr-rivers-1",
+      "title": "Zap Suyu (Türkiye bölümü)", "subtitle": "Van'dan Dicle'ye", "title_lang": "tr", "popularity": 45,
+      "tags": [],
+      "source_url": "https://tr.wikipedia.org/wiki/Türkiye'deki_nehirler_listesi", "length_km": 426
+    }
+  ]
+}

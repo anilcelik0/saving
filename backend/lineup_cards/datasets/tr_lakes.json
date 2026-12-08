@@ -1,0 +1,111 @@
+{
+  "card_type": "tr_lakes",
+  "definition": {
+    "key": "tr_lakes",
+    "name": "Türkiye'nin gölleri ve barajları",
+    "emoji": "🏞️",
+    "description": "Türkiye'nin yüzölçümü en büyük 12 doğal gölü ve baraj gölü; alanlar İngilizce Vikipedi \"List of lakes of Turkey\" tablolarından (doğal göller + baraj gölleri), okunma 2026-12-08. Göl alanı mevsime ve kaynağa göre değişir.",
+    "attributes": [
+      {
+        "key": "area",
+        "name": "Yüzölçümü",
+        "value_type": "number",
+        "unit": "km²",
+        "decimal_places": 0,
+        "lower_label": "daha küçük",
+        "higher_label": "daha büyük",
+        "required": true
+      }
+    ],
+    "fields": []
+  },
+  "meta": {
+    "built_at": "2026-12-08",
+    "sources": {
+      "area": "https://en.wikipedia.org/wiki/List_of_lakes_of_Turkey (Natural lakes + Reservoir and dam lakes tables), read 2026-12-08"
+    }
+  },
+  "decks": [
+    {
+      "key": "tr-lakes-1",
+      "name": "Türkiye'nin gölleri ve barajları",
+      "category": ["Coğrafya", "Türkiye", "Türkiye'nin gölleri ve barajları"],
+      "attributes": ["area"],
+      "price": null
+    }
+  ],
+  "cards": [
+    {
+      "external_key": "enwiki:Lake Van", "subject_key": "van-golu", "deck": "tr-lakes-1",
+      "title": "Van Gölü", "subtitle": "Van – Bitlis", "title_lang": "tr", "popularity": 98,
+      "tags": ["Bölge: Doğu Anadolu", "Tür: Doğal göl"],
+      "source_url": "https://en.wikipedia.org/wiki/List_of_lakes_of_Turkey", "area": 3755
+    },
+    {
+      "external_key": "enwiki:Lake Tuz", "subject_key": "tuz-golu", "deck": "tr-lakes-1",
+      "title": "Tuz Gölü", "subtitle": "Aksaray – Ankara – Konya", "title_lang": "tr", "popularity": 95,
+      "tags": ["Bölge: İç Anadolu", "Tür: Doğal göl"],
+      "source_url": "https://en.wikipedia.org/wiki/List_of_lakes_of_Turkey", "area": 1500
+    },
+    {
+      "external_key": "enwiki:Atatürk Reservoir", "subject_key": "ataturk-baraji", "deck": "tr-lakes-1",
+      "title": "Atatürk Barajı Gölü", "subtitle": "Fırat · Şanlıurfa – Adıyaman", "title_lang": "tr", "popularity": 88,
+      "tags": ["Bölge: Güneydoğu Anadolu", "Tür: Baraj gölü"],
+      "source_url": "https://en.wikipedia.org/wiki/List_of_lakes_of_Turkey", "area": 817
+    },
+    {
+      "external_key": "enwiki:Keban Baraj Gölü", "subject_key": "keban-baraji", "deck": "tr-lakes-1",
+      "title": "Keban Barajı Gölü", "subtitle": "Fırat · Elazığ – Tunceli – Erzincan", "title_lang": "tr", "popularity": 80,
+      "tags": ["Bölge: Doğu Anadolu", "Tür: Baraj gölü"],
+      "source_url": "https://en.wikipedia.org/wiki/List_of_lakes_of_Turkey", "area": 675
+    },
+    {
+      "external_key": "enwiki:Lake Beyşehir", "subject_key": "beysehir-golu", "deck": "tr-lakes-1",
+      "title": "Beyşehir Gölü", "subtitle": "Konya – Isparta", "title_lang": "tr", "popularity": 80,
+      "tags": ["Tür: Doğal göl"],
+      "source_url": "https://en.wikipedia.org/wiki/List_of_lakes_of_Turkey", "area": 656
+    },
+    {
+      "external_key": "enwiki:Lake Eğirdir", "subject_key": "egirdir-golu", "deck": "tr-lakes-1",
+      "title": "Eğirdir Gölü", "subtitle": "Isparta", "title_lang": "tr", "popularity": 78,
+      "tags": ["Bölge: Akdeniz", "Tür: Doğal göl"],
+      "source_url": "https://en.wikipedia.org/wiki/List_of_lakes_of_Turkey", "area": 482
+    },
+    {
+      "external_key": "enwiki:Ilısu Baraj Gölü", "subject_key": "ilisu-baraji", "deck": "tr-lakes-1",
+      "title": "Ilısu Barajı Gölü", "subtitle": "Dicle · Mardin – Şırnak – Siirt – Batman", "title_lang": "tr", "popularity": 65,
+      "tags": ["Bölge: Güneydoğu Anadolu", "Tür: Baraj gölü"],
+      "source_url": "https://en.wikipedia.org/wiki/List_of_lakes_of_Turkey", "area": 313
+    },
+    {
+      "external_key": "enwiki:Lake İznik", "subject_key": "iznik-golu", "deck": "tr-lakes-1",
+      "title": "İznik Gölü", "subtitle": "Bursa – Yalova", "title_lang": "tr", "popularity": 78,
+      "tags": ["Bölge: Marmara", "Tür: Doğal göl"],
+      "source_url": "https://en.wikipedia.org/wiki/List_of_lakes_of_Turkey", "area": 308
+    },
+    {
+      "external_key": "enwiki:Karakaya Baraj Gölü", "subject_key": "karakaya-baraji", "deck": "tr-lakes-1",
+      "title": "Karakaya Barajı Gölü", "subtitle": "Fırat · Malatya – Elazığ – Diyarbakır", "title_lang": "tr", "popularity": 60,
+      "tags": ["Tür: Baraj gölü"],
+      "source_url": "https://en.wikipedia.org/wiki/List_of_lakes_of_Turkey", "area": 298
+    },
+    {
+      "external_key": "enwiki:Hirfanlı Baraj Gölü", "subject_key": "hirfanli-baraji", "deck": "tr-lakes-1",
+      "title": "Hirfanlı Barajı Gölü", "subtitle": "Kızılırmak · Ankara – Kırşehir", "title_lang": "tr", "popularity": 50,
+      "tags": ["Bölge: İç Anadolu", "Tür: Baraj gölü"],
+      "source_url": "https://en.wikipedia.org/wiki/List_of_lakes_of_Turkey", "area": 263
+    },
+    {
+      "external_key": "enwiki:Lake Burdur", "subject_key": "burdur-golu", "deck": "tr-lakes-1",
+      "title": "Burdur Gölü", "subtitle": "Burdur – Isparta", "title_lang": "tr", "popularity": 70,
+      "tags": ["Bölge: Akdeniz", "Tür: Doğal göl"],
+      "source_url": "https://en.wikipedia.org/wiki/List_of_lakes_of_Turkey", "area": 200
+    },
+    {
+      "external_key": "enwiki:Silvan Baraj Gölü", "subject_key": "silvan-baraji", "deck": "tr-lakes-1",
+      "title": "Silvan Barajı Gölü", "subtitle": "Diyarbakır", "title_lang": "tr", "popularity": 40,
+      "tags": ["Bölge: Güneydoğu Anadolu", "Tür: Baraj gölü"],
+      "source_url": "https://en.wikipedia.org/wiki/List_of_lakes_of_Turkey", "area": 178
+    }
+  ]
+}
