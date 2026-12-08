@@ -574,17 +574,18 @@
       "event_date": "1420-05-21"
     },
     {
-      "external_key": "enwiki:Fall of the Western Roman Empire",
+      "external_key": "enwiki:Notre-Dame de Paris",
+      "subject_key": "notre-dame-de-paris",
       "deck": "medieval-events-1",
-      "title": "Batı Roma İmparatorluğu'nun yıkılışı",
-      "subtitle": "Odoaker son imparatoru tahttan indirir",
+      "title": "Notre-Dame Katedrali'nin inşaatı başlar",
+      "subtitle": "Paris · Piskopos Maurice de Sully",
       "title_lang": "tr",
-      "popularity": 85,
+      "popularity": 60,
       "tags": [
         "Bölge: Avrupa"
       ],
-      "source_url": "https://en.wikipedia.org/wiki/Fall_of_the_Western_Roman_Empire",
-      "event_date": "476"
+      "source_url": "https://en.wikipedia.org/wiki/Notre-Dame_de_Paris",
+      "event_date": "1163"
     },
     {
       "external_key": "enwiki:Hijrah",
