@@ -1,0 +1,794 @@
+{
+  "card_type": "world_wars",
+  "definition": {
+    "key": "world_wars",
+    "name": "Dünya savaşları",
+    "emoji": "⚔️",
+    "description": "I. ve II. Dünya Savaşı'nın muharebe, antlaşma ve olayları; Tarih = olayın / muharebenin başladığı gün.",
+    "attributes": [
+      {
+        "key": "event_date",
+        "name": "Tarih",
+        "value_type": "date",
+        "unit": "",
+        "decimal_places": 0,
+        "lower_label": "daha eski",
+        "higher_label": "daha yeni",
+        "required": true
+      }
+    ],
+    "fields": []
+  },
+  "meta": {
+    "built_at": "2026-12-08",
+    "sources": {
+      "event_date (I. Dünya Savaşı)": "https://en.wikipedia.org/wiki/Timeline_of_World_War_I ; Osmanlı cepheleri: TDV İslâm Ansiklopedisi (Sarıkamış, Kûtülamâre), Çanakkale Savaşları Gelibolu Tarihi Alan Başkanlığı (18 Mart), Sözcü/25 Nisan 1915 makalesi (Arıburnu)",
+      "event_date (II. Dünya Savaşı)": "https://en.wikipedia.org/wiki/Timeline_of_World_War_II (yıl sayfaları 1939–1945)"
+    }
+  },
+  "decks": [
+    {
+      "key": "world-wars-ww1-1",
+      "name": "I. Dünya Savaşı",
+      "category": [
+        "Tarih",
+        "Dünya tarihi",
+        "Dünya savaşları",
+        "I. Dünya Savaşı"
+      ],
+      "attributes": [
+        "event_date"
+      ],
+      "price": null
+    },
+    {
+      "key": "world-wars-ww1-2",
+      "name": "I. Dünya Savaşı 2",
+      "category": [
+        "Tarih",
+        "Dünya tarihi",
+        "Dünya savaşları",
+        "I. Dünya Savaşı"
+      ],
+      "attributes": [
+        "event_date"
+      ],
+      "price": null
+    },
+    {
+      "key": "world-wars-ww2-1",
+      "name": "II. Dünya Savaşı",
+      "category": [
+        "Tarih",
+        "Dünya tarihi",
+        "Dünya savaşları",
+        "II. Dünya Savaşı"
+      ],
+      "attributes": [
+        "event_date"
+      ],
+      "price": null
+    },
+    {
+      "key": "world-wars-ww2-2",
+      "name": "II. Dünya Savaşı 2",
+      "category": [
+        "Tarih",
+        "Dünya tarihi",
+        "Dünya savaşları",
+        "II. Dünya Savaşı"
+      ],
+      "attributes": [
+        "event_date"
+      ],
+      "price": null
+    }
+  ],
+  "cards": [
+    {
+      "external_key": "enwiki:Assassination of Archduke Franz Ferdinand",
+      "subject_key": "saraybosna-suikasti",
+      "deck": "world-wars-ww1-1",
+      "title": "Saraybosna suikastı",
+      "subtitle": "Arşidük Franz Ferdinand",
+      "title_lang": "tr",
+      "popularity": 80,
+      "tags": [
+        "Tür: Olay"
+      ],
+      "source_url": "https://en.wikipedia.org/wiki/Timeline_of_World_War_I",
+      "event_date": "1914-06-28"
+    },
+    {
+      "external_key": "enwiki:Battle of Tannenberg (1914)",
+      "subject_key": "tannenberg-muharebesi",
+      "deck": "world-wars-ww1-1",
+      "title": "Tannenberg Muharebesi",
+      "subtitle": "Almanya – Rusya",
+      "title_lang": "tr",
+      "popularity": 45,
+      "tags": [
+        "Cephe: Doğu",
+        "Tür: Muharebe"
+      ],
+      "source_url": "https://en.wikipedia.org/wiki/Timeline_of_World_War_I",
+      "event_date": "1914-08-23"
+    },
+    {
+      "external_key": "enwiki:First Battle of the Marne",
+      "subject_key": "birinci-marne-muharebesi",
+      "deck": "world-wars-ww1-1",
+      "title": "Birinci Marne Muharebesi",
+      "subtitle": "Paris önlerinde",
+      "title_lang": "tr",
+      "popularity": 55,
+      "tags": [
+        "Cephe: Batı",
+        "Tür: Muharebe"
+      ],
+      "source_url": "https://en.wikipedia.org/wiki/Timeline_of_World_War_I",
+      "event_date": "1914-09-05"
+    },
+    {
+      "external_key": "enwiki:Battle of Sarikamish",
+      "subject_key": "sarikamis-harekati",
+      "deck": "world-wars-ww1-1",
+      "title": "Sarıkamış Harekâtı",
+      "subtitle": "Kafkas cephesi, Enver Paşa",
+      "title_lang": "tr",
+      "popularity": 90,
+      "tags": [
+        "Cephe: Osmanlı",
+        "Tür: Muharebe"
+      ],
+      "source_url": "https://islamansiklopedisi.org.tr/sarikamis-harekati",
+      "event_date": "1914-12-22"
+    },
+    {
+      "external_key": "enwiki:Naval operations in the Dardanelles campaign@18-mart",
+      "subject_key": "canakkale-deniz-zaferi",
+      "deck": "world-wars-ww1-1",
+      "title": "Çanakkale Deniz Zaferi",
+      "subtitle": "İtilaf donanması Boğaz'da",
+      "title_lang": "tr",
+      "popularity": 95,
+      "tags": [
+        "Cephe: Osmanlı",
+        "Tür: Muharebe"
+      ],
+      "source_url": "https://canakkaletarihialan.gov.tr/en/canakkale-battles/naval-battles",
+      "event_date": "1915-03-18"
+    },
+    {
+      "external_key": "enwiki:Landing at Anzac Cove",
+      "subject_key": "ariburnu-cikarmasi",
+      "deck": "world-wars-ww1-1",
+      "title": "Arıburnu çıkarması",
+      "subtitle": "Anzak birlikleri karaya çıkıyor",
+      "title_lang": "tr",
+      "popularity": 80,
+      "tags": [
+        "Cephe: Osmanlı",
+        "Tür: Muharebe"
+      ],
+      "source_url": "https://www.sozcu.com.tr/25-nisan-1915-canakkale-kara-muharebeleri-nin-111-yil-donumu-1-mustafa-kemal-in-tarih-sahnesine-p314204",
+      "event_date": "1915-04-25"
+    },
+    {
+      "external_key": "enwiki:Battle of Verdun",
+      "subject_key": "verdun-muharebesi",
+      "deck": "world-wars-ww1-1",
+      "title": "Verdun Muharebesi",
+      "subtitle": "Fransa – Almanya",
+      "title_lang": "tr",
+      "popularity": 60,
+      "tags": [
+        "Cephe: Batı",
+        "Tür: Muharebe"
+      ],
+      "source_url": "https://en.wikipedia.org/wiki/Timeline_of_World_War_I",
+      "event_date": "1916-02-21"
+    },
+    {
+      "external_key": "enwiki:Battle of the Somme",
+      "subject_key": "somme-muharebesi",
+      "deck": "world-wars-ww1-1",
+      "title": "Somme Muharebesi",
+      "subtitle": "İngiliz ve Fransız taarruzu",
+      "title_lang": "tr",
+      "popularity": 50,
+      "tags": [
+        "Cephe: Batı",
+        "Tür: Muharebe"
+      ],
+      "source_url": "https://en.wikipedia.org/wiki/Timeline_of_World_War_I",
+      "event_date": "1916-07-01"
+    },
+    {
+      "external_key": "enwiki:American entry into World War I",
+      "subject_key": "abd-birinci-dunya-savasina-girisi",
+      "deck": "world-wars-ww1-1",
+      "title": "ABD'nin savaşa girmesi",
+      "subtitle": "Almanya'ya savaş ilanı",
+      "title_lang": "tr",
+      "popularity": 60,
+      "tags": [
+        "Tür: Olay"
+      ],
+      "source_url": "https://en.wikipedia.org/wiki/Timeline_of_World_War_I",
+      "event_date": "1917-04-06"
+    },
+    {
+      "external_key": "enwiki:Treaty of Brest-Litovsk",
+      "subject_key": "brest-litovsk-antlasmasi",
+      "deck": "world-wars-ww1-1",
+      "title": "Brest-Litovsk Antlaşması",
+      "subtitle": "Rusya savaştan çekiliyor",
+      "title_lang": "tr",
+      "popularity": 55,
+      "tags": [
+        "Cephe: Doğu",
+        "Tür: Antlaşma"
+      ],
+      "source_url": "https://en.wikipedia.org/wiki/Timeline_of_World_War_I",
+      "event_date": "1918-03-03"
+    },
+    {
+      "external_key": "enwiki:Armistice of 11 November 1918",
+      "subject_key": "compiegne-ateskesi-1918",
+      "deck": "world-wars-ww1-1",
+      "title": "Compiègne Ateşkesi",
+      "subtitle": "Almanya ile İtilaf devletleri",
+      "title_lang": "tr",
+      "popularity": 60,
+      "tags": [
+        "Tür: Antlaşma"
+      ],
+      "source_url": "https://en.wikipedia.org/wiki/Timeline_of_World_War_I",
+      "event_date": "1918-11-11"
+    },
+    {
+      "external_key": "enwiki:Treaty of Versailles",
+      "subject_key": "versay-antlasmasi",
+      "deck": "world-wars-ww1-1",
+      "title": "Versay Antlaşması",
+      "subtitle": "Almanya ile barış",
+      "title_lang": "tr",
+      "popularity": 80,
+      "tags": [
+        "Tür: Antlaşma"
+      ],
+      "source_url": "https://en.wikipedia.org/wiki/Timeline_of_World_War_I",
+      "event_date": "1919-06-28"
+    },
+    {
+      "external_key": "enwiki:Austro-Hungarian declaration of war on Serbia",
+      "subject_key": "avusturya-sirbistan-savas-ilani",
+      "deck": "world-wars-ww1-2",
+      "title": "Avusturya-Macaristan'ın Sırbistan'a savaş ilanı",
+      "subtitle": "Savaşın başlaması",
+      "title_lang": "tr",
+      "popularity": 60,
+      "tags": [
+        "Tür: Olay"
+      ],
+      "source_url": "https://en.wikipedia.org/wiki/Timeline_of_World_War_I",
+      "event_date": "1914-07-28"
+    },
+    {
+      "external_key": "enwiki:Italian entry into World War I",
+      "subject_key": "italya-birinci-dunya-savasina-girisi",
+      "deck": "world-wars-ww1-2",
+      "title": "İtalya'nın savaşa girmesi",
+      "subtitle": "Avusturya-Macaristan'a savaş ilanı",
+      "title_lang": "tr",
+      "popularity": 40,
+      "tags": [
+        "Tür: Olay"
+      ],
+      "source_url": "https://en.wikipedia.org/wiki/Timeline_of_World_War_I",
+      "event_date": "1915-05-23"
+    },
+    {
+      "external_key": "enwiki:Siege of Kut",
+      "subject_key": "kutulamare-zaferi",
+      "deck": "world-wars-ww1-2",
+      "title": "Kut'ül-Amare Zaferi",
+      "subtitle": "Irak cephesi, Halil Paşa",
+      "title_lang": "tr",
+      "popularity": 80,
+      "tags": [
+        "Cephe: Osmanlı",
+        "Tür: Muharebe"
+      ],
+      "source_url": "https://islamansiklopedisi.org.tr/kutulamare",
+      "event_date": "1916-04-29"
+    },
+    {
+      "external_key": "enwiki:Battle of Jutland",
+      "subject_key": "jutland-muharebesi",
+      "deck": "world-wars-ww1-2",
+      "title": "Jutland Deniz Muharebesi",
+      "subtitle": "İngiliz ve Alman donanmaları",
+      "title_lang": "tr",
+      "popularity": 40,
+      "tags": [
+        "Tür: Muharebe"
+      ],
+      "source_url": "https://en.wikipedia.org/wiki/Timeline_of_World_War_I",
+      "event_date": "1916-05-31"
+    },
+    {
+      "external_key": "enwiki:Brusilov offensive",
+      "subject_key": "brusilov-taarruzu",
+      "deck": "world-wars-ww1-2",
+      "title": "Brusilov Taarruzu",
+      "subtitle": "Rus ordusunun saldırısı",
+      "title_lang": "tr",
+      "popularity": 30,
+      "tags": [
+        "Cephe: Doğu",
+        "Tür: Muharebe"
+      ],
+      "source_url": "https://en.wikipedia.org/wiki/Timeline_of_World_War_I",
+      "event_date": "1916-06-04"
+    },
+    {
+      "external_key": "enwiki:Zimmermann Telegram",
+      "subject_key": "zimmermann-telgrafi",
+      "deck": "world-wars-ww1-2",
+      "title": "Zimmermann Telgrafı",
+      "subtitle": "Almanya'nın Meksika'ya önerisi",
+      "title_lang": "tr",
+      "popularity": 35,
+      "tags": [
+        "Tür: Olay"
+      ],
+      "source_url": "https://en.wikipedia.org/wiki/Timeline_of_World_War_I",
+      "event_date": "1917-01-16"
+    },
+    {
+      "external_key": "enwiki:Battle of Passchendaele",
+      "subject_key": "passchendaele-muharebesi",
+      "deck": "world-wars-ww1-2",
+      "title": "Passchendaele Muharebesi",
+      "subtitle": "Üçüncü Ypres Muharebesi",
+      "title_lang": "tr",
+      "popularity": 30,
+      "tags": [
+        "Cephe: Batı",
+        "Tür: Muharebe"
+      ],
+      "source_url": "https://en.wikipedia.org/wiki/Timeline_of_World_War_I",
+      "event_date": "1917-07-31"
+    },
+    {
+      "external_key": "enwiki:Battle of Caporetto",
+      "subject_key": "caporetto-muharebesi",
+      "deck": "world-wars-ww1-2",
+      "title": "Caporetto Muharebesi",
+      "subtitle": "İtalya cephesi",
+      "title_lang": "tr",
+      "popularity": 30,
+      "tags": [
+        "Cephe: İtalya",
+        "Tür: Muharebe"
+      ],
+      "source_url": "https://en.wikipedia.org/wiki/Timeline_of_World_War_I",
+      "event_date": "1917-10-24"
+    },
+    {
+      "external_key": "enwiki:German spring offensive",
+      "subject_key": "alman-bahar-taarruzu",
+      "deck": "world-wars-ww1-2",
+      "title": "Alman Bahar Taarruzu",
+      "subtitle": "Michael Harekâtı",
+      "title_lang": "tr",
+      "popularity": 35,
+      "tags": [
+        "Cephe: Batı",
+        "Tür: Muharebe"
+      ],
+      "source_url": "https://en.wikipedia.org/wiki/Timeline_of_World_War_I",
+      "event_date": "1918-03-21"
+    },
+    {
+      "external_key": "enwiki:Second Battle of the Marne",
+      "subject_key": "ikinci-marne-muharebesi",
+      "deck": "world-wars-ww1-2",
+      "title": "İkinci Marne Muharebesi",
+      "subtitle": "Almanların son taarruzu",
+      "title_lang": "tr",
+      "popularity": 40,
+      "tags": [
+        "Cephe: Batı",
+        "Tür: Muharebe"
+      ],
+      "source_url": "https://en.wikipedia.org/wiki/Timeline_of_World_War_I",
+      "event_date": "1918-07-15"
+    },
+    {
+      "external_key": "enwiki:Battle of Megiddo (1918)",
+      "subject_key": "megiddo-muharebesi",
+      "deck": "world-wars-ww1-2",
+      "title": "Megiddo Muharebesi",
+      "subtitle": "Filistin cephesi",
+      "title_lang": "tr",
+      "popularity": 45,
+      "tags": [
+        "Cephe: Osmanlı",
+        "Tür: Muharebe"
+      ],
+      "source_url": "https://en.wikipedia.org/wiki/Timeline_of_World_War_I",
+      "event_date": "1918-09-19"
+    },
+    {
+      "external_key": "enwiki:Paris Peace Conference (1919–1920)",
+      "subject_key": "paris-baris-konferansi",
+      "deck": "world-wars-ww1-2",
+      "title": "Paris Barış Konferansı",
+      "subtitle": "Galip devletler toplanıyor",
+      "title_lang": "tr",
+      "popularity": 50,
+      "tags": [
+        "Tür: Olay"
+      ],
+      "source_url": "https://en.wikipedia.org/wiki/Timeline_of_World_War_I",
+      "event_date": "1919-01-18"
+    },
+    {
+      "external_key": "enwiki:Invasion of Poland",
+      "subject_key": "polonyanin-isgali",
+      "deck": "world-wars-ww2-1",
+      "title": "Polonya'nın işgali",
+      "subtitle": "Almanya'nın saldırısı",
+      "title_lang": "tr",
+      "popularity": 85,
+      "tags": [
+        "Cephe: Doğu",
+        "Tür: Muharebe"
+      ],
+      "source_url": "https://en.wikipedia.org/wiki/Timeline_of_World_War_II_(1939)",
+      "event_date": "1939-09-01"
+    },
+    {
+      "external_key": "enwiki:Dunkirk evacuation",
+      "subject_key": "dunkirk-tahliyesi",
+      "deck": "world-wars-ww2-1",
+      "title": "Dunkirk tahliyesi",
+      "subtitle": "Dinamo Harekâtı",
+      "title_lang": "tr",
+      "popularity": 65,
+      "tags": [
+        "Cephe: Batı",
+        "Tür: Olay"
+      ],
+      "source_url": "https://en.wikipedia.org/wiki/Timeline_of_World_War_II_(1940)",
+      "event_date": "1940-05-26"
+    },
+    {
+      "external_key": "enwiki:Battle of Britain",
+      "subject_key": "britanya-muharebesi",
+      "deck": "world-wars-ww2-1",
+      "title": "Britanya Muharebesi",
+      "subtitle": "Luftwaffe – RAF",
+      "title_lang": "tr",
+      "popularity": 60,
+      "tags": [
+        "Cephe: Batı",
+        "Tür: Muharebe"
+      ],
+      "source_url": "https://en.wikipedia.org/wiki/Timeline_of_World_War_II_(1940)",
+      "event_date": "1940-07-10"
+    },
+    {
+      "external_key": "enwiki:Operation Barbarossa",
+      "subject_key": "barbarossa-harekati",
+      "deck": "world-wars-ww2-1",
+      "title": "Barbarossa Harekâtı",
+      "subtitle": "Almanya'nın SSCB'ye saldırısı",
+      "title_lang": "tr",
+      "popularity": 75,
+      "tags": [
+        "Cephe: Doğu",
+        "Tür: Muharebe"
+      ],
+      "source_url": "https://en.wikipedia.org/wiki/Timeline_of_World_War_II_(1941)",
+      "event_date": "1941-06-22"
+    },
+    {
+      "external_key": "enwiki:Attack on Pearl Harbor",
+      "subject_key": "pearl-harbor-baskini",
+      "deck": "world-wars-ww2-1",
+      "title": "Pearl Harbor baskını",
+      "subtitle": "Japonya'nın ABD donanmasına saldırısı",
+      "title_lang": "tr",
+      "popularity": 85,
+      "tags": [
+        "Cephe: Pasifik",
+        "Tür: Muharebe"
+      ],
+      "source_url": "https://en.wikipedia.org/wiki/Timeline_of_World_War_II_(1941)",
+      "event_date": "1941-12-07"
+    },
+    {
+      "external_key": "enwiki:Second Battle of El Alamein",
+      "subject_key": "el-alamein-muharebesi",
+      "deck": "world-wars-ww2-1",
+      "title": "El Alamein Muharebesi",
+      "subtitle": "Montgomery – Rommel",
+      "title_lang": "tr",
+      "popularity": 55,
+      "tags": [
+        "Cephe: Kuzey Afrika",
+        "Tür: Muharebe"
+      ],
+      "source_url": "https://en.wikipedia.org/wiki/Timeline_of_World_War_II_(1942)",
+      "event_date": "1942-10-23"
+    },
+    {
+      "external_key": "enwiki:Battle of Stalingrad@surrender",
+      "subject_key": "stalingrad-muharebesi",
+      "deck": "world-wars-ww2-1",
+      "title": "Stalingrad'da Alman 6. Ordusu'nun teslimi",
+      "subtitle": "Paulus'un ordusu",
+      "title_lang": "tr",
+      "popularity": 75,
+      "tags": [
+        "Cephe: Doğu",
+        "Tür: Muharebe"
+      ],
+      "source_url": "https://en.wikipedia.org/wiki/Timeline_of_World_War_II_(1943)",
+      "event_date": "1943-02-02"
+    },
+    {
+      "external_key": "enwiki:Normandy landings",
+      "subject_key": "normandiya-cikarmasi",
+      "deck": "world-wars-ww2-1",
+      "title": "Normandiya çıkarması",
+      "subtitle": "D-Day",
+      "title_lang": "tr",
+      "popularity": 85,
+      "tags": [
+        "Cephe: Batı",
+        "Tür: Muharebe"
+      ],
+      "source_url": "https://en.wikipedia.org/wiki/Timeline_of_World_War_II_(1944)",
+      "event_date": "1944-06-06"
+    },
+    {
+      "external_key": "enwiki:Battle of the Bulge",
+      "subject_key": "ardennes-taarruzu",
+      "deck": "world-wars-ww2-1",
+      "title": "Ardennes Taarruzu",
+      "subtitle": "Bulge Muharebesi",
+      "title_lang": "tr",
+      "popularity": 45,
+      "tags": [
+        "Cephe: Batı",
+        "Tür: Muharebe"
+      ],
+      "source_url": "https://en.wikipedia.org/wiki/Timeline_of_World_War_II_(1944)",
+      "event_date": "1944-12-16"
+    },
+    {
+      "external_key": "enwiki:Yalta Conference",
+      "subject_key": "yalta-konferansi",
+      "deck": "world-wars-ww2-1",
+      "title": "Yalta Konferansı",
+      "subtitle": "Churchill, Roosevelt, Stalin",
+      "title_lang": "tr",
+      "popularity": 65,
+      "tags": [
+        "Tür: Olay"
+      ],
+      "source_url": "https://en.wikipedia.org/wiki/Timeline_of_World_War_II_(1945%E2%80%931991)",
+      "event_date": "1945-02-04"
+    },
+    {
+      "external_key": "enwiki:Victory in Europe Day",
+      "subject_key": "avrupada-zafer-gunu",
+      "deck": "world-wars-ww2-1",
+      "title": "Avrupa'da Zafer Günü",
+      "subtitle": "Almanya'nın teslimi",
+      "title_lang": "tr",
+      "popularity": 70,
+      "tags": [
+        "Cephe: Batı",
+        "Tür: Olay"
+      ],
+      "source_url": "https://en.wikipedia.org/wiki/Timeline_of_World_War_II_(1945%E2%80%931991)",
+      "event_date": "1945-05-08"
+    },
+    {
+      "external_key": "enwiki:Surrender of Japan",
+      "subject_key": "japonyanin-teslimi",
+      "deck": "world-wars-ww2-1",
+      "title": "Japonya'nın teslimi",
+      "subtitle": "USS Missouri güvertesinde",
+      "title_lang": "tr",
+      "popularity": 70,
+      "tags": [
+        "Cephe: Pasifik",
+        "Tür: Olay"
+      ],
+      "source_url": "https://en.wikipedia.org/wiki/Timeline_of_World_War_II_(1945%E2%80%931991)",
+      "event_date": "1945-09-02"
+    },
+    {
+      "external_key": "enwiki:British and French declarations of war on Germany",
+      "subject_key": "ingiltere-fransa-savas-ilani-1939",
+      "deck": "world-wars-ww2-2",
+      "title": "İngiltere ve Fransa'nın Almanya'ya savaş ilanı",
+      "subtitle": "Polonya'ya verilen güvence",
+      "title_lang": "tr",
+      "popularity": 60,
+      "tags": [
+        "Tür: Olay"
+      ],
+      "source_url": "https://en.wikipedia.org/wiki/Timeline_of_World_War_II_(1939)",
+      "event_date": "1939-09-03"
+    },
+    {
+      "external_key": "enwiki:Operation Weserübung",
+      "subject_key": "norvec-danimarka-isgali",
+      "deck": "world-wars-ww2-2",
+      "title": "Danimarka ve Norveç'in işgali",
+      "subtitle": "Weserübung Harekâtı",
+      "title_lang": "tr",
+      "popularity": 40,
+      "tags": [
+        "Cephe: Batı",
+        "Tür: Muharebe"
+      ],
+      "source_url": "https://en.wikipedia.org/wiki/Timeline_of_World_War_II_(1940)",
+      "event_date": "1940-04-09"
+    },
+    {
+      "external_key": "enwiki:German occupation of Paris",
+      "subject_key": "parisin-alman-isgali",
+      "deck": "world-wars-ww2-2",
+      "title": "Paris'in Alman işgaline girmesi",
+      "subtitle": "Fransa'nın yenilgisi",
+      "title_lang": "tr",
+      "popularity": 65,
+      "tags": [
+        "Cephe: Batı",
+        "Tür: Olay"
+      ],
+      "source_url": "https://en.wikipedia.org/wiki/Timeline_of_World_War_II_(1940)",
+      "event_date": "1940-06-14"
+    },
+    {
+      "external_key": "enwiki:Tripartite Pact",
+      "subject_key": "uclu-pakt",
+      "deck": "world-wars-ww2-2",
+      "title": "Üçlü Pakt",
+      "subtitle": "Almanya, İtalya, Japonya",
+      "title_lang": "tr",
+      "popularity": 50,
+      "tags": [
+        "Tür: Antlaşma"
+      ],
+      "source_url": "https://en.wikipedia.org/wiki/Timeline_of_World_War_II_(1940)",
+      "event_date": "1940-09-27"
+    },
+    {
+      "external_key": "enwiki:Atlantic Charter",
+      "subject_key": "atlantik-bildirisi",
+      "deck": "world-wars-ww2-2",
+      "title": "Atlantik Bildirisi",
+      "subtitle": "Roosevelt ve Churchill",
+      "title_lang": "tr",
+      "popularity": 40,
+      "tags": [
+        "Tür: Antlaşma"
+      ],
+      "source_url": "https://en.wikipedia.org/wiki/Timeline_of_World_War_II_(1941)",
+      "event_date": "1941-08-09"
+    },
+    {
+      "external_key": "enwiki:Fall of Singapore",
+      "subject_key": "singapurun-dusmesi",
+      "deck": "world-wars-ww2-2",
+      "title": "Singapur'un düşmesi",
+      "subtitle": "Japonya'ya teslim",
+      "title_lang": "tr",
+      "popularity": 35,
+      "tags": [
+        "Cephe: Pasifik",
+        "Tür: Muharebe"
+      ],
+      "source_url": "https://en.wikipedia.org/wiki/Timeline_of_World_War_II_(1942)",
+      "event_date": "1942-02-15"
+    },
+    {
+      "external_key": "enwiki:Guadalcanal campaign",
+      "subject_key": "guadalcanal-cikarmasi",
+      "deck": "world-wars-ww2-2",
+      "title": "Guadalcanal çıkarması",
+      "subtitle": "Watchtower Harekâtı",
+      "title_lang": "tr",
+      "popularity": 35,
+      "tags": [
+        "Cephe: Pasifik",
+        "Tür: Muharebe"
+      ],
+      "source_url": "https://en.wikipedia.org/wiki/Timeline_of_World_War_II_(1942)",
+      "event_date": "1942-08-07"
+    },
+    {
+      "external_key": "enwiki:Battle of Kursk",
+      "subject_key": "kursk-muharebesi",
+      "deck": "world-wars-ww2-2",
+      "title": "Kursk Muharebesi",
+      "subtitle": "Tarihin en büyük tank muharebesi",
+      "title_lang": "tr",
+      "popularity": 50,
+      "tags": [
+        "Cephe: Doğu",
+        "Tür: Muharebe"
+      ],
+      "source_url": "https://en.wikipedia.org/wiki/Timeline_of_World_War_II_(1943)",
+      "event_date": "1943-07-05"
+    },
+    {
+      "external_key": "enwiki:Armistice of Cassibile",
+      "subject_key": "italyanin-teslimi",
+      "deck": "world-wars-ww2-2",
+      "title": "İtalya'nın teslimi",
+      "subtitle": "Ateşkesin ilanı",
+      "title_lang": "tr",
+      "popularity": 45,
+      "tags": [
+        "Cephe: İtalya",
+        "Tür: Antlaşma"
+      ],
+      "source_url": "https://en.wikipedia.org/wiki/Timeline_of_World_War_II_(1943)",
+      "event_date": "1943-09-08"
+    },
+    {
+      "external_key": "enwiki:Liberation of Paris",
+      "subject_key": "parisin-kurtulusu",
+      "deck": "world-wars-ww2-2",
+      "title": "Paris'in kurtuluşu",
+      "subtitle": "Müttefik birlikleri şehirde",
+      "title_lang": "tr",
+      "popularity": 60,
+      "tags": [
+        "Cephe: Batı",
+        "Tür: Olay"
+      ],
+      "source_url": "https://en.wikipedia.org/wiki/Timeline_of_World_War_II_(1944)",
+      "event_date": "1944-08-25"
+    },
+    {
+      "external_key": "enwiki:Turkey in World War II@declaration",
+      "subject_key": "turkiye-almanyaya-savas-ilani",
+      "deck": "world-wars-ww2-2",
+      "title": "Türkiye'nin Almanya ve Japonya'ya savaş ilanı",
+      "subtitle": "İnönü dönemi",
+      "title_lang": "tr",
+      "popularity": 60,
+      "tags": [
+        "Tür: Olay"
+      ],
+      "source_url": "https://en.wikipedia.org/wiki/Timeline_of_World_War_II_(1945%E2%80%931991)",
+      "event_date": "1945-02-23"
+    },
+    {
+      "external_key": "enwiki:Charter of the United Nations",
+      "subject_key": "bm-sarti",
+      "deck": "world-wars-ww2-2",
+      "title": "BM Şartı'nın imzalanması",
+      "subtitle": "San Francisco Konferansı",
+      "title_lang": "tr",
+      "popularity": 55,
+      "tags": [
+        "Tür: Antlaşma"
+      ],
+      "source_url": "https://en.wikipedia.org/wiki/Timeline_of_World_War_II_(1945%E2%80%931991)",
+      "event_date": "1945-06-26"
+    }
+  ]
+}

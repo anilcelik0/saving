@@ -121,7 +121,7 @@ Durum: bekliyor · toplanıyor · yüklendi (deste / kart). Sıra = HIERARCHY s�
 | 1.5 | medieval | Orta Çağ | yüklendi (5 / 60) |
 | 1.6 | early_modern | Yeni Çağ | toplanıyor |
 | 1.7 | late_modern | Yakın Çağ | toplanıyor |
-| 1.8 | world_wars | Dünya savaşları | toplanıyor |
+| 1.8 | world_wars | Dünya savaşları | yüklendi (4 / 48) |
 | 1.9 | tr_figures | Türk tarihinden kişiler | toplanıyor |
 | 1.10 | world_figures | Dünya tarihinden kişiler | toplanıyor |
 | 2.1 | provinces | İller (seri 6 × 12 + 9) | toplanıyor |
