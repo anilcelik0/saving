@@ -1,0 +1,1157 @@
+{
+  "card_type": "ottoman",
+  "definition": {
+    "key": "ottoman",
+    "name": "Osmanlı tarihi",
+    "emoji": "🏰",
+    "description": "Osmanlı savaşları ve kuşatmaları, antlaşmaları, önemli olayları ve ıslahatları. Tarihler TDV İslâm Ansiklopedisi (birkaçı TTK Belleten, Küre Ansiklopedisi) maddelerinden; tartışmalı günlerde yalnızca ay ya da yıl.",
+    "attributes": [
+      {
+        "key": "event_date",
+        "name": "Tarih",
+        "value_type": "date",
+        "unit": "",
+        "decimal_places": 0,
+        "lower_label": "daha eski",
+        "higher_label": "daha yeni",
+        "required": true
+      }
+    ],
+    "fields": []
+  },
+  "decks": [
+    {
+      "key": "ottoman-wars-1",
+      "name": "Savaşlar ve kuşatmalar",
+      "category": [
+        "Tarih",
+        "Türk tarihi",
+        "Osmanlı",
+        "Savaşlar ve kuşatmalar"
+      ],
+      "attributes": [
+        "event_date"
+      ],
+      "price": null
+    },
+    {
+      "key": "ottoman-wars-2",
+      "name": "Savaşlar ve kuşatmalar 2",
+      "category": [
+        "Tarih",
+        "Türk tarihi",
+        "Osmanlı",
+        "Savaşlar ve kuşatmalar"
+      ],
+      "attributes": [
+        "event_date"
+      ],
+      "price": null
+    },
+    {
+      "key": "ottoman-treaties-1",
+      "name": "Antlaşmalar",
+      "category": [
+        "Tarih",
+        "Türk tarihi",
+        "Osmanlı",
+        "Antlaşmalar"
+      ],
+      "attributes": [
+        "event_date"
+      ],
+      "price": null
+    },
+    {
+      "key": "ottoman-treaties-2",
+      "name": "Antlaşmalar 2",
+      "category": [
+        "Tarih",
+        "Türk tarihi",
+        "Osmanlı",
+        "Antlaşmalar"
+      ],
+      "attributes": [
+        "event_date"
+      ],
+      "price": null
+    },
+    {
+      "key": "ottoman-events-1",
+      "name": "Önemli olaylar ve ıslahatlar",
+      "category": [
+        "Tarih",
+        "Türk tarihi",
+        "Osmanlı",
+        "Önemli olaylar ve ıslahatlar"
+      ],
+      "attributes": [
+        "event_date"
+      ],
+      "price": null
+    },
+    {
+      "key": "ottoman-events-2",
+      "name": "Önemli olaylar ve ıslahatlar 2",
+      "category": [
+        "Tarih",
+        "Türk tarihi",
+        "Osmanlı",
+        "Önemli olaylar ve ıslahatlar"
+      ],
+      "attributes": [
+        "event_date"
+      ],
+      "price": null
+    }
+  ],
+  "cards": [
+    {
+      "external_key": "tdv:kosova-savaslari@1389",
+      "subject_key": "birinci-kosova-savasi",
+      "deck": "ottoman-wars-1",
+      "title": "I. Kosova Savaşı",
+      "subtitle": "I. Murad, Balkan ordusuna karşı",
+      "title_lang": "tr",
+      "popularity": 62,
+      "tags": [
+        "Dönem: Kuruluş"
+      ],
+      "source_url": "https://islamansiklopedisi.org.tr/kosova-savaslari",
+      "event_date": "1389"
+    },
+    {
+      "external_key": "tdv:ankara-savasi",
+      "subject_key": "ankara-savasi",
+      "deck": "ottoman-wars-1",
+      "title": "Ankara Savaşı",
+      "subtitle": "Yıldırım Bayezid – Timur",
+      "title_lang": "tr",
+      "popularity": 80,
+      "tags": [
+        "Dönem: Kuruluş",
+        "Taraf: Timur"
+      ],
+      "source_url": "https://islamansiklopedisi.org.tr/ankara-savasi",
+      "event_date": "1402-07-28"
+    },
+    {
+      "external_key": "tdv:istanbul@fetih",
+      "subject_key": "istanbulun-fethi",
+      "deck": "ottoman-wars-1",
+      "title": "İstanbul'un fethi",
+      "subtitle": "Fatih Sultan Mehmed, Bizans'a karşı",
+      "title_lang": "tr",
+      "popularity": 98,
+      "tags": [
+        "Dönem: Yükselme",
+        "Taraf: Bizans"
+      ],
+      "source_url": "https://islamansiklopedisi.org.tr/istanbul",
+      "event_date": "1453-05-29"
+    },
+    {
+      "external_key": "tdv:otlukbeli-savasi",
+      "subject_key": "otlukbeli-savasi",
+      "deck": "ottoman-wars-1",
+      "title": "Otlukbeli Savaşı",
+      "subtitle": "Fatih – Uzun Hasan",
+      "title_lang": "tr",
+      "popularity": 60,
+      "tags": [
+        "Dönem: Yükselme",
+        "Taraf: Akkoyunlu"
+      ],
+      "source_url": "https://islamansiklopedisi.org.tr/otlukbeli-savasi",
+      "event_date": "1473-08-11"
+    },
+    {
+      "external_key": "tdv:mercidabik-muharebesi",
+      "subject_key": "mercidabik-savasi",
+      "deck": "ottoman-wars-1",
+      "title": "Mercidabık Savaşı",
+      "subtitle": "Yavuz Sultan Selim, Memlüklere karşı",
+      "title_lang": "tr",
+      "popularity": 68,
+      "tags": [
+        "Dönem: Yükselme",
+        "Taraf: Memlük"
+      ],
+      "source_url": "https://islamansiklopedisi.org.tr/mercidabik-muharebesi",
+      "event_date": "1516-08-24"
+    },
+    {
+      "external_key": "tdv:mohac-muharebesi",
+      "subject_key": "mohac-savasi",
+      "deck": "ottoman-wars-1",
+      "title": "Mohaç Meydan Muharebesi",
+      "subtitle": "Kanuni, Macarlara karşı",
+      "title_lang": "tr",
+      "popularity": 82,
+      "tags": [
+        "Dönem: Yükselme",
+        "Taraf: Macaristan"
+      ],
+      "source_url": "https://islamansiklopedisi.org.tr/mohac-muharebesi",
+      "event_date": "1526-08-29"
+    },
+    {
+      "external_key": "tdv:viyana@1529",
+      "subject_key": "birinci-viyana-kusatmasi",
+      "deck": "ottoman-wars-1",
+      "title": "I. Viyana Kuşatması",
+      "subtitle": "Kanuni Sultan Süleyman",
+      "title_lang": "tr",
+      "popularity": 70,
+      "tags": [
+        "Dönem: Yükselme",
+        "Taraf: Avusturya"
+      ],
+      "source_url": "https://islamansiklopedisi.org.tr/viyana",
+      "event_date": "1529"
+    },
+    {
+      "external_key": "tdv:kibris@fetih",
+      "subject_key": "kibrisin-fethi",
+      "deck": "ottoman-wars-1",
+      "title": "Kıbrıs'ın fethi",
+      "subtitle": "Magosa'nın teslimiyle tamamlanır",
+      "title_lang": "tr",
+      "popularity": 66,
+      "tags": [
+        "Dönem: Yükselme",
+        "Taraf: Venedik"
+      ],
+      "source_url": "https://islamansiklopedisi.org.tr/kibris",
+      "event_date": "1571-08-01"
+    },
+    {
+      "external_key": "tdv:hacova-meydan-savasi",
+      "subject_key": "hacova-savasi",
+      "deck": "ottoman-wars-1",
+      "title": "Haçova Meydan Muharebesi",
+      "subtitle": "III. Mehmed, Habsburglara karşı",
+      "title_lang": "tr",
+      "popularity": 55,
+      "tags": [
+        "Dönem: Duraklama",
+        "Taraf: Avusturya"
+      ],
+      "source_url": "https://islamansiklopedisi.org.tr/hacova-meydan-savasi",
+      "event_date": "1596-10-26"
+    },
+    {
+      "external_key": "tdv:prut-savasi",
+      "subject_key": "prut-savasi",
+      "deck": "ottoman-wars-1",
+      "title": "Prut Savaşı",
+      "subtitle": "Baltacı Mehmed Paşa – Deli Petro",
+      "title_lang": "tr",
+      "popularity": 60,
+      "tags": [
+        "Dönem: Gerileme",
+        "Taraf: Rusya"
+      ],
+      "source_url": "https://islamansiklopedisi.org.tr/prut-savasi",
+      "event_date": "1711-07-18"
+    },
+    {
+      "external_key": "tdv:navarin",
+      "subject_key": "navarin-baskini",
+      "deck": "ottoman-wars-1",
+      "title": "Navarin Deniz Savaşı",
+      "subtitle": "Osmanlı-Mısır donanması yakılır",
+      "title_lang": "tr",
+      "popularity": 55,
+      "tags": [
+        "Dönem: Dağılma"
+      ],
+      "source_url": "https://islamansiklopedisi.org.tr/navarin",
+      "event_date": "1827-10-20"
+    },
+    {
+      "external_key": "tdv:trablusgarp-savasi",
+      "subject_key": "trablusgarp-savasi",
+      "deck": "ottoman-wars-1",
+      "title": "Trablusgarp Savaşı",
+      "subtitle": "İtalya'nın savaş ilanı",
+      "title_lang": "tr",
+      "popularity": 68,
+      "tags": [
+        "Dönem: Dağılma",
+        "Taraf: İtalya"
+      ],
+      "source_url": "https://islamansiklopedisi.org.tr/trablusgarp-savasi",
+      "event_date": "1911-09-29"
+    },
+    {
+      "external_key": "tdv:nigbolu-savasi",
+      "subject_key": "nigbolu-savasi",
+      "deck": "ottoman-wars-2",
+      "title": "Niğbolu Savaşı",
+      "subtitle": "Yıldırım Bayezid, Haçlılara karşı",
+      "title_lang": "tr",
+      "popularity": 65,
+      "tags": [
+        "Dönem: Kuruluş",
+        "Taraf: Haçlılar"
+      ],
+      "source_url": "https://islamansiklopedisi.org.tr/nigbolu-savasi",
+      "event_date": "1396-09-25"
+    },
+    {
+      "external_key": "tdv:varna-savasi",
+      "subject_key": "varna-savasi",
+      "deck": "ottoman-wars-2",
+      "title": "Varna Savaşı",
+      "subtitle": "II. Murad, Haçlılara karşı",
+      "title_lang": "tr",
+      "popularity": 62,
+      "tags": [
+        "Dönem: Kuruluş",
+        "Taraf: Haçlılar"
+      ],
+      "source_url": "https://islamansiklopedisi.org.tr/varna-savasi",
+      "event_date": "1444-11-10"
+    },
+    {
+      "external_key": "tdv:kosova-savaslari@1448",
+      "subject_key": "ikinci-kosova-savasi",
+      "deck": "ottoman-wars-2",
+      "title": "II. Kosova Savaşı",
+      "subtitle": "II. Murad – Hunyadi Yanoş",
+      "title_lang": "tr",
+      "popularity": 58,
+      "tags": [
+        "Dönem: Kuruluş"
+      ],
+      "source_url": "https://islamansiklopedisi.org.tr/kosova-savaslari",
+      "event_date": "1448-10-17"
+    },
+    {
+      "external_key": "tdv:caldiran-savasi",
+      "subject_key": "caldiran-savasi",
+      "deck": "ottoman-wars-2",
+      "title": "Çaldıran Savaşı",
+      "subtitle": "Yavuz Sultan Selim – Şah İsmail",
+      "title_lang": "tr",
+      "popularity": 80,
+      "tags": [
+        "Dönem: Yükselme",
+        "Taraf: Safevî"
+      ],
+      "source_url": "https://islamansiklopedisi.org.tr/caldiran-savasi",
+      "event_date": "1514-08-23"
+    },
+    {
+      "external_key": "tdv:ridaniye-savasi",
+      "subject_key": "ridaniye-savasi",
+      "deck": "ottoman-wars-2",
+      "title": "Ridaniye Savaşı",
+      "subtitle": "Yavuz, Mısır seferinde",
+      "title_lang": "tr",
+      "popularity": 66,
+      "tags": [
+        "Dönem: Yükselme",
+        "Taraf: Memlük"
+      ],
+      "source_url": "https://islamansiklopedisi.org.tr/ridaniye-savasi",
+      "event_date": "1517-01-22"
+    },
+    {
+      "external_key": "tdv:rodos@fetih",
+      "subject_key": "rodosun-fethi",
+      "deck": "ottoman-wars-2",
+      "title": "Rodos'un fethi",
+      "subtitle": "Kanuni, Rodos şövalyelerine karşı",
+      "title_lang": "tr",
+      "popularity": 60,
+      "tags": [
+        "Dönem: Yükselme",
+        "Taraf: Rodos Şövalyeleri"
+      ],
+      "source_url": "https://islamansiklopedisi.org.tr/rodos",
+      "event_date": "1522-12-20"
+    },
+    {
+      "external_key": "tdv:preveze-deniz-muharebesi",
+      "subject_key": "preveze-deniz-savasi",
+      "deck": "ottoman-wars-2",
+      "title": "Preveze Deniz Savaşı",
+      "subtitle": "Barbaros Hayreddin – Andrea Doria",
+      "title_lang": "tr",
+      "popularity": 82,
+      "tags": [
+        "Dönem: Yükselme",
+        "Taraf: Haçlılar"
+      ],
+      "source_url": "https://islamansiklopedisi.org.tr/preveze-deniz-muharebesi",
+      "event_date": "1538-09-28"
+    },
+    {
+      "external_key": "tdv:inebahti-deniz-savasi",
+      "subject_key": "inebahti-deniz-savasi",
+      "deck": "ottoman-wars-2",
+      "title": "İnebahtı Deniz Savaşı",
+      "subtitle": "Osmanlı donanmasının ağır yenilgisi",
+      "title_lang": "tr",
+      "popularity": 68,
+      "tags": [
+        "Dönem: Yükselme",
+        "Taraf: Haçlılar"
+      ],
+      "source_url": "https://islamansiklopedisi.org.tr/inebahti-deniz-savasi",
+      "event_date": "1571-10-07"
+    },
+    {
+      "external_key": "tdv:viyana@1683",
+      "subject_key": "ikinci-viyana-kusatmasi",
+      "deck": "ottoman-wars-2",
+      "title": "II. Viyana Kuşatması",
+      "subtitle": "Merzifonlu Kara Mustafa Paşa",
+      "title_lang": "tr",
+      "popularity": 78,
+      "tags": [
+        "Dönem: Duraklama",
+        "Taraf: Avusturya"
+      ],
+      "source_url": "https://islamansiklopedisi.org.tr/viyana",
+      "event_date": "1683"
+    },
+    {
+      "external_key": "tdv:cesme-baskini",
+      "subject_key": "cesme-baskini",
+      "deck": "ottoman-wars-2",
+      "title": "Çeşme Baskını",
+      "subtitle": "Rus donanması Osmanlı donanmasını yakar",
+      "title_lang": "tr",
+      "popularity": 58,
+      "tags": [
+        "Dönem: Gerileme",
+        "Taraf: Rusya"
+      ],
+      "source_url": "https://islamansiklopedisi.org.tr/cesme-baskini",
+      "event_date": "1770"
+    },
+    {
+      "external_key": "tdv:doksanuc-harbi",
+      "subject_key": "doksanuc-harbi",
+      "deck": "ottoman-wars-2",
+      "title": "93 Harbi",
+      "subtitle": "Osmanlı-Rus Savaşı, Rusya'nın savaş ilanı",
+      "title_lang": "tr",
+      "popularity": 72,
+      "tags": [
+        "Dönem: Dağılma",
+        "Taraf: Rusya"
+      ],
+      "source_url": "https://islamansiklopedisi.org.tr/doksanuc-harbi",
+      "event_date": "1877-04-24"
+    },
+    {
+      "external_key": "tdv:balkan-savasi@1912",
+      "subject_key": "birinci-balkan-savasi",
+      "deck": "ottoman-wars-2",
+      "title": "I. Balkan Savaşı",
+      "subtitle": "Karadağ'ın savaş ilanıyla başlar",
+      "title_lang": "tr",
+      "popularity": 70,
+      "tags": [
+        "Dönem: Dağılma",
+        "Taraf: Balkan devletleri"
+      ],
+      "source_url": "https://islamansiklopedisi.org.tr/balkan-savasi",
+      "event_date": "1912-10-08"
+    },
+    {
+      "external_key": "tdv:amasya-antlasmasi",
+      "subject_key": "amasya-antlasmasi",
+      "deck": "ottoman-treaties-1",
+      "title": "Amasya Antlaşması",
+      "subtitle": "Kanuni, İran ile ilk antlaşma",
+      "title_lang": "tr",
+      "popularity": 62,
+      "tags": [
+        "Dönem: Yükselme",
+        "Taraf: Safevî"
+      ],
+      "source_url": "https://islamansiklopedisi.org.tr/amasya-antlasmasi",
+      "event_date": "1555-06-01"
+    },
+    {
+      "external_key": "kure:kasrisirin-antlasmasi",
+      "subject_key": "kasr-i-sirin-antlasmasi",
+      "deck": "ottoman-treaties-1",
+      "title": "Kasr-ı Şirin Antlaşması",
+      "subtitle": "IV. Murad, İran ile",
+      "title_lang": "tr",
+      "popularity": 70,
+      "tags": [
+        "Dönem: Duraklama",
+        "Taraf: Safevî"
+      ],
+      "source_url": "https://kureansiklopedi.com/tr/detay/kasrisirin-antlasmasi",
+      "event_date": "1639-05-17"
+    },
+    {
+      "external_key": "tdv:karlofca-antlasmasi",
+      "subject_key": "karlofca-antlasmasi",
+      "deck": "ottoman-treaties-1",
+      "title": "Karlofça Antlaşması",
+      "subtitle": "İlk büyük toprak kaybı",
+      "title_lang": "tr",
+      "popularity": 80,
+      "tags": [
+        "Dönem: Gerileme"
+      ],
+      "source_url": "https://islamansiklopedisi.org.tr/karlofca-antlasmasi",
+      "event_date": "1699-01-26"
+    },
+    {
+      "external_key": "tdv:pasarofca-antlasmasi",
+      "subject_key": "pasarofca-antlasmasi",
+      "deck": "ottoman-treaties-1",
+      "title": "Pasarofça Antlaşması",
+      "subtitle": "Avusturya ve Venedik ile",
+      "title_lang": "tr",
+      "popularity": 68,
+      "tags": [
+        "Dönem: Gerileme"
+      ],
+      "source_url": "https://islamansiklopedisi.org.tr/pasarofca-antlasmasi",
+      "event_date": "1718-07-21"
+    },
+    {
+      "external_key": "tdv:kucuk-kaynarca-antlasmasi",
+      "subject_key": "kucuk-kaynarca-antlasmasi",
+      "deck": "ottoman-treaties-1",
+      "title": "Küçük Kaynarca Antlaşması",
+      "subtitle": "Kırım'ın bağımsızlığı",
+      "title_lang": "tr",
+      "popularity": 80,
+      "tags": [
+        "Dönem: Gerileme",
+        "Taraf: Rusya"
+      ],
+      "source_url": "https://islamansiklopedisi.org.tr/kucuk-kaynarca-antlasmasi",
+      "event_date": "1774-07"
+    },
+    {
+      "external_key": "tdv:zistovi-antlasmasi",
+      "subject_key": "zistovi-antlasmasi",
+      "deck": "ottoman-treaties-1",
+      "title": "Ziştovi Antlaşması",
+      "subtitle": "III. Selim, Avusturya ile",
+      "title_lang": "tr",
+      "popularity": 48,
+      "tags": [
+        "Dönem: Gerileme",
+        "Taraf: Avusturya"
+      ],
+      "source_url": "https://islamansiklopedisi.org.tr/zistovi-antlasmasi",
+      "event_date": "1791-08-04"
+    },
+    {
+      "external_key": "belleten:1705@bukres-1812",
+      "subject_key": "bukres-antlasmasi-1812",
+      "deck": "ottoman-treaties-1",
+      "title": "Bükreş Antlaşması (Rusya)",
+      "subtitle": "1806-1812 Osmanlı-Rus Savaşı'nı bitirir",
+      "title_lang": "tr",
+      "popularity": 58,
+      "tags": [
+        "Dönem: Dağılma",
+        "Taraf: Rusya"
+      ],
+      "source_url": "https://belleten.gov.tr/tam-metin/1705/tur",
+      "event_date": "1812-05-28"
+    },
+    {
+      "external_key": "tdv:hunkar-iskelesi-antlasmasi",
+      "subject_key": "hunkar-iskelesi-antlasmasi",
+      "deck": "ottoman-treaties-1",
+      "title": "Hünkâr İskelesi Antlaşması",
+      "subtitle": "Rusya ile savunma ittifakı",
+      "title_lang": "tr",
+      "popularity": 66,
+      "tags": [
+        "Dönem: Dağılma",
+        "Taraf: Rusya"
+      ],
+      "source_url": "https://islamansiklopedisi.org.tr/hunkar-iskelesi-antlasmasi",
+      "event_date": "1833-07-08"
+    },
+    {
+      "external_key": "tdv:londra-antlasmasi@1840",
+      "subject_key": "londra-antlasmasi-1840",
+      "deck": "ottoman-treaties-1",
+      "title": "Londra Antlaşması (Mısır meselesi)",
+      "subtitle": "Kavalalı Mehmed Ali Paşa sorunu",
+      "title_lang": "tr",
+      "popularity": 50,
+      "tags": [
+        "Dönem: Dağılma"
+      ],
+      "source_url": "https://islamansiklopedisi.org.tr/londra-antlasmasi",
+      "event_date": "1840-07-15"
+    },
+    {
+      "external_key": "tdv:ayastefanos-antlasmasi",
+      "subject_key": "ayastefanos-antlasmasi",
+      "deck": "ottoman-treaties-1",
+      "title": "Ayastefanos Antlaşması",
+      "subtitle": "93 Harbi'nin ardından",
+      "title_lang": "tr",
+      "popularity": 68,
+      "tags": [
+        "Dönem: Dağılma",
+        "Taraf: Rusya"
+      ],
+      "source_url": "https://islamansiklopedisi.org.tr/ayastefanos-antlasmasi",
+      "event_date": "1878-03-03"
+    },
+    {
+      "external_key": "tdv:usi-antlasmasi",
+      "subject_key": "usi-antlasmasi",
+      "deck": "ottoman-treaties-1",
+      "title": "Uşi Antlaşması",
+      "subtitle": "Trablusgarp İtalya'ya bırakılır",
+      "title_lang": "tr",
+      "popularity": 62,
+      "tags": [
+        "Dönem: Dağılma",
+        "Taraf: İtalya"
+      ],
+      "source_url": "https://islamansiklopedisi.org.tr/usi-antlasmasi",
+      "event_date": "1912-10-18"
+    },
+    {
+      "external_key": "tdv:balkan-savasi@istanbul-1913",
+      "subject_key": "istanbul-antlasmasi-1913",
+      "deck": "ottoman-treaties-1",
+      "title": "İstanbul Antlaşması (Bulgaristan)",
+      "subtitle": "Edirne Osmanlı'da kalır",
+      "title_lang": "tr",
+      "popularity": 52,
+      "tags": [
+        "Dönem: Dağılma",
+        "Taraf: Bulgaristan"
+      ],
+      "source_url": "https://islamansiklopedisi.org.tr/balkan-savasi",
+      "event_date": "1913-09-29"
+    },
+    {
+      "external_key": "tdv:zitvatorok-antlasmasi",
+      "subject_key": "zitvatorok-antlasmasi",
+      "deck": "ottoman-treaties-2",
+      "title": "Zitvatorok Antlaşması",
+      "subtitle": "Avusturya ile eşitlik",
+      "title_lang": "tr",
+      "popularity": 68,
+      "tags": [
+        "Dönem: Duraklama",
+        "Taraf: Avusturya"
+      ],
+      "source_url": "https://islamansiklopedisi.org.tr/zitvatorok-antlasmasi",
+      "event_date": "1606-11-11"
+    },
+    {
+      "external_key": "tdv:bucas-antlasmasi",
+      "subject_key": "bucas-antlasmasi",
+      "deck": "ottoman-treaties-2",
+      "title": "Bucaş Antlaşması",
+      "subtitle": "IV. Mehmed döneminde, Lehistan ile",
+      "title_lang": "tr",
+      "popularity": 52,
+      "tags": [
+        "Dönem: Duraklama",
+        "Taraf: Lehistan"
+      ],
+      "source_url": "https://islamansiklopedisi.org.tr/bucas-antlasmasi",
+      "event_date": "1672-10-18"
+    },
+    {
+      "external_key": "tdv:prut-antlasmasi",
+      "subject_key": "prut-antlasmasi",
+      "deck": "ottoman-treaties-2",
+      "title": "Prut Antlaşması",
+      "subtitle": "Baltacı Mehmed Paşa, Rusya ile",
+      "title_lang": "tr",
+      "popularity": 62,
+      "tags": [
+        "Dönem: Gerileme",
+        "Taraf: Rusya"
+      ],
+      "source_url": "https://islamansiklopedisi.org.tr/prut-savasi",
+      "event_date": "1711-07-23"
+    },
+    {
+      "external_key": "belleten:2813@belgrad-1739",
+      "subject_key": "belgrad-antlasmasi-1739",
+      "deck": "ottoman-treaties-2",
+      "title": "Belgrad Antlaşması",
+      "subtitle": "Belgrad geri alınır",
+      "title_lang": "tr",
+      "popularity": 60,
+      "tags": [
+        "Dönem: Gerileme"
+      ],
+      "source_url": "https://belleten.gov.tr/tam-metin/2813/tur",
+      "event_date": "1739-09-18"
+    },
+    {
+      "external_key": "tdv:aynalikavak-tenkihnamesi",
+      "subject_key": "aynalikavak-tenkihnamesi",
+      "deck": "ottoman-treaties-2",
+      "title": "Aynalıkavak Tenkihnamesi",
+      "subtitle": "Kırım meselesi, Rusya ile",
+      "title_lang": "tr",
+      "popularity": 48,
+      "tags": [
+        "Dönem: Gerileme",
+        "Taraf: Rusya"
+      ],
+      "source_url": "https://islamansiklopedisi.org.tr/aynalikavak-tenkihnamesi",
+      "event_date": "1779-03-10"
+    },
+    {
+      "external_key": "tdv:yas-antlasmasi",
+      "subject_key": "yas-antlasmasi",
+      "deck": "ottoman-treaties-2",
+      "title": "Yaş Antlaşması",
+      "subtitle": "Kırım'ın Rusya'ya bırakılması",
+      "title_lang": "tr",
+      "popularity": 60,
+      "tags": [
+        "Dönem: Dağılma",
+        "Taraf: Rusya"
+      ],
+      "source_url": "https://islamansiklopedisi.org.tr/yas-antlasmasi",
+      "event_date": "1792-01-10"
+    },
+    {
+      "external_key": "tdv:edirne-antlasmasi",
+      "subject_key": "edirne-antlasmasi-1829",
+      "deck": "ottoman-treaties-2",
+      "title": "Edirne Antlaşması",
+      "subtitle": "II. Mahmud döneminde, Rusya ile",
+      "title_lang": "tr",
+      "popularity": 64,
+      "tags": [
+        "Dönem: Dağılma",
+        "Taraf: Rusya"
+      ],
+      "source_url": "https://islamansiklopedisi.org.tr/edirne-antlasmasi",
+      "event_date": "1829-09-14"
+    },
+    {
+      "external_key": "tdv:balta-limani-antlasmasi",
+      "subject_key": "balta-limani-antlasmasi",
+      "deck": "ottoman-treaties-2",
+      "title": "Balta Limanı Ticaret Antlaşması",
+      "subtitle": "İngiltere ile ticaret",
+      "title_lang": "tr",
+      "popularity": 62,
+      "tags": [
+        "Dönem: Dağılma",
+        "Taraf: İngiltere"
+      ],
+      "source_url": "https://islamansiklopedisi.org.tr/balta-limani-antlasmasi",
+      "event_date": "1838-08-16"
+    },
+    {
+      "external_key": "tdv:paris-antlasmasi",
+      "subject_key": "paris-antlasmasi-1856",
+      "deck": "ottoman-treaties-2",
+      "title": "Paris Antlaşması",
+      "subtitle": "Kırım Savaşı'nı bitirir",
+      "title_lang": "tr",
+      "popularity": 70,
+      "tags": [
+        "Dönem: Dağılma"
+      ],
+      "source_url": "https://islamansiklopedisi.org.tr/paris-antlasmasi",
+      "event_date": "1856-03-30"
+    },
+    {
+      "external_key": "tdv:berlin-antlasmasi",
+      "subject_key": "berlin-antlasmasi",
+      "deck": "ottoman-treaties-2",
+      "title": "Berlin Antlaşması",
+      "subtitle": "Berlin Kongresi sonunda imzalanır",
+      "title_lang": "tr",
+      "popularity": 72,
+      "tags": [
+        "Dönem: Dağılma"
+      ],
+      "source_url": "https://islamansiklopedisi.org.tr/berlin-antlasmasi",
+      "event_date": "1878-07-13"
+    },
+    {
+      "external_key": "tdv:balkan-savasi@londra-1913",
+      "subject_key": "londra-antlasmasi-1913",
+      "deck": "ottoman-treaties-2",
+      "title": "Londra Antlaşması (Balkan)",
+      "subtitle": "I. Balkan Savaşı'nı bitirir",
+      "title_lang": "tr",
+      "popularity": 55,
+      "tags": [
+        "Dönem: Dağılma",
+        "Taraf: Balkan devletleri"
+      ],
+      "source_url": "https://islamansiklopedisi.org.tr/balkan-savasi",
+      "event_date": "1913-05-30"
+    },
+    {
+      "external_key": "tdv:balkan-savasi@atina-1913",
+      "subject_key": "atina-antlasmasi",
+      "deck": "ottoman-treaties-2",
+      "title": "Atina Antlaşması",
+      "subtitle": "Yunanistan ile",
+      "title_lang": "tr",
+      "popularity": 46,
+      "tags": [
+        "Dönem: Dağılma",
+        "Taraf: Yunanistan"
+      ],
+      "source_url": "https://islamansiklopedisi.org.tr/balkan-savasi",
+      "event_date": "1913-11-14"
+    },
+    {
+      "external_key": "tdv:bursa@fetih",
+      "subject_key": "bursanin-fethi",
+      "deck": "ottoman-events-1",
+      "title": "Bursa'nın fethi",
+      "subtitle": "Orhan Bey",
+      "title_lang": "tr",
+      "popularity": 68,
+      "tags": [
+        "Dönem: Kuruluş"
+      ],
+      "source_url": "https://islamansiklopedisi.org.tr/bursa",
+      "event_date": "1326-04-06"
+    },
+    {
+      "external_key": "tdv:lale-devri",
+      "subject_key": "lale-devri",
+      "deck": "ottoman-events-1",
+      "title": "Lale Devri'nin başlangıcı",
+      "subtitle": "III. Ahmed – Nevşehirli Damat İbrahim Paşa",
+      "title_lang": "tr",
+      "popularity": 75,
+      "tags": [
+        "Dönem: Gerileme"
+      ],
+      "source_url": "https://islamansiklopedisi.org.tr/lale-devri",
+      "event_date": "1718"
+    },
+    {
+      "external_key": "tdv:patrona-halil-isyani",
+      "subject_key": "patrona-halil-isyani",
+      "deck": "ottoman-events-1",
+      "title": "Patrona Halil İsyanı",
+      "subtitle": "III. Ahmed tahttan iner",
+      "title_lang": "tr",
+      "popularity": 65,
+      "tags": [
+        "Dönem: Gerileme"
+      ],
+      "source_url": "https://islamansiklopedisi.org.tr/patrona-halil-isyani",
+      "event_date": "1730"
+    },
+    {
+      "external_key": "tdv:kabakci-mustafa-isyani",
+      "subject_key": "kabakci-mustafa-isyani",
+      "deck": "ottoman-events-1",
+      "title": "Kabakçı Mustafa İsyanı",
+      "subtitle": "III. Selim'e karşı ayaklanma",
+      "title_lang": "tr",
+      "popularity": 60,
+      "tags": [
+        "Dönem: Dağılma"
+      ],
+      "source_url": "https://islamansiklopedisi.org.tr/kabakci-mustafa-isyani",
+      "event_date": "1807-05-25"
+    },
+    {
+      "external_key": "tdv:vaka-i-hayriyye",
+      "subject_key": "vaka-i-hayriye",
+      "deck": "ottoman-events-1",
+      "title": "Vaka-i Hayriye",
+      "subtitle": "Yeniçeri Ocağı'nın kaldırılması",
+      "title_lang": "tr",
+      "popularity": 72,
+      "tags": [
+        "Dönem: Dağılma"
+      ],
+      "source_url": "https://islamansiklopedisi.org.tr/vaka-i-hayriyye",
+      "event_date": "1826-06"
+    },
+    {
+      "external_key": "tdv:tanzimat",
+      "subject_key": "tanzimat-fermani",
+      "deck": "ottoman-events-1",
+      "title": "Tanzimat Fermanı",
+      "subtitle": "Gülhane'de okunur",
+      "title_lang": "tr",
+      "popularity": 88,
+      "tags": [
+        "Dönem: Dağılma"
+      ],
+      "source_url": "https://islamansiklopedisi.org.tr/tanzimat",
+      "event_date": "1839-11-03"
+    },
+    {
+      "external_key": "tdv:islahat-fermani",
+      "subject_key": "islahat-fermani",
+      "deck": "ottoman-events-1",
+      "title": "Islahat Fermanı",
+      "subtitle": "Gayrimüslimlere yeni haklar",
+      "title_lang": "tr",
+      "popularity": 75,
+      "tags": [
+        "Dönem: Dağılma"
+      ],
+      "source_url": "https://islamansiklopedisi.org.tr/islahat-fermani",
+      "event_date": "1856-02-18"
+    },
+    {
+      "external_key": "tdv:galatasaray-mekteb-i-sultanisi",
+      "subject_key": "galatasaray-mekteb-i-sultanisi",
+      "deck": "ottoman-events-1",
+      "title": "Galatasaray Mekteb-i Sultanisi açılır",
+      "subtitle": "Fransız usulü lise",
+      "title_lang": "tr",
+      "popularity": 58,
+      "tags": [
+        "Dönem: Dağılma"
+      ],
+      "source_url": "https://islamansiklopedisi.org.tr/galatasaray-mekteb-i-sultanisi",
+      "event_date": "1868-09-01"
+    },
+    {
+      "external_key": "tdv:mesrutiyet@meclis-1878",
+      "subject_key": "meclis-i-mebusanin-kapatilmasi",
+      "deck": "ottoman-events-1",
+      "title": "Meclis-i Mebusan'ın kapatılması",
+      "subtitle": "II. Abdülhamid, I. Meşrutiyet'i askıya alır",
+      "title_lang": "tr",
+      "popularity": 58,
+      "tags": [
+        "Dönem: Dağılma"
+      ],
+      "source_url": "https://islamansiklopedisi.org.tr/mesrutiyet",
+      "event_date": "1878-02-13"
+    },
+    {
+      "external_key": "tdv:darulfunun",
+      "subject_key": "darulfunun",
+      "deck": "ottoman-events-1",
+      "title": "Darülfünun-ı Şahane açılır",
+      "subtitle": "İstanbul Üniversitesi'nin öncülü",
+      "title_lang": "tr",
+      "popularity": 58,
+      "tags": [
+        "Dönem: Dağılma"
+      ],
+      "source_url": "https://islamansiklopedisi.org.tr/darulfunun",
+      "event_date": "1900-08-31"
+    },
+    {
+      "external_key": "tdv:hicaz-demiryolu",
+      "subject_key": "hicaz-demiryolu",
+      "deck": "ottoman-events-1",
+      "title": "Hicaz Demiryolu Medine'ye ulaşır",
+      "subtitle": "II. Abdülhamid",
+      "title_lang": "tr",
+      "popularity": 65,
+      "tags": [
+        "Dönem: Dağılma"
+      ],
+      "source_url": "https://islamansiklopedisi.org.tr/hicaz-demiryolu",
+      "event_date": "1908-09-01"
+    },
+    {
+      "external_key": "tdv:babiali-baskini",
+      "subject_key": "babiali-baskini",
+      "deck": "ottoman-events-1",
+      "title": "Babıali Baskını",
+      "subtitle": "İttihat ve Terakki hükümeti devirir",
+      "title_lang": "tr",
+      "popularity": 65,
+      "tags": [
+        "Dönem: Dağılma"
+      ],
+      "source_url": "https://islamansiklopedisi.org.tr/babiali-baskini",
+      "event_date": "1913-01-23"
+    },
+    {
+      "external_key": "tdv:iznik@fetih",
+      "subject_key": "iznikin-fethi",
+      "deck": "ottoman-events-2",
+      "title": "İznik'in fethi",
+      "subtitle": "Orhan Bey",
+      "title_lang": "tr",
+      "popularity": 58,
+      "tags": [
+        "Dönem: Kuruluş"
+      ],
+      "source_url": "https://islamansiklopedisi.org.tr/iznik",
+      "event_date": "1331-03-02"
+    },
+    {
+      "external_key": "tdv:ibrahim-muteferrika@matbaa",
+      "subject_key": "ilk-turk-matbaasi",
+      "deck": "ottoman-events-2",
+      "title": "İbrahim Müteferrika matbaasına izin",
+      "subtitle": "İlk Türk matbaası",
+      "title_lang": "tr",
+      "popularity": 72,
+      "tags": [
+        "Dönem: Gerileme"
+      ],
+      "source_url": "https://islamansiklopedisi.org.tr/ibrahim-muteferrika",
+      "event_date": "1727-07"
+    },
+    {
+      "external_key": "tdv:muhendishane@bahri",
+      "subject_key": "muhendishane-i-bahri-i-humayun",
+      "deck": "ottoman-events-2",
+      "title": "Mühendishane-i Bahri-i Hümayun açılır",
+      "subtitle": "Deniz mühendisi okulu",
+      "title_lang": "tr",
+      "popularity": 48,
+      "tags": [
+        "Dönem: Gerileme"
+      ],
+      "source_url": "https://islamansiklopedisi.org.tr/muhendishane",
+      "event_date": "1775"
+    },
+    {
+      "external_key": "tdv:sened-i-ittifak",
+      "subject_key": "sened-i-ittifak",
+      "deck": "ottoman-events-2",
+      "title": "Sened-i İttifak",
+      "subtitle": "II. Mahmud ile ayanlar arasında",
+      "title_lang": "tr",
+      "popularity": 72,
+      "tags": [
+        "Dönem: Dağılma"
+      ],
+      "source_url": "https://islamansiklopedisi.org.tr/sened-i-ittifak",
+      "event_date": "1808-10-07"
+    },
+    {
+      "external_key": "tdv:takvim-i-vekayi",
+      "subject_key": "takvim-i-vekayi",
+      "deck": "ottoman-events-2",
+      "title": "Takvim-i Vekayi yayımlanır",
+      "subtitle": "İlk resmî Osmanlı gazetesi",
+      "title_lang": "tr",
+      "popularity": 62,
+      "tags": [
+        "Dönem: Dağılma"
+      ],
+      "source_url": "https://islamansiklopedisi.org.tr/takvim-i-vekayi",
+      "event_date": "1831-11-01"
+    },
+    {
+      "external_key": "tdv:duyun-i-umumiyye@ilk-borc",
+      "subject_key": "ilk-dis-borc",
+      "deck": "ottoman-events-2",
+      "title": "İlk dış borç anlaşması",
+      "subtitle": "Kırım Savaşı giderleri için",
+      "title_lang": "tr",
+      "popularity": 60,
+      "tags": [
+        "Dönem: Dağılma"
+      ],
+      "source_url": "https://islamansiklopedisi.org.tr/duyun-i-umumiyye",
+      "event_date": "1854-08-24"
+    },
+    {
+      "external_key": "tdv:tercuman-i-ahval",
+      "subject_key": "tercuman-i-ahval",
+      "deck": "ottoman-events-2",
+      "title": "Tercüman-ı Ahval yayımlanır",
+      "subtitle": "İlk özel Türk gazetesi",
+      "title_lang": "tr",
+      "popularity": 60,
+      "tags": [
+        "Dönem: Dağılma"
+      ],
+      "source_url": "https://islamansiklopedisi.org.tr/tercuman-i-ahval",
+      "event_date": "1860-10-22"
+    },
+    {
+      "external_key": "tdv:mesrutiyet@1876",
+      "subject_key": "birinci-mesrutiyet",
+      "deck": "ottoman-events-2",
+      "title": "I. Meşrutiyet",
+      "subtitle": "Kanun-ı Esasi ilan edilir",
+      "title_lang": "tr",
+      "popularity": 82,
+      "tags": [
+        "Dönem: Dağılma"
+      ],
+      "source_url": "https://islamansiklopedisi.org.tr/mesrutiyet",
+      "event_date": "1876-12-23"
+    },
+    {
+      "external_key": "tdv:duyun-i-umumiyye@muharrem",
+      "subject_key": "muharrem-kararnamesi",
+      "deck": "ottoman-events-2",
+      "title": "Muharrem Kararnamesi",
+      "subtitle": "Düyun-ı Umumiye idaresi kurulur",
+      "title_lang": "tr",
+      "popularity": 62,
+      "tags": [
+        "Dönem: Dağılma"
+      ],
+      "source_url": "https://islamansiklopedisi.org.tr/duyun-i-umumiyye",
+      "event_date": "1881-12-20"
+    },
+    {
+      "external_key": "tdv:mesrutiyet@1908",
+      "subject_key": "ikinci-mesrutiyet",
+      "deck": "ottoman-events-2",
+      "title": "II. Meşrutiyet",
+      "subtitle": "Meclis yeniden toplantıya çağrılır",
+      "title_lang": "tr",
+      "popularity": 80,
+      "tags": [
+        "Dönem: Dağılma"
+      ],
+      "source_url": "https://islamansiklopedisi.org.tr/mesrutiyet",
+      "event_date": "1908-07"
+    },
+    {
+      "external_key": "tdv:otuzbir-mart-vakasi",
+      "subject_key": "31-mart-vakasi",
+      "deck": "ottoman-events-2",
+      "title": "31 Mart Vakası",
+      "subtitle": "II. Abdülhamid'in tahttan indirilmesine yol açar",
+      "title_lang": "tr",
+      "popularity": 76,
+      "tags": [
+        "Dönem: Dağılma"
+      ],
+      "source_url": "https://islamansiklopedisi.org.tr/otuzbir-mart-vakasi",
+      "event_date": "1909-04-13"
+    },
+    {
+      "external_key": "tdv:imtiyazat@1914",
+      "subject_key": "kapitulasyonlarin-kaldirilmasi",
+      "deck": "ottoman-events-2",
+      "title": "Kapitülasyonların kaldırılması",
+      "subtitle": "Tek taraflı fermanla",
+      "title_lang": "tr",
+      "popularity": 62,
+      "tags": [
+        "Dönem: Dağılma"
+      ],
+      "source_url": "https://islamansiklopedisi.org.tr/imtiyazat",
+      "event_date": "1914-09"
+    }
+  ]
+}
