@@ -136,7 +136,7 @@ Durum: bekliyor · toplanıyor · yüklendi (deste / kart). Sıra = HIERARCHY s�
 | 3.4 | world_writers | Dünya şair ve yazarları | yüklendi (4 / 48) |
 | 3.5 | nobel_lit | Nobel Edebiyat Ödülü | yüklendi (1 / 12) |
 | 4.1 | artworks | Ünlü eserler | toplanıyor |
-| 4.2 | artists | Ressam ve heykeltıraşlar | bekliyor |
+| 4.2 | artists | Ressam ve heykeltıraşlar | yüklendi (4 / 48) |
 | 4.3 | tr_buildings | Türkiye'nin yapıları | bekliyor |
 | 4.4 | world_buildings | Dünyanın yapıları | bekliyor |
 | 5.1 | cuisine | Türk mutfağı + Dünya mutfağı (2 dosya: tr_cuisine, world_cuisine) | bekliyor |

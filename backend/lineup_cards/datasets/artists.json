@@ -1,0 +1,794 @@
+{
+  "card_type": "artists",
+  "definition": {
+    "key": "artists",
+    "name": "Ressam ve heykeltıraş",
+    "emoji": "🎨",
+    "description": "Ressam ve heykeltıraşlar (vefat etmiş kişiler).",
+    "attributes": [
+      {
+        "key": "birth_date",
+        "name": "Doğum tarihi",
+        "value_type": "date",
+        "unit": "",
+        "decimal_places": 0,
+        "lower_label": "daha yaşlı",
+        "higher_label": "daha genç",
+        "required": true
+      },
+      {
+        "key": "death_date",
+        "name": "Ölüm tarihi",
+        "value_type": "date",
+        "unit": "",
+        "decimal_places": 0,
+        "lower_label": "daha önce",
+        "higher_label": "daha sonra",
+        "required": false
+      },
+      {
+        "key": "lifespan_years",
+        "name": "Ömür",
+        "value_type": "number",
+        "unit": "yıl",
+        "decimal_places": 0,
+        "lower_label": "daha kısa",
+        "higher_label": "daha uzun",
+        "required": false
+      }
+    ],
+    "fields": []
+  },
+  "decks": [
+    {
+      "key": "artists-world-1",
+      "name": "Dünya sanatçıları",
+      "category": [
+        "Sanat",
+        "Resim ve heykel",
+        "Ressam ve heykeltıraşlar",
+        "Dünya sanatçıları"
+      ],
+      "attributes": [
+        "birth_date",
+        "death_date",
+        "lifespan_years"
+      ],
+      "price": null
+    },
+    {
+      "key": "artists-world-2",
+      "name": "Dünya sanatçıları 2",
+      "category": [
+        "Sanat",
+        "Resim ve heykel",
+        "Ressam ve heykeltıraşlar",
+        "Dünya sanatçıları"
+      ],
+      "attributes": [
+        "birth_date",
+        "death_date",
+        "lifespan_years"
+      ],
+      "price": null
+    },
+    {
+      "key": "artists-turkish-1",
+      "name": "Türk sanatçılar",
+      "category": [
+        "Sanat",
+        "Resim ve heykel",
+        "Ressam ve heykeltıraşlar",
+        "Türk sanatçılar"
+      ],
+      "attributes": [
+        "birth_date",
+        "death_date"
+      ],
+      "price": null
+    },
+    {
+      "key": "artists-turkish-2",
+      "name": "Türk sanatçılar 2",
+      "category": [
+        "Sanat",
+        "Resim ve heykel",
+        "Ressam ve heykeltıraşlar",
+        "Türk sanatçılar"
+      ],
+      "attributes": [
+        "birth_date",
+        "death_date"
+      ],
+      "price": null
+    }
+  ],
+  "cards": [
+    {
+      "external_key": "enwiki:Leonardo da Vinci",
+      "subject_key": "leonardo-da-vinci",
+      "deck": "artists-world-1",
+      "title": "Leonardo da Vinci",
+      "subtitle": "İtalyan ressam · Mona Lisa",
+      "title_lang": "tr",
+      "popularity": 95,
+      "tags": [
+        "Akım: Rönesans",
+        "Kıta: Avrupa"
+      ],
+      "source_url": "https://en.wikipedia.org/wiki/Leonardo_da_Vinci",
+      "birth_date": "1452-04-15",
+      "death_date": "1519-05-02",
+      "lifespan_years": 67
+    },
+    {
+      "external_key": "enwiki:Albrecht Dürer",
+      "subject_key": "albrecht-durer",
+      "deck": "artists-world-1",
+      "title": "Albrecht Dürer",
+      "subtitle": "Alman ressam · Dua Eden Eller",
+      "title_lang": "tr",
+      "popularity": 45,
+      "tags": [
+        "Akım: Rönesans",
+        "Kıta: Avrupa"
+      ],
+      "source_url": "https://en.wikipedia.org/wiki/Albrecht_D%C3%BCrer",
+      "birth_date": "1471-05-21",
+      "death_date": "1528-04-06",
+      "lifespan_years": 56
+    },
+    {
+      "external_key": "enwiki:Michelangelo",
+      "subject_key": "michelangelo",
+      "deck": "artists-world-1",
+      "title": "Michelangelo",
+      "subtitle": "İtalyan heykeltıraş · Davut",
+      "title_lang": "tr",
+      "popularity": 90,
+      "tags": [
+        "Akım: Rönesans",
+        "Kıta: Avrupa"
+      ],
+      "source_url": "https://en.wikipedia.org/wiki/Michelangelo",
+      "birth_date": "1475-03-06",
+      "death_date": "1564-02-18",
+      "lifespan_years": 88
+    },
+    {
+      "external_key": "enwiki:Caravaggio",
+      "subject_key": "caravaggio",
+      "deck": "artists-world-1",
+      "title": "Caravaggio",
+      "subtitle": "İtalyan ressam · Medusa",
+      "title_lang": "tr",
+      "popularity": 55,
+      "tags": [
+        "Akım: Barok",
+        "Kıta: Avrupa"
+      ],
+      "source_url": "https://en.wikipedia.org/wiki/Caravaggio",
+      "birth_date": "1571-09-29",
+      "death_date": "1610-07-18",
+      "lifespan_years": 38
+    },
+    {
+      "external_key": "enwiki:Peter Paul Rubens",
+      "subject_key": "rubens",
+      "deck": "artists-world-1",
+      "title": "Rubens",
+      "subtitle": "Flaman ressam · Haçtan İndiriliş",
+      "title_lang": "tr",
+      "popularity": 55,
+      "tags": [
+        "Akım: Barok",
+        "Kıta: Avrupa"
+      ],
+      "source_url": "https://en.wikipedia.org/wiki/Peter_Paul_Rubens",
+      "birth_date": "1577-06-28",
+      "death_date": "1640-05-30",
+      "lifespan_years": 62
+    },
+    {
+      "external_key": "enwiki:Gian Lorenzo Bernini",
+      "subject_key": "bernini",
+      "deck": "artists-world-1",
+      "title": "Bernini",
+      "subtitle": "İtalyan heykeltıraş · Apollon ve Dafne",
+      "title_lang": "tr",
+      "popularity": 45,
+      "tags": [
+        "Akım: Barok",
+        "Kıta: Avrupa"
+      ],
+      "source_url": "https://en.wikipedia.org/wiki/Gian_Lorenzo_Bernini",
+      "birth_date": "1598-12-07",
+      "death_date": "1680-11-28",
+      "lifespan_years": 81
+    },
+    {
+      "external_key": "enwiki:Francisco Goya",
+      "subject_key": "goya",
+      "deck": "artists-world-1",
+      "title": "Goya",
+      "subtitle": "İspanyol ressam · Çıplak Maja",
+      "title_lang": "tr",
+      "popularity": 60,
+      "tags": [
+        "Akım: Romantizm",
+        "Kıta: Avrupa"
+      ],
+      "source_url": "https://en.wikipedia.org/wiki/Francisco_Goya",
+      "birth_date": "1746-03-30",
+      "death_date": "1828-04-16",
+      "lifespan_years": 82
+    },
+    {
+      "external_key": "enwiki:Eugène Delacroix",
+      "subject_key": "delacroix",
+      "deck": "artists-world-1",
+      "title": "Delacroix",
+      "subtitle": "Fransız ressam · Halka Yol Gösteren Özgürlük",
+      "title_lang": "tr",
+      "popularity": 50,
+      "tags": [
+        "Akım: Romantizm",
+        "Kıta: Avrupa"
+      ],
+      "source_url": "https://en.wikipedia.org/wiki/Eug%C3%A8ne_Delacroix",
+      "birth_date": "1798-04-26",
+      "death_date": "1863-08-13",
+      "lifespan_years": 65
+    },
+    {
+      "external_key": "enwiki:Édouard Manet",
+      "subject_key": "manet",
+      "deck": "artists-world-1",
+      "title": "Édouard Manet",
+      "subtitle": "Fransız ressam · Çimende Kahvaltı",
+      "title_lang": "tr",
+      "popularity": 50,
+      "tags": [
+        "Kıta: Avrupa"
+      ],
+      "source_url": "https://en.wikipedia.org/wiki/%C3%89douard_Manet",
+      "birth_date": "1832-01-23",
+      "death_date": "1883-04-30",
+      "lifespan_years": 51
+    },
+    {
+      "external_key": "enwiki:Edgar Degas",
+      "subject_key": "degas",
+      "deck": "artists-world-1",
+      "title": "Edgar Degas",
+      "subtitle": "Fransız ressam · Balerinler",
+      "title_lang": "tr",
+      "popularity": 50,
+      "tags": [
+        "Akım: Empresyonizm",
+        "Kıta: Avrupa"
+      ],
+      "source_url": "https://en.wikipedia.org/wiki/Edgar_Degas",
+      "birth_date": "1834-07-19",
+      "death_date": "1917-09-27",
+      "lifespan_years": 83
+    },
+    {
+      "external_key": "enwiki:Claude Monet",
+      "subject_key": "monet",
+      "deck": "artists-world-1",
+      "title": "Claude Monet",
+      "subtitle": "Fransız ressam · Nilüferler",
+      "title_lang": "tr",
+      "popularity": 75,
+      "tags": [
+        "Akım: Empresyonizm",
+        "Kıta: Avrupa"
+      ],
+      "source_url": "https://en.wikipedia.org/wiki/Claude_Monet",
+      "birth_date": "1840-11-14",
+      "death_date": "1926-12-05",
+      "lifespan_years": 86
+    },
+    {
+      "external_key": "enwiki:Vincent van Gogh",
+      "subject_key": "van-gogh",
+      "deck": "artists-world-1",
+      "title": "Vincent van Gogh",
+      "subtitle": "Hollandalı ressam · Yıldızlı Gece",
+      "title_lang": "tr",
+      "popularity": 95,
+      "tags": [
+        "Akım: Post-empresyonizm",
+        "Kıta: Avrupa"
+      ],
+      "source_url": "https://en.wikipedia.org/wiki/Vincent_van_Gogh",
+      "birth_date": "1853-03-30",
+      "death_date": "1890-07-29",
+      "lifespan_years": 37
+    },
+    {
+      "external_key": "enwiki:Paul Cézanne",
+      "subject_key": "cezanne",
+      "deck": "artists-world-2",
+      "title": "Paul Cézanne",
+      "subtitle": "Fransız ressam · Kâğıt Oynayanlar",
+      "title_lang": "tr",
+      "popularity": 50,
+      "tags": [
+        "Kıta: Avrupa"
+      ],
+      "source_url": "https://en.wikipedia.org/wiki/Paul_C%C3%A9zanne",
+      "birth_date": "1839-01-19",
+      "death_date": "1906-10-22",
+      "lifespan_years": 67
+    },
+    {
+      "external_key": "enwiki:Auguste Rodin",
+      "subject_key": "rodin",
+      "deck": "artists-world-2",
+      "title": "Auguste Rodin",
+      "subtitle": "Fransız heykeltıraş · Düşünen Adam",
+      "title_lang": "tr",
+      "popularity": 65,
+      "tags": [
+        "Kıta: Avrupa"
+      ],
+      "source_url": "https://en.wikipedia.org/wiki/Auguste_Rodin",
+      "birth_date": "1840-11-12",
+      "death_date": "1917-11-17",
+      "lifespan_years": 77
+    },
+    {
+      "external_key": "enwiki:Pierre-Auguste Renoir",
+      "subject_key": "renoir",
+      "deck": "artists-world-2",
+      "title": "Renoir",
+      "subtitle": "Fransız ressam · Moulin de la Galette'de Dans",
+      "title_lang": "tr",
+      "popularity": 50,
+      "tags": [
+        "Akım: Empresyonizm",
+        "Kıta: Avrupa"
+      ],
+      "source_url": "https://en.wikipedia.org/wiki/Pierre-Auguste_Renoir",
+      "birth_date": "1841-02-25",
+      "death_date": "1919-12-03",
+      "lifespan_years": 78
+    },
+    {
+      "external_key": "enwiki:Paul Gauguin",
+      "subject_key": "gauguin",
+      "deck": "artists-world-2",
+      "title": "Paul Gauguin",
+      "subtitle": "Fransız ressam · Tahiti tabloları",
+      "title_lang": "tr",
+      "popularity": 50,
+      "tags": [
+        "Kıta: Avrupa"
+      ],
+      "source_url": "https://en.wikipedia.org/wiki/Paul_Gauguin",
+      "birth_date": "1848-06-07",
+      "death_date": "1903-05-08",
+      "lifespan_years": 54
+    },
+    {
+      "external_key": "enwiki:Gustav Klimt",
+      "subject_key": "klimt",
+      "deck": "artists-world-2",
+      "title": "Gustav Klimt",
+      "subtitle": "Avusturyalı ressam · Öpücük",
+      "title_lang": "tr",
+      "popularity": 60,
+      "tags": [
+        "Kıta: Avrupa"
+      ],
+      "source_url": "https://en.wikipedia.org/wiki/Gustav_Klimt",
+      "birth_date": "1862-07-14",
+      "death_date": "1918-02-06",
+      "lifespan_years": 55
+    },
+    {
+      "external_key": "enwiki:Edvard Munch",
+      "subject_key": "munch",
+      "deck": "artists-world-2",
+      "title": "Edvard Munch",
+      "subtitle": "Norveçli ressam · Çığlık",
+      "title_lang": "tr",
+      "popularity": 65,
+      "tags": [
+        "Kıta: Avrupa"
+      ],
+      "source_url": "https://en.wikipedia.org/wiki/Edvard_Munch",
+      "birth_date": "1863-12-12",
+      "death_date": "1944-01-23",
+      "lifespan_years": 80
+    },
+    {
+      "external_key": "enwiki:Wassily Kandinsky",
+      "subject_key": "kandinsky",
+      "deck": "artists-world-2",
+      "title": "Kandinsky",
+      "subtitle": "Rus ressam · Kompozisyon VIII",
+      "title_lang": "tr",
+      "popularity": 50,
+      "tags": [
+        "Kıta: Avrupa"
+      ],
+      "source_url": "https://en.wikipedia.org/wiki/Wassily_Kandinsky",
+      "birth_date": "1866-12-16",
+      "death_date": "1944-12-13",
+      "lifespan_years": 77
+    },
+    {
+      "external_key": "enwiki:Henri Matisse",
+      "subject_key": "matisse",
+      "deck": "artists-world-2",
+      "title": "Henri Matisse",
+      "subtitle": "Fransız ressam · Dans",
+      "title_lang": "tr",
+      "popularity": 55,
+      "tags": [
+        "Kıta: Avrupa"
+      ],
+      "source_url": "https://en.wikipedia.org/wiki/Henri_Matisse",
+      "birth_date": "1869-12-31",
+      "death_date": "1954-11-03",
+      "lifespan_years": 84
+    },
+    {
+      "external_key": "enwiki:Pablo Picasso",
+      "subject_key": "picasso",
+      "deck": "artists-world-2",
+      "title": "Pablo Picasso",
+      "subtitle": "İspanyol ressam · Guernica",
+      "title_lang": "tr",
+      "popularity": 95,
+      "tags": [
+        "Kıta: Avrupa"
+      ],
+      "source_url": "https://en.wikipedia.org/wiki/Pablo_Picasso",
+      "birth_date": "1881-10-25",
+      "death_date": "1973-04-08",
+      "lifespan_years": 91
+    },
+    {
+      "external_key": "enwiki:Salvador Dalí",
+      "subject_key": "dali",
+      "deck": "artists-world-2",
+      "title": "Salvador Dalí",
+      "subtitle": "İspanyol ressam · Belleğin Azmi",
+      "title_lang": "tr",
+      "popularity": 85,
+      "tags": [
+        "Akım: Sürrealizm",
+        "Kıta: Avrupa"
+      ],
+      "source_url": "https://en.wikipedia.org/wiki/Salvador_Dal%C3%AD",
+      "birth_date": "1904-05-11",
+      "death_date": "1989-01-23",
+      "lifespan_years": 84
+    },
+    {
+      "external_key": "enwiki:Frida Kahlo",
+      "subject_key": "frida-kahlo",
+      "deck": "artists-world-2",
+      "title": "Frida Kahlo",
+      "subtitle": "Meksikalı ressam · Otoportreler",
+      "title_lang": "tr",
+      "popularity": 75,
+      "tags": [
+        "Kıta: Amerika"
+      ],
+      "source_url": "https://en.wikipedia.org/wiki/Frida_Kahlo",
+      "birth_date": "1907-07-06",
+      "death_date": "1954-07-13",
+      "lifespan_years": 47
+    },
+    {
+      "external_key": "enwiki:Andy Warhol",
+      "subject_key": "andy-warhol",
+      "deck": "artists-world-2",
+      "title": "Andy Warhol",
+      "subtitle": "Amerikalı sanatçı · Campbell Çorbası Kutuları",
+      "title_lang": "tr",
+      "popularity": 70,
+      "tags": [
+        "Akım: Pop art",
+        "Kıta: Amerika"
+      ],
+      "source_url": "https://en.wikipedia.org/wiki/Andy_Warhol",
+      "birth_date": "1928-08-06",
+      "death_date": "1987-02-22",
+      "lifespan_years": 58
+    },
+    {
+      "external_key": "trwiki:Osman Hamdi Bey",
+      "subject_key": "osman-hamdi-bey",
+      "deck": "artists-turkish-1",
+      "title": "Osman Hamdi Bey",
+      "subtitle": "Ressam, arkeolog · Kaplumbağa Terbiyecisi",
+      "title_lang": "tr",
+      "popularity": 85,
+      "source_url": "https://tr.wikipedia.org/wiki/Osman_Hamdi_Bey",
+      "birth_date": "1842-12-30",
+      "death_date": "1910-02-24"
+    },
+    {
+      "external_key": "trwiki:Hoca Ali Rıza",
+      "subject_key": "hoca-ali-riza",
+      "deck": "artists-turkish-1",
+      "title": "Hoca Ali Rıza",
+      "subtitle": "Ressam · Üsküdar",
+      "title_lang": "tr",
+      "popularity": 45,
+      "source_url": "https://tr.wikipedia.org/wiki/Hoca_Ali_R%C4%B1za",
+      "birth_date": "1858",
+      "death_date": "1930-03-20"
+    },
+    {
+      "external_key": "trwiki:İbrahim Çallı",
+      "subject_key": "ibrahim-calli",
+      "deck": "artists-turkish-1",
+      "title": "İbrahim Çallı",
+      "subtitle": "Ressam · Çallı Kuşağı",
+      "title_lang": "tr",
+      "popularity": 55,
+      "source_url": "https://tr.wikipedia.org/wiki/%C4%B0brahim_%C3%87all%C4%B1",
+      "birth_date": "1882-07-13",
+      "death_date": "1960-05-22"
+    },
+    {
+      "external_key": "trwiki:Fahrünnisa Zeyd",
+      "subject_key": "fahrunnisa-zeyd",
+      "deck": "artists-turkish-1",
+      "title": "Fahrelnissa Zeid",
+      "subtitle": "Ressam · Soyut resim",
+      "title_lang": "tr",
+      "popularity": 45,
+      "source_url": "https://tr.wikipedia.org/wiki/Fahr%C3%BCnnisa_Zeyd",
+      "birth_date": "1901-01-07",
+      "death_date": "1991-09-05"
+    },
+    {
+      "external_key": "trwiki:Fikret Muallâ",
+      "subject_key": "fikret-mualla",
+      "deck": "artists-turkish-1",
+      "title": "Fikret Mualla",
+      "subtitle": "Ressam · Paris'te bohem yaşam",
+      "title_lang": "tr",
+      "popularity": 60,
+      "source_url": "https://tr.wikipedia.org/wiki/Fikret_Muall%C3%A2",
+      "birth_date": "1903",
+      "death_date": "1967-07-20"
+    },
+    {
+      "external_key": "trwiki:Eren Eyüboğlu",
+      "subject_key": "eren-eyuboglu",
+      "deck": "artists-turkish-1",
+      "title": "Eren Eyüboğlu",
+      "subtitle": "Ressam · Rumen asıllı",
+      "title_lang": "tr",
+      "popularity": 40,
+      "source_url": "https://tr.wikipedia.org/wiki/Eren_Ey%C3%BCbo%C4%9Flu",
+      "birth_date": "1907-02-05",
+      "death_date": "1988-08-30"
+    },
+    {
+      "external_key": "trwiki:Bedri Rahmi Eyüboğlu",
+      "subject_key": "bedri-rahmi-eyuboglu",
+      "deck": "artists-turkish-1",
+      "title": "Bedri Rahmi Eyüboğlu",
+      "subtitle": "Ressam ve şair · Giresun",
+      "title_lang": "tr",
+      "popularity": 65,
+      "source_url": "https://tr.wikipedia.org/wiki/Bedri_Rahmi_Ey%C3%BCbo%C4%9Flu",
+      "birth_date": "1911",
+      "death_date": "1975-09-21"
+    },
+    {
+      "external_key": "trwiki:Abidin Dino",
+      "subject_key": "abidin-dino",
+      "deck": "artists-turkish-1",
+      "title": "Abidin Dino",
+      "subtitle": "Ressam, karikatürist",
+      "title_lang": "tr",
+      "popularity": 65,
+      "source_url": "https://tr.wikipedia.org/wiki/Abidin_Dino",
+      "birth_date": "1913-03-23",
+      "death_date": "1993-12-07"
+    },
+    {
+      "external_key": "trwiki:Nuri İyem",
+      "subject_key": "nuri-iyem",
+      "deck": "artists-turkish-1",
+      "title": "Nuri İyem",
+      "subtitle": "Ressam · Toplumsal gerçekçilik",
+      "title_lang": "tr",
+      "popularity": 50,
+      "source_url": "https://tr.wikipedia.org/wiki/Nuri_%C4%B0yem",
+      "birth_date": "1915",
+      "death_date": "2005-06-18"
+    },
+    {
+      "external_key": "trwiki:İlhan Koman",
+      "subject_key": "ilhan-koman",
+      "deck": "artists-turkish-1",
+      "title": "İlhan Koman",
+      "subtitle": "Heykeltıraş · Edirne doğumlu",
+      "title_lang": "tr",
+      "popularity": 40,
+      "source_url": "https://tr.wikipedia.org/wiki/%C4%B0lhan_Koman",
+      "birth_date": "1921-06-17",
+      "death_date": "1986-12-30"
+    },
+    {
+      "external_key": "trwiki:Neşet Günal",
+      "subject_key": "neset-gunal",
+      "deck": "artists-turkish-1",
+      "title": "Neşet Günal",
+      "subtitle": "Ressam · Nevşehir doğumlu",
+      "title_lang": "tr",
+      "popularity": 40,
+      "source_url": "https://tr.wikipedia.org/wiki/Ne%C5%9Fet_G%C3%BCnal",
+      "birth_date": "1923",
+      "death_date": "2002-11-26"
+    },
+    {
+      "external_key": "trwiki:Burhan Doğançay",
+      "subject_key": "burhan-dogancay",
+      "deck": "artists-turkish-1",
+      "title": "Burhan Doğançay",
+      "subtitle": "Ressam, fotoğrafçı · Duvarlar",
+      "title_lang": "tr",
+      "popularity": 45,
+      "source_url": "https://tr.wikipedia.org/wiki/Burhan_Do%C4%9Fan%C3%A7ay",
+      "birth_date": "1929-09-11",
+      "death_date": "2013-01-16"
+    },
+    {
+      "external_key": "trwiki:Şeker Ahmed Paşa",
+      "subject_key": "seker-ahmed-pasa",
+      "deck": "artists-turkish-2",
+      "title": "Şeker Ahmed Paşa",
+      "subtitle": "Ressam ve asker",
+      "title_lang": "tr",
+      "popularity": 50,
+      "source_url": "https://tr.wikipedia.org/wiki/%C5%9Eeker_Ahmed_Pa%C5%9Fa",
+      "birth_date": "1841",
+      "death_date": "1907-05-05"
+    },
+    {
+      "external_key": "trwiki:Hikmet Onat",
+      "subject_key": "hikmet-onat",
+      "deck": "artists-turkish-2",
+      "title": "Hikmet Onat",
+      "subtitle": "Ressam · İstanbul manzaraları",
+      "title_lang": "tr",
+      "popularity": 30,
+      "source_url": "https://tr.wikipedia.org/wiki/Hikmet_Onat",
+      "birth_date": "1882",
+      "death_date": "1977-03-13"
+    },
+    {
+      "external_key": "trwiki:Feyhaman Duran",
+      "subject_key": "feyhaman-duran",
+      "deck": "artists-turkish-2",
+      "title": "Feyhaman Duran",
+      "subtitle": "Ressam ve hattat · Portreler",
+      "title_lang": "tr",
+      "popularity": 35,
+      "source_url": "https://tr.wikipedia.org/wiki/Feyhaman_Duran",
+      "birth_date": "1886-09-17",
+      "death_date": "1970-05-06"
+    },
+    {
+      "external_key": "trwiki:Namık İsmail",
+      "subject_key": "namik-ismail",
+      "deck": "artists-turkish-2",
+      "title": "Namık İsmail",
+      "subtitle": "Ressam ve atlet",
+      "title_lang": "tr",
+      "popularity": 30,
+      "source_url": "https://tr.wikipedia.org/wiki/Nam%C4%B1k_%C4%B0smail",
+      "birth_date": "1890",
+      "death_date": "1935-08-30"
+    },
+    {
+      "external_key": "trwiki:Aliye Berger",
+      "subject_key": "aliye-berger",
+      "deck": "artists-turkish-2",
+      "title": "Aliye Berger",
+      "subtitle": "Gravür sanatçısı · Büyükada",
+      "title_lang": "tr",
+      "popularity": 35,
+      "source_url": "https://tr.wikipedia.org/wiki/Aliye_Berger",
+      "birth_date": "1903-12-24",
+      "death_date": "1974-08-10"
+    },
+    {
+      "external_key": "trwiki:Nurullah Berk",
+      "subject_key": "nurullah-berk",
+      "deck": "artists-turkish-2",
+      "title": "Nurullah Berk",
+      "subtitle": "Ressam · Konstrüktivizm",
+      "title_lang": "tr",
+      "popularity": 30,
+      "source_url": "https://tr.wikipedia.org/wiki/Nurullah_Berk",
+      "birth_date": "1906-03-22",
+      "death_date": "1982-01-09"
+    },
+    {
+      "external_key": "trwiki:Ferruh Başağa",
+      "subject_key": "ferruh-basaga",
+      "deck": "artists-turkish-2",
+      "title": "Ferruh Başağa",
+      "subtitle": "Ressam · Karagümrük doğumlu",
+      "title_lang": "tr",
+      "popularity": 30,
+      "source_url": "https://tr.wikipedia.org/wiki/Ferruh_Ba%C5%9Fa%C4%9Fa",
+      "birth_date": "1914",
+      "death_date": "2010-12-24"
+    },
+    {
+      "external_key": "trwiki:Avni Arbaş",
+      "subject_key": "avni-arbas",
+      "deck": "artists-turkish-2",
+      "title": "Avni Arbaş",
+      "subtitle": "Ressam · İstanbul doğumlu",
+      "title_lang": "tr",
+      "popularity": 30,
+      "source_url": "https://tr.wikipedia.org/wiki/Avni_Arba%C5%9F",
+      "birth_date": "1919",
+      "death_date": "2003-10-16"
+    },
+    {
+      "external_key": "trwiki:Orhan Peker",
+      "subject_key": "orhan-peker",
+      "deck": "artists-turkish-2",
+      "title": "Orhan Peker",
+      "subtitle": "Ressam",
+      "title_lang": "tr",
+      "popularity": 30,
+      "source_url": "https://tr.wikipedia.org/wiki/Orhan_Peker",
+      "birth_date": "1927-05-27",
+      "death_date": "1978-05-28"
+    },
+    {
+      "external_key": "trwiki:Kuzgun Acar",
+      "subject_key": "kuzgun-acar",
+      "deck": "artists-turkish-2",
+      "title": "Kuzgun Acar",
+      "subtitle": "Heykeltıraş",
+      "title_lang": "tr",
+      "popularity": 35,
+      "source_url": "https://tr.wikipedia.org/wiki/Kuzgun_Acar",
+      "birth_date": "1928-02-28",
+      "death_date": "1976-02-04"
+    },
+    {
+      "external_key": "trwiki:Ömer Uluç",
+      "subject_key": "omer-uluc",
+      "deck": "artists-turkish-2",
+      "title": "Ömer Uluç",
+      "subtitle": "Ressam",
+      "title_lang": "tr",
+      "popularity": 30,
+      "source_url": "https://tr.wikipedia.org/wiki/%C3%96mer_Ulu%C3%A7",
+      "birth_date": "1931",
+      "death_date": "2010-01-28"
+    },
+    {
+      "external_key": "trwiki:Erol Akyavaş",
+      "subject_key": "erol-akyavas",
+      "deck": "artists-turkish-2",
+      "title": "Erol Akyavaş",
+      "subtitle": "Ressam · Ankara doğumlu",
+      "title_lang": "tr",
+      "popularity": 30,
+      "source_url": "https://tr.wikipedia.org/wiki/Erol_Akyava%C5%9F",
+      "birth_date": "1932",
+      "death_date": "1999-04-20"
+    }
+  ]
+}
