@@ -1,0 +1,1050 @@
+{
+ "card_type": "math_expr",
+ "definition": {
+  "key": "math_expr",
+  "name": "İşlem",
+  "emoji": "🧮",
+  "description": "Üslü, köklü ve karışık işlemler; sonuç destenin tabanının (2 ya da 3) tam kuvveti.",
+  "attributes": [
+   {
+    "key": "expression_value",
+    "name": "Sonuç",
+    "value_type": "number",
+    "unit": "",
+    "decimal_places": 0,
+    "lower_label": "daha küçük",
+    "higher_label": "daha büyük",
+    "required": true
+   }
+  ],
+  "fields": []
+ },
+ "meta": {
+  "built_by": "build_math.py",
+  "seed": 20261208
+ },
+ "decks": [
+  {
+   "key": "math-pow-2",
+   "name": "Üslü ifadeler · 2 tabanlı",
+   "category": [
+    "Bilim",
+    "Matematik",
+    "İşlem sıralama",
+    "Üslü ifadeler"
+   ],
+   "attributes": [
+    "expression_value"
+   ],
+   "price": null
+  },
+  {
+   "key": "math-pow-3",
+   "name": "Üslü ifadeler · 3 tabanlı",
+   "category": [
+    "Bilim",
+    "Matematik",
+    "İşlem sıralama",
+    "Üslü ifadeler"
+   ],
+   "attributes": [
+    "expression_value"
+   ],
+   "price": null
+  },
+  {
+   "key": "math-root-2",
+   "name": "Köklü ifadeler · 2 tabanlı",
+   "category": [
+    "Bilim",
+    "Matematik",
+    "İşlem sıralama",
+    "Köklü ifadeler"
+   ],
+   "attributes": [
+    "expression_value"
+   ],
+   "price": null
+  },
+  {
+   "key": "math-root-3",
+   "name": "Köklü ifadeler · 3 tabanlı",
+   "category": [
+    "Bilim",
+    "Matematik",
+    "İşlem sıralama",
+    "Köklü ifadeler"
+   ],
+   "attributes": [
+    "expression_value"
+   ],
+   "price": null
+  },
+  {
+   "key": "math-mixed-2",
+   "name": "Karışık işlemler · 2 tabanlı",
+   "category": [
+    "Bilim",
+    "Matematik",
+    "İşlem sıralama",
+    "Karışık işlemler"
+   ],
+   "attributes": [
+    "expression_value"
+   ],
+   "price": null
+  },
+  {
+   "key": "math-mixed-3",
+   "name": "Karışık işlemler · 3 tabanlı",
+   "category": [
+    "Bilim",
+    "Matematik",
+    "İşlem sıralama",
+    "Karışık işlemler"
+   ],
+   "attributes": [
+    "expression_value"
+   ],
+   "price": null
+  }
+ ],
+ "cards": [
+  {
+   "external_key": "math:4²",
+   "deck": "math-pow-2",
+   "title": "4²",
+   "subtitle": "",
+   "title_lang": "tr",
+   "popularity": 50,
+   "tags": [
+    "Taban: 2",
+    "İşlem: Üslü ifadeler"
+   ],
+   "expression_value": 16
+  },
+  {
+   "external_key": "math:2⁹ ÷ 2⁴",
+   "deck": "math-pow-2",
+   "title": "2⁹ ÷ 2⁴",
+   "subtitle": "",
+   "title_lang": "tr",
+   "popularity": 50,
+   "tags": [
+    "Taban: 2",
+    "İşlem: Üslü ifadeler"
+   ],
+   "expression_value": 32
+  },
+  {
+   "external_key": "math:(2²)² × 2⁴",
+   "deck": "math-pow-2",
+   "title": "(2²)² × 2⁴",
+   "subtitle": "",
+   "title_lang": "tr",
+   "popularity": 50,
+   "tags": [
+    "Taban: 2",
+    "İşlem: Üslü ifadeler"
+   ],
+   "expression_value": 256
+  },
+  {
+   "external_key": "math:(2³)³",
+   "deck": "math-pow-2",
+   "title": "(2³)³",
+   "subtitle": "",
+   "title_lang": "tr",
+   "popularity": 50,
+   "tags": [
+    "Taban: 2",
+    "İşlem: Üslü ifadeler"
+   ],
+   "expression_value": 512
+  },
+  {
+   "external_key": "math:2⁷ × 2⁴",
+   "deck": "math-pow-2",
+   "title": "2⁷ × 2⁴",
+   "subtitle": "",
+   "title_lang": "tr",
+   "popularity": 50,
+   "tags": [
+    "Taban: 2",
+    "İşlem: Üslü ifadeler"
+   ],
+   "expression_value": 2048
+  },
+  {
+   "external_key": "math:16³",
+   "deck": "math-pow-2",
+   "title": "16³",
+   "subtitle": "",
+   "title_lang": "tr",
+   "popularity": 50,
+   "tags": [
+    "Taban: 2",
+    "İşlem: Üslü ifadeler"
+   ],
+   "expression_value": 4096
+  },
+  {
+   "external_key": "math:2¹⁷ ÷ 2³",
+   "deck": "math-pow-2",
+   "title": "2¹⁷ ÷ 2³",
+   "subtitle": "",
+   "title_lang": "tr",
+   "popularity": 50,
+   "tags": [
+    "Taban: 2",
+    "İşlem: Üslü ifadeler"
+   ],
+   "expression_value": 16384
+  },
+  {
+   "external_key": "math:(2³)⁵",
+   "deck": "math-pow-2",
+   "title": "(2³)⁵",
+   "subtitle": "",
+   "title_lang": "tr",
+   "popularity": 50,
+   "tags": [
+    "Taban: 2",
+    "İşlem: Üslü ifadeler"
+   ],
+   "expression_value": 32768
+  },
+  {
+   "external_key": "math:(2²)⁴ × 2⁸",
+   "deck": "math-pow-2",
+   "title": "(2²)⁴ × 2⁸",
+   "subtitle": "",
+   "title_lang": "tr",
+   "popularity": 50,
+   "tags": [
+    "Taban: 2",
+    "İşlem: Üslü ifadeler"
+   ],
+   "expression_value": 65536
+  },
+  {
+   "external_key": "math:2¹⁰ × 2⁸",
+   "deck": "math-pow-2",
+   "title": "2¹⁰ × 2⁸",
+   "subtitle": "",
+   "title_lang": "tr",
+   "popularity": 50,
+   "tags": [
+    "Taban: 2",
+    "İşlem: Üslü ifadeler"
+   ],
+   "expression_value": 262144
+  },
+  {
+   "external_key": "math:2¹⁷ × 2²",
+   "deck": "math-pow-2",
+   "title": "2¹⁷ × 2²",
+   "subtitle": "",
+   "title_lang": "tr",
+   "popularity": 50,
+   "tags": [
+    "Taban: 2",
+    "İşlem: Üslü ifadeler"
+   ],
+   "expression_value": 524288
+  },
+  {
+   "external_key": "math:16⁵",
+   "deck": "math-pow-2",
+   "title": "16⁵",
+   "subtitle": "",
+   "title_lang": "tr",
+   "popularity": 50,
+   "tags": [
+    "Taban: 2",
+    "İşlem: Üslü ifadeler"
+   ],
+   "expression_value": 1048576
+  },
+  {
+   "external_key": "math:3⁷ ÷ 3⁵",
+   "deck": "math-pow-3",
+   "title": "3⁷ ÷ 3⁵",
+   "subtitle": "",
+   "title_lang": "tr",
+   "popularity": 50,
+   "tags": [
+    "Taban: 3",
+    "İşlem: Üslü ifadeler"
+   ],
+   "expression_value": 9
+  },
+  {
+   "external_key": "math:3⁸ ÷ 3⁵",
+   "deck": "math-pow-3",
+   "title": "3⁸ ÷ 3⁵",
+   "subtitle": "",
+   "title_lang": "tr",
+   "popularity": 50,
+   "tags": [
+    "Taban: 3",
+    "İşlem: Üslü ifadeler"
+   ],
+   "expression_value": 27
+  },
+  {
+   "external_key": "math:3² × 3²",
+   "deck": "math-pow-3",
+   "title": "3² × 3²",
+   "subtitle": "",
+   "title_lang": "tr",
+   "popularity": 50,
+   "tags": [
+    "Taban: 3",
+    "İşlem: Üslü ifadeler"
+   ],
+   "expression_value": 81
+  },
+  {
+   "external_key": "math:3³ × 3²",
+   "deck": "math-pow-3",
+   "title": "3³ × 3²",
+   "subtitle": "",
+   "title_lang": "tr",
+   "popularity": 50,
+   "tags": [
+    "Taban: 3",
+    "İşlem: Üslü ifadeler"
+   ],
+   "expression_value": 243
+  },
+  {
+   "external_key": "math:(3²)² × 3²",
+   "deck": "math-pow-3",
+   "title": "(3²)² × 3²",
+   "subtitle": "",
+   "title_lang": "tr",
+   "popularity": 50,
+   "tags": [
+    "Taban: 3",
+    "İşlem: Üslü ifadeler"
+   ],
+   "expression_value": 729
+  },
+  {
+   "external_key": "math:81²",
+   "deck": "math-pow-3",
+   "title": "81²",
+   "subtitle": "",
+   "title_lang": "tr",
+   "popularity": 50,
+   "tags": [
+    "Taban: 3",
+    "İşlem: Üslü ifadeler"
+   ],
+   "expression_value": 6561
+  },
+  {
+   "external_key": "math:(3³)³",
+   "deck": "math-pow-3",
+   "title": "(3³)³",
+   "subtitle": "",
+   "title_lang": "tr",
+   "popularity": 50,
+   "tags": [
+    "Taban: 3",
+    "İşlem: Üslü ifadeler"
+   ],
+   "expression_value": 19683
+  },
+  {
+   "external_key": "math:9⁵",
+   "deck": "math-pow-3",
+   "title": "9⁵",
+   "subtitle": "",
+   "title_lang": "tr",
+   "popularity": 50,
+   "tags": [
+    "Taban: 3",
+    "İşlem: Üslü ifadeler"
+   ],
+   "expression_value": 59049
+  },
+  {
+   "external_key": "math:(3²)³ × 3⁵",
+   "deck": "math-pow-3",
+   "title": "(3²)³ × 3⁵",
+   "subtitle": "",
+   "title_lang": "tr",
+   "popularity": 50,
+   "tags": [
+    "Taban: 3",
+    "İşlem: Üslü ifadeler"
+   ],
+   "expression_value": 177147
+  },
+  {
+   "external_key": "math:(3²)⁶",
+   "deck": "math-pow-3",
+   "title": "(3²)⁶",
+   "subtitle": "",
+   "title_lang": "tr",
+   "popularity": 50,
+   "tags": [
+    "Taban: 3",
+    "İşlem: Üslü ifadeler"
+   ],
+   "expression_value": 531441
+  },
+  {
+   "external_key": "math:3⁴ × 3⁹",
+   "deck": "math-pow-3",
+   "title": "3⁴ × 3⁹",
+   "subtitle": "",
+   "title_lang": "tr",
+   "popularity": 50,
+   "tags": [
+    "Taban: 3",
+    "İşlem: Üslü ifadeler"
+   ],
+   "expression_value": 1594323
+  },
+  {
+   "external_key": "math:3¹⁷ ÷ 3³",
+   "deck": "math-pow-3",
+   "title": "3¹⁷ ÷ 3³",
+   "subtitle": "",
+   "title_lang": "tr",
+   "popularity": 50,
+   "tags": [
+    "Taban: 3",
+    "İşlem: Üslü ifadeler"
+   ],
+   "expression_value": 4782969
+  },
+  {
+   "external_key": "math:⁴√(2¹⁶)",
+   "deck": "math-root-2",
+   "title": "⁴√(2¹⁶)",
+   "subtitle": "",
+   "title_lang": "tr",
+   "popularity": 50,
+   "tags": [
+    "Taban: 2",
+    "İşlem: Köklü ifadeler"
+   ],
+   "expression_value": 16
+  },
+  {
+   "external_key": "math:∛(2¹⁵)",
+   "deck": "math-root-2",
+   "title": "∛(2¹⁵)",
+   "subtitle": "",
+   "title_lang": "tr",
+   "popularity": 50,
+   "tags": [
+    "Taban: 2",
+    "İşlem: Köklü ifadeler"
+   ],
+   "expression_value": 32
+  },
+  {
+   "external_key": "math:√(2⁸) × 2³",
+   "deck": "math-root-2",
+   "title": "√(2⁸) × 2³",
+   "subtitle": "",
+   "title_lang": "tr",
+   "popularity": 50,
+   "tags": [
+    "Taban: 2",
+    "İşlem: Köklü ifadeler"
+   ],
+   "expression_value": 128
+  },
+  {
+   "external_key": "math:2¹³ ÷ √(2¹⁰)",
+   "deck": "math-root-2",
+   "title": "2¹³ ÷ √(2¹⁰)",
+   "subtitle": "",
+   "title_lang": "tr",
+   "popularity": 50,
+   "tags": [
+    "Taban: 2",
+    "İşlem: Köklü ifadeler"
+   ],
+   "expression_value": 256
+  },
+  {
+   "external_key": "math:√(2¹⁸)",
+   "deck": "math-root-2",
+   "title": "√(2¹⁸)",
+   "subtitle": "",
+   "title_lang": "tr",
+   "popularity": 50,
+   "tags": [
+    "Taban: 2",
+    "İşlem: Köklü ifadeler"
+   ],
+   "expression_value": 512
+  },
+  {
+   "external_key": "math:√(4¹⁰)",
+   "deck": "math-root-2",
+   "title": "√(4¹⁰)",
+   "subtitle": "",
+   "title_lang": "tr",
+   "popularity": 50,
+   "tags": [
+    "Taban: 2",
+    "İşlem: Köklü ifadeler"
+   ],
+   "expression_value": 1024
+  },
+  {
+   "external_key": "math:2¹⁹ ÷ √(2¹⁴)",
+   "deck": "math-root-2",
+   "title": "2¹⁹ ÷ √(2¹⁴)",
+   "subtitle": "",
+   "title_lang": "tr",
+   "popularity": 50,
+   "tags": [
+    "Taban: 2",
+    "İşlem: Köklü ifadeler"
+   ],
+   "expression_value": 4096
+  },
+  {
+   "external_key": "math:√(2¹²) × 2⁷",
+   "deck": "math-root-2",
+   "title": "√(2¹²) × 2⁷",
+   "subtitle": "",
+   "title_lang": "tr",
+   "popularity": 50,
+   "tags": [
+    "Taban: 2",
+    "İşlem: Köklü ifadeler"
+   ],
+   "expression_value": 8192
+  },
+  {
+   "external_key": "math:√(2³⁴)",
+   "deck": "math-root-2",
+   "title": "√(2³⁴)",
+   "subtitle": "",
+   "title_lang": "tr",
+   "popularity": 50,
+   "tags": [
+    "Taban: 2",
+    "İşlem: Köklü ifadeler"
+   ],
+   "expression_value": 131072
+  },
+  {
+   "external_key": "math:√(4¹⁸)",
+   "deck": "math-root-2",
+   "title": "√(4¹⁸)",
+   "subtitle": "",
+   "title_lang": "tr",
+   "popularity": 50,
+   "tags": [
+    "Taban: 2",
+    "İşlem: Köklü ifadeler"
+   ],
+   "expression_value": 262144
+  },
+  {
+   "external_key": "math:2³⁶ ÷ √(2³⁴)",
+   "deck": "math-root-2",
+   "title": "2³⁶ ÷ √(2³⁴)",
+   "subtitle": "",
+   "title_lang": "tr",
+   "popularity": 50,
+   "tags": [
+    "Taban: 2",
+    "İşlem: Köklü ifadeler"
+   ],
+   "expression_value": 524288
+  },
+  {
+   "external_key": "math:√(2⁴⁰)",
+   "deck": "math-root-2",
+   "title": "√(2⁴⁰)",
+   "subtitle": "",
+   "title_lang": "tr",
+   "popularity": 50,
+   "tags": [
+    "Taban: 2",
+    "İşlem: Köklü ifadeler"
+   ],
+   "expression_value": 1048576
+  },
+  {
+   "external_key": "math:⁴√(3⁸)",
+   "deck": "math-root-3",
+   "title": "⁴√(3⁸)",
+   "subtitle": "",
+   "title_lang": "tr",
+   "popularity": 50,
+   "tags": [
+    "Taban: 3",
+    "İşlem: Köklü ifadeler"
+   ],
+   "expression_value": 9
+  },
+  {
+   "external_key": "math:∛(3⁹)",
+   "deck": "math-root-3",
+   "title": "∛(3⁹)",
+   "subtitle": "",
+   "title_lang": "tr",
+   "popularity": 50,
+   "tags": [
+    "Taban: 3",
+    "İşlem: Köklü ifadeler"
+   ],
+   "expression_value": 27
+  },
+  {
+   "external_key": "math:√(9⁴)",
+   "deck": "math-root-3",
+   "title": "√(9⁴)",
+   "subtitle": "",
+   "title_lang": "tr",
+   "popularity": 50,
+   "tags": [
+    "Taban: 3",
+    "İşlem: Köklü ifadeler"
+   ],
+   "expression_value": 81
+  },
+  {
+   "external_key": "math:3⁸ ÷ √(3⁶)",
+   "deck": "math-root-3",
+   "title": "3⁸ ÷ √(3⁶)",
+   "subtitle": "",
+   "title_lang": "tr",
+   "popularity": 50,
+   "tags": [
+    "Taban: 3",
+    "İşlem: Köklü ifadeler"
+   ],
+   "expression_value": 243
+  },
+  {
+   "external_key": "math:√(3⁶) × 3³",
+   "deck": "math-root-3",
+   "title": "√(3⁶) × 3³",
+   "subtitle": "",
+   "title_lang": "tr",
+   "popularity": 50,
+   "tags": [
+    "Taban: 3",
+    "İşlem: Köklü ifadeler"
+   ],
+   "expression_value": 729
+  },
+  {
+   "external_key": "math:√(3¹⁴)",
+   "deck": "math-root-3",
+   "title": "√(3¹⁴)",
+   "subtitle": "",
+   "title_lang": "tr",
+   "popularity": 50,
+   "tags": [
+    "Taban: 3",
+    "İşlem: Köklü ifadeler"
+   ],
+   "expression_value": 2187
+  },
+  {
+   "external_key": "math:∛(3²⁴)",
+   "deck": "math-root-3",
+   "title": "∛(3²⁴)",
+   "subtitle": "",
+   "title_lang": "tr",
+   "popularity": 50,
+   "tags": [
+    "Taban: 3",
+    "İşlem: Köklü ifadeler"
+   ],
+   "expression_value": 6561
+  },
+  {
+   "external_key": "math:⁴√(3³⁶)",
+   "deck": "math-root-3",
+   "title": "⁴√(3³⁶)",
+   "subtitle": "",
+   "title_lang": "tr",
+   "popularity": 50,
+   "tags": [
+    "Taban: 3",
+    "İşlem: Köklü ifadeler"
+   ],
+   "expression_value": 19683
+  },
+  {
+   "external_key": "math:√(3¹⁶) × 3³",
+   "deck": "math-root-3",
+   "title": "√(3¹⁶) × 3³",
+   "subtitle": "",
+   "title_lang": "tr",
+   "popularity": 50,
+   "tags": [
+    "Taban: 3",
+    "İşlem: Köklü ifadeler"
+   ],
+   "expression_value": 177147
+  },
+  {
+   "external_key": "math:√(3²⁴)",
+   "deck": "math-root-3",
+   "title": "√(3²⁴)",
+   "subtitle": "",
+   "title_lang": "tr",
+   "popularity": 50,
+   "tags": [
+    "Taban: 3",
+    "İşlem: Köklü ifadeler"
+   ],
+   "expression_value": 531441
+  },
+  {
+   "external_key": "math:√(9¹³)",
+   "deck": "math-root-3",
+   "title": "√(9¹³)",
+   "subtitle": "",
+   "title_lang": "tr",
+   "popularity": 50,
+   "tags": [
+    "Taban: 3",
+    "İşlem: Köklü ifadeler"
+   ],
+   "expression_value": 1594323
+  },
+  {
+   "external_key": "math:3²⁴ ÷ √(3²⁰)",
+   "deck": "math-root-3",
+   "title": "3²⁴ ÷ √(3²⁰)",
+   "subtitle": "",
+   "title_lang": "tr",
+   "popularity": 50,
+   "tags": [
+    "Taban: 3",
+    "İşlem: Köklü ifadeler"
+   ],
+   "expression_value": 4782969
+  },
+  {
+   "external_key": "math:2.048 ÷ 128",
+   "deck": "math-mixed-2",
+   "title": "2.048 ÷ 128",
+   "subtitle": "",
+   "title_lang": "tr",
+   "popularity": 50,
+   "tags": [
+    "Taban: 2",
+    "İşlem: Karışık işlemler"
+   ],
+   "expression_value": 16
+  },
+  {
+   "external_key": "math:√16 × 2³",
+   "deck": "math-mixed-2",
+   "title": "√16 × 2³",
+   "subtitle": "",
+   "title_lang": "tr",
+   "popularity": 50,
+   "tags": [
+    "Taban: 2",
+    "İşlem: Karışık işlemler"
+   ],
+   "expression_value": 32
+  },
+  {
+   "external_key": "math:16 × 2²",
+   "deck": "math-mixed-2",
+   "title": "16 × 2²",
+   "subtitle": "",
+   "title_lang": "tr",
+   "popularity": 50,
+   "tags": [
+    "Taban: 2",
+    "İşlem: Karışık işlemler"
+   ],
+   "expression_value": 64
+  },
+  {
+   "external_key": "math:32 × 8",
+   "deck": "math-mixed-2",
+   "title": "32 × 8",
+   "subtitle": "",
+   "title_lang": "tr",
+   "popularity": 50,
+   "tags": [
+    "Taban: 2",
+    "İşlem: Karışık işlemler"
+   ],
+   "expression_value": 256
+  },
+  {
+   "external_key": "math:32 × 2⁴",
+   "deck": "math-mixed-2",
+   "title": "32 × 2⁴",
+   "subtitle": "",
+   "title_lang": "tr",
+   "popularity": 50,
+   "tags": [
+    "Taban: 2",
+    "İşlem: Karışık işlemler"
+   ],
+   "expression_value": 512
+  },
+  {
+   "external_key": "math:4.096 ÷ 4",
+   "deck": "math-mixed-2",
+   "title": "4.096 ÷ 4",
+   "subtitle": "",
+   "title_lang": "tr",
+   "popularity": 50,
+   "tags": [
+    "Taban: 2",
+    "İşlem: Karışık işlemler"
+   ],
+   "expression_value": 1024
+  },
+  {
+   "external_key": "math:64 × 32",
+   "deck": "math-mixed-2",
+   "title": "64 × 32",
+   "subtitle": "",
+   "title_lang": "tr",
+   "popularity": 50,
+   "tags": [
+    "Taban: 2",
+    "İşlem: Karışık işlemler"
+   ],
+   "expression_value": 2048
+  },
+  {
+   "external_key": "math:√256 × 2⁹",
+   "deck": "math-mixed-2",
+   "title": "√256 × 2⁹",
+   "subtitle": "",
+   "title_lang": "tr",
+   "popularity": 50,
+   "tags": [
+    "Taban: 2",
+    "İşlem: Karışık işlemler"
+   ],
+   "expression_value": 8192
+  },
+  {
+   "external_key": "math:√16 × 2¹³",
+   "deck": "math-mixed-2",
+   "title": "√16 × 2¹³",
+   "subtitle": "",
+   "title_lang": "tr",
+   "popularity": 50,
+   "tags": [
+    "Taban: 2",
+    "İşlem: Karışık işlemler"
+   ],
+   "expression_value": 32768
+  },
+  {
+   "external_key": "math:32 × 2¹²",
+   "deck": "math-mixed-2",
+   "title": "32 × 2¹²",
+   "subtitle": "",
+   "title_lang": "tr",
+   "popularity": 50,
+   "tags": [
+    "Taban: 2",
+    "İşlem: Karışık işlemler"
+   ],
+   "expression_value": 131072
+  },
+  {
+   "external_key": "math:32.768 × 8",
+   "deck": "math-mixed-2",
+   "title": "32.768 × 8",
+   "subtitle": "",
+   "title_lang": "tr",
+   "popularity": 50,
+   "tags": [
+    "Taban: 2",
+    "İşlem: Karışık işlemler"
+   ],
+   "expression_value": 262144
+  },
+  {
+   "external_key": "math:√1.024 × 2¹⁵",
+   "deck": "math-mixed-2",
+   "title": "√1.024 × 2¹⁵",
+   "subtitle": "",
+   "title_lang": "tr",
+   "popularity": 50,
+   "tags": [
+    "Taban: 2",
+    "İşlem: Karışık işlemler"
+   ],
+   "expression_value": 1048576
+  },
+  {
+   "external_key": "math:243 ÷ 27",
+   "deck": "math-mixed-3",
+   "title": "243 ÷ 27",
+   "subtitle": "",
+   "title_lang": "tr",
+   "popularity": 50,
+   "tags": [
+    "Taban: 3",
+    "İşlem: Karışık işlemler"
+   ],
+   "expression_value": 9
+  },
+  {
+   "external_key": "math:2.187 ÷ 81",
+   "deck": "math-mixed-3",
+   "title": "2.187 ÷ 81",
+   "subtitle": "",
+   "title_lang": "tr",
+   "popularity": 50,
+   "tags": [
+    "Taban: 3",
+    "İşlem: Karışık işlemler"
+   ],
+   "expression_value": 27
+  },
+  {
+   "external_key": "math:9 × 3²",
+   "deck": "math-mixed-3",
+   "title": "9 × 3²",
+   "subtitle": "",
+   "title_lang": "tr",
+   "popularity": 50,
+   "tags": [
+    "Taban: 3",
+    "İşlem: Karışık işlemler"
+   ],
+   "expression_value": 81
+  },
+  {
+   "external_key": "math:√81 × 3³",
+   "deck": "math-mixed-3",
+   "title": "√81 × 3³",
+   "subtitle": "",
+   "title_lang": "tr",
+   "popularity": 50,
+   "tags": [
+    "Taban: 3",
+    "İşlem: Karışık işlemler"
+   ],
+   "expression_value": 243
+  },
+  {
+   "external_key": "math:81 × 9",
+   "deck": "math-mixed-3",
+   "title": "81 × 9",
+   "subtitle": "",
+   "title_lang": "tr",
+   "popularity": 50,
+   "tags": [
+    "Taban: 3",
+    "İşlem: Karışık işlemler"
+   ],
+   "expression_value": 729
+  },
+  {
+   "external_key": "math:27 × 3⁴",
+   "deck": "math-mixed-3",
+   "title": "27 × 3⁴",
+   "subtitle": "",
+   "title_lang": "tr",
+   "popularity": 50,
+   "tags": [
+    "Taban: 3",
+    "İşlem: Karışık işlemler"
+   ],
+   "expression_value": 2187
+  },
+  {
+   "external_key": "math:√729 × 3⁵",
+   "deck": "math-mixed-3",
+   "title": "√729 × 3⁵",
+   "subtitle": "",
+   "title_lang": "tr",
+   "popularity": 50,
+   "tags": [
+    "Taban: 3",
+    "İşlem: Karışık işlemler"
+   ],
+   "expression_value": 6561
+  },
+  {
+   "external_key": "math:729 × 27",
+   "deck": "math-mixed-3",
+   "title": "729 × 27",
+   "subtitle": "",
+   "title_lang": "tr",
+   "popularity": 50,
+   "tags": [
+    "Taban: 3",
+    "İşlem: Karışık işlemler"
+   ],
+   "expression_value": 19683
+  },
+  {
+   "external_key": "math:√81 × 3⁸",
+   "deck": "math-mixed-3",
+   "title": "√81 × 3⁸",
+   "subtitle": "",
+   "title_lang": "tr",
+   "popularity": 50,
+   "tags": [
+    "Taban: 3",
+    "İşlem: Karışık işlemler"
+   ],
+   "expression_value": 59049
+  },
+  {
+   "external_key": "math:81 × 3⁷",
+   "deck": "math-mixed-3",
+   "title": "81 × 3⁷",
+   "subtitle": "",
+   "title_lang": "tr",
+   "popularity": 50,
+   "tags": [
+    "Taban: 3",
+    "İşlem: Karışık işlemler"
+   ],
+   "expression_value": 177147
+  },
+  {
+   "external_key": "math:19.683 × 27",
+   "deck": "math-mixed-3",
+   "title": "19.683 × 27",
+   "subtitle": "",
+   "title_lang": "tr",
+   "popularity": 50,
+   "tags": [
+    "Taban: 3",
+    "İşlem: Karışık işlemler"
+   ],
+   "expression_value": 531441
+  },
+  {
+   "external_key": "math:6.561 × 243",
+   "deck": "math-mixed-3",
+   "title": "6.561 × 243",
+   "subtitle": "",
+   "title_lang": "tr",
+   "popularity": 50,
+   "tags": [
+    "Taban: 3",
+    "İşlem: Karışık işlemler"
+   ],
+   "expression_value": 1594323
+  }
+ ]
+}

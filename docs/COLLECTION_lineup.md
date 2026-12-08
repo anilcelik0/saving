@@ -114,11 +114,11 @@ Durum: bekliyor · toplanıyor · yüklendi (deste / kart). Sıra = HIERARCHY s�
 
 | # | Set | Oynanış kategorisi | Durum |
 |---|---|---|---|
-| 1.1 | tr_early | İlk Türk devletleri ve Selçuklular | bekliyor |
-| 1.2 | ottoman | Osmanlı | bekliyor |
-| 1.3 | tr_republic | Kurtuluş Savaşı ve Cumhuriyet | bekliyor |
-| 1.4 | ancient | İlk Çağ | bekliyor |
-| 1.5 | medieval | Orta Çağ | bekliyor |
+| 1.1 | tr_early | İlk Türk devletleri ve Selçuklular | toplanıyor |
+| 1.2 | ottoman | Osmanlı | toplanıyor |
+| 1.3 | tr_republic | Kurtuluş Savaşı ve Cumhuriyet | toplanıyor |
+| 1.4 | ancient | İlk Çağ | toplanıyor |
+| 1.5 | medieval | Orta Çağ | toplanıyor |
 | 1.6 | early_modern | Yeni Çağ | bekliyor |
 | 1.7 | late_modern | Yakın Çağ | bekliyor |
 | 1.8 | world_wars | Dünya savaşları | bekliyor |
@@ -145,7 +145,7 @@ Durum: bekliyor · toplanıyor · yüklendi (deste / kart). Sıra = HIERARCHY s�
 | 6.1 | brands | Markalar | bekliyor |
 | 6.2 | viral_videos | Viral videolar | bekliyor |
 | 6.3 | living | Ülkelerde yaşam | bekliyor |
-| 7.1 | math_expr | İşlem sıralama (betikle üretilir) | bekliyor |
+| 7.1 | math_expr | İşlem sıralama (betikle üretilir, `build_math.py`) | yüklendi (6 / 72) |
 | 7.2 | mathematicians | Matematikçiler | bekliyor |
 | 7.3 | celestial | Gök cisimleri | bekliyor |
 | 7.4 | space_missions | Uzay görevleri | bekliyor |
