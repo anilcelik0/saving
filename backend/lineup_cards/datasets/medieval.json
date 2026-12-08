@@ -1,0 +1,898 @@
+{
+  "card_type": "medieval",
+  "definition": {
+    "key": "medieval",
+    "name": "Orta Çağ olayı",
+    "emoji": "🏰",
+    "description": "Orta Çağ (476–1453) savaşları, antlaşmaları ve önemli olayları; tarihler İngilizce Vikipedi makalelerinden (bilgi kutusu / giriş).",
+    "attributes": [
+      {
+        "key": "event_date",
+        "name": "Tarih",
+        "value_type": "date",
+        "unit": "",
+        "decimal_places": 0,
+        "lower_label": "daha eski",
+        "higher_label": "daha yeni",
+        "required": true
+      }
+    ],
+    "fields": []
+  },
+  "meta": {
+    "built_at": "2026-12-08",
+    "sources": {
+      "event_date": "English Wikipedia, each card's article (infobox / lead), read 2026-12-08"
+    }
+  },
+  "decks": [
+    {
+      "key": "medieval-wars-1",
+      "name": "Savaşlar",
+      "category": [
+        "Tarih",
+        "Dünya tarihi",
+        "Orta Çağ",
+        "Savaşlar"
+      ],
+      "attributes": [
+        "event_date"
+      ],
+      "price": null
+    },
+    {
+      "key": "medieval-wars-2",
+      "name": "Savaşlar 2",
+      "category": [
+        "Tarih",
+        "Dünya tarihi",
+        "Orta Çağ",
+        "Savaşlar"
+      ],
+      "attributes": [
+        "event_date"
+      ],
+      "price": null
+    },
+    {
+      "key": "medieval-treaties-1",
+      "name": "Antlaşmalar",
+      "category": [
+        "Tarih",
+        "Dünya tarihi",
+        "Orta Çağ",
+        "Antlaşmalar"
+      ],
+      "attributes": [
+        "event_date"
+      ],
+      "price": null
+    },
+    {
+      "key": "medieval-events-1",
+      "name": "Önemli olaylar",
+      "category": [
+        "Tarih",
+        "Dünya tarihi",
+        "Orta Çağ",
+        "Önemli olaylar"
+      ],
+      "attributes": [
+        "event_date"
+      ],
+      "price": null
+    },
+    {
+      "key": "medieval-events-2",
+      "name": "Önemli olaylar 2",
+      "category": [
+        "Tarih",
+        "Dünya tarihi",
+        "Orta Çağ",
+        "Önemli olaylar"
+      ],
+      "attributes": [
+        "event_date"
+      ],
+      "price": null
+    }
+  ],
+  "cards": [
+    {
+      "external_key": "enwiki:Battle of Badr",
+      "deck": "medieval-wars-1",
+      "title": "Bedir Savaşı",
+      "subtitle": "Müslümanlar – Mekkeli müşrikler",
+      "title_lang": "tr",
+      "popularity": 85,
+      "tags": [
+        "Bölge: Orta Doğu"
+      ],
+      "source_url": "https://en.wikipedia.org/wiki/Battle_of_Badr",
+      "event_date": "624-03-13",
+      "subject_key": "bedir-savasi"
+    },
+    {
+      "external_key": "enwiki:Battle of the Yarmuk",
+      "deck": "medieval-wars-1",
+      "title": "Yermük Savaşı",
+      "subtitle": "Raşidun Halifeliği – Bizans",
+      "title_lang": "tr",
+      "popularity": 50,
+      "tags": [
+        "Bölge: Orta Doğu"
+      ],
+      "source_url": "https://en.wikipedia.org/wiki/Battle_of_the_Yarmuk",
+      "event_date": "636-08"
+    },
+    {
+      "external_key": "enwiki:Battle of Tours",
+      "deck": "medieval-wars-1",
+      "title": "Puvatya (Tours) Savaşı",
+      "subtitle": "Franklar – Emeviler",
+      "title_lang": "tr",
+      "popularity": 60,
+      "tags": [
+        "Bölge: Avrupa"
+      ],
+      "source_url": "https://en.wikipedia.org/wiki/Battle_of_Tours",
+      "event_date": "732-10-10"
+    },
+    {
+      "external_key": "enwiki:Battle of Hastings",
+      "deck": "medieval-wars-1",
+      "title": "Hastings Savaşı",
+      "subtitle": "Normanlar – Anglosaksonlar",
+      "title_lang": "tr",
+      "popularity": 60,
+      "tags": [
+        "Bölge: Avrupa"
+      ],
+      "source_url": "https://en.wikipedia.org/wiki/Battle_of_Hastings",
+      "event_date": "1066-10-14"
+    },
+    {
+      "external_key": "enwiki:Siege of Jerusalem (1099)",
+      "deck": "medieval-wars-1",
+      "title": "Kudüs'ün Haçlılarca alınması",
+      "subtitle": "I. Haçlı Seferi",
+      "title_lang": "tr",
+      "popularity": 65,
+      "tags": [
+        "Bölge: Orta Doğu",
+        "Taraf: Haçlılar"
+      ],
+      "source_url": "https://en.wikipedia.org/wiki/Siege_of_Jerusalem_(1099)",
+      "event_date": "1099-07-15"
+    },
+    {
+      "external_key": "enwiki:Battle of Hattin",
+      "deck": "medieval-wars-1",
+      "title": "Hıttin Savaşı",
+      "subtitle": "Selahaddin Eyyubi – Kudüs Krallığı",
+      "title_lang": "tr",
+      "popularity": 65,
+      "tags": [
+        "Bölge: Orta Doğu",
+        "Taraf: Haçlılar"
+      ],
+      "source_url": "https://en.wikipedia.org/wiki/Battle_of_Hattin",
+      "event_date": "1187-07-04"
+    },
+    {
+      "external_key": "enwiki:Battle of Bouvines",
+      "deck": "medieval-wars-1",
+      "title": "Bouvines Savaşı",
+      "subtitle": "Fransa – İngiltere ve Kutsal Roma",
+      "title_lang": "tr",
+      "popularity": 30,
+      "tags": [
+        "Bölge: Avrupa"
+      ],
+      "source_url": "https://en.wikipedia.org/wiki/Battle_of_Bouvines",
+      "event_date": "1214-07-27"
+    },
+    {
+      "external_key": "enwiki:Battle of Legnica",
+      "deck": "medieval-wars-1",
+      "title": "Legnica Savaşı",
+      "subtitle": "Moğollar – Polonya şövalyeleri",
+      "title_lang": "tr",
+      "popularity": 30,
+      "tags": [
+        "Bölge: Avrupa"
+      ],
+      "source_url": "https://en.wikipedia.org/wiki/Battle_of_Legnica",
+      "event_date": "1241-04-09"
+    },
+    {
+      "external_key": "enwiki:Battle of Ain Jalut",
+      "deck": "medieval-wars-1",
+      "title": "Ayn Calut Savaşı",
+      "subtitle": "Memlükler – Moğollar",
+      "title_lang": "tr",
+      "popularity": 55,
+      "tags": [
+        "Bölge: Orta Doğu"
+      ],
+      "source_url": "https://en.wikipedia.org/wiki/Battle_of_Ain_Jalut",
+      "event_date": "1260-09-03"
+    },
+    {
+      "external_key": "enwiki:Battle of Crécy",
+      "deck": "medieval-wars-1",
+      "title": "Crécy Savaşı",
+      "subtitle": "Yüz Yıl Savaşları",
+      "title_lang": "tr",
+      "popularity": 40,
+      "tags": [
+        "Bölge: Avrupa"
+      ],
+      "source_url": "https://en.wikipedia.org/wiki/Battle_of_Crécy",
+      "event_date": "1346-08-26"
+    },
+    {
+      "external_key": "enwiki:Battle of Agincourt",
+      "deck": "medieval-wars-1",
+      "title": "Azincourt Savaşı",
+      "subtitle": "Yüz Yıl Savaşları",
+      "title_lang": "tr",
+      "popularity": 40,
+      "tags": [
+        "Bölge: Avrupa"
+      ],
+      "source_url": "https://en.wikipedia.org/wiki/Battle_of_Agincourt",
+      "event_date": "1415-10-25"
+    },
+    {
+      "external_key": "enwiki:Siege of Orléans (1428–1429)",
+      "deck": "medieval-wars-1",
+      "title": "Orléans kuşatmasının kalkması",
+      "subtitle": "Jeanne d'Arc'ın zaferi",
+      "title_lang": "tr",
+      "popularity": 50,
+      "tags": [
+        "Bölge: Avrupa"
+      ],
+      "source_url": "https://en.wikipedia.org/wiki/Siege_of_Orléans_(1428–1429)",
+      "event_date": "1429-05-08"
+    },
+    {
+      "external_key": "enwiki:Battle of al-Qadisiyyah",
+      "deck": "medieval-wars-2",
+      "title": "Kadisiye Savaşı",
+      "subtitle": "Raşidun Halifeliği – Sasaniler",
+      "title_lang": "tr",
+      "popularity": 50,
+      "tags": [
+        "Bölge: Orta Doğu"
+      ],
+      "source_url": "https://en.wikipedia.org/wiki/Battle_of_al-Qadisiyyah",
+      "event_date": "636-11"
+    },
+    {
+      "external_key": "enwiki:Battle of Karbala",
+      "deck": "medieval-wars-2",
+      "title": "Kerbela Olayı",
+      "subtitle": "Hz. Hüseyin – Emevi ordusu",
+      "title_lang": "tr",
+      "popularity": 80,
+      "tags": [
+        "Bölge: Orta Doğu"
+      ],
+      "source_url": "https://en.wikipedia.org/wiki/Battle_of_Karbala",
+      "event_date": "680-10-10"
+    },
+    {
+      "external_key": "enwiki:Battle of Roncevaux Pass",
+      "deck": "medieval-wars-2",
+      "title": "Roncesvalles Savaşı",
+      "subtitle": "Şarlman'ın artçıları – Basklar",
+      "title_lang": "tr",
+      "popularity": 25,
+      "tags": [
+        "Bölge: Avrupa"
+      ],
+      "source_url": "https://en.wikipedia.org/wiki/Battle_of_Roncevaux_Pass",
+      "event_date": "778-08-15"
+    },
+    {
+      "external_key": "enwiki:Battle of Lechfeld",
+      "deck": "medieval-wars-2",
+      "title": "Lechfeld Savaşı",
+      "subtitle": "I. Otto – Macarlar",
+      "title_lang": "tr",
+      "popularity": 25,
+      "tags": [
+        "Bölge: Avrupa"
+      ],
+      "source_url": "https://en.wikipedia.org/wiki/Battle_of_Lechfeld",
+      "event_date": "955-08"
+    },
+    {
+      "external_key": "enwiki:Battle of Stamford Bridge",
+      "deck": "medieval-wars-2",
+      "title": "Stamford Köprüsü Savaşı",
+      "subtitle": "Anglosaksonlar – Norveçliler",
+      "title_lang": "tr",
+      "popularity": 25,
+      "tags": [
+        "Bölge: Avrupa"
+      ],
+      "source_url": "https://en.wikipedia.org/wiki/Battle_of_Stamford_Bridge",
+      "event_date": "1066-09-25"
+    },
+    {
+      "external_key": "enwiki:Battle of Arsuf",
+      "deck": "medieval-wars-2",
+      "title": "Arsuf Savaşı",
+      "subtitle": "Aslan Yürekli Richard – Selahaddin",
+      "title_lang": "tr",
+      "popularity": 35,
+      "tags": [
+        "Bölge: Orta Doğu",
+        "Taraf: Haçlılar"
+      ],
+      "source_url": "https://en.wikipedia.org/wiki/Battle_of_Arsuf",
+      "event_date": "1191-09-07"
+    },
+    {
+      "external_key": "enwiki:Battle of the Kalka River",
+      "deck": "medieval-wars-2",
+      "title": "Kalka Savaşı",
+      "subtitle": "Moğollar – Rus knezlikleri ve Kumanlar",
+      "title_lang": "tr",
+      "popularity": 35,
+      "tags": [
+        "Bölge: Avrupa"
+      ],
+      "source_url": "https://en.wikipedia.org/wiki/Battle_of_the_Kalka_River",
+      "event_date": "1223-05-31"
+    },
+    {
+      "external_key": "enwiki:Battle on the Ice",
+      "deck": "medieval-wars-2",
+      "title": "Buz Savaşı",
+      "subtitle": "Aleksandr Nevski – Töton Şövalyeleri",
+      "title_lang": "tr",
+      "popularity": 30,
+      "tags": [
+        "Bölge: Avrupa"
+      ],
+      "source_url": "https://en.wikipedia.org/wiki/Battle_on_the_Ice",
+      "event_date": "1242-04-05"
+    },
+    {
+      "external_key": "enwiki:Battle of Bannockburn",
+      "deck": "medieval-wars-2",
+      "title": "Bannockburn Savaşı",
+      "subtitle": "İskoçya – İngiltere",
+      "title_lang": "tr",
+      "popularity": 25,
+      "tags": [
+        "Bölge: Avrupa"
+      ],
+      "source_url": "https://en.wikipedia.org/wiki/Battle_of_Bannockburn",
+      "event_date": "1314-06"
+    },
+    {
+      "external_key": "enwiki:Battle of Poitiers",
+      "deck": "medieval-wars-2",
+      "title": "Poitiers Savaşı",
+      "subtitle": "Kara Prens – II. Jean",
+      "title_lang": "tr",
+      "popularity": 30,
+      "tags": [
+        "Bölge: Avrupa"
+      ],
+      "source_url": "https://en.wikipedia.org/wiki/Battle_of_Poitiers",
+      "event_date": "1356-09-19"
+    },
+    {
+      "external_key": "enwiki:Battle of Grunwald",
+      "deck": "medieval-wars-2",
+      "title": "Grunwald Savaşı",
+      "subtitle": "Polonya-Litvanya – Töton Şövalyeleri",
+      "title_lang": "tr",
+      "popularity": 30,
+      "tags": [
+        "Bölge: Avrupa"
+      ],
+      "source_url": "https://en.wikipedia.org/wiki/Battle_of_Grunwald",
+      "event_date": "1410-07-15"
+    },
+    {
+      "external_key": "enwiki:Battle of Castillon",
+      "deck": "medieval-wars-2",
+      "title": "Castillon Savaşı",
+      "subtitle": "Yüz Yıl Savaşları'nın son meydan savaşı",
+      "title_lang": "tr",
+      "popularity": 25,
+      "tags": [
+        "Bölge: Avrupa"
+      ],
+      "source_url": "https://en.wikipedia.org/wiki/Battle_of_Castillon",
+      "event_date": "1453-07-17"
+    },
+    {
+      "external_key": "enwiki:Treaty of Hudaybiyyah",
+      "deck": "medieval-treaties-1",
+      "title": "Hudeybiye Antlaşması",
+      "subtitle": "Hz. Muhammed – Mekkeliler",
+      "title_lang": "tr",
+      "popularity": 75,
+      "tags": [
+        "Bölge: Orta Doğu"
+      ],
+      "source_url": "https://en.wikipedia.org/wiki/Treaty_of_Hudaybiyyah",
+      "event_date": "628-03"
+    },
+    {
+      "external_key": "enwiki:Treaty of Verdun",
+      "deck": "medieval-treaties-1",
+      "title": "Verdun Antlaşması",
+      "subtitle": "Frank İmparatorluğu üçe bölünür",
+      "title_lang": "tr",
+      "popularity": 45,
+      "tags": [
+        "Bölge: Avrupa"
+      ],
+      "source_url": "https://en.wikipedia.org/wiki/Treaty_of_Verdun",
+      "event_date": "843-08-10"
+    },
+    {
+      "external_key": "enwiki:Treaty of Meerssen",
+      "deck": "medieval-treaties-1",
+      "title": "Mersen Antlaşması",
+      "subtitle": "Lotharingia paylaşılır",
+      "title_lang": "tr",
+      "popularity": 25,
+      "tags": [
+        "Bölge: Avrupa"
+      ],
+      "source_url": "https://en.wikipedia.org/wiki/Treaty_of_Meerssen",
+      "event_date": "870-08-08"
+    },
+    {
+      "external_key": "enwiki:Treaty of Saint-Clair-sur-Epte",
+      "deck": "medieval-treaties-1",
+      "title": "Saint-Clair-sur-Epte Antlaşması",
+      "subtitle": "Normandiya Vikinglere verilir",
+      "title_lang": "tr",
+      "popularity": 20,
+      "tags": [
+        "Bölge: Avrupa"
+      ],
+      "source_url": "https://en.wikipedia.org/wiki/Treaty_of_Saint-Clair-sur-Epte",
+      "event_date": "911"
+    },
+    {
+      "external_key": "enwiki:Concordat of Worms",
+      "deck": "medieval-treaties-1",
+      "title": "Worms Konkordatosu",
+      "subtitle": "Papa – Kutsal Roma İmparatoru",
+      "title_lang": "tr",
+      "popularity": 40,
+      "tags": [
+        "Bölge: Avrupa"
+      ],
+      "source_url": "https://en.wikipedia.org/wiki/Concordat_of_Worms",
+      "event_date": "1122-09-23"
+    },
+    {
+      "external_key": "enwiki:Treaty of Jaffa (1192)",
+      "deck": "medieval-treaties-1",
+      "title": "Remle Antlaşması",
+      "subtitle": "Selahaddin – Aslan Yürekli Richard",
+      "title_lang": "tr",
+      "popularity": 45,
+      "tags": [
+        "Bölge: Orta Doğu",
+        "Taraf: Haçlılar"
+      ],
+      "source_url": "https://en.wikipedia.org/wiki/Treaty_of_Jaffa_(1192)",
+      "event_date": "1192-09"
+    },
+    {
+      "external_key": "enwiki:Magna Carta",
+      "deck": "medieval-treaties-1",
+      "title": "Magna Carta",
+      "subtitle": "İngiltere Kralı John'un fermanı",
+      "title_lang": "tr",
+      "popularity": 70,
+      "tags": [
+        "Bölge: Avrupa"
+      ],
+      "source_url": "https://en.wikipedia.org/wiki/Magna_Carta",
+      "event_date": "1215-06-15",
+      "subject_key": "magna-carta"
+    },
+    {
+      "external_key": "enwiki:Treaty of Jaffa (1229)",
+      "deck": "medieval-treaties-1",
+      "title": "Yafa Antlaşması",
+      "subtitle": "II. Friedrich – el-Kâmil",
+      "title_lang": "tr",
+      "popularity": 30,
+      "tags": [
+        "Bölge: Orta Doğu",
+        "Taraf: Haçlılar"
+      ],
+      "source_url": "https://en.wikipedia.org/wiki/Treaty_of_Jaffa_(1229)",
+      "event_date": "1229-02-18"
+    },
+    {
+      "external_key": "enwiki:Treaty of Paris (1259)",
+      "deck": "medieval-treaties-1",
+      "title": "Paris Antlaşması",
+      "subtitle": "IX. Louis – III. Henry",
+      "title_lang": "tr",
+      "popularity": 25,
+      "tags": [
+        "Bölge: Avrupa"
+      ],
+      "source_url": "https://en.wikipedia.org/wiki/Treaty_of_Paris_(1259)",
+      "event_date": "1259-12-04"
+    },
+    {
+      "external_key": "enwiki:Treaty of Brétigny",
+      "deck": "medieval-treaties-1",
+      "title": "Brétigny Antlaşması",
+      "subtitle": "Yüz Yıl Savaşları'nda ateşkes",
+      "title_lang": "tr",
+      "popularity": 25,
+      "tags": [
+        "Bölge: Avrupa"
+      ],
+      "source_url": "https://en.wikipedia.org/wiki/Treaty_of_Brétigny",
+      "event_date": "1360"
+    },
+    {
+      "external_key": "enwiki:Kalmar Union",
+      "deck": "medieval-treaties-1",
+      "title": "Kalmar Birliği",
+      "subtitle": "Danimarka, Norveç ve İsveç tek tacın altında",
+      "title_lang": "tr",
+      "popularity": 30,
+      "tags": [
+        "Bölge: Avrupa"
+      ],
+      "source_url": "https://en.wikipedia.org/wiki/Kalmar_Union",
+      "event_date": "1397-06-17"
+    },
+    {
+      "external_key": "enwiki:Treaty of Troyes",
+      "deck": "medieval-treaties-1",
+      "title": "Troyes Antlaşması",
+      "subtitle": "V. Henry Fransa tahtının varisi olur",
+      "title_lang": "tr",
+      "popularity": 25,
+      "tags": [
+        "Bölge: Avrupa"
+      ],
+      "source_url": "https://en.wikipedia.org/wiki/Treaty_of_Troyes",
+      "event_date": "1420-05-21"
+    },
+    {
+      "external_key": "enwiki:Fall of the Western Roman Empire",
+      "deck": "medieval-events-1",
+      "title": "Batı Roma İmparatorluğu'nun yıkılışı",
+      "subtitle": "Odoaker son imparatoru tahttan indirir",
+      "title_lang": "tr",
+      "popularity": 85,
+      "tags": [
+        "Bölge: Avrupa"
+      ],
+      "source_url": "https://en.wikipedia.org/wiki/Fall_of_the_Western_Roman_Empire",
+      "event_date": "476"
+    },
+    {
+      "external_key": "enwiki:Hijrah",
+      "deck": "medieval-events-1",
+      "title": "Hicret",
+      "subtitle": "Hz. Muhammed Mekke'den Medine'ye göçer",
+      "title_lang": "tr",
+      "popularity": 85,
+      "tags": [
+        "Bölge: Orta Doğu"
+      ],
+      "source_url": "https://en.wikipedia.org/wiki/Hijrah",
+      "event_date": "622",
+      "subject_key": "hicret"
+    },
+    {
+      "external_key": "enwiki:Coronation of Charlemagne",
+      "deck": "medieval-events-1",
+      "title": "Şarlman'ın imparator olarak taç giymesi",
+      "subtitle": "Papa III. Leo, Roma",
+      "title_lang": "tr",
+      "popularity": 55,
+      "tags": [
+        "Bölge: Avrupa"
+      ],
+      "source_url": "https://en.wikipedia.org/wiki/Coronation_of_Charlemagne",
+      "event_date": "800-12-25",
+      "subject_key": "sarlman"
+    },
+    {
+      "external_key": "enwiki:East–West Schism",
+      "deck": "medieval-events-1",
+      "title": "Büyük Kilise Ayrılığı",
+      "subtitle": "Katolik ve Ortodoks kiliseleri ayrılır",
+      "title_lang": "tr",
+      "popularity": 65,
+      "tags": [
+        "Bölge: Avrupa"
+      ],
+      "source_url": "https://en.wikipedia.org/wiki/East–West_Schism",
+      "event_date": "1054-07-16"
+    },
+    {
+      "external_key": "enwiki:Council of Clermont",
+      "deck": "medieval-events-1",
+      "title": "I. Haçlı Seferi çağrısı",
+      "subtitle": "Papa II. Urbanus, Clermont Konsili",
+      "title_lang": "tr",
+      "popularity": 65,
+      "tags": [
+        "Bölge: Avrupa",
+        "Taraf: Haçlılar"
+      ],
+      "source_url": "https://en.wikipedia.org/wiki/Council_of_Clermont",
+      "event_date": "1095-11-27"
+    },
+    {
+      "external_key": "enwiki:Sack of Constantinople",
+      "deck": "medieval-events-1",
+      "title": "Haçlıların İstanbul'u yağmalaması",
+      "subtitle": "IV. Haçlı Seferi",
+      "title_lang": "tr",
+      "popularity": 55,
+      "tags": [
+        "Bölge: Avrupa",
+        "Taraf: Haçlılar"
+      ],
+      "source_url": "https://en.wikipedia.org/wiki/Sack_of_Constantinople",
+      "event_date": "1204-04"
+    },
+    {
+      "external_key": "enwiki:Genghis Khan",
+      "deck": "medieval-events-1",
+      "title": "Temuçin'in Cengiz Han ilan edilmesi",
+      "subtitle": "Onon Irmağı kurultayı",
+      "title_lang": "tr",
+      "popularity": 70,
+      "tags": [
+        "Bölge: Asya"
+      ],
+      "source_url": "https://en.wikipedia.org/wiki/Genghis_Khan",
+      "event_date": "1206",
+      "subject_key": "cengiz-han"
+    },
+    {
+      "external_key": "enwiki:Marco Polo",
+      "deck": "medieval-events-1",
+      "title": "Marco Polo'nun Asya yolculuğuna çıkışı",
+      "subtitle": "Venedik'ten Çin'e",
+      "title_lang": "tr",
+      "popularity": 60,
+      "tags": [
+        "Bölge: Asya"
+      ],
+      "source_url": "https://en.wikipedia.org/wiki/Marco_Polo",
+      "event_date": "1271",
+      "subject_key": "marco-polo"
+    },
+    {
+      "external_key": "enwiki:Hundred Years' War",
+      "deck": "medieval-events-1",
+      "title": "Yüz Yıl Savaşları'nın başlaması",
+      "subtitle": "İngiltere – Fransa",
+      "title_lang": "tr",
+      "popularity": 55,
+      "tags": [
+        "Bölge: Avrupa"
+      ],
+      "source_url": "https://en.wikipedia.org/wiki/Hundred_Years'_War",
+      "event_date": "1337-05-24"
+    },
+    {
+      "external_key": "enwiki:Black Death",
+      "deck": "medieval-events-1",
+      "title": "Kara Veba'nın Avrupa'ya ulaşması",
+      "subtitle": "Kefe'den kaçan Cenevizliler",
+      "title_lang": "tr",
+      "popularity": 65,
+      "tags": [
+        "Bölge: Avrupa"
+      ],
+      "source_url": "https://en.wikipedia.org/wiki/Black_Death",
+      "event_date": "1347"
+    },
+    {
+      "external_key": "enwiki:Western Schism",
+      "deck": "medieval-events-1",
+      "title": "Büyük Batı Ayrılığı",
+      "subtitle": "Aynı anda iki papa",
+      "title_lang": "tr",
+      "popularity": 30,
+      "tags": [
+        "Bölge: Avrupa"
+      ],
+      "source_url": "https://en.wikipedia.org/wiki/Western_Schism",
+      "event_date": "1378-09-20"
+    },
+    {
+      "external_key": "enwiki:Joan of Arc",
+      "deck": "medieval-events-1",
+      "title": "Jeanne d'Arc'ın yakılması",
+      "subtitle": "Rouen",
+      "title_lang": "tr",
+      "popularity": 55,
+      "tags": [
+        "Bölge: Avrupa"
+      ],
+      "source_url": "https://en.wikipedia.org/wiki/Joan_of_Arc",
+      "event_date": "1431-05-30",
+      "subject_key": "jeanne-d-arc"
+    },
+    {
+      "external_key": "enwiki:Corpus Juris Civilis",
+      "deck": "medieval-events-2",
+      "title": "Justinianus Kanunları",
+      "subtitle": "İlk Codex tamamlanır",
+      "title_lang": "tr",
+      "popularity": 45,
+      "tags": [
+        "Bölge: Avrupa"
+      ],
+      "source_url": "https://en.wikipedia.org/wiki/Corpus_Juris_Civilis",
+      "event_date": "529-04-07"
+    },
+    {
+      "external_key": "enwiki:Hagia Sophia",
+      "deck": "medieval-events-2",
+      "title": "Ayasofya'nın açılışı",
+      "subtitle": "Justinianus ve Patrik Menas",
+      "title_lang": "tr",
+      "popularity": 80,
+      "tags": [
+        "Bölge: Avrupa"
+      ],
+      "source_url": "https://en.wikipedia.org/wiki/Hagia_Sophia",
+      "event_date": "537-12-27",
+      "subject_key": "ayasofya"
+    },
+    {
+      "external_key": "enwiki:Tang dynasty",
+      "deck": "medieval-events-2",
+      "title": "Tang Hanedanı'nın kuruluşu",
+      "subtitle": "Li Yuan imparator olur",
+      "title_lang": "tr",
+      "popularity": 30,
+      "tags": [
+        "Bölge: Asya"
+      ],
+      "source_url": "https://en.wikipedia.org/wiki/Tang_dynasty",
+      "event_date": "618-06-18"
+    },
+    {
+      "external_key": "enwiki:Abbasid Revolution",
+      "deck": "medieval-events-2",
+      "title": "Abbasi Halifeliği'nin kuruluşu",
+      "subtitle": "Emeviler devrilir",
+      "title_lang": "tr",
+      "popularity": 60,
+      "tags": [
+        "Bölge: Orta Doğu"
+      ],
+      "source_url": "https://en.wikipedia.org/wiki/Abbasid_Revolution",
+      "event_date": "750"
+    },
+    {
+      "external_key": "enwiki:Lindisfarne",
+      "deck": "medieval-events-2",
+      "title": "Vikinglerin Lindisfarne baskını",
+      "subtitle": "Viking Çağı'nın başlangıcı sayılır",
+      "title_lang": "tr",
+      "popularity": 30,
+      "tags": [
+        "Bölge: Avrupa"
+      ],
+      "source_url": "https://en.wikipedia.org/wiki/Lindisfarne",
+      "event_date": "793"
+    },
+    {
+      "external_key": "enwiki:Otto the Great",
+      "deck": "medieval-events-2",
+      "title": "I. Otto'nun imparator olarak taç giymesi",
+      "subtitle": "Kutsal Roma İmparatorluğu",
+      "title_lang": "tr",
+      "popularity": 35,
+      "tags": [
+        "Bölge: Avrupa"
+      ],
+      "source_url": "https://en.wikipedia.org/wiki/Otto_the_Great",
+      "event_date": "962-02-02"
+    },
+    {
+      "external_key": "enwiki:Road to Canossa",
+      "deck": "medieval-events-2",
+      "title": "Kanossa yürüyüşü",
+      "subtitle": "IV. Heinrich Papa'dan af diler",
+      "title_lang": "tr",
+      "popularity": 35,
+      "tags": [
+        "Bölge: Avrupa"
+      ],
+      "source_url": "https://en.wikipedia.org/wiki/Road_to_Canossa",
+      "event_date": "1077-01"
+    },
+    {
+      "external_key": "enwiki:Siege of Toledo (1085)",
+      "deck": "medieval-events-2",
+      "title": "Toledo'nun Kastilya'ya geçmesi",
+      "subtitle": "VI. Alfonso, Reconquista",
+      "title_lang": "tr",
+      "popularity": 30,
+      "tags": [
+        "Bölge: Avrupa"
+      ],
+      "source_url": "https://en.wikipedia.org/wiki/Siege_of_Toledo_(1085)",
+      "event_date": "1085-05-06"
+    },
+    {
+      "external_key": "enwiki:Siege of Jerusalem (1187)",
+      "deck": "medieval-events-2",
+      "title": "Selahaddin'in Kudüs'ü alması",
+      "subtitle": "Kudüs Krallığı teslim olur",
+      "title_lang": "tr",
+      "popularity": 65,
+      "tags": [
+        "Bölge: Orta Doğu",
+        "Taraf: Haçlılar"
+      ],
+      "source_url": "https://en.wikipedia.org/wiki/Siege_of_Jerusalem_(1187)",
+      "event_date": "1187-10-02"
+    },
+    {
+      "external_key": "enwiki:Siege of Baghdad (1258)",
+      "deck": "medieval-events-2",
+      "title": "Moğolların Bağdat'ı alması",
+      "subtitle": "Hülagü – Abbasi Halifeliği",
+      "title_lang": "tr",
+      "popularity": 65,
+      "tags": [
+        "Bölge: Orta Doğu"
+      ],
+      "source_url": "https://en.wikipedia.org/wiki/Siege_of_Baghdad_(1258)",
+      "event_date": "1258-02-10"
+    },
+    {
+      "external_key": "enwiki:Yuan dynasty",
+      "deck": "medieval-events-2",
+      "title": "Yuan Hanedanı'nın ilanı",
+      "subtitle": "Kubilay Han",
+      "title_lang": "tr",
+      "popularity": 35,
+      "tags": [
+        "Bölge: Asya"
+      ],
+      "source_url": "https://en.wikipedia.org/wiki/Yuan_dynasty",
+      "event_date": "1271-11-05"
+    },
+    {
+      "external_key": "enwiki:Ming dynasty",
+      "deck": "medieval-events-2",
+      "title": "Ming Hanedanı'nın kuruluşu",
+      "subtitle": "Zhu Yuanzhang, Nankin",
+      "title_lang": "tr",
+      "popularity": 40,
+      "tags": [
+        "Bölge: Asya"
+      ],
+      "source_url": "https://en.wikipedia.org/wiki/Ming_dynasty",
+      "event_date": "1368-01-23"
+    }
+  ]
+}
