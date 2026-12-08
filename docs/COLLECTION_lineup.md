@@ -129,11 +129,11 @@ Durum: bekliyor · toplanıyor · yüklendi (deste / kart). Sıra = HIERARCHY s�
 | 2.1 | provinces | İller (seri 6 × 12 + 9) | yüklendi (6 + 1 / 81; son deste 11.9'u bekliyor) |
 | 2.2 | tr_nature | Türkiye'nin dağları / gölleri ve barajları / nehirleri (3 set dosyası: tr_mountains, tr_lakes, tr_rivers) | yüklendi (3 / 36) |
 | 2.3 | countries | Ülkeler | yüklendi (9 / 108) |
-| 2.4 | world_nature | Dağlar / Nehirler / Göller / Adalar / Çöller (5 dosya: world_mountains, world_rivers, world_lakes, islands, deserts) | bekliyor |
-| 3.1 | tr_works | Türk edebiyatından eserler | bekliyor |
-| 3.2 | tr_writers | Türk şair ve yazarları | bekliyor |
-| 3.3 | world_works | Dünya edebiyatından eserler | bekliyor |
-| 3.4 | world_writers | Dünya şair ve yazarları | bekliyor |
+| 2.4 | world_nature | Dağlar / Nehirler / Göller / Adalar / Çöller (5 dosya: world_mountains, world_rivers, world_lakes, islands, deserts) | yüklendi (5 / 60) |
+| 3.1 | tr_works | Türk edebiyatından eserler | toplanıyor |
+| 3.2 | tr_writers | Türk şair ve yazarları | toplanıyor |
+| 3.3 | world_works | Dünya edebiyatından eserler | toplanıyor |
+| 3.4 | world_writers | Dünya şair ve yazarları | yüklendi (4 / 48) |
 | 3.5 | nobel_lit | Nobel Edebiyat Ödülü | bekliyor |
 | 4.1 | artworks | Ünlü eserler | bekliyor |
 | 4.2 | artists | Ressam ve heykeltıraşlar | bekliyor |

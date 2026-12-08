@@ -1,0 +1,207 @@
+{
+ "card_type": "world_rivers",
+ "definition": {
+  "key": "world_rivers",
+  "name": "Dünya nehri",
+  "emoji": "🌊",
+  "description": "Dünyanın tanınmış 12 nehri (Türkiye'den geçenler hariç); uzunluklar İngilizce Vikipedi \"List of river systems by length\" ana tablosundan (nehir sistemi, ilk değer), okunma 2026-12-08.",
+  "attributes": [
+   {
+    "key": "length_km",
+    "name": "Uzunluk",
+    "value_type": "number",
+    "unit": "km",
+    "decimal_places": 0,
+    "lower_label": "daha kısa",
+    "higher_label": "daha uzun",
+    "required": true
+   }
+  ],
+  "fields": []
+ },
+ "decks": [
+  {
+   "key": "world-rivers-1",
+   "name": "Nehirler",
+   "category": [
+    "Coğrafya",
+    "Dünyanın doğası",
+    "Nehirler"
+   ],
+   "attributes": [
+    "length_km"
+   ],
+   "price": null
+  }
+ ],
+ "cards": [
+  {
+   "external_key": "enwiki:Nile",
+   "subject_key": "nil",
+   "deck": "world-rivers-1",
+   "title": "Nil",
+   "subtitle": "Doğu ve Kuzey Afrika · Akdeniz'e dökülür",
+   "title_lang": "tr",
+   "popularity": 95,
+   "tags": [
+    "Kıta: Afrika"
+   ],
+   "source_url": "https://en.wikipedia.org/wiki/List_of_river_systems_by_length",
+   "length_km": 6650
+  },
+  {
+   "external_key": "enwiki:Amazon River",
+   "subject_key": "amazon-nehri",
+   "deck": "world-rivers-1",
+   "title": "Amazon",
+   "subtitle": "Güney Amerika · Atlas Okyanusu'na dökülür",
+   "title_lang": "tr",
+   "popularity": 92,
+   "tags": [
+    "Kıta: Amerika"
+   ],
+   "source_url": "https://en.wikipedia.org/wiki/List_of_river_systems_by_length",
+   "length_km": 6400
+  },
+  {
+   "external_key": "enwiki:Yangtze",
+   "subject_key": "yangtze",
+   "deck": "world-rivers-1",
+   "title": "Yangtze",
+   "subtitle": "Çin · Doğu Çin Denizi'ne dökülür",
+   "title_lang": "tr",
+   "popularity": 65,
+   "tags": [
+    "Kıta: Asya"
+   ],
+   "source_url": "https://en.wikipedia.org/wiki/List_of_river_systems_by_length",
+   "length_km": 6300
+  },
+  {
+   "external_key": "enwiki:Yellow River",
+   "subject_key": "sari-nehir",
+   "deck": "world-rivers-1",
+   "title": "Sarı Nehir",
+   "subtitle": "Çin · Bohai Denizi'ne dökülür",
+   "title_lang": "tr",
+   "popularity": 50,
+   "tags": [
+    "Kıta: Asya"
+   ],
+   "source_url": "https://en.wikipedia.org/wiki/List_of_river_systems_by_length",
+   "length_km": 5464
+  },
+  {
+   "external_key": "enwiki:Congo River",
+   "subject_key": "kongo-nehri",
+   "deck": "world-rivers-1",
+   "title": "Kongo Nehri",
+   "subtitle": "Orta Afrika · Atlas Okyanusu'na dökülür",
+   "title_lang": "tr",
+   "popularity": 60,
+   "tags": [
+    "Kıta: Afrika"
+   ],
+   "source_url": "https://en.wikipedia.org/wiki/List_of_river_systems_by_length",
+   "length_km": 4700
+  },
+  {
+   "external_key": "enwiki:Mekong",
+   "subject_key": "mekong",
+   "deck": "world-rivers-1",
+   "title": "Mekong",
+   "subtitle": "Güneydoğu Asya · Güney Çin Denizi'ne dökülür",
+   "title_lang": "tr",
+   "popularity": 55,
+   "tags": [
+    "Kıta: Asya"
+   ],
+   "source_url": "https://en.wikipedia.org/wiki/List_of_river_systems_by_length",
+   "length_km": 4350
+  },
+  {
+   "external_key": "enwiki:Volga",
+   "subject_key": "volga",
+   "deck": "world-rivers-1",
+   "title": "Volga",
+   "subtitle": "Rusya · Hazar Denizi'ne dökülür",
+   "title_lang": "tr",
+   "popularity": 75,
+   "tags": [
+    "Kıta: Avrupa"
+   ],
+   "source_url": "https://en.wikipedia.org/wiki/List_of_river_systems_by_length",
+   "length_km": 3645
+  },
+  {
+   "external_key": "enwiki:Indus River",
+   "subject_key": "indus",
+   "deck": "world-rivers-1",
+   "title": "İndus",
+   "subtitle": "Pakistan / Hindistan · Arap Denizi'ne dökülür",
+   "title_lang": "tr",
+   "popularity": 50,
+   "tags": [
+    "Kıta: Asya"
+   ],
+   "source_url": "https://en.wikipedia.org/wiki/List_of_river_systems_by_length",
+   "length_km": 3180
+  },
+  {
+   "external_key": "enwiki:Danube",
+   "subject_key": "tuna",
+   "deck": "world-rivers-1",
+   "title": "Tuna",
+   "subtitle": "Orta ve Doğu Avrupa · Karadeniz'e dökülür",
+   "title_lang": "tr",
+   "popularity": 85,
+   "tags": [
+    "Kıta: Avrupa"
+   ],
+   "source_url": "https://en.wikipedia.org/wiki/List_of_river_systems_by_length",
+   "length_km": 2888
+  },
+  {
+   "external_key": "enwiki:Ganges",
+   "subject_key": "ganj",
+   "deck": "world-rivers-1",
+   "title": "Ganj",
+   "subtitle": "Hindistan / Bangladeş · Bengal Körfezi'ne dökülür",
+   "title_lang": "tr",
+   "popularity": 70,
+   "tags": [
+    "Kıta: Asya"
+   ],
+   "source_url": "https://en.wikipedia.org/wiki/List_of_river_systems_by_length",
+   "length_km": 2704
+  },
+  {
+   "external_key": "enwiki:Don (river)",
+   "subject_key": "don-nehri",
+   "deck": "world-rivers-1",
+   "title": "Don Nehri",
+   "subtitle": "Rusya / Ukrayna · Azak Denizi'ne dökülür",
+   "title_lang": "tr",
+   "popularity": 45,
+   "tags": [
+    "Kıta: Avrupa"
+   ],
+   "source_url": "https://en.wikipedia.org/wiki/List_of_river_systems_by_length",
+   "length_km": 1870
+  },
+  {
+   "external_key": "enwiki:Rhine",
+   "subject_key": "ren",
+   "deck": "world-rivers-1",
+   "title": "Ren",
+   "subtitle": "Batı Avrupa · Kuzey Denizi'ne dökülür",
+   "title_lang": "tr",
+   "popularity": 70,
+   "tags": [
+    "Kıta: Avrupa"
+   ],
+   "source_url": "https://en.wikipedia.org/wiki/List_of_river_systems_by_length",
+   "length_km": 1233
+  }
+ ]
+}

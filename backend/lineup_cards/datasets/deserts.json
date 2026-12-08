@@ -1,0 +1,207 @@
+{
+ "card_type": "deserts",
+ "definition": {
+  "key": "deserts",
+  "name": "Çöl",
+  "emoji": "🏜️",
+  "description": "Dünyanın tanınmış 12 çölü; alanlar İngilizce Vikipedi \"List of deserts by area\" tablosundan, okunma 2026-12-08.",
+  "attributes": [
+   {
+    "key": "area",
+    "name": "Yüzölçümü",
+    "value_type": "number",
+    "unit": "km²",
+    "decimal_places": 0,
+    "lower_label": "daha küçük",
+    "higher_label": "daha büyük",
+    "required": true
+   }
+  ],
+  "fields": []
+ },
+ "decks": [
+  {
+   "key": "deserts-1",
+   "name": "Çöller",
+   "category": [
+    "Coğrafya",
+    "Dünyanın doğası",
+    "Çöller"
+   ],
+   "attributes": [
+    "area"
+   ],
+   "price": null
+  }
+ ],
+ "cards": [
+  {
+   "external_key": "enwiki:Antarctic Desert",
+   "subject_key": "antarktika-colu",
+   "deck": "deserts-1",
+   "title": "Antarktika Çölü",
+   "subtitle": "Kutup çölü",
+   "title_lang": "tr",
+   "popularity": 60,
+   "tags": [
+    "Kıta: Antarktika"
+   ],
+   "source_url": "https://en.wikipedia.org/wiki/List_of_deserts_by_area",
+   "area": 14200000
+  },
+  {
+   "external_key": "enwiki:Sahara",
+   "subject_key": "sahra",
+   "deck": "deserts-1",
+   "title": "Sahra Çölü",
+   "subtitle": "Kuzey Afrika",
+   "title_lang": "tr",
+   "popularity": 95,
+   "tags": [
+    "Kıta: Afrika"
+   ],
+   "source_url": "https://en.wikipedia.org/wiki/List_of_deserts_by_area",
+   "area": 9200000
+  },
+  {
+   "external_key": "enwiki:Arabian Desert",
+   "subject_key": "arabistan-colu",
+   "deck": "deserts-1",
+   "title": "Arabistan Çölü",
+   "subtitle": "Arap Yarımadası",
+   "title_lang": "tr",
+   "popularity": 65,
+   "tags": [
+    "Kıta: Asya"
+   ],
+   "source_url": "https://en.wikipedia.org/wiki/List_of_deserts_by_area",
+   "area": 2330000
+  },
+  {
+   "external_key": "enwiki:Gobi Desert",
+   "subject_key": "gobi",
+   "deck": "deserts-1",
+   "title": "Gobi Çölü",
+   "subtitle": "Çin / Moğolistan",
+   "title_lang": "tr",
+   "popularity": 75,
+   "tags": [
+    "Kıta: Asya"
+   ],
+   "source_url": "https://en.wikipedia.org/wiki/List_of_deserts_by_area",
+   "area": 1295000
+  },
+  {
+   "external_key": "enwiki:Kalahari Desert",
+   "subject_key": "kalahari",
+   "deck": "deserts-1",
+   "title": "Kalahari Çölü",
+   "subtitle": "Botsvana, Namibya, Güney Afrika",
+   "title_lang": "tr",
+   "popularity": 55,
+   "tags": [
+    "Kıta: Afrika"
+   ],
+   "source_url": "https://en.wikipedia.org/wiki/List_of_deserts_by_area",
+   "area": 900000
+  },
+  {
+   "external_key": "enwiki:Patagonian Desert",
+   "subject_key": "patagonya-colu",
+   "deck": "deserts-1",
+   "title": "Patagonya Çölü",
+   "subtitle": "Arjantin / Şili",
+   "title_lang": "tr",
+   "popularity": 40,
+   "tags": [
+    "Kıta: Amerika"
+   ],
+   "source_url": "https://en.wikipedia.org/wiki/List_of_deserts_by_area",
+   "area": 673000
+  },
+  {
+   "external_key": "enwiki:Syrian Desert",
+   "subject_key": "suriye-colu",
+   "deck": "deserts-1",
+   "title": "Suriye Çölü",
+   "subtitle": "Suriye, Irak, Ürdün, Suudi Arabistan",
+   "title_lang": "tr",
+   "popularity": 50,
+   "tags": [
+    "Kıta: Asya"
+   ],
+   "source_url": "https://en.wikipedia.org/wiki/List_of_deserts_by_area",
+   "area": 500000
+  },
+  {
+   "external_key": "enwiki:Karakum Desert",
+   "subject_key": "karakum",
+   "deck": "deserts-1",
+   "title": "Karakum Çölü",
+   "subtitle": "Türkmenistan",
+   "title_lang": "tr",
+   "popularity": 55,
+   "tags": [
+    "Kıta: Asya"
+   ],
+   "source_url": "https://en.wikipedia.org/wiki/List_of_deserts_by_area",
+   "area": 350000
+  },
+  {
+   "external_key": "enwiki:Thar Desert",
+   "subject_key": "thar-colu",
+   "deck": "deserts-1",
+   "title": "Thar Çölü",
+   "subtitle": "Hindistan / Pakistan",
+   "title_lang": "tr",
+   "popularity": 30,
+   "tags": [
+    "Kıta: Asya"
+   ],
+   "source_url": "https://en.wikipedia.org/wiki/List_of_deserts_by_area",
+   "area": 264091
+  },
+  {
+   "external_key": "enwiki:Atacama Desert",
+   "subject_key": "atacama",
+   "deck": "deserts-1",
+   "title": "Atacama Çölü",
+   "subtitle": "Şili / Peru",
+   "title_lang": "tr",
+   "popularity": 55,
+   "tags": [
+    "Kıta: Amerika"
+   ],
+   "source_url": "https://en.wikipedia.org/wiki/List_of_deserts_by_area",
+   "area": 140000
+  },
+  {
+   "external_key": "enwiki:Namib",
+   "subject_key": "namib-colu",
+   "deck": "deserts-1",
+   "title": "Namib Çölü",
+   "subtitle": "Namibya, Angola, Güney Afrika",
+   "title_lang": "tr",
+   "popularity": 35,
+   "tags": [
+    "Kıta: Afrika"
+   ],
+   "source_url": "https://en.wikipedia.org/wiki/List_of_deserts_by_area",
+   "area": 81000
+  },
+  {
+   "external_key": "enwiki:Lut Desert",
+   "subject_key": "lut-colu",
+   "deck": "deserts-1",
+   "title": "Lut Çölü (Deşt-i Lut)",
+   "subtitle": "İran",
+   "title_lang": "tr",
+   "popularity": 30,
+   "tags": [
+    "Kıta: Asya"
+   ],
+   "source_url": "https://en.wikipedia.org/wiki/List_of_deserts_by_area",
+   "area": 52000
+  }
+ ]
+}

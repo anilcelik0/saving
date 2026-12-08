@@ -1,0 +1,205 @@
+{
+ "card_type": "islands",
+ "definition": {
+  "key": "islands",
+  "name": "Ada",
+  "emoji": "🏝️",
+  "description": "Dünyanın tanınmış 12 adası (Türkiye dışı; tek başına ülke olup Ülkeler setinde yüzölçümüyle yer alanlar hariç); alanlar İngilizce Vikipedi \"List of islands by area\" tablosundan (ana ada, 2026 sütunu, tam sayıya yuvarlandı), okunma 2026-12-08.",
+  "attributes": [
+   {
+    "key": "area",
+    "name": "Yüzölçümü",
+    "value_type": "number",
+    "unit": "km²",
+    "decimal_places": 0,
+    "lower_label": "daha küçük",
+    "higher_label": "daha büyük",
+    "required": true
+   }
+  ],
+  "fields": []
+ },
+ "decks": [
+  {
+   "key": "islands-1",
+   "name": "Adalar",
+   "category": [
+    "Coğrafya",
+    "Dünyanın doğası",
+    "Adalar"
+   ],
+   "attributes": [
+    "area"
+   ],
+   "price": null
+  }
+ ],
+ "cards": [
+  {
+   "external_key": "enwiki:Greenland",
+   "subject_key": "gronland",
+   "deck": "islands-1",
+   "title": "Grönland",
+   "subtitle": "Danimarka Krallığı · Kuzey Atlantik",
+   "title_lang": "tr",
+   "popularity": 90,
+   "tags": [
+    "Kıta: Amerika"
+   ],
+   "source_url": "https://en.wikipedia.org/wiki/List_of_islands_by_area",
+   "area": 2108459
+  },
+  {
+   "external_key": "enwiki:Borneo",
+   "subject_key": "borneo",
+   "deck": "islands-1",
+   "title": "Borneo",
+   "subtitle": "Endonezya, Malezya, Brunei",
+   "title_lang": "tr",
+   "popularity": 55,
+   "tags": [
+    "Kıta: Asya"
+   ],
+   "source_url": "https://en.wikipedia.org/wiki/List_of_islands_by_area",
+   "area": 723154
+  },
+  {
+   "external_key": "enwiki:Sumatra",
+   "subject_key": "sumatra",
+   "deck": "islands-1",
+   "title": "Sumatra",
+   "subtitle": "Endonezya",
+   "title_lang": "tr",
+   "popularity": 50,
+   "tags": [
+    "Kıta: Asya"
+   ],
+   "source_url": "https://en.wikipedia.org/wiki/List_of_islands_by_area",
+   "area": 428134
+  },
+  {
+   "external_key": "enwiki:Great Britain",
+   "subject_key": "buyuk-britanya-adasi",
+   "deck": "islands-1",
+   "title": "Büyük Britanya",
+   "subtitle": "İngiltere, İskoçya, Galler",
+   "title_lang": "tr",
+   "popularity": 80,
+   "tags": [
+    "Kıta: Avrupa"
+   ],
+   "source_url": "https://en.wikipedia.org/wiki/List_of_islands_by_area",
+   "area": 218635
+  },
+  {
+   "external_key": "enwiki:Java",
+   "subject_key": "cava",
+   "deck": "islands-1",
+   "title": "Cava",
+   "subtitle": "Endonezya",
+   "title_lang": "tr",
+   "popularity": 45,
+   "tags": [
+    "Kıta: Asya"
+   ],
+   "source_url": "https://en.wikipedia.org/wiki/List_of_islands_by_area",
+   "area": 127467
+  },
+  {
+   "external_key": "enwiki:Sri Lanka@island",
+   "subject_key": "sri-lanka-adasi",
+   "deck": "islands-1",
+   "title": "Sri Lanka",
+   "subtitle": "Hint Okyanusu",
+   "title_lang": "tr",
+   "popularity": 65,
+   "tags": [
+    "Kıta: Asya"
+   ],
+   "source_url": "https://en.wikipedia.org/wiki/List_of_islands_by_area",
+   "area": 65916
+  },
+  {
+   "external_key": "enwiki:Sicily",
+   "subject_key": "sicilya",
+   "deck": "islands-1",
+   "title": "Sicilya",
+   "subtitle": "İtalya · Akdeniz",
+   "title_lang": "tr",
+   "popularity": 80,
+   "tags": [
+    "Kıta: Avrupa"
+   ],
+   "source_url": "https://en.wikipedia.org/wiki/List_of_islands_by_area",
+   "area": 25498
+  },
+  {
+   "external_key": "enwiki:Cyprus@island",
+   "subject_key": "kibris-adasi",
+   "deck": "islands-1",
+   "title": "Kıbrıs",
+   "subtitle": "Doğu Akdeniz",
+   "title_lang": "tr",
+   "popularity": 95,
+   "tags": [],
+   "source_url": "https://en.wikipedia.org/wiki/List_of_islands_by_area",
+   "area": 9284
+  },
+  {
+   "external_key": "enwiki:Bali",
+   "subject_key": "bali-adasi",
+   "deck": "islands-1",
+   "title": "Bali",
+   "subtitle": "Endonezya",
+   "title_lang": "tr",
+   "popularity": 75,
+   "tags": [
+    "Kıta: Asya"
+   ],
+   "source_url": "https://en.wikipedia.org/wiki/List_of_islands_by_area",
+   "area": 5413
+  },
+  {
+   "external_key": "enwiki:Mallorca",
+   "subject_key": "mallorca",
+   "deck": "islands-1",
+   "title": "Mallorca",
+   "subtitle": "İspanya · Balear Adaları",
+   "title_lang": "tr",
+   "popularity": 55,
+   "tags": [
+    "Kıta: Avrupa"
+   ],
+   "source_url": "https://en.wikipedia.org/wiki/List_of_islands_by_area",
+   "area": 3630
+  },
+  {
+   "external_key": "enwiki:Tenerife",
+   "subject_key": "tenerife",
+   "deck": "islands-1",
+   "title": "Tenerife",
+   "subtitle": "İspanya · Kanarya Adaları",
+   "title_lang": "tr",
+   "popularity": 50,
+   "tags": [
+    "Kıta: Afrika"
+   ],
+   "source_url": "https://en.wikipedia.org/wiki/List_of_islands_by_area",
+   "area": 2047
+  },
+  {
+   "external_key": "enwiki:Lesbos",
+   "subject_key": "midilli",
+   "deck": "islands-1",
+   "title": "Midilli",
+   "subtitle": "Yunanistan · Ege Denizi",
+   "title_lang": "tr",
+   "popularity": 80,
+   "tags": [
+    "Kıta: Avrupa"
+   ],
+   "source_url": "https://en.wikipedia.org/wiki/List_of_islands_by_area",
+   "area": 1638
+  }
+ ]
+}

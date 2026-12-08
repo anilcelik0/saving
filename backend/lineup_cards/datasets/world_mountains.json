@@ -1,0 +1,205 @@
+{
+ "card_type": "world_mountains",
+ "definition": {
+  "key": "world_mountains",
+  "name": "Dünya dağı",
+  "emoji": "🏔️",
+  "description": "Dünyanın tanınmış 12 dağı (Türkiye dışı; kıtaların zirveleri ve ünlü dağlar); yükseklikler İngilizce Vikipedi \"List of mountains by elevation\" tablosundan, okunma 2026-12-08.",
+  "attributes": [
+   {
+    "key": "elevation",
+    "name": "Yükseklik",
+    "value_type": "number",
+    "unit": "m",
+    "decimal_places": 0,
+    "lower_label": "daha alçak",
+    "higher_label": "daha yüksek",
+    "required": true
+   }
+  ],
+  "fields": []
+ },
+ "decks": [
+  {
+   "key": "world-mountains-1",
+   "name": "Dağlar",
+   "category": [
+    "Coğrafya",
+    "Dünyanın doğası",
+    "Dağlar"
+   ],
+   "attributes": [
+    "elevation"
+   ],
+   "price": null
+  }
+ ],
+ "cards": [
+  {
+   "external_key": "enwiki:Mount Everest",
+   "subject_key": "everest",
+   "deck": "world-mountains-1",
+   "title": "Everest",
+   "subtitle": "Himalayalar · Nepal / Çin",
+   "title_lang": "tr",
+   "popularity": 92,
+   "tags": [
+    "Kıta: Asya"
+   ],
+   "source_url": "https://en.wikipedia.org/wiki/List_of_mountains_by_elevation",
+   "elevation": 8848
+  },
+  {
+   "external_key": "enwiki:K2",
+   "subject_key": "k2",
+   "deck": "world-mountains-1",
+   "title": "K2",
+   "subtitle": "Karakurum · Pakistan / Çin",
+   "title_lang": "tr",
+   "popularity": 70,
+   "tags": [
+    "Kıta: Asya"
+   ],
+   "source_url": "https://en.wikipedia.org/wiki/List_of_mountains_by_elevation",
+   "elevation": 8611
+  },
+  {
+   "external_key": "enwiki:Aconcagua",
+   "subject_key": "aconcagua",
+   "deck": "world-mountains-1",
+   "title": "Aconcagua",
+   "subtitle": "And Dağları · Arjantin",
+   "title_lang": "tr",
+   "popularity": 40,
+   "tags": [
+    "Kıta: Amerika"
+   ],
+   "source_url": "https://en.wikipedia.org/wiki/List_of_mountains_by_elevation",
+   "elevation": 6961
+  },
+  {
+   "external_key": "enwiki:Denali",
+   "subject_key": "denali",
+   "deck": "world-mountains-1",
+   "title": "Denali",
+   "subtitle": "Alaska · ABD",
+   "title_lang": "tr",
+   "popularity": 30,
+   "tags": [
+    "Kıta: Amerika"
+   ],
+   "source_url": "https://en.wikipedia.org/wiki/List_of_mountains_by_elevation",
+   "elevation": 6190
+  },
+  {
+   "external_key": "enwiki:Mount Kilimanjaro",
+   "subject_key": "kilimanjaro",
+   "deck": "world-mountains-1",
+   "title": "Kilimanjaro",
+   "subtitle": "Tanzanya",
+   "title_lang": "tr",
+   "popularity": 85,
+   "tags": [
+    "Kıta: Afrika"
+   ],
+   "source_url": "https://en.wikipedia.org/wiki/List_of_mountains_by_elevation",
+   "elevation": 5895
+  },
+  {
+   "external_key": "enwiki:Mount Elbrus",
+   "subject_key": "elbruz",
+   "deck": "world-mountains-1",
+   "title": "Elbruz Dağı",
+   "subtitle": "Kafkasya · Rusya",
+   "title_lang": "tr",
+   "popularity": 60,
+   "tags": [],
+   "source_url": "https://en.wikipedia.org/wiki/List_of_mountains_by_elevation",
+   "elevation": 5642
+  },
+  {
+   "external_key": "enwiki:Mount Kenya",
+   "subject_key": "kenya-dagi",
+   "deck": "world-mountains-1",
+   "title": "Kenya Dağı",
+   "subtitle": "Kenya",
+   "title_lang": "tr",
+   "popularity": 35,
+   "tags": [
+    "Kıta: Afrika"
+   ],
+   "source_url": "https://en.wikipedia.org/wiki/List_of_mountains_by_elevation",
+   "elevation": 5199
+  },
+  {
+   "external_key": "enwiki:Mont Blanc",
+   "subject_key": "mont-blanc",
+   "deck": "world-mountains-1",
+   "title": "Mont Blanc",
+   "subtitle": "Alpler · Fransa / İtalya",
+   "title_lang": "tr",
+   "popularity": 75,
+   "tags": [
+    "Kıta: Avrupa"
+   ],
+   "source_url": "https://en.wikipedia.org/wiki/List_of_mountains_by_elevation",
+   "elevation": 4810
+  },
+  {
+   "external_key": "enwiki:Matterhorn",
+   "subject_key": "matterhorn",
+   "deck": "world-mountains-1",
+   "title": "Matterhorn",
+   "subtitle": "Alpler · İsviçre / İtalya",
+   "title_lang": "tr",
+   "popularity": 50,
+   "tags": [
+    "Kıta: Avrupa"
+   ],
+   "source_url": "https://en.wikipedia.org/wiki/List_of_mountains_by_elevation",
+   "elevation": 4478
+  },
+  {
+   "external_key": "enwiki:Mount Fuji",
+   "subject_key": "fuji",
+   "deck": "world-mountains-1",
+   "title": "Fuji Dağı",
+   "subtitle": "Japonya",
+   "title_lang": "tr",
+   "popularity": 85,
+   "tags": [
+    "Kıta: Asya"
+   ],
+   "source_url": "https://en.wikipedia.org/wiki/List_of_mountains_by_elevation",
+   "elevation": 3776
+  },
+  {
+   "external_key": "enwiki:Mount Olympus",
+   "subject_key": "olimpos-dagi-yunanistan",
+   "deck": "world-mountains-1",
+   "title": "Olimpos Dağı",
+   "subtitle": "Yunanistan",
+   "title_lang": "tr",
+   "popularity": 65,
+   "tags": [
+    "Kıta: Avrupa"
+   ],
+   "source_url": "https://en.wikipedia.org/wiki/List_of_mountains_by_elevation",
+   "elevation": 2917
+  },
+  {
+   "external_key": "enwiki:Mount Kosciuszko",
+   "subject_key": "kosciuszko",
+   "deck": "world-mountains-1",
+   "title": "Kosciuszko Dağı",
+   "subtitle": "Avustralya",
+   "title_lang": "tr",
+   "popularity": 25,
+   "tags": [
+    "Kıta: Okyanusya"
+   ],
+   "source_url": "https://en.wikipedia.org/wiki/List_of_mountains_by_elevation",
+   "elevation": 2228
+  }
+ ]
+}

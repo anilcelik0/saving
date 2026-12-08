@@ -1,0 +1,876 @@
+{
+ "card_type": "world_writers",
+ "definition": {
+  "key": "world_writers",
+  "name": "Dünya şair ve yazarı",
+  "emoji": "🖋️",
+  "description": "Dünya edebiyatının şair ve romancıları (vefat etmiş kişiler).",
+  "attributes": [
+   {
+    "key": "birth_date",
+    "name": "Doğum tarihi",
+    "value_type": "date",
+    "unit": "",
+    "decimal_places": 0,
+    "lower_label": "daha yaşlı",
+    "higher_label": "daha genç",
+    "required": true
+   },
+   {
+    "key": "death_date",
+    "name": "Ölüm tarihi",
+    "value_type": "date",
+    "unit": "",
+    "decimal_places": 0,
+    "lower_label": "daha önce",
+    "higher_label": "daha sonra",
+    "required": false
+   },
+   {
+    "key": "lifespan_years",
+    "name": "Ömür",
+    "value_type": "number",
+    "unit": "yıl",
+    "decimal_places": 0,
+    "lower_label": "daha kısa",
+    "higher_label": "daha uzun",
+    "required": false
+   }
+  ],
+  "fields": []
+ },
+ "decks": [
+  {
+   "key": "world-writers-poets-1",
+   "name": "Şairler",
+   "category": [
+    "Edebiyat",
+    "Dünya edebiyatı",
+    "Dünya şair ve yazarları",
+    "Şairler"
+   ],
+   "attributes": [
+    "birth_date",
+    "death_date",
+    "lifespan_years"
+   ],
+   "price": null
+  },
+  {
+   "key": "world-writers-poets-2",
+   "name": "Şairler 2",
+   "category": [
+    "Edebiyat",
+    "Dünya edebiyatı",
+    "Dünya şair ve yazarları",
+    "Şairler"
+   ],
+   "attributes": [
+    "birth_date",
+    "death_date",
+    "lifespan_years"
+   ],
+   "price": null
+  },
+  {
+   "key": "world-writers-novelists-1",
+   "name": "Romancılar",
+   "category": [
+    "Edebiyat",
+    "Dünya edebiyatı",
+    "Dünya şair ve yazarları",
+    "Romancılar"
+   ],
+   "attributes": [
+    "birth_date",
+    "death_date",
+    "lifespan_years"
+   ],
+   "price": null
+  },
+  {
+   "key": "world-writers-novelists-2",
+   "name": "Romancılar 2",
+   "category": [
+    "Edebiyat",
+    "Dünya edebiyatı",
+    "Dünya şair ve yazarları",
+    "Romancılar"
+   ],
+   "attributes": [
+    "birth_date",
+    "death_date",
+    "lifespan_years"
+   ],
+   "price": null
+  }
+ ],
+ "cards": [
+  {
+   "external_key": "enwiki:Johann Wolfgang von Goethe",
+   "subject_key": "goethe",
+   "deck": "world-writers-poets-1",
+   "title": "Goethe",
+   "subtitle": "Alman şair · Faust",
+   "title_lang": "tr",
+   "popularity": 85,
+   "tags": [
+    "Kıta: Avrupa"
+   ],
+   "source_url": "https://en.wikipedia.org/wiki/Johann_Wolfgang_von_Goethe",
+   "birth_date": "1749-08-28",
+   "death_date": "1832-03-22",
+   "lifespan_years": 82
+  },
+  {
+   "external_key": "enwiki:Lord Byron",
+   "subject_key": "byron",
+   "deck": "world-writers-poets-1",
+   "title": "Lord Byron",
+   "subtitle": "İngiliz şair · Don Juan",
+   "title_lang": "tr",
+   "popularity": 65,
+   "tags": [
+    "Kıta: Avrupa"
+   ],
+   "source_url": "https://en.wikipedia.org/wiki/Lord_Byron",
+   "birth_date": "1788-01-22",
+   "death_date": "1824-04-19",
+   "lifespan_years": 36
+  },
+  {
+   "external_key": "enwiki:Alexander Pushkin",
+   "subject_key": "puskin",
+   "deck": "world-writers-poets-1",
+   "title": "Puşkin",
+   "subtitle": "Rus şair · Yevgeni Onegin",
+   "title_lang": "tr",
+   "popularity": 80,
+   "tags": [
+    "Kıta: Avrupa"
+   ],
+   "source_url": "https://en.wikipedia.org/wiki/Alexander_Pushkin",
+   "birth_date": "1799-06-06",
+   "death_date": "1837-02-10",
+   "lifespan_years": 37
+  },
+  {
+   "external_key": "enwiki:Edgar Allan Poe",
+   "subject_key": "poe",
+   "deck": "world-writers-poets-1",
+   "title": "Edgar Allan Poe",
+   "subtitle": "ABD'li şair ve öykücü · Kuzgun",
+   "title_lang": "tr",
+   "popularity": 80,
+   "tags": [
+    "Kıta: Amerika"
+   ],
+   "source_url": "https://en.wikipedia.org/wiki/Edgar_Allan_Poe",
+   "birth_date": "1809-01-19",
+   "death_date": "1849-10-07",
+   "lifespan_years": 40
+  },
+  {
+   "external_key": "enwiki:Walt Whitman",
+   "subject_key": "whitman",
+   "deck": "world-writers-poets-1",
+   "title": "Walt Whitman",
+   "subtitle": "ABD'li şair · Çimen Yaprakları",
+   "title_lang": "tr",
+   "popularity": 55,
+   "tags": [
+    "Kıta: Amerika"
+   ],
+   "source_url": "https://en.wikipedia.org/wiki/Walt_Whitman",
+   "birth_date": "1819-05-31",
+   "death_date": "1892-03-26",
+   "lifespan_years": 72
+  },
+  {
+   "external_key": "enwiki:Charles Baudelaire",
+   "subject_key": "baudelaire",
+   "deck": "world-writers-poets-1",
+   "title": "Baudelaire",
+   "subtitle": "Fransız şair · Kötülük Çiçekleri",
+   "title_lang": "tr",
+   "popularity": 70,
+   "tags": [
+    "Kıta: Avrupa"
+   ],
+   "source_url": "https://en.wikipedia.org/wiki/Charles_Baudelaire",
+   "birth_date": "1821-04-09",
+   "death_date": "1867-08-31",
+   "lifespan_years": 46
+  },
+  {
+   "external_key": "enwiki:Arthur Rimbaud",
+   "subject_key": "rimbaud",
+   "deck": "world-writers-poets-1",
+   "title": "Rimbaud",
+   "subtitle": "Fransız şair · Cehennemde Bir Mevsim",
+   "title_lang": "tr",
+   "popularity": 65,
+   "tags": [
+    "Kıta: Avrupa"
+   ],
+   "source_url": "https://en.wikipedia.org/wiki/Arthur_Rimbaud",
+   "birth_date": "1854-10-20",
+   "death_date": "1891-11-10",
+   "lifespan_years": 37
+  },
+  {
+   "external_key": "enwiki:Rabindranath Tagore",
+   "subject_key": "tagore",
+   "deck": "world-writers-poets-1",
+   "title": "Tagore",
+   "subtitle": "Hint şair · Gitanjali",
+   "title_lang": "tr",
+   "popularity": 60,
+   "tags": [
+    "Kıta: Asya"
+   ],
+   "source_url": "https://en.wikipedia.org/wiki/Rabindranath_Tagore",
+   "birth_date": "1861-05-07",
+   "death_date": "1941-08-07",
+   "lifespan_years": 80
+  },
+  {
+   "external_key": "enwiki:Rainer Maria Rilke",
+   "subject_key": "rilke",
+   "deck": "world-writers-poets-1",
+   "title": "Rilke",
+   "subtitle": "Avusturyalı şair · Genç Bir Şaire Mektuplar",
+   "title_lang": "tr",
+   "popularity": 65,
+   "tags": [
+    "Kıta: Avrupa"
+   ],
+   "source_url": "https://en.wikipedia.org/wiki/Rainer_Maria_Rilke",
+   "birth_date": "1875-12-04",
+   "death_date": "1926-12-29",
+   "lifespan_years": 51
+  },
+  {
+   "external_key": "enwiki:Federico García Lorca",
+   "subject_key": "lorca",
+   "deck": "world-writers-poets-1",
+   "title": "Lorca",
+   "subtitle": "İspanyol şair · Kanlı Düğün",
+   "title_lang": "tr",
+   "popularity": 60,
+   "tags": [
+    "Kıta: Avrupa"
+   ],
+   "source_url": "https://en.wikipedia.org/wiki/Federico_García_Lorca",
+   "birth_date": "1898-06-05",
+   "death_date": "1936-08-18",
+   "lifespan_years": 38
+  },
+  {
+   "external_key": "enwiki:Pablo Neruda",
+   "subject_key": "neruda",
+   "deck": "world-writers-poets-1",
+   "title": "Pablo Neruda",
+   "subtitle": "Şilili şair · Yirmi Aşk Şiiri",
+   "title_lang": "tr",
+   "popularity": 70,
+   "tags": [
+    "Kıta: Amerika"
+   ],
+   "source_url": "https://en.wikipedia.org/wiki/Pablo_Neruda",
+   "birth_date": "1904-07-12",
+   "death_date": "1973-09-23",
+   "lifespan_years": 69
+  },
+  {
+   "external_key": "enwiki:Charles Bukowski",
+   "subject_key": "bukowski",
+   "deck": "world-writers-poets-1",
+   "title": "Charles Bukowski",
+   "subtitle": "ABD'li şair · Ekmek Arası",
+   "title_lang": "tr",
+   "popularity": 65,
+   "tags": [
+    "Kıta: Amerika"
+   ],
+   "source_url": "https://en.wikipedia.org/wiki/Charles_Bukowski",
+   "birth_date": "1920-08-16",
+   "death_date": "1994-03-09",
+   "lifespan_years": 73
+  },
+  {
+   "external_key": "enwiki:William Blake",
+   "subject_key": "blake",
+   "deck": "world-writers-poets-2",
+   "title": "William Blake",
+   "subtitle": "İngiliz şair ve ressam · Kaplan",
+   "title_lang": "tr",
+   "popularity": 50,
+   "tags": [
+    "Kıta: Avrupa"
+   ],
+   "source_url": "https://en.wikipedia.org/wiki/William_Blake",
+   "birth_date": "1757-11-28",
+   "death_date": "1827-08-12",
+   "lifespan_years": 69
+  },
+  {
+   "external_key": "enwiki:Percy Bysshe Shelley",
+   "subject_key": "shelley",
+   "deck": "world-writers-poets-2",
+   "title": "Percy Shelley",
+   "subtitle": "İngiliz şair · Ozymandias",
+   "title_lang": "tr",
+   "popularity": 45,
+   "tags": [
+    "Kıta: Avrupa"
+   ],
+   "source_url": "https://en.wikipedia.org/wiki/Percy_Bysshe_Shelley",
+   "birth_date": "1792-08-04",
+   "death_date": "1822-07-08",
+   "lifespan_years": 29
+  },
+  {
+   "external_key": "enwiki:John Keats",
+   "subject_key": "keats",
+   "deck": "world-writers-poets-2",
+   "title": "John Keats",
+   "subtitle": "İngiliz şair · Bir Bülbüle Gazel",
+   "title_lang": "tr",
+   "popularity": 45,
+   "tags": [
+    "Kıta: Avrupa"
+   ],
+   "source_url": "https://en.wikipedia.org/wiki/John_Keats",
+   "birth_date": "1795-10-31",
+   "death_date": "1821-02-23",
+   "lifespan_years": 25
+  },
+  {
+   "external_key": "enwiki:Heinrich Heine",
+   "subject_key": "heine",
+   "deck": "world-writers-poets-2",
+   "title": "Heinrich Heine",
+   "subtitle": "Alman şair · Şarkılar Kitabı",
+   "title_lang": "tr",
+   "popularity": 50,
+   "tags": [
+    "Kıta: Avrupa"
+   ],
+   "source_url": "https://en.wikipedia.org/wiki/Heinrich_Heine",
+   "birth_date": "1797-12-13",
+   "death_date": "1856-02-17",
+   "lifespan_years": 58
+  },
+  {
+   "external_key": "enwiki:Mikhail Lermontov",
+   "subject_key": "lermontov",
+   "deck": "world-writers-poets-2",
+   "title": "Lermontov",
+   "subtitle": "Rus şair · Zamanımızın Bir Kahramanı",
+   "title_lang": "tr",
+   "popularity": 55,
+   "tags": [
+    "Kıta: Avrupa"
+   ],
+   "source_url": "https://en.wikipedia.org/wiki/Mikhail_Lermontov",
+   "birth_date": "1814-10-15",
+   "death_date": "1841-07-27",
+   "lifespan_years": 26
+  },
+  {
+   "external_key": "enwiki:Emily Dickinson",
+   "subject_key": "dickinson",
+   "deck": "world-writers-poets-2",
+   "title": "Emily Dickinson",
+   "subtitle": "ABD'li şair",
+   "title_lang": "tr",
+   "popularity": 50,
+   "tags": [
+    "Kıta: Amerika"
+   ],
+   "source_url": "https://en.wikipedia.org/wiki/Emily_Dickinson",
+   "birth_date": "1830-12-10",
+   "death_date": "1886-05-15",
+   "lifespan_years": 55
+  },
+  {
+   "external_key": "enwiki:Paul Verlaine",
+   "subject_key": "verlaine",
+   "deck": "world-writers-poets-2",
+   "title": "Paul Verlaine",
+   "subtitle": "Fransız şair · Satürn Şiirleri",
+   "title_lang": "tr",
+   "popularity": 45,
+   "tags": [
+    "Kıta: Avrupa"
+   ],
+   "source_url": "https://en.wikipedia.org/wiki/Paul_Verlaine",
+   "birth_date": "1844-03-30",
+   "death_date": "1896-01-08",
+   "lifespan_years": 51
+  },
+  {
+   "external_key": "enwiki:Kahlil Gibran",
+   "subject_key": "gibran",
+   "deck": "world-writers-poets-2",
+   "title": "Halil Cibran",
+   "subtitle": "Lübnanlı şair · Ermiş",
+   "title_lang": "tr",
+   "popularity": 60,
+   "tags": [],
+   "source_url": "https://en.wikipedia.org/wiki/Kahlil_Gibran",
+   "birth_date": "1883-01-06",
+   "death_date": "1931-04-10",
+   "lifespan_years": 48
+  },
+  {
+   "external_key": "enwiki:Fernando Pessoa",
+   "subject_key": "pessoa",
+   "deck": "world-writers-poets-2",
+   "title": "Fernando Pessoa",
+   "subtitle": "Portekizli şair · Huzursuzluğun Kitabı",
+   "title_lang": "tr",
+   "popularity": 55,
+   "tags": [
+    "Kıta: Avrupa"
+   ],
+   "source_url": "https://en.wikipedia.org/wiki/Fernando_Pessoa",
+   "birth_date": "1888-06-13",
+   "death_date": "1935-11-30",
+   "lifespan_years": 47
+  },
+  {
+   "external_key": "enwiki:Vladimir Mayakovsky",
+   "subject_key": "mayakovski",
+   "deck": "world-writers-poets-2",
+   "title": "Mayakovski",
+   "subtitle": "Rus şair · Pantolonlu Bulut",
+   "title_lang": "tr",
+   "popularity": 55,
+   "tags": [
+    "Kıta: Avrupa"
+   ],
+   "source_url": "https://en.wikipedia.org/wiki/Vladimir_Mayakovsky",
+   "birth_date": "1893-07-19",
+   "death_date": "1930-04-14",
+   "lifespan_years": 36
+  },
+  {
+   "external_key": "enwiki:Jacques Prévert",
+   "subject_key": "prevert",
+   "deck": "world-writers-poets-2",
+   "title": "Jacques Prévert",
+   "subtitle": "Fransız şair · Sözcükler",
+   "title_lang": "tr",
+   "popularity": 50,
+   "tags": [
+    "Kıta: Avrupa"
+   ],
+   "source_url": "https://en.wikipedia.org/wiki/Jacques_Prévert",
+   "birth_date": "1900-02-04",
+   "death_date": "1977-04-11",
+   "lifespan_years": 77
+  },
+  {
+   "external_key": "enwiki:Sylvia Plath",
+   "subject_key": "plath",
+   "deck": "world-writers-poets-2",
+   "title": "Sylvia Plath",
+   "subtitle": "ABD'li şair · Sırça Fanus",
+   "title_lang": "tr",
+   "popularity": 50,
+   "tags": [
+    "Kıta: Amerika"
+   ],
+   "source_url": "https://en.wikipedia.org/wiki/Sylvia_Plath",
+   "birth_date": "1932-10-27",
+   "death_date": "1963-02-11",
+   "lifespan_years": 30
+  },
+  {
+   "external_key": "enwiki:Jane Austen",
+   "subject_key": "jane-austen",
+   "deck": "world-writers-novelists-1",
+   "title": "Jane Austen",
+   "subtitle": "İngiliz romancı · Aşk ve Gurur",
+   "title_lang": "tr",
+   "popularity": 75,
+   "tags": [
+    "Kıta: Avrupa"
+   ],
+   "source_url": "https://en.wikipedia.org/wiki/Jane_Austen",
+   "birth_date": "1775-12-16",
+   "death_date": "1817-07-18",
+   "lifespan_years": 41
+  },
+  {
+   "external_key": "enwiki:Victor Hugo",
+   "subject_key": "victor-hugo",
+   "deck": "world-writers-novelists-1",
+   "title": "Victor Hugo",
+   "subtitle": "Fransız romancı · Sefiller",
+   "title_lang": "tr",
+   "popularity": 90,
+   "tags": [
+    "Kıta: Avrupa"
+   ],
+   "source_url": "https://en.wikipedia.org/wiki/Victor_Hugo",
+   "birth_date": "1802-02-26",
+   "death_date": "1885-05-22",
+   "lifespan_years": 83
+  },
+  {
+   "external_key": "enwiki:Charles Dickens",
+   "subject_key": "dickens",
+   "deck": "world-writers-novelists-1",
+   "title": "Charles Dickens",
+   "subtitle": "İngiliz romancı · Oliver Twist",
+   "title_lang": "tr",
+   "popularity": 85,
+   "tags": [
+    "Kıta: Avrupa"
+   ],
+   "source_url": "https://en.wikipedia.org/wiki/Charles_Dickens",
+   "birth_date": "1812-02-07",
+   "death_date": "1870-06-09",
+   "lifespan_years": 58
+  },
+  {
+   "external_key": "enwiki:Fyodor Dostoevsky",
+   "subject_key": "dostoyevski",
+   "deck": "world-writers-novelists-1",
+   "title": "Dostoyevski",
+   "subtitle": "Rus romancı · Suç ve Ceza",
+   "title_lang": "tr",
+   "popularity": 95,
+   "tags": [
+    "Kıta: Avrupa"
+   ],
+   "source_url": "https://en.wikipedia.org/wiki/Fyodor_Dostoevsky",
+   "birth_date": "1821-11-11",
+   "death_date": "1881-02-09",
+   "lifespan_years": 59
+  },
+  {
+   "external_key": "enwiki:Leo Tolstoy",
+   "subject_key": "tolstoy",
+   "deck": "world-writers-novelists-1",
+   "title": "Tolstoy",
+   "subtitle": "Rus romancı · Savaş ve Barış",
+   "title_lang": "tr",
+   "popularity": 95,
+   "tags": [
+    "Kıta: Avrupa"
+   ],
+   "source_url": "https://en.wikipedia.org/wiki/Leo_Tolstoy",
+   "birth_date": "1828-09-09",
+   "death_date": "1910-11-20",
+   "lifespan_years": 82
+  },
+  {
+   "external_key": "enwiki:Mark Twain",
+   "subject_key": "mark-twain",
+   "deck": "world-writers-novelists-1",
+   "title": "Mark Twain",
+   "subtitle": "ABD'li romancı · Tom Sawyer'ın Maceraları",
+   "title_lang": "tr",
+   "popularity": 80,
+   "tags": [
+    "Kıta: Amerika"
+   ],
+   "source_url": "https://en.wikipedia.org/wiki/Mark_Twain",
+   "birth_date": "1835-11-30",
+   "death_date": "1910-04-21",
+   "lifespan_years": 74
+  },
+  {
+   "external_key": "enwiki:Oscar Wilde",
+   "subject_key": "oscar-wilde",
+   "deck": "world-writers-novelists-1",
+   "title": "Oscar Wilde",
+   "subtitle": "İrlandalı yazar · Dorian Gray'in Portresi",
+   "title_lang": "tr",
+   "popularity": 80,
+   "tags": [
+    "Kıta: Avrupa"
+   ],
+   "source_url": "https://en.wikipedia.org/wiki/Oscar_Wilde",
+   "birth_date": "1854-10-16",
+   "death_date": "1900-11-30",
+   "lifespan_years": 46
+  },
+  {
+   "external_key": "enwiki:Stefan Zweig",
+   "subject_key": "stefan-zweig",
+   "deck": "world-writers-novelists-1",
+   "title": "Stefan Zweig",
+   "subtitle": "Avusturyalı yazar · Satranç",
+   "title_lang": "tr",
+   "popularity": 90,
+   "tags": [
+    "Kıta: Avrupa"
+   ],
+   "source_url": "https://en.wikipedia.org/wiki/Stefan_Zweig",
+   "birth_date": "1881-11-28",
+   "death_date": "1942-02-22",
+   "lifespan_years": 60
+  },
+  {
+   "external_key": "enwiki:Franz Kafka",
+   "subject_key": "kafka",
+   "deck": "world-writers-novelists-1",
+   "title": "Franz Kafka",
+   "subtitle": "Prag doğumlu yazar · Dönüşüm",
+   "title_lang": "tr",
+   "popularity": 90,
+   "tags": [
+    "Kıta: Avrupa"
+   ],
+   "source_url": "https://en.wikipedia.org/wiki/Franz_Kafka",
+   "birth_date": "1883-07-03",
+   "death_date": "1924-06-03",
+   "lifespan_years": 40
+  },
+  {
+   "external_key": "enwiki:Ernest Hemingway",
+   "subject_key": "hemingway",
+   "deck": "world-writers-novelists-1",
+   "title": "Ernest Hemingway",
+   "subtitle": "ABD'li romancı · Yaşlı Adam ve Deniz",
+   "title_lang": "tr",
+   "popularity": 85,
+   "tags": [
+    "Kıta: Amerika"
+   ],
+   "source_url": "https://en.wikipedia.org/wiki/Ernest_Hemingway",
+   "birth_date": "1899-07-21",
+   "death_date": "1961-07-02",
+   "lifespan_years": 61
+  },
+  {
+   "external_key": "enwiki:George Orwell",
+   "subject_key": "orwell",
+   "deck": "world-writers-novelists-1",
+   "title": "George Orwell",
+   "subtitle": "İngiliz romancı · Hayvan Çiftliği",
+   "title_lang": "tr",
+   "popularity": 95,
+   "tags": [
+    "Kıta: Avrupa"
+   ],
+   "source_url": "https://en.wikipedia.org/wiki/George_Orwell",
+   "birth_date": "1903-06-25",
+   "death_date": "1950-01-21",
+   "lifespan_years": 46
+  },
+  {
+   "external_key": "enwiki:Chinghiz Aitmatov",
+   "subject_key": "aytmatov",
+   "deck": "world-writers-novelists-1",
+   "title": "Cengiz Aytmatov",
+   "subtitle": "Kırgız romancı · Gün Olur Asra Bedel",
+   "title_lang": "tr",
+   "popularity": 75,
+   "tags": [
+    "Kıta: Asya"
+   ],
+   "source_url": "https://en.wikipedia.org/wiki/Chinghiz_Aitmatov",
+   "birth_date": "1928-12-12",
+   "death_date": "2008-06-10",
+   "lifespan_years": 79
+  },
+  {
+   "external_key": "enwiki:Jonathan Swift",
+   "subject_key": "jonathan-swift",
+   "deck": "world-writers-novelists-2",
+   "title": "Jonathan Swift",
+   "subtitle": "İrlandalı yazar · Gulliver'in Gezileri",
+   "title_lang": "tr",
+   "popularity": 60,
+   "tags": [
+    "Kıta: Avrupa"
+   ],
+   "source_url": "https://en.wikipedia.org/wiki/Jonathan_Swift",
+   "birth_date": "1667-11-30",
+   "death_date": "1745-10-19",
+   "lifespan_years": 77
+  },
+  {
+   "external_key": "enwiki:Honoré de Balzac",
+   "subject_key": "balzac",
+   "deck": "world-writers-novelists-2",
+   "title": "Balzac",
+   "subtitle": "Fransız romancı · Goriot Baba",
+   "title_lang": "tr",
+   "popularity": 65,
+   "tags": [
+    "Kıta: Avrupa"
+   ],
+   "source_url": "https://en.wikipedia.org/wiki/Honoré_de_Balzac",
+   "birth_date": "1799-05-20",
+   "death_date": "1850-08-18",
+   "lifespan_years": 51
+  },
+  {
+   "external_key": "enwiki:Alexandre Dumas",
+   "subject_key": "alexandre-dumas",
+   "deck": "world-writers-novelists-2",
+   "title": "Alexandre Dumas",
+   "subtitle": "Fransız romancı · Üç Silahşörler",
+   "title_lang": "tr",
+   "popularity": 75,
+   "tags": [
+    "Kıta: Avrupa"
+   ],
+   "source_url": "https://en.wikipedia.org/wiki/Alexandre_Dumas",
+   "birth_date": "1802-07-24",
+   "death_date": "1870-12-05",
+   "lifespan_years": 68
+  },
+  {
+   "external_key": "enwiki:Nikolai Gogol",
+   "subject_key": "gogol",
+   "deck": "world-writers-novelists-2",
+   "title": "Gogol",
+   "subtitle": "Rus yazar · Ölü Canlar",
+   "title_lang": "tr",
+   "popularity": 65,
+   "tags": [
+    "Kıta: Avrupa"
+   ],
+   "source_url": "https://en.wikipedia.org/wiki/Nikolai_Gogol",
+   "birth_date": "1809-04-01",
+   "death_date": "1852-03-04",
+   "lifespan_years": 42
+  },
+  {
+   "external_key": "enwiki:Jules Verne",
+   "subject_key": "jules-verne",
+   "deck": "world-writers-novelists-2",
+   "title": "Jules Verne",
+   "subtitle": "Fransız romancı · 80 Günde Devr-i Âlem",
+   "title_lang": "tr",
+   "popularity": 85,
+   "tags": [
+    "Kıta: Avrupa"
+   ],
+   "source_url": "https://en.wikipedia.org/wiki/Jules_Verne",
+   "birth_date": "1828-02-08",
+   "death_date": "1905-03-24",
+   "lifespan_years": 77
+  },
+  {
+   "external_key": "enwiki:Arthur Conan Doyle",
+   "subject_key": "conan-doyle",
+   "deck": "world-writers-novelists-2",
+   "title": "Arthur Conan Doyle",
+   "subtitle": "İskoç yazar · Sherlock Holmes",
+   "title_lang": "tr",
+   "popularity": 75,
+   "tags": [
+    "Kıta: Avrupa"
+   ],
+   "source_url": "https://en.wikipedia.org/wiki/Arthur_Conan_Doyle",
+   "birth_date": "1859-05-22",
+   "death_date": "1930-07-07",
+   "lifespan_years": 71
+  },
+  {
+   "external_key": "enwiki:Jack London",
+   "subject_key": "jack-london",
+   "deck": "world-writers-novelists-2",
+   "title": "Jack London",
+   "subtitle": "ABD'li romancı · Beyaz Diş",
+   "title_lang": "tr",
+   "popularity": 70,
+   "tags": [
+    "Kıta: Amerika"
+   ],
+   "source_url": "https://en.wikipedia.org/wiki/Jack_London",
+   "birth_date": "1876-01-12",
+   "death_date": "1916-11-22",
+   "lifespan_years": 40
+  },
+  {
+   "external_key": "enwiki:Hermann Hesse",
+   "subject_key": "hesse",
+   "deck": "world-writers-novelists-2",
+   "title": "Hermann Hesse",
+   "subtitle": "Alman romancı · Siddhartha",
+   "title_lang": "tr",
+   "popularity": 75,
+   "tags": [
+    "Kıta: Avrupa"
+   ],
+   "source_url": "https://en.wikipedia.org/wiki/Hermann_Hesse",
+   "birth_date": "1877-07-02",
+   "death_date": "1962-08-09",
+   "lifespan_years": 85
+  },
+  {
+   "external_key": "enwiki:Agatha Christie",
+   "subject_key": "agatha-christie",
+   "deck": "world-writers-novelists-2",
+   "title": "Agatha Christie",
+   "subtitle": "İngiliz polisiye yazarı · Doğu Ekspresinde Cinayet",
+   "title_lang": "tr",
+   "popularity": 85,
+   "tags": [
+    "Kıta: Avrupa"
+   ],
+   "source_url": "https://en.wikipedia.org/wiki/Agatha_Christie",
+   "birth_date": "1890-09-15",
+   "death_date": "1976-01-12",
+   "lifespan_years": 85
+  },
+  {
+   "external_key": "enwiki:John Steinbeck",
+   "subject_key": "steinbeck",
+   "deck": "world-writers-novelists-2",
+   "title": "John Steinbeck",
+   "subtitle": "ABD'li romancı · Fareler ve İnsanlar",
+   "title_lang": "tr",
+   "popularity": 75,
+   "tags": [
+    "Kıta: Amerika"
+   ],
+   "source_url": "https://en.wikipedia.org/wiki/John_Steinbeck",
+   "birth_date": "1902-02-27",
+   "death_date": "1968-12-20",
+   "lifespan_years": 66
+  },
+  {
+   "external_key": "enwiki:Albert Camus",
+   "subject_key": "camus",
+   "deck": "world-writers-novelists-2",
+   "title": "Albert Camus",
+   "subtitle": "Fransız yazar · Yabancı",
+   "title_lang": "tr",
+   "popularity": 85,
+   "tags": [
+    "Kıta: Avrupa"
+   ],
+   "source_url": "https://en.wikipedia.org/wiki/Albert_Camus",
+   "birth_date": "1913-11-07",
+   "death_date": "1960-01-04",
+   "lifespan_years": 46
+  },
+  {
+   "external_key": "enwiki:Umberto Eco",
+   "subject_key": "umberto-eco",
+   "deck": "world-writers-novelists-2",
+   "title": "Umberto Eco",
+   "subtitle": "İtalyan romancı · Gülün Adı",
+   "title_lang": "tr",
+   "popularity": 70,
+   "tags": [
+    "Kıta: Avrupa"
+   ],
+   "source_url": "https://en.wikipedia.org/wiki/Umberto_Eco",
+   "birth_date": "1932-01-05",
+   "death_date": "2016-02-19",
+   "lifespan_years": 84
+  }
+ ]
+}

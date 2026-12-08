@@ -1,0 +1,205 @@
+{
+ "card_type": "world_lakes",
+ "definition": {
+  "key": "world_lakes",
+  "name": "Dünya gölü",
+  "emoji": "🏞️",
+  "description": "Dünyanın tanınmış 12 gölü (Türkiye dışı); alanlar İngilizce Vikipedi \"List of lakes by area\" geleneksel listesinden, okunma 2026-12-08. Göl alanı mevsime ve kaynağa göre değişir.",
+  "attributes": [
+   {
+    "key": "area",
+    "name": "Yüzölçümü",
+    "value_type": "number",
+    "unit": "km²",
+    "decimal_places": 0,
+    "lower_label": "daha küçük",
+    "higher_label": "daha büyük",
+    "required": true
+   }
+  ],
+  "fields": []
+ },
+ "decks": [
+  {
+   "key": "world-lakes-1",
+   "name": "Göller",
+   "category": [
+    "Coğrafya",
+    "Dünyanın doğası",
+    "Göller"
+   ],
+   "attributes": [
+    "area"
+   ],
+   "price": null
+  }
+ ],
+ "cards": [
+  {
+   "external_key": "enwiki:Caspian Sea",
+   "subject_key": "hazar-denizi",
+   "deck": "world-lakes-1",
+   "title": "Hazar Denizi",
+   "subtitle": "Rusya, İran, Kazakistan, Azerbaycan, Türkmenistan",
+   "title_lang": "tr",
+   "popularity": 90,
+   "tags": [],
+   "source_url": "https://en.wikipedia.org/wiki/List_of_lakes_by_area",
+   "area": 389000
+  },
+  {
+   "external_key": "enwiki:Lake Superior",
+   "subject_key": "superior-golu",
+   "deck": "world-lakes-1",
+   "title": "Superior Gölü",
+   "subtitle": "ABD / Kanada · Büyük Göller",
+   "title_lang": "tr",
+   "popularity": 45,
+   "tags": [
+    "Kıta: Amerika"
+   ],
+   "source_url": "https://en.wikipedia.org/wiki/List_of_lakes_by_area",
+   "area": 82100
+  },
+  {
+   "external_key": "enwiki:Lake Victoria",
+   "subject_key": "victoria-golu",
+   "deck": "world-lakes-1",
+   "title": "Victoria Gölü",
+   "subtitle": "Uganda, Kenya, Tanzanya",
+   "title_lang": "tr",
+   "popularity": 65,
+   "tags": [
+    "Kıta: Afrika"
+   ],
+   "source_url": "https://en.wikipedia.org/wiki/List_of_lakes_by_area",
+   "area": 59940
+  },
+  {
+   "external_key": "enwiki:Lake Tanganyika",
+   "subject_key": "tanganika-golu",
+   "deck": "world-lakes-1",
+   "title": "Tanganika Gölü",
+   "subtitle": "Tanzanya, Kongo DC, Burundi, Zambiya",
+   "title_lang": "tr",
+   "popularity": 45,
+   "tags": [
+    "Kıta: Afrika"
+   ],
+   "source_url": "https://en.wikipedia.org/wiki/List_of_lakes_by_area",
+   "area": 32900
+  },
+  {
+   "external_key": "enwiki:Lake Baikal",
+   "subject_key": "baykal-golu",
+   "deck": "world-lakes-1",
+   "title": "Baykal Gölü",
+   "subtitle": "Rusya · Sibirya",
+   "title_lang": "tr",
+   "popularity": 80,
+   "tags": [
+    "Kıta: Asya"
+   ],
+   "source_url": "https://en.wikipedia.org/wiki/List_of_lakes_by_area",
+   "area": 31722
+  },
+  {
+   "external_key": "enwiki:Lake Erie",
+   "subject_key": "erie-golu",
+   "deck": "world-lakes-1",
+   "title": "Erie Gölü",
+   "subtitle": "ABD / Kanada · Büyük Göller",
+   "title_lang": "tr",
+   "popularity": 40,
+   "tags": [
+    "Kıta: Amerika"
+   ],
+   "source_url": "https://en.wikipedia.org/wiki/List_of_lakes_by_area",
+   "area": 25667
+  },
+  {
+   "external_key": "enwiki:Lake Ontario",
+   "subject_key": "ontario-golu",
+   "deck": "world-lakes-1",
+   "title": "Ontario Gölü",
+   "subtitle": "ABD / Kanada · Büyük Göller",
+   "title_lang": "tr",
+   "popularity": 50,
+   "tags": [
+    "Kıta: Amerika"
+   ],
+   "source_url": "https://en.wikipedia.org/wiki/List_of_lakes_by_area",
+   "area": 19011
+  },
+  {
+   "external_key": "enwiki:Lake Ladoga",
+   "subject_key": "ladoga-golu",
+   "deck": "world-lakes-1",
+   "title": "Ladoga Gölü",
+   "subtitle": "Rusya",
+   "title_lang": "tr",
+   "popularity": 35,
+   "tags": [
+    "Kıta: Avrupa"
+   ],
+   "source_url": "https://en.wikipedia.org/wiki/List_of_lakes_by_area",
+   "area": 17700
+  },
+  {
+   "external_key": "enwiki:Lake Titicaca",
+   "subject_key": "titicaca-golu",
+   "deck": "world-lakes-1",
+   "title": "Titicaca Gölü",
+   "subtitle": "Peru / Bolivya · And Dağları",
+   "title_lang": "tr",
+   "popularity": 55,
+   "tags": [
+    "Kıta: Amerika"
+   ],
+   "source_url": "https://en.wikipedia.org/wiki/List_of_lakes_by_area",
+   "area": 8372
+  },
+  {
+   "external_key": "enwiki:Issyk-Kul",
+   "subject_key": "issik-gol",
+   "deck": "world-lakes-1",
+   "title": "Isık Göl",
+   "subtitle": "Kırgızistan",
+   "title_lang": "tr",
+   "popularity": 50,
+   "tags": [
+    "Kıta: Asya"
+   ],
+   "source_url": "https://en.wikipedia.org/wiki/List_of_lakes_by_area",
+   "area": 6236
+  },
+  {
+   "external_key": "enwiki:Vänern",
+   "subject_key": "vanern-golu",
+   "deck": "world-lakes-1",
+   "title": "Vänern Gölü",
+   "subtitle": "İsveç",
+   "title_lang": "tr",
+   "popularity": 30,
+   "tags": [
+    "Kıta: Avrupa"
+   ],
+   "source_url": "https://en.wikipedia.org/wiki/List_of_lakes_by_area",
+   "area": 5650
+  },
+  {
+   "external_key": "enwiki:Lake Tana",
+   "subject_key": "tana-golu",
+   "deck": "world-lakes-1",
+   "title": "Tana Gölü",
+   "subtitle": "Etiyopya · Mavi Nil'in kaynağı",
+   "title_lang": "tr",
+   "popularity": 30,
+   "tags": [
+    "Kıta: Afrika"
+   ],
+   "source_url": "https://en.wikipedia.org/wiki/List_of_lakes_by_area",
+   "area": 3200
+  }
+ ]
+}
