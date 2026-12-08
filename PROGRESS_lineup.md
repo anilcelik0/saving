@@ -506,6 +506,11 @@ Rules: CLAUDE.md rule 8, `docs/CARDS_lineup.md`. Done in one go by request; push
   attribution, e.g. in the long-press menu), `image_kind` own / representative; emoji stays the fallback; the line
   card shows the image on the left and the value on the right (design canvas 6mR91PT1pZZ5icE5snvsoL). **After** the card hierarchy and card collection are finished (`docs/HIERARCHY_lineup.md`); then the real
   decks are loaded.
+- [ ] **11.10** Card collection, full plan (started 2026-12-08 by request: Opus agents, no approval per deck, written
+  straight to the DB in tree order, before 11.9). Tracking, set list and the shared attribute registry:
+  `docs/COLLECTION_lineup.md`. One JSON set per play category in `lineup_cards/datasets/`, loaded with
+  `load_lineup_sets <set>`; full 12-card decks publish on load. Until 11.9: shared topics sit under one parent only,
+  series show as separate decks (İller's 9-card last deck stays unpublished), no age display, no images.
 - 9.5 additions: drop the unused `Run.difficulty` / `filter_*` columns, `FilterUnlock`, the `lives` compat key.
 
 ## Phase 9: Release
