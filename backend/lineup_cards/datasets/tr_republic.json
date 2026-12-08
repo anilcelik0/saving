@@ -1,0 +1,1157 @@
+{
+  "card_type": "tr_republic",
+  "definition": {
+    "key": "tr_republic",
+    "name": "Kurtuluş Savaşı ve Cumhuriyet olayı",
+    "emoji": "🇹🇷",
+    "description": "Kurtuluş Savaşı (1918-1923) ve Cumhuriyet dönemi (1923-1952) olayları ve inkılapları. Tarihler: Kültür ve Turizm Bakanlığı Atatürk kronolojisi (yıl sayfaları); birkaç kartta ayrı kaynak.",
+    "attributes": [
+      {
+        "key": "event_date",
+        "name": "Tarih",
+        "value_type": "date",
+        "unit": "",
+        "decimal_places": 0,
+        "lower_label": "daha eski",
+        "higher_label": "daha yeni",
+        "required": true
+      }
+    ],
+    "fields": []
+  },
+  "meta": {
+    "built_at": "2026-12-08",
+    "sources": {
+      "event_date": "T.C. Kültür ve Turizm Bakanlığı, Atatürk kronolojisi 1918-1938 (https://www.ktb.gov.tr/EN-103931/1920.html vb.); istisnalar kartın source_url alanında"
+    }
+  },
+  "decks": [
+    {
+      "key": "tr_republic-war-1",
+      "name": "Kurtuluş Savaşı",
+      "category": [
+        "Tarih",
+        "Türk tarihi",
+        "Kurtuluş Savaşı ve Cumhuriyet",
+        "Kurtuluş Savaşı"
+      ],
+      "attributes": [
+        "event_date"
+      ],
+      "price": null
+    },
+    {
+      "key": "tr_republic-war-2",
+      "name": "Kurtuluş Savaşı 2",
+      "category": [
+        "Tarih",
+        "Türk tarihi",
+        "Kurtuluş Savaşı ve Cumhuriyet",
+        "Kurtuluş Savaşı"
+      ],
+      "attributes": [
+        "event_date"
+      ],
+      "price": null
+    },
+    {
+      "key": "tr_republic-war-3",
+      "name": "Kurtuluş Savaşı 3",
+      "category": [
+        "Tarih",
+        "Türk tarihi",
+        "Kurtuluş Savaşı ve Cumhuriyet",
+        "Kurtuluş Savaşı"
+      ],
+      "attributes": [
+        "event_date"
+      ],
+      "price": null
+    },
+    {
+      "key": "tr_republic-reforms-1",
+      "name": "Cumhuriyet ve inkılaplar",
+      "category": [
+        "Tarih",
+        "Türk tarihi",
+        "Kurtuluş Savaşı ve Cumhuriyet",
+        "Cumhuriyet ve inkılaplar"
+      ],
+      "attributes": [
+        "event_date"
+      ],
+      "price": null
+    },
+    {
+      "key": "tr_republic-reforms-2",
+      "name": "Cumhuriyet ve inkılaplar 2",
+      "category": [
+        "Tarih",
+        "Türk tarihi",
+        "Kurtuluş Savaşı ve Cumhuriyet",
+        "Cumhuriyet ve inkılaplar"
+      ],
+      "attributes": [
+        "event_date"
+      ],
+      "price": null
+    },
+    {
+      "key": "tr_republic-reforms-3",
+      "name": "Cumhuriyet ve inkılaplar 3",
+      "category": [
+        "Tarih",
+        "Türk tarihi",
+        "Kurtuluş Savaşı ve Cumhuriyet",
+        "Cumhuriyet ve inkılaplar"
+      ],
+      "attributes": [
+        "event_date"
+      ],
+      "price": null
+    }
+  ],
+  "cards": [
+    {
+      "external_key": "trrep:mondros",
+      "subject_key": "mondros",
+      "deck": "tr_republic-war-1",
+      "title": "Mondros Ateşkes Antlaşması",
+      "subtitle": "Limni adasında imzalandı",
+      "title_lang": "tr",
+      "popularity": 85,
+      "tags": [
+        "Tür: Antlaşma"
+      ],
+      "source_url": "https://www.ktb.gov.tr/EN-103929/1918.html",
+      "event_date": "1918-10-30"
+    },
+    {
+      "external_key": "trrep:samsun",
+      "subject_key": "samsun",
+      "deck": "tr_republic-war-1",
+      "title": "Mustafa Kemal'in Samsun'a çıkışı",
+      "subtitle": "Bandırma vapuruyla",
+      "title_lang": "tr",
+      "popularity": 98,
+      "tags": [
+        "Tür: Olay"
+      ],
+      "source_url": "https://www.ktb.gov.tr/EN-103930/1919.html",
+      "event_date": "1919-05-19"
+    },
+    {
+      "external_key": "trrep:erzurum-kongresi",
+      "subject_key": "erzurum-kongresi",
+      "deck": "tr_republic-war-1",
+      "title": "Erzurum Kongresi",
+      "subtitle": "Doğu illerinin temsilcileri",
+      "title_lang": "tr",
+      "popularity": 90,
+      "tags": [
+        "Tür: Kongre"
+      ],
+      "source_url": "https://www.ktb.gov.tr/EN-103930/1919.html",
+      "event_date": "1919-07-23"
+    },
+    {
+      "external_key": "trrep:misak-i-milli",
+      "subject_key": "misak-i-milli",
+      "deck": "tr_republic-war-1",
+      "title": "Misak-ı Milli'nin kabulü",
+      "subtitle": "Son Osmanlı Mebusan Meclisi",
+      "title_lang": "tr",
+      "popularity": 85,
+      "tags": [
+        "Tür: Karar"
+      ],
+      "source_url": "https://www.ktb.gov.tr/EN-103931/1920.html",
+      "event_date": "1920-01-28"
+    },
+    {
+      "external_key": "trrep:tbmm-acilis",
+      "subject_key": "tbmm-acilis",
+      "deck": "tr_republic-war-1",
+      "title": "TBMM'nin açılışı",
+      "subtitle": "Ankara",
+      "title_lang": "tr",
+      "popularity": 97,
+      "tags": [
+        "Tür: Olay"
+      ],
+      "source_url": "https://www.ktb.gov.tr/EN-103931/1920.html",
+      "event_date": "1920-04-23"
+    },
+    {
+      "external_key": "trrep:gumru",
+      "subject_key": "gumru",
+      "deck": "tr_republic-war-1",
+      "title": "Gümrü Antlaşması",
+      "subtitle": "Ermenistan ile",
+      "title_lang": "tr",
+      "popularity": 75,
+      "tags": [
+        "Tür: Antlaşma"
+      ],
+      "source_url": "https://www.ktb.gov.tr/EN-103931/1920.html",
+      "event_date": "1920-12-03"
+    },
+    {
+      "external_key": "trrep:teskilat-i-esasiye",
+      "subject_key": "teskilat-i-esasiye",
+      "deck": "tr_republic-war-1",
+      "title": "Teşkilat-ı Esasiye Kanunu",
+      "subtitle": "İlk anayasa",
+      "title_lang": "tr",
+      "popularity": 78,
+      "tags": [
+        "Tür: Kanun",
+        "Alan: Hukuk"
+      ],
+      "source_url": "https://www.ktb.gov.tr/EN-103932/1921.html",
+      "event_date": "1921-01-20"
+    },
+    {
+      "external_key": "trrep:moskova",
+      "subject_key": "moskova",
+      "deck": "tr_republic-war-1",
+      "title": "Moskova Antlaşması",
+      "subtitle": "Sovyet Rusya ile",
+      "title_lang": "tr",
+      "popularity": 72,
+      "tags": [
+        "Tür: Antlaşma"
+      ],
+      "source_url": "https://www.ktb.gov.tr/EN-103932/1921.html",
+      "event_date": "1921-03-16"
+    },
+    {
+      "external_key": "trrep:sakarya",
+      "subject_key": "sakarya",
+      "deck": "tr_republic-war-1",
+      "title": "Sakarya Meydan Muharebesi zaferi",
+      "subtitle": "22 gün 22 gece",
+      "title_lang": "tr",
+      "popularity": 92,
+      "tags": [
+        "Tür: Savaş"
+      ],
+      "source_url": "https://www.ktb.gov.tr/EN-103932/1921.html",
+      "event_date": "1921-09-13"
+    },
+    {
+      "external_key": "trrep:buyuk-taarruz",
+      "subject_key": "buyuk-taarruz",
+      "deck": "tr_republic-war-1",
+      "title": "Büyük Taarruz'un başlaması",
+      "subtitle": "Batı Cephesi",
+      "title_lang": "tr",
+      "popularity": 92,
+      "tags": [
+        "Tür: Savaş"
+      ],
+      "source_url": "https://www.ktb.gov.tr/EN-103933/1922.html",
+      "event_date": "1922-08-26"
+    },
+    {
+      "external_key": "trrep:izmir-kurtulus",
+      "subject_key": "izmir-kurtulus",
+      "deck": "tr_republic-war-1",
+      "title": "İzmir'in kurtuluşu",
+      "subtitle": "Türk ordusu şehre girdi",
+      "title_lang": "tr",
+      "popularity": 88,
+      "tags": [
+        "Tür: Olay"
+      ],
+      "source_url": "https://www.ktb.gov.tr/EN-103933/1922.html",
+      "event_date": "1922-09-09"
+    },
+    {
+      "external_key": "trrep:saltanat",
+      "subject_key": "saltanat",
+      "deck": "tr_republic-war-1",
+      "title": "Saltanatın kaldırılması",
+      "subtitle": "TBMM kararı",
+      "title_lang": "tr",
+      "popularity": 88,
+      "tags": [
+        "Tür: İnkılap",
+        "Alan: Siyaset"
+      ],
+      "source_url": "https://www.ktb.gov.tr/EN-103933/1922.html",
+      "event_date": "1922-11-01"
+    },
+    {
+      "external_key": "trrep:izmir-isgal",
+      "subject_key": "izmir-isgal",
+      "deck": "tr_republic-war-2",
+      "title": "İzmir'in işgali",
+      "subtitle": "Yunan askerleri karaya çıktı",
+      "title_lang": "tr",
+      "popularity": 88,
+      "tags": [
+        "Tür: Olay"
+      ],
+      "source_url": "https://www.ktb.gov.tr/EN-103930/1919.html",
+      "event_date": "1919-05-15"
+    },
+    {
+      "external_key": "trrep:amasya-genelgesi",
+      "subject_key": "amasya-genelgesi",
+      "deck": "tr_republic-war-2",
+      "title": "Amasya Genelgesi",
+      "subtitle": "\"Milletin istiklalini...\"",
+      "title_lang": "tr",
+      "popularity": 88,
+      "tags": [
+        "Tür: Genelge"
+      ],
+      "source_url": "https://www.ktb.gov.tr/EN-103930/1919.html",
+      "event_date": "1919-06-22"
+    },
+    {
+      "external_key": "trrep:sivas-kongresi",
+      "subject_key": "sivas-kongresi",
+      "deck": "tr_republic-war-2",
+      "title": "Sivas Kongresi",
+      "subtitle": "Ulusal kongre",
+      "title_lang": "tr",
+      "popularity": 90,
+      "tags": [
+        "Tür: Kongre"
+      ],
+      "source_url": "https://www.ktb.gov.tr/EN-103930/1919.html",
+      "event_date": "1919-09-04"
+    },
+    {
+      "external_key": "trrep:istanbul-isgal",
+      "subject_key": "istanbul-isgal",
+      "deck": "tr_republic-war-2",
+      "title": "İstanbul'un resmen işgali",
+      "subtitle": "İtilaf devletleri",
+      "title_lang": "tr",
+      "popularity": 78,
+      "tags": [
+        "Tür: Olay"
+      ],
+      "source_url": "https://www.ktb.gov.tr/EN-103931/1920.html",
+      "event_date": "1920-03-16"
+    },
+    {
+      "external_key": "trrep:sevr",
+      "subject_key": "sevr",
+      "deck": "tr_republic-war-2",
+      "title": "Sevr Antlaşması",
+      "subtitle": "İstanbul hükümeti imzaladı",
+      "title_lang": "tr",
+      "popularity": 88,
+      "tags": [
+        "Tür: Antlaşma"
+      ],
+      "source_url": "https://www.ktb.gov.tr/EN-103931/1920.html",
+      "event_date": "1920-08-10"
+    },
+    {
+      "external_key": "trrep:inonu-1",
+      "subject_key": "inonu-1",
+      "deck": "tr_republic-war-2",
+      "title": "I. İnönü Muharebesi zaferi",
+      "subtitle": "Batı Cephesi, düzenli ordu",
+      "title_lang": "tr",
+      "popularity": 85,
+      "tags": [
+        "Tür: Savaş"
+      ],
+      "source_url": "https://www.ktb.gov.tr/EN-103932/1921.html",
+      "event_date": "1921-01-10"
+    },
+    {
+      "external_key": "trrep:istiklal-marsi",
+      "subject_key": "istiklal-marsi",
+      "deck": "tr_republic-war-2",
+      "title": "İstiklal Marşı'nın kabulü",
+      "subtitle": "Mehmet Akif Ersoy",
+      "title_lang": "tr",
+      "popularity": 92,
+      "tags": [
+        "Tür: Karar",
+        "Alan: Kültür"
+      ],
+      "source_url": "https://www.ktb.gov.tr/EN-103932/1921.html",
+      "event_date": "1921-03-12"
+    },
+    {
+      "external_key": "trrep:inonu-2",
+      "subject_key": "inonu-2",
+      "deck": "tr_republic-war-2",
+      "title": "II. İnönü Muharebesi zaferi",
+      "subtitle": "\"Milletin makûs talihi\"",
+      "title_lang": "tr",
+      "popularity": 82,
+      "tags": [
+        "Tür: Savaş"
+      ],
+      "source_url": "https://acikbilim.yok.gov.tr/handle/20.500.12812/136752",
+      "event_date": "1921-04-01"
+    },
+    {
+      "external_key": "trrep:ankara-antlasmasi",
+      "subject_key": "ankara-antlasmasi",
+      "deck": "tr_republic-war-2",
+      "title": "Ankara Antlaşması",
+      "subtitle": "Fransa ile",
+      "title_lang": "tr",
+      "popularity": 72,
+      "tags": [
+        "Tür: Antlaşma"
+      ],
+      "source_url": "https://www.ktb.gov.tr/EN-103932/1921.html",
+      "event_date": "1921-10-20"
+    },
+    {
+      "external_key": "trrep:baskomutanlik-mm",
+      "subject_key": "baskomutanlik-mm",
+      "deck": "tr_republic-war-2",
+      "title": "Başkomutanlık Meydan Muharebesi",
+      "subtitle": "Dumlupınar",
+      "title_lang": "tr",
+      "popularity": 88,
+      "tags": [
+        "Tür: Savaş"
+      ],
+      "source_url": "https://www.ktb.gov.tr/EN-103933/1922.html",
+      "event_date": "1922-08-30"
+    },
+    {
+      "external_key": "trrep:mudanya",
+      "subject_key": "mudanya",
+      "deck": "tr_republic-war-2",
+      "title": "Mudanya Ateşkes Antlaşması",
+      "subtitle": "İtilaf devletleriyle",
+      "title_lang": "tr",
+      "popularity": 80,
+      "tags": [
+        "Tür: Antlaşma"
+      ],
+      "source_url": "https://www.ktb.gov.tr/EN-103933/1922.html",
+      "event_date": "1922-10-11"
+    },
+    {
+      "external_key": "trrep:lozan",
+      "subject_key": "lozan",
+      "deck": "tr_republic-war-2",
+      "title": "Lozan Barış Antlaşması",
+      "subtitle": "İsviçre",
+      "title_lang": "tr",
+      "popularity": 95,
+      "tags": [
+        "Tür: Antlaşma"
+      ],
+      "source_url": "https://www.ktb.gov.tr/EN-103934/1923.html",
+      "event_date": "1923-07-24"
+    },
+    {
+      "external_key": "trrep:itilaf-donanmasi",
+      "subject_key": "itilaf-donanmasi",
+      "deck": "tr_republic-war-3",
+      "title": "İtilaf donanmasının İstanbul'a gelişi",
+      "subtitle": "Boğaz'a demirlediler",
+      "title_lang": "tr",
+      "popularity": 60,
+      "tags": [
+        "Tür: Olay"
+      ],
+      "source_url": "https://www.ktb.gov.tr/EN-103929/1918.html",
+      "event_date": "1918-11-13"
+    },
+    {
+      "external_key": "trrep:askerlikten-istifa",
+      "subject_key": "askerlikten-istifa",
+      "deck": "tr_republic-war-3",
+      "title": "Mustafa Kemal'in askerlikten istifası",
+      "subtitle": "Resmî görevlerden ve ordudan",
+      "title_lang": "tr",
+      "popularity": 65,
+      "tags": [
+        "Tür: Olay"
+      ],
+      "source_url": "https://www.ktb.gov.tr/EN-103930/1919.html",
+      "event_date": "1919-07-08"
+    },
+    {
+      "external_key": "trrep:heyet-i-temsiliye-ankara",
+      "subject_key": "heyet-i-temsiliye-ankara",
+      "deck": "tr_republic-war-3",
+      "title": "Heyet-i Temsiliye'nin Ankara'ya gelişi",
+      "subtitle": "Mustafa Kemal ile birlikte",
+      "title_lang": "tr",
+      "popularity": 65,
+      "tags": [
+        "Tür: Olay"
+      ],
+      "source_url": "https://www.ktb.gov.tr/EN-103930/1919.html",
+      "event_date": "1919-12-27"
+    },
+    {
+      "external_key": "trrep:maras-kurtulus",
+      "subject_key": "maras-kurtulus",
+      "deck": "tr_republic-war-3",
+      "title": "Maraş'ın kurtuluşu",
+      "subtitle": "Fransız işgalinin sonu",
+      "title_lang": "tr",
+      "popularity": 70,
+      "tags": [
+        "Tür: Olay"
+      ],
+      "source_url": "https://www.ktb.gov.tr/EN-103931/1920.html",
+      "event_date": "1920-02-12"
+    },
+    {
+      "external_key": "trrep:hiyanet-i-vataniye",
+      "subject_key": "hiyanet-i-vataniye",
+      "deck": "tr_republic-war-3",
+      "title": "Hıyanet-i Vataniye Kanunu",
+      "subtitle": "Vatana ihanet kanunu",
+      "title_lang": "tr",
+      "popularity": 60,
+      "tags": [
+        "Tür: Kanun",
+        "Alan: Hukuk"
+      ],
+      "source_url": "https://www.ktb.gov.tr/EN-103931/1920.html",
+      "event_date": "1920-04-29"
+    },
+    {
+      "external_key": "trrep:kars-geri-alinmasi",
+      "subject_key": "kars-geri-alinmasi",
+      "deck": "tr_republic-war-3",
+      "title": "Kars'ın geri alınması",
+      "subtitle": "Doğu Cephesi",
+      "title_lang": "tr",
+      "popularity": 62,
+      "tags": [
+        "Tür: Savaş"
+      ],
+      "source_url": "https://www.ktb.gov.tr/EN-103931/1920.html",
+      "event_date": "1920-10-30"
+    },
+    {
+      "external_key": "trrep:londra-konferansi",
+      "subject_key": "londra-konferansi",
+      "deck": "tr_republic-war-3",
+      "title": "Londra Konferansı'nın başlaması",
+      "subtitle": "İtilaf devletleriyle görüşme",
+      "title_lang": "tr",
+      "popularity": 62,
+      "tags": [
+        "Tür: Konferans"
+      ],
+      "source_url": "https://www.ktb.gov.tr/EN-103932/1921.html",
+      "event_date": "1921-02-21"
+    },
+    {
+      "external_key": "trrep:baskomutanlik-kanunu",
+      "subject_key": "baskomutanlik-kanunu",
+      "deck": "tr_republic-war-3",
+      "title": "Başkomutanlık Kanunu",
+      "subtitle": "Mustafa Kemal'e geniş yetki",
+      "title_lang": "tr",
+      "popularity": 68,
+      "tags": [
+        "Tür: Kanun",
+        "Alan: Hukuk"
+      ],
+      "source_url": "https://www.ktb.gov.tr/EN-103932/1921.html",
+      "event_date": "1921-08-05"
+    },
+    {
+      "external_key": "trrep:gazi-unvani",
+      "subject_key": "gazi-unvani",
+      "deck": "tr_republic-war-3",
+      "title": "Mustafa Kemal'e Gazi unvanı ve mareşallik",
+      "subtitle": "TBMM kararı",
+      "title_lang": "tr",
+      "popularity": 68,
+      "tags": [
+        "Tür: Karar"
+      ],
+      "source_url": "https://www.ktb.gov.tr/EN-103932/1921.html",
+      "event_date": "1921-09-19"
+    },
+    {
+      "external_key": "trrep:kars-antlasmasi",
+      "subject_key": "kars-antlasmasi",
+      "deck": "tr_republic-war-3",
+      "title": "Kars Antlaşması",
+      "subtitle": "Kafkas cumhuriyetleri ile",
+      "title_lang": "tr",
+      "popularity": 62,
+      "tags": [
+        "Tür: Antlaşma"
+      ],
+      "source_url": "https://www.ktb.gov.tr/EN-103932/1921.html",
+      "event_date": "1921-10-13"
+    },
+    {
+      "external_key": "trrep:bursa-kurtulus",
+      "subject_key": "bursa-kurtulus",
+      "deck": "tr_republic-war-3",
+      "title": "Bursa'nın kurtuluşu",
+      "subtitle": "Yunan işgalinin sonu",
+      "title_lang": "tr",
+      "popularity": 65,
+      "tags": [
+        "Tür: Olay"
+      ],
+      "source_url": "https://www.ktb.gov.tr/EN-103933/1922.html",
+      "event_date": "1922-09-10"
+    },
+    {
+      "external_key": "trrep:istanbul-kurtulus",
+      "subject_key": "istanbul-kurtulus",
+      "deck": "tr_republic-war-3",
+      "title": "Türk ordusunun İstanbul'a girişi",
+      "subtitle": "Şükrü Naili Paşa",
+      "title_lang": "tr",
+      "popularity": 72,
+      "tags": [
+        "Tür: Olay"
+      ],
+      "source_url": "https://www.ktb.gov.tr/EN-103934/1923.html",
+      "event_date": "1923-10-06"
+    },
+    {
+      "external_key": "trrep:cumhuriyet",
+      "subject_key": "cumhuriyet",
+      "deck": "tr_republic-reforms-1",
+      "title": "Cumhuriyetin ilanı",
+      "subtitle": "TBMM kararı",
+      "title_lang": "tr",
+      "popularity": 99,
+      "tags": [
+        "Tür: İnkılap",
+        "Alan: Siyaset"
+      ],
+      "source_url": "https://www.ktb.gov.tr/EN-103934/1923.html",
+      "event_date": "1923-10-29"
+    },
+    {
+      "external_key": "trrep:halifelik",
+      "subject_key": "halifelik",
+      "deck": "tr_republic-reforms-1",
+      "title": "Halifeliğin kaldırılması",
+      "subtitle": "TBMM kararı",
+      "title_lang": "tr",
+      "popularity": 88,
+      "tags": [
+        "Tür: İnkılap",
+        "Alan: Siyaset"
+      ],
+      "source_url": "https://www.ktb.gov.tr/EN-103935/1924.html",
+      "event_date": "1924-03-03"
+    },
+    {
+      "external_key": "trrep:sapka-kanunu",
+      "subject_key": "sapka-kanunu",
+      "deck": "tr_republic-reforms-1",
+      "title": "Şapka Kanunu",
+      "subtitle": "Kıyafet inkılabı",
+      "title_lang": "tr",
+      "popularity": 85,
+      "tags": [
+        "Tür: İnkılap",
+        "Alan: Toplum"
+      ],
+      "source_url": "https://www.ktb.gov.tr/EN-103936/1925.html",
+      "event_date": "1925-11-25"
+    },
+    {
+      "external_key": "trrep:medeni-kanun",
+      "subject_key": "medeni-kanun",
+      "deck": "tr_republic-reforms-1",
+      "title": "Türk Medeni Kanunu'nun kabulü",
+      "subtitle": "Yeni medeni hukuk",
+      "title_lang": "tr",
+      "popularity": 88,
+      "tags": [
+        "Tür: İnkılap",
+        "Alan: Hukuk"
+      ],
+      "source_url": "https://www.ktb.gov.tr/EN-103937/1926.html",
+      "event_date": "1926-02-17"
+    },
+    {
+      "external_key": "trrep:nufus-sayimi-1927",
+      "subject_key": "nufus-sayimi-1927",
+      "deck": "tr_republic-reforms-1",
+      "title": "İlk nüfus sayımı",
+      "subtitle": "Cumhuriyetin ilk sayımı",
+      "title_lang": "tr",
+      "popularity": 65,
+      "tags": [
+        "Tür: Olay",
+        "Alan: Toplum"
+      ],
+      "source_url": "https://www.ktb.gov.tr/EN-103938/1927.html",
+      "event_date": "1927-10-28"
+    },
+    {
+      "external_key": "trrep:harf-inkilabi",
+      "subject_key": "harf-inkilabi",
+      "deck": "tr_republic-reforms-1",
+      "title": "Harf İnkılabı",
+      "subtitle": "Yeni Türk harflerinin kabulü",
+      "title_lang": "tr",
+      "popularity": 92,
+      "tags": [
+        "Tür: İnkılap",
+        "Alan: Eğitim"
+      ],
+      "source_url": "https://www.ktb.gov.tr/EN-103939/1928.html",
+      "event_date": "1928-11-01"
+    },
+    {
+      "external_key": "trrep:ttk",
+      "subject_key": "ttk",
+      "deck": "tr_republic-reforms-1",
+      "title": "Türk Tarih Kurumu'nun kuruluşu",
+      "subtitle": "Türk Tarihi Tetkik Cemiyeti",
+      "title_lang": "tr",
+      "popularity": 75,
+      "tags": [
+        "Tür: Kuruluş",
+        "Alan: Kültür"
+      ],
+      "source_url": "https://www.ktb.gov.tr/EN-103942/1931.html",
+      "event_date": "1931-04-12"
+    },
+    {
+      "external_key": "trrep:soyadi-kanunu",
+      "subject_key": "soyadi-kanunu",
+      "deck": "tr_republic-reforms-1",
+      "title": "Soyadı Kanunu",
+      "subtitle": "Herkese soyadı",
+      "title_lang": "tr",
+      "popularity": 90,
+      "tags": [
+        "Tür: İnkılap",
+        "Alan: Toplum"
+      ],
+      "source_url": "https://www.ktb.gov.tr/EN-103945/1934.html",
+      "event_date": "1934-06-21"
+    },
+    {
+      "external_key": "trrep:kadin-milletvekili",
+      "subject_key": "kadin-milletvekili",
+      "deck": "tr_republic-reforms-1",
+      "title": "Kadınlara milletvekili seçme ve seçilme hakkı",
+      "subtitle": "TBMM kanunu",
+      "title_lang": "tr",
+      "popularity": 88,
+      "tags": [
+        "Tür: İnkılap",
+        "Alan: Toplum"
+      ],
+      "source_url": "https://www.ktb.gov.tr/EN-103945/1934.html",
+      "event_date": "1934-12-05"
+    },
+    {
+      "external_key": "trrep:montro",
+      "subject_key": "montro",
+      "deck": "tr_republic-reforms-1",
+      "title": "Montrö Boğazlar Sözleşmesi",
+      "subtitle": "Boğazlar yeniden Türk egemenliğinde",
+      "title_lang": "tr",
+      "popularity": 82,
+      "tags": [
+        "Tür: Antlaşma"
+      ],
+      "source_url": "https://www.ktb.gov.tr/EN-103947/1936.html",
+      "event_date": "1936-07-20"
+    },
+    {
+      "external_key": "trrep:hatay",
+      "subject_key": "hatay",
+      "deck": "tr_republic-reforms-1",
+      "title": "Hatay'ın Türkiye'ye katılması",
+      "subtitle": "Hatay Millet Meclisi kararı",
+      "title_lang": "tr",
+      "popularity": 82,
+      "tags": [
+        "Tür: Olay"
+      ],
+      "source_url": "https://tr.wikipedia.org/wiki/Hatay_Devleti",
+      "event_date": "1939-06-29"
+    },
+    {
+      "external_key": "trrep:nato",
+      "subject_key": "nato",
+      "deck": "tr_republic-reforms-1",
+      "title": "Türkiye'nin NATO'ya üyeliği",
+      "subtitle": "Kuzey Atlantik İttifakı",
+      "title_lang": "tr",
+      "popularity": 78,
+      "tags": [
+        "Tür: Antlaşma"
+      ],
+      "source_url": "https://www.nato.int/cps/en/natohq/declassified_191048.htm",
+      "event_date": "1952-02-18"
+    },
+    {
+      "external_key": "trrep:izmir-iktisat",
+      "subject_key": "izmir-iktisat",
+      "deck": "tr_republic-reforms-2",
+      "title": "İzmir İktisat Kongresi",
+      "subtitle": "Ekonomi kongresi",
+      "title_lang": "tr",
+      "popularity": 78,
+      "tags": [
+        "Tür: Kongre",
+        "Alan: Ekonomi"
+      ],
+      "source_url": "https://www.ktb.gov.tr/EN-103934/1923.html",
+      "event_date": "1923-02-17"
+    },
+    {
+      "external_key": "trrep:ankara-baskent",
+      "subject_key": "ankara-baskent",
+      "deck": "tr_republic-reforms-2",
+      "title": "Ankara'nın başkent olması",
+      "subtitle": "TBMM kanunu",
+      "title_lang": "tr",
+      "popularity": 88,
+      "tags": [
+        "Tür: Karar",
+        "Alan: Siyaset"
+      ],
+      "source_url": "https://www.ktb.gov.tr/EN-103934/1923.html",
+      "event_date": "1923-10-13"
+    },
+    {
+      "external_key": "trrep:tevhid-i-tedrisat",
+      "subject_key": "tevhid-i-tedrisat",
+      "deck": "tr_republic-reforms-2",
+      "title": "Tevhid-i Tedrisat Kanunu",
+      "subtitle": "Öğretim birliği",
+      "title_lang": "tr",
+      "popularity": 85,
+      "tags": [
+        "Tür: İnkılap",
+        "Alan: Eğitim"
+      ],
+      "source_url": "https://www.ktb.gov.tr/EN-103935/1924.html",
+      "event_date": "1924-03-03"
+    },
+    {
+      "external_key": "trrep:anayasa-1924",
+      "subject_key": "anayasa-1924",
+      "deck": "tr_republic-reforms-2",
+      "title": "1924 Anayasası",
+      "subtitle": "Teşkilat-ı Esasiye",
+      "title_lang": "tr",
+      "popularity": 70,
+      "tags": [
+        "Tür: Kanun",
+        "Alan: Hukuk"
+      ],
+      "source_url": "https://www.ktb.gov.tr/EN-103935/1924.html",
+      "event_date": "1924-04-20"
+    },
+    {
+      "external_key": "trrep:tekke-zaviye",
+      "subject_key": "tekke-zaviye",
+      "deck": "tr_republic-reforms-2",
+      "title": "Tekke ve zaviyelerin kapatılması",
+      "subtitle": "Bazı dinî unvanlar da yasaklandı",
+      "title_lang": "tr",
+      "popularity": 78,
+      "tags": [
+        "Tür: İnkılap",
+        "Alan: Toplum"
+      ],
+      "source_url": "https://www.ktb.gov.tr/EN-103936/1925.html",
+      "event_date": "1925-11-30"
+    },
+    {
+      "external_key": "trrep:takvim-saat",
+      "subject_key": "takvim-saat",
+      "deck": "tr_republic-reforms-2",
+      "title": "Uluslararası takvim ve saatin kabulü",
+      "subtitle": "Miladi takvim",
+      "title_lang": "tr",
+      "popularity": 75,
+      "tags": [
+        "Tür: İnkılap",
+        "Alan: Toplum"
+      ],
+      "source_url": "https://www.ktb.gov.tr/EN-103936/1925.html",
+      "event_date": "1925-12-26"
+    },
+    {
+      "external_key": "trrep:nutuk",
+      "subject_key": "nutuk",
+      "deck": "tr_republic-reforms-2",
+      "title": "Nutuk'un okunması",
+      "subtitle": "CHP kurultayı, altı gün",
+      "title_lang": "tr",
+      "popularity": 85,
+      "tags": [
+        "Tür: Olay",
+        "Alan: Kültür"
+      ],
+      "source_url": "https://ayk.gov.tr/en/?p=49066",
+      "event_date": "1927-10-15"
+    },
+    {
+      "external_key": "trrep:kadin-belediye",
+      "subject_key": "kadin-belediye",
+      "deck": "tr_republic-reforms-2",
+      "title": "Kadınlara belediye seçimlerinde oy hakkı",
+      "subtitle": "Belediye Kanunu",
+      "title_lang": "tr",
+      "popularity": 78,
+      "tags": [
+        "Tür: İnkılap",
+        "Alan: Toplum"
+      ],
+      "source_url": "https://www.ktb.gov.tr/EN-103941/1930.html",
+      "event_date": "1930-04-03"
+    },
+    {
+      "external_key": "trrep:tdk",
+      "subject_key": "tdk",
+      "deck": "tr_republic-reforms-2",
+      "title": "Türk Dil Kurumu'nun kuruluşu",
+      "subtitle": "Türk Dili Tetkik Cemiyeti",
+      "title_lang": "tr",
+      "popularity": 78,
+      "tags": [
+        "Tür: Kuruluş",
+        "Alan: Kültür"
+      ],
+      "source_url": "https://www.ktb.gov.tr/EN-103943/1932.html",
+      "event_date": "1932-07-12"
+    },
+    {
+      "external_key": "trrep:lakap-unvan",
+      "subject_key": "lakap-unvan",
+      "deck": "tr_republic-reforms-2",
+      "title": "Lakap ve unvanların kaldırılması",
+      "subtitle": "Efendi, bey, paşa",
+      "title_lang": "tr",
+      "popularity": 72,
+      "tags": [
+        "Tür: İnkılap",
+        "Alan: Toplum"
+      ],
+      "source_url": "https://www.ktb.gov.tr/EN-103945/1934.html",
+      "event_date": "1934-11-26"
+    },
+    {
+      "external_key": "trrep:laiklik-anayasa",
+      "subject_key": "laiklik-anayasa",
+      "deck": "tr_republic-reforms-2",
+      "title": "Laikliğin anayasaya girmesi",
+      "subtitle": "Altı ilke anayasada",
+      "title_lang": "tr",
+      "popularity": 75,
+      "tags": [
+        "Tür: İnkılap",
+        "Alan: Hukuk"
+      ],
+      "source_url": "https://www.ktb.gov.tr/EN-103948/1937.html",
+      "event_date": "1937-02-05"
+    },
+    {
+      "external_key": "trrep:koy-enstituleri",
+      "subject_key": "koy-enstituleri",
+      "deck": "tr_republic-reforms-2",
+      "title": "Köy Enstitüleri Kanunu",
+      "subtitle": "Hasan Âli Yücel dönemi",
+      "title_lang": "tr",
+      "popularity": 75,
+      "tags": [
+        "Tür: Kanun",
+        "Alan: Eğitim"
+      ],
+      "source_url": "https://islamansiklopedisi.org.tr/koy-enstitusu",
+      "event_date": "1940-04-17"
+    },
+    {
+      "external_key": "trrep:asar",
+      "subject_key": "asar",
+      "deck": "tr_republic-reforms-3",
+      "title": "Aşar vergisinin kaldırılması",
+      "subtitle": "Köylüye vergi kolaylığı",
+      "title_lang": "tr",
+      "popularity": 72,
+      "tags": [
+        "Tür: İnkılap",
+        "Alan: Ekonomi"
+      ],
+      "source_url": "https://www.ktb.gov.tr/EN-103936/1925.html",
+      "event_date": "1925-02-17"
+    },
+    {
+      "external_key": "trrep:ceza-kanunu",
+      "subject_key": "ceza-kanunu",
+      "deck": "tr_republic-reforms-3",
+      "title": "Türk Ceza Kanunu'nun kabulü",
+      "subtitle": "Yeni ceza hukuku",
+      "title_lang": "tr",
+      "popularity": 62,
+      "tags": [
+        "Tür: Kanun",
+        "Alan: Hukuk"
+      ],
+      "source_url": "https://www.ktb.gov.tr/EN-103937/1926.html",
+      "event_date": "1926-03-01"
+    },
+    {
+      "external_key": "trrep:merkez-bankasi",
+      "subject_key": "merkez-bankasi",
+      "deck": "tr_republic-reforms-3",
+      "title": "Merkez Bankası Kanunu",
+      "subtitle": "TBMM kabul etti",
+      "title_lang": "tr",
+      "popularity": 65,
+      "tags": [
+        "Tür: Kanun",
+        "Alan: Ekonomi"
+      ],
+      "source_url": "https://www.ktb.gov.tr/EN-103941/1930.html",
+      "event_date": "1930-06-11"
+    },
+    {
+      "external_key": "trrep:olculer-kanunu",
+      "subject_key": "olculer-kanunu",
+      "deck": "tr_republic-reforms-3",
+      "title": "Ölçüler Kanunu",
+      "subtitle": "Ölçü birimleri",
+      "title_lang": "tr",
+      "popularity": 70,
+      "tags": [
+        "Tür: İnkılap",
+        "Alan: Toplum"
+      ],
+      "source_url": "https://www.ktb.gov.tr/EN-103942/1931.html",
+      "event_date": "1931-03-26"
+    },
+    {
+      "external_key": "trrep:halkevleri",
+      "subject_key": "halkevleri",
+      "deck": "tr_republic-reforms-3",
+      "title": "Halkevlerinin açılması",
+      "subtitle": "Kültür ve eğitim merkezleri",
+      "title_lang": "tr",
+      "popularity": 65,
+      "tags": [
+        "Tür: Kuruluş",
+        "Alan: Kültür"
+      ],
+      "source_url": "https://www.ktb.gov.tr/EN-103943/1932.html",
+      "event_date": "1932-02-19"
+    },
+    {
+      "external_key": "trrep:milletler-cemiyeti",
+      "subject_key": "milletler-cemiyeti",
+      "deck": "tr_republic-reforms-3",
+      "title": "Türkiye'nin Milletler Cemiyeti'ne üyeliği",
+      "subtitle": "Uluslararası örgüt",
+      "title_lang": "tr",
+      "popularity": 70,
+      "tags": [
+        "Tür: Antlaşma"
+      ],
+      "source_url": "https://www.ktb.gov.tr/EN-103943/1932.html",
+      "event_date": "1932-07-18"
+    },
+    {
+      "external_key": "trrep:universite-reformu",
+      "subject_key": "universite-reformu",
+      "deck": "tr_republic-reforms-3",
+      "title": "Üniversite reformu",
+      "subtitle": "Darülfünun kapatıldı",
+      "title_lang": "tr",
+      "popularity": 65,
+      "tags": [
+        "Tür: İnkılap",
+        "Alan: Eğitim"
+      ],
+      "source_url": "https://www.ktb.gov.tr/EN-103944/1933.html",
+      "event_date": "1933-05-31"
+    },
+    {
+      "external_key": "trrep:balkan-antanti",
+      "subject_key": "balkan-antanti",
+      "deck": "tr_republic-reforms-3",
+      "title": "Balkan Antantı",
+      "subtitle": "Yunanistan, Yugoslavya, Romanya ile",
+      "title_lang": "tr",
+      "popularity": 70,
+      "tags": [
+        "Tür: Antlaşma"
+      ],
+      "source_url": "https://www.ktb.gov.tr/EN-103945/1934.html",
+      "event_date": "1934-02-09"
+    },
+    {
+      "external_key": "trrep:ataturk-soyadi",
+      "subject_key": "ataturk-soyadi",
+      "deck": "tr_republic-reforms-3",
+      "title": "Mustafa Kemal'e Atatürk soyadının verilmesi",
+      "subtitle": "TBMM kanunu",
+      "title_lang": "tr",
+      "popularity": 85,
+      "tags": [
+        "Tür: Kanun",
+        "Alan: Toplum"
+      ],
+      "source_url": "https://www.ktb.gov.tr/EN-103945/1934.html",
+      "event_date": "1934-11-24"
+    },
+    {
+      "external_key": "trrep:ciftlikler",
+      "subject_key": "ciftlikler",
+      "deck": "tr_republic-reforms-3",
+      "title": "Atatürk'ün çiftliklerini millete bağışlaması",
+      "subtitle": "Trabzon'dan bildirdi",
+      "title_lang": "tr",
+      "popularity": 62,
+      "tags": [
+        "Tür: Olay"
+      ],
+      "source_url": "https://www.ktb.gov.tr/EN-103948/1937.html",
+      "event_date": "1937-06-11"
+    },
+    {
+      "external_key": "trrep:sadabat",
+      "subject_key": "sadabat",
+      "deck": "tr_republic-reforms-3",
+      "title": "Sadabat Paktı",
+      "subtitle": "Tahran'da imzalandı",
+      "title_lang": "tr",
+      "popularity": 68,
+      "tags": [
+        "Tür: Antlaşma"
+      ],
+      "source_url": "https://www.ktb.gov.tr/EN-103948/1937.html",
+      "event_date": "1937-07-08"
+    },
+    {
+      "external_key": "trrep:ataturk-vefat",
+      "subject_key": "ataturk-vefat",
+      "deck": "tr_republic-reforms-3",
+      "title": "Atatürk'ün vefatı",
+      "subtitle": "Dolmabahçe Sarayı",
+      "title_lang": "tr",
+      "popularity": 98,
+      "tags": [
+        "Tür: Olay"
+      ],
+      "source_url": "https://www.ktb.gov.tr/EN-103949/1938.html",
+      "event_date": "1938-11-10"
+    }
+  ]
+}

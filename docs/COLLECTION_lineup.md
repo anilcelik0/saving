@@ -116,7 +116,7 @@ Durum: bekliyor · toplanıyor · yüklendi (deste / kart). Sıra = HIERARCHY s�
 |---|---|---|---|
 | 1.1 | tr_early | İlk Türk devletleri ve Selçuklular | toplanıyor |
 | 1.2 | ottoman | Osmanlı | toplanıyor |
-| 1.3 | tr_republic | Kurtuluş Savaşı ve Cumhuriyet | toplanıyor |
+| 1.3 | tr_republic | Kurtuluş Savaşı ve Cumhuriyet | yüklendi (6 / 72) |
 | 1.4 | ancient | İlk Çağ | yüklendi (4 / 48) |
 | 1.5 | medieval | Orta Çağ | yüklendi (5 / 60) |
 | 1.6 | early_modern | Yeni Çağ | toplanıyor |
@@ -125,7 +125,7 @@ Durum: bekliyor · toplanıyor · yüklendi (deste / kart). Sıra = HIERARCHY s�
 | 1.9 | tr_figures | Türk tarihinden kişiler | toplanıyor |
 | 1.10 | world_figures | Dünya tarihinden kişiler | toplanıyor |
 | 2.1 | provinces | İller (seri 6 × 12 + 9) | toplanıyor |
-| 2.2 | tr_nature | Türkiye'nin dağları / gölleri ve barajları / nehirleri (3 set dosyası: tr_mountains, tr_lakes, tr_rivers) | bekliyor |
+| 2.2 | tr_nature | Türkiye'nin dağları / gölleri ve barajları / nehirleri (3 set dosyası: tr_mountains, tr_lakes, tr_rivers) | toplanıyor |
 | 2.3 | countries | Ülkeler | bekliyor |
 | 2.4 | world_nature | Dağlar / Nehirler / Göller / Adalar / Çöller (5 dosya: world_mountains, world_rivers, world_lakes, islands, deserts) | bekliyor |
 | 3.1 | tr_works | Türk edebiyatından eserler | bekliyor |
