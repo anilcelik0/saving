@@ -130,7 +130,7 @@ Durum: bekliyor · toplanıyor · yüklendi (deste / kart). Sıra = HIERARCHY s�
 | 2.2 | tr_nature | Türkiye'nin dağları / gölleri ve barajları / nehirleri (3 set dosyası: tr_mountains, tr_lakes, tr_rivers) | yüklendi (3 / 36) |
 | 2.3 | countries | Ülkeler | yüklendi (9 / 108) |
 | 2.4 | world_nature | Dağlar / Nehirler / Göller / Adalar / Çöller (5 dosya: world_mountains, world_rivers, world_lakes, islands, deserts) | yüklendi (5 / 60) |
-| 3.1 | tr_works | Türk edebiyatından eserler | toplanıyor |
+| 3.1 | tr_works | Türk edebiyatından eserler | yüklendi (7 / 84) |
 | 3.2 | tr_writers | Türk şair ve yazarları | yüklendi (5 / 60) |
 | 3.3 | world_works | Dünya edebiyatından eserler | toplanıyor |
 | 3.4 | world_writers | Dünya şair ve yazarları | yüklendi (4 / 48) |
@@ -138,7 +138,7 @@ Durum: bekliyor · toplanıyor · yüklendi (deste / kart). Sıra = HIERARCHY s�
 | 4.1 | artworks | Ünlü eserler | toplanıyor |
 | 4.2 | artists | Ressam ve heykeltıraşlar | yüklendi (4 / 48) |
 | 4.3 | tr_buildings | Türkiye'nin yapıları | toplanıyor |
-| 4.4 | world_buildings | Dünyanın yapıları | bekliyor |
+| 4.4 | world_buildings | Dünyanın yapıları | toplanıyor |
 | 5.1 | cuisine | Türk mutfağı + Dünya mutfağı (2 dosya: tr_cuisine, world_cuisine) | bekliyor |
 | 5.2 | unesco | UNESCO Dünya Mirası | bekliyor |
 | 5.3 | languages | Dünya dilleri | bekliyor |

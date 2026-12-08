@@ -1,0 +1,1292 @@
+{
+ "card_type": "tr_works",
+ "definition": {
+  "key": "tr_works",
+  "name": "Türk edebiyatından eser",
+  "emoji": "📖",
+  "description": "Türk edebiyatının bilinen eserleri: Divan ve halk edebiyatından 1980 sonrasına.",
+  "attributes": [
+   {
+    "key": "publication_year",
+    "name": "Yayın yılı",
+    "value_type": "date",
+    "unit": "",
+    "decimal_places": 0,
+    "lower_label": "daha eski",
+    "higher_label": "daha yeni",
+    "required": true
+   }
+  ],
+  "fields": []
+ },
+ "decks": [
+  {
+   "key": "tr-works-divan-1",
+   "name": "Divan ve halk edebiyatı",
+   "category": [
+    "Edebiyat",
+    "Türk edebiyatı",
+    "Türk edebiyatından eserler",
+    "Divan ve halk edebiyatı (1860 öncesi)"
+   ],
+   "attributes": [
+    "publication_year"
+   ],
+   "price": null
+  },
+  {
+   "key": "tr-works-tanzimat-1",
+   "name": "Tanzimat'tan Millî Edebiyat'a",
+   "category": [
+    "Edebiyat",
+    "Türk edebiyatı",
+    "Türk edebiyatından eserler",
+    "Tanzimat'tan Millî Edebiyat'a (1860–1923)"
+   ],
+   "attributes": [
+    "publication_year"
+   ],
+   "price": null
+  },
+  {
+   "key": "tr-works-tanzimat-2",
+   "name": "Tanzimat'tan Millî Edebiyat'a 2",
+   "category": [
+    "Edebiyat",
+    "Türk edebiyatı",
+    "Türk edebiyatından eserler",
+    "Tanzimat'tan Millî Edebiyat'a (1860–1923)"
+   ],
+   "attributes": [
+    "publication_year"
+   ],
+   "price": null
+  },
+  {
+   "key": "tr-works-republic-1",
+   "name": "Cumhuriyet dönemi",
+   "category": [
+    "Edebiyat",
+    "Türk edebiyatı",
+    "Türk edebiyatından eserler",
+    "Cumhuriyet dönemi (1923–1980)"
+   ],
+   "attributes": [
+    "publication_year"
+   ],
+   "price": null
+  },
+  {
+   "key": "tr-works-republic-2",
+   "name": "Cumhuriyet dönemi 2",
+   "category": [
+    "Edebiyat",
+    "Türk edebiyatı",
+    "Türk edebiyatından eserler",
+    "Cumhuriyet dönemi (1923–1980)"
+   ],
+   "attributes": [
+    "publication_year"
+   ],
+   "price": null
+  },
+  {
+   "key": "tr-works-modern-1",
+   "name": "1980 sonrası",
+   "category": [
+    "Edebiyat",
+    "Türk edebiyatı",
+    "Türk edebiyatından eserler",
+    "1980 sonrası"
+   ],
+   "attributes": [
+    "publication_year"
+   ],
+   "price": null
+  },
+  {
+   "key": "tr-works-modern-2",
+   "name": "1980 sonrası 2",
+   "category": [
+    "Edebiyat",
+    "Türk edebiyatı",
+    "Türk edebiyatından eserler",
+    "1980 sonrası"
+   ],
+   "attributes": [
+    "publication_year"
+   ],
+   "price": null
+  }
+ ],
+ "cards": [
+  {
+   "external_key": "tdvia:kutadgu-bilig#kutadgu-bilig",
+   "subject_key": "kutadgu-bilig",
+   "deck": "tr-works-divan-1",
+   "title": "Kutadgu Bilig",
+   "subtitle": "Yusuf Has Hacib",
+   "title_lang": "tr",
+   "popularity": 90,
+   "source_url": "https://islamansiklopedisi.org.tr/kutadgu-bilig",
+   "publication_year": "1069",
+   "tags": [
+    "Tür: Mesnevi"
+   ]
+  },
+  {
+   "external_key": "tdvia:yunus-emre#risaletu-n-nushiyye",
+   "subject_key": "risaletu-n-nushiyye",
+   "deck": "tr-works-divan-1",
+   "title": "Risaletü'n-Nushiyye",
+   "subtitle": "Yunus Emre",
+   "title_lang": "tr",
+   "popularity": 45,
+   "source_url": "https://islamansiklopedisi.org.tr/yunus-emre",
+   "publication_year": "1307",
+   "tags": [
+    "Tür: Mesnevi"
+   ]
+  },
+  {
+   "external_key": "tdvia:asik-pasa#garipname",
+   "subject_key": "garipname",
+   "deck": "tr-works-divan-1",
+   "title": "Garipname",
+   "subtitle": "Âşık Paşa",
+   "title_lang": "tr",
+   "popularity": 60,
+   "source_url": "https://islamansiklopedisi.org.tr/asik-pasa",
+   "publication_year": "1330",
+   "tags": [
+    "Tür: Mesnevi"
+   ]
+  },
+  {
+   "external_key": "tdvia:mevlid#mevlid-vesiletu-n-necat",
+   "subject_key": "mevlid",
+   "deck": "tr-works-divan-1",
+   "title": "Mevlid (Vesiletü'n-Necat)",
+   "subtitle": "Süleyman Çelebi",
+   "title_lang": "tr",
+   "popularity": 75,
+   "source_url": "https://islamansiklopedisi.org.tr/mevlid",
+   "publication_year": "1409",
+   "tags": [
+    "Tür: Mesnevi"
+   ]
+  },
+  {
+   "external_key": "tdvia:muhammediyye--yazicioglu#muhammediye",
+   "subject_key": "muhammediye",
+   "deck": "tr-works-divan-1",
+   "title": "Muhammediye",
+   "subtitle": "Yazıcıoğlu Mehmed",
+   "title_lang": "tr",
+   "popularity": 45,
+   "source_url": "https://islamansiklopedisi.org.tr/muhammediyye--yazicioglu",
+   "publication_year": "1449",
+   "tags": []
+  },
+  {
+   "external_key": "tdvia:envarul-asikin#envaru-l-asikin",
+   "subject_key": "envaru-l-asikin",
+   "deck": "tr-works-divan-1",
+   "title": "Envarü'l-Aşıkin",
+   "subtitle": "Ahmed Bican",
+   "title_lang": "tr",
+   "popularity": 40,
+   "source_url": "https://islamansiklopedisi.org.tr/envarul-asikin",
+   "publication_year": "1451",
+   "tags": []
+  },
+  {
+   "external_key": "tdvia:muhakemetul-lugateyn#muhakemetu-l-lugateyn",
+   "subject_key": "muhakemetu-l-lugateyn",
+   "deck": "tr-works-divan-1",
+   "title": "Muhakemetü'l-Lugateyn",
+   "subtitle": "Ali Şir Nevai",
+   "title_lang": "tr",
+   "popularity": 60,
+   "source_url": "https://islamansiklopedisi.org.tr/muhakemetul-lugateyn",
+   "publication_year": "1499",
+   "tags": []
+  },
+  {
+   "external_key": "tdvia:kitab-i-bahriyye#kitab-i-bahriye",
+   "subject_key": "kitab-i-bahriye",
+   "deck": "tr-works-divan-1",
+   "title": "Kitab-ı Bahriye",
+   "subtitle": "Piri Reis",
+   "title_lang": "tr",
+   "popularity": 75,
+   "source_url": "https://islamansiklopedisi.org.tr/kitab-i-bahriyye",
+   "publication_year": "1521",
+   "tags": []
+  },
+  {
+   "external_key": "tdvia:leyla-vu-mecnun#leyla-vu-mecnun",
+   "subject_key": "leyla-vu-mecnun",
+   "deck": "tr-works-divan-1",
+   "title": "Leyla vü Mecnun",
+   "subtitle": "Fuzuli",
+   "title_lang": "tr",
+   "popularity": 80,
+   "source_url": "https://islamansiklopedisi.org.tr/leyla-vu-mecnun",
+   "publication_year": "1535",
+   "tags": [
+    "Tür: Mesnevi"
+   ]
+  },
+  {
+   "external_key": "tdvia:hakani-mehmed-bey#hilye-i-hakani",
+   "subject_key": "hilye-i-hakani",
+   "deck": "tr-works-divan-1",
+   "title": "Hilye-i Hakani",
+   "subtitle": "Hakani Mehmed Bey",
+   "title_lang": "tr",
+   "popularity": 35,
+   "source_url": "https://islamansiklopedisi.org.tr/hakani-mehmed-bey",
+   "publication_year": "1598",
+   "tags": [
+    "Tür: Mesnevi"
+   ]
+  },
+  {
+   "external_key": "tdvia:hayriyye#hayriyye",
+   "subject_key": "hayriyye",
+   "deck": "tr-works-divan-1",
+   "title": "Hayriyye",
+   "subtitle": "Nabi",
+   "title_lang": "tr",
+   "popularity": 60,
+   "source_url": "https://islamansiklopedisi.org.tr/hayriyye",
+   "publication_year": "1701",
+   "tags": [
+    "Tür: Mesnevi"
+   ]
+  },
+  {
+   "external_key": "tdvia:husn-u-ask#husn-u-ask",
+   "subject_key": "husn-u-ask",
+   "deck": "tr-works-divan-1",
+   "title": "Hüsn ü Aşk",
+   "subtitle": "Şeyh Galib",
+   "title_lang": "tr",
+   "popularity": 75,
+   "source_url": "https://islamansiklopedisi.org.tr/husn-u-ask",
+   "publication_year": "1783",
+   "tags": [
+    "Tür: Mesnevi"
+   ]
+  },
+  {
+   "external_key": "trwiki:Şair Evlenmesi",
+   "subject_key": "sair-evlenmesi",
+   "deck": "tr-works-tanzimat-1",
+   "title": "Şair Evlenmesi",
+   "subtitle": "İbrahim Şinasi",
+   "title_lang": "tr",
+   "popularity": 85,
+   "source_url": "https://tr.wikipedia.org/wiki/%C5%9Eair_Evlenmesi",
+   "publication_year": "1860",
+   "tags": [
+    "Tür: Tiyatro"
+   ]
+  },
+  {
+   "external_key": "trwiki:Akif Bey",
+   "subject_key": "akif-bey",
+   "deck": "tr-works-tanzimat-1",
+   "title": "Akif Bey",
+   "subtitle": "Namık Kemal",
+   "title_lang": "tr",
+   "popularity": 45,
+   "source_url": "https://tr.wikipedia.org/wiki/Akif_Bey",
+   "publication_year": "1874",
+   "tags": [
+    "Tür: Tiyatro"
+   ]
+  },
+  {
+   "external_key": "trwiki:Taaşşuk-ı Talat ve Fitnat",
+   "subject_key": "taassuk-i-talat-ve-fitnat",
+   "deck": "tr-works-tanzimat-1",
+   "title": "Taaşşuk-ı Talat ve Fitnat",
+   "subtitle": "Şemsettin Sami",
+   "title_lang": "tr",
+   "popularity": 75,
+   "source_url": "https://tr.wikipedia.org/wiki/Taa%C5%9F%C5%9Fuk-%C4%B1_Talat_ve_Fitnat",
+   "publication_year": "1875",
+   "tags": [
+    "Tür: Roman"
+   ]
+  },
+  {
+   "external_key": "trwiki:İntibah",
+   "subject_key": "intibah",
+   "deck": "tr-works-tanzimat-1",
+   "title": "İntibah",
+   "subtitle": "Namık Kemal",
+   "title_lang": "tr",
+   "popularity": 80,
+   "source_url": "https://tr.wikipedia.org/wiki/%C4%B0ntibah",
+   "publication_year": "1876",
+   "tags": [
+    "Tür: Roman"
+   ]
+  },
+  {
+   "external_key": "trwiki:Sergüzeşt",
+   "subject_key": "serguzest",
+   "deck": "tr-works-tanzimat-1",
+   "title": "Sergüzeşt",
+   "subtitle": "Samipaşazade Sezai",
+   "title_lang": "tr",
+   "popularity": 70,
+   "source_url": "https://tr.wikipedia.org/wiki/Serg%C3%BCze%C5%9Ft",
+   "publication_year": "1888",
+   "tags": [
+    "Tür: Roman"
+   ]
+  },
+  {
+   "external_key": "trwiki:Karabibik",
+   "subject_key": "karabibik",
+   "deck": "tr-works-tanzimat-1",
+   "title": "Karabibik",
+   "subtitle": "Nabizade Nazım",
+   "title_lang": "tr",
+   "popularity": 65,
+   "source_url": "https://tr.wikipedia.org/wiki/Karabibik",
+   "publication_year": "1890",
+   "tags": [
+    "Tür: Roman"
+   ]
+  },
+  {
+   "external_key": "trwiki:Araba Sevdası",
+   "subject_key": "araba-sevdasi",
+   "deck": "tr-works-tanzimat-1",
+   "title": "Araba Sevdası",
+   "subtitle": "Recaizade Mahmud Ekrem",
+   "title_lang": "tr",
+   "popularity": 80,
+   "source_url": "https://tr.wikipedia.org/wiki/Araba_Sevdas%C4%B1",
+   "publication_year": "1897",
+   "tags": [
+    "Tür: Roman"
+   ]
+  },
+  {
+   "external_key": "trwiki:Aşk-ı Memnu",
+   "subject_key": "ask-i-memnu",
+   "deck": "tr-works-tanzimat-1",
+   "title": "Aşk-ı Memnu",
+   "subtitle": "Halit Ziya Uşaklıgil",
+   "title_lang": "tr",
+   "popularity": 90,
+   "source_url": "https://tr.wikipedia.org/wiki/A%C5%9Fk-%C4%B1_Memnu",
+   "publication_year": "1901",
+   "tags": [
+    "Tür: Roman"
+   ]
+  },
+  {
+   "external_key": "trwiki:Safahat",
+   "subject_key": "safahat",
+   "deck": "tr-works-tanzimat-1",
+   "title": "Safahat",
+   "subtitle": "Mehmet Akif Ersoy",
+   "title_lang": "tr",
+   "popularity": 85,
+   "source_url": "https://tr.wikipedia.org/wiki/Safahat",
+   "publication_year": "1911",
+   "tags": [
+    "Tür: Şiir"
+   ]
+  },
+  {
+   "external_key": "trwiki:Handan (roman)",
+   "subject_key": "handan",
+   "deck": "tr-works-tanzimat-1",
+   "title": "Handan",
+   "subtitle": "Halide Edib Adıvar",
+   "title_lang": "tr",
+   "popularity": 60,
+   "source_url": "https://tr.wikipedia.org/wiki/Handan_%28roman%29",
+   "publication_year": "1912",
+   "tags": [
+    "Tür: Roman"
+   ]
+  },
+  {
+   "external_key": "trwiki:Gulyabani (roman)",
+   "subject_key": "gulyabani",
+   "deck": "tr-works-tanzimat-1",
+   "title": "Gulyabani",
+   "subtitle": "Hüseyin Rahmi Gürpınar",
+   "title_lang": "tr",
+   "popularity": 60,
+   "source_url": "https://tr.wikipedia.org/wiki/Gulyabani_%28roman%29",
+   "publication_year": "1912",
+   "tags": [
+    "Tür: Roman"
+   ]
+  },
+  {
+   "external_key": "trwiki:Çalıkuşu (roman)",
+   "subject_key": "calikusu",
+   "deck": "tr-works-tanzimat-1",
+   "title": "Çalıkuşu",
+   "subtitle": "Reşat Nuri Güntekin",
+   "title_lang": "tr",
+   "popularity": 95,
+   "source_url": "https://tr.wikipedia.org/wiki/%C3%87al%C4%B1ku%C5%9Fu_%28roman%29",
+   "publication_year": "1923",
+   "tags": [
+    "Tür: Roman"
+   ]
+  },
+  {
+   "external_key": "trwiki:Felâtun Bey ile Râkım Efendi",
+   "subject_key": "felatun-bey-ile-rakim-efendi",
+   "deck": "tr-works-tanzimat-2",
+   "title": "Felatun Bey ile Rakım Efendi",
+   "subtitle": "Ahmet Mithat Efendi",
+   "title_lang": "tr",
+   "popularity": 80,
+   "source_url": "https://tr.wikipedia.org/wiki/Fel%C3%A2tun_Bey_ile_R%C3%A2k%C4%B1m_Efendi",
+   "publication_year": "1875",
+   "tags": [
+    "Tür: Roman"
+   ]
+  },
+  {
+   "external_key": "trwiki:Cezmi",
+   "subject_key": "cezmi",
+   "deck": "tr-works-tanzimat-2",
+   "title": "Cezmi",
+   "subtitle": "Namık Kemal",
+   "title_lang": "tr",
+   "popularity": 65,
+   "source_url": "https://tr.wikipedia.org/wiki/Cezmi",
+   "publication_year": "1880",
+   "tags": [
+    "Tür: Roman"
+   ]
+  },
+  {
+   "external_key": "trwiki:Ömer’in Çocukluğu",
+   "subject_key": "omer-in-cocuklugu",
+   "deck": "tr-works-tanzimat-2",
+   "title": "Ömer'in Çocukluğu",
+   "subtitle": "Muallim Naci",
+   "title_lang": "tr",
+   "popularity": 45,
+   "source_url": "https://tr.wikipedia.org/wiki/%C3%96mer%E2%80%99in_%C3%87ocuklu%C4%9Fu",
+   "publication_year": "1890",
+   "tags": [
+    "Tür: Anı"
+   ]
+  },
+  {
+   "external_key": "trwiki:Turfanda mı Yoksa Turfa mı?",
+   "subject_key": "turfanda-mi-yoksa-turfa-mi",
+   "deck": "tr-works-tanzimat-2",
+   "title": "Turfanda mı Yoksa Turfa mı?",
+   "subtitle": "Mizancı Murad",
+   "title_lang": "tr",
+   "popularity": 50,
+   "source_url": "https://tr.wikipedia.org/wiki/Turfanda_m%C4%B1_Yoksa_Turfa_m%C4%B1%3F",
+   "publication_year": "1892",
+   "tags": [
+    "Tür: Roman"
+   ]
+  },
+  {
+   "external_key": "trwiki:Mai ve Siyah",
+   "subject_key": "mai-ve-siyah",
+   "deck": "tr-works-tanzimat-2",
+   "title": "Mai ve Siyah",
+   "subtitle": "Halit Ziya Uşaklıgil",
+   "title_lang": "tr",
+   "popularity": 80,
+   "source_url": "https://tr.wikipedia.org/wiki/Mai_ve_Siyah",
+   "publication_year": "1898",
+   "tags": [
+    "Tür: Roman"
+   ]
+  },
+  {
+   "external_key": "trwiki:Eylül (kitap)",
+   "subject_key": "eylul",
+   "deck": "tr-works-tanzimat-2",
+   "title": "Eylül",
+   "subtitle": "Mehmet Rauf",
+   "title_lang": "tr",
+   "popularity": 70,
+   "source_url": "https://tr.wikipedia.org/wiki/Eyl%C3%BCl_%28kitap%29",
+   "publication_year": "1901",
+   "tags": [
+    "Tür: Roman"
+   ]
+  },
+  {
+   "external_key": "trwiki:Şıpsevdi (roman)",
+   "subject_key": "sipsevdi",
+   "deck": "tr-works-tanzimat-2",
+   "title": "Şıpsevdi",
+   "subtitle": "Hüseyin Rahmi Gürpınar",
+   "title_lang": "tr",
+   "popularity": 60,
+   "source_url": "https://tr.wikipedia.org/wiki/%C5%9E%C4%B1psevdi_%28roman%29",
+   "publication_year": "1911",
+   "tags": [
+    "Tür: Roman"
+   ]
+  },
+  {
+   "external_key": "trwiki:Yeni Turan",
+   "subject_key": "yeni-turan",
+   "deck": "tr-works-tanzimat-2",
+   "title": "Yeni Turan",
+   "subtitle": "Halide Edib Adıvar",
+   "title_lang": "tr",
+   "popularity": 50,
+   "source_url": "https://tr.wikipedia.org/wiki/Yeni_Turan",
+   "publication_year": "1912",
+   "tags": [
+    "Tür: Roman"
+   ]
+  },
+  {
+   "external_key": "trwiki:Kuyruklu Yıldız Altında Bir İzdivaç",
+   "subject_key": "kuyruklu-yildiz-altinda-bir-izdivac",
+   "deck": "tr-works-tanzimat-2",
+   "title": "Kuyruklu Yıldız Altında Bir İzdivaç",
+   "subtitle": "Hüseyin Rahmi Gürpınar",
+   "title_lang": "tr",
+   "popularity": 50,
+   "source_url": "https://tr.wikipedia.org/wiki/Kuyruklu_Y%C4%B1ld%C4%B1z_Alt%C4%B1nda_Bir_%C4%B0zdiva%C3%A7",
+   "publication_year": "1912",
+   "tags": [
+    "Tür: Roman"
+   ]
+  },
+  {
+   "external_key": "trwiki:Şermin",
+   "subject_key": "sermin",
+   "deck": "tr-works-tanzimat-2",
+   "title": "Şermin",
+   "subtitle": "Tevfik Fikret",
+   "title_lang": "tr",
+   "popularity": 65,
+   "source_url": "https://tr.wikipedia.org/wiki/%C5%9Eermin",
+   "publication_year": "1914",
+   "tags": [
+    "Tür: Şiir"
+   ]
+  },
+  {
+   "external_key": "trwiki:Kiralık Konak",
+   "subject_key": "kiralik-konak",
+   "deck": "tr-works-tanzimat-2",
+   "title": "Kiralık Konak",
+   "subtitle": "Yakup Kadri Karaosmanoğlu",
+   "title_lang": "tr",
+   "popularity": 75,
+   "source_url": "https://tr.wikipedia.org/wiki/Kiral%C4%B1k_Konak",
+   "publication_year": "1922",
+   "tags": [
+    "Tür: Roman"
+   ]
+  },
+  {
+   "external_key": "trwiki:Nur Baba (roman)",
+   "subject_key": "nur-baba",
+   "deck": "tr-works-tanzimat-2",
+   "title": "Nur Baba",
+   "subtitle": "Yakup Kadri Karaosmanoğlu",
+   "title_lang": "tr",
+   "popularity": 55,
+   "source_url": "https://tr.wikipedia.org/wiki/Nur_Baba_%28roman%29",
+   "publication_year": "1922",
+   "tags": [
+    "Tür: Roman"
+   ]
+  },
+  {
+   "external_key": "trwiki:Vurun Kahpeye",
+   "subject_key": "vurun-kahpeye",
+   "deck": "tr-works-republic-1",
+   "title": "Vurun Kahpeye",
+   "subtitle": "Halide Edib Adıvar",
+   "title_lang": "tr",
+   "popularity": 75,
+   "source_url": "https://tr.wikipedia.org/wiki/Vurun_Kahpeye",
+   "publication_year": "1926",
+   "tags": [
+    "Tür: Roman"
+   ]
+  },
+  {
+   "external_key": "trwiki:Yaprak Dökümü",
+   "subject_key": "yaprak-dokumu",
+   "deck": "tr-works-republic-1",
+   "title": "Yaprak Dökümü",
+   "subtitle": "Reşat Nuri Güntekin",
+   "title_lang": "tr",
+   "popularity": 85,
+   "source_url": "https://tr.wikipedia.org/wiki/Yaprak_D%C3%B6k%C3%BCm%C3%BC",
+   "publication_year": "1930",
+   "tags": [
+    "Tür: Roman"
+   ]
+  },
+  {
+   "external_key": "trwiki:Fatih-Harbiye",
+   "subject_key": "fatih-harbiye",
+   "deck": "tr-works-republic-1",
+   "title": "Fatih-Harbiye",
+   "subtitle": "Peyami Safa",
+   "title_lang": "tr",
+   "popularity": 75,
+   "source_url": "https://tr.wikipedia.org/wiki/Fatih-Harbiye",
+   "publication_year": "1931",
+   "tags": [
+    "Tür: Roman"
+   ]
+  },
+  {
+   "external_key": "trwiki:Yaban (roman)",
+   "subject_key": "yaban",
+   "deck": "tr-works-republic-1",
+   "title": "Yaban",
+   "subtitle": "Yakup Kadri Karaosmanoğlu",
+   "title_lang": "tr",
+   "popularity": 80,
+   "source_url": "https://tr.wikipedia.org/wiki/Yaban_%28roman%29",
+   "publication_year": "1932",
+   "tags": [
+    "Tür: Roman"
+   ]
+  },
+  {
+   "external_key": "trwiki:Sinekli Bakkal",
+   "subject_key": "sinekli-bakkal",
+   "deck": "tr-works-republic-1",
+   "title": "Sinekli Bakkal",
+   "subtitle": "Halide Edib Adıvar",
+   "title_lang": "tr",
+   "popularity": 80,
+   "source_url": "https://tr.wikipedia.org/wiki/Sinekli_Bakkal",
+   "publication_year": "1936",
+   "tags": [
+    "Tür: Roman"
+   ]
+  },
+  {
+   "external_key": "trwiki:Kuyucaklı Yusuf",
+   "subject_key": "kuyucakli-yusuf",
+   "deck": "tr-works-republic-1",
+   "title": "Kuyucaklı Yusuf",
+   "subtitle": "Sabahattin Ali",
+   "title_lang": "tr",
+   "popularity": 80,
+   "source_url": "https://tr.wikipedia.org/wiki/Kuyucakl%C4%B1_Yusuf",
+   "publication_year": "1937",
+   "tags": [
+    "Tür: Roman"
+   ]
+  },
+  {
+   "external_key": "trwiki:Kürk Mantolu Madonna",
+   "subject_key": "kurk-mantolu-madonna",
+   "deck": "tr-works-republic-1",
+   "title": "Kürk Mantolu Madonna",
+   "subtitle": "Sabahattin Ali",
+   "title_lang": "tr",
+   "popularity": 95,
+   "source_url": "https://tr.wikipedia.org/wiki/K%C3%BCrk_Mantolu_Madonna",
+   "publication_year": "1943",
+   "tags": [
+    "Tür: Roman"
+   ]
+  },
+  {
+   "external_key": "trwiki:Huzur (roman)",
+   "subject_key": "huzur",
+   "deck": "tr-works-republic-1",
+   "title": "Huzur",
+   "subtitle": "Ahmet Hamdi Tanpınar",
+   "title_lang": "tr",
+   "popularity": 75,
+   "source_url": "https://tr.wikipedia.org/wiki/Huzur_%28roman%29",
+   "publication_year": "1949",
+   "tags": [
+    "Tür: Roman"
+   ]
+  },
+  {
+   "external_key": "trwiki:İnce Memed",
+   "subject_key": "ince-memed",
+   "deck": "tr-works-republic-1",
+   "title": "İnce Memed",
+   "subtitle": "Yaşar Kemal · 1. kitap",
+   "title_lang": "tr",
+   "popularity": 90,
+   "source_url": "https://tr.wikipedia.org/wiki/%C4%B0nce_Memed",
+   "publication_year": "1955",
+   "tags": [
+    "Tür: Roman"
+   ]
+  },
+  {
+   "external_key": "trwiki:Hababam Sınıfı (roman)",
+   "subject_key": "hababam-sinifi",
+   "deck": "tr-works-republic-1",
+   "title": "Hababam Sınıfı",
+   "subtitle": "Rıfat Ilgaz",
+   "title_lang": "tr",
+   "popularity": 85,
+   "source_url": "https://tr.wikipedia.org/wiki/Hababam_S%C4%B1n%C4%B1f%C4%B1_%28roman%29",
+   "publication_year": "1957",
+   "tags": [
+    "Tür: Roman"
+   ]
+  },
+  {
+   "external_key": "trwiki:Saatleri Ayarlama Enstitüsü",
+   "subject_key": "saatleri-ayarlama-enstitusu",
+   "deck": "tr-works-republic-1",
+   "title": "Saatleri Ayarlama Enstitüsü",
+   "subtitle": "Ahmet Hamdi Tanpınar",
+   "title_lang": "tr",
+   "popularity": 85,
+   "source_url": "https://tr.wikipedia.org/wiki/Saatleri_Ayarlama_Enstit%C3%BCs%C3%BC",
+   "publication_year": "1961",
+   "tags": [
+    "Tür: Roman"
+   ]
+  },
+  {
+   "external_key": "trwiki:Devlet Ana",
+   "subject_key": "devlet-ana",
+   "deck": "tr-works-republic-1",
+   "title": "Devlet Ana",
+   "subtitle": "Kemal Tahir",
+   "title_lang": "tr",
+   "popularity": 70,
+   "source_url": "https://tr.wikipedia.org/wiki/Devlet_Ana",
+   "publication_year": "1967",
+   "tags": [
+    "Tür: Roman"
+   ]
+  },
+  {
+   "external_key": "trwiki:Acımak (roman)",
+   "subject_key": "acimak",
+   "deck": "tr-works-republic-2",
+   "title": "Acımak",
+   "subtitle": "Reşat Nuri Güntekin",
+   "title_lang": "tr",
+   "popularity": 60,
+   "source_url": "https://tr.wikipedia.org/wiki/Ac%C4%B1mak_%28roman%29",
+   "publication_year": "1928",
+   "tags": [
+    "Tür: Roman"
+   ]
+  },
+  {
+   "external_key": "trwiki:Dokuzuncu Hariciye Koğuşu",
+   "subject_key": "dokuzuncu-hariciye-kogusu",
+   "deck": "tr-works-republic-2",
+   "title": "Dokuzuncu Hariciye Koğuşu",
+   "subtitle": "Peyami Safa",
+   "title_lang": "tr",
+   "popularity": 75,
+   "source_url": "https://tr.wikipedia.org/wiki/Dokuzuncu_Hariciye_Ko%C4%9Fu%C5%9Fu",
+   "publication_year": "1930",
+   "tags": [
+    "Tür: Roman"
+   ]
+  },
+  {
+   "external_key": "trwiki:Ankara (roman)",
+   "subject_key": "ankara",
+   "deck": "tr-works-republic-2",
+   "title": "Ankara",
+   "subtitle": "Yakup Kadri Karaosmanoğlu",
+   "title_lang": "tr",
+   "popularity": 60,
+   "source_url": "https://tr.wikipedia.org/wiki/Ankara_%28roman%29",
+   "publication_year": "1934",
+   "tags": [
+    "Tür: Roman"
+   ]
+  },
+  {
+   "external_key": "trwiki:Semaver (kitap)",
+   "subject_key": "semaver",
+   "deck": "tr-works-republic-2",
+   "title": "Semaver",
+   "subtitle": "Sait Faik Abasıyanık",
+   "title_lang": "tr",
+   "popularity": 65,
+   "source_url": "https://tr.wikipedia.org/wiki/Semaver_%28kitap%29",
+   "publication_year": "1936",
+   "tags": [
+    "Tür: Öykü"
+   ]
+  },
+  {
+   "external_key": "trwiki:İçimizdeki Şeytan",
+   "subject_key": "icimizdeki-seytan",
+   "deck": "tr-works-republic-2",
+   "title": "İçimizdeki Şeytan",
+   "subtitle": "Sabahattin Ali",
+   "title_lang": "tr",
+   "popularity": 80,
+   "source_url": "https://tr.wikipedia.org/wiki/%C4%B0%C3%A7imizdeki_%C5%9Eeytan",
+   "publication_year": "1940",
+   "tags": [
+    "Tür: Roman"
+   ]
+  },
+  {
+   "external_key": "trwiki:Garip (kitap)",
+   "subject_key": "garip",
+   "deck": "tr-works-republic-2",
+   "title": "Garip",
+   "subtitle": "Orhan Veli, Oktay Rifat, Melih Cevdet",
+   "title_lang": "tr",
+   "popularity": 70,
+   "source_url": "https://tr.wikipedia.org/wiki/Garip_%28kitap%29",
+   "publication_year": "1941",
+   "tags": [
+    "Tür: Şiir"
+   ]
+  },
+  {
+   "external_key": "trwiki:Bizim Köy",
+   "subject_key": "bizim-koy",
+   "deck": "tr-works-republic-2",
+   "title": "Bizim Köy",
+   "subtitle": "Mahmut Makal",
+   "title_lang": "tr",
+   "popularity": 55,
+   "source_url": "https://tr.wikipedia.org/wiki/Bizim_K%C3%B6y",
+   "publication_year": "1950",
+   "tags": [
+    "Tür: Deneme"
+   ]
+  },
+  {
+   "external_key": "trwiki:Yalnızız",
+   "subject_key": "yalniziz",
+   "deck": "tr-works-republic-2",
+   "title": "Yalnızız",
+   "subtitle": "Peyami Safa",
+   "title_lang": "tr",
+   "popularity": 65,
+   "source_url": "https://tr.wikipedia.org/wiki/Yaln%C4%B1z%C4%B1z",
+   "publication_year": "1951",
+   "tags": [
+    "Tür: Roman"
+   ]
+  },
+  {
+   "external_key": "trwiki:Bereketli Topraklar Üzerinde",
+   "subject_key": "bereketli-topraklar-uzerinde",
+   "deck": "tr-works-republic-2",
+   "title": "Bereketli Topraklar Üzerinde",
+   "subtitle": "Orhan Kemal",
+   "title_lang": "tr",
+   "popularity": 70,
+   "source_url": "https://tr.wikipedia.org/wiki/Bereketli_Topraklar_%C3%9Czerinde",
+   "publication_year": "1954",
+   "tags": [
+    "Tür: Roman"
+   ]
+  },
+  {
+   "external_key": "trwiki:Aylak Adam",
+   "subject_key": "aylak-adam",
+   "deck": "tr-works-republic-2",
+   "title": "Aylak Adam",
+   "subtitle": "Yusuf Atılgan",
+   "title_lang": "tr",
+   "popularity": 65,
+   "source_url": "https://tr.wikipedia.org/wiki/Aylak_Adam",
+   "publication_year": "1959",
+   "tags": [
+    "Tür: Roman"
+   ]
+  },
+  {
+   "external_key": "trwiki:Çile (kitap)",
+   "subject_key": "cile",
+   "deck": "tr-works-republic-2",
+   "title": "Çile",
+   "subtitle": "Necip Fazıl Kısakürek",
+   "title_lang": "tr",
+   "popularity": 70,
+   "source_url": "https://tr.wikipedia.org/wiki/%C3%87ile_%28kitap%29",
+   "publication_year": "1962",
+   "tags": [
+    "Tür: Şiir"
+   ]
+  },
+  {
+   "external_key": "trwiki:Karartma Geceleri",
+   "subject_key": "karartma-geceleri",
+   "deck": "tr-works-republic-2",
+   "title": "Karartma Geceleri",
+   "subtitle": "Rıfat Ilgaz",
+   "title_lang": "tr",
+   "popularity": 60,
+   "source_url": "https://tr.wikipedia.org/wiki/Karartma_Geceleri",
+   "publication_year": "1974",
+   "tags": [
+    "Tür: Roman"
+   ]
+  },
+  {
+   "external_key": "trwiki:Cevdet Bey ve Oğulları",
+   "subject_key": "cevdet-bey-ve-ogullari",
+   "deck": "tr-works-modern-1",
+   "title": "Cevdet Bey ve Oğulları",
+   "subtitle": "Orhan Pamuk",
+   "title_lang": "tr",
+   "popularity": 65,
+   "source_url": "https://tr.wikipedia.org/wiki/Cevdet_Bey_ve_O%C4%9Fullar%C4%B1",
+   "publication_year": "1982",
+   "tags": [
+    "Tür: Roman"
+   ]
+  },
+  {
+   "external_key": "trwiki:Sevgili Arsız Ölüm",
+   "subject_key": "sevgili-arsiz-olum",
+   "deck": "tr-works-modern-1",
+   "title": "Sevgili Arsız Ölüm",
+   "subtitle": "Latife Tekin",
+   "title_lang": "tr",
+   "popularity": 55,
+   "source_url": "https://tr.wikipedia.org/wiki/Sevgili_Ars%C4%B1z_%C3%96l%C3%BCm",
+   "publication_year": "1983",
+   "tags": [
+    "Tür: Roman"
+   ]
+  },
+  {
+   "external_key": "trwiki:Puslu Kıtalar Atlası",
+   "subject_key": "puslu-kitalar-atlasi",
+   "deck": "tr-works-modern-1",
+   "title": "Puslu Kıtalar Atlası",
+   "subtitle": "İhsan Oktay Anar",
+   "title_lang": "tr",
+   "popularity": 70,
+   "source_url": "https://tr.wikipedia.org/wiki/Puslu_K%C4%B1talar_Atlas%C4%B1",
+   "publication_year": "1995",
+   "tags": [
+    "Tür: Roman"
+   ]
+  },
+  {
+   "external_key": "trwiki:Adı: Aylin",
+   "subject_key": "adi-aylin",
+   "deck": "tr-works-modern-1",
+   "title": "Adı: Aylin",
+   "subtitle": "Ayşe Kulin",
+   "title_lang": "tr",
+   "popularity": 65,
+   "source_url": "https://tr.wikipedia.org/wiki/Ad%C4%B1%3A_Aylin",
+   "publication_year": "1997",
+   "tags": [
+    "Tür: Roman"
+   ]
+  },
+  {
+   "external_key": "trwiki:Benim Adım Kırmızı",
+   "subject_key": "benim-adim-kirmizi",
+   "deck": "tr-works-modern-1",
+   "title": "Benim Adım Kırmızı",
+   "subtitle": "Orhan Pamuk",
+   "title_lang": "tr",
+   "popularity": 80,
+   "source_url": "https://tr.wikipedia.org/wiki/Benim_Ad%C4%B1m_K%C4%B1rm%C4%B1z%C4%B1",
+   "publication_year": "1998",
+   "tags": [
+    "Tür: Roman"
+   ]
+  },
+  {
+   "external_key": "trwiki:İstanbul Bir Masaldı",
+   "subject_key": "istanbul-bir-masaldi",
+   "deck": "tr-works-modern-1",
+   "title": "İstanbul Bir Masaldı",
+   "subtitle": "Mario Levi",
+   "title_lang": "tr",
+   "popularity": 50,
+   "source_url": "https://tr.wikipedia.org/wiki/%C4%B0stanbul_Bir_Masald%C4%B1",
+   "publication_year": "1999",
+   "tags": [
+    "Tür: Roman"
+   ]
+  },
+  {
+   "external_key": "trwiki:Beyoğlu Rapsodisi",
+   "subject_key": "beyoglu-rapsodisi",
+   "deck": "tr-works-modern-1",
+   "title": "Beyoğlu Rapsodisi",
+   "subtitle": "Ahmet Ümit",
+   "title_lang": "tr",
+   "popularity": 60,
+   "source_url": "https://tr.wikipedia.org/wiki/Beyo%C4%9Flu_Rapsodisi",
+   "publication_year": "2003",
+   "tags": [
+    "Tür: Roman"
+   ]
+  },
+  {
+   "external_key": "trwiki:Şu Çılgın Türkler",
+   "subject_key": "su-cilgin-turkler",
+   "deck": "tr-works-modern-1",
+   "title": "Şu Çılgın Türkler",
+   "subtitle": "Turgut Özakman",
+   "title_lang": "tr",
+   "popularity": 80,
+   "source_url": "https://tr.wikipedia.org/wiki/%C5%9Eu_%C3%87%C4%B1lg%C4%B1n_T%C3%BCrkler",
+   "publication_year": "2005",
+   "tags": [
+    "Tür: Roman"
+   ]
+  },
+  {
+   "external_key": "trwiki:Aşk (roman)",
+   "subject_key": "ask",
+   "deck": "tr-works-modern-1",
+   "title": "Aşk",
+   "subtitle": "Elif Şafak",
+   "title_lang": "tr",
+   "popularity": 85,
+   "source_url": "https://tr.wikipedia.org/wiki/A%C5%9Fk_%28roman%29",
+   "publication_year": "2009",
+   "tags": [
+    "Tür: Roman"
+   ]
+  },
+  {
+   "external_key": "trwiki:Şah & Sultan",
+   "subject_key": "sah-ve-sultan",
+   "deck": "tr-works-modern-1",
+   "title": "Şah ve Sultan",
+   "subtitle": "İskender Pala",
+   "title_lang": "tr",
+   "popularity": 65,
+   "source_url": "https://tr.wikipedia.org/wiki/%C5%9Eah_%26_Sultan",
+   "publication_year": "2010",
+   "tags": [
+    "Tür: Roman"
+   ]
+  },
+  {
+   "external_key": "trwiki:Serenad (roman)",
+   "subject_key": "serenad",
+   "deck": "tr-works-modern-1",
+   "title": "Serenad",
+   "subtitle": "Zülfü Livaneli",
+   "title_lang": "tr",
+   "popularity": 75,
+   "source_url": "https://tr.wikipedia.org/wiki/Serenad_%28roman%29",
+   "publication_year": "2011",
+   "tags": [
+    "Tür: Roman"
+   ]
+  },
+  {
+   "external_key": "trwiki:Fi (roman)",
+   "subject_key": "fi",
+   "deck": "tr-works-modern-1",
+   "title": "Fi",
+   "subtitle": "Azra Kohen",
+   "title_lang": "tr",
+   "popularity": 70,
+   "source_url": "https://tr.wikipedia.org/wiki/Fi_%28roman%29",
+   "publication_year": "2013",
+   "tags": [
+    "Tür: Roman"
+   ]
+  },
+  {
+   "external_key": "trwiki:Beyaz Kale",
+   "subject_key": "beyaz-kale",
+   "deck": "tr-works-modern-2",
+   "title": "Beyaz Kale",
+   "subtitle": "Orhan Pamuk",
+   "title_lang": "tr",
+   "popularity": 70,
+   "source_url": "https://tr.wikipedia.org/wiki/Beyaz_Kale",
+   "publication_year": "1985",
+   "tags": [
+    "Tür: Roman"
+   ]
+  },
+  {
+   "external_key": "trwiki:Kara Kitap",
+   "subject_key": "kara-kitap",
+   "deck": "tr-works-modern-2",
+   "title": "Kara Kitap",
+   "subtitle": "Orhan Pamuk",
+   "title_lang": "tr",
+   "popularity": 70,
+   "source_url": "https://tr.wikipedia.org/wiki/Kara_Kitap",
+   "publication_year": "1990",
+   "tags": [
+    "Tür: Roman"
+   ]
+  },
+  {
+   "external_key": "trwiki:Bir Ses Böler Geceyi",
+   "subject_key": "bir-ses-boler-geceyi",
+   "deck": "tr-works-modern-2",
+   "title": "Bir Ses Böler Geceyi",
+   "subtitle": "Ahmet Ümit",
+   "title_lang": "tr",
+   "popularity": 50,
+   "source_url": "https://tr.wikipedia.org/wiki/Bir_Ses_B%C3%B6ler_Geceyi",
+   "publication_year": "1994",
+   "tags": [
+    "Tür: Roman"
+   ]
+  },
+  {
+   "external_key": "trwiki:Kılıç Yarası Gibi",
+   "subject_key": "kilic-yarasi-gibi",
+   "deck": "tr-works-modern-2",
+   "title": "Kılıç Yarası Gibi",
+   "subtitle": "Ahmet Altan",
+   "title_lang": "tr",
+   "popularity": 50,
+   "source_url": "https://tr.wikipedia.org/wiki/K%C4%B1l%C4%B1%C3%A7_Yaras%C4%B1_Gibi",
+   "publication_year": "1998",
+   "tags": [
+    "Tür: Roman"
+   ]
+  },
+  {
+   "external_key": "trwiki:Patasana",
+   "subject_key": "patasana",
+   "deck": "tr-works-modern-2",
+   "title": "Patasana",
+   "subtitle": "Ahmet Ümit",
+   "title_lang": "tr",
+   "popularity": 60,
+   "source_url": "https://tr.wikipedia.org/wiki/Patasana",
+   "publication_year": "2000",
+   "tags": [
+    "Tür: Roman"
+   ]
+  },
+  {
+   "external_key": "trwiki:Bit Palas",
+   "subject_key": "bit-palas",
+   "deck": "tr-works-modern-2",
+   "title": "Bit Palas",
+   "subtitle": "Elif Şafak",
+   "title_lang": "tr",
+   "popularity": 55,
+   "source_url": "https://tr.wikipedia.org/wiki/Bit_Palas",
+   "publication_year": "2002",
+   "tags": [
+    "Tür: Roman"
+   ]
+  },
+  {
+   "external_key": "trwiki:Leyla'nın Evi",
+   "subject_key": "leyla-nin-evi",
+   "deck": "tr-works-modern-2",
+   "title": "Leyla'nın Evi",
+   "subtitle": "Zülfü Livaneli",
+   "title_lang": "tr",
+   "popularity": 55,
+   "source_url": "https://tr.wikipedia.org/wiki/Leyla%27n%C4%B1n_Evi",
+   "publication_year": "2006",
+   "tags": [
+    "Tür: Roman"
+   ]
+  },
+  {
+   "external_key": "trwiki:Masumiyet Müzesi",
+   "subject_key": "masumiyet-muzesi",
+   "deck": "tr-works-modern-2",
+   "title": "Masumiyet Müzesi",
+   "subtitle": "Orhan Pamuk",
+   "title_lang": "tr",
+   "popularity": 75,
+   "source_url": "https://tr.wikipedia.org/wiki/Masumiyet_M%C3%BCzesi",
+   "publication_year": "2008",
+   "tags": [
+    "Tür: Roman"
+   ]
+  },
+  {
+   "external_key": "trwiki:Az (roman)",
+   "subject_key": "az",
+   "deck": "tr-works-modern-2",
+   "title": "Az",
+   "subtitle": "Hakan Günday",
+   "title_lang": "tr",
+   "popularity": 55,
+   "source_url": "https://tr.wikipedia.org/wiki/Az_%28roman%29",
+   "publication_year": "2011",
+   "tags": [
+    "Tür: Roman"
+   ]
+  },
+  {
+   "external_key": "trwiki:Daha (roman)",
+   "subject_key": "daha",
+   "deck": "tr-works-modern-2",
+   "title": "Daha",
+   "subtitle": "Hakan Günday",
+   "title_lang": "tr",
+   "popularity": 60,
+   "source_url": "https://tr.wikipedia.org/wiki/Daha_%28roman%29",
+   "publication_year": "2013",
+   "tags": [
+    "Tür: Roman"
+   ]
+  },
+  {
+   "external_key": "trwiki:Pi (roman)",
+   "subject_key": "pi",
+   "deck": "tr-works-modern-2",
+   "title": "Pi",
+   "subtitle": "Azra Kohen",
+   "title_lang": "tr",
+   "popularity": 60,
+   "source_url": "https://tr.wikipedia.org/wiki/Pi_%28roman%29",
+   "publication_year": "2015",
+   "tags": [
+    "Tür: Roman"
+   ]
+  },
+  {
+   "external_key": "trwiki:Huzursuzluk",
+   "subject_key": "huzursuzluk",
+   "deck": "tr-works-modern-2",
+   "title": "Huzursuzluk",
+   "subtitle": "Zülfü Livaneli",
+   "title_lang": "tr",
+   "popularity": 60,
+   "source_url": "https://tr.wikipedia.org/wiki/Huzursuzluk",
+   "publication_year": "2017",
+   "tags": [
+    "Tür: Roman"
+   ]
+  }
+ ]
+}
