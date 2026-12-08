@@ -1,0 +1,1340 @@
+{
+ "card_type": "tr_figures",
+ "definition": {
+  "key": "tr_figures",
+  "name": "Türk tarihinden kişi",
+  "emoji": "👤",
+  "description": "Türk tarihinden hükümdarlar, devlet adamları ve komutanlar. Doğum, ölüm ve hüküm tarihleri TDV İslâm Ansiklopedisi; Osmanlı padişahlarının tahta çıkış ve hüküm süresi Vikipedi Osmanlı padişahları listesi. Ömür: doğum ve ölüm tarihinden tamamlanan yıl (doğum ya da ölüm yalnızca yıl/ay ise yıl farkı).",
+  "attributes": [
+   {
+    "key": "birth_date",
+    "name": "Doğum tarihi",
+    "value_type": "date",
+    "unit": "",
+    "decimal_places": 0,
+    "lower_label": "daha yaşlı",
+    "higher_label": "daha genç",
+    "required": true
+   },
+   {
+    "key": "reign_start",
+    "name": "Tahta çıkış",
+    "value_type": "date",
+    "unit": "",
+    "decimal_places": 0,
+    "lower_label": "daha önce",
+    "higher_label": "daha sonra",
+    "required": false
+   },
+   {
+    "key": "reign_years",
+    "name": "Hüküm süresi",
+    "value_type": "number",
+    "unit": "yıl",
+    "decimal_places": 0,
+    "lower_label": "daha kısa",
+    "higher_label": "daha uzun",
+    "required": false
+   },
+   {
+    "key": "death_date",
+    "name": "Ölüm tarihi",
+    "value_type": "date",
+    "unit": "",
+    "decimal_places": 0,
+    "lower_label": "daha önce",
+    "higher_label": "daha sonra",
+    "required": false
+   },
+   {
+    "key": "lifespan_years",
+    "name": "Ömür",
+    "value_type": "number",
+    "unit": "yıl",
+    "decimal_places": 0,
+    "lower_label": "daha kısa",
+    "higher_label": "daha uzun",
+    "required": false
+   }
+  ],
+  "fields": []
+ },
+ "decks": [
+  {
+   "key": "tr_figures-rulers-1",
+   "name": "Osmanlı padişahları 1",
+   "category": [
+    "Tarih",
+    "Tarihî kişiler",
+    "Türk tarihinden kişiler",
+    "Hükümdarlar"
+   ],
+   "attributes": [
+    "birth_date",
+    "reign_start",
+    "reign_years",
+    "death_date",
+    "lifespan_years"
+   ],
+   "price": null
+  },
+  {
+   "key": "tr_figures-rulers-2",
+   "name": "Osmanlı padişahları 2",
+   "category": [
+    "Tarih",
+    "Tarihî kişiler",
+    "Türk tarihinden kişiler",
+    "Hükümdarlar"
+   ],
+   "attributes": [
+    "birth_date",
+    "reign_start",
+    "reign_years",
+    "death_date",
+    "lifespan_years"
+   ],
+   "price": null
+  },
+  {
+   "key": "tr_figures-rulers-3",
+   "name": "Türk hükümdarları",
+   "category": [
+    "Tarih",
+    "Tarihî kişiler",
+    "Türk tarihinden kişiler",
+    "Hükümdarlar"
+   ],
+   "attributes": [
+    "birth_date",
+    "reign_start",
+    "reign_years",
+    "death_date",
+    "lifespan_years"
+   ],
+   "price": null
+  },
+  {
+   "key": "tr_figures-statesmen-1",
+   "name": "Cumhuriyet'in kurucuları",
+   "category": [
+    "Tarih",
+    "Tarihî kişiler",
+    "Türk tarihinden kişiler",
+    "Devlet adamları ve komutanlar"
+   ],
+   "attributes": [
+    "birth_date",
+    "death_date",
+    "lifespan_years"
+   ],
+   "price": null
+  },
+  {
+   "key": "tr_figures-statesmen-2",
+   "name": "Vezirler ve paşalar",
+   "category": [
+    "Tarih",
+    "Tarihî kişiler",
+    "Türk tarihinden kişiler",
+    "Devlet adamları ve komutanlar"
+   ],
+   "attributes": [
+    "birth_date",
+    "death_date",
+    "lifespan_years"
+   ],
+   "price": null
+  }
+ ],
+ "cards": [
+  {
+   "external_key": "tdv:mehmed-ii",
+   "subject_key": "fatih-sultan-mehmet",
+   "deck": "tr_figures-rulers-1",
+   "title": "II. Mehmed",
+   "subtitle": "Fatih",
+   "title_lang": "tr",
+   "popularity": 95,
+   "tags": [
+    "Devlet: Osmanlı",
+    "Rol: Padişah"
+   ],
+   "source_url": "https://islamansiklopedisi.org.tr/mehmed-ii",
+   "birth_date": "1432-03-30",
+   "reign_start": "1451-02-03",
+   "reign_years": 30,
+   "death_date": "1481-05-03",
+   "lifespan_years": 49,
+   "sources": {
+    "reign_start": "https://tr.wikipedia.org/wiki/Osmanl%C4%B1_padi%C5%9Fahlar%C4%B1_listesi",
+    "reign_years": "https://tr.wikipedia.org/wiki/Osmanl%C4%B1_padi%C5%9Fahlar%C4%B1_listesi"
+   }
+  },
+  {
+   "external_key": "tdv:bayezid-ii",
+   "subject_key": "ii-bayezid",
+   "deck": "tr_figures-rulers-2",
+   "title": "II. Bayezid",
+   "subtitle": "Velî",
+   "title_lang": "tr",
+   "popularity": 60,
+   "tags": [
+    "Devlet: Osmanlı",
+    "Rol: Padişah"
+   ],
+   "source_url": "https://islamansiklopedisi.org.tr/bayezid-ii",
+   "birth_date": "1448",
+   "reign_start": "1481-05-19",
+   "reign_years": 31,
+   "death_date": "1512-06-10",
+   "lifespan_years": 64,
+   "sources": {
+    "reign_start": "https://tr.wikipedia.org/wiki/Osmanl%C4%B1_padi%C5%9Fahlar%C4%B1_listesi",
+    "reign_years": "https://tr.wikipedia.org/wiki/Osmanl%C4%B1_padi%C5%9Fahlar%C4%B1_listesi"
+   }
+  },
+  {
+   "external_key": "tdv:suleyman-i",
+   "subject_key": "kanuni-sultan-suleyman",
+   "deck": "tr_figures-rulers-1",
+   "title": "I. Süleyman",
+   "subtitle": "Kanuni",
+   "title_lang": "tr",
+   "popularity": 95,
+   "tags": [
+    "Devlet: Osmanlı",
+    "Rol: Padişah"
+   ],
+   "source_url": "https://islamansiklopedisi.org.tr/suleyman-i",
+   "birth_date": "1494-11-06",
+   "reign_start": "1520-09-30",
+   "reign_years": 46,
+   "death_date": "1566-09-07",
+   "lifespan_years": 71,
+   "sources": {
+    "reign_start": "https://tr.wikipedia.org/wiki/Osmanl%C4%B1_padi%C5%9Fahlar%C4%B1_listesi",
+    "reign_years": "https://tr.wikipedia.org/wiki/Osmanl%C4%B1_padi%C5%9Fahlar%C4%B1_listesi"
+   }
+  },
+  {
+   "external_key": "tdv:selim-ii",
+   "subject_key": "ii-selim",
+   "deck": "tr_figures-rulers-2",
+   "title": "II. Selim",
+   "subtitle": "Osmanlı padişahı",
+   "title_lang": "tr",
+   "popularity": 60,
+   "tags": [
+    "Devlet: Osmanlı",
+    "Rol: Padişah"
+   ],
+   "source_url": "https://islamansiklopedisi.org.tr/selim-ii",
+   "birth_date": "1524-05-30",
+   "reign_start": "1566-09-29",
+   "reign_years": 8,
+   "death_date": "1574-12-13",
+   "lifespan_years": 50,
+   "sources": {
+    "reign_start": "https://tr.wikipedia.org/wiki/Osmanl%C4%B1_padi%C5%9Fahlar%C4%B1_listesi",
+    "reign_years": "https://tr.wikipedia.org/wiki/Osmanl%C4%B1_padi%C5%9Fahlar%C4%B1_listesi"
+   }
+  },
+  {
+   "external_key": "tdv:murad-iii",
+   "subject_key": "iii-murad",
+   "deck": "tr_figures-rulers-1",
+   "title": "III. Murad",
+   "subtitle": "Osmanlı padişahı",
+   "title_lang": "tr",
+   "popularity": 45,
+   "tags": [
+    "Devlet: Osmanlı",
+    "Rol: Padişah"
+   ],
+   "source_url": "https://islamansiklopedisi.org.tr/murad-iii",
+   "birth_date": "1546-07-04",
+   "reign_start": "1574-12-22",
+   "reign_years": 21,
+   "death_date": "1595-01-17",
+   "lifespan_years": 48,
+   "sources": {
+    "reign_start": "https://tr.wikipedia.org/wiki/Osmanl%C4%B1_padi%C5%9Fahlar%C4%B1_listesi",
+    "reign_years": "https://tr.wikipedia.org/wiki/Osmanl%C4%B1_padi%C5%9Fahlar%C4%B1_listesi"
+   }
+  },
+  {
+   "external_key": "tdv:mehmed-iii",
+   "subject_key": "iii-mehmed",
+   "deck": "tr_figures-rulers-2",
+   "title": "III. Mehmed",
+   "subtitle": "Eğri Fatihi",
+   "title_lang": "tr",
+   "popularity": 45,
+   "tags": [
+    "Devlet: Osmanlı",
+    "Rol: Padişah"
+   ],
+   "source_url": "https://islamansiklopedisi.org.tr/mehmed-iii",
+   "birth_date": "1566-05-26",
+   "reign_start": "1595-01-27",
+   "reign_years": 8,
+   "death_date": "1603-12-20",
+   "lifespan_years": 37,
+   "sources": {
+    "reign_start": "https://tr.wikipedia.org/wiki/Osmanl%C4%B1_padi%C5%9Fahlar%C4%B1_listesi",
+    "reign_years": "https://tr.wikipedia.org/wiki/Osmanl%C4%B1_padi%C5%9Fahlar%C4%B1_listesi"
+   }
+  },
+  {
+   "external_key": "tdv:ahmed-i",
+   "subject_key": "i-ahmed",
+   "deck": "tr_figures-rulers-1",
+   "title": "I. Ahmed",
+   "subtitle": "Sultanahmet Camii'nin banisi",
+   "title_lang": "tr",
+   "popularity": 65,
+   "tags": [
+    "Devlet: Osmanlı",
+    "Rol: Padişah"
+   ],
+   "source_url": "https://islamansiklopedisi.org.tr/ahmed-i",
+   "birth_date": "1590-04-28",
+   "reign_start": "1603-12-21",
+   "reign_years": 14,
+   "death_date": "1617-11-22",
+   "lifespan_years": 27,
+   "sources": {
+    "reign_start": "https://tr.wikipedia.org/wiki/Osmanl%C4%B1_padi%C5%9Fahlar%C4%B1_listesi",
+    "reign_years": "https://tr.wikipedia.org/wiki/Osmanl%C4%B1_padi%C5%9Fahlar%C4%B1_listesi"
+   }
+  },
+  {
+   "external_key": "tdv:osman-ii",
+   "subject_key": "genc-osman",
+   "deck": "tr_figures-rulers-2",
+   "title": "II. Osman",
+   "subtitle": "Genç Osman",
+   "title_lang": "tr",
+   "popularity": 65,
+   "tags": [
+    "Devlet: Osmanlı",
+    "Rol: Padişah"
+   ],
+   "source_url": "https://islamansiklopedisi.org.tr/osman-ii",
+   "birth_date": "1604-11-03",
+   "reign_start": "1618-02-26",
+   "reign_years": 4,
+   "death_date": "1622-05-20",
+   "lifespan_years": 17,
+   "sources": {
+    "reign_start": "https://tr.wikipedia.org/wiki/Osmanl%C4%B1_padi%C5%9Fahlar%C4%B1_listesi",
+    "reign_years": "https://tr.wikipedia.org/wiki/Osmanl%C4%B1_padi%C5%9Fahlar%C4%B1_listesi"
+   }
+  },
+  {
+   "external_key": "tdv:murad-iv",
+   "subject_key": "iv-murad",
+   "deck": "tr_figures-rulers-2",
+   "title": "IV. Murad",
+   "subtitle": "Bağdat Fatihi",
+   "title_lang": "tr",
+   "popularity": 75,
+   "tags": [
+    "Devlet: Osmanlı",
+    "Rol: Padişah"
+   ],
+   "source_url": "https://islamansiklopedisi.org.tr/murad-iv",
+   "birth_date": "1612-07-27",
+   "reign_start": "1623-09-10",
+   "reign_years": 17,
+   "death_date": "1640-02-08",
+   "lifespan_years": 27,
+   "sources": {
+    "reign_start": "https://tr.wikipedia.org/wiki/Osmanl%C4%B1_padi%C5%9Fahlar%C4%B1_listesi",
+    "reign_years": "https://tr.wikipedia.org/wiki/Osmanl%C4%B1_padi%C5%9Fahlar%C4%B1_listesi"
+   }
+  },
+  {
+   "external_key": "tdv:ibrahim--padisah",
+   "subject_key": "sultan-ibrahim",
+   "deck": "tr_figures-rulers-1",
+   "title": "Sultan İbrahim",
+   "subtitle": "Osmanlı padişahı",
+   "title_lang": "tr",
+   "popularity": 55,
+   "tags": [
+    "Devlet: Osmanlı",
+    "Rol: Padişah"
+   ],
+   "source_url": "https://islamansiklopedisi.org.tr/ibrahim--padisah",
+   "birth_date": "1615-11-04",
+   "reign_start": "1640-02-09",
+   "reign_years": 8,
+   "death_date": "1648-08-18",
+   "lifespan_years": 32,
+   "sources": {
+    "reign_start": "https://tr.wikipedia.org/wiki/Osmanl%C4%B1_padi%C5%9Fahlar%C4%B1_listesi",
+    "reign_years": "https://tr.wikipedia.org/wiki/Osmanl%C4%B1_padi%C5%9Fahlar%C4%B1_listesi"
+   }
+  },
+  {
+   "external_key": "tdv:mehmed-iv",
+   "subject_key": "iv-mehmed",
+   "deck": "tr_figures-rulers-1",
+   "title": "IV. Mehmed",
+   "subtitle": "Avcı",
+   "title_lang": "tr",
+   "popularity": 55,
+   "tags": [
+    "Devlet: Osmanlı",
+    "Rol: Padişah"
+   ],
+   "source_url": "https://islamansiklopedisi.org.tr/mehmed-iv",
+   "birth_date": "1642-01-02",
+   "reign_start": "1648-08-08",
+   "reign_years": 39,
+   "death_date": "1693-01-06",
+   "lifespan_years": 51,
+   "sources": {
+    "reign_start": "https://tr.wikipedia.org/wiki/Osmanl%C4%B1_padi%C5%9Fahlar%C4%B1_listesi",
+    "reign_years": "https://tr.wikipedia.org/wiki/Osmanl%C4%B1_padi%C5%9Fahlar%C4%B1_listesi"
+   }
+  },
+  {
+   "external_key": "tdv:ahmed-ii",
+   "subject_key": "ii-ahmed",
+   "deck": "tr_figures-rulers-2",
+   "title": "II. Ahmed",
+   "subtitle": "Osmanlı padişahı",
+   "title_lang": "tr",
+   "popularity": 30,
+   "tags": [
+    "Devlet: Osmanlı",
+    "Rol: Padişah"
+   ],
+   "source_url": "https://islamansiklopedisi.org.tr/ahmed-ii",
+   "birth_date": "1643-02-25",
+   "reign_start": "1691-06-22",
+   "reign_years": 4,
+   "death_date": "1695-02-06",
+   "lifespan_years": 51,
+   "sources": {
+    "reign_start": "https://tr.wikipedia.org/wiki/Osmanl%C4%B1_padi%C5%9Fahlar%C4%B1_listesi",
+    "reign_years": "https://tr.wikipedia.org/wiki/Osmanl%C4%B1_padi%C5%9Fahlar%C4%B1_listesi"
+   }
+  },
+  {
+   "external_key": "tdv:ahmed-iii",
+   "subject_key": "iii-ahmed",
+   "deck": "tr_figures-rulers-1",
+   "title": "III. Ahmed",
+   "subtitle": "Lâle Devri padişahı",
+   "title_lang": "tr",
+   "popularity": 60,
+   "tags": [
+    "Devlet: Osmanlı",
+    "Rol: Padişah"
+   ],
+   "source_url": "https://islamansiklopedisi.org.tr/ahmed-iii",
+   "birth_date": "1673-12-31",
+   "reign_start": "1703-08-22",
+   "reign_years": 27,
+   "death_date": "1736-06-24",
+   "lifespan_years": 62,
+   "sources": {
+    "reign_start": "https://tr.wikipedia.org/wiki/Osmanl%C4%B1_padi%C5%9Fahlar%C4%B1_listesi",
+    "reign_years": "https://tr.wikipedia.org/wiki/Osmanl%C4%B1_padi%C5%9Fahlar%C4%B1_listesi"
+   }
+  },
+  {
+   "external_key": "tdv:mahmud-i--osmanli",
+   "subject_key": "i-mahmud",
+   "deck": "tr_figures-rulers-2",
+   "title": "I. Mahmud",
+   "subtitle": "Osmanlı padişahı",
+   "title_lang": "tr",
+   "popularity": 35,
+   "tags": [
+    "Devlet: Osmanlı",
+    "Rol: Padişah"
+   ],
+   "source_url": "https://islamansiklopedisi.org.tr/mahmud-i--osmanli",
+   "birth_date": "1696-08-02",
+   "reign_start": "1730-10-02",
+   "reign_years": 24,
+   "death_date": "1754-12-13",
+   "lifespan_years": 58,
+   "sources": {
+    "reign_start": "https://tr.wikipedia.org/wiki/Osmanl%C4%B1_padi%C5%9Fahlar%C4%B1_listesi",
+    "reign_years": "https://tr.wikipedia.org/wiki/Osmanl%C4%B1_padi%C5%9Fahlar%C4%B1_listesi"
+   }
+  },
+  {
+   "external_key": "tdv:osman-iii",
+   "subject_key": "iii-osman",
+   "deck": "tr_figures-rulers-1",
+   "title": "III. Osman",
+   "subtitle": "Osmanlı padişahı",
+   "title_lang": "tr",
+   "popularity": 30,
+   "tags": [
+    "Devlet: Osmanlı",
+    "Rol: Padişah"
+   ],
+   "source_url": "https://islamansiklopedisi.org.tr/osman-iii",
+   "birth_date": "1699-01-03",
+   "reign_start": "1754-12-13",
+   "reign_years": 3,
+   "death_date": "1757-10-30",
+   "lifespan_years": 58,
+   "sources": {
+    "reign_start": "https://tr.wikipedia.org/wiki/Osmanl%C4%B1_padi%C5%9Fahlar%C4%B1_listesi",
+    "reign_years": "https://tr.wikipedia.org/wiki/Osmanl%C4%B1_padi%C5%9Fahlar%C4%B1_listesi"
+   }
+  },
+  {
+   "external_key": "tdv:mustafa-iii",
+   "subject_key": "iii-mustafa",
+   "deck": "tr_figures-rulers-2",
+   "title": "III. Mustafa",
+   "subtitle": "Osmanlı padişahı",
+   "title_lang": "tr",
+   "popularity": 40,
+   "tags": [
+    "Devlet: Osmanlı",
+    "Rol: Padişah"
+   ],
+   "source_url": "https://islamansiklopedisi.org.tr/mustafa-iii",
+   "birth_date": "1717-01-28",
+   "reign_start": "1757-10-30",
+   "reign_years": 17,
+   "death_date": "1774-01-21",
+   "lifespan_years": 56,
+   "sources": {
+    "reign_start": "https://tr.wikipedia.org/wiki/Osmanl%C4%B1_padi%C5%9Fahlar%C4%B1_listesi",
+    "reign_years": "https://tr.wikipedia.org/wiki/Osmanl%C4%B1_padi%C5%9Fahlar%C4%B1_listesi"
+   }
+  },
+  {
+   "external_key": "tdv:abdulhamid-i",
+   "subject_key": "i-abdulhamid",
+   "deck": "tr_figures-rulers-1",
+   "title": "I. Abdülhamid",
+   "subtitle": "Küçük Kaynarca dönemi",
+   "title_lang": "tr",
+   "popularity": 45,
+   "tags": [
+    "Devlet: Osmanlı",
+    "Rol: Padişah"
+   ],
+   "source_url": "https://islamansiklopedisi.org.tr/abdulhamid-i",
+   "birth_date": "1725-03-20",
+   "reign_start": "1774-01-21",
+   "reign_years": 15,
+   "death_date": "1789-04-07",
+   "lifespan_years": 64,
+   "sources": {
+    "reign_start": "https://tr.wikipedia.org/wiki/Osmanl%C4%B1_padi%C5%9Fahlar%C4%B1_listesi",
+    "reign_years": "https://tr.wikipedia.org/wiki/Osmanl%C4%B1_padi%C5%9Fahlar%C4%B1_listesi"
+   }
+  },
+  {
+   "external_key": "tdv:selim-iii",
+   "subject_key": "iii-selim",
+   "deck": "tr_figures-rulers-2",
+   "title": "III. Selim",
+   "subtitle": "Nizâm-ı Cedîd",
+   "title_lang": "tr",
+   "popularity": 70,
+   "tags": [
+    "Devlet: Osmanlı",
+    "Rol: Padişah"
+   ],
+   "source_url": "https://islamansiklopedisi.org.tr/selim-iii",
+   "birth_date": "1761-12-24",
+   "reign_start": "1789-04-07",
+   "reign_years": 18,
+   "death_date": "1808-07-28",
+   "lifespan_years": 46,
+   "sources": {
+    "reign_start": "https://tr.wikipedia.org/wiki/Osmanl%C4%B1_padi%C5%9Fahlar%C4%B1_listesi",
+    "reign_years": "https://tr.wikipedia.org/wiki/Osmanl%C4%B1_padi%C5%9Fahlar%C4%B1_listesi"
+   }
+  },
+  {
+   "external_key": "tdv:mahmud-ii--osmanli",
+   "subject_key": "ii-mahmud",
+   "deck": "tr_figures-rulers-1",
+   "title": "II. Mahmud",
+   "subtitle": "Yeniçeriliği kaldıran",
+   "title_lang": "tr",
+   "popularity": 70,
+   "tags": [
+    "Devlet: Osmanlı",
+    "Rol: Padişah"
+   ],
+   "source_url": "https://islamansiklopedisi.org.tr/mahmud-ii--osmanli",
+   "birth_date": "1785-07-20",
+   "reign_start": "1808-07-28",
+   "reign_years": 31,
+   "death_date": "1839-06-28",
+   "lifespan_years": 53,
+   "sources": {
+    "reign_start": "https://tr.wikipedia.org/wiki/Osmanl%C4%B1_padi%C5%9Fahlar%C4%B1_listesi",
+    "reign_years": "https://tr.wikipedia.org/wiki/Osmanl%C4%B1_padi%C5%9Fahlar%C4%B1_listesi"
+   }
+  },
+  {
+   "external_key": "tdv:abdulmecid",
+   "subject_key": "abdulmecid",
+   "deck": "tr_figures-rulers-2",
+   "title": "Abdülmecid",
+   "subtitle": "Tanzimat padişahı",
+   "title_lang": "tr",
+   "popularity": 60,
+   "tags": [
+    "Devlet: Osmanlı",
+    "Rol: Padişah"
+   ],
+   "source_url": "https://islamansiklopedisi.org.tr/abdulmecid",
+   "birth_date": "1823-04-25",
+   "reign_start": "1839-07-01",
+   "reign_years": 22,
+   "death_date": "1861-06-25",
+   "lifespan_years": 38,
+   "sources": {
+    "reign_start": "https://tr.wikipedia.org/wiki/Osmanl%C4%B1_padi%C5%9Fahlar%C4%B1_listesi",
+    "reign_years": "https://tr.wikipedia.org/wiki/Osmanl%C4%B1_padi%C5%9Fahlar%C4%B1_listesi"
+   }
+  },
+  {
+   "external_key": "tdv:abdulaziz",
+   "subject_key": "abdulaziz",
+   "deck": "tr_figures-rulers-1",
+   "title": "Abdülaziz",
+   "subtitle": "Avrupa'yı gezen padişah",
+   "title_lang": "tr",
+   "popularity": 60,
+   "tags": [
+    "Devlet: Osmanlı",
+    "Rol: Padişah"
+   ],
+   "source_url": "https://islamansiklopedisi.org.tr/abdulaziz",
+   "birth_date": "1830-02",
+   "reign_start": "1861-06-25",
+   "reign_years": 15,
+   "death_date": "1876-06-04",
+   "lifespan_years": 46,
+   "sources": {
+    "reign_start": "https://tr.wikipedia.org/wiki/Osmanl%C4%B1_padi%C5%9Fahlar%C4%B1_listesi",
+    "reign_years": "https://tr.wikipedia.org/wiki/Osmanl%C4%B1_padi%C5%9Fahlar%C4%B1_listesi"
+   }
+  },
+  {
+   "external_key": "tdv:abdulhamid-ii",
+   "subject_key": "ii-abdulhamid",
+   "deck": "tr_figures-rulers-2",
+   "title": "II. Abdülhamid",
+   "subtitle": "Kanun-i Esasi'yi ilan eden",
+   "title_lang": "tr",
+   "popularity": 85,
+   "tags": [
+    "Devlet: Osmanlı",
+    "Rol: Padişah"
+   ],
+   "source_url": "https://islamansiklopedisi.org.tr/abdulhamid-ii",
+   "birth_date": "1842-09-21",
+   "reign_start": "1876-08-31",
+   "reign_years": 33,
+   "death_date": "1918-02-10",
+   "lifespan_years": 75,
+   "sources": {
+    "reign_start": "https://tr.wikipedia.org/wiki/Osmanl%C4%B1_padi%C5%9Fahlar%C4%B1_listesi",
+    "reign_years": "https://tr.wikipedia.org/wiki/Osmanl%C4%B1_padi%C5%9Fahlar%C4%B1_listesi"
+   }
+  },
+  {
+   "external_key": "tdv:mehmed-v",
+   "subject_key": "mehmed-resad",
+   "deck": "tr_figures-rulers-2",
+   "title": "V. Mehmed",
+   "subtitle": "Reşad",
+   "title_lang": "tr",
+   "popularity": 60,
+   "tags": [
+    "Devlet: Osmanlı",
+    "Rol: Padişah"
+   ],
+   "source_url": "https://islamansiklopedisi.org.tr/mehmed-v",
+   "birth_date": "1844-11-02",
+   "reign_start": "1909-04-27",
+   "reign_years": 9,
+   "death_date": "1918-07-03",
+   "lifespan_years": 73,
+   "sources": {
+    "reign_start": "https://tr.wikipedia.org/wiki/Osmanl%C4%B1_padi%C5%9Fahlar%C4%B1_listesi",
+    "reign_years": "https://tr.wikipedia.org/wiki/Osmanl%C4%B1_padi%C5%9Fahlar%C4%B1_listesi"
+   }
+  },
+  {
+   "external_key": "tdv:mehmed-vi",
+   "subject_key": "vahdeddin",
+   "deck": "tr_figures-rulers-1",
+   "title": "VI. Mehmed",
+   "subtitle": "Vahdeddin",
+   "title_lang": "tr",
+   "popularity": 75,
+   "tags": [
+    "Devlet: Osmanlı",
+    "Rol: Padişah"
+   ],
+   "source_url": "https://islamansiklopedisi.org.tr/mehmed-vi",
+   "birth_date": "1861-01-04",
+   "reign_start": "1918-07-04",
+   "reign_years": 4,
+   "death_date": "1926-05-16",
+   "lifespan_years": 65,
+   "sources": {
+    "reign_start": "https://tr.wikipedia.org/wiki/Osmanl%C4%B1_padi%C5%9Fahlar%C4%B1_listesi",
+    "reign_years": "https://tr.wikipedia.org/wiki/Osmanl%C4%B1_padi%C5%9Fahlar%C4%B1_listesi"
+   }
+  },
+  {
+   "external_key": "tdv:mahmud-i-gaznevi",
+   "subject_key": "gazneli-mahmud",
+   "deck": "tr_figures-rulers-3",
+   "title": "Gazneli Mahmud",
+   "subtitle": "Hindistan seferleri",
+   "title_lang": "tr",
+   "popularity": 55,
+   "tags": [
+    "Devlet: Gazneli",
+    "Rol: Hükümdar"
+   ],
+   "source_url": "https://islamansiklopedisi.org.tr/mahmud-i-gaznevi",
+   "birth_date": "971-11-02",
+   "reign_start": "998-03",
+   "reign_years": 32,
+   "death_date": "1030-04-30",
+   "lifespan_years": 58
+  },
+  {
+   "external_key": "tdv:meliksah--buyuk-selcuklu",
+   "subject_key": "meliksah",
+   "deck": "tr_figures-rulers-3",
+   "title": "Melikşah",
+   "subtitle": "Celâlî takvimi",
+   "title_lang": "tr",
+   "popularity": 65,
+   "tags": [
+    "Devlet: Büyük Selçuklu",
+    "Rol: Hükümdar"
+   ],
+   "source_url": "https://islamansiklopedisi.org.tr/meliksah--buyuk-selcuklu",
+   "birth_date": "1055-08-06",
+   "reign_start": "1072-11-24",
+   "reign_years": 20,
+   "death_date": "1092-11-19",
+   "lifespan_years": 37
+  },
+  {
+   "external_key": "tdv:muhammed-tapar",
+   "subject_key": "muhammed-tapar",
+   "deck": "tr_figures-rulers-3",
+   "title": "Muhammed Tapar",
+   "subtitle": "Büyük Selçuklu sultanı",
+   "title_lang": "tr",
+   "popularity": 25,
+   "tags": [
+    "Devlet: Büyük Selçuklu",
+    "Rol: Hükümdar"
+   ],
+   "source_url": "https://islamansiklopedisi.org.tr/muhammed-tapar",
+   "birth_date": "1082-01-21",
+   "reign_start": "1105-02-13",
+   "reign_years": 13,
+   "death_date": "1118-04-18",
+   "lifespan_years": 36
+  },
+  {
+   "external_key": "tdv:sencer",
+   "subject_key": "sultan-sencer",
+   "deck": "tr_figures-rulers-3",
+   "title": "Sultan Sencer",
+   "subtitle": "Katvan Savaşı",
+   "title_lang": "tr",
+   "popularity": 50,
+   "tags": [
+    "Devlet: Büyük Selçuklu",
+    "Rol: Hükümdar"
+   ],
+   "source_url": "https://islamansiklopedisi.org.tr/sencer",
+   "birth_date": "1086-11-05",
+   "reign_start": "1118-06-14",
+   "reign_years": 39,
+   "death_date": "1157",
+   "lifespan_years": 71
+  },
+  {
+   "external_key": "tdv:murad-i",
+   "subject_key": "i-murad",
+   "deck": "tr_figures-rulers-3",
+   "title": "I. Murad",
+   "subtitle": "Hüdavendigâr",
+   "title_lang": "tr",
+   "popularity": 65,
+   "tags": [
+    "Devlet: Osmanlı",
+    "Rol: Hükümdar"
+   ],
+   "source_url": "https://islamansiklopedisi.org.tr/murad-i",
+   "birth_date": "1326",
+   "reign_start": "1362-03",
+   "reign_years": 27,
+   "death_date": "1389-06",
+   "lifespan_years": 63
+  },
+  {
+   "external_key": "tdv:bayezid-i",
+   "subject_key": "yildirim-bayezid",
+   "deck": "tr_figures-rulers-3",
+   "title": "Yıldırım Bayezid",
+   "subtitle": "I. Bayezid",
+   "title_lang": "tr",
+   "popularity": 75,
+   "tags": [
+    "Devlet: Osmanlı",
+    "Rol: Hükümdar"
+   ],
+   "source_url": "https://islamansiklopedisi.org.tr/bayezid-i",
+   "birth_date": "1354",
+   "reign_start": "1389",
+   "reign_years": 13,
+   "death_date": "1403-03-08",
+   "lifespan_years": 49
+  },
+  {
+   "external_key": "tdv:timur",
+   "subject_key": "timur",
+   "deck": "tr_figures-rulers-3",
+   "title": "Timur",
+   "subtitle": "Timurlu Devleti'nin kurucusu",
+   "title_lang": "tr",
+   "popularity": 85,
+   "tags": [
+    "Devlet: Timurlu",
+    "Rol: Hükümdar"
+   ],
+   "source_url": "https://islamansiklopedisi.org.tr/timur",
+   "birth_date": "1336-04-08",
+   "reign_start": "1370-04-09",
+   "reign_years": 35,
+   "death_date": "1405-02-18",
+   "lifespan_years": 68
+  },
+  {
+   "external_key": "tdv:ulug-bey",
+   "subject_key": "ulug-bey",
+   "deck": "tr_figures-rulers-3",
+   "title": "Uluğ Bey",
+   "subtitle": "Semerkant rasathanesi",
+   "title_lang": "tr",
+   "popularity": 60,
+   "tags": [
+    "Devlet: Timurlu",
+    "Rol: Hükümdar"
+   ],
+   "source_url": "https://islamansiklopedisi.org.tr/ulug-bey",
+   "birth_date": "1394-03-22",
+   "reign_start": "1447",
+   "reign_years": 2,
+   "death_date": "1449-10",
+   "lifespan_years": 55
+  },
+  {
+   "external_key": "tdv:uzun-hasan",
+   "subject_key": "uzun-hasan",
+   "deck": "tr_figures-rulers-3",
+   "title": "Uzun Hasan",
+   "subtitle": "Otlukbeli'nde yenilen",
+   "title_lang": "tr",
+   "popularity": 50,
+   "tags": [
+    "Devlet: Akkoyunlu",
+    "Rol: Hükümdar"
+   ],
+   "source_url": "https://islamansiklopedisi.org.tr/uzun-hasan",
+   "birth_date": "1425",
+   "reign_start": "1452-09",
+   "reign_years": 26,
+   "death_date": "1478-01-06",
+   "lifespan_years": 53
+  },
+  {
+   "external_key": "tdv:huseyin-baykara",
+   "subject_key": "huseyin-baykara",
+   "deck": "tr_figures-rulers-3",
+   "title": "Hüseyin Baykara",
+   "subtitle": "Herat hükümdarı",
+   "title_lang": "tr",
+   "popularity": 35,
+   "tags": [
+    "Devlet: Timurlu",
+    "Rol: Hükümdar"
+   ],
+   "source_url": "https://islamansiklopedisi.org.tr/huseyin-baykara",
+   "birth_date": "1438",
+   "reign_start": "1469-03-22",
+   "reign_years": 37,
+   "death_date": "1506-05-05",
+   "lifespan_years": 68
+  },
+  {
+   "external_key": "tdv:babur",
+   "subject_key": "babur",
+   "deck": "tr_figures-rulers-3",
+   "title": "Babür Şah",
+   "subtitle": "Babürlü Devleti'nin kurucusu",
+   "title_lang": "tr",
+   "popularity": 65,
+   "tags": [
+    "Devlet: Babürlü",
+    "Rol: Hükümdar"
+   ],
+   "source_url": "https://islamansiklopedisi.org.tr/babur",
+   "birth_date": "1483-02-14",
+   "reign_start": "1494-06-09",
+   "reign_years": 36,
+   "death_date": "1530-12-26",
+   "lifespan_years": 47
+  },
+  {
+   "external_key": "tdv:baybars-i",
+   "subject_key": "baybars",
+   "deck": "tr_figures-rulers-3",
+   "title": "Baybars",
+   "subtitle": "Memlük sultanı",
+   "title_lang": "tr",
+   "popularity": 50,
+   "tags": [
+    "Devlet: Memlük",
+    "Rol: Hükümdar"
+   ],
+   "source_url": "https://islamansiklopedisi.org.tr/baybars-i",
+   "birth_date": "1223",
+   "reign_start": "1260-10-26",
+   "reign_years": 17,
+   "death_date": "1277-06-20",
+   "lifespan_years": 54
+  },
+  {
+   "external_key": "tdv:mustafa-kemal-ataturk",
+   "subject_key": "ataturk",
+   "deck": "tr_figures-statesmen-1",
+   "title": "Mustafa Kemal Atatürk",
+   "subtitle": "Cumhuriyet'in kurucusu",
+   "title_lang": "tr",
+   "popularity": 100,
+   "tags": [
+    "Devlet: Cumhuriyet",
+    "Rol: Komutan"
+   ],
+   "source_url": "https://islamansiklopedisi.org.tr/mustafa-kemal-ataturk",
+   "birth_date": "1881",
+   "death_date": "1938-11-10",
+   "lifespan_years": 57
+  },
+  {
+   "external_key": "tdv:inonu-mustafa-ismet",
+   "subject_key": "ismet-inonu",
+   "deck": "tr_figures-statesmen-1",
+   "title": "İsmet İnönü",
+   "subtitle": "İnönü muharebeleri",
+   "title_lang": "tr",
+   "popularity": 90,
+   "tags": [
+    "Devlet: Cumhuriyet",
+    "Rol: Komutan"
+   ],
+   "source_url": "https://islamansiklopedisi.org.tr/inonu-mustafa-ismet",
+   "birth_date": "1884-09-24",
+   "death_date": "1973-12-25",
+   "lifespan_years": 89
+  },
+  {
+   "external_key": "tdv:kazim-karabekir",
+   "subject_key": "kazim-karabekir",
+   "deck": "tr_figures-statesmen-1",
+   "title": "Kâzım Karabekir",
+   "subtitle": "Doğu Cephesi komutanı",
+   "title_lang": "tr",
+   "popularity": 75,
+   "tags": [
+    "Devlet: Cumhuriyet",
+    "Rol: Komutan"
+   ],
+   "source_url": "https://islamansiklopedisi.org.tr/kazim-karabekir",
+   "birth_date": "1882",
+   "death_date": "1948-01-26",
+   "lifespan_years": 66
+  },
+  {
+   "external_key": "tdv:cakmak-fevzi",
+   "subject_key": "fevzi-cakmak",
+   "deck": "tr_figures-statesmen-1",
+   "title": "Fevzi Çakmak",
+   "subtitle": "Mareşal",
+   "title_lang": "tr",
+   "popularity": 75,
+   "tags": [
+    "Devlet: Cumhuriyet",
+    "Rol: Komutan"
+   ],
+   "source_url": "https://islamansiklopedisi.org.tr/cakmak-fevzi",
+   "birth_date": "1876-01-12",
+   "death_date": "1950-04-10",
+   "lifespan_years": 74
+  },
+  {
+   "external_key": "tdv:bayar-celal",
+   "subject_key": "celal-bayar",
+   "deck": "tr_figures-statesmen-1",
+   "title": "Celâl Bayar",
+   "subtitle": "3. Cumhurbaşkanı",
+   "title_lang": "tr",
+   "popularity": 75,
+   "tags": [
+    "Devlet: Cumhuriyet",
+    "Rol: Devlet adamı"
+   ],
+   "source_url": "https://islamansiklopedisi.org.tr/bayar-celal",
+   "birth_date": "1883-05-15",
+   "death_date": "1986-08-22",
+   "lifespan_years": 103
+  },
+  {
+   "external_key": "tdv:menderes-adnan",
+   "subject_key": "adnan-menderes",
+   "deck": "tr_figures-statesmen-1",
+   "title": "Adnan Menderes",
+   "subtitle": "Demokrat Parti",
+   "title_lang": "tr",
+   "popularity": 85,
+   "tags": [
+    "Devlet: Cumhuriyet",
+    "Rol: Devlet adamı"
+   ],
+   "source_url": "https://islamansiklopedisi.org.tr/menderes-adnan",
+   "birth_date": "1899",
+   "death_date": "1961-09-17",
+   "lifespan_years": 62
+  },
+  {
+   "external_key": "tdv:orbay-huseyin-rauf",
+   "subject_key": "rauf-orbay",
+   "deck": "tr_figures-statesmen-1",
+   "title": "Rauf Orbay",
+   "subtitle": "Hamidiye kahramanı",
+   "title_lang": "tr",
+   "popularity": 65,
+   "tags": [
+    "Devlet: Cumhuriyet",
+    "Rol: Denizci"
+   ],
+   "source_url": "https://islamansiklopedisi.org.tr/orbay-huseyin-rauf",
+   "birth_date": "1881",
+   "death_date": "1964-07-16",
+   "lifespan_years": 83
+  },
+  {
+   "external_key": "tdv:cebesoy-ali-fuat",
+   "subject_key": "ali-fuat-cebesoy",
+   "deck": "tr_figures-statesmen-1",
+   "title": "Ali Fuat Cebesoy",
+   "subtitle": "Batı Cephesi komutanı",
+   "title_lang": "tr",
+   "popularity": 55,
+   "tags": [
+    "Devlet: Cumhuriyet",
+    "Rol: Komutan"
+   ],
+   "source_url": "https://islamansiklopedisi.org.tr/cebesoy-ali-fuat",
+   "birth_date": "1882",
+   "death_date": "1968-01-10",
+   "lifespan_years": 86
+  },
+  {
+   "external_key": "tdv:okyar-ali-fethi",
+   "subject_key": "fethi-okyar",
+   "deck": "tr_figures-statesmen-1",
+   "title": "Fethi Okyar",
+   "subtitle": "Serbest Cumhuriyet Fırkası",
+   "title_lang": "tr",
+   "popularity": 50,
+   "tags": [
+    "Devlet: Cumhuriyet",
+    "Rol: Devlet adamı"
+   ],
+   "source_url": "https://islamansiklopedisi.org.tr/okyar-ali-fethi",
+   "birth_date": "1880-04-29",
+   "death_date": "1943-05-07",
+   "lifespan_years": 63
+  },
+  {
+   "external_key": "tdv:gunaltay-mehmet-semsettin",
+   "subject_key": "semsettin-gunaltay",
+   "deck": "tr_figures-statesmen-1",
+   "title": "Şemsettin Günaltay",
+   "subtitle": "Başbakan, tarihçi",
+   "title_lang": "tr",
+   "popularity": 35,
+   "tags": [
+    "Devlet: Cumhuriyet",
+    "Rol: Devlet adamı"
+   ],
+   "source_url": "https://islamansiklopedisi.org.tr/gunaltay-mehmet-semsettin",
+   "birth_date": "1883",
+   "death_date": "1961-10-20",
+   "lifespan_years": 78
+  },
+  {
+   "external_key": "tdv:gursel-cemal",
+   "subject_key": "cemal-gursel",
+   "deck": "tr_figures-statesmen-1",
+   "title": "Cemal Gürsel",
+   "subtitle": "4. Cumhurbaşkanı",
+   "title_lang": "tr",
+   "popularity": 55,
+   "tags": [
+    "Devlet: Cumhuriyet",
+    "Rol: Devlet adamı"
+   ],
+   "source_url": "https://islamansiklopedisi.org.tr/gursel-cemal",
+   "birth_date": "1895",
+   "death_date": "1966-09-14",
+   "lifespan_years": 71
+  },
+  {
+   "external_key": "tdv:adivar-halide-edip",
+   "subject_key": "halide-edib-adivar",
+   "deck": "tr_figures-statesmen-1",
+   "title": "Halide Edib Adıvar",
+   "subtitle": "Sultanahmet mitingi",
+   "title_lang": "tr",
+   "popularity": 75,
+   "tags": [
+    "Devlet: Cumhuriyet",
+    "Rol: Yazar"
+   ],
+   "source_url": "https://islamansiklopedisi.org.tr/adivar-halide-edip",
+   "birth_date": "1884",
+   "death_date": "1964-01-09",
+   "lifespan_years": 80
+  },
+  {
+   "external_key": "tdv:nizamulmulk",
+   "subject_key": "nizamulmulk",
+   "deck": "tr_figures-statesmen-2",
+   "title": "Nizâmülmülk",
+   "subtitle": "Selçuklu veziri",
+   "title_lang": "tr",
+   "popularity": 60,
+   "tags": [
+    "Devlet: Selçuklu",
+    "Rol: Vezir"
+   ],
+   "source_url": "https://islamansiklopedisi.org.tr/nizamulmulk",
+   "birth_date": "1018-04-10",
+   "death_date": "1092-10-14",
+   "lifespan_years": 74
+  },
+  {
+   "external_key": "tdv:sokullu-mehmed-pasa",
+   "subject_key": "sokullu-mehmed-pasa",
+   "deck": "tr_figures-statesmen-2",
+   "title": "Sokullu Mehmed Paşa",
+   "subtitle": "Üç padişaha sadrazamlık",
+   "title_lang": "tr",
+   "popularity": 75,
+   "tags": [
+    "Devlet: Osmanlı",
+    "Rol: Sadrazam"
+   ],
+   "source_url": "https://islamansiklopedisi.org.tr/sokullu-mehmed-pasa",
+   "birth_date": "1505",
+   "death_date": "1579-10-12",
+   "lifespan_years": 74
+  },
+  {
+   "external_key": "tdv:mustafa-resid-pasa",
+   "subject_key": "mustafa-resid-pasa",
+   "deck": "tr_figures-statesmen-2",
+   "title": "Mustafa Reşid Paşa",
+   "subtitle": "Tanzimat Fermanı",
+   "title_lang": "tr",
+   "popularity": 65,
+   "tags": [
+    "Devlet: Osmanlı",
+    "Rol: Sadrazam"
+   ],
+   "source_url": "https://islamansiklopedisi.org.tr/mustafa-resid-pasa",
+   "birth_date": "1800-03-13",
+   "death_date": "1858-01-07",
+   "lifespan_years": 57
+  },
+  {
+   "external_key": "tdv:fuad-pasa-kececizade",
+   "subject_key": "fuad-pasa",
+   "deck": "tr_figures-statesmen-2",
+   "title": "Keçecizâde Fuad Paşa",
+   "subtitle": "Tanzimat devlet adamı",
+   "title_lang": "tr",
+   "popularity": 40,
+   "tags": [
+    "Devlet: Osmanlı",
+    "Rol: Sadrazam"
+   ],
+   "source_url": "https://islamansiklopedisi.org.tr/fuad-pasa-kececizade",
+   "birth_date": "1815-01-17",
+   "death_date": "1869-02-12",
+   "lifespan_years": 54
+  },
+  {
+   "external_key": "tdv:midhat-pasa",
+   "subject_key": "midhat-pasa",
+   "deck": "tr_figures-statesmen-2",
+   "title": "Midhat Paşa",
+   "subtitle": "Kanun-i Esasi",
+   "title_lang": "tr",
+   "popularity": 70,
+   "tags": [
+    "Devlet: Osmanlı",
+    "Rol: Sadrazam"
+   ],
+   "source_url": "https://islamansiklopedisi.org.tr/midhat-pasa",
+   "birth_date": "1822",
+   "death_date": "1884-05",
+   "lifespan_years": 62
+  },
+  {
+   "external_key": "tdv:cevdet-pasa",
+   "subject_key": "ahmed-cevdet-pasa",
+   "deck": "tr_figures-statesmen-2",
+   "title": "Ahmed Cevdet Paşa",
+   "subtitle": "Mecelle",
+   "title_lang": "tr",
+   "popularity": 55,
+   "tags": [
+    "Devlet: Osmanlı",
+    "Rol: Devlet adamı"
+   ],
+   "source_url": "https://islamansiklopedisi.org.tr/cevdet-pasa",
+   "birth_date": "1823-03",
+   "death_date": "1895-05-26",
+   "lifespan_years": 72
+  },
+  {
+   "external_key": "tdv:kibrisli-kamil-pasa",
+   "subject_key": "kibrisli-kamil-pasa",
+   "deck": "tr_figures-statesmen-2",
+   "title": "Kıbrıslı Kâmil Paşa",
+   "subtitle": "Dört kez sadrazam",
+   "title_lang": "tr",
+   "popularity": 30,
+   "tags": [
+    "Devlet: Osmanlı",
+    "Rol: Sadrazam"
+   ],
+   "source_url": "https://islamansiklopedisi.org.tr/kibrisli-kamil-pasa",
+   "birth_date": "1832",
+   "death_date": "1913-10-16",
+   "lifespan_years": 81
+  },
+  {
+   "external_key": "tdv:gazi-osman-pasa",
+   "subject_key": "gazi-osman-pasa",
+   "deck": "tr_figures-statesmen-2",
+   "title": "Gazi Osman Paşa",
+   "subtitle": "Plevne savunması",
+   "title_lang": "tr",
+   "popularity": 80,
+   "tags": [
+    "Devlet: Osmanlı",
+    "Rol: Komutan"
+   ],
+   "source_url": "https://islamansiklopedisi.org.tr/gazi-osman-pasa",
+   "birth_date": "1833",
+   "death_date": "1900-04",
+   "lifespan_years": 67
+  },
+  {
+   "external_key": "tdv:gazi-ahmed-muhtar-pasa",
+   "subject_key": "gazi-ahmed-muhtar-pasa",
+   "deck": "tr_figures-statesmen-2",
+   "title": "Gazi Ahmed Muhtar Paşa",
+   "subtitle": "Doğu Anadolu cephesi",
+   "title_lang": "tr",
+   "popularity": 35,
+   "tags": [
+    "Devlet: Osmanlı",
+    "Rol: Komutan"
+   ],
+   "source_url": "https://islamansiklopedisi.org.tr/gazi-ahmed-muhtar-pasa",
+   "birth_date": "1839-11-01",
+   "death_date": "1919-01-21",
+   "lifespan_years": 79
+  },
+  {
+   "external_key": "tdv:mahmud-sevket-pasa",
+   "subject_key": "mahmud-sevket-pasa",
+   "deck": "tr_figures-statesmen-2",
+   "title": "Mahmud Şevket Paşa",
+   "subtitle": "Hareket Ordusu komutanı",
+   "title_lang": "tr",
+   "popularity": 50,
+   "tags": [
+    "Devlet: Osmanlı",
+    "Rol: Komutan"
+   ],
+   "source_url": "https://islamansiklopedisi.org.tr/mahmud-sevket-pasa",
+   "birth_date": "1856",
+   "death_date": "1913-06-11",
+   "lifespan_years": 57
+  },
+  {
+   "external_key": "tdv:cemal-pasa",
+   "subject_key": "cemal-pasa",
+   "deck": "tr_figures-statesmen-2",
+   "title": "Cemal Paşa",
+   "subtitle": "İttihat ve Terakki",
+   "title_lang": "tr",
+   "popularity": 65,
+   "tags": [
+    "Devlet: Osmanlı",
+    "Rol: Komutan"
+   ],
+   "source_url": "https://islamansiklopedisi.org.tr/cemal-pasa",
+   "birth_date": "1872-05-06",
+   "death_date": "1922-07-21",
+   "lifespan_years": 50
+  },
+  {
+   "external_key": "tdv:talat-pasa",
+   "subject_key": "talat-pasa",
+   "deck": "tr_figures-statesmen-2",
+   "title": "Talat Paşa",
+   "subtitle": "İttihat ve Terakki",
+   "title_lang": "tr",
+   "popularity": 65,
+   "tags": [
+    "Devlet: Osmanlı",
+    "Rol: Sadrazam"
+   ],
+   "source_url": "https://islamansiklopedisi.org.tr/talat-pasa",
+   "birth_date": "1874-09-01",
+   "death_date": "1921-03-15",
+   "lifespan_years": 46
+  }
+ ]
+}
