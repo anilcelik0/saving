@@ -1,0 +1,243 @@
+{
+ "card_type": "nobel_lit",
+ "definition": {
+  "key": "nobel_lit",
+  "name": "Nobel Edebiyat Ödülü",
+  "emoji": "🏅",
+  "description": "Nobel Edebiyat Ödülü'nü kazanan yazar ve şairler; değer ödül yılı.",
+  "attributes": [
+   {
+    "key": "award_year",
+    "name": "Ödül yılı",
+    "value_type": "date",
+    "unit": "",
+    "decimal_places": 0,
+    "lower_label": "daha eski",
+    "higher_label": "daha yeni",
+    "required": true
+   }
+  ],
+  "fields": []
+ },
+ "decks": [
+  {
+   "key": "nobel-lit-1",
+   "name": "Nobel Edebiyat Ödülü",
+   "category": [
+    "Edebiyat",
+    "Dünya edebiyatı",
+    "Nobel Edebiyat Ödülü"
+   ],
+   "attributes": [
+    "award_year"
+   ],
+   "price": null
+  }
+ ],
+ "cards": [
+  {
+   "external_key": "nobel:literature/1907/kipling",
+   "subject_key": "rudyard-kipling",
+   "deck": "nobel-lit-1",
+   "title": "Rudyard Kipling",
+   "subtitle": "İngiliz yazar",
+   "title_lang": "tr",
+   "popularity": 60,
+   "tags": [
+    "Kıta: Avrupa"
+   ],
+   "source_url": "https://www.nobelprize.org/prizes/lists/all-nobel-prizes-in-literature/",
+   "award_year": "1907",
+   "sources": {
+    "award_year": "https://www.nobelprize.org/prizes/lists/all-nobel-prizes-in-literature/"
+   }
+  },
+  {
+   "external_key": "nobel:literature/1913/tagore",
+   "subject_key": "tagore",
+   "deck": "nobel-lit-1",
+   "title": "Tagore",
+   "subtitle": "Hint şair",
+   "title_lang": "tr",
+   "popularity": 55,
+   "tags": [
+    "Kıta: Asya"
+   ],
+   "source_url": "https://www.nobelprize.org/prizes/lists/all-nobel-prizes-in-literature/",
+   "award_year": "1913",
+   "sources": {
+    "award_year": "https://www.nobelprize.org/prizes/lists/all-nobel-prizes-in-literature/"
+   }
+  },
+  {
+   "external_key": "nobel:literature/1929/mann",
+   "subject_key": "thomas-mann",
+   "deck": "nobel-lit-1",
+   "title": "Thomas Mann",
+   "subtitle": "Alman romancı",
+   "title_lang": "tr",
+   "popularity": 60,
+   "tags": [
+    "Kıta: Avrupa"
+   ],
+   "source_url": "https://www.nobelprize.org/prizes/lists/all-nobel-prizes-in-literature/",
+   "award_year": "1929",
+   "sources": {
+    "award_year": "https://www.nobelprize.org/prizes/lists/all-nobel-prizes-in-literature/"
+   }
+  },
+  {
+   "external_key": "nobel:literature/1946/hesse",
+   "subject_key": "hesse",
+   "deck": "nobel-lit-1",
+   "title": "Hermann Hesse",
+   "subtitle": "Alman romancı",
+   "title_lang": "tr",
+   "popularity": 70,
+   "tags": [
+    "Kıta: Avrupa"
+   ],
+   "source_url": "https://www.nobelprize.org/prizes/lists/all-nobel-prizes-in-literature/",
+   "award_year": "1946",
+   "sources": {
+    "award_year": "https://www.nobelprize.org/prizes/lists/all-nobel-prizes-in-literature/"
+   }
+  },
+  {
+   "external_key": "nobel:literature/1954/hemingway",
+   "subject_key": "hemingway",
+   "deck": "nobel-lit-1",
+   "title": "Ernest Hemingway",
+   "subtitle": "ABD'li romancı",
+   "title_lang": "tr",
+   "popularity": 80,
+   "tags": [
+    "Kıta: Amerika"
+   ],
+   "source_url": "https://www.nobelprize.org/prizes/lists/all-nobel-prizes-in-literature/",
+   "award_year": "1954",
+   "sources": {
+    "award_year": "https://www.nobelprize.org/prizes/lists/all-nobel-prizes-in-literature/"
+   }
+  },
+  {
+   "external_key": "nobel:literature/1957/camus",
+   "subject_key": "camus",
+   "deck": "nobel-lit-1",
+   "title": "Albert Camus",
+   "subtitle": "Fransız yazar",
+   "title_lang": "tr",
+   "popularity": 80,
+   "tags": [
+    "Kıta: Avrupa"
+   ],
+   "source_url": "https://www.nobelprize.org/prizes/lists/all-nobel-prizes-in-literature/",
+   "award_year": "1957",
+   "sources": {
+    "award_year": "https://www.nobelprize.org/prizes/lists/all-nobel-prizes-in-literature/"
+   }
+  },
+  {
+   "external_key": "nobel:literature/1962/steinbeck",
+   "subject_key": "steinbeck",
+   "deck": "nobel-lit-1",
+   "title": "John Steinbeck",
+   "subtitle": "ABD'li romancı",
+   "title_lang": "tr",
+   "popularity": 70,
+   "tags": [
+    "Kıta: Amerika"
+   ],
+   "source_url": "https://www.nobelprize.org/prizes/lists/all-nobel-prizes-in-literature/",
+   "award_year": "1962",
+   "sources": {
+    "award_year": "https://www.nobelprize.org/prizes/lists/all-nobel-prizes-in-literature/"
+   }
+  },
+  {
+   "external_key": "nobel:literature/1971/neruda",
+   "subject_key": "neruda",
+   "deck": "nobel-lit-1",
+   "title": "Pablo Neruda",
+   "subtitle": "Şilili şair",
+   "title_lang": "tr",
+   "popularity": 65,
+   "tags": [
+    "Kıta: Amerika"
+   ],
+   "source_url": "https://www.nobelprize.org/prizes/lists/all-nobel-prizes-in-literature/",
+   "award_year": "1971",
+   "sources": {
+    "award_year": "https://www.nobelprize.org/prizes/lists/all-nobel-prizes-in-literature/"
+   }
+  },
+  {
+   "external_key": "nobel:literature/1982/garcia-marquez",
+   "subject_key": "garcia-marquez",
+   "deck": "nobel-lit-1",
+   "title": "Gabriel García Márquez",
+   "subtitle": "Kolombiyalı romancı",
+   "title_lang": "tr",
+   "popularity": 75,
+   "tags": [
+    "Kıta: Amerika"
+   ],
+   "source_url": "https://www.nobelprize.org/prizes/lists/all-nobel-prizes-in-literature/",
+   "award_year": "1982",
+   "sources": {
+    "award_year": "https://www.nobelprize.org/prizes/lists/all-nobel-prizes-in-literature/"
+   }
+  },
+  {
+   "external_key": "nobel:literature/1998/saramago",
+   "subject_key": "jose-saramago",
+   "deck": "nobel-lit-1",
+   "title": "José Saramago",
+   "subtitle": "Portekizli romancı",
+   "title_lang": "tr",
+   "popularity": 60,
+   "tags": [
+    "Kıta: Avrupa"
+   ],
+   "source_url": "https://www.nobelprize.org/prizes/lists/all-nobel-prizes-in-literature/",
+   "award_year": "1998",
+   "sources": {
+    "award_year": "https://www.nobelprize.org/prizes/lists/all-nobel-prizes-in-literature/"
+   }
+  },
+  {
+   "external_key": "nobel:literature/2006/pamuk",
+   "subject_key": "orhan-pamuk",
+   "deck": "nobel-lit-1",
+   "title": "Orhan Pamuk",
+   "subtitle": "Türk romancı",
+   "title_lang": "tr",
+   "popularity": 95,
+   "tags": [
+    "Kıta: Avrupa"
+   ],
+   "source_url": "https://www.nobelprize.org/prizes/lists/all-nobel-prizes-in-literature/",
+   "award_year": "2006",
+   "sources": {
+    "award_year": "https://www.nobelprize.org/prizes/lists/all-nobel-prizes-in-literature/"
+   }
+  },
+  {
+   "external_key": "nobel:literature/2016/dylan",
+   "subject_key": "bob-dylan",
+   "deck": "nobel-lit-1",
+   "title": "Bob Dylan",
+   "subtitle": "ABD'li şarkıcı ve söz yazarı",
+   "title_lang": "tr",
+   "popularity": 70,
+   "tags": [
+    "Kıta: Amerika"
+   ],
+   "source_url": "https://www.nobelprize.org/prizes/lists/all-nobel-prizes-in-literature/",
+   "award_year": "2016",
+   "sources": {
+    "award_year": "https://www.nobelprize.org/prizes/lists/all-nobel-prizes-in-literature/"
+   }
+  }
+ ]
+}
