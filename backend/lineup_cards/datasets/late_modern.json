@@ -1,0 +1,1196 @@
+{
+  "card_type": "late_modern",
+  "definition": {
+    "key": "late_modern",
+    "name": "Yakın Çağ",
+    "emoji": "🗺️",
+    "description": "Yakın Çağ (1789 sonrası) savaşları, antlaşmaları ve önemli olayları; dünya savaşları ve Osmanlı/Türkiye'nin taraf olduğu olaylar hariç. Tarih: muharebede ilk gün, antlaşmada imza günü (İngilizce Vikipedi maddeleri).",
+    "attributes": [
+      {
+        "key": "event_date",
+        "name": "Tarih",
+        "value_type": "date",
+        "unit": "",
+        "decimal_places": 0,
+        "lower_label": "daha eski",
+        "higher_label": "daha yeni",
+        "required": true
+      }
+    ],
+    "fields": []
+  },
+  "meta": {
+    "built_at": "2026-12-08",
+    "sources": {
+      "event_date": "English Wikipedia, her kartın kendi maddesi (infobox date / date_signed ya da giriş paragrafı)"
+    }
+  },
+  "decks": [
+    {
+      "key": "late-modern-wars-1",
+      "name": "Savaşlar",
+      "category": [
+        "Tarih",
+        "Dünya tarihi",
+        "Yakın Çağ",
+        "Savaşlar"
+      ],
+      "attributes": [
+        "event_date"
+      ],
+      "price": null
+    },
+    {
+      "key": "late-modern-wars-2",
+      "name": "Savaşlar 2",
+      "category": [
+        "Tarih",
+        "Dünya tarihi",
+        "Yakın Çağ",
+        "Savaşlar"
+      ],
+      "attributes": [
+        "event_date"
+      ],
+      "price": null
+    },
+    {
+      "key": "late-modern-treaties-1",
+      "name": "Antlaşmalar",
+      "category": [
+        "Tarih",
+        "Dünya tarihi",
+        "Yakın Çağ",
+        "Antlaşmalar"
+      ],
+      "attributes": [
+        "event_date"
+      ],
+      "price": null
+    },
+    {
+      "key": "late-modern-treaties-2",
+      "name": "Antlaşmalar 2",
+      "category": [
+        "Tarih",
+        "Dünya tarihi",
+        "Yakın Çağ",
+        "Antlaşmalar"
+      ],
+      "attributes": [
+        "event_date"
+      ],
+      "price": null
+    },
+    {
+      "key": "late-modern-events-1",
+      "name": "Önemli olaylar",
+      "category": [
+        "Tarih",
+        "Dünya tarihi",
+        "Yakın Çağ",
+        "Önemli olaylar"
+      ],
+      "attributes": [
+        "event_date"
+      ],
+      "price": null
+    },
+    {
+      "key": "late-modern-events-2",
+      "name": "Önemli olaylar 2",
+      "category": [
+        "Tarih",
+        "Dünya tarihi",
+        "Yakın Çağ",
+        "Önemli olaylar"
+      ],
+      "attributes": [
+        "event_date"
+      ],
+      "price": null
+    }
+  ],
+  "cards": [
+    {
+      "external_key": "enwiki:Battle of Trafalgar",
+      "subject_key": "trafalgar-muharebesi",
+      "deck": "late-modern-wars-1",
+      "title": "Trafalgar Deniz Muharebesi",
+      "subtitle": "Nelson, İngiliz donanması",
+      "title_lang": "tr",
+      "popularity": 60,
+      "tags": [
+        "Bölge: Avrupa",
+        "Yüzyıl: 19"
+      ],
+      "source_url": "https://en.wikipedia.org/wiki/Battle_of_Trafalgar",
+      "event_date": "1805-10-21"
+    },
+    {
+      "external_key": "enwiki:Battle of Austerlitz",
+      "subject_key": "austerlitz-muharebesi",
+      "deck": "late-modern-wars-1",
+      "title": "Austerlitz Muharebesi",
+      "subtitle": "Üç İmparator Muharebesi",
+      "title_lang": "tr",
+      "popularity": 55,
+      "tags": [
+        "Bölge: Avrupa",
+        "Yüzyıl: 19"
+      ],
+      "source_url": "https://en.wikipedia.org/wiki/Battle_of_Austerlitz",
+      "event_date": "1805-12-02"
+    },
+    {
+      "external_key": "enwiki:Battle of Borodino",
+      "subject_key": "borodino-muharebesi",
+      "deck": "late-modern-wars-1",
+      "title": "Borodino Muharebesi",
+      "subtitle": "Napolyon'un Rusya seferi",
+      "title_lang": "tr",
+      "popularity": 45,
+      "tags": [
+        "Bölge: Avrupa",
+        "Yüzyıl: 19"
+      ],
+      "source_url": "https://en.wikipedia.org/wiki/Battle_of_Borodino",
+      "event_date": "1812-09-07"
+    },
+    {
+      "external_key": "enwiki:Battle of Waterloo",
+      "subject_key": "waterloo-muharebesi",
+      "deck": "late-modern-wars-1",
+      "title": "Waterloo Muharebesi",
+      "subtitle": "Napolyon'un son yenilgisi",
+      "title_lang": "tr",
+      "popularity": 75,
+      "tags": [
+        "Bölge: Avrupa",
+        "Yüzyıl: 19"
+      ],
+      "source_url": "https://en.wikipedia.org/wiki/Battle_of_Waterloo",
+      "event_date": "1815-06-18"
+    },
+    {
+      "external_key": "enwiki:First Opium War",
+      "subject_key": "birinci-afyon-savasi",
+      "deck": "late-modern-wars-1",
+      "title": "Birinci Afyon Savaşı başlıyor",
+      "subtitle": "İngiltere ve Çin",
+      "title_lang": "tr",
+      "popularity": 50,
+      "tags": [
+        "Bölge: Asya",
+        "Yüzyıl: 19"
+      ],
+      "source_url": "https://en.wikipedia.org/wiki/First_Opium_War",
+      "event_date": "1839-09-04"
+    },
+    {
+      "external_key": "enwiki:Battle of Gettysburg",
+      "subject_key": "gettysburg-muharebesi",
+      "deck": "late-modern-wars-1",
+      "title": "Gettysburg Muharebesi",
+      "subtitle": "Amerikan İç Savaşı",
+      "title_lang": "tr",
+      "popularity": 55,
+      "tags": [
+        "Bölge: Amerika",
+        "Yüzyıl: 19"
+      ],
+      "source_url": "https://en.wikipedia.org/wiki/Battle_of_Gettysburg",
+      "event_date": "1863-07-01"
+    },
+    {
+      "external_key": "enwiki:Battle of Sedan",
+      "subject_key": "sedan-muharebesi-1870",
+      "deck": "late-modern-wars-1",
+      "title": "Sedan Muharebesi",
+      "subtitle": "Fransa-Prusya Savaşı",
+      "title_lang": "tr",
+      "popularity": 40,
+      "tags": [
+        "Bölge: Avrupa",
+        "Yüzyıl: 19"
+      ],
+      "source_url": "https://en.wikipedia.org/wiki/Battle_of_Sedan",
+      "event_date": "1870-09-01"
+    },
+    {
+      "external_key": "enwiki:Battle of Tsushima",
+      "subject_key": "tsusima-muharebesi",
+      "deck": "late-modern-wars-1",
+      "title": "Tsuşima Deniz Muharebesi",
+      "subtitle": "Rus-Japon Savaşı",
+      "title_lang": "tr",
+      "popularity": 40,
+      "tags": [
+        "Bölge: Asya",
+        "Yüzyıl: 20"
+      ],
+      "source_url": "https://en.wikipedia.org/wiki/Battle_of_Tsushima",
+      "event_date": "1905-05-27"
+    },
+    {
+      "external_key": "enwiki:Battle of Dien Bien Phu",
+      "subject_key": "dien-bien-phu-muharebesi",
+      "deck": "late-modern-wars-1",
+      "title": "Dien Bien Phu Muharebesi",
+      "subtitle": "Birinci Çinhindi Savaşı",
+      "title_lang": "tr",
+      "popularity": 35,
+      "tags": [
+        "Bölge: Asya",
+        "Yüzyıl: 20"
+      ],
+      "source_url": "https://en.wikipedia.org/wiki/Battle_of_Dien_Bien_Phu",
+      "event_date": "1954-03-13"
+    },
+    {
+      "external_key": "enwiki:Bay of Pigs Invasion",
+      "subject_key": "domuzlar-korfezi-cikarmasi",
+      "deck": "late-modern-wars-1",
+      "title": "Domuzlar Körfezi Çıkarması",
+      "subtitle": "Küba",
+      "title_lang": "tr",
+      "popularity": 50,
+      "tags": [
+        "Bölge: Amerika",
+        "Yüzyıl: 20"
+      ],
+      "source_url": "https://en.wikipedia.org/wiki/Bay_of_Pigs_Invasion",
+      "event_date": "1961-04-17"
+    },
+    {
+      "external_key": "enwiki:Fall of Saigon",
+      "subject_key": "saygonun-dusmesi",
+      "deck": "late-modern-wars-1",
+      "title": "Saygon'un düşüşü",
+      "subtitle": "Vietnam Savaşı'nın sonu",
+      "title_lang": "tr",
+      "popularity": 55,
+      "tags": [
+        "Bölge: Asya",
+        "Yüzyıl: 20"
+      ],
+      "source_url": "https://en.wikipedia.org/wiki/Fall_of_Saigon",
+      "event_date": "1975-04-30"
+    },
+    {
+      "external_key": "enwiki:Falklands War",
+      "subject_key": "falkland-savasi",
+      "deck": "late-modern-wars-1",
+      "title": "Falkland Savaşı başlıyor",
+      "subtitle": "Arjantin ve Birleşik Krallık",
+      "title_lang": "tr",
+      "popularity": 55,
+      "tags": [
+        "Bölge: Amerika",
+        "Yüzyıl: 20"
+      ],
+      "source_url": "https://en.wikipedia.org/wiki/Falklands_War",
+      "event_date": "1982-04-02"
+    },
+    {
+      "external_key": "enwiki:Battle of Jena–Auerstedt",
+      "subject_key": "jena-auerstedt-muharebesi",
+      "deck": "late-modern-wars-2",
+      "title": "Jena-Auerstedt Muharebesi",
+      "subtitle": "Napolyon ve Prusya",
+      "title_lang": "tr",
+      "popularity": 30,
+      "tags": [
+        "Bölge: Avrupa",
+        "Yüzyıl: 19"
+      ],
+      "source_url": "https://en.wikipedia.org/wiki/Battle_of_Jena–Auerstedt",
+      "event_date": "1806-10-14"
+    },
+    {
+      "external_key": "enwiki:Battle of Leipzig",
+      "subject_key": "leipzig-muharebesi",
+      "deck": "late-modern-wars-2",
+      "title": "Leipzig Muharebesi",
+      "subtitle": "Uluslar Muharebesi",
+      "title_lang": "tr",
+      "popularity": 40,
+      "tags": [
+        "Bölge: Avrupa",
+        "Yüzyıl: 19"
+      ],
+      "source_url": "https://en.wikipedia.org/wiki/Battle_of_Leipzig",
+      "event_date": "1813-10-16"
+    },
+    {
+      "external_key": "enwiki:Battle of New Orleans",
+      "subject_key": "new-orleans-muharebesi",
+      "deck": "late-modern-wars-2",
+      "title": "New Orleans Muharebesi",
+      "subtitle": "1812 Savaşı",
+      "title_lang": "tr",
+      "popularity": 30,
+      "tags": [
+        "Bölge: Amerika",
+        "Yüzyıl: 19"
+      ],
+      "source_url": "https://en.wikipedia.org/wiki/Battle_of_New_Orleans",
+      "event_date": "1815-01-08"
+    },
+    {
+      "external_key": "enwiki:Battle of the Alamo",
+      "subject_key": "alamo-muharebesi",
+      "deck": "late-modern-wars-2",
+      "title": "Alamo Muharebesi",
+      "subtitle": "Teksas Devrimi",
+      "title_lang": "tr",
+      "popularity": 45,
+      "tags": [
+        "Bölge: Amerika",
+        "Yüzyıl: 19"
+      ],
+      "source_url": "https://en.wikipedia.org/wiki/Battle_of_the_Alamo",
+      "event_date": "1836-02-23"
+    },
+    {
+      "external_key": "enwiki:Battle of Solferino",
+      "subject_key": "solferino-muharebesi",
+      "deck": "late-modern-wars-2",
+      "title": "Solferino Muharebesi",
+      "subtitle": "İtalyan birliği savaşları",
+      "title_lang": "tr",
+      "popularity": 30,
+      "tags": [
+        "Bölge: Avrupa",
+        "Yüzyıl: 19"
+      ],
+      "source_url": "https://en.wikipedia.org/wiki/Battle_of_Solferino",
+      "event_date": "1859-06-24"
+    },
+    {
+      "external_key": "enwiki:Battle of Fort Sumter",
+      "subject_key": "fort-sumter-saldirisi",
+      "deck": "late-modern-wars-2",
+      "title": "Fort Sumter saldırısı",
+      "subtitle": "Amerikan İç Savaşı başlıyor",
+      "title_lang": "tr",
+      "popularity": 40,
+      "tags": [
+        "Bölge: Amerika",
+        "Yüzyıl: 19"
+      ],
+      "source_url": "https://en.wikipedia.org/wiki/Battle_of_Fort_Sumter",
+      "event_date": "1861-04-12"
+    },
+    {
+      "external_key": "enwiki:Battle of Königgrätz",
+      "subject_key": "koniggratz-muharebesi",
+      "deck": "late-modern-wars-2",
+      "title": "Königgrätz (Sadova) Muharebesi",
+      "subtitle": "Prusya-Avusturya Savaşı",
+      "title_lang": "tr",
+      "popularity": 30,
+      "tags": [
+        "Bölge: Avrupa",
+        "Yüzyıl: 19"
+      ],
+      "source_url": "https://en.wikipedia.org/wiki/Battle_of_Königgrätz",
+      "event_date": "1866-07-03"
+    },
+    {
+      "external_key": "enwiki:Battle of the Little Bighorn",
+      "subject_key": "little-bighorn-muharebesi",
+      "deck": "late-modern-wars-2",
+      "title": "Little Bighorn Muharebesi",
+      "subtitle": "General Custer",
+      "title_lang": "tr",
+      "popularity": 40,
+      "tags": [
+        "Bölge: Amerika",
+        "Yüzyıl: 19"
+      ],
+      "source_url": "https://en.wikipedia.org/wiki/Battle_of_the_Little_Bighorn",
+      "event_date": "1876-06-25"
+    },
+    {
+      "external_key": "enwiki:Battle of the Yalu River (1894)",
+      "subject_key": "yalu-deniz-muharebesi-1894",
+      "deck": "late-modern-wars-2",
+      "title": "Yalu Deniz Muharebesi",
+      "subtitle": "Çin-Japon Savaşı",
+      "title_lang": "tr",
+      "popularity": 25,
+      "tags": [
+        "Bölge: Asya",
+        "Yüzyıl: 19"
+      ],
+      "source_url": "https://en.wikipedia.org/wiki/Battle_of_the_Yalu_River_(1894)",
+      "event_date": "1894-09-17"
+    },
+    {
+      "external_key": "enwiki:Second Boer War",
+      "subject_key": "ikinci-boer-savasi",
+      "deck": "late-modern-wars-2",
+      "title": "İkinci Boer Savaşı başlıyor",
+      "subtitle": "Güney Afrika",
+      "title_lang": "tr",
+      "popularity": 35,
+      "tags": [
+        "Bölge: Afrika",
+        "Yüzyıl: 19"
+      ],
+      "source_url": "https://en.wikipedia.org/wiki/Second_Boer_War",
+      "event_date": "1899-10-11"
+    },
+    {
+      "external_key": "enwiki:Battle of Port Arthur",
+      "subject_key": "port-arthur-baskini-1904",
+      "deck": "late-modern-wars-2",
+      "title": "Port Arthur baskını",
+      "subtitle": "Rus-Japon Savaşı başlıyor",
+      "title_lang": "tr",
+      "popularity": 35,
+      "tags": [
+        "Bölge: Asya",
+        "Yüzyıl: 20"
+      ],
+      "source_url": "https://en.wikipedia.org/wiki/Battle_of_Port_Arthur",
+      "event_date": "1904-02-08"
+    },
+    {
+      "external_key": "enwiki:Tet Offensive",
+      "subject_key": "tet-saldirisi",
+      "deck": "late-modern-wars-2",
+      "title": "Tet Saldırısı",
+      "subtitle": "Vietnam Savaşı",
+      "title_lang": "tr",
+      "popularity": 40,
+      "tags": [
+        "Bölge: Asya",
+        "Yüzyıl: 20"
+      ],
+      "source_url": "https://en.wikipedia.org/wiki/Tet_Offensive",
+      "event_date": "1968-01-30"
+    },
+    {
+      "external_key": "enwiki:Congress of Vienna@viyana-kongresi",
+      "subject_key": "viyana-kongresi",
+      "deck": "late-modern-treaties-1",
+      "title": "Viyana Kongresi Nihai Senedi",
+      "subtitle": "Napolyon sonrası Avrupa düzeni",
+      "title_lang": "tr",
+      "popularity": 60,
+      "tags": [
+        "Bölge: Avrupa",
+        "Yüzyıl: 19"
+      ],
+      "source_url": "https://en.wikipedia.org/wiki/Congress_of_Vienna",
+      "event_date": "1815-06-09"
+    },
+    {
+      "external_key": "enwiki:Treaty of Nanking",
+      "subject_key": "nankin-antlasmasi",
+      "deck": "late-modern-treaties-1",
+      "title": "Nankin Antlaşması",
+      "subtitle": "Hong Kong İngiltere'ye geçiyor",
+      "title_lang": "tr",
+      "popularity": 45,
+      "tags": [
+        "Bölge: Asya",
+        "Yüzyıl: 19"
+      ],
+      "source_url": "https://en.wikipedia.org/wiki/Treaty_of_Nanking",
+      "event_date": "1842-08-29"
+    },
+    {
+      "external_key": "enwiki:Alaska Purchase",
+      "subject_key": "alaska-satin-alimi",
+      "deck": "late-modern-treaties-1",
+      "title": "Alaska'nın satın alınması",
+      "subtitle": "Rusya ve ABD",
+      "title_lang": "tr",
+      "popularity": 60,
+      "tags": [
+        "Bölge: Amerika",
+        "Yüzyıl: 19"
+      ],
+      "source_url": "https://en.wikipedia.org/wiki/Alaska_Purchase",
+      "event_date": "1867-03-30"
+    },
+    {
+      "external_key": "enwiki:Treaty of Frankfurt (1871)",
+      "subject_key": "frankfurt-antlasmasi-1871",
+      "deck": "late-modern-treaties-1",
+      "title": "Frankfurt Antlaşması",
+      "subtitle": "Fransa-Prusya Savaşı'nın sonu",
+      "title_lang": "tr",
+      "popularity": 45,
+      "tags": [
+        "Bölge: Avrupa",
+        "Yüzyıl: 19"
+      ],
+      "source_url": "https://en.wikipedia.org/wiki/Treaty_of_Frankfurt_(1871)",
+      "event_date": "1871-05-10"
+    },
+    {
+      "external_key": "enwiki:Treaty of Portsmouth",
+      "subject_key": "portsmouth-antlasmasi",
+      "deck": "late-modern-treaties-1",
+      "title": "Portsmouth Antlaşması",
+      "subtitle": "Rus-Japon Savaşı'nın sonu",
+      "title_lang": "tr",
+      "popularity": 40,
+      "tags": [
+        "Bölge: Asya",
+        "Yüzyıl: 20"
+      ],
+      "source_url": "https://en.wikipedia.org/wiki/Treaty_of_Portsmouth",
+      "event_date": "1905-09-05"
+    },
+    {
+      "external_key": "enwiki:Kellogg–Briand Pact",
+      "subject_key": "kellogg-briand-pakti",
+      "deck": "late-modern-treaties-1",
+      "title": "Kellogg-Briand Paktı",
+      "subtitle": "Savaştan vazgeçme antlaşması",
+      "title_lang": "tr",
+      "popularity": 35,
+      "tags": [
+        "Bölge: Avrupa",
+        "Yüzyıl: 20"
+      ],
+      "source_url": "https://en.wikipedia.org/wiki/Kellogg–Briand_Pact",
+      "event_date": "1928-08-27"
+    },
+    {
+      "external_key": "enwiki:North Atlantic Treaty",
+      "subject_key": "kuzey-atlantik-antlasmasi",
+      "deck": "late-modern-treaties-1",
+      "title": "Kuzey Atlantik Antlaşması",
+      "subtitle": "NATO kuruluyor",
+      "title_lang": "tr",
+      "popularity": 65,
+      "tags": [
+        "Bölge: Avrupa",
+        "Yüzyıl: 20"
+      ],
+      "source_url": "https://en.wikipedia.org/wiki/North_Atlantic_Treaty",
+      "event_date": "1949-04-04"
+    },
+    {
+      "external_key": "enwiki:Treaty of Rome",
+      "subject_key": "roma-antlasmasi-1957",
+      "deck": "late-modern-treaties-1",
+      "title": "Roma Antlaşması",
+      "subtitle": "Avrupa Ekonomik Topluluğu",
+      "title_lang": "tr",
+      "popularity": 55,
+      "tags": [
+        "Bölge: Avrupa",
+        "Yüzyıl: 20"
+      ],
+      "source_url": "https://en.wikipedia.org/wiki/Treaty_of_Rome",
+      "event_date": "1957-03-25"
+    },
+    {
+      "external_key": "enwiki:Antarctic Treaty System",
+      "subject_key": "antarktika-antlasmasi",
+      "deck": "late-modern-treaties-1",
+      "title": "Antarktika Antlaşması",
+      "subtitle": "Kıta barışçıl amaçlara ayrılıyor",
+      "title_lang": "tr",
+      "popularity": 45,
+      "tags": [
+        "Bölge: Antarktika",
+        "Yüzyıl: 20"
+      ],
+      "source_url": "https://en.wikipedia.org/wiki/Antarctic_Treaty_System",
+      "event_date": "1959-12-01"
+    },
+    {
+      "external_key": "enwiki:Treaty on the Non-Proliferation of Nuclear Weapons",
+      "subject_key": "nukleer-silahlarin-yayilmasini-onleme-antlasmasi",
+      "deck": "late-modern-treaties-1",
+      "title": "Nükleer Silahların Yayılmasını Önleme Antlaşması",
+      "subtitle": "NPT",
+      "title_lang": "tr",
+      "popularity": 50,
+      "tags": [
+        "Bölge: Dünya",
+        "Yüzyıl: 20"
+      ],
+      "source_url": "https://en.wikipedia.org/wiki/Treaty_on_the_Non-Proliferation_of_Nuclear_Weapons",
+      "event_date": "1968-07-01"
+    },
+    {
+      "external_key": "enwiki:Maastricht Treaty",
+      "subject_key": "maastricht-antlasmasi",
+      "deck": "late-modern-treaties-1",
+      "title": "Maastricht Antlaşması",
+      "subtitle": "Avrupa Birliği kuruluyor",
+      "title_lang": "tr",
+      "popularity": 55,
+      "tags": [
+        "Bölge: Avrupa",
+        "Yüzyıl: 20"
+      ],
+      "source_url": "https://en.wikipedia.org/wiki/Maastricht_Treaty",
+      "event_date": "1992-02-07"
+    },
+    {
+      "external_key": "enwiki:Kyoto Protocol",
+      "subject_key": "kyoto-protokolu",
+      "deck": "late-modern-treaties-1",
+      "title": "Kyoto Protokolü",
+      "subtitle": "Sera gazı salımları",
+      "title_lang": "tr",
+      "popularity": 60,
+      "tags": [
+        "Bölge: Dünya",
+        "Yüzyıl: 20"
+      ],
+      "source_url": "https://en.wikipedia.org/wiki/Kyoto_Protocol",
+      "event_date": "1997-12-11"
+    },
+    {
+      "external_key": "enwiki:Treaty of Amiens",
+      "subject_key": "amiens-antlasmasi",
+      "deck": "late-modern-treaties-2",
+      "title": "Amiens Antlaşması",
+      "subtitle": "Fransa ve Birleşik Krallık",
+      "title_lang": "tr",
+      "popularity": 30,
+      "tags": [
+        "Bölge: Avrupa",
+        "Yüzyıl: 19"
+      ],
+      "source_url": "https://en.wikipedia.org/wiki/Treaty_of_Amiens",
+      "event_date": "1802-03-25"
+    },
+    {
+      "external_key": "enwiki:Louisiana Purchase",
+      "subject_key": "louisiana-satin-alimi",
+      "deck": "late-modern-treaties-2",
+      "title": "Louisiana'nın satın alınması",
+      "subtitle": "Fransa ve ABD",
+      "title_lang": "tr",
+      "popularity": 45,
+      "tags": [
+        "Bölge: Amerika",
+        "Yüzyıl: 19"
+      ],
+      "source_url": "https://en.wikipedia.org/wiki/Louisiana_Purchase",
+      "event_date": "1803-04-30"
+    },
+    {
+      "external_key": "enwiki:Treaties of Tilsit",
+      "subject_key": "tilsit-antlasmalari",
+      "deck": "late-modern-treaties-2",
+      "title": "Tilsit Antlaşmaları",
+      "subtitle": "Napolyon ve I. Aleksandr",
+      "title_lang": "tr",
+      "popularity": 35,
+      "tags": [
+        "Bölge: Avrupa",
+        "Yüzyıl: 19"
+      ],
+      "source_url": "https://en.wikipedia.org/wiki/Treaties_of_Tilsit",
+      "event_date": "1807-07"
+    },
+    {
+      "external_key": "enwiki:Treaty of Ghent",
+      "subject_key": "gent-antlasmasi",
+      "deck": "late-modern-treaties-2",
+      "title": "Gent Antlaşması",
+      "subtitle": "1812 Savaşı'nın sonu",
+      "title_lang": "tr",
+      "popularity": 30,
+      "tags": [
+        "Bölge: Amerika",
+        "Yüzyıl: 19"
+      ],
+      "source_url": "https://en.wikipedia.org/wiki/Treaty_of_Ghent",
+      "event_date": "1814-12-24"
+    },
+    {
+      "external_key": "enwiki:Treaty of Guadalupe Hidalgo",
+      "subject_key": "guadalupe-hidalgo-antlasmasi",
+      "deck": "late-modern-treaties-2",
+      "title": "Guadalupe Hidalgo Antlaşması",
+      "subtitle": "Meksika-Amerika Savaşı'nın sonu",
+      "title_lang": "tr",
+      "popularity": 30,
+      "tags": [
+        "Bölge: Amerika",
+        "Yüzyıl: 19"
+      ],
+      "source_url": "https://en.wikipedia.org/wiki/Treaty_of_Guadalupe_Hidalgo",
+      "event_date": "1848-02-02"
+    },
+    {
+      "external_key": "enwiki:Convention of Kanagawa",
+      "subject_key": "kanagawa-antlasmasi",
+      "deck": "late-modern-treaties-2",
+      "title": "Kanagawa Antlaşması",
+      "subtitle": "Japonya limanlarını ABD'ye açıyor",
+      "title_lang": "tr",
+      "popularity": 30,
+      "tags": [
+        "Bölge: Asya",
+        "Yüzyıl: 19"
+      ],
+      "source_url": "https://en.wikipedia.org/wiki/Convention_of_Kanagawa",
+      "event_date": "1854-03-31"
+    },
+    {
+      "external_key": "enwiki:Treaty of Paris (1898)",
+      "subject_key": "paris-antlasmasi-1898",
+      "deck": "late-modern-treaties-2",
+      "title": "Paris Antlaşması",
+      "subtitle": "İspanya-Amerika Savaşı'nın sonu",
+      "title_lang": "tr",
+      "popularity": 30,
+      "tags": [
+        "Bölge: Amerika",
+        "Yüzyıl: 19"
+      ],
+      "source_url": "https://en.wikipedia.org/wiki/Treaty_of_Paris_(1898)",
+      "event_date": "1898-12-10"
+    },
+    {
+      "external_key": "enwiki:Lateran Treaty",
+      "subject_key": "laterano-antlasmasi",
+      "deck": "late-modern-treaties-2",
+      "title": "Laterano Antlaşması",
+      "subtitle": "Vatikan devleti doğuyor",
+      "title_lang": "tr",
+      "popularity": 40,
+      "tags": [
+        "Bölge: Avrupa",
+        "Yüzyıl: 20"
+      ],
+      "source_url": "https://en.wikipedia.org/wiki/Lateran_Treaty",
+      "event_date": "1929-02-11"
+    },
+    {
+      "external_key": "enwiki:Warsaw Pact",
+      "subject_key": "varsova-pakti",
+      "deck": "late-modern-treaties-2",
+      "title": "Varşova Paktı",
+      "subtitle": "Doğu Bloku askerî ittifakı",
+      "title_lang": "tr",
+      "popularity": 55,
+      "tags": [
+        "Bölge: Avrupa",
+        "Yüzyıl: 20"
+      ],
+      "source_url": "https://en.wikipedia.org/wiki/Warsaw_Pact",
+      "event_date": "1955-05-14"
+    },
+    {
+      "external_key": "enwiki:Élysée Treaty",
+      "subject_key": "elysee-antlasmasi",
+      "deck": "late-modern-treaties-2",
+      "title": "Élysée Antlaşması",
+      "subtitle": "Fransa-Almanya dostluğu",
+      "title_lang": "tr",
+      "popularity": 30,
+      "tags": [
+        "Bölge: Avrupa",
+        "Yüzyıl: 20"
+      ],
+      "source_url": "https://en.wikipedia.org/wiki/Élysée_Treaty",
+      "event_date": "1963-01-22"
+    },
+    {
+      "external_key": "enwiki:Schengen Agreement",
+      "subject_key": "schengen-anlasmasi",
+      "deck": "late-modern-treaties-2",
+      "title": "Schengen Anlaşması",
+      "subtitle": "Sınır kontrollerinin kaldırılması",
+      "title_lang": "tr",
+      "popularity": 60,
+      "tags": [
+        "Bölge: Avrupa",
+        "Yüzyıl: 20"
+      ],
+      "source_url": "https://en.wikipedia.org/wiki/Schengen_Agreement",
+      "event_date": "1985-06-14"
+    },
+    {
+      "external_key": "enwiki:Paris Agreement",
+      "subject_key": "paris-iklim-anlasmasi",
+      "deck": "late-modern-treaties-2",
+      "title": "Paris İklim Anlaşması (imza)",
+      "subtitle": "İklim değişikliği",
+      "title_lang": "tr",
+      "popularity": 55,
+      "tags": [
+        "Bölge: Dünya",
+        "Yüzyıl: 21"
+      ],
+      "source_url": "https://en.wikipedia.org/wiki/Paris_Agreement",
+      "event_date": "2016-04-22"
+    },
+    {
+      "external_key": "enwiki:Storming of the Bastille",
+      "subject_key": "bastille-baskini",
+      "deck": "late-modern-events-1",
+      "title": "Bastille Baskını",
+      "subtitle": "Fransız Devrimi",
+      "title_lang": "tr",
+      "popularity": 75,
+      "tags": [
+        "Bölge: Avrupa",
+        "Yüzyıl: 18"
+      ],
+      "source_url": "https://en.wikipedia.org/wiki/Storming_of_the_Bastille",
+      "event_date": "1789-07-14"
+    },
+    {
+      "external_key": "enwiki:Coronation of Napoleon",
+      "subject_key": "napolyonun-tac-giymesi",
+      "deck": "late-modern-events-1",
+      "title": "Napolyon'un imparator olarak taç giymesi",
+      "subtitle": "Notre-Dame, Paris",
+      "title_lang": "tr",
+      "popularity": 60,
+      "tags": [
+        "Bölge: Avrupa",
+        "Yüzyıl: 19"
+      ],
+      "source_url": "https://en.wikipedia.org/wiki/Coronation_of_Napoleon",
+      "event_date": "1804-12-02"
+    },
+    {
+      "external_key": "enwiki:Thirteenth Amendment to the United States Constitution",
+      "subject_key": "abd-13-degisiklik",
+      "deck": "late-modern-events-1",
+      "title": "ABD'de köleliğin kaldırılması",
+      "subtitle": "Anayasa'nın 13. Değişikliği onaylanıyor",
+      "title_lang": "tr",
+      "popularity": 55,
+      "tags": [
+        "Bölge: Amerika",
+        "Yüzyıl: 19"
+      ],
+      "source_url": "https://en.wikipedia.org/wiki/Thirteenth_Amendment_to_the_United_States_Constitution",
+      "event_date": "1865-12-06"
+    },
+    {
+      "external_key": "enwiki:Suez Canal@suveys-kanali-acilisi",
+      "subject_key": "suveys-kanali-acilisi",
+      "deck": "late-modern-events-1",
+      "title": "Süveyş Kanalı'nın açılışı",
+      "subtitle": "Akdeniz'den Kızıldeniz'e",
+      "title_lang": "tr",
+      "popularity": 65,
+      "tags": [
+        "Bölge: Afrika",
+        "Yüzyıl: 19"
+      ],
+      "source_url": "https://en.wikipedia.org/wiki/Suez_Canal",
+      "event_date": "1869-11-17"
+    },
+    {
+      "external_key": "enwiki:Panama Canal@panama-kanali-acilisi",
+      "subject_key": "panama-kanali-acilisi",
+      "deck": "late-modern-events-1",
+      "title": "Panama Kanalı'nın açılışı",
+      "subtitle": "Atlas'tan Pasifik'e",
+      "title_lang": "tr",
+      "popularity": 55,
+      "tags": [
+        "Bölge: Amerika",
+        "Yüzyıl: 20"
+      ],
+      "source_url": "https://en.wikipedia.org/wiki/Panama_Canal",
+      "event_date": "1914-08-15"
+    },
+    {
+      "external_key": "enwiki:October Revolution",
+      "subject_key": "ekim-devrimi",
+      "deck": "late-modern-events-1",
+      "title": "Ekim Devrimi",
+      "subtitle": "Bolşevikler iktidarda",
+      "title_lang": "tr",
+      "popularity": 65,
+      "tags": [
+        "Bölge: Avrupa",
+        "Yüzyıl: 20"
+      ],
+      "source_url": "https://en.wikipedia.org/wiki/October_Revolution",
+      "event_date": "1917-11-07"
+    },
+    {
+      "external_key": "enwiki:Wall Street crash of 1929",
+      "subject_key": "1929-wall-street-cokusu",
+      "deck": "late-modern-events-1",
+      "title": "Wall Street çöküşü (Kara Perşembe)",
+      "subtitle": "Büyük Buhran'ın başlangıcı",
+      "title_lang": "tr",
+      "popularity": 60,
+      "tags": [
+        "Bölge: Amerika",
+        "Yüzyıl: 20"
+      ],
+      "source_url": "https://en.wikipedia.org/wiki/Wall_Street_crash_of_1929",
+      "event_date": "1929-10-24"
+    },
+    {
+      "external_key": "enwiki:Indian Independence Act 1947",
+      "subject_key": "hindistanin-bagimsizligi",
+      "deck": "late-modern-events-1",
+      "title": "Hindistan'ın bağımsızlığı",
+      "subtitle": "Gandi ve Nehru",
+      "title_lang": "tr",
+      "popularity": 60,
+      "tags": [
+        "Bölge: Asya",
+        "Yüzyıl: 20"
+      ],
+      "source_url": "https://en.wikipedia.org/wiki/Indian_Independence_Act_1947",
+      "event_date": "1947-08-15"
+    },
+    {
+      "external_key": "enwiki:Proclamation of the People's Republic of China",
+      "subject_key": "cin-halk-cumhuriyeti-ilani",
+      "deck": "late-modern-events-1",
+      "title": "Çin Halk Cumhuriyeti'nin ilanı",
+      "subtitle": "Pekin, Tiananmen",
+      "title_lang": "tr",
+      "popularity": 55,
+      "tags": [
+        "Bölge: Asya",
+        "Yüzyıl: 20"
+      ],
+      "source_url": "https://en.wikipedia.org/wiki/Proclamation_of_the_People's_Republic_of_China",
+      "event_date": "1949-10-01"
+    },
+    {
+      "external_key": "enwiki:Fall of the Berlin Wall",
+      "subject_key": "berlin-duvarinin-yikilisi",
+      "deck": "late-modern-events-1",
+      "title": "Berlin Duvarı'nın yıkılışı",
+      "subtitle": "Soğuk Savaş'ın sonu",
+      "title_lang": "tr",
+      "popularity": 80,
+      "tags": [
+        "Bölge: Avrupa",
+        "Yüzyıl: 20"
+      ],
+      "source_url": "https://en.wikipedia.org/wiki/Fall_of_the_Berlin_Wall",
+      "event_date": "1989-11-09"
+    },
+    {
+      "external_key": "enwiki:Dissolution of the Soviet Union",
+      "subject_key": "sscbnin-dagilmasi",
+      "deck": "late-modern-events-1",
+      "title": "SSCB'nin dağılması",
+      "subtitle": "Gorbaçov istifa ediyor",
+      "title_lang": "tr",
+      "popularity": 75,
+      "tags": [
+        "Bölge: Avrupa",
+        "Yüzyıl: 20"
+      ],
+      "source_url": "https://en.wikipedia.org/wiki/Dissolution_of_the_Soviet_Union",
+      "event_date": "1991-12-26"
+    },
+    {
+      "external_key": "enwiki:Euro@euronun-tedavule-girmesi",
+      "subject_key": "euronun-tedavule-girmesi",
+      "deck": "late-modern-events-1",
+      "title": "Euro banknot ve madenî paralarının tedavüle girmesi",
+      "subtitle": "Avrupa ortak parası",
+      "title_lang": "tr",
+      "popularity": 65,
+      "tags": [
+        "Bölge: Avrupa",
+        "Yüzyıl: 21"
+      ],
+      "source_url": "https://en.wikipedia.org/wiki/Euro",
+      "event_date": "2002-01-01"
+    },
+    {
+      "external_key": "enwiki:Cry of Dolores",
+      "subject_key": "dolores-cagrisi",
+      "deck": "late-modern-events-2",
+      "title": "Dolores Çağrısı",
+      "subtitle": "Meksika bağımsızlık savaşı başlıyor",
+      "title_lang": "tr",
+      "popularity": 30,
+      "tags": [
+        "Bölge: Amerika",
+        "Yüzyıl: 19"
+      ],
+      "source_url": "https://en.wikipedia.org/wiki/Cry_of_Dolores",
+      "event_date": "1810-09-16"
+    },
+    {
+      "external_key": "enwiki:Independence of Brazil",
+      "subject_key": "brezilyanin-bagimsizligi",
+      "deck": "late-modern-events-2",
+      "title": "Brezilya'nın bağımsızlığı",
+      "subtitle": "Portekiz'den ayrılış",
+      "title_lang": "tr",
+      "popularity": 40,
+      "tags": [
+        "Bölge: Amerika",
+        "Yüzyıl: 19"
+      ],
+      "source_url": "https://en.wikipedia.org/wiki/Independence_of_Brazil",
+      "event_date": "1822-09-07"
+    },
+    {
+      "external_key": "enwiki:California gold rush",
+      "subject_key": "kaliforniya-altina-hucum",
+      "deck": "late-modern-events-2",
+      "title": "Kaliforniya Altına Hücum",
+      "subtitle": "Sutter's Mill'de altın bulunuyor",
+      "title_lang": "tr",
+      "popularity": 50,
+      "tags": [
+        "Bölge: Amerika",
+        "Yüzyıl: 19"
+      ],
+      "source_url": "https://en.wikipedia.org/wiki/California_gold_rush",
+      "event_date": "1848-01-24"
+    },
+    {
+      "external_key": "enwiki:Proclamation of the Kingdom of Italy",
+      "subject_key": "italya-kralliginin-ilani",
+      "deck": "late-modern-events-2",
+      "title": "İtalya Krallığı'nın ilanı",
+      "subtitle": "İtalyan birliği",
+      "title_lang": "tr",
+      "popularity": 45,
+      "tags": [
+        "Bölge: Avrupa",
+        "Yüzyıl: 19"
+      ],
+      "source_url": "https://en.wikipedia.org/wiki/Proclamation_of_the_Kingdom_of_Italy",
+      "event_date": "1861-03-17"
+    },
+    {
+      "external_key": "enwiki:Canadian Confederation",
+      "subject_key": "kanada-konfederasyonu",
+      "deck": "late-modern-events-2",
+      "title": "Kanada Konfederasyonu",
+      "subtitle": "Kanada Dominyonu kuruluyor",
+      "title_lang": "tr",
+      "popularity": 40,
+      "tags": [
+        "Bölge: Amerika",
+        "Yüzyıl: 19"
+      ],
+      "source_url": "https://en.wikipedia.org/wiki/Canadian_Confederation",
+      "event_date": "1867-07-01"
+    },
+    {
+      "external_key": "enwiki:Meiji Restoration",
+      "subject_key": "meiji-restorasyonu",
+      "deck": "late-modern-events-2",
+      "title": "Meiji Restorasyonu",
+      "subtitle": "Japonya'da imparator yönetimi",
+      "title_lang": "tr",
+      "popularity": 45,
+      "tags": [
+        "Bölge: Asya",
+        "Yüzyıl: 19"
+      ],
+      "source_url": "https://en.wikipedia.org/wiki/Meiji_Restoration",
+      "event_date": "1868-01-03"
+    },
+    {
+      "external_key": "enwiki:Proclamation of the German Empire",
+      "subject_key": "alman-imparatorlugunun-ilani",
+      "deck": "late-modern-events-2",
+      "title": "Alman İmparatorluğu'nun ilanı",
+      "subtitle": "Versay Sarayı Aynalı Salon",
+      "title_lang": "tr",
+      "popularity": 50,
+      "tags": [
+        "Bölge: Avrupa",
+        "Yüzyıl: 19"
+      ],
+      "source_url": "https://en.wikipedia.org/wiki/Proclamation_of_the_German_Empire",
+      "event_date": "1871-01-18"
+    },
+    {
+      "external_key": "enwiki:Federation of Australia",
+      "subject_key": "avustralya-federasyonu",
+      "deck": "late-modern-events-2",
+      "title": "Avustralya Federasyonu",
+      "subtitle": "Altı koloni birleşiyor",
+      "title_lang": "tr",
+      "popularity": 35,
+      "tags": [
+        "Bölge: Okyanusya",
+        "Yüzyıl: 20"
+      ],
+      "source_url": "https://en.wikipedia.org/wiki/Federation_of_Australia",
+      "event_date": "1901-01-01"
+    },
+    {
+      "external_key": "enwiki:Salt March",
+      "subject_key": "tuz-yuruyusu",
+      "deck": "late-modern-events-2",
+      "title": "Tuz Yürüyüşü",
+      "subtitle": "Gandi'nin sivil itaatsizliği",
+      "title_lang": "tr",
+      "popularity": 45,
+      "tags": [
+        "Bölge: Asya",
+        "Yüzyıl: 20"
+      ],
+      "source_url": "https://en.wikipedia.org/wiki/Salt_March",
+      "event_date": "1930-03-12"
+    },
+    {
+      "external_key": "enwiki:Cuban Revolution",
+      "subject_key": "kuba-devriminin-zaferi",
+      "deck": "late-modern-events-2",
+      "title": "Küba Devrimi'nin zaferi",
+      "subtitle": "Batista ülkeden kaçıyor",
+      "title_lang": "tr",
+      "popularity": 50,
+      "tags": [
+        "Bölge: Amerika",
+        "Yüzyıl: 20"
+      ],
+      "source_url": "https://en.wikipedia.org/wiki/Cuban_Revolution",
+      "event_date": "1959-01-01"
+    },
+    {
+      "external_key": "enwiki:Berlin Wall@berlin-duvarinin-insasi",
+      "subject_key": "berlin-duvarinin-insasi",
+      "deck": "late-modern-events-2",
+      "title": "Berlin Duvarı'nın inşası",
+      "subtitle": "Doğu ve Batı Berlin ayrılıyor",
+      "title_lang": "tr",
+      "popularity": 55,
+      "tags": [
+        "Bölge: Avrupa",
+        "Yüzyıl: 20"
+      ],
+      "source_url": "https://en.wikipedia.org/wiki/Berlin_Wall",
+      "event_date": "1961-08-13"
+    },
+    {
+      "external_key": "enwiki:Handover of Hong Kong",
+      "subject_key": "hong-kongun-devri",
+      "deck": "late-modern-events-2",
+      "title": "Hong Kong'un Çin'e devri",
+      "subtitle": "Birleşik Krallık'tan Çin'e",
+      "title_lang": "tr",
+      "popularity": 50,
+      "tags": [
+        "Bölge: Asya",
+        "Yüzyıl: 20"
+      ],
+      "source_url": "https://en.wikipedia.org/wiki/Handover_of_Hong_Kong",
+      "event_date": "1997-07-01"
+    }
+  ]
+}
