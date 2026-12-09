@@ -1,0 +1,1755 @@
+{
+ "card_type": "athletes",
+ "definition": {
+  "key": "athletes",
+  "name": "Sporcu",
+  "emoji": "🏅",
+  "description": "Basketbol, tenis, Formula 1 ve Türk sporcular. Doğum tarihi saklanır, yaş gösterilir; kariyer sayıları yalnızca kariyeri bitmiş sporcularda (Vikipedi liste sayfaları, 2026-12-09).",
+  "attributes": [
+   {
+    "key": "birth_date",
+    "name": "Doğum tarihi",
+    "value_type": "date",
+    "unit": "",
+    "decimal_places": 0,
+    "lower_label": "daha yaşlı",
+    "higher_label": "daha genç",
+    "required": true
+   },
+   {
+    "key": "nba_points",
+    "name": "NBA sayısı (kariyer)",
+    "value_type": "number",
+    "unit": "sayı",
+    "decimal_places": 0,
+    "lower_label": "daha az",
+    "higher_label": "daha çok",
+    "required": false
+   },
+   {
+    "key": "grand_slams",
+    "name": "Grand Slam (tekler)",
+    "value_type": "number",
+    "unit": "",
+    "decimal_places": 0,
+    "lower_label": "daha az",
+    "higher_label": "daha çok",
+    "required": false
+   },
+   {
+    "key": "f1_wins",
+    "name": "F1 yarış galibiyeti",
+    "value_type": "number",
+    "unit": "",
+    "decimal_places": 0,
+    "lower_label": "daha az",
+    "higher_label": "daha çok",
+    "required": false
+   }
+  ],
+  "fields": []
+ },
+ "decks": [
+  {
+   "key": "athletes-basketball-1",
+   "name": "Basketbol",
+   "category": [
+    "Spor",
+    "Diğer sporlar",
+    "Sporcular",
+    "Basketbol"
+   ],
+   "attributes": [
+    "birth_date",
+    "nba_points"
+   ],
+   "price": null
+  },
+  {
+   "key": "athletes-basketball-2",
+   "name": "Basketbol 2",
+   "category": [
+    "Spor",
+    "Diğer sporlar",
+    "Sporcular",
+    "Basketbol"
+   ],
+   "attributes": [
+    "birth_date"
+   ],
+   "price": null
+  },
+  {
+   "key": "athletes-tennis-1",
+   "name": "Tenis",
+   "category": [
+    "Spor",
+    "Diğer sporlar",
+    "Sporcular",
+    "Tenis"
+   ],
+   "attributes": [
+    "birth_date",
+    "grand_slams"
+   ],
+   "price": null
+  },
+  {
+   "key": "athletes-tennis-2",
+   "name": "Tenis 2",
+   "category": [
+    "Spor",
+    "Diğer sporlar",
+    "Sporcular",
+    "Tenis"
+   ],
+   "attributes": [
+    "birth_date"
+   ],
+   "price": null
+  },
+  {
+   "key": "athletes-f1-1",
+   "name": "Formula 1",
+   "category": [
+    "Spor",
+    "Diğer sporlar",
+    "Sporcular",
+    "Formula 1"
+   ],
+   "attributes": [
+    "birth_date",
+    "f1_wins"
+   ],
+   "price": null
+  },
+  {
+   "key": "athletes-f1-2",
+   "name": "Formula 1 2",
+   "category": [
+    "Spor",
+    "Diğer sporlar",
+    "Sporcular",
+    "Formula 1"
+   ],
+   "attributes": [
+    "birth_date"
+   ],
+   "price": null
+  },
+  {
+   "key": "athletes-turkish-1",
+   "name": "Türk sporcular",
+   "category": [
+    "Spor",
+    "Diğer sporlar",
+    "Sporcular",
+    "Türk sporcular"
+   ],
+   "attributes": [
+    "birth_date"
+   ],
+   "price": null
+  },
+  {
+   "key": "athletes-turkish-2",
+   "name": "Türk sporcular 2",
+   "category": [
+    "Spor",
+    "Diğer sporlar",
+    "Sporcular",
+    "Türk sporcular"
+   ],
+   "attributes": [
+    "birth_date"
+   ],
+   "price": null
+  }
+ ],
+ "cards": [
+  {
+   "external_key": "enwiki:Kareem Abdul-Jabbar",
+   "subject_key": "kareem-abdul-jabbar",
+   "deck": "athletes-basketball-1",
+   "title": "Kareem Abdul-Jabbar",
+   "subtitle": "ABD · Los Angeles Lakers",
+   "title_lang": "tr",
+   "popularity": 70,
+   "tags": [
+    "Branş: Basketbol",
+    "Ülke: ABD"
+   ],
+   "source_url": "https://en.wikipedia.org/wiki/Kareem_Abdul-Jabbar",
+   "birth_date": "1947-04-16",
+   "nba_points": 38387,
+   "sources": {
+    "nba_points": "https://en.wikipedia.org/wiki/List_of_NBA_career_scoring_leaders"
+   }
+  },
+  {
+   "external_key": "enwiki:Karl Malone",
+   "subject_key": "karl-malone",
+   "deck": "athletes-basketball-1",
+   "title": "Karl Malone",
+   "subtitle": "ABD · Utah Jazz",
+   "title_lang": "tr",
+   "popularity": 45,
+   "tags": [
+    "Branş: Basketbol",
+    "Ülke: ABD"
+   ],
+   "source_url": "https://en.wikipedia.org/wiki/Karl_Malone",
+   "birth_date": "1963-07-24",
+   "nba_points": 36928,
+   "sources": {
+    "nba_points": "https://en.wikipedia.org/wiki/List_of_NBA_career_scoring_leaders"
+   }
+  },
+  {
+   "external_key": "enwiki:Kobe Bryant",
+   "subject_key": "kobe-bryant",
+   "deck": "athletes-basketball-1",
+   "title": "Kobe Bryant",
+   "subtitle": "ABD · Los Angeles Lakers",
+   "title_lang": "tr",
+   "popularity": 90,
+   "tags": [
+    "Branş: Basketbol",
+    "Ülke: ABD"
+   ],
+   "source_url": "https://en.wikipedia.org/wiki/Kobe_Bryant",
+   "birth_date": "1978-08-23",
+   "nba_points": 33643,
+   "sources": {
+    "nba_points": "https://en.wikipedia.org/wiki/List_of_NBA_career_scoring_leaders"
+   }
+  },
+  {
+   "external_key": "enwiki:Michael Jordan",
+   "subject_key": "michael-jordan",
+   "deck": "athletes-basketball-1",
+   "title": "Michael Jordan",
+   "subtitle": "ABD · Chicago Bulls",
+   "title_lang": "tr",
+   "popularity": 95,
+   "tags": [
+    "Branş: Basketbol",
+    "Ülke: ABD"
+   ],
+   "source_url": "https://en.wikipedia.org/wiki/Michael_Jordan",
+   "birth_date": "1963-02-17",
+   "nba_points": 32292,
+   "sources": {
+    "nba_points": "https://en.wikipedia.org/wiki/List_of_NBA_career_scoring_leaders"
+   }
+  },
+  {
+   "external_key": "enwiki:Dirk Nowitzki",
+   "subject_key": "dirk-nowitzki",
+   "deck": "athletes-basketball-1",
+   "title": "Dirk Nowitzki",
+   "subtitle": "Almanya · Dallas Mavericks",
+   "title_lang": "tr",
+   "popularity": 55,
+   "tags": [
+    "Branş: Basketbol",
+    "Ülke: Almanya"
+   ],
+   "source_url": "https://en.wikipedia.org/wiki/Dirk_Nowitzki",
+   "birth_date": "1978-06-19",
+   "nba_points": 31560,
+   "sources": {
+    "nba_points": "https://en.wikipedia.org/wiki/List_of_NBA_career_scoring_leaders"
+   }
+  },
+  {
+   "external_key": "enwiki:Wilt Chamberlain",
+   "subject_key": "wilt-chamberlain",
+   "deck": "athletes-basketball-1",
+   "title": "Wilt Chamberlain",
+   "subtitle": "ABD · Philadelphia",
+   "title_lang": "tr",
+   "popularity": 40,
+   "tags": [
+    "Branş: Basketbol",
+    "Ülke: ABD"
+   ],
+   "source_url": "https://en.wikipedia.org/wiki/Wilt_Chamberlain",
+   "birth_date": "1936-08-21",
+   "nba_points": 31419,
+   "sources": {
+    "nba_points": "https://en.wikipedia.org/wiki/List_of_NBA_career_scoring_leaders"
+   }
+  },
+  {
+   "external_key": "enwiki:Shaquille O'Neal",
+   "subject_key": "shaquille-o-neal",
+   "deck": "athletes-basketball-1",
+   "title": "Shaquille O'Neal",
+   "subtitle": "ABD · Los Angeles Lakers",
+   "title_lang": "tr",
+   "popularity": 80,
+   "tags": [
+    "Branş: Basketbol",
+    "Ülke: ABD"
+   ],
+   "source_url": "https://en.wikipedia.org/wiki/Shaquille_O'Neal",
+   "birth_date": "1972-03-06",
+   "nba_points": 28596,
+   "sources": {
+    "nba_points": "https://en.wikipedia.org/wiki/List_of_NBA_career_scoring_leaders"
+   }
+  },
+  {
+   "external_key": "enwiki:Hakeem Olajuwon",
+   "subject_key": "hakeem-olajuwon",
+   "deck": "athletes-basketball-1",
+   "title": "Hakeem Olajuwon",
+   "subtitle": "Nijerya / ABD · Houston Rockets",
+   "title_lang": "tr",
+   "popularity": 45,
+   "tags": [
+    "Branş: Basketbol",
+    "Ülke: Nijerya"
+   ],
+   "source_url": "https://en.wikipedia.org/wiki/Hakeem_Olajuwon",
+   "birth_date": "1963-01-21",
+   "nba_points": 26946,
+   "sources": {
+    "nba_points": "https://en.wikipedia.org/wiki/List_of_NBA_career_scoring_leaders"
+   }
+  },
+  {
+   "external_key": "enwiki:Tim Duncan",
+   "subject_key": "tim-duncan",
+   "deck": "athletes-basketball-1",
+   "title": "Tim Duncan",
+   "subtitle": "ABD · San Antonio Spurs",
+   "title_lang": "tr",
+   "popularity": 55,
+   "tags": [
+    "Branş: Basketbol",
+    "Ülke: ABD"
+   ],
+   "source_url": "https://en.wikipedia.org/wiki/Tim_Duncan",
+   "birth_date": "1976-04-25",
+   "nba_points": 26496,
+   "sources": {
+    "nba_points": "https://en.wikipedia.org/wiki/List_of_NBA_career_scoring_leaders"
+   }
+  },
+  {
+   "external_key": "enwiki:Allen Iverson",
+   "subject_key": "allen-iverson",
+   "deck": "athletes-basketball-1",
+   "title": "Allen Iverson",
+   "subtitle": "ABD · Philadelphia 76ers",
+   "title_lang": "tr",
+   "popularity": 60,
+   "tags": [
+    "Branş: Basketbol",
+    "Ülke: ABD"
+   ],
+   "source_url": "https://en.wikipedia.org/wiki/Allen_Iverson",
+   "birth_date": "1975-06-07",
+   "nba_points": 24368,
+   "sources": {
+    "nba_points": "https://en.wikipedia.org/wiki/List_of_NBA_career_scoring_leaders"
+   }
+  },
+  {
+   "external_key": "enwiki:Charles Barkley",
+   "subject_key": "charles-barkley",
+   "deck": "athletes-basketball-1",
+   "title": "Charles Barkley",
+   "subtitle": "ABD · Phoenix Suns",
+   "title_lang": "tr",
+   "popularity": 45,
+   "tags": [
+    "Branş: Basketbol",
+    "Ülke: ABD"
+   ],
+   "source_url": "https://en.wikipedia.org/wiki/Charles_Barkley",
+   "birth_date": "1963-02-20",
+   "nba_points": 23757,
+   "sources": {
+    "nba_points": "https://en.wikipedia.org/wiki/List_of_NBA_career_scoring_leaders"
+   }
+  },
+  {
+   "external_key": "enwiki:Larry Bird",
+   "subject_key": "larry-bird",
+   "deck": "athletes-basketball-1",
+   "title": "Larry Bird",
+   "subtitle": "ABD · Boston Celtics",
+   "title_lang": "tr",
+   "popularity": 60,
+   "tags": [
+    "Branş: Basketbol",
+    "Ülke: ABD"
+   ],
+   "source_url": "https://en.wikipedia.org/wiki/Larry_Bird",
+   "birth_date": "1956-12-07",
+   "nba_points": 21791,
+   "sources": {
+    "nba_points": "https://en.wikipedia.org/wiki/List_of_NBA_career_scoring_leaders"
+   }
+  },
+  {
+   "external_key": "enwiki:LeBron James",
+   "subject_key": "lebron-james",
+   "deck": "athletes-basketball-2",
+   "title": "LeBron James",
+   "subtitle": "ABD",
+   "title_lang": "tr",
+   "popularity": 90,
+   "tags": [
+    "Branş: Basketbol",
+    "Ülke: ABD"
+   ],
+   "source_url": "https://en.wikipedia.org/wiki/LeBron_James",
+   "birth_date": "1984-12-30"
+  },
+  {
+   "external_key": "enwiki:Stephen Curry",
+   "subject_key": "stephen-curry",
+   "deck": "athletes-basketball-2",
+   "title": "Stephen Curry",
+   "subtitle": "ABD · Golden State Warriors",
+   "title_lang": "tr",
+   "popularity": 85,
+   "tags": [
+    "Branş: Basketbol",
+    "Ülke: ABD"
+   ],
+   "source_url": "https://en.wikipedia.org/wiki/Stephen_Curry",
+   "birth_date": "1988-03-14"
+  },
+  {
+   "external_key": "enwiki:Kevin Durant",
+   "subject_key": "kevin-durant",
+   "deck": "athletes-basketball-2",
+   "title": "Kevin Durant",
+   "subtitle": "ABD",
+   "title_lang": "tr",
+   "popularity": 70,
+   "tags": [
+    "Branş: Basketbol",
+    "Ülke: ABD"
+   ],
+   "source_url": "https://en.wikipedia.org/wiki/Kevin_Durant",
+   "birth_date": "1988-09-29"
+  },
+  {
+   "external_key": "enwiki:James Harden",
+   "subject_key": "james-harden",
+   "deck": "athletes-basketball-2",
+   "title": "James Harden",
+   "subtitle": "ABD",
+   "title_lang": "tr",
+   "popularity": 60,
+   "tags": [
+    "Branş: Basketbol",
+    "Ülke: ABD"
+   ],
+   "source_url": "https://en.wikipedia.org/wiki/James_Harden",
+   "birth_date": "1989-08-26"
+  },
+  {
+   "external_key": "enwiki:Kyrie Irving",
+   "subject_key": "kyrie-irving",
+   "deck": "athletes-basketball-2",
+   "title": "Kyrie Irving",
+   "subtitle": "ABD",
+   "title_lang": "tr",
+   "popularity": 55,
+   "tags": [
+    "Branş: Basketbol",
+    "Ülke: ABD"
+   ],
+   "source_url": "https://en.wikipedia.org/wiki/Kyrie_Irving",
+   "birth_date": "1992-03-23"
+  },
+  {
+   "external_key": "enwiki:Giannis Antetokounmpo",
+   "subject_key": "giannis-antetokounmpo",
+   "deck": "athletes-basketball-2",
+   "title": "Giannis Antetokounmpo",
+   "subtitle": "Yunanistan · Milwaukee Bucks",
+   "title_lang": "tr",
+   "popularity": 70,
+   "tags": [
+    "Branş: Basketbol",
+    "Ülke: Yunanistan"
+   ],
+   "source_url": "https://en.wikipedia.org/wiki/Giannis_Antetokounmpo",
+   "birth_date": "1994-12-06"
+  },
+  {
+   "external_key": "enwiki:Joel Embiid",
+   "subject_key": "joel-embiid",
+   "deck": "athletes-basketball-2",
+   "title": "Joel Embiid",
+   "subtitle": "Kamerun / ABD · Philadelphia 76ers",
+   "title_lang": "tr",
+   "popularity": 50,
+   "tags": [
+    "Branş: Basketbol",
+    "Ülke: Kamerun"
+   ],
+   "source_url": "https://en.wikipedia.org/wiki/Joel_Embiid",
+   "birth_date": "1994-03-16"
+  },
+  {
+   "external_key": "enwiki:Nikola Jokić",
+   "subject_key": "nikola-jokic",
+   "deck": "athletes-basketball-2",
+   "title": "Nikola Jokić",
+   "subtitle": "Sırbistan · Denver Nuggets",
+   "title_lang": "tr",
+   "popularity": 65,
+   "tags": [
+    "Branş: Basketbol",
+    "Ülke: Sırbistan"
+   ],
+   "source_url": "https://en.wikipedia.org/wiki/Nikola_Joki%C4%87",
+   "birth_date": "1995-02-19"
+  },
+  {
+   "external_key": "enwiki:Shai Gilgeous-Alexander",
+   "subject_key": "shai-gilgeous-alexander",
+   "deck": "athletes-basketball-2",
+   "title": "Shai Gilgeous-Alexander",
+   "subtitle": "Kanada · Oklahoma City Thunder",
+   "title_lang": "tr",
+   "popularity": 45,
+   "tags": [
+    "Branş: Basketbol",
+    "Ülke: Kanada"
+   ],
+   "source_url": "https://en.wikipedia.org/wiki/Shai_Gilgeous-Alexander",
+   "birth_date": "1998-07-12"
+  },
+  {
+   "external_key": "enwiki:Jayson Tatum",
+   "subject_key": "jayson-tatum",
+   "deck": "athletes-basketball-2",
+   "title": "Jayson Tatum",
+   "subtitle": "ABD · Boston Celtics",
+   "title_lang": "tr",
+   "popularity": 45,
+   "tags": [
+    "Branş: Basketbol",
+    "Ülke: ABD"
+   ],
+   "source_url": "https://en.wikipedia.org/wiki/Jayson_Tatum",
+   "birth_date": "1998-03-03"
+  },
+  {
+   "external_key": "enwiki:Luka Dončić",
+   "subject_key": "luka-doncic",
+   "deck": "athletes-basketball-2",
+   "title": "Luka Dončić",
+   "subtitle": "Slovenya",
+   "title_lang": "tr",
+   "popularity": 75,
+   "tags": [
+    "Branş: Basketbol",
+    "Ülke: Slovenya"
+   ],
+   "source_url": "https://en.wikipedia.org/wiki/Luka_Don%C4%8Di%C4%87",
+   "birth_date": "1999-02-28"
+  },
+  {
+   "external_key": "enwiki:Victor Wembanyama",
+   "subject_key": "victor-wembanyama",
+   "deck": "athletes-basketball-2",
+   "title": "Victor Wembanyama",
+   "subtitle": "Fransa · San Antonio Spurs",
+   "title_lang": "tr",
+   "popularity": 65,
+   "tags": [
+    "Branş: Basketbol",
+    "Ülke: Fransa"
+   ],
+   "source_url": "https://en.wikipedia.org/wiki/Victor_Wembanyama",
+   "birth_date": "2004-01-04"
+  },
+  {
+   "external_key": "enwiki:Roger Federer",
+   "subject_key": "roger-federer",
+   "deck": "athletes-tennis-1",
+   "title": "Roger Federer",
+   "subtitle": "İsviçre",
+   "title_lang": "tr",
+   "popularity": 90,
+   "tags": [
+    "Branş: Tenis",
+    "Ülke: İsviçre"
+   ],
+   "source_url": "https://en.wikipedia.org/wiki/Roger_Federer",
+   "birth_date": "1981-08-08",
+   "grand_slams": 20,
+   "sources": {
+    "grand_slams": "https://en.wikipedia.org/wiki/List_of_Grand_Slam_men%27s_singles_champions"
+   }
+  },
+  {
+   "external_key": "enwiki:Rafael Nadal",
+   "subject_key": "rafael-nadal",
+   "deck": "athletes-tennis-1",
+   "title": "Rafael Nadal",
+   "subtitle": "İspanya",
+   "title_lang": "tr",
+   "popularity": 90,
+   "tags": [
+    "Branş: Tenis",
+    "Ülke: İspanya"
+   ],
+   "source_url": "https://en.wikipedia.org/wiki/Rafael_Nadal",
+   "birth_date": "1986-06-03",
+   "grand_slams": 22,
+   "sources": {
+    "grand_slams": "https://en.wikipedia.org/wiki/List_of_Grand_Slam_men%27s_singles_champions"
+   }
+  },
+  {
+   "external_key": "enwiki:Pete Sampras",
+   "subject_key": "pete-sampras",
+   "deck": "athletes-tennis-1",
+   "title": "Pete Sampras",
+   "subtitle": "ABD",
+   "title_lang": "tr",
+   "popularity": 55,
+   "tags": [
+    "Branş: Tenis",
+    "Ülke: ABD"
+   ],
+   "source_url": "https://en.wikipedia.org/wiki/Pete_Sampras",
+   "birth_date": "1971-08-12",
+   "grand_slams": 14,
+   "sources": {
+    "grand_slams": "https://en.wikipedia.org/wiki/List_of_Grand_Slam_men%27s_singles_champions"
+   }
+  },
+  {
+   "external_key": "enwiki:Andre Agassi",
+   "subject_key": "andre-agassi",
+   "deck": "athletes-tennis-1",
+   "title": "Andre Agassi",
+   "subtitle": "ABD",
+   "title_lang": "tr",
+   "popularity": 60,
+   "tags": [
+    "Branş: Tenis",
+    "Ülke: ABD"
+   ],
+   "source_url": "https://en.wikipedia.org/wiki/Andre_Agassi",
+   "birth_date": "1970-04-29",
+   "grand_slams": 8,
+   "sources": {
+    "grand_slams": "https://en.wikipedia.org/wiki/List_of_Grand_Slam_men%27s_singles_champions"
+   }
+  },
+  {
+   "external_key": "enwiki:Björn Borg",
+   "subject_key": "bjorn-borg",
+   "deck": "athletes-tennis-1",
+   "title": "Björn Borg",
+   "subtitle": "İsveç",
+   "title_lang": "tr",
+   "popularity": 45,
+   "tags": [
+    "Branş: Tenis",
+    "Ülke: İsveç"
+   ],
+   "source_url": "https://en.wikipedia.org/wiki/Bj%C3%B6rn_Borg",
+   "birth_date": "1956-06-06",
+   "grand_slams": 11,
+   "sources": {
+    "grand_slams": "https://en.wikipedia.org/wiki/List_of_Grand_Slam_men%27s_singles_champions"
+   }
+  },
+  {
+   "external_key": "enwiki:John McEnroe",
+   "subject_key": "john-mcenroe",
+   "deck": "athletes-tennis-1",
+   "title": "John McEnroe",
+   "subtitle": "ABD",
+   "title_lang": "tr",
+   "popularity": 40,
+   "tags": [
+    "Branş: Tenis",
+    "Ülke: ABD"
+   ],
+   "source_url": "https://en.wikipedia.org/wiki/John_McEnroe",
+   "birth_date": "1959-02-16",
+   "grand_slams": 7,
+   "sources": {
+    "grand_slams": "https://en.wikipedia.org/wiki/List_of_Grand_Slam_men%27s_singles_champions"
+   }
+  },
+  {
+   "external_key": "enwiki:Boris Becker",
+   "subject_key": "boris-becker",
+   "deck": "athletes-tennis-1",
+   "title": "Boris Becker",
+   "subtitle": "Almanya",
+   "title_lang": "tr",
+   "popularity": 45,
+   "tags": [
+    "Branş: Tenis",
+    "Ülke: Almanya"
+   ],
+   "source_url": "https://en.wikipedia.org/wiki/Boris_Becker",
+   "birth_date": "1967-11-22",
+   "grand_slams": 6,
+   "sources": {
+    "grand_slams": "https://en.wikipedia.org/wiki/List_of_Grand_Slam_men%27s_singles_champions"
+   }
+  },
+  {
+   "external_key": "enwiki:Serena Williams",
+   "subject_key": "serena-williams",
+   "deck": "athletes-tennis-1",
+   "title": "Serena Williams",
+   "subtitle": "ABD",
+   "title_lang": "tr",
+   "popularity": 85,
+   "tags": [
+    "Branş: Tenis",
+    "Ülke: ABD"
+   ],
+   "source_url": "https://en.wikipedia.org/wiki/Serena_Williams",
+   "birth_date": "1981-09-26",
+   "grand_slams": 23,
+   "sources": {
+    "grand_slams": "https://en.wikipedia.org/wiki/List_of_Grand_Slam_women%27s_singles_champions"
+   }
+  },
+  {
+   "external_key": "enwiki:Steffi Graf",
+   "subject_key": "steffi-graf",
+   "deck": "athletes-tennis-1",
+   "title": "Steffi Graf",
+   "subtitle": "Almanya",
+   "title_lang": "tr",
+   "popularity": 55,
+   "tags": [
+    "Branş: Tenis",
+    "Ülke: Almanya"
+   ],
+   "source_url": "https://en.wikipedia.org/wiki/Steffi_Graf",
+   "birth_date": "1969-06-14",
+   "grand_slams": 22,
+   "sources": {
+    "grand_slams": "https://en.wikipedia.org/wiki/List_of_Grand_Slam_women%27s_singles_champions"
+   }
+  },
+  {
+   "external_key": "enwiki:Martina Navratilova",
+   "subject_key": "martina-navratilova",
+   "deck": "athletes-tennis-1",
+   "title": "Martina Navratilova",
+   "subtitle": "Çekoslovakya / ABD",
+   "title_lang": "tr",
+   "popularity": 40,
+   "tags": [
+    "Branş: Tenis",
+    "Ülke: ABD"
+   ],
+   "source_url": "https://en.wikipedia.org/wiki/Martina_Navratilova",
+   "birth_date": "1956-10-18",
+   "grand_slams": 18,
+   "sources": {
+    "grand_slams": "https://en.wikipedia.org/wiki/List_of_Grand_Slam_women%27s_singles_champions"
+   }
+  },
+  {
+   "external_key": "enwiki:Monica Seles",
+   "subject_key": "monica-seles",
+   "deck": "athletes-tennis-1",
+   "title": "Monica Seles",
+   "subtitle": "Yugoslavya / ABD",
+   "title_lang": "tr",
+   "popularity": 40,
+   "tags": [
+    "Branş: Tenis",
+    "Ülke: ABD"
+   ],
+   "source_url": "https://en.wikipedia.org/wiki/Monica_Seles",
+   "birth_date": "1973-12-02",
+   "grand_slams": 9,
+   "sources": {
+    "grand_slams": "https://en.wikipedia.org/wiki/List_of_Grand_Slam_women%27s_singles_champions"
+   }
+  },
+  {
+   "external_key": "enwiki:Maria Sharapova",
+   "subject_key": "maria-sharapova",
+   "deck": "athletes-tennis-1",
+   "title": "Maria Sharapova",
+   "subtitle": "Rusya",
+   "title_lang": "tr",
+   "popularity": 75,
+   "tags": [
+    "Branş: Tenis",
+    "Ülke: Rusya"
+   ],
+   "source_url": "https://en.wikipedia.org/wiki/Maria_Sharapova",
+   "birth_date": "1987-04-19",
+   "grand_slams": 5,
+   "sources": {
+    "grand_slams": "https://en.wikipedia.org/wiki/List_of_Grand_Slam_women%27s_singles_champions"
+   }
+  },
+  {
+   "external_key": "enwiki:Novak Djokovic",
+   "subject_key": "novak-djokovic",
+   "deck": "athletes-tennis-2",
+   "title": "Novak Djokovic",
+   "subtitle": "Sırbistan",
+   "title_lang": "tr",
+   "popularity": 90,
+   "tags": [
+    "Branş: Tenis",
+    "Ülke: Sırbistan"
+   ],
+   "source_url": "https://en.wikipedia.org/wiki/Novak_Djokovic",
+   "birth_date": "1987-05-22"
+  },
+  {
+   "external_key": "enwiki:Carlos Alcaraz",
+   "subject_key": "carlos-alcaraz",
+   "deck": "athletes-tennis-2",
+   "title": "Carlos Alcaraz",
+   "subtitle": "İspanya",
+   "title_lang": "tr",
+   "popularity": 75,
+   "tags": [
+    "Branş: Tenis",
+    "Ülke: İspanya"
+   ],
+   "source_url": "https://en.wikipedia.org/wiki/Carlos_Alcaraz",
+   "birth_date": "2003-05-05"
+  },
+  {
+   "external_key": "enwiki:Jannik Sinner",
+   "subject_key": "jannik-sinner",
+   "deck": "athletes-tennis-2",
+   "title": "Jannik Sinner",
+   "subtitle": "İtalya",
+   "title_lang": "tr",
+   "popularity": 70,
+   "tags": [
+    "Branş: Tenis",
+    "Ülke: İtalya"
+   ],
+   "source_url": "https://en.wikipedia.org/wiki/Jannik_Sinner",
+   "birth_date": "2001-08-16"
+  },
+  {
+   "external_key": "enwiki:Daniil Medvedev",
+   "subject_key": "daniil-medvedev",
+   "deck": "athletes-tennis-2",
+   "title": "Daniil Medvedev",
+   "subtitle": "Rusya",
+   "title_lang": "tr",
+   "popularity": 55,
+   "tags": [
+    "Branş: Tenis",
+    "Ülke: Rusya"
+   ],
+   "source_url": "https://en.wikipedia.org/wiki/Daniil_Medvedev",
+   "birth_date": "1996-02-11"
+  },
+  {
+   "external_key": "enwiki:Alexander Zverev",
+   "subject_key": "alexander-zverev",
+   "deck": "athletes-tennis-2",
+   "title": "Alexander Zverev",
+   "subtitle": "Almanya",
+   "title_lang": "tr",
+   "popularity": 50,
+   "tags": [
+    "Branş: Tenis",
+    "Ülke: Almanya"
+   ],
+   "source_url": "https://en.wikipedia.org/wiki/Alexander_Zverev",
+   "birth_date": "1997-04-20"
+  },
+  {
+   "external_key": "enwiki:Stefanos Tsitsipas",
+   "subject_key": "stefanos-tsitsipas",
+   "deck": "athletes-tennis-2",
+   "title": "Stefanos Tsitsipas",
+   "subtitle": "Yunanistan",
+   "title_lang": "tr",
+   "popularity": 50,
+   "tags": [
+    "Branş: Tenis",
+    "Ülke: Yunanistan"
+   ],
+   "source_url": "https://en.wikipedia.org/wiki/Stefanos_Tsitsipas",
+   "birth_date": "1998-08-12"
+  },
+  {
+   "external_key": "enwiki:Andy Murray",
+   "subject_key": "andy-murray",
+   "deck": "athletes-tennis-2",
+   "title": "Andy Murray",
+   "subtitle": "Birleşik Krallık",
+   "title_lang": "tr",
+   "popularity": 60,
+   "tags": [
+    "Branş: Tenis",
+    "Ülke: Birleşik Krallık"
+   ],
+   "source_url": "https://en.wikipedia.org/wiki/Andy_Murray",
+   "birth_date": "1987-05-15"
+  },
+  {
+   "external_key": "enwiki:Iga Świątek",
+   "subject_key": "iga-wi-tek",
+   "deck": "athletes-tennis-2",
+   "title": "Iga Świątek",
+   "subtitle": "Polonya",
+   "title_lang": "tr",
+   "popularity": 50,
+   "tags": [
+    "Branş: Tenis",
+    "Ülke: Polonya"
+   ],
+   "source_url": "https://en.wikipedia.org/wiki/Iga_%C5%9Awi%C4%85tek",
+   "birth_date": "2001-05-31"
+  },
+  {
+   "external_key": "enwiki:Aryna Sabalenka",
+   "subject_key": "aryna-sabalenka",
+   "deck": "athletes-tennis-2",
+   "title": "Aryna Sabalenka",
+   "subtitle": "Belarus",
+   "title_lang": "tr",
+   "popularity": 50,
+   "tags": [
+    "Branş: Tenis",
+    "Ülke: Belarus"
+   ],
+   "source_url": "https://en.wikipedia.org/wiki/Aryna_Sabalenka",
+   "birth_date": "1998-05-05"
+  },
+  {
+   "external_key": "enwiki:Coco Gauff",
+   "subject_key": "coco-gauff",
+   "deck": "athletes-tennis-2",
+   "title": "Coco Gauff",
+   "subtitle": "ABD",
+   "title_lang": "tr",
+   "popularity": 45,
+   "tags": [
+    "Branş: Tenis",
+    "Ülke: ABD"
+   ],
+   "source_url": "https://en.wikipedia.org/wiki/Coco_Gauff",
+   "birth_date": "2004-03-13"
+  },
+  {
+   "external_key": "enwiki:Elena Rybakina",
+   "subject_key": "elena-rybakina",
+   "deck": "athletes-tennis-2",
+   "title": "Elena Rybakina",
+   "subtitle": "Kazakistan",
+   "title_lang": "tr",
+   "popularity": 40,
+   "tags": [
+    "Branş: Tenis",
+    "Ülke: Kazakistan"
+   ],
+   "source_url": "https://en.wikipedia.org/wiki/Elena_Rybakina",
+   "birth_date": "1999-06-17"
+  },
+  {
+   "external_key": "enwiki:Naomi Osaka",
+   "subject_key": "naomi-osaka",
+   "deck": "athletes-tennis-2",
+   "title": "Naomi Osaka",
+   "subtitle": "Japonya",
+   "title_lang": "tr",
+   "popularity": 50,
+   "tags": [
+    "Branş: Tenis",
+    "Ülke: Japonya"
+   ],
+   "source_url": "https://en.wikipedia.org/wiki/Naomi_Osaka",
+   "birth_date": "1997-10-16"
+  },
+  {
+   "external_key": "enwiki:Michael Schumacher",
+   "subject_key": "michael-schumacher",
+   "deck": "athletes-f1-1",
+   "title": "Michael Schumacher",
+   "subtitle": "Almanya · Ferrari",
+   "title_lang": "tr",
+   "popularity": 90,
+   "tags": [
+    "Branş: Formula 1",
+    "Ülke: Almanya"
+   ],
+   "source_url": "https://en.wikipedia.org/wiki/Michael_Schumacher",
+   "birth_date": "1969-01-03",
+   "f1_wins": 91,
+   "sources": {
+    "f1_wins": "https://en.wikipedia.org/wiki/List_of_Formula_One_Grand_Prix_winners"
+   }
+  },
+  {
+   "external_key": "enwiki:Sebastian Vettel",
+   "subject_key": "sebastian-vettel",
+   "deck": "athletes-f1-1",
+   "title": "Sebastian Vettel",
+   "subtitle": "Almanya · Red Bull",
+   "title_lang": "tr",
+   "popularity": 65,
+   "tags": [
+    "Branş: Formula 1",
+    "Ülke: Almanya"
+   ],
+   "source_url": "https://en.wikipedia.org/wiki/Sebastian_Vettel",
+   "birth_date": "1987-07-03",
+   "f1_wins": 53,
+   "sources": {
+    "f1_wins": "https://en.wikipedia.org/wiki/List_of_Formula_One_Grand_Prix_winners"
+   }
+  },
+  {
+   "external_key": "enwiki:Alain Prost",
+   "subject_key": "alain-prost",
+   "deck": "athletes-f1-1",
+   "title": "Alain Prost",
+   "subtitle": "Fransa · McLaren",
+   "title_lang": "tr",
+   "popularity": 50,
+   "tags": [
+    "Branş: Formula 1",
+    "Ülke: Fransa"
+   ],
+   "source_url": "https://en.wikipedia.org/wiki/Alain_Prost",
+   "birth_date": "1955-02-24",
+   "f1_wins": 51,
+   "sources": {
+    "f1_wins": "https://en.wikipedia.org/wiki/List_of_Formula_One_Grand_Prix_winners"
+   }
+  },
+  {
+   "external_key": "enwiki:Ayrton Senna",
+   "subject_key": "ayrton-senna",
+   "deck": "athletes-f1-1",
+   "title": "Ayrton Senna",
+   "subtitle": "Brezilya · McLaren",
+   "title_lang": "tr",
+   "popularity": 80,
+   "tags": [
+    "Branş: Formula 1",
+    "Ülke: Brezilya"
+   ],
+   "source_url": "https://en.wikipedia.org/wiki/Ayrton_Senna",
+   "birth_date": "1960-03-21",
+   "f1_wins": 41,
+   "sources": {
+    "f1_wins": "https://en.wikipedia.org/wiki/List_of_Formula_One_Grand_Prix_winners"
+   }
+  },
+  {
+   "external_key": "enwiki:Nigel Mansell",
+   "subject_key": "nigel-mansell",
+   "deck": "athletes-f1-1",
+   "title": "Nigel Mansell",
+   "subtitle": "Birleşik Krallık · Williams",
+   "title_lang": "tr",
+   "popularity": 40,
+   "tags": [
+    "Branş: Formula 1",
+    "Ülke: Birleşik Krallık"
+   ],
+   "source_url": "https://en.wikipedia.org/wiki/Nigel_Mansell",
+   "birth_date": "1953-08-08",
+   "f1_wins": 31,
+   "sources": {
+    "f1_wins": "https://en.wikipedia.org/wiki/List_of_Formula_One_Grand_Prix_winners"
+   }
+  },
+  {
+   "external_key": "enwiki:Jackie Stewart",
+   "subject_key": "jackie-stewart",
+   "deck": "athletes-f1-1",
+   "title": "Jackie Stewart",
+   "subtitle": "Birleşik Krallık · Tyrrell",
+   "title_lang": "tr",
+   "popularity": 35,
+   "tags": [
+    "Branş: Formula 1",
+    "Ülke: Birleşik Krallık"
+   ],
+   "source_url": "https://en.wikipedia.org/wiki/Jackie_Stewart",
+   "birth_date": "1939-06-11",
+   "f1_wins": 27,
+   "sources": {
+    "f1_wins": "https://en.wikipedia.org/wiki/List_of_Formula_One_Grand_Prix_winners"
+   }
+  },
+  {
+   "external_key": "enwiki:Niki Lauda",
+   "subject_key": "niki-lauda",
+   "deck": "athletes-f1-1",
+   "title": "Niki Lauda",
+   "subtitle": "Avusturya · Ferrari",
+   "title_lang": "tr",
+   "popularity": 55,
+   "tags": [
+    "Branş: Formula 1",
+    "Ülke: Avusturya"
+   ],
+   "source_url": "https://en.wikipedia.org/wiki/Niki_Lauda",
+   "birth_date": "1949-02-22",
+   "f1_wins": 25,
+   "sources": {
+    "f1_wins": "https://en.wikipedia.org/wiki/List_of_Formula_One_Grand_Prix_winners"
+   }
+  },
+  {
+   "external_key": "enwiki:Juan Manuel Fangio",
+   "subject_key": "juan-manuel-fangio",
+   "deck": "athletes-f1-1",
+   "title": "Juan Manuel Fangio",
+   "subtitle": "Arjantin",
+   "title_lang": "tr",
+   "popularity": 35,
+   "tags": [
+    "Branş: Formula 1",
+    "Ülke: Arjantin"
+   ],
+   "source_url": "https://en.wikipedia.org/wiki/Juan_Manuel_Fangio",
+   "birth_date": "1911-06-24",
+   "f1_wins": 24,
+   "sources": {
+    "f1_wins": "https://en.wikipedia.org/wiki/List_of_Formula_One_Grand_Prix_winners"
+   }
+  },
+  {
+   "external_key": "enwiki:Nico Rosberg",
+   "subject_key": "nico-rosberg",
+   "deck": "athletes-f1-1",
+   "title": "Nico Rosberg",
+   "subtitle": "Almanya · Mercedes",
+   "title_lang": "tr",
+   "popularity": 50,
+   "tags": [
+    "Branş: Formula 1",
+    "Ülke: Almanya"
+   ],
+   "source_url": "https://en.wikipedia.org/wiki/Nico_Rosberg",
+   "birth_date": "1985-06-27",
+   "f1_wins": 23,
+   "sources": {
+    "f1_wins": "https://en.wikipedia.org/wiki/List_of_Formula_One_Grand_Prix_winners"
+   }
+  },
+  {
+   "external_key": "enwiki:Kimi Räikkönen",
+   "subject_key": "kimi-raikkonen",
+   "deck": "athletes-f1-1",
+   "title": "Kimi Räikkönen",
+   "subtitle": "Finlandiya · Ferrari",
+   "title_lang": "tr",
+   "popularity": 60,
+   "tags": [
+    "Branş: Formula 1",
+    "Ülke: Finlandiya"
+   ],
+   "source_url": "https://en.wikipedia.org/wiki/Kimi_R%C3%A4ikk%C3%B6nen",
+   "birth_date": "1979-10-17",
+   "f1_wins": 21,
+   "sources": {
+    "f1_wins": "https://en.wikipedia.org/wiki/List_of_Formula_One_Grand_Prix_winners"
+   }
+  },
+  {
+   "external_key": "enwiki:Mika Häkkinen",
+   "subject_key": "mika-hakkinen",
+   "deck": "athletes-f1-1",
+   "title": "Mika Häkkinen",
+   "subtitle": "Finlandiya · McLaren",
+   "title_lang": "tr",
+   "popularity": 50,
+   "tags": [
+    "Branş: Formula 1",
+    "Ülke: Finlandiya"
+   ],
+   "source_url": "https://en.wikipedia.org/wiki/Mika_H%C3%A4kkinen",
+   "birth_date": "1968-09-28",
+   "f1_wins": 20,
+   "sources": {
+    "f1_wins": "https://en.wikipedia.org/wiki/List_of_Formula_One_Grand_Prix_winners"
+   }
+  },
+  {
+   "external_key": "enwiki:Jenson Button",
+   "subject_key": "jenson-button",
+   "deck": "athletes-f1-1",
+   "title": "Jenson Button",
+   "subtitle": "Birleşik Krallık · Brawn",
+   "title_lang": "tr",
+   "popularity": 45,
+   "tags": [
+    "Branş: Formula 1",
+    "Ülke: Birleşik Krallık"
+   ],
+   "source_url": "https://en.wikipedia.org/wiki/Jenson_Button",
+   "birth_date": "1980-01-19",
+   "f1_wins": 15,
+   "sources": {
+    "f1_wins": "https://en.wikipedia.org/wiki/List_of_Formula_One_Grand_Prix_winners"
+   }
+  },
+  {
+   "external_key": "enwiki:Lewis Hamilton",
+   "subject_key": "lewis-hamilton",
+   "deck": "athletes-f1-2",
+   "title": "Lewis Hamilton",
+   "subtitle": "Birleşik Krallık",
+   "title_lang": "tr",
+   "popularity": 85,
+   "tags": [
+    "Branş: Formula 1",
+    "Ülke: Birleşik Krallık"
+   ],
+   "source_url": "https://en.wikipedia.org/wiki/Lewis_Hamilton",
+   "birth_date": "1985-01-07"
+  },
+  {
+   "external_key": "enwiki:Max Verstappen",
+   "subject_key": "max-verstappen",
+   "deck": "athletes-f1-2",
+   "title": "Max Verstappen",
+   "subtitle": "Hollanda",
+   "title_lang": "tr",
+   "popularity": 80,
+   "tags": [
+    "Branş: Formula 1",
+    "Ülke: Hollanda"
+   ],
+   "source_url": "https://en.wikipedia.org/wiki/Max_Verstappen",
+   "birth_date": "1997-09-30"
+  },
+  {
+   "external_key": "enwiki:Fernando Alonso",
+   "subject_key": "fernando-alonso",
+   "deck": "athletes-f1-2",
+   "title": "Fernando Alonso",
+   "subtitle": "İspanya",
+   "title_lang": "tr",
+   "popularity": 70,
+   "tags": [
+    "Branş: Formula 1",
+    "Ülke: İspanya"
+   ],
+   "source_url": "https://en.wikipedia.org/wiki/Fernando_Alonso",
+   "birth_date": "1981-07-29"
+  },
+  {
+   "external_key": "enwiki:Charles Leclerc",
+   "subject_key": "charles-leclerc",
+   "deck": "athletes-f1-2",
+   "title": "Charles Leclerc",
+   "subtitle": "Monako",
+   "title_lang": "tr",
+   "popularity": 60,
+   "tags": [
+    "Branş: Formula 1",
+    "Ülke: Monako"
+   ],
+   "source_url": "https://en.wikipedia.org/wiki/Charles_Leclerc",
+   "birth_date": "1997-10-16"
+  },
+  {
+   "external_key": "enwiki:Lando Norris",
+   "subject_key": "lando-norris",
+   "deck": "athletes-f1-2",
+   "title": "Lando Norris",
+   "subtitle": "Birleşik Krallık",
+   "title_lang": "tr",
+   "popularity": 55,
+   "tags": [
+    "Branş: Formula 1",
+    "Ülke: Birleşik Krallık"
+   ],
+   "source_url": "https://en.wikipedia.org/wiki/Lando_Norris",
+   "birth_date": "1999-11-13"
+  },
+  {
+   "external_key": "enwiki:Oscar Piastri",
+   "subject_key": "oscar-piastri",
+   "deck": "athletes-f1-2",
+   "title": "Oscar Piastri",
+   "subtitle": "Avustralya",
+   "title_lang": "tr",
+   "popularity": 45,
+   "tags": [
+    "Branş: Formula 1",
+    "Ülke: Avustralya"
+   ],
+   "source_url": "https://en.wikipedia.org/wiki/Oscar_Piastri",
+   "birth_date": "2001-04-06"
+  },
+  {
+   "external_key": "enwiki:George Russell (racing driver)",
+   "subject_key": "george-russell",
+   "deck": "athletes-f1-2",
+   "title": "George Russell",
+   "subtitle": "Birleşik Krallık",
+   "title_lang": "tr",
+   "popularity": 45,
+   "tags": [
+    "Branş: Formula 1",
+    "Ülke: Birleşik Krallık"
+   ],
+   "source_url": "https://en.wikipedia.org/wiki/George_Russell_(racing_driver)",
+   "birth_date": "1998-02-15"
+  },
+  {
+   "external_key": "enwiki:Carlos Sainz Jr.",
+   "subject_key": "carlos-sainz",
+   "deck": "athletes-f1-2",
+   "title": "Carlos Sainz",
+   "subtitle": "İspanya",
+   "title_lang": "tr",
+   "popularity": 50,
+   "tags": [
+    "Branş: Formula 1",
+    "Ülke: İspanya"
+   ],
+   "source_url": "https://en.wikipedia.org/wiki/Carlos_Sainz_Jr.",
+   "birth_date": "1994-09-01"
+  },
+  {
+   "external_key": "enwiki:Sergio Pérez",
+   "subject_key": "sergio-perez",
+   "deck": "athletes-f1-2",
+   "title": "Sergio Pérez",
+   "subtitle": "Meksika",
+   "title_lang": "tr",
+   "popularity": 50,
+   "tags": [
+    "Branş: Formula 1",
+    "Ülke: Meksika"
+   ],
+   "source_url": "https://en.wikipedia.org/wiki/Sergio_P%C3%A9rez",
+   "birth_date": "1990-01-26"
+  },
+  {
+   "external_key": "enwiki:Pierre Gasly",
+   "subject_key": "pierre-gasly",
+   "deck": "athletes-f1-2",
+   "title": "Pierre Gasly",
+   "subtitle": "Fransa",
+   "title_lang": "tr",
+   "popularity": 40,
+   "tags": [
+    "Branş: Formula 1",
+    "Ülke: Fransa"
+   ],
+   "source_url": "https://en.wikipedia.org/wiki/Pierre_Gasly",
+   "birth_date": "1996-02-07"
+  },
+  {
+   "external_key": "enwiki:Valtteri Bottas",
+   "subject_key": "valtteri-bottas",
+   "deck": "athletes-f1-2",
+   "title": "Valtteri Bottas",
+   "subtitle": "Finlandiya",
+   "title_lang": "tr",
+   "popularity": 45,
+   "tags": [
+    "Branş: Formula 1",
+    "Ülke: Finlandiya"
+   ],
+   "source_url": "https://en.wikipedia.org/wiki/Valtteri_Bottas",
+   "birth_date": "1989-08-28"
+  },
+  {
+   "external_key": "enwiki:Kimi Antonelli",
+   "subject_key": "kimi-antonelli",
+   "deck": "athletes-f1-2",
+   "title": "Kimi Antonelli",
+   "subtitle": "İtalya",
+   "title_lang": "tr",
+   "popularity": 35,
+   "tags": [
+    "Branş: Formula 1",
+    "Ülke: İtalya"
+   ],
+   "source_url": "https://en.wikipedia.org/wiki/Kimi_Antonelli",
+   "birth_date": "2006-08-25"
+  },
+  {
+   "external_key": "enwiki:Naim Süleymanoğlu",
+   "subject_key": "naim-suleymanoglu",
+   "deck": "athletes-turkish-1",
+   "title": "Naim Süleymanoğlu",
+   "subtitle": "Halter",
+   "title_lang": "tr",
+   "popularity": 95,
+   "tags": [
+    "Branş: Halter",
+    "Ülke: Türkiye"
+   ],
+   "source_url": "https://en.wikipedia.org/wiki/Naim_S%C3%BCleymano%C4%9Flu",
+   "birth_date": "1967-01-23"
+  },
+  {
+   "external_key": "enwiki:Halil Mutlu",
+   "subject_key": "halil-mutlu",
+   "deck": "athletes-turkish-1",
+   "title": "Halil Mutlu",
+   "subtitle": "Halter",
+   "title_lang": "tr",
+   "popularity": 70,
+   "tags": [
+    "Branş: Halter",
+    "Ülke: Türkiye"
+   ],
+   "source_url": "https://en.wikipedia.org/wiki/Halil_Mutlu",
+   "birth_date": "1973-07-14"
+  },
+  {
+   "external_key": "enwiki:Nurcan Taylan",
+   "subject_key": "nurcan-taylan",
+   "deck": "athletes-turkish-1",
+   "title": "Nurcan Taylan",
+   "subtitle": "Halter",
+   "title_lang": "tr",
+   "popularity": 60,
+   "tags": [
+    "Branş: Halter",
+    "Ülke: Türkiye"
+   ],
+   "source_url": "https://en.wikipedia.org/wiki/Nurcan_Taylan",
+   "birth_date": "1983-10-29"
+  },
+  {
+   "external_key": "enwiki:Hamza Yerlikaya",
+   "subject_key": "hamza-yerlikaya",
+   "deck": "athletes-turkish-1",
+   "title": "Hamza Yerlikaya",
+   "subtitle": "Güreş",
+   "title_lang": "tr",
+   "popularity": 75,
+   "tags": [
+    "Branş: Güreş",
+    "Ülke: Türkiye"
+   ],
+   "source_url": "https://en.wikipedia.org/wiki/Hamza_Yerlikaya",
+   "birth_date": "1976-06-06"
+  },
+  {
+   "external_key": "enwiki:Taha Akgül",
+   "subject_key": "taha-akgul",
+   "deck": "athletes-turkish-1",
+   "title": "Taha Akgül",
+   "subtitle": "Güreş",
+   "title_lang": "tr",
+   "popularity": 80,
+   "tags": [
+    "Branş: Güreş",
+    "Ülke: Türkiye"
+   ],
+   "source_url": "https://en.wikipedia.org/wiki/Taha_Akg%C3%BCl",
+   "birth_date": "1990-11-22"
+  },
+  {
+   "external_key": "enwiki:Rıza Kayaalp",
+   "subject_key": "riza-kayaalp",
+   "deck": "athletes-turkish-1",
+   "title": "Rıza Kayaalp",
+   "subtitle": "Güreş",
+   "title_lang": "tr",
+   "popularity": 70,
+   "tags": [
+    "Branş: Güreş",
+    "Ülke: Türkiye"
+   ],
+   "source_url": "https://en.wikipedia.org/wiki/R%C4%B1za_Kayaalp",
+   "birth_date": "1989-10-10"
+  },
+  {
+   "external_key": "enwiki:Yaşar Doğu",
+   "subject_key": "yasar-dogu",
+   "deck": "athletes-turkish-1",
+   "title": "Yaşar Doğu",
+   "subtitle": "Güreş",
+   "title_lang": "tr",
+   "popularity": 50,
+   "tags": [
+    "Branş: Güreş",
+    "Ülke: Türkiye"
+   ],
+   "source_url": "https://en.wikipedia.org/wiki/Ya%C5%9Far_Do%C4%9Fu",
+   "birth_date": "1913"
+  },
+  {
+   "external_key": "enwiki:Eda Erdem",
+   "subject_key": "eda-erdem",
+   "deck": "athletes-turkish-1",
+   "title": "Eda Erdem",
+   "subtitle": "Voleybol",
+   "title_lang": "tr",
+   "popularity": 80,
+   "tags": [
+    "Branş: Voleybol",
+    "Ülke: Türkiye"
+   ],
+   "source_url": "https://en.wikipedia.org/wiki/Eda_Erdem",
+   "birth_date": "1987-06-22"
+  },
+  {
+   "external_key": "enwiki:Zehra Güneş",
+   "subject_key": "zehra-gunes",
+   "deck": "athletes-turkish-1",
+   "title": "Zehra Güneş",
+   "subtitle": "Voleybol",
+   "title_lang": "tr",
+   "popularity": 80,
+   "tags": [
+    "Branş: Voleybol",
+    "Ülke: Türkiye"
+   ],
+   "source_url": "https://en.wikipedia.org/wiki/Zehra_G%C3%BCne%C5%9F",
+   "birth_date": "1999-07-07"
+  },
+  {
+   "external_key": "enwiki:Ebrar Karakurt",
+   "subject_key": "ebrar-karakurt",
+   "deck": "athletes-turkish-1",
+   "title": "Ebrar Karakurt",
+   "subtitle": "Voleybol",
+   "title_lang": "tr",
+   "popularity": 80,
+   "tags": [
+    "Branş: Voleybol",
+    "Ülke: Türkiye"
+   ],
+   "source_url": "https://en.wikipedia.org/wiki/Ebrar_Karakurt",
+   "birth_date": "2000-01-17"
+  },
+  {
+   "external_key": "enwiki:Neslihan Demir",
+   "subject_key": "neslihan-demir",
+   "deck": "athletes-turkish-1",
+   "title": "Neslihan Demir",
+   "subtitle": "Voleybol",
+   "title_lang": "tr",
+   "popularity": 60,
+   "tags": [
+    "Branş: Voleybol",
+    "Ülke: Türkiye"
+   ],
+   "source_url": "https://en.wikipedia.org/wiki/Neslihan_Demir",
+   "birth_date": "1983-12-09"
+  },
+  {
+   "external_key": "enwiki:Hedo Türkoğlu",
+   "subject_key": "hidayet-turkoglu",
+   "deck": "athletes-turkish-1",
+   "title": "Hidayet Türkoğlu",
+   "subtitle": "Basketbol",
+   "title_lang": "tr",
+   "popularity": 75,
+   "tags": [
+    "Branş: Basketbol",
+    "Ülke: Türkiye"
+   ],
+   "source_url": "https://en.wikipedia.org/wiki/Hedo_T%C3%BCrko%C4%9Flu",
+   "birth_date": "1979-03-19"
+  },
+  {
+   "external_key": "enwiki:Melissa Vargas",
+   "subject_key": "melissa-vargas",
+   "deck": "athletes-turkish-2",
+   "title": "Melissa Vargas",
+   "subtitle": "Voleybol",
+   "title_lang": "tr",
+   "popularity": 75,
+   "tags": [
+    "Branş: Voleybol",
+    "Ülke: Türkiye"
+   ],
+   "source_url": "https://en.wikipedia.org/wiki/Melissa_Vargas",
+   "birth_date": "1999-10-16"
+  },
+  {
+   "external_key": "enwiki:Hande Baladın",
+   "subject_key": "hande-baladin",
+   "deck": "athletes-turkish-2",
+   "title": "Hande Baladın",
+   "subtitle": "Voleybol",
+   "title_lang": "tr",
+   "popularity": 65,
+   "tags": [
+    "Branş: Voleybol",
+    "Ülke: Türkiye"
+   ],
+   "source_url": "https://en.wikipedia.org/wiki/Hande_Balad%C4%B1n",
+   "birth_date": "1997-09-01"
+  },
+  {
+   "external_key": "enwiki:Gizem Örge",
+   "subject_key": "gizem-orge",
+   "deck": "athletes-turkish-2",
+   "title": "Gizem Örge",
+   "subtitle": "Voleybol",
+   "title_lang": "tr",
+   "popularity": 55,
+   "tags": [
+    "Branş: Voleybol",
+    "Ülke: Türkiye"
+   ],
+   "source_url": "https://en.wikipedia.org/wiki/Gizem_%C3%96rge",
+   "birth_date": "1993-04-26"
+  },
+  {
+   "external_key": "enwiki:Mehmet Okur",
+   "subject_key": "mehmet-okur",
+   "deck": "athletes-turkish-2",
+   "title": "Mehmet Okur",
+   "subtitle": "Basketbol",
+   "title_lang": "tr",
+   "popularity": 60,
+   "tags": [
+    "Branş: Basketbol",
+    "Ülke: Türkiye"
+   ],
+   "source_url": "https://en.wikipedia.org/wiki/Mehmet_Okur",
+   "birth_date": "1979-05-26"
+  },
+  {
+   "external_key": "enwiki:Alperen Şengün",
+   "subject_key": "alperen-sengun",
+   "deck": "athletes-turkish-2",
+   "title": "Alperen Şengün",
+   "subtitle": "Basketbol",
+   "title_lang": "tr",
+   "popularity": 70,
+   "tags": [
+    "Branş: Basketbol",
+    "Ülke: Türkiye"
+   ],
+   "source_url": "https://en.wikipedia.org/wiki/Alperen_%C5%9Eeng%C3%BCn",
+   "birth_date": "2002-07-25"
+  },
+  {
+   "external_key": "enwiki:Mete Gazoz",
+   "subject_key": "mete-gazoz",
+   "deck": "athletes-turkish-2",
+   "title": "Mete Gazoz",
+   "subtitle": "Okçuluk",
+   "title_lang": "tr",
+   "popularity": 75,
+   "tags": [
+    "Branş: Okçuluk",
+    "Ülke: Türkiye"
+   ],
+   "source_url": "https://en.wikipedia.org/wiki/Mete_Gazoz",
+   "birth_date": "1999-06-08"
+  },
+  {
+   "external_key": "enwiki:Busenaz Sürmeneli",
+   "subject_key": "busenaz-surmeneli",
+   "deck": "athletes-turkish-2",
+   "title": "Busenaz Sürmeneli",
+   "subtitle": "Boks",
+   "title_lang": "tr",
+   "popularity": 65,
+   "tags": [
+    "Branş: Boks",
+    "Ülke: Türkiye"
+   ],
+   "source_url": "https://en.wikipedia.org/wiki/Busenaz_S%C3%BCrmeneli",
+   "birth_date": "1998-05-26"
+  },
+  {
+   "external_key": "enwiki:Servet Tazegül",
+   "subject_key": "servet-tazegul",
+   "deck": "athletes-turkish-2",
+   "title": "Servet Tazegül",
+   "subtitle": "Tekvando",
+   "title_lang": "tr",
+   "popularity": 55,
+   "tags": [
+    "Branş: Tekvando",
+    "Ülke: Türkiye"
+   ],
+   "source_url": "https://en.wikipedia.org/wiki/Servet_Tazeg%C3%BCl",
+   "birth_date": "1988-09-26"
+  },
+  {
+   "external_key": "enwiki:Kenan Sofuoğlu",
+   "subject_key": "kenan-sofuoglu",
+   "deck": "athletes-turkish-2",
+   "title": "Kenan Sofuoğlu",
+   "subtitle": "Motosiklet",
+   "title_lang": "tr",
+   "popularity": 75,
+   "tags": [
+    "Branş: Motosiklet",
+    "Ülke: Türkiye"
+   ],
+   "source_url": "https://en.wikipedia.org/wiki/Kenan_Sofuo%C4%9Flu",
+   "birth_date": "1984-08-25"
+  },
+  {
+   "external_key": "enwiki:Toprak Razgatlıoğlu",
+   "subject_key": "toprak-razgatlioglu",
+   "deck": "athletes-turkish-2",
+   "title": "Toprak Razgatlıoğlu",
+   "subtitle": "Motosiklet",
+   "title_lang": "tr",
+   "popularity": 65,
+   "tags": [
+    "Branş: Motosiklet",
+    "Ülke: Türkiye"
+   ],
+   "source_url": "https://en.wikipedia.org/wiki/Toprak_Razgatl%C4%B1o%C4%9Flu",
+   "birth_date": "1996-10-16"
+  },
+  {
+   "external_key": "enwiki:Ramil Guliyev",
+   "subject_key": "ramil-guliyev",
+   "deck": "athletes-turkish-2",
+   "title": "Ramil Guliyev",
+   "subtitle": "Atletizm",
+   "title_lang": "tr",
+   "popularity": 55,
+   "tags": [
+    "Branş: Atletizm",
+    "Ülke: Türkiye"
+   ],
+   "source_url": "https://en.wikipedia.org/wiki/Ramil_Guliyev",
+   "birth_date": "1990-05-29"
+  },
+  {
+   "external_key": "enwiki:Yasemin Adar Yiğit",
+   "subject_key": "yasemin-adar",
+   "deck": "athletes-turkish-2",
+   "title": "Yasemin Adar",
+   "subtitle": "Güreş",
+   "title_lang": "tr",
+   "popularity": 55,
+   "tags": [
+    "Branş: Güreş",
+    "Ülke: Türkiye"
+   ],
+   "source_url": "https://en.wikipedia.org/wiki/Yasemin_Adar_Yi%C4%9Fit",
+   "birth_date": "1991-12-06"
+  }
+ ]
+}
