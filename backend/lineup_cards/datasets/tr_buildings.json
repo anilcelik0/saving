@@ -1,0 +1,754 @@
+{
+ "card_type": "tr_buildings",
+ "definition": {
+  "key": "tr_buildings",
+  "name": "Türkiye'nin yapısı",
+  "emoji": "🕌",
+  "description": "Türkiye'nin ünlü yapıları: Selçuklu ve Osmanlı, Cumhuriyet dönemi. Yapım yılı = bitiş yılı.",
+  "attributes": [
+   {
+    "key": "completion_year",
+    "name": "Yapım yılı",
+    "value_type": "date",
+    "unit": "",
+    "decimal_places": 0,
+    "lower_label": "daha eski",
+    "higher_label": "daha yeni",
+    "required": true
+   }
+  ],
+  "fields": []
+ },
+ "decks": [
+  {
+   "key": "tr-buildings-ottoman-1",
+   "name": "Selçuklu ve Osmanlı",
+   "category": [
+    "Sanat",
+    "Mimari",
+    "Türkiye'nin yapıları",
+    "Selçuklu ve Osmanlı"
+   ],
+   "attributes": [
+    "completion_year"
+   ],
+   "price": null
+  },
+  {
+   "key": "tr-buildings-ottoman-2",
+   "name": "Selçuklu ve Osmanlı 2",
+   "category": [
+    "Sanat",
+    "Mimari",
+    "Türkiye'nin yapıları",
+    "Selçuklu ve Osmanlı"
+   ],
+   "attributes": [
+    "completion_year"
+   ],
+   "price": null
+  },
+  {
+   "key": "tr-buildings-republic-1",
+   "name": "Cumhuriyet dönemi",
+   "category": [
+    "Sanat",
+    "Mimari",
+    "Türkiye'nin yapıları",
+    "Cumhuriyet dönemi"
+   ],
+   "attributes": [
+    "completion_year"
+   ],
+   "price": null
+  },
+  {
+   "key": "tr-buildings-republic-2",
+   "name": "Cumhuriyet dönemi 2",
+   "category": [
+    "Sanat",
+    "Mimari",
+    "Türkiye'nin yapıları",
+    "Cumhuriyet dönemi"
+   ],
+   "attributes": [
+    "completion_year"
+   ],
+   "price": null
+  }
+ ],
+ "cards": [
+  {
+   "external_key": "tdv:konya#konya-alaeddin-camii",
+   "subject_key": "konya-alaeddin-camii",
+   "deck": "tr-buildings-ottoman-1",
+   "title": "Alâeddin Camii",
+   "subtitle": "Konya",
+   "title_lang": "tr",
+   "popularity": 60,
+   "tags": [
+    "Tür: Cami"
+   ],
+   "source_url": "https://islamansiklopedisi.org.tr/konya",
+   "completion_year": "1220"
+  },
+  {
+   "external_key": "tdv:karatay-medresesi",
+   "subject_key": "karatay-medresesi",
+   "deck": "tr-buildings-ottoman-1",
+   "title": "Karatay Medresesi",
+   "subtitle": "Konya",
+   "title_lang": "tr",
+   "popularity": 55,
+   "tags": [
+    "Tür: Medrese"
+   ],
+   "source_url": "https://islamansiklopedisi.org.tr/karatay-medresesi",
+   "completion_year": "1251"
+  },
+  {
+   "external_key": "tdv:ulucami#bursa-ulu-camii",
+   "subject_key": "bursa-ulu-camii",
+   "deck": "tr-buildings-ottoman-1",
+   "title": "Bursa Ulu Camii",
+   "subtitle": "Bursa",
+   "title_lang": "tr",
+   "popularity": 75,
+   "tags": [
+    "Tür: Cami"
+   ],
+   "source_url": "https://islamansiklopedisi.org.tr/ulucami",
+   "completion_year": "1400"
+  },
+  {
+   "external_key": "tdv:edirne#uc-serefeli-cami",
+   "subject_key": "uc-serefeli-cami",
+   "deck": "tr-buildings-ottoman-1",
+   "title": "Üç Şerefeli Cami",
+   "subtitle": "Edirne",
+   "title_lang": "tr",
+   "popularity": 50,
+   "tags": [
+    "Tür: Cami"
+   ],
+   "source_url": "https://islamansiklopedisi.org.tr/edirne",
+   "completion_year": "1447"
+  },
+  {
+   "external_key": "tdv:beyazit-ii-camii-ve-kulliyesi--edirne",
+   "subject_key": "edirne-ii-bayezid-kulliyesi",
+   "deck": "tr-buildings-ottoman-1",
+   "title": "II. Bayezid Külliyesi",
+   "subtitle": "Edirne · darüşşifa",
+   "title_lang": "tr",
+   "popularity": 50,
+   "tags": [
+    "Tür: Külliye"
+   ],
+   "source_url": "https://islamansiklopedisi.org.tr/beyazit-ii-camii-ve-kulliyesi--edirne",
+   "completion_year": "1488"
+  },
+  {
+   "external_key": "tdv:suleymaniye-camii-ve-kulliyesi",
+   "subject_key": "suleymaniye-camii",
+   "deck": "tr-buildings-ottoman-1",
+   "title": "Süleymaniye Camii",
+   "subtitle": "İstanbul · Mimar Sinan",
+   "title_lang": "tr",
+   "popularity": 95,
+   "tags": [
+    "Tür: Cami"
+   ],
+   "source_url": "https://islamansiklopedisi.org.tr/suleymaniye-camii-ve-kulliyesi",
+   "completion_year": "1557"
+  },
+  {
+   "external_key": "tdv:buyukcekmece-koprusu",
+   "subject_key": "buyukcekmece-koprusu",
+   "deck": "tr-buildings-ottoman-1",
+   "title": "Büyükçekmece Köprüsü",
+   "subtitle": "İstanbul · Mimar Sinan",
+   "title_lang": "tr",
+   "popularity": 50,
+   "tags": [
+    "Tür: Köprü"
+   ],
+   "source_url": "https://islamansiklopedisi.org.tr/buyukcekmece-koprusu",
+   "completion_year": "1568"
+  },
+  {
+   "external_key": "tdv:sultan-ahmed-camii-ve-kulliyesi",
+   "subject_key": "sultanahmet-camii",
+   "deck": "tr-buildings-ottoman-1",
+   "title": "Sultanahmet Camii",
+   "subtitle": "İstanbul · Sedefkâr Mehmed Ağa",
+   "title_lang": "tr",
+   "popularity": 95,
+   "tags": [
+    "Tür: Cami"
+   ],
+   "source_url": "https://islamansiklopedisi.org.tr/sultan-ahmed-camii-ve-kulliyesi",
+   "completion_year": "1617"
+  },
+  {
+   "external_key": "tdv:nuruosmaniye-kulliyesi",
+   "subject_key": "nuruosmaniye-camii",
+   "deck": "tr-buildings-ottoman-1",
+   "title": "Nuruosmaniye Camii",
+   "subtitle": "İstanbul · Kapalıçarşı yanı",
+   "title_lang": "tr",
+   "popularity": 55,
+   "tags": [
+    "Tür: Cami"
+   ],
+   "source_url": "https://islamansiklopedisi.org.tr/nuruosmaniye-kulliyesi",
+   "completion_year": "1755"
+  },
+  {
+   "external_key": "tdv:ortakoy-camii",
+   "subject_key": "ortakoy-camii",
+   "deck": "tr-buildings-ottoman-1",
+   "title": "Ortaköy Camii",
+   "subtitle": "İstanbul · Nikogos Balyan",
+   "title_lang": "tr",
+   "popularity": 80,
+   "tags": [
+    "Tür: Cami"
+   ],
+   "source_url": "https://islamansiklopedisi.org.tr/ortakoy-camii",
+   "completion_year": "1854"
+  },
+  {
+   "external_key": "tdv:beylerbeyi-sarayi",
+   "subject_key": "beylerbeyi-sarayi",
+   "deck": "tr-buildings-ottoman-1",
+   "title": "Beylerbeyi Sarayı",
+   "subtitle": "İstanbul · Sarkis Balyan",
+   "title_lang": "tr",
+   "popularity": 70,
+   "tags": [
+    "Tür: Saray"
+   ],
+   "source_url": "https://islamansiklopedisi.org.tr/beylerbeyi-sarayi",
+   "completion_year": "1865"
+  },
+  {
+   "external_key": "tdv:izmir#izmir-saat-kulesi",
+   "subject_key": "izmir-saat-kulesi",
+   "deck": "tr-buildings-ottoman-1",
+   "title": "İzmir Saat Kulesi",
+   "subtitle": "İzmir, Konak",
+   "title_lang": "tr",
+   "popularity": 80,
+   "tags": [
+    "Tür: Kule"
+   ],
+   "source_url": "https://islamansiklopedisi.org.tr/izmir",
+   "completion_year": "1901"
+  },
+  {
+   "external_key": "tdv:sultan-hani--aksaray",
+   "subject_key": "aksaray-sultan-hani",
+   "deck": "tr-buildings-ottoman-2",
+   "title": "Sultan Hanı",
+   "subtitle": "Aksaray · Şamlı Muhammed b. Havlân",
+   "title_lang": "tr",
+   "popularity": 55,
+   "tags": [
+    "Tür: Kervansaray"
+   ],
+   "source_url": "https://islamansiklopedisi.org.tr/sultan-hani--aksaray",
+   "completion_year": "1229"
+  },
+  {
+   "external_key": "tdv:gokmedrese--sivas",
+   "subject_key": "sivas-gok-medrese",
+   "deck": "tr-buildings-ottoman-2",
+   "title": "Gök Medrese",
+   "subtitle": "Sivas",
+   "title_lang": "tr",
+   "popularity": 50,
+   "tags": [
+    "Tür: Medrese"
+   ],
+   "source_url": "https://islamansiklopedisi.org.tr/gokmedrese--sivas",
+   "completion_year": "1271"
+  },
+  {
+   "external_key": "tdv:edirne#edirne-eski-cami",
+   "subject_key": "edirne-eski-cami",
+   "deck": "tr-buildings-ottoman-2",
+   "title": "Eski Cami",
+   "subtitle": "Edirne",
+   "title_lang": "tr",
+   "popularity": 45,
+   "tags": [
+    "Tür: Cami"
+   ],
+   "source_url": "https://islamansiklopedisi.org.tr/edirne",
+   "completion_year": "1413"
+  },
+  {
+   "external_key": "tdv:rumelihisari",
+   "subject_key": "rumeli-hisari",
+   "deck": "tr-buildings-ottoman-2",
+   "title": "Rumeli Hisarı",
+   "subtitle": "İstanbul",
+   "title_lang": "tr",
+   "popularity": 90,
+   "tags": [
+    "Tür: Kale"
+   ],
+   "source_url": "https://islamansiklopedisi.org.tr/rumelihisari",
+   "completion_year": "1452"
+  },
+  {
+   "external_key": "tdv:sehzade-kulliyesi",
+   "subject_key": "sehzade-camii",
+   "deck": "tr-buildings-ottoman-2",
+   "title": "Şehzade Camii",
+   "subtitle": "İstanbul · Mimar Sinan",
+   "title_lang": "tr",
+   "popularity": 65,
+   "tags": [
+    "Tür: Cami"
+   ],
+   "source_url": "https://islamansiklopedisi.org.tr/sehzade-kulliyesi",
+   "completion_year": "1548"
+  },
+  {
+   "external_key": "tdv:rustem-pasa-kulliyesi--istanbul",
+   "subject_key": "rustem-pasa-camii",
+   "deck": "tr-buildings-ottoman-2",
+   "title": "Rüstem Paşa Camii",
+   "subtitle": "İstanbul · Mimar Sinan",
+   "title_lang": "tr",
+   "popularity": 55,
+   "tags": [
+    "Tür: Cami"
+   ],
+   "source_url": "https://islamansiklopedisi.org.tr/rustem-pasa-kulliyesi--istanbul",
+   "completion_year": "1561"
+  },
+  {
+   "external_key": "tdv:selimiye-camii-ve-kulliyesi--edirne",
+   "subject_key": "selimiye-camii",
+   "deck": "tr-buildings-ottoman-2",
+   "title": "Selimiye Camii",
+   "subtitle": "Edirne · Mimar Sinan",
+   "title_lang": "tr",
+   "popularity": 90,
+   "tags": [
+    "Tür: Cami"
+   ],
+   "source_url": "https://islamansiklopedisi.org.tr/selimiye-camii-ve-kulliyesi--edirne",
+   "completion_year": "1574"
+  },
+  {
+   "external_key": "tdv:yenicami-kulliyesi",
+   "subject_key": "yeni-cami",
+   "deck": "tr-buildings-ottoman-2",
+   "title": "Yeni Cami",
+   "subtitle": "İstanbul, Eminönü",
+   "title_lang": "tr",
+   "popularity": 75,
+   "tags": [
+    "Tür: Cami"
+   ],
+   "source_url": "https://islamansiklopedisi.org.tr/yenicami-kulliyesi",
+   "completion_year": "1665"
+  },
+  {
+   "external_key": "tdv:ishak-pasa-sarayi",
+   "subject_key": "ishak-pasa-sarayi",
+   "deck": "tr-buildings-ottoman-2",
+   "title": "İshak Paşa Sarayı",
+   "subtitle": "Ağrı, Doğubayazıt",
+   "title_lang": "tr",
+   "popularity": 75,
+   "tags": [
+    "Tür: Saray"
+   ],
+   "source_url": "https://islamansiklopedisi.org.tr/ishak-pasa-sarayi",
+   "completion_year": "1785"
+  },
+  {
+   "external_key": "tdv:dolmabahce-sarayi",
+   "subject_key": "dolmabahce-sarayi",
+   "deck": "tr-buildings-ottoman-2",
+   "title": "Dolmabahçe Sarayı",
+   "subtitle": "İstanbul · Garabet ve Nikogos Balyan",
+   "title_lang": "tr",
+   "popularity": 95,
+   "tags": [
+    "Tür: Saray"
+   ],
+   "source_url": "https://islamansiklopedisi.org.tr/dolmabahce-sarayi",
+   "completion_year": "1856"
+  },
+  {
+   "external_key": "tdv:ciragan-sahilsarayi",
+   "subject_key": "ciragan-sarayi",
+   "deck": "tr-buildings-ottoman-2",
+   "title": "Çırağan Sarayı",
+   "subtitle": "İstanbul · Nikogos Balyan",
+   "title_lang": "tr",
+   "popularity": 70,
+   "tags": [
+    "Tür: Saray"
+   ],
+   "source_url": "https://islamansiklopedisi.org.tr/ciragan-sahilsarayi",
+   "completion_year": "1871"
+  },
+  {
+   "external_key": "tdv:haydarpasa",
+   "subject_key": "haydarpasa-gari",
+   "deck": "tr-buildings-ottoman-2",
+   "title": "Haydarpaşa Garı",
+   "subtitle": "İstanbul · Otto Ritter, Helmuth Cuno",
+   "title_lang": "tr",
+   "popularity": 85,
+   "tags": [
+    "Tür: Gar"
+   ],
+   "source_url": "https://islamansiklopedisi.org.tr/haydarpasa",
+   "completion_year": "1908"
+  },
+  {
+   "external_key": "trwiki:Ankara Palas",
+   "subject_key": "ankara-palas",
+   "deck": "tr-buildings-republic-1",
+   "title": "Ankara Palas",
+   "subtitle": "Ankara · Mimar Kemaleddin",
+   "title_lang": "tr",
+   "popularity": 50,
+   "tags": [
+    "Tür: Bina"
+   ],
+   "source_url": "https://tr.wikipedia.org/wiki/Ankara_Palas",
+   "completion_year": "1927"
+  },
+  {
+   "external_key": "trwiki:Ankara Garı",
+   "subject_key": "ankara-gari",
+   "deck": "tr-buildings-republic-1",
+   "title": "Ankara Garı",
+   "subtitle": "Ankara · Şekip Akalın",
+   "title_lang": "tr",
+   "popularity": 65,
+   "tags": [
+    "Tür: Gar"
+   ],
+   "source_url": "https://tr.wikipedia.org/wiki/Ankara_Garı",
+   "completion_year": "1937"
+  },
+  {
+   "external_key": "trwiki:Çanakkale Şehitleri Anıtı",
+   "subject_key": "canakkale-sehitleri-aniti",
+   "deck": "tr-buildings-republic-1",
+   "title": "Çanakkale Şehitleri Anıtı",
+   "subtitle": "Çanakkale · Feridun Kip, İsmail Utkular, Doğan Erginbaş",
+   "title_lang": "tr",
+   "popularity": 80,
+   "tags": [
+    "Tür: Anıt"
+   ],
+   "source_url": "https://tr.wikipedia.org/wiki/Çanakkale_Şehitleri_Anıtı",
+   "completion_year": "1960"
+  },
+  {
+   "external_key": "trwiki:Kahramanlar İş Merkezi",
+   "subject_key": "emek-ishani",
+   "deck": "tr-buildings-republic-1",
+   "title": "Emek İşhanı",
+   "subtitle": "Ankara, Kızılay · Enver Tokay",
+   "title_lang": "tr",
+   "popularity": 45,
+   "tags": [
+    "Tür: Gökdelen"
+   ],
+   "source_url": "https://tr.wikipedia.org/wiki/Kahramanlar_İş_Merkezi",
+   "completion_year": "1965"
+  },
+  {
+   "external_key": "trwiki:Kocatepe Camii",
+   "subject_key": "kocatepe-camii",
+   "deck": "tr-buildings-republic-1",
+   "title": "Kocatepe Camii",
+   "subtitle": "Ankara · Hüsrev Tayla, Fatin Uluengin",
+   "title_lang": "tr",
+   "popularity": 80,
+   "tags": [
+    "Tür: Cami"
+   ],
+   "source_url": "https://tr.wikipedia.org/wiki/Kocatepe_Camii",
+   "completion_year": "1987"
+  },
+  {
+   "external_key": "trwiki:Fatih Sultan Mehmet Köprüsü",
+   "subject_key": "fatih-sultan-mehmet-koprusu",
+   "deck": "tr-buildings-republic-1",
+   "title": "Fatih Sultan Mehmet Köprüsü",
+   "subtitle": "İstanbul · Boğaziçi",
+   "title_lang": "tr",
+   "popularity": 90,
+   "tags": [
+    "Tür: Köprü"
+   ],
+   "source_url": "https://tr.wikipedia.org/wiki/Fatih_Sultan_Mehmet_Köprüsü",
+   "completion_year": "1988"
+  },
+  {
+   "external_key": "trwiki:Atatürk Olimpiyat Stadyumu",
+   "subject_key": "ataturk-olimpiyat-stadyumu",
+   "deck": "tr-buildings-republic-1",
+   "title": "Atatürk Olimpiyat Stadyumu",
+   "subtitle": "İstanbul · Michel Macary, Aymeric Zublena",
+   "title_lang": "tr",
+   "popularity": 75,
+   "tags": [
+    "Tür: Stadyum"
+   ],
+   "source_url": "https://tr.wikipedia.org/wiki/Atatürk_Olimpiyat_Stadyumu",
+   "completion_year": "2002"
+  },
+  {
+   "external_key": "trwiki:Rams Park",
+   "subject_key": "rams-park",
+   "deck": "tr-buildings-republic-1",
+   "title": "Rams Park",
+   "subtitle": "İstanbul · Galatasaray stadı",
+   "title_lang": "tr",
+   "popularity": 80,
+   "tags": [
+    "Tür: Stadyum"
+   ],
+   "source_url": "https://tr.wikipedia.org/wiki/Rams_Park",
+   "completion_year": "2011"
+  },
+  {
+   "external_key": "trwiki:Haliç Metro Köprüsü",
+   "subject_key": "halic-metro-koprusu",
+   "deck": "tr-buildings-republic-1",
+   "title": "Haliç Metro Köprüsü",
+   "subtitle": "İstanbul",
+   "title_lang": "tr",
+   "popularity": 65,
+   "tags": [
+    "Tür: Köprü"
+   ],
+   "source_url": "https://tr.wikipedia.org/wiki/Haliç_Metro_Köprüsü",
+   "completion_year": "2014"
+  },
+  {
+   "external_key": "trwiki:Osmangazi Köprüsü",
+   "subject_key": "osmangazi-koprusu",
+   "deck": "tr-buildings-republic-1",
+   "title": "Osmangazi Köprüsü",
+   "subtitle": "Kocaeli · İzmit Körfezi",
+   "title_lang": "tr",
+   "popularity": 75,
+   "tags": [
+    "Tür: Köprü"
+   ],
+   "source_url": "https://tr.wikipedia.org/wiki/Osmangazi_Köprüsü",
+   "completion_year": "2016"
+  },
+  {
+   "external_key": "trwiki:İstanbul Havalimanı",
+   "subject_key": "istanbul-havalimani",
+   "deck": "tr-buildings-republic-1",
+   "title": "İstanbul Havalimanı",
+   "subtitle": "İstanbul, Arnavutköy",
+   "title_lang": "tr",
+   "popularity": 90,
+   "tags": [
+    "Tür: Havalimanı"
+   ],
+   "source_url": "https://tr.wikipedia.org/wiki/İstanbul_Havalimanı",
+   "completion_year": "2018"
+  },
+  {
+   "external_key": "trwiki:Taksim Camii",
+   "subject_key": "taksim-camii",
+   "deck": "tr-buildings-republic-1",
+   "title": "Taksim Camii",
+   "subtitle": "İstanbul · Şefik Birkiye, Selim Dalaman",
+   "title_lang": "tr",
+   "popularity": 75,
+   "tags": [
+    "Tür: Cami"
+   ],
+   "source_url": "https://tr.wikipedia.org/wiki/Taksim_Camii",
+   "completion_year": "2021"
+  },
+  {
+   "external_key": "trwiki:Ankara Resim ve Heykel Müzesi",
+   "subject_key": "ankara-resim-ve-heykel-muzesi",
+   "deck": "tr-buildings-republic-2",
+   "title": "Türk Ocağı binası",
+   "subtitle": "Ankara · bugün Resim ve Heykel Müzesi · Arif Hikmet Koyunoğlu",
+   "title_lang": "tr",
+   "popularity": 45,
+   "tags": [
+    "Tür: Bina"
+   ],
+   "source_url": "https://tr.wikipedia.org/wiki/Ankara_Resim_ve_Heykel_Müzesi",
+   "completion_year": "1930"
+  },
+  {
+   "external_key": "trwiki:Anıtkabir",
+   "subject_key": "anitkabir",
+   "deck": "tr-buildings-republic-2",
+   "title": "Anıtkabir",
+   "subtitle": "Ankara · Emin Onat, Orhan Arda",
+   "title_lang": "tr",
+   "popularity": 98,
+   "tags": [
+    "Tür: Anıt"
+   ],
+   "source_url": "https://tr.wikipedia.org/wiki/Anıtkabir",
+   "completion_year": "1953"
+  },
+  {
+   "external_key": "trwiki:III. TBMM Binası",
+   "subject_key": "tbmm-binasi",
+   "deck": "tr-buildings-republic-2",
+   "title": "TBMM binası",
+   "subtitle": "Ankara · Clemens Holzmeister",
+   "title_lang": "tr",
+   "popularity": 80,
+   "tags": [
+    "Tür: Bina"
+   ],
+   "source_url": "https://tr.wikipedia.org/wiki/III._TBMM_Binası",
+   "completion_year": "1960"
+  },
+  {
+   "external_key": "trwiki:15 Temmuz Şehitler Köprüsü",
+   "subject_key": "15-temmuz-sehitler-koprusu",
+   "deck": "tr-buildings-republic-2",
+   "title": "15 Temmuz Şehitler Köprüsü",
+   "subtitle": "İstanbul · eski adı Boğaziçi Köprüsü",
+   "title_lang": "tr",
+   "popularity": 95,
+   "tags": [
+    "Tür: Köprü"
+   ],
+   "source_url": "https://tr.wikipedia.org/wiki/15_Temmuz_Şehitler_Köprüsü",
+   "completion_year": "1973"
+  },
+  {
+   "external_key": "trwiki:Atakule",
+   "subject_key": "atakule",
+   "deck": "tr-buildings-republic-2",
+   "title": "Atakule",
+   "subtitle": "Ankara, Çankaya · Ragıp Buluç",
+   "title_lang": "tr",
+   "popularity": 80,
+   "tags": [
+    "Tür: Kule"
+   ],
+   "source_url": "https://tr.wikipedia.org/wiki/Atakule",
+   "completion_year": "1989"
+  },
+  {
+   "external_key": "trwiki:Galata Köprüsü",
+   "subject_key": "galata-koprusu",
+   "deck": "tr-buildings-republic-2",
+   "title": "Galata Köprüsü",
+   "subtitle": "İstanbul · Eminönü–Karaköy (bugünkü köprü)",
+   "title_lang": "tr",
+   "popularity": 85,
+   "tags": [
+    "Tür: Köprü"
+   ],
+   "source_url": "https://tr.wikipedia.org/wiki/Galata_Köprüsü",
+   "completion_year": "1994"
+  },
+  {
+   "external_key": "trwiki:İstanbul Sapphire",
+   "subject_key": "istanbul-sapphire",
+   "deck": "tr-buildings-republic-2",
+   "title": "İstanbul Sapphire",
+   "subtitle": "İstanbul, Levent · Tabanlıoğlu Mimarlık",
+   "title_lang": "tr",
+   "popularity": 65,
+   "tags": [
+    "Tür: Gökdelen"
+   ],
+   "source_url": "https://tr.wikipedia.org/wiki/İstanbul_Sapphire",
+   "completion_year": "2011"
+  },
+  {
+   "external_key": "trwiki:Marmaray",
+   "subject_key": "marmaray",
+   "deck": "tr-buildings-republic-2",
+   "title": "Marmaray",
+   "subtitle": "İstanbul · Boğaz altı demiryolu tüneli",
+   "title_lang": "tr",
+   "popularity": 85,
+   "tags": [
+    "Tür: Tünel"
+   ],
+   "source_url": "https://tr.wikipedia.org/wiki/Marmaray",
+   "completion_year": "2013"
+  },
+  {
+   "external_key": "trwiki:Cumhurbaşkanlığı Külliyesi",
+   "subject_key": "cumhurbaskanligi-kulliyesi",
+   "deck": "tr-buildings-republic-2",
+   "title": "Cumhurbaşkanlığı Külliyesi",
+   "subtitle": "Ankara, Beştepe · Şefik Birkiye",
+   "title_lang": "tr",
+   "popularity": 80,
+   "tags": [
+    "Tür: Bina"
+   ],
+   "source_url": "https://tr.wikipedia.org/wiki/Cumhurbaşkanlığı_Külliyesi",
+   "completion_year": "2014"
+  },
+  {
+   "external_key": "trwiki:Yavuz Sultan Selim Köprüsü",
+   "subject_key": "yavuz-sultan-selim-koprusu",
+   "deck": "tr-buildings-republic-2",
+   "title": "Yavuz Sultan Selim Köprüsü",
+   "subtitle": "İstanbul · Boğaziçi, Karadeniz girişi",
+   "title_lang": "tr",
+   "popularity": 90,
+   "tags": [
+    "Tür: Köprü"
+   ],
+   "source_url": "https://tr.wikipedia.org/wiki/Yavuz_Sultan_Selim_Köprüsü",
+   "completion_year": "2016"
+  },
+  {
+   "external_key": "trwiki:Çamlıca Camii",
+   "subject_key": "camlica-camii",
+   "deck": "tr-buildings-republic-2",
+   "title": "Çamlıca Camii",
+   "subtitle": "İstanbul, Üsküdar",
+   "title_lang": "tr",
+   "popularity": 85,
+   "tags": [
+    "Tür: Cami"
+   ],
+   "source_url": "https://tr.wikipedia.org/wiki/Çamlıca_Camii",
+   "completion_year": "2019"
+  },
+  {
+   "external_key": "trwiki:1915 Çanakkale Köprüsü",
+   "subject_key": "1915-canakkale-koprusu",
+   "deck": "tr-buildings-republic-2",
+   "title": "1915 Çanakkale Köprüsü",
+   "subtitle": "Çanakkale Boğazı",
+   "title_lang": "tr",
+   "popularity": 90,
+   "tags": [
+    "Tür: Köprü"
+   ],
+   "source_url": "https://tr.wikipedia.org/wiki/1915_Çanakkale_Köprüsü",
+   "completion_year": "2022"
+  }
+ ]
+}
