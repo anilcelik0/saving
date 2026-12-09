@@ -1,0 +1,846 @@
+{
+ "card_type": "albums",
+ "definition": {
+  "key": "albums",
+  "name": "Albüm",
+  "emoji": "💿",
+  "description": "Türk ve dünya müziğinden tanınmış stüdyo albümleri. Çıkış yılı Vikipedi bilgi kutusundan.",
+  "attributes": [
+   {
+    "key": "release_year",
+    "name": "Çıkış yılı",
+    "value_type": "date",
+    "unit": "",
+    "decimal_places": 0,
+    "lower_label": "daha eski",
+    "higher_label": "daha yeni",
+    "required": true
+   }
+  ],
+  "fields": []
+ },
+ "decks": [
+  {
+   "key": "albums-turkish-1",
+   "name": "Türk albümleri",
+   "category": [
+    "Müzik",
+    "Şarkılar",
+    "Albümler",
+    "Türk albümleri"
+   ],
+   "attributes": [
+    "release_year"
+   ],
+   "price": null
+  },
+  {
+   "key": "albums-turkish-2",
+   "name": "Türk albümleri 2",
+   "category": [
+    "Müzik",
+    "Şarkılar",
+    "Albümler",
+    "Türk albümleri"
+   ],
+   "attributes": [
+    "release_year"
+   ],
+   "price": null
+  },
+  {
+   "key": "albums-world-1",
+   "name": "Dünya albümleri",
+   "category": [
+    "Müzik",
+    "Şarkılar",
+    "Albümler",
+    "Dünya albümleri"
+   ],
+   "attributes": [
+    "release_year"
+   ],
+   "price": null
+  },
+  {
+   "key": "albums-world-2",
+   "name": "Dünya albümleri 2",
+   "category": [
+    "Müzik",
+    "Şarkılar",
+    "Albümler",
+    "Dünya albümleri"
+   ],
+   "attributes": [
+    "release_year"
+   ],
+   "price": null
+  }
+ ],
+ "cards": [
+  {
+   "external_key": "trwiki:Peki Peki Anladık",
+   "subject_key": "album-peki-peki-anladik-mfo",
+   "deck": "albums-turkish-1",
+   "title": "Peki Peki Anladık",
+   "subtitle": "MFÖ",
+   "title_lang": "tr",
+   "popularity": 55,
+   "tags": [
+    "Tür: Pop",
+    "Dil: Türkçe",
+    "Ülke: Türkiye"
+   ],
+   "source_url": "https://tr.wikipedia.org/wiki/Peki_Peki_Anlad%C4%B1k",
+   "release_year": "1985"
+  },
+  {
+   "external_key": "trwiki:Başım Belada",
+   "subject_key": "album-basim-belada-ahmet-kaya",
+   "deck": "albums-turkish-1",
+   "title": "Başım Belada",
+   "subtitle": "Ahmet Kaya",
+   "title_lang": "tr",
+   "popularity": 60,
+   "tags": [
+    "Dil: Türkçe",
+    "Ülke: Türkiye"
+   ],
+   "source_url": "https://tr.wikipedia.org/wiki/Ba%C5%9F%C4%B1m_Belada",
+   "release_year": "1991"
+  },
+  {
+   "external_key": "trwiki:Işık Doğudan Yükselir",
+   "subject_key": "album-isik-dogudan-yukselir-sezen-aksu",
+   "deck": "albums-turkish-1",
+   "title": "Işık Doğudan Yükselir",
+   "subtitle": "Sezen Aksu",
+   "title_lang": "tr",
+   "popularity": 60,
+   "tags": [
+    "Dil: Türkçe",
+    "Ülke: Türkiye"
+   ],
+   "source_url": "https://tr.wikipedia.org/wiki/I%C5%9F%C4%B1k_Do%C4%9Fudan_Y%C3%BCkselir",
+   "release_year": "1995"
+  },
+  {
+   "external_key": "trwiki:Detay (albüm)",
+   "subject_key": "album-detay-mustafa-sandal",
+   "deck": "albums-turkish-1",
+   "title": "Detay",
+   "subtitle": "Mustafa Sandal",
+   "title_lang": "tr",
+   "popularity": 55,
+   "tags": [
+    "Tür: Pop",
+    "Dil: Türkçe",
+    "Ülke: Türkiye"
+   ],
+   "source_url": "https://tr.wikipedia.org/wiki/Detay_(alb%C3%BCm)",
+   "release_year": "1998"
+  },
+  {
+   "external_key": "trwiki:Senden İbaret",
+   "subject_key": "album-senden-ibaret-hande-yener",
+   "deck": "albums-turkish-1",
+   "title": "Senden İbaret",
+   "subtitle": "Hande Yener",
+   "title_lang": "tr",
+   "popularity": 55,
+   "tags": [
+    "Tür: Pop",
+    "Dil: Türkçe",
+    "Ülke: Türkiye"
+   ],
+   "source_url": "https://tr.wikipedia.org/wiki/Senden_%C4%B0baret",
+   "release_year": "2000"
+  },
+  {
+   "external_key": "trwiki:Karma (albüm)",
+   "subject_key": "album-karma-tarkan",
+   "deck": "albums-turkish-1",
+   "title": "Karma",
+   "subtitle": "Tarkan",
+   "title_lang": "tr",
+   "popularity": 70,
+   "tags": [
+    "Tür: Pop",
+    "Dil: Türkçe",
+    "Ülke: Türkiye"
+   ],
+   "source_url": "https://tr.wikipedia.org/wiki/Karma_(alb%C3%BCm)",
+   "release_year": "2001"
+  },
+  {
+   "external_key": "trwiki:Of... Of...",
+   "subject_key": "album-of-of-gulsen",
+   "deck": "albums-turkish-1",
+   "title": "Of... Of...",
+   "subtitle": "Gülşen",
+   "title_lang": "tr",
+   "popularity": 55,
+   "tags": [
+    "Tür: Pop",
+    "Dil: Türkçe",
+    "Ülke: Türkiye"
+   ],
+   "source_url": "https://tr.wikipedia.org/wiki/Of..._Of...",
+   "release_year": "2004"
+  },
+  {
+   "external_key": "trwiki:Bir Pesimistin Gözyaşları",
+   "subject_key": "album-bir-pesimistin-gozyaslari-sagopa-kajmer",
+   "deck": "albums-turkish-1",
+   "title": "Bir Pesimistin Gözyaşları",
+   "subtitle": "Sagopa Kajmer",
+   "title_lang": "tr",
+   "popularity": 60,
+   "tags": [
+    "Tür: Hip hop",
+    "Dil: Türkçe",
+    "Ülke: Türkiye"
+   ],
+   "source_url": "https://tr.wikipedia.org/wiki/Bir_Pesimistin_G%C3%B6zya%C5%9Flar%C4%B1",
+   "release_year": "2004"
+  },
+  {
+   "external_key": "trwiki:Nil Kıyısında",
+   "subject_key": "album-nil-kiyisinda-nil-karaibrahimgil",
+   "deck": "albums-turkish-1",
+   "title": "Nil Kıyısında",
+   "subtitle": "Nil Karaibrahimgil",
+   "title_lang": "tr",
+   "popularity": 55,
+   "tags": [
+    "Tür: Pop",
+    "Dil: Türkçe",
+    "Ülke: Türkiye"
+   ],
+   "source_url": "https://tr.wikipedia.org/wiki/Nil_K%C4%B1y%C4%B1s%C4%B1nda",
+   "release_year": "2009"
+  },
+  {
+   "external_key": "trwiki:İmza (Sıla albümü)",
+   "subject_key": "album-imza-sila",
+   "deck": "albums-turkish-1",
+   "title": "İmza",
+   "subtitle": "Sıla",
+   "title_lang": "tr",
+   "popularity": 55,
+   "tags": [
+    "Tür: Pop",
+    "Dil: Türkçe",
+    "Ülke: Türkiye"
+   ],
+   "source_url": "https://tr.wikipedia.org/wiki/%C4%B0mza_(S%C4%B1la_alb%C3%BCm%C3%BC)",
+   "release_year": "2009"
+  },
+  {
+   "external_key": "trwiki:Müptezhel",
+   "subject_key": "album-muptezhel-ezhel",
+   "deck": "albums-turkish-1",
+   "title": "Müptezhel",
+   "subtitle": "Ezhel",
+   "title_lang": "tr",
+   "popularity": 60,
+   "tags": [
+    "Tür: Hip hop",
+    "Dil: Türkçe",
+    "Ülke: Türkiye"
+   ],
+   "source_url": "https://tr.wikipedia.org/wiki/M%C3%BCptezhel",
+   "release_year": "2017"
+  },
+  {
+   "external_key": "trwiki:Maya (albüm)",
+   "subject_key": "album-maya-mabel-matiz",
+   "deck": "albums-turkish-1",
+   "title": "Maya",
+   "subtitle": "Mabel Matiz",
+   "title_lang": "tr",
+   "popularity": 50,
+   "tags": [
+    "Tür: Pop",
+    "Dil: Türkçe",
+    "Ülke: Türkiye"
+   ],
+   "source_url": "https://tr.wikipedia.org/wiki/Maya_(alb%C3%BCm)",
+   "release_year": "2018"
+  },
+  {
+   "external_key": "trwiki:Elektronik Türküler",
+   "subject_key": "album-elektronik-turkuler-erkin-koray",
+   "deck": "albums-turkish-2",
+   "title": "Elektronik Türküler",
+   "subtitle": "Erkin Koray",
+   "title_lang": "tr",
+   "popularity": 45,
+   "tags": [
+    "Tür: Rock",
+    "Dil: Türkçe",
+    "Ülke: Türkiye"
+   ],
+   "source_url": "https://tr.wikipedia.org/wiki/Elektronik_T%C3%BCrk%C3%BCler",
+   "release_year": "1974"
+  },
+  {
+   "external_key": "trwiki:Sözüm Meclisten Dışarı",
+   "subject_key": "album-sozum-meclisten-disari-baris-manco",
+   "deck": "albums-turkish-2",
+   "title": "Sözüm Meclisten Dışarı",
+   "subtitle": "Barış Manço",
+   "title_lang": "tr",
+   "popularity": 55,
+   "tags": [
+    "Tür: Rock",
+    "Dil: Türkçe",
+    "Ülke: Türkiye"
+   ],
+   "source_url": "https://tr.wikipedia.org/wiki/S%C3%B6z%C3%BCm_Meclisten_D%C4%B1%C5%9Far%C4%B1",
+   "release_year": "1981"
+  },
+  {
+   "external_key": "trwiki:Yiyin Efendiler (albüm)",
+   "subject_key": "album-yiyin-efendiler-cem-karaca",
+   "deck": "albums-turkish-2",
+   "title": "Yiyin Efendiler",
+   "subtitle": "Cem Karaca",
+   "title_lang": "tr",
+   "popularity": 55,
+   "tags": [
+    "Tür: Rock",
+    "Dil: Türkçe",
+    "Ülke: Türkiye"
+   ],
+   "source_url": "https://tr.wikipedia.org/wiki/Yiyin_Efendiler_(alb%C3%BCm)",
+   "release_year": "1990"
+  },
+  {
+   "external_key": "trwiki:Kadın (albüm)",
+   "subject_key": "album-kadin-sebnem-ferah",
+   "deck": "albums-turkish-2",
+   "title": "Kadın",
+   "subtitle": "Şebnem Ferah",
+   "title_lang": "tr",
+   "popularity": 55,
+   "tags": [
+    "Tür: Rock",
+    "Dil: Türkçe",
+    "Ülke: Türkiye"
+   ],
+   "source_url": "https://tr.wikipedia.org/wiki/Kad%C4%B1n_(alb%C3%BCm)",
+   "release_year": "1996"
+  },
+  {
+   "external_key": "trwiki:Anatolia (albüm)",
+   "subject_key": "album-anatolia-pentagram",
+   "deck": "albums-turkish-2",
+   "title": "Anatolia",
+   "subtitle": "Pentagram",
+   "title_lang": "tr",
+   "popularity": 40,
+   "tags": [
+    "Tür: Metal",
+    "Dil: İngilizce",
+    "Ülke: Türkiye"
+   ],
+   "source_url": "https://tr.wikipedia.org/wiki/Anatolia_(alb%C3%BCm)",
+   "release_year": "1997"
+  },
+  {
+   "external_key": "trwiki:Holigan",
+   "subject_key": "album-holigan-athena",
+   "deck": "albums-turkish-2",
+   "title": "Holigan",
+   "subtitle": "Athena",
+   "title_lang": "tr",
+   "popularity": 50,
+   "tags": [
+    "Tür: Rock",
+    "Dil: Türkçe",
+    "Ülke: Türkiye"
+   ],
+   "source_url": "https://tr.wikipedia.org/wiki/Holigan",
+   "release_year": "1998"
+  },
+  {
+   "external_key": "trwiki:Eski Köprünün Altında",
+   "subject_key": "album-eski-koprunun-altinda-duman",
+   "deck": "albums-turkish-2",
+   "title": "Eski Köprünün Altında",
+   "subtitle": "Duman",
+   "title_lang": "tr",
+   "popularity": 55,
+   "tags": [
+    "Tür: Rock",
+    "Dil: Türkçe",
+    "Ülke: Türkiye"
+   ],
+   "source_url": "https://tr.wikipedia.org/wiki/Eski_K%C3%B6pr%C3%BCn%C3%BCn_Alt%C4%B1nda",
+   "release_year": "1999"
+  },
+  {
+   "external_key": "trwiki:Artık Kısa Cümleler Kuruyorum",
+   "subject_key": "album-artik-kisa-cumleler-kuruyorum-sebnem-ferah",
+   "deck": "albums-turkish-2",
+   "title": "Artık Kısa Cümleler Kuruyorum",
+   "subtitle": "Şebnem Ferah",
+   "title_lang": "tr",
+   "popularity": 50,
+   "tags": [
+    "Tür: Rock",
+    "Dil: Türkçe",
+    "Ülke: Türkiye"
+   ],
+   "source_url": "https://tr.wikipedia.org/wiki/Art%C4%B1k_K%C4%B1sa_C%C3%BCmleler_Kuruyorum",
+   "release_year": "1999"
+  },
+  {
+   "external_key": "trwiki:Belki Alışman Lazım",
+   "subject_key": "album-belki-alisman-lazim-duman",
+   "deck": "albums-turkish-2",
+   "title": "Belki Alışman Lazım",
+   "subtitle": "Duman",
+   "title_lang": "tr",
+   "popularity": 55,
+   "tags": [
+    "Tür: Rock",
+    "Dil: Türkçe",
+    "Ülke: Türkiye"
+   ],
+   "source_url": "https://tr.wikipedia.org/wiki/Belki_Al%C4%B1%C5%9Fman_Laz%C4%B1m",
+   "release_year": "2002"
+  },
+  {
+   "external_key": "trwiki:Dünya Yalan Söylüyor",
+   "subject_key": "album-dunya-yalan-soyluyor-mor-ve-otesi",
+   "deck": "albums-turkish-2",
+   "title": "Dünya Yalan Söylüyor",
+   "subtitle": "Mor ve Ötesi",
+   "title_lang": "tr",
+   "popularity": 55,
+   "tags": [
+    "Tür: Rock",
+    "Dil: Türkçe",
+    "Ülke: Türkiye"
+   ],
+   "source_url": "https://tr.wikipedia.org/wiki/D%C3%BCnya_Yalan_S%C3%B6yl%C3%BCyor",
+   "release_year": "2004"
+  },
+  {
+   "external_key": "trwiki:Hikayeler Anlatıldı",
+   "subject_key": "album-hikayeler-anlatildi-gripin",
+   "deck": "albums-turkish-2",
+   "title": "Hikayeler Anlatıldı",
+   "subtitle": "Gripin",
+   "title_lang": "tr",
+   "popularity": 50,
+   "tags": [
+    "Tür: Rock",
+    "Dil: Türkçe",
+    "Ülke: Türkiye"
+   ],
+   "source_url": "https://tr.wikipedia.org/wiki/Hikayeler_Anlat%C4%B1ld%C4%B1",
+   "release_year": "2004"
+  },
+  {
+   "external_key": "trwiki:Metamorfoz (albüm)",
+   "subject_key": "album-metamorfoz-tarkan",
+   "deck": "albums-turkish-2",
+   "title": "Metamorfoz",
+   "subtitle": "Tarkan",
+   "title_lang": "tr",
+   "popularity": 60,
+   "tags": [
+    "Tür: Pop",
+    "Dil: Türkçe",
+    "Ülke: Türkiye"
+   ],
+   "source_url": "https://tr.wikipedia.org/wiki/Metamorfoz_(alb%C3%BCm)",
+   "release_year": "2007"
+  },
+  {
+   "external_key": "enwiki:Kind of Blue",
+   "subject_key": "album-kind-of-blue-miles-davis",
+   "deck": "albums-world-1",
+   "title": "Kind of Blue",
+   "subtitle": "Miles Davis",
+   "title_lang": "tr",
+   "popularity": 35,
+   "tags": [
+    "Tür: Caz",
+    "Ülke: ABD"
+   ],
+   "source_url": "https://en.wikipedia.org/wiki/Kind_of_Blue",
+   "release_year": "1959"
+  },
+  {
+   "external_key": "enwiki:Revolver (Beatles album)",
+   "subject_key": "album-revolver-the-beatles",
+   "deck": "albums-world-1",
+   "title": "Revolver",
+   "subtitle": "The Beatles",
+   "title_lang": "tr",
+   "popularity": 45,
+   "tags": [
+    "Tür: Rock",
+    "Dil: İngilizce",
+    "Ülke: Birleşik Krallık"
+   ],
+   "source_url": "https://en.wikipedia.org/wiki/Revolver_(Beatles_album)",
+   "release_year": "1966"
+  },
+  {
+   "external_key": "enwiki:Abbey Road",
+   "subject_key": "album-abbey-road-the-beatles",
+   "deck": "albums-world-1",
+   "title": "Abbey Road",
+   "subtitle": "The Beatles",
+   "title_lang": "tr",
+   "popularity": 60,
+   "tags": [
+    "Tür: Rock",
+    "Dil: İngilizce",
+    "Ülke: Birleşik Krallık"
+   ],
+   "source_url": "https://en.wikipedia.org/wiki/Abbey_Road",
+   "release_year": "1969"
+  },
+  {
+   "external_key": "enwiki:Led Zeppelin IV",
+   "subject_key": "album-led-zeppelin-iv-led-zeppelin",
+   "deck": "albums-world-1",
+   "title": "Led Zeppelin IV",
+   "subtitle": "Led Zeppelin",
+   "title_lang": "tr",
+   "popularity": 45,
+   "tags": [
+    "Tür: Rock",
+    "Dil: İngilizce",
+    "Ülke: Birleşik Krallık"
+   ],
+   "source_url": "https://en.wikipedia.org/wiki/Led_Zeppelin_IV",
+   "release_year": "1971"
+  },
+  {
+   "external_key": "enwiki:Exile on Main St.",
+   "subject_key": "album-exile-on-main-st-the-rolling-stones",
+   "deck": "albums-world-1",
+   "title": "Exile on Main St.",
+   "subtitle": "The Rolling Stones",
+   "title_lang": "tr",
+   "popularity": 35,
+   "tags": [
+    "Tür: Rock",
+    "Dil: İngilizce",
+    "Ülke: Birleşik Krallık"
+   ],
+   "source_url": "https://en.wikipedia.org/wiki/Exile_on_Main_St.",
+   "release_year": "1972"
+  },
+  {
+   "external_key": "enwiki:The Dark Side of the Moon",
+   "subject_key": "album-the-dark-side-of-the-moon-pink-floyd",
+   "deck": "albums-world-1",
+   "title": "The Dark Side of the Moon",
+   "subtitle": "Pink Floyd",
+   "title_lang": "tr",
+   "popularity": 65,
+   "tags": [
+    "Tür: Rock",
+    "Dil: İngilizce",
+    "Ülke: Birleşik Krallık"
+   ],
+   "source_url": "https://en.wikipedia.org/wiki/The_Dark_Side_of_the_Moon",
+   "release_year": "1973"
+  },
+  {
+   "external_key": "enwiki:A Night at the Opera (Queen album)",
+   "subject_key": "album-a-night-at-the-opera-queen",
+   "deck": "albums-world-1",
+   "title": "A Night at the Opera",
+   "subtitle": "Queen",
+   "title_lang": "tr",
+   "popularity": 50,
+   "tags": [
+    "Tür: Rock",
+    "Dil: İngilizce",
+    "Ülke: Birleşik Krallık"
+   ],
+   "source_url": "https://en.wikipedia.org/wiki/A_Night_at_the_Opera_(Queen_album)",
+   "release_year": "1975"
+  },
+  {
+   "external_key": "enwiki:Rumours (album)",
+   "subject_key": "album-rumours-fleetwood-mac",
+   "deck": "albums-world-1",
+   "title": "Rumours",
+   "subtitle": "Fleetwood Mac",
+   "title_lang": "tr",
+   "popularity": 40,
+   "tags": [
+    "Tür: Rock",
+    "Dil: İngilizce"
+   ],
+   "source_url": "https://en.wikipedia.org/wiki/Rumours_(album)",
+   "release_year": "1977"
+  },
+  {
+   "external_key": "enwiki:The Wall",
+   "subject_key": "album-the-wall-pink-floyd",
+   "deck": "albums-world-1",
+   "title": "The Wall",
+   "subtitle": "Pink Floyd",
+   "title_lang": "tr",
+   "popularity": 65,
+   "tags": [
+    "Tür: Rock",
+    "Dil: İngilizce",
+    "Ülke: Birleşik Krallık"
+   ],
+   "source_url": "https://en.wikipedia.org/wiki/The_Wall",
+   "release_year": "1979"
+  },
+  {
+   "external_key": "enwiki:The Joshua Tree",
+   "subject_key": "album-the-joshua-tree-u2",
+   "deck": "albums-world-1",
+   "title": "The Joshua Tree",
+   "subtitle": "U2",
+   "title_lang": "tr",
+   "popularity": 45,
+   "tags": [
+    "Tür: Rock",
+    "Dil: İngilizce",
+    "Ülke: İrlanda"
+   ],
+   "source_url": "https://en.wikipedia.org/wiki/The_Joshua_Tree",
+   "release_year": "1987"
+  },
+  {
+   "external_key": "enwiki:Appetite for Destruction",
+   "subject_key": "album-appetite-for-destruction-guns-n-roses",
+   "deck": "albums-world-1",
+   "title": "Appetite for Destruction",
+   "subtitle": "Guns N' Roses",
+   "title_lang": "tr",
+   "popularity": 50,
+   "tags": [
+    "Tür: Rock",
+    "Dil: İngilizce",
+    "Ülke: ABD"
+   ],
+   "source_url": "https://en.wikipedia.org/wiki/Appetite_for_Destruction",
+   "release_year": "1987"
+  },
+  {
+   "external_key": "enwiki:Nevermind",
+   "subject_key": "album-nevermind-nirvana",
+   "deck": "albums-world-1",
+   "title": "Nevermind",
+   "subtitle": "Nirvana",
+   "title_lang": "tr",
+   "popularity": 60,
+   "tags": [
+    "Tür: Rock",
+    "Dil: İngilizce",
+    "Ülke: ABD"
+   ],
+   "source_url": "https://en.wikipedia.org/wiki/Nevermind",
+   "release_year": "1991"
+  },
+  {
+   "external_key": "enwiki:Arrival (ABBA album)",
+   "subject_key": "album-arrival-abba",
+   "deck": "albums-world-2",
+   "title": "Arrival",
+   "subtitle": "ABBA",
+   "title_lang": "tr",
+   "popularity": 45,
+   "tags": [
+    "Tür: Pop",
+    "Dil: İngilizce",
+    "Ülke: İsveç"
+   ],
+   "source_url": "https://en.wikipedia.org/wiki/Arrival_(ABBA_album)",
+   "release_year": "1976"
+  },
+  {
+   "external_key": "enwiki:Jagged Little Pill",
+   "subject_key": "album-jagged-little-pill-alanis-morissette",
+   "deck": "albums-world-2",
+   "title": "Jagged Little Pill",
+   "subtitle": "Alanis Morissette",
+   "title_lang": "tr",
+   "popularity": 40,
+   "tags": [
+    "Tür: Rock",
+    "Dil: İngilizce",
+    "Ülke: Kanada"
+   ],
+   "source_url": "https://en.wikipedia.org/wiki/Jagged_Little_Pill",
+   "release_year": "1995"
+  },
+  {
+   "external_key": "enwiki:(What's the Story) Morning Glory?",
+   "subject_key": "album-what-s-the-story-morning-glory-oasis",
+   "deck": "albums-world-2",
+   "title": "(What's the Story) Morning Glory?",
+   "subtitle": "Oasis",
+   "title_lang": "tr",
+   "popularity": 50,
+   "tags": [
+    "Tür: Rock",
+    "Dil: İngilizce",
+    "Ülke: Birleşik Krallık"
+   ],
+   "source_url": "https://en.wikipedia.org/wiki/(What's_the_Story)_Morning_Glory%3F",
+   "release_year": "1995"
+  },
+  {
+   "external_key": "enwiki:OK Computer",
+   "subject_key": "album-ok-computer-radiohead",
+   "deck": "albums-world-2",
+   "title": "OK Computer",
+   "subtitle": "Radiohead",
+   "title_lang": "tr",
+   "popularity": 45,
+   "tags": [
+    "Tür: Rock",
+    "Dil: İngilizce",
+    "Ülke: Birleşik Krallık"
+   ],
+   "source_url": "https://en.wikipedia.org/wiki/OK_Computer",
+   "release_year": "1997"
+  },
+  {
+   "external_key": "enwiki:Supernatural (Santana album)",
+   "subject_key": "album-supernatural-santana",
+   "deck": "albums-world-2",
+   "title": "Supernatural",
+   "subtitle": "Santana",
+   "title_lang": "tr",
+   "popularity": 45,
+   "tags": [
+    "Tür: Rock",
+    "Dil: İngilizce",
+    "Ülke: ABD"
+   ],
+   "source_url": "https://en.wikipedia.org/wiki/Supernatural_(Santana_album)",
+   "release_year": "1999"
+  },
+  {
+   "external_key": "enwiki:The Marshall Mathers LP",
+   "subject_key": "album-the-marshall-mathers-lp-eminem",
+   "deck": "albums-world-2",
+   "title": "The Marshall Mathers LP",
+   "subtitle": "Eminem",
+   "title_lang": "tr",
+   "popularity": 60,
+   "tags": [
+    "Tür: Hip hop",
+    "Dil: İngilizce",
+    "Ülke: ABD"
+   ],
+   "source_url": "https://en.wikipedia.org/wiki/The_Marshall_Mathers_LP",
+   "release_year": "2000"
+  },
+  {
+   "external_key": "enwiki:Hybrid Theory",
+   "subject_key": "album-hybrid-theory-linkin-park",
+   "deck": "albums-world-2",
+   "title": "Hybrid Theory",
+   "subtitle": "Linkin Park",
+   "title_lang": "tr",
+   "popularity": 60,
+   "tags": [
+    "Tür: Rock",
+    "Dil: İngilizce",
+    "Ülke: ABD"
+   ],
+   "source_url": "https://en.wikipedia.org/wiki/Hybrid_Theory",
+   "release_year": "2000"
+  },
+  {
+   "external_key": "enwiki:A Rush of Blood to the Head",
+   "subject_key": "album-a-rush-of-blood-to-the-head-coldplay",
+   "deck": "albums-world-2",
+   "title": "A Rush of Blood to the Head",
+   "subtitle": "Coldplay",
+   "title_lang": "tr",
+   "popularity": 50,
+   "tags": [
+    "Tür: Rock",
+    "Dil: İngilizce",
+    "Ülke: Birleşik Krallık"
+   ],
+   "source_url": "https://en.wikipedia.org/wiki/A_Rush_of_Blood_to_the_Head",
+   "release_year": "2002"
+  },
+  {
+   "external_key": "enwiki:Random Access Memories",
+   "subject_key": "album-random-access-memories-daft-punk",
+   "deck": "albums-world-2",
+   "title": "Random Access Memories",
+   "subtitle": "Daft Punk",
+   "title_lang": "tr",
+   "popularity": 50,
+   "tags": [
+    "Tür: Elektronik",
+    "Dil: İngilizce",
+    "Ülke: Fransa"
+   ],
+   "source_url": "https://en.wikipedia.org/wiki/Random_Access_Memories",
+   "release_year": "2013"
+  },
+  {
+   "external_key": "enwiki:AM (Arctic Monkeys album)",
+   "subject_key": "album-am-arctic-monkeys",
+   "deck": "albums-world-2",
+   "title": "AM",
+   "subtitle": "Arctic Monkeys",
+   "title_lang": "tr",
+   "popularity": 55,
+   "tags": [
+    "Tür: Rock",
+    "Dil: İngilizce",
+    "Ülke: Birleşik Krallık"
+   ],
+   "source_url": "https://en.wikipedia.org/wiki/AM_(Arctic_Monkeys_album)",
+   "release_year": "2013"
+  },
+  {
+   "external_key": "enwiki:Lemonade (album)",
+   "subject_key": "album-lemonade-beyonce",
+   "deck": "albums-world-2",
+   "title": "Lemonade",
+   "subtitle": "Beyoncé",
+   "title_lang": "tr",
+   "popularity": 55,
+   "tags": [
+    "Tür: Pop",
+    "Dil: İngilizce",
+    "Ülke: ABD"
+   ],
+   "source_url": "https://en.wikipedia.org/wiki/Lemonade_(album)",
+   "release_year": "2016"
+  },
+  {
+   "external_key": "enwiki:÷ (album)",
+   "subject_key": "album-divide-ed-sheeran",
+   "deck": "albums-world-2",
+   "title": "÷ (Divide)",
+   "subtitle": "Ed Sheeran",
+   "title_lang": "tr",
+   "popularity": 55,
+   "tags": [
+    "Tür: Pop",
+    "Dil: İngilizce",
+    "Ülke: Birleşik Krallık"
+   ],
+   "source_url": "https://en.wikipedia.org/wiki/%C3%B7_(album)",
+   "release_year": "2017"
+  }
+ ]
+}
