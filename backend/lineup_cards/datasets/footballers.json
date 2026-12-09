@@ -4,8 +4,38 @@
     "key": "footballer",
     "name": "Futbolcu",
     "emoji": "⚽",
-    "description": "Süper Lig tarihinde 100 ve üzeri lig golü atan oyuncular.",
+    "description": "Futbolcular: doğum tarihi (oyuncuya yaş gösterilir); kulüp destelerinde o kulüpte atılan lig golü (İngilizce Vikipedi bilgi kutusu kulüp tablosu, yalnızca lig, kariyeri bitmiş ya da kulüpten ayrılmış oyuncular); Dünya yıldızlarında A milli takım golü (bilgi kutusu, kariyeri bitmiş oyuncular).",
     "attributes": [
+      {
+        "key": "birth_date",
+        "name": "Doğum tarihi",
+        "value_type": "date",
+        "unit": "",
+        "decimal_places": 0,
+        "lower_label": "daha yaşlı",
+        "higher_label": "daha genç",
+        "required": true
+      },
+      {
+        "key": "club_goals",
+        "name": "Kulüpte Süper Lig golü",
+        "value_type": "number",
+        "unit": "gol",
+        "decimal_places": 0,
+        "lower_label": "daha az gol",
+        "higher_label": "daha çok gol",
+        "required": false
+      },
+      {
+        "key": "national_goals",
+        "name": "Milli takım golü",
+        "value_type": "number",
+        "unit": "gol",
+        "decimal_places": 0,
+        "lower_label": "daha az gol",
+        "higher_label": "daha çok gol",
+        "required": false
+      },
       {
         "key": "superlig_goals",
         "name": "Süper Lig golü",
@@ -14,7 +44,7 @@
         "decimal_places": 0,
         "lower_label": "daha az gol",
         "higher_label": "daha çok gol",
-        "required": true
+        "required": false
       }
     ],
     "fields": [
@@ -26,631 +56,1981 @@
     ]
   },
   "meta": {
-    "built_at": "2026-11-23T21:58:40+00:00",
+    "built_at": "2026-12-09",
     "sources": {
-      "superlig_goals": "Wikipedia, List of Süper Lig top scorers (revizyon 1372501567, tablo güncelleme: 9 May 2026; kaynak Mackolik)"
+      "birth_date": "İngilizce Vikipedi, oyuncu maddesinin bilgi kutusu (birth_date), kartın source_url revizyonu",
+      "club_goals": "İngilizce Vikipedi, aynı bilgi kutusunun kulüp tablosu: o kulübün satırlarındaki lig golü (Gls) toplamı; yalnızca lig maçları (kupa ve Avrupa hariç)",
+      "national_goals": "İngilizce Vikipedi, aynı bilgi kutusunun A milli takım satırı (gol)"
     },
-    "note": "Kalın yazılan (hâlâ Süper Lig'de oynayan) oyuncuların gol sayısı değişir; seti yeniden üretin."
+    "note": "Kart türü anahtarı eski setten kalan 'footballer' (yükleyici external_key ile günceller). superlig_goals yalnızca önceki yüklemedeki kartlar için isteğe bağlı olarak tanımda kalır; destelerde kullanılmaz."
   },
-  "cards": [
+  "decks": [
     {
-      "external_key": "enwiki:Hakan Şükür",
-      "title": "Hakan Şükür",
-      "subtitle": "1987–2008",
-      "title_lang": "tr",
-      "popularity": 90,
-      "tags": [
+      "key": "footballers-galatasaray-1",
+      "name": "Galatasaray 1",
+      "category": [
+        "Spor",
         "Futbol",
-        "Süper Lig",
-        "Galatasaray",
-        "Bursaspor",
-        "Sakaryaspor"
-      ],
-      "source_url": "https://en.wikipedia.org/w/index.php?title=List_of_S%C3%BCper_Lig_top_scorers&oldid=1372501567",
-      "superlig_goals": 249,
-      "clubs": "Galatasaray (228), Bursaspor (11), Sakaryaspor (10)"
-    },
-    {
-      "external_key": "enwiki:Tanju Çolak",
-      "title": "Tanju Çolak",
-      "subtitle": "1982–1993",
-      "title_lang": "tr",
-      "popularity": 88,
-      "tags": [
-        "Futbol",
-        "Süper Lig",
-        "Galatasaray",
-        "Samsunspor",
-        "Fenerbahçe"
-      ],
-      "source_url": "https://en.wikipedia.org/w/index.php?title=List_of_S%C3%BCper_Lig_top_scorers&oldid=1372501567",
-      "superlig_goals": 240,
-      "clubs": "Galatasaray (116), Samsunspor (74), Fenerbahçe (50)"
-    },
-    {
-      "external_key": "enwiki:Hami Mandıralı",
-      "title": "Hami Mandıralı",
-      "subtitle": "1984–2003",
-      "title_lang": "tr",
-      "popularity": 83,
-      "tags": [
-        "Futbol",
-        "Süper Lig",
-        "Trabzonspor",
-        "Ankaragücü"
-      ],
-      "source_url": "https://en.wikipedia.org/w/index.php?title=List_of_S%C3%BCper_Lig_top_scorers&oldid=1372501567",
-      "superlig_goals": 219,
-      "clubs": "Trabzonspor (218), Ankaragücü (1)"
-    },
-    {
-      "external_key": "enwiki:Metin Oktay",
-      "title": "Metin Oktay",
-      "subtitle": "1959–1969",
-      "title_lang": "tr",
-      "popularity": 82,
-      "tags": [
-        "Futbol",
-        "Süper Lig",
+        "Futbolcular",
         "Galatasaray"
       ],
-      "source_url": "https://en.wikipedia.org/w/index.php?title=List_of_S%C3%BCper_Lig_top_scorers&oldid=1372501567",
-      "superlig_goals": 217,
-      "clubs": "Galatasaray (217)"
-    },
-    {
-      "external_key": "enwiki:Aykut Kocaman",
-      "title": "Aykut Kocaman",
-      "subtitle": "1984–2000",
-      "title_lang": "tr",
-      "popularity": 78,
-      "tags": [
-        "Futbol",
-        "Süper Lig",
-        "Fenerbahçe",
-        "İstanbulspor",
-        "Sakaryaspor"
+      "attributes": [
+        "birth_date",
+        "club_goals"
       ],
-      "source_url": "https://en.wikipedia.org/w/index.php?title=List_of_S%C3%BCper_Lig_top_scorers&oldid=1372501567",
-      "superlig_goals": 200,
-      "clubs": "Fenerbahçe (140), İstanbulspor (37), Sakaryaspor (23)"
+      "price": null
     },
     {
-      "external_key": "enwiki:Feyyaz Uçar",
-      "title": "Feyyaz Uçar",
-      "subtitle": "1982–1996",
-      "title_lang": "tr",
-      "popularity": 76,
-      "tags": [
+      "key": "footballers-galatasaray-2",
+      "name": "Galatasaray 2",
+      "category": [
+        "Spor",
         "Futbol",
-        "Süper Lig",
-        "Beşiktaş",
-        "Fenerbahçe",
-        "Antalyaspor"
-      ],
-      "source_url": "https://en.wikipedia.org/w/index.php?title=List_of_S%C3%BCper_Lig_top_scorers&oldid=1372501567",
-      "superlig_goals": 191,
-      "clubs": "Beşiktaş (170), Fenerbahçe (13), Antalyaspor (8)"
-    },
-    {
-      "external_key": "enwiki:Serkan Aykut",
-      "title": "Serkan Aykut",
-      "subtitle": "1993–2006",
-      "title_lang": "tr",
-      "popularity": 76,
-      "tags": [
-        "Futbol",
-        "Süper Lig",
-        "Samsunspor",
+        "Futbolcular",
         "Galatasaray"
       ],
-      "source_url": "https://en.wikipedia.org/w/index.php?title=List_of_S%C3%BCper_Lig_top_scorers&oldid=1372501567",
-      "superlig_goals": 188,
-      "clubs": "Samsunspor (165), Galatasaray (23)"
+      "attributes": [
+        "birth_date",
+        "club_goals"
+      ],
+      "price": null
     },
     {
-      "external_key": "enwiki:Burak Yılmaz",
-      "title": "Burak Yılmaz",
-      "subtitle": "2006–2020",
-      "title_lang": "tr",
-      "popularity": 75,
-      "tags": [
+      "key": "footballers-fenerbahce-1",
+      "name": "Fenerbahçe 1",
+      "category": [
+        "Spor",
         "Futbol",
-        "Süper Lig",
-        "Trabzonspor",
-        "Galatasaray",
-        "Beşiktaş",
-        "Manisaspor",
-        "Eskişehirspor",
+        "Futbolcular",
         "Fenerbahçe"
       ],
-      "source_url": "https://en.wikipedia.org/w/index.php?title=List_of_S%C3%BCper_Lig_top_scorers&oldid=1372501567",
-      "superlig_goals": 187,
-      "clubs": "Trabzonspor (82), Galatasaray (65), Beşiktaş (30), Manisaspor (9), Eskişehirspor (1), Fenerbahçe (0)"
-    },
-    {
-      "external_key": "enwiki:Umut Bulut",
-      "title": "Umut Bulut",
-      "subtitle": "2001–2021",
-      "title_lang": "tr",
-      "popularity": 70,
-      "tags": [
-        "Futbol",
-        "Süper Lig",
-        "Trabzonspor",
-        "Ankaragücü",
-        "Galatasaray",
-        "Kayserispor",
-        "Yeni Malatyaspor"
+      "attributes": [
+        "birth_date",
+        "club_goals"
       ],
-      "source_url": "https://en.wikipedia.org/w/index.php?title=List_of_S%C3%BCper_Lig_top_scorers&oldid=1372501567",
-      "superlig_goals": 163,
-      "clubs": "Trabzonspor (67), Ankaragücü (36), Galatasaray (32), Kayserispor (23), Yeni Malatyaspor (5)"
+      "price": null
     },
     {
-      "external_key": "enwiki:Necati Ateş",
-      "title": "Necati Ateş",
-      "subtitle": "1997–2015",
-      "title_lang": "tr",
-      "popularity": 64,
-      "tags": [
+      "key": "footballers-fenerbahce-2",
+      "name": "Fenerbahçe 2",
+      "category": [
+        "Spor",
         "Futbol",
-        "Süper Lig",
-        "Galatasaray",
-        "Antalyaspor",
-        "Adanaspor",
-        "Eskişehirspor",
-        "İstanbul Başakşehir",
-        "Ankaraspor",
-        "Altay",
-        "Kayseri Erciyesspor"
-      ],
-      "source_url": "https://en.wikipedia.org/w/index.php?title=List_of_S%C3%BCper_Lig_top_scorers&oldid=1372501567",
-      "superlig_goals": 138,
-      "clubs": "Galatasaray (54), Antalyaspor (30), Adanaspor (23), Eskişehirspor (16), İstanbul Başakşehir (8), Ankaraspor (3), Altay (2), Kayseri Erciyesspor (2)"
-    },
-    {
-      "external_key": "enwiki:Cenk İşler",
-      "title": "Cenk İşler",
-      "subtitle": "1995–2011",
-      "title_lang": "tr",
-      "popularity": 64,
-      "tags": [
-        "Futbol",
-        "Süper Lig",
-        "Adanaspor",
-        "Samsunspor",
-        "Kayseri Erciyesspor",
-        "İstanbulspor",
-        "Konyaspor",
-        "Ankaragücü",
-        "Kasımpaşa",
-        "Bucaspor"
-      ],
-      "source_url": "https://en.wikipedia.org/w/index.php?title=List_of_S%C3%BCper_Lig_top_scorers&oldid=1372501567",
-      "superlig_goals": 137,
-      "clubs": "Adanaspor (34), Samsunspor (33), Kayseri Erciyesspor (27), İstanbulspor (17), Konyaspor (12), Ankaragücü (8), Kasımpaşa (6), Bucaspor (0)"
-    },
-    {
-      "external_key": "enwiki:Alex (footballer, born 1977)",
-      "title": "Alex",
-      "subtitle": "2004–2013",
-      "title_lang": "tr",
-      "popularity": 63,
-      "tags": [
-        "Futbol",
-        "Süper Lig",
+        "Futbolcular",
         "Fenerbahçe"
       ],
-      "source_url": "https://en.wikipedia.org/w/index.php?title=List_of_S%C3%BCper_Lig_top_scorers&oldid=1372501567",
-      "superlig_goals": 136,
-      "clubs": "Fenerbahçe (136)"
-    },
-    {
-      "external_key": "enwiki:Ümit Karan",
-      "title": "Ümit Karan",
-      "subtitle": "1996–2011",
-      "title_lang": "tr",
-      "popularity": 63,
-      "tags": [
-        "Futbol",
-        "Süper Lig",
-        "Galatasaray",
-        "Gençlerbirliği",
-        "Eskişehirspor",
-        "Ankaraspor"
+      "attributes": [
+        "birth_date",
+        "club_goals"
       ],
-      "source_url": "https://en.wikipedia.org/w/index.php?title=List_of_S%C3%BCper_Lig_top_scorers&oldid=1372501567",
-      "superlig_goals": 136,
-      "clubs": "Galatasaray (71), Gençlerbirliği (49), Eskişehirspor (11), Ankaraspor (5)"
+      "price": null
     },
     {
-      "external_key": "enwiki:Fevzi Zemzem",
-      "title": "Fevzi Zemzem",
-      "subtitle": "1963–1973",
-      "title_lang": "tr",
-      "popularity": 63,
-      "tags": [
+      "key": "footballers-besiktas-1",
+      "name": "Beşiktaş 1",
+      "category": [
+        "Spor",
         "Futbol",
-        "Süper Lig",
-        "Göztepe"
-      ],
-      "source_url": "https://en.wikipedia.org/w/index.php?title=List_of_S%C3%BCper_Lig_top_scorers&oldid=1372501567",
-      "superlig_goals": 135,
-      "clubs": "Göztepe (135)"
-    },
-    {
-      "external_key": "enwiki:Saffet Sancaklı",
-      "title": "Saffet Sancaklı",
-      "subtitle": "1987–1998",
-      "title_lang": "tr",
-      "popularity": 62,
-      "tags": [
-        "Futbol",
-        "Süper Lig",
-        "Kocaelispor",
-        "Galatasaray",
-        "Fenerbahçe",
-        "Eskişehirspor",
-        "Konyaspor",
-        "Beşiktaş",
-        "Sarıyer"
-      ],
-      "source_url": "https://en.wikipedia.org/w/index.php?title=List_of_S%C3%BCper_Lig_top_scorers&oldid=1372501567",
-      "superlig_goals": 130,
-      "clubs": "Kocaelispor (53), Galatasaray (31), Fenerbahçe (21), Eskişehirspor (11), Konyaspor (10), Beşiktaş (4), Sarıyer (0)"
-    },
-    {
-      "external_key": "enwiki:Fatih Tekke",
-      "title": "Fatih Tekke",
-      "subtitle": "1994–2012",
-      "title_lang": "tr",
-      "popularity": 62,
-      "tags": [
-        "Futbol",
-        "Süper Lig",
-        "Trabzonspor",
-        "Gaziantepspor",
-        "Altay",
-        "Ankaragücü",
-        "Orduspor",
+        "Futbolcular",
         "Beşiktaş"
       ],
-      "source_url": "https://en.wikipedia.org/w/index.php?title=List_of_S%C3%BCper_Lig_top_scorers&oldid=1372501567",
-      "superlig_goals": 130,
-      "clubs": "Trabzonspor (88), Gaziantepspor (28), Altay (8), Ankaragücü (3), Orduspor (3), Beşiktaş (0)"
+      "attributes": [
+        "birth_date",
+        "club_goals"
+      ],
+      "price": null
     },
     {
-      "external_key": "enwiki:Mehmet Özdilek",
-      "title": "Mehmet Özdilek",
-      "subtitle": "1988–2001",
-      "title_lang": "tr",
-      "popularity": 62,
-      "tags": [
+      "key": "footballers-besiktas-2",
+      "name": "Beşiktaş 2",
+      "category": [
+        "Spor",
         "Futbol",
-        "Süper Lig",
+        "Futbolcular",
         "Beşiktaş"
       ],
-      "source_url": "https://en.wikipedia.org/w/index.php?title=List_of_S%C3%BCper_Lig_top_scorers&oldid=1372501567",
-      "superlig_goals": 130,
-      "clubs": "Beşiktaş (130)"
-    },
-    {
-      "external_key": "enwiki:Elvir Bolić",
-      "title": "Elvir Bolić",
-      "subtitle": "1992–2005",
-      "title_lang": "tr",
-      "popularity": 62,
-      "tags": [
-        "Futbol",
-        "Süper Lig",
-        "Fenerbahçe",
-        "Gaziantepspor",
-        "İstanbulspor",
-        "Galatasaray",
-        "Gençlerbirliği",
-        "Yeni Malatyaspor"
+      "attributes": [
+        "birth_date",
+        "club_goals"
       ],
-      "source_url": "https://en.wikipedia.org/w/index.php?title=List_of_S%C3%BCper_Lig_top_scorers&oldid=1372501567",
-      "superlig_goals": 128,
-      "clubs": "Fenerbahçe (69), Gaziantepspor (43), İstanbulspor (11), Galatasaray (2), Gençlerbirliği (2), Yeni Malatyaspor (1)"
+      "price": null
     },
     {
-      "external_key": "enwiki:Ertuğrul Sağlam",
-      "title": "Ertuğrul Sağlam",
-      "subtitle": "1989–2003",
-      "title_lang": "tr",
-      "popularity": 61,
-      "tags": [
+      "key": "footballers-trabzonspor-1",
+      "name": "Trabzonspor 1",
+      "category": [
+        "Spor",
         "Futbol",
-        "Süper Lig",
-        "Beşiktaş",
-        "Samsunspor"
-      ],
-      "source_url": "https://en.wikipedia.org/w/index.php?title=List_of_S%C3%BCper_Lig_top_scorers&oldid=1372501567",
-      "superlig_goals": 126,
-      "clubs": "Beşiktaş (82), Samsunspor (44)"
-    },
-    {
-      "external_key": "enwiki:Mustafa Denizli",
-      "title": "Mustafa Denizli",
-      "subtitle": "1967–1984",
-      "title_lang": "tr",
-      "popularity": 61,
-      "tags": [
-        "Futbol",
-        "Süper Lig",
-        "Altay",
-        "Galatasaray"
-      ],
-      "source_url": "https://en.wikipedia.org/w/index.php?title=List_of_S%C3%BCper_Lig_top_scorers&oldid=1372501567",
-      "superlig_goals": 124,
-      "clubs": "Altay (121), Galatasaray (3)"
-    },
-    {
-      "external_key": "enwiki:Oktay Derelioğlu",
-      "title": "Oktay Derelioğlu",
-      "subtitle": "1992–2006",
-      "title_lang": "tr",
-      "popularity": 60,
-      "tags": [
-        "Futbol",
-        "Süper Lig",
-        "Beşiktaş",
-        "Gaziantepspor",
-        "Trabzonspor",
-        "Akçaabat Sebatspor",
-        "Fenerbahçe",
-        "Samsunspor",
-        "Diyarbakırspor"
-      ],
-      "source_url": "https://en.wikipedia.org/w/index.php?title=List_of_S%C3%BCper_Lig_top_scorers&oldid=1372501567",
-      "superlig_goals": 122,
-      "clubs": "Beşiktaş (73), Gaziantepspor (16), Trabzonspor (15), Akçaabat Sebatspor (9), Fenerbahçe (5), Samsunspor (4), Diyarbakırspor (0)"
-    },
-    {
-      "external_key": "enwiki:Fikri Elma",
-      "title": "Fikri Elma",
-      "subtitle": "1959–1969",
-      "title_lang": "tr",
-      "popularity": 60,
-      "tags": [
-        "Futbol",
-        "Süper Lig",
-        "Ankara Demirspor"
-      ],
-      "source_url": "https://en.wikipedia.org/w/index.php?title=List_of_S%C3%BCper_Lig_top_scorers&oldid=1372501567",
-      "superlig_goals": 122,
-      "clubs": "Ankara Demirspor (122)"
-    },
-    {
-      "external_key": "enwiki:Ertan Adatepe",
-      "title": "Ertan Adatepe",
-      "subtitle": "1959–1971",
-      "title_lang": "tr",
-      "popularity": 59,
-      "tags": [
-        "Futbol",
-        "Süper Lig",
-        "Ankaragücü",
-        "PTT",
-        "Galatasaray"
-      ],
-      "source_url": "https://en.wikipedia.org/w/index.php?title=List_of_S%C3%BCper_Lig_top_scorers&oldid=1372501567",
-      "superlig_goals": 118,
-      "clubs": "Ankaragücü (69), PTT (48), Galatasaray (1)"
-    },
-    {
-      "external_key": "enwiki:Cemil Turan",
-      "title": "Cemil Turan",
-      "subtitle": "1968–1980",
-      "title_lang": "tr",
-      "popularity": 59,
-      "tags": [
-        "Futbol",
-        "Süper Lig",
-        "Fenerbahçe",
-        "İstanbulspor"
-      ],
-      "source_url": "https://en.wikipedia.org/w/index.php?title=List_of_S%C3%BCper_Lig_top_scorers&oldid=1372501567",
-      "superlig_goals": 117,
-      "clubs": "Fenerbahçe (85), İstanbulspor (32)"
-    },
-    {
-      "external_key": "enwiki:Halil İbrahim Eren",
-      "title": "Halil İbrahim Eren",
-      "subtitle": "1976–1989",
-      "title_lang": "tr",
-      "popularity": 58,
-      "tags": [
-        "Futbol",
-        "Süper Lig",
-        "Ankaragücü",
-        "Boluspor",
-        "Gençlerbirliği",
-        "Sakaryaspor",
-        "Samsunspor"
-      ],
-      "source_url": "https://en.wikipedia.org/w/index.php?title=List_of_S%C3%BCper_Lig_top_scorers&oldid=1372501567",
-      "superlig_goals": 113,
-      "clubs": "Ankaragücü (53), Boluspor (37), Gençlerbirliği (16), Sakaryaspor (4), Samsunspor (3)"
-    },
-    {
-      "external_key": "enwiki:Osman Arpacıoğlu",
-      "title": "Osman Arpacıoğlu",
-      "subtitle": "1965–1977",
-      "title_lang": "tr",
-      "popularity": 58,
-      "tags": [
-        "Futbol",
-        "Süper Lig",
-        "Fenerbahçe",
-        "Mersin Talim Yurdu",
-        "Hacettepe"
-      ],
-      "source_url": "https://en.wikipedia.org/w/index.php?title=List_of_S%C3%BCper_Lig_top_scorers&oldid=1372501567",
-      "superlig_goals": 112,
-      "clubs": "Fenerbahçe (60), Mersin Talim Yurdu (52), Hacettepe (0)"
-    },
-    {
-      "external_key": "enwiki:Márcio Nobre",
-      "title": "Márcio Nobre",
-      "subtitle": "2004–2014",
-      "title_lang": "tr",
-      "popularity": 57,
-      "tags": [
-        "Futbol",
-        "Süper Lig",
-        "Fenerbahçe",
-        "Beşiktaş",
-        "Mersin Talim Yurdu",
-        "Kayserispor"
-      ],
-      "source_url": "https://en.wikipedia.org/w/index.php?title=List_of_S%C3%BCper_Lig_top_scorers&oldid=1372501567",
-      "superlig_goals": 109,
-      "clubs": "Fenerbahçe (46), Beşiktaş (35), Mersin Talim Yurdu (23), Kayserispor (5)"
-    },
-    {
-      "external_key": "enwiki:Zafer Tüzün",
-      "title": "Zafer Tüzün",
-      "subtitle": "1980–1996",
-      "title_lang": "tr",
-      "popularity": 57,
-      "tags": [
-        "Futbol",
-        "Süper Lig",
-        "Bakırköyspor",
-        "Eskişehirspor",
-        "Fenerbahçe",
-        "Adana Demirspor",
-        "Kayseri Erciyesspor",
-        "Sakaryaspor",
-        "Denizlispor"
-      ],
-      "source_url": "https://en.wikipedia.org/w/index.php?title=List_of_S%C3%BCper_Lig_top_scorers&oldid=1372501567",
-      "superlig_goals": 109,
-      "clubs": "Bakırköyspor (43), Eskişehirspor (18), Fenerbahçe (14), Adana Demirspor (11), Kayseri Erciyesspor (11), Sakaryaspor (10), Denizlispor (2)"
-    },
-    {
-      "external_key": "enwiki:Cenk Tosun",
-      "title": "Cenk Tosun",
-      "subtitle": "2011–2026",
-      "title_lang": "tr",
-      "popularity": 56,
-      "tags": [
-        "Futbol",
-        "Süper Lig",
-        "Beşiktaş",
-        "Gaziantepspor",
-        "Fenerbahçe",
-        "Kasımpaşa"
-      ],
-      "source_url": "https://en.wikipedia.org/w/index.php?title=List_of_S%C3%BCper_Lig_top_scorers&oldid=1372501567",
-      "superlig_goals": 106,
-      "clubs": "Beşiktaş (65), Gaziantepspor (39), Fenerbahçe (1), Kasımpaşa (1)"
-    },
-    {
-      "external_key": "enwiki:Sergen Yalçın",
-      "title": "Sergen Yalçın",
-      "subtitle": "1991–2006",
-      "title_lang": "tr",
-      "popularity": 56,
-      "tags": [
-        "Futbol",
-        "Süper Lig",
-        "Beşiktaş",
-        "İstanbulspor",
-        "Galatasaray",
-        "Fenerbahçe",
+        "Futbolcular",
         "Trabzonspor"
       ],
-      "source_url": "https://en.wikipedia.org/w/index.php?title=List_of_S%C3%BCper_Lig_top_scorers&oldid=1372501567",
-      "superlig_goals": 105,
-      "clubs": "Beşiktaş (71), İstanbulspor (14), Galatasaray (11), Fenerbahçe (8), Trabzonspor (1)"
+      "attributes": [
+        "birth_date",
+        "club_goals"
+      ],
+      "price": null
+    },
+    {
+      "key": "footballers-trabzonspor-2",
+      "name": "Trabzonspor 2",
+      "category": [
+        "Spor",
+        "Futbol",
+        "Futbolcular",
+        "Trabzonspor"
+      ],
+      "attributes": [
+        "birth_date",
+        "club_goals"
+      ],
+      "price": null
+    },
+    {
+      "key": "footballers-world-1",
+      "name": "Dünya yıldızları 1",
+      "category": [
+        "Spor",
+        "Futbol",
+        "Futbolcular",
+        "Dünya yıldızları"
+      ],
+      "attributes": [
+        "birth_date",
+        "national_goals"
+      ],
+      "price": null
+    },
+    {
+      "key": "footballers-world-2",
+      "name": "Dünya yıldızları 2",
+      "category": [
+        "Spor",
+        "Futbol",
+        "Futbolcular",
+        "Dünya yıldızları"
+      ],
+      "attributes": [
+        "birth_date",
+        "national_goals"
+      ],
+      "price": null
+    }
+  ],
+  "cards": [
+    {
+      "external_key": "enwiki:Tanju Çolak",
+      "subject_key": "tanju-colak",
+      "deck": "footballers-galatasaray-1",
+      "title": "Tanju Çolak",
+      "subtitle": "1987–1991",
+      "title_lang": "tr",
+      "popularity": 80,
+      "source_url": "https://en.wikipedia.org/w/index.php?title=Tanju_%C3%87olak&oldid=1382011327",
+      "birth_date": "1963-11-10",
+      "tags": [
+        "Mevki: Forvet",
+        "Ülke: Türkiye"
+      ],
+      "club_goals": 116
     },
     {
       "external_key": "enwiki:Arif Erdem",
+      "deck": "footballers-galatasaray-1",
       "title": "Arif Erdem",
       "subtitle": "1991–2005",
       "title_lang": "tr",
-      "popularity": 56,
+      "popularity": 70,
+      "source_url": "https://en.wikipedia.org/w/index.php?title=Arif_Erdem&oldid=1381388628",
+      "birth_date": "1972-01-02",
       "tags": [
-        "Futbol",
-        "Süper Lig",
-        "Galatasaray"
+        "Mevki: Forvet",
+        "Ülke: Türkiye"
       ],
-      "source_url": "https://en.wikipedia.org/w/index.php?title=List_of_S%C3%BCper_Lig_top_scorers&oldid=1372501567",
-      "superlig_goals": 105,
-      "clubs": "Galatasaray (105)"
+      "club_goals": 105
     },
     {
       "external_key": "enwiki:Gökmen Özdenak",
+      "deck": "footballers-galatasaray-1",
       "title": "Gökmen Özdenak",
-      "subtitle": "1965–1980",
+      "subtitle": "1967–1980",
       "title_lang": "tr",
-      "popularity": 56,
+      "popularity": 55,
+      "source_url": "https://en.wikipedia.org/w/index.php?title=G%C3%B6kmen_%C3%96zdenak&oldid=1382773760",
+      "birth_date": "1947-06-22",
       "tags": [
-        "Futbol",
-        "Süper Lig",
-        "Galatasaray",
-        "İstanbulspor"
+        "Mevki: Forvet",
+        "Ülke: Türkiye"
       ],
-      "source_url": "https://en.wikipedia.org/w/index.php?title=List_of_S%C3%BCper_Lig_top_scorers&oldid=1372501567",
-      "superlig_goals": 104,
-      "clubs": "Galatasaray (99), İstanbulspor (5)"
+      "club_goals": 99
+    },
+    {
+      "external_key": "enwiki:Gheorghe Hagi",
+      "deck": "footballers-galatasaray-1",
+      "title": "Gheorghe Hagi",
+      "subtitle": "1996–2001",
+      "title_lang": "tr",
+      "popularity": 85,
+      "source_url": "https://en.wikipedia.org/w/index.php?title=Gheorghe_Hagi&oldid=1386312722",
+      "birth_date": "1965-02-05",
+      "tags": [
+        "Mevki: Orta saha",
+        "Ülke: Romanya"
+      ],
+      "club_goals": 59
+    },
+    {
+      "external_key": "enwiki:Uğur Tütüneker",
+      "deck": "footballers-galatasaray-1",
+      "title": "Uğur Tütüneker",
+      "subtitle": "1986–1996",
+      "title_lang": "tr",
+      "popularity": 55,
+      "source_url": "https://en.wikipedia.org/w/index.php?title=U%C4%9Fur_T%C3%BCt%C3%BCneker&oldid=1381788060",
+      "birth_date": "1963-08-02",
+      "tags": [
+        "Mevki: Orta saha",
+        "Ülke: Türkiye"
+      ],
+      "club_goals": 42
+    },
+    {
+      "external_key": "enwiki:Dževad Prekazi",
+      "deck": "footballers-galatasaray-1",
+      "title": "Cevad Prekazi",
+      "subtitle": "1985–1991",
+      "title_lang": "tr",
+      "popularity": 55,
+      "source_url": "https://en.wikipedia.org/w/index.php?title=D%C5%BEevad_Prekazi&oldid=1389674870",
+      "birth_date": "1957-08-18",
+      "tags": [
+        "Mevki: Orta saha"
+      ],
+      "club_goals": 40
+    },
+    {
+      "external_key": "enwiki:Tugay Kerimoğlu",
+      "deck": "footballers-galatasaray-1",
+      "title": "Tugay Kerimoğlu",
+      "subtitle": "1987–1999",
+      "title_lang": "tr",
+      "popularity": 65,
+      "source_url": "https://en.wikipedia.org/w/index.php?title=Tugay_Kerimo%C4%9Flu&oldid=1382005739",
+      "birth_date": "1970-08-24",
+      "tags": [
+        "Mevki: Orta saha",
+        "Ülke: Türkiye"
+      ],
+      "club_goals": 34
+    },
+    {
+      "external_key": "enwiki:Okan Buruk",
+      "deck": "footballers-galatasaray-1",
+      "title": "Okan Buruk",
+      "subtitle": "1991–2008",
+      "title_lang": "tr",
+      "popularity": 80,
+      "source_url": "https://en.wikipedia.org/w/index.php?title=Okan_Buruk&oldid=1390332747",
+      "birth_date": "1973-10-19",
+      "tags": [
+        "Mevki: Orta saha",
+        "Ülke: Türkiye"
+      ],
+      "club_goals": 35
+    },
+    {
+      "external_key": "enwiki:Bülent Korkmaz",
+      "deck": "footballers-galatasaray-1",
+      "title": "Bülent Korkmaz",
+      "subtitle": "1987–2005",
+      "title_lang": "tr",
+      "popularity": 70,
+      "source_url": "https://en.wikipedia.org/w/index.php?title=B%C3%BClent_Korkmaz&oldid=1386610019",
+      "birth_date": "1968-11-24",
+      "tags": [
+        "Mevki: Defans",
+        "Ülke: Türkiye"
+      ],
+      "club_goals": 15
+    },
+    {
+      "external_key": "enwiki:Fatih Terim",
+      "deck": "footballers-galatasaray-1",
+      "title": "Fatih Terim",
+      "subtitle": "1974–1985",
+      "title_lang": "tr",
+      "popularity": 90,
+      "source_url": "https://en.wikipedia.org/w/index.php?title=Fatih_Terim&oldid=1390336391",
+      "birth_date": "1953-09-04",
+      "tags": [
+        "Mevki: Defans",
+        "Ülke: Türkiye"
+      ],
+      "club_goals": 16
+    },
+    {
+      "external_key": "enwiki:Cláudio Taffarel",
+      "deck": "footballers-galatasaray-1",
+      "title": "Taffarel",
+      "subtitle": "1998–2001",
+      "title_lang": "tr",
+      "popularity": 70,
+      "source_url": "https://en.wikipedia.org/w/index.php?title=Cl%C3%A1udio_Taffarel&oldid=1386822673",
+      "birth_date": "1966-05-08",
+      "tags": [
+        "Mevki: Kaleci",
+        "Ülke: Brezilya"
+      ],
+      "club_goals": 0
+    },
+    {
+      "external_key": "enwiki:Ümit Davala",
+      "deck": "footballers-galatasaray-1",
+      "title": "Ümit Davala",
+      "subtitle": "1996–2003",
+      "title_lang": "tr",
+      "popularity": 65,
+      "source_url": "https://en.wikipedia.org/w/index.php?title=%C3%9Cmit_Davala&oldid=1388270066",
+      "birth_date": "1973-07-30",
+      "tags": [
+        "Mevki: Defans",
+        "Ülke: Türkiye"
+      ],
+      "club_goals": 16
+    },
+    {
+      "external_key": "enwiki:Ümit Karan",
+      "deck": "footballers-galatasaray-2",
+      "title": "Ümit Karan",
+      "subtitle": "2001–2009",
+      "title_lang": "tr",
+      "popularity": 65,
+      "source_url": "https://en.wikipedia.org/w/index.php?title=%C3%9Cmit_Karan&oldid=1382016207",
+      "birth_date": "1976-10-01",
+      "tags": [
+        "Mevki: Forvet",
+        "Ülke: Türkiye"
+      ],
+      "club_goals": 72
+    },
+    {
+      "external_key": "enwiki:Burak Yılmaz@galatasaray",
+      "subject_key": "burak-yilmaz",
+      "deck": "footballers-galatasaray-2",
+      "title": "Burak Yılmaz",
+      "subtitle": "2012–2016",
+      "title_lang": "tr",
+      "popularity": 85,
+      "source_url": "https://en.wikipedia.org/w/index.php?title=Burak_Y%C4%B1lmaz&oldid=1384899238",
+      "birth_date": "1985-07-15",
+      "tags": [
+        "Mevki: Forvet",
+        "Ülke: Türkiye"
+      ],
+      "club_goals": 65
+    },
+    {
+      "external_key": "enwiki:Necati Ateş",
+      "deck": "footballers-galatasaray-2",
+      "title": "Necati Ateş",
+      "subtitle": "2004–2012",
+      "title_lang": "tr",
+      "popularity": 60,
+      "source_url": "https://en.wikipedia.org/w/index.php?title=Necati_Ate%C5%9F&oldid=1385588814",
+      "birth_date": "1980-01-03",
+      "tags": [
+        "Mevki: Forvet",
+        "Ülke: Türkiye"
+      ],
+      "club_goals": 56
+    },
+    {
+      "external_key": "enwiki:Milan Baroš",
+      "deck": "footballers-galatasaray-2",
+      "title": "Milan Baroš",
+      "subtitle": "2008–2013",
+      "title_lang": "tr",
+      "popularity": 65,
+      "source_url": "https://en.wikipedia.org/w/index.php?title=Milan_Baro%C5%A1&oldid=1388970218",
+      "birth_date": "1981-10-28",
+      "tags": [
+        "Mevki: Forvet",
+        "Ülke: Çekya"
+      ],
+      "club_goals": 48
+    },
+    {
+      "external_key": "enwiki:Selçuk İnan@galatasaray",
+      "subject_key": "selcuk-inan",
+      "deck": "footballers-galatasaray-2",
+      "title": "Selçuk İnan",
+      "subtitle": "2011–2020",
+      "title_lang": "tr",
+      "popularity": 75,
+      "source_url": "https://en.wikipedia.org/w/index.php?title=Sel%C3%A7uk_%C4%B0nan&oldid=1389914555",
+      "birth_date": "1985-02-10",
+      "tags": [
+        "Mevki: Orta saha",
+        "Ülke: Türkiye"
+      ],
+      "club_goals": 45
+    },
+    {
+      "external_key": "enwiki:Wesley Sneijder",
+      "deck": "footballers-galatasaray-2",
+      "title": "Wesley Sneijder",
+      "subtitle": "2013–2017",
+      "title_lang": "tr",
+      "popularity": 85,
+      "source_url": "https://en.wikipedia.org/w/index.php?title=Wesley_Sneijder&oldid=1390365415",
+      "birth_date": "1984-06-09",
+      "tags": [
+        "Mevki: Orta saha",
+        "Ülke: Hollanda"
+      ],
+      "club_goals": 35
+    },
+    {
+      "external_key": "enwiki:Arda Turan",
+      "deck": "footballers-galatasaray-2",
+      "title": "Arda Turan",
+      "subtitle": "2005–2022",
+      "title_lang": "tr",
+      "popularity": 85,
+      "source_url": "https://en.wikipedia.org/w/index.php?title=Arda_Turan&oldid=1389607507",
+      "birth_date": "1987-01-30",
+      "tags": [
+        "Mevki: Orta saha",
+        "Ülke: Türkiye"
+      ],
+      "club_goals": 33
+    },
+    {
+      "external_key": "enwiki:Umut Bulut@galatasaray",
+      "subject_key": "umut-bulut",
+      "deck": "footballers-galatasaray-2",
+      "title": "Umut Bulut",
+      "subtitle": "2012–2016",
+      "title_lang": "tr",
+      "popularity": 65,
+      "source_url": "https://en.wikipedia.org/w/index.php?title=Umut_Bulut&oldid=1385279569",
+      "birth_date": "1983-03-15",
+      "tags": [
+        "Mevki: Forvet",
+        "Ülke: Türkiye"
+      ],
+      "club_goals": 32
+    },
+    {
+      "external_key": "enwiki:Hasan Şaş",
+      "deck": "footballers-galatasaray-2",
+      "title": "Hasan Şaş",
+      "subtitle": "1998–2009",
+      "title_lang": "tr",
+      "popularity": 70,
+      "source_url": "https://en.wikipedia.org/w/index.php?title=Hasan_%C5%9Ea%C5%9F&oldid=1381395060",
+      "birth_date": "1976-08-01",
+      "tags": [
+        "Mevki: Forvet",
+        "Ülke: Türkiye"
+      ],
+      "club_goals": 28
+    },
+    {
+      "external_key": "enwiki:Harry Kewell",
+      "deck": "footballers-galatasaray-2",
+      "title": "Harry Kewell",
+      "subtitle": "2008–2011",
+      "title_lang": "tr",
+      "popularity": 60,
+      "source_url": "https://en.wikipedia.org/w/index.php?title=Harry_Kewell&oldid=1390214976",
+      "birth_date": "1978-09-22",
+      "tags": [
+        "Mevki: Forvet",
+        "Ülke: Avustralya"
+      ],
+      "club_goals": 22
+    },
+    {
+      "external_key": "enwiki:Didier Drogba",
+      "deck": "footballers-galatasaray-2",
+      "title": "Didier Drogba",
+      "subtitle": "2013–2014",
+      "title_lang": "tr",
+      "popularity": 85,
+      "source_url": "https://en.wikipedia.org/w/index.php?title=Didier_Drogba&oldid=1390387671",
+      "birth_date": "1978-03-11",
+      "tags": [
+        "Mevki: Forvet",
+        "Ülke: Fildişi Sahili"
+      ],
+      "club_goals": 15
+    },
+    {
+      "external_key": "enwiki:Mário Jardel",
+      "deck": "footballers-galatasaray-2",
+      "title": "Mário Jardel",
+      "subtitle": "2000–2001",
+      "title_lang": "tr",
+      "popularity": 70,
+      "source_url": "https://en.wikipedia.org/w/index.php?title=M%C3%A1rio_Jardel&oldid=1390348563",
+      "birth_date": "1973-09-18",
+      "tags": [
+        "Mevki: Forvet",
+        "Ülke: Brezilya"
+      ],
+      "club_goals": 22
+    },
+    {
+      "external_key": "enwiki:Aykut Kocaman",
+      "deck": "footballers-fenerbahce-1",
+      "title": "Aykut Kocaman",
+      "subtitle": "1988–1996",
+      "title_lang": "tr",
+      "popularity": 80,
+      "source_url": "https://en.wikipedia.org/w/index.php?title=Aykut_Kocaman&oldid=1383816050",
+      "birth_date": "1965-04-05",
+      "tags": [
+        "Mevki: Forvet",
+        "Ülke: Türkiye"
+      ],
+      "club_goals": 140
     },
     {
       "external_key": "enwiki:Ogün Altıparmak",
+      "deck": "footballers-fenerbahce-1",
       "title": "Ogün Altıparmak",
-      "subtitle": "1959–1971",
+      "subtitle": "1963–1971",
       "title_lang": "tr",
-      "popularity": 55,
+      "popularity": 50,
+      "source_url": "https://en.wikipedia.org/w/index.php?title=Og%C3%BCn_Alt%C4%B1parmak&oldid=1382741629",
+      "birth_date": "1938-11-10",
       "tags": [
-        "Futbol",
-        "Süper Lig",
-        "Fenerbahçe",
-        "Karşıyaka"
+        "Mevki: Forvet",
+        "Ülke: Türkiye"
       ],
-      "source_url": "https://en.wikipedia.org/w/index.php?title=List_of_S%C3%BCper_Lig_top_scorers&oldid=1372501567",
-      "superlig_goals": 102,
-      "clubs": "Fenerbahçe (67), Karşıyaka (35)"
+      "club_goals": 67
     },
     {
-      "external_key": "enwiki:Edin Višća",
-      "title": "Edin Višća",
-      "subtitle": "2011–2025",
+      "external_key": "enwiki:Osman Arpacıoğlu",
+      "deck": "footballers-fenerbahce-1",
+      "title": "Osman Arpacıoğlu",
+      "subtitle": "1971–1977",
+      "title_lang": "tr",
+      "popularity": 45,
+      "source_url": "https://en.wikipedia.org/w/index.php?title=Osman_Arpac%C4%B1o%C4%9Flu&oldid=1382457080",
+      "birth_date": "1947-01-05",
+      "tags": [
+        "Mevki: Forvet",
+        "Ülke: Türkiye"
+      ],
+      "club_goals": 60
+    },
+    {
+      "external_key": "enwiki:Selçuk Yula",
+      "deck": "footballers-fenerbahce-1",
+      "title": "Selçuk Yula",
+      "subtitle": "1979–1986",
+      "title_lang": "tr",
+      "popularity": 50,
+      "source_url": "https://en.wikipedia.org/w/index.php?title=Sel%C3%A7uk_Yula&oldid=1382014967",
+      "birth_date": "1959-11-08",
+      "tags": [
+        "Mevki: Forvet",
+        "Ülke: Türkiye"
+      ],
+      "club_goals": 64
+    },
+    {
+      "external_key": "enwiki:Oğuz Çetin",
+      "deck": "footballers-fenerbahce-1",
+      "title": "Oğuz Çetin",
+      "subtitle": "1988–1996",
+      "title_lang": "tr",
+      "popularity": 60,
+      "source_url": "https://en.wikipedia.org/w/index.php?title=O%C4%9Fuz_%C3%87etin&oldid=1382014390",
+      "birth_date": "1963-02-15",
+      "tags": [
+        "Mevki: Orta saha",
+        "Ülke: Türkiye"
+      ],
+      "club_goals": 52
+    },
+    {
+      "external_key": "enwiki:Tanju Çolak@fenerbahce",
+      "subject_key": "tanju-colak",
+      "deck": "footballers-fenerbahce-1",
+      "title": "Tanju Çolak",
+      "subtitle": "1991–1993",
+      "title_lang": "tr",
+      "popularity": 80,
+      "source_url": "https://en.wikipedia.org/w/index.php?title=Tanju_%C3%87olak&oldid=1382011327",
+      "birth_date": "1963-11-10",
+      "tags": [
+        "Mevki: Forvet",
+        "Ülke: Türkiye"
+      ],
+      "club_goals": 50
+    },
+    {
+      "external_key": "enwiki:Rıdvan Dilmen",
+      "deck": "footballers-fenerbahce-1",
+      "title": "Rıdvan Dilmen",
+      "subtitle": "1987–1994",
+      "title_lang": "tr",
+      "popularity": 80,
+      "source_url": "https://en.wikipedia.org/w/index.php?title=R%C4%B1dvan_Dilmen&oldid=1382013011",
+      "birth_date": "1962-08-15",
+      "tags": [
+        "Mevki: Orta saha",
+        "Ülke: Türkiye"
+      ],
+      "club_goals": 32
+    },
+    {
+      "external_key": "enwiki:Müjdat Yetkiner",
+      "deck": "footballers-fenerbahce-1",
+      "title": "Müjdat Yetkiner",
+      "subtitle": "1980–1995",
+      "title_lang": "tr",
+      "popularity": 50,
+      "source_url": "https://en.wikipedia.org/w/index.php?title=M%C3%BCjdat_Yetkiner&oldid=1382912433",
+      "birth_date": "1961-11-16",
+      "tags": [
+        "Mevki: Defans",
+        "Ülke: Türkiye"
+      ],
+      "club_goals": 23
+    },
+    {
+      "external_key": "enwiki:Feyyaz Uçar@fenerbahce",
+      "subject_key": "feyyaz-ucar",
+      "deck": "footballers-fenerbahce-1",
+      "title": "Feyyaz Uçar",
+      "subtitle": "1994–1996",
+      "title_lang": "tr",
+      "popularity": 70,
+      "source_url": "https://en.wikipedia.org/w/index.php?title=Feyyaz_U%C3%A7ar&oldid=1381393368",
+      "birth_date": "1963-10-27",
+      "tags": [
+        "Mevki: Forvet",
+        "Ülke: Türkiye"
+      ],
+      "club_goals": 12
+    },
+    {
+      "external_key": "enwiki:Tayfun Korkut",
+      "deck": "footballers-fenerbahce-1",
+      "title": "Tayfun Korkut",
+      "subtitle": "1995–2000",
       "title_lang": "tr",
       "popularity": 55,
+      "source_url": "https://en.wikipedia.org/w/index.php?title=Tayfun_Korkut&oldid=1386384936",
+      "birth_date": "1974-04-02",
       "tags": [
-        "Futbol",
-        "Süper Lig",
-        "İstanbul Başakşehir",
-        "Trabzonspor"
+        "Mevki: Orta saha",
+        "Ülke: Türkiye"
       ],
-      "source_url": "https://en.wikipedia.org/w/index.php?title=List_of_S%C3%BCper_Lig_top_scorers&oldid=1372501567",
-      "superlig_goals": 101,
-      "clubs": "İstanbul Başakşehir (101), Trabzonspor (16)"
+      "club_goals": 12
+    },
+    {
+      "external_key": "enwiki:Rüştü Reçber",
+      "deck": "footballers-fenerbahce-1",
+      "title": "Rüştü Reçber",
+      "subtitle": "1993–2007",
+      "title_lang": "tr",
+      "popularity": 85,
+      "source_url": "https://en.wikipedia.org/w/index.php?title=R%C3%BC%C5%9Ft%C3%BC_Re%C3%A7ber&oldid=1381981485",
+      "birth_date": "1973-05-10",
+      "tags": [
+        "Mevki: Kaleci",
+        "Ülke: Türkiye"
+      ],
+      "club_goals": 0
+    },
+    {
+      "external_key": "enwiki:Abdullah Ercan@fenerbahce",
+      "subject_key": "abdullah-ercan",
+      "deck": "footballers-fenerbahce-1",
+      "title": "Abdullah Ercan",
+      "subtitle": "1999–2003",
+      "title_lang": "tr",
+      "popularity": 50,
+      "source_url": "https://en.wikipedia.org/w/index.php?title=Abdullah_Ercan&oldid=1382791598",
+      "birth_date": "1971-12-08",
+      "tags": [
+        "Mevki: Defans",
+        "Ülke: Türkiye"
+      ],
+      "club_goals": 5
+    },
+    {
+      "external_key": "enwiki:Alex (footballer, born 1977)",
+      "deck": "footballers-fenerbahce-2",
+      "title": "Alex de Souza",
+      "subtitle": "2004–2012",
+      "title_lang": "tr",
+      "popularity": 85,
+      "source_url": "https://en.wikipedia.org/w/index.php?title=Alex_%28footballer%2C_born_1977%29&oldid=1390119972",
+      "birth_date": "1977-09-14",
+      "tags": [
+        "Mevki: Orta saha",
+        "Ülke: Brezilya"
+      ],
+      "club_goals": 136
+    },
+    {
+      "external_key": "enwiki:Moussa Sow",
+      "deck": "footballers-fenerbahce-2",
+      "title": "Moussa Sow",
+      "subtitle": "2012–2017",
+      "title_lang": "tr",
+      "popularity": 65,
+      "source_url": "https://en.wikipedia.org/w/index.php?title=Moussa_Sow&oldid=1387249799",
+      "birth_date": "1986-01-19",
+      "tags": [
+        "Mevki: Forvet",
+        "Ülke: Senegal"
+      ],
+      "club_goals": 64
+    },
+    {
+      "external_key": "enwiki:Tuncay Şanlı",
+      "deck": "footballers-fenerbahce-2",
+      "title": "Tuncay Şanlı",
+      "subtitle": "2002–2007",
+      "title_lang": "tr",
+      "popularity": 70,
+      "source_url": "https://en.wikipedia.org/w/index.php?title=Tuncay_%C5%9Eanl%C4%B1&oldid=1386963473",
+      "birth_date": "1982-01-16",
+      "tags": [
+        "Mevki: Orta saha",
+        "Ülke: Türkiye"
+      ],
+      "club_goals": 59
+    },
+    {
+      "external_key": "enwiki:Semih Şentürk",
+      "deck": "footballers-fenerbahce-2",
+      "title": "Semih Şentürk",
+      "subtitle": "2001–2013",
+      "title_lang": "tr",
+      "popularity": 65,
+      "source_url": "https://en.wikipedia.org/w/index.php?title=Semih_%C5%9Eent%C3%BCrk&oldid=1382812963",
+      "birth_date": "1983-04-29",
+      "tags": [
+        "Mevki: Forvet",
+        "Ülke: Türkiye"
+      ],
+      "club_goals": 56
+    },
+    {
+      "external_key": "enwiki:Márcio Nobre",
+      "subject_key": "marcio-nobre",
+      "deck": "footballers-fenerbahce-2",
+      "title": "Márcio Nobre",
+      "subtitle": "2004–2006",
+      "title_lang": "tr",
+      "popularity": 50,
+      "source_url": "https://en.wikipedia.org/w/index.php?title=M%C3%A1rcio_Nobre&oldid=1385237179",
+      "birth_date": "1980-11-06",
+      "tags": [
+        "Mevki: Forvet",
+        "Ülke: Brezilya"
+      ],
+      "club_goals": 46
+    },
+    {
+      "external_key": "enwiki:Emre Belözoğlu",
+      "deck": "footballers-fenerbahce-2",
+      "title": "Emre Belözoğlu",
+      "subtitle": "2008–2020",
+      "title_lang": "tr",
+      "popularity": 85,
+      "source_url": "https://en.wikipedia.org/w/index.php?title=Emre_Bel%C3%B6zo%C4%9Flu&oldid=1389825958",
+      "birth_date": "1980-09-07",
+      "tags": [
+        "Mevki: Orta saha",
+        "Ülke: Türkiye"
+      ],
+      "club_goals": 29
+    },
+    {
+      "external_key": "enwiki:Dirk Kuyt",
+      "deck": "footballers-fenerbahce-2",
+      "title": "Dirk Kuyt",
+      "subtitle": "2012–2015",
+      "title_lang": "tr",
+      "popularity": 70,
+      "source_url": "https://en.wikipedia.org/w/index.php?title=Dirk_Kuyt&oldid=1389962846",
+      "birth_date": "1980-07-22",
+      "tags": [
+        "Mevki: Forvet",
+        "Ülke: Hollanda"
+      ],
+      "club_goals": 26
+    },
+    {
+      "external_key": "enwiki:Robin van Persie",
+      "deck": "footballers-fenerbahce-2",
+      "title": "Robin van Persie",
+      "subtitle": "2015–2018",
+      "title_lang": "tr",
+      "popularity": 80,
+      "source_url": "https://en.wikipedia.org/w/index.php?title=Robin_van_Persie&oldid=1386961088",
+      "birth_date": "1983-08-06",
+      "tags": [
+        "Mevki: Forvet",
+        "Ülke: Hollanda"
+      ],
+      "club_goals": 25
+    },
+    {
+      "external_key": "enwiki:Roberto Carlos",
+      "deck": "footballers-fenerbahce-2",
+      "title": "Roberto Carlos",
+      "subtitle": "2007–2009",
+      "title_lang": "tr",
+      "popularity": 85,
+      "source_url": "https://en.wikipedia.org/w/index.php?title=Roberto_Carlos&oldid=1388213673",
+      "birth_date": "1973-04-10",
+      "tags": [
+        "Mevki: Defans",
+        "Ülke: Brezilya"
+      ],
+      "club_goals": 6
+    },
+    {
+      "external_key": "enwiki:Volkan Demirel",
+      "deck": "footballers-fenerbahce-2",
+      "title": "Volkan Demirel",
+      "subtitle": "2002–2019",
+      "title_lang": "tr",
+      "popularity": 80,
+      "source_url": "https://en.wikipedia.org/w/index.php?title=Volkan_Demirel&oldid=1386225995",
+      "birth_date": "1981-10-27",
+      "tags": [
+        "Mevki: Kaleci",
+        "Ülke: Türkiye"
+      ],
+      "club_goals": 0
+    },
+    {
+      "external_key": "enwiki:Nicolas Anelka",
+      "deck": "footballers-fenerbahce-2",
+      "title": "Nicolas Anelka",
+      "subtitle": "2005–2006",
+      "title_lang": "tr",
+      "popularity": 65,
+      "source_url": "https://en.wikipedia.org/w/index.php?title=Nicolas_Anelka&oldid=1387008248",
+      "birth_date": "1979-03-14",
+      "tags": [
+        "Mevki: Forvet",
+        "Ülke: Fransa"
+      ],
+      "club_goals": 14
+    },
+    {
+      "external_key": "enwiki:Pierre van Hooijdonk",
+      "deck": "footballers-fenerbahce-2",
+      "title": "Pierre van Hooijdonk",
+      "subtitle": "2003–2005",
+      "title_lang": "tr",
+      "popularity": 55,
+      "source_url": "https://en.wikipedia.org/w/index.php?title=Pierre_van_Hooijdonk&oldid=1385437404",
+      "birth_date": "1969-11-29",
+      "tags": [
+        "Mevki: Forvet",
+        "Ülke: Hollanda"
+      ],
+      "club_goals": 32
+    },
+    {
+      "external_key": "enwiki:Feyyaz Uçar",
+      "subject_key": "feyyaz-ucar",
+      "deck": "footballers-besiktas-1",
+      "title": "Feyyaz Uçar",
+      "subtitle": "1982–1994",
+      "title_lang": "tr",
+      "popularity": 70,
+      "source_url": "https://en.wikipedia.org/w/index.php?title=Feyyaz_U%C3%A7ar&oldid=1381393368",
+      "birth_date": "1963-10-27",
+      "tags": [
+        "Mevki: Forvet",
+        "Ülke: Türkiye"
+      ],
+      "club_goals": 169
+    },
+    {
+      "external_key": "enwiki:Mehmet Özdilek",
+      "deck": "footballers-besiktas-1",
+      "title": "Mehmet Özdilek",
+      "subtitle": "1988–2001",
+      "title_lang": "tr",
+      "popularity": 60,
+      "source_url": "https://en.wikipedia.org/w/index.php?title=Mehmet_%C3%96zdilek&oldid=1386162846",
+      "birth_date": "1966-04-01",
+      "tags": [
+        "Mevki: Orta saha",
+        "Ülke: Türkiye"
+      ],
+      "club_goals": 130
+    },
+    {
+      "external_key": "enwiki:Ali Gültiken",
+      "deck": "footballers-besiktas-1",
+      "title": "Ali Gültiken",
+      "subtitle": "1984–1995",
+      "title_lang": "tr",
+      "popularity": 50,
+      "source_url": "https://en.wikipedia.org/w/index.php?title=Ali_G%C3%BCltiken&oldid=1381538209",
+      "birth_date": "1965-06-27",
+      "tags": [
+        "Mevki: Forvet",
+        "Ülke: Türkiye"
+      ],
+      "club_goals": 91
+    },
+    {
+      "external_key": "enwiki:Metin Tekin",
+      "deck": "footballers-besiktas-1",
+      "title": "Metin Tekin",
+      "subtitle": "1982–1997",
+      "title_lang": "tr",
+      "popularity": 55,
+      "source_url": "https://en.wikipedia.org/w/index.php?title=Metin_Tekin&oldid=1382489118",
+      "birth_date": "1964-05-08",
+      "tags": [
+        "Mevki: Forvet",
+        "Ülke: Türkiye"
+      ],
+      "club_goals": 77
+    },
+    {
+      "external_key": "enwiki:Rıza Çalımbay",
+      "deck": "footballers-besiktas-1",
+      "title": "Rıza Çalımbay",
+      "subtitle": "1980–1996",
+      "title_lang": "tr",
+      "popularity": 65,
+      "source_url": "https://en.wikipedia.org/w/index.php?title=R%C4%B1za_%C3%87al%C4%B1mbay&oldid=1382515025",
+      "birth_date": "1963-02-02",
+      "tags": [
+        "Mevki: Forvet",
+        "Ülke: Türkiye"
+      ],
+      "club_goals": 43
+    },
+    {
+      "external_key": "enwiki:Daniel Amokachi",
+      "deck": "footballers-besiktas-1",
+      "title": "Daniel Amokachi",
+      "subtitle": "1996–2000",
+      "title_lang": "tr",
+      "popularity": 55,
+      "source_url": "https://en.wikipedia.org/w/index.php?title=Daniel_Amokachi&oldid=1388555569",
+      "birth_date": "1972-12-30",
+      "tags": [
+        "Mevki: Forvet",
+        "Ülke: Nijerya"
+      ],
+      "club_goals": 18
+    },
+    {
+      "external_key": "enwiki:Sinan Engin",
+      "deck": "footballers-besiktas-1",
+      "title": "Sinan Engin",
+      "subtitle": "1981–1989",
+      "title_lang": "tr",
+      "popularity": 60,
+      "source_url": "https://en.wikipedia.org/w/index.php?title=Sinan_Engin&oldid=1382813259",
+      "birth_date": "1964-11-04",
+      "tags": [
+        "Mevki: Orta saha",
+        "Ülke: Türkiye"
+      ],
+      "club_goals": 11
+    },
+    {
+      "external_key": "enwiki:Recep Çetin",
+      "deck": "footballers-besiktas-1",
+      "title": "Recep Çetin",
+      "subtitle": "1988–1998",
+      "title_lang": "tr",
+      "popularity": 55,
+      "source_url": "https://en.wikipedia.org/w/index.php?title=Recep_%C3%87etin&oldid=1388267190",
+      "birth_date": "1965-10-01",
+      "tags": [
+        "Mevki: Defans",
+        "Ülke: Türkiye"
+      ],
+      "club_goals": 4
+    },
+    {
+      "external_key": "enwiki:Rahim Zafer",
+      "deck": "footballers-besiktas-1",
+      "title": "Rahim Zafer",
+      "subtitle": "1996–2001",
+      "title_lang": "tr",
+      "popularity": 45,
+      "source_url": "https://en.wikipedia.org/w/index.php?title=Rahim_Zafer&oldid=1382644648",
+      "birth_date": "1971-01-25",
+      "tags": [
+        "Mevki: Defans",
+        "Ülke: Türkiye"
+      ],
+      "club_goals": 2
+    },
+    {
+      "external_key": "enwiki:Orhan Kaynak@besiktas",
+      "subject_key": "orhan-kaynak",
+      "deck": "footballers-besiktas-1",
+      "title": "Orhan Kaynak",
+      "subtitle": "1995–1997",
+      "title_lang": "tr",
+      "popularity": 45,
+      "source_url": "https://en.wikipedia.org/w/index.php?title=Orhan_Kaynak&oldid=1382521978",
+      "birth_date": "1970-03-01",
+      "tags": [
+        "Mevki: Forvet",
+        "Ülke: Türkiye"
+      ],
+      "club_goals": 12
+    },
+    {
+      "external_key": "enwiki:Ahmet Dursun",
+      "deck": "footballers-besiktas-1",
+      "title": "Ahmet Dursun",
+      "subtitle": "1999–2006",
+      "title_lang": "tr",
+      "popularity": 55,
+      "source_url": "https://en.wikipedia.org/w/index.php?title=Ahmet_Dursun&oldid=1381525245",
+      "birth_date": "1978-01-25",
+      "tags": [
+        "Mevki: Forvet",
+        "Ülke: Türkiye"
+      ],
+      "club_goals": 55
+    },
+    {
+      "external_key": "enwiki:Pascal Nouma",
+      "deck": "footballers-besiktas-1",
+      "title": "Pascal Nouma",
+      "subtitle": "2000–2003",
+      "title_lang": "tr",
+      "popularity": 60,
+      "source_url": "https://en.wikipedia.org/w/index.php?title=Pascal_Nouma&oldid=1384637461",
+      "birth_date": "1972-01-06",
+      "tags": [
+        "Mevki: Orta saha",
+        "Ülke: Fransa"
+      ],
+      "club_goals": 22
+    },
+    {
+      "external_key": "enwiki:Cenk Tosun",
+      "deck": "footballers-besiktas-2",
+      "title": "Cenk Tosun",
+      "subtitle": "2014–2024",
+      "title_lang": "tr",
+      "popularity": 70,
+      "source_url": "https://en.wikipedia.org/w/index.php?title=Cenk_Tosun&oldid=1385378286",
+      "birth_date": "1991-06-07",
+      "tags": [
+        "Mevki: Forvet",
+        "Ülke: Türkiye"
+      ],
+      "club_goals": 65
+    },
+    {
+      "external_key": "enwiki:Vincent Aboubakar",
+      "deck": "footballers-besiktas-2",
+      "title": "Vincent Aboubakar",
+      "subtitle": "2016–2024",
+      "title_lang": "tr",
+      "popularity": 65,
+      "source_url": "https://en.wikipedia.org/w/index.php?title=Vincent_Aboubakar&oldid=1389079655",
+      "birth_date": "1992-01-22",
+      "tags": [
+        "Mevki: Forvet",
+        "Ülke: Kamerun"
+      ],
+      "club_goals": 45
+    },
+    {
+      "external_key": "enwiki:Hugo Almeida",
+      "deck": "footballers-besiktas-2",
+      "title": "Hugo Almeida",
+      "subtitle": "2011–2014",
+      "title_lang": "tr",
+      "popularity": 55,
+      "source_url": "https://en.wikipedia.org/w/index.php?title=Hugo_Almeida&oldid=1387601349",
+      "birth_date": "1984-05-23",
+      "tags": [
+        "Mevki: Forvet",
+        "Ülke: Portekiz"
+      ],
+      "club_goals": 36
+    },
+    {
+      "external_key": "enwiki:İlhan Mansız",
+      "deck": "footballers-besiktas-2",
+      "title": "İlhan Mansız",
+      "subtitle": "2001–2004",
+      "title_lang": "tr",
+      "popularity": 70,
+      "source_url": "https://en.wikipedia.org/w/index.php?title=%C4%B0lhan_Mans%C4%B1z&oldid=1387417766",
+      "birth_date": "1975-08-10",
+      "tags": [
+        "Mevki: Forvet",
+        "Ülke: Türkiye"
+      ],
+      "club_goals": 36
+    },
+    {
+      "external_key": "enwiki:Tümer Metin",
+      "deck": "footballers-besiktas-2",
+      "title": "Tümer Metin",
+      "subtitle": "2001–2006",
+      "title_lang": "tr",
+      "popularity": 55,
+      "source_url": "https://en.wikipedia.org/w/index.php?title=T%C3%BCmer_Metin&oldid=1383010459",
+      "birth_date": "1974-10-14",
+      "tags": [
+        "Mevki: Orta saha",
+        "Ülke: Türkiye"
+      ],
+      "club_goals": 32
+    },
+    {
+      "external_key": "enwiki:Burak Yılmaz@besiktas",
+      "subject_key": "burak-yilmaz",
+      "deck": "footballers-besiktas-2",
+      "title": "Burak Yılmaz",
+      "subtitle": "2006–2020",
+      "title_lang": "tr",
+      "popularity": 85,
+      "source_url": "https://en.wikipedia.org/w/index.php?title=Burak_Y%C4%B1lmaz&oldid=1384899238",
+      "birth_date": "1985-07-15",
+      "tags": [
+        "Mevki: Forvet",
+        "Ülke: Türkiye"
+      ],
+      "club_goals": 30
+    },
+    {
+      "external_key": "enwiki:Nihat Kahveci",
+      "deck": "footballers-besiktas-2",
+      "title": "Nihat Kahveci",
+      "subtitle": "1997–2011",
+      "title_lang": "tr",
+      "popularity": 75,
+      "source_url": "https://en.wikipedia.org/w/index.php?title=Nihat_Kahveci&oldid=1386710075",
+      "birth_date": "1979-11-23",
+      "tags": [
+        "Mevki: Forvet",
+        "Ülke: Türkiye"
+      ],
+      "club_goals": 30
+    },
+    {
+      "external_key": "enwiki:Oğuzhan Özyakup",
+      "deck": "footballers-besiktas-2",
+      "title": "Oğuzhan Özyakup",
+      "subtitle": "2012–2022",
+      "title_lang": "tr",
+      "popularity": 60,
+      "source_url": "https://en.wikipedia.org/w/index.php?title=O%C4%9Fuzhan_%C3%96zyakup&oldid=1385071482",
+      "birth_date": "1992-09-23",
+      "tags": [
+        "Mevki: Orta saha",
+        "Ülke: Türkiye"
+      ],
+      "club_goals": 29
+    },
+    {
+      "external_key": "enwiki:Mario Gómez",
+      "deck": "footballers-besiktas-2",
+      "title": "Mario Gómez",
+      "subtitle": "2015–2016",
+      "title_lang": "tr",
+      "popularity": 65,
+      "source_url": "https://en.wikipedia.org/w/index.php?title=Mario_G%C3%B3mez&oldid=1388142214",
+      "birth_date": "1985-07-10",
+      "tags": [
+        "Mevki: Forvet",
+        "Ülke: Almanya"
+      ],
+      "club_goals": 26
+    },
+    {
+      "external_key": "enwiki:Atiba Hutchinson",
+      "deck": "footballers-besiktas-2",
+      "title": "Atiba Hutchinson",
+      "subtitle": "2013–2023",
+      "title_lang": "tr",
+      "popularity": 60,
+      "source_url": "https://en.wikipedia.org/w/index.php?title=Atiba_Hutchinson&oldid=1387517915",
+      "birth_date": "1983-02-08",
+      "tags": [
+        "Mevki: Orta saha",
+        "Ülke: Kanada"
+      ],
+      "club_goals": 24
+    },
+    {
+      "external_key": "enwiki:Ricardo Quaresma",
+      "deck": "footballers-besiktas-2",
+      "title": "Ricardo Quaresma",
+      "subtitle": "2010–2019",
+      "title_lang": "tr",
+      "popularity": 80,
+      "source_url": "https://en.wikipedia.org/w/index.php?title=Ricardo_Quaresma&oldid=1387845850",
+      "birth_date": "1983-09-26",
+      "tags": [
+        "Mevki: Forvet",
+        "Ülke: Portekiz"
+      ],
+      "club_goals": 21
+    },
+    {
+      "external_key": "enwiki:Demba Ba",
+      "deck": "footballers-besiktas-2",
+      "title": "Demba Ba",
+      "subtitle": "2014–2017",
+      "title_lang": "tr",
+      "popularity": 65,
+      "source_url": "https://en.wikipedia.org/w/index.php?title=Demba_Ba&oldid=1389446696",
+      "birth_date": "1985-05-25",
+      "tags": [
+        "Mevki: Forvet",
+        "Ülke: Senegal"
+      ],
+      "club_goals": 19
+    },
+    {
+      "external_key": "enwiki:Hami Mandıralı",
+      "deck": "footballers-trabzonspor-1",
+      "title": "Hami Mandıralı",
+      "subtitle": "1985–2002",
+      "title_lang": "tr",
+      "popularity": 70,
+      "source_url": "https://en.wikipedia.org/w/index.php?title=Hami_Mand%C4%B1ral%C4%B1&oldid=1381394927",
+      "birth_date": "1968-07-20",
+      "tags": [
+        "Mevki: Orta saha",
+        "Ülke: Türkiye"
+      ],
+      "club_goals": 218
+    },
+    {
+      "external_key": "enwiki:Ünal Karaman",
+      "deck": "footballers-trabzonspor-1",
+      "title": "Ünal Karaman",
+      "subtitle": "1990–1999",
+      "title_lang": "tr",
+      "popularity": 55,
+      "source_url": "https://en.wikipedia.org/w/index.php?title=%C3%9Cnal_Karaman&oldid=1382565483",
+      "birth_date": "1966-06-29",
+      "tags": [
+        "Mevki: Orta saha",
+        "Ülke: Türkiye"
+      ],
+      "club_goals": 43
+    },
+    {
+      "external_key": "enwiki:Orhan Kaynak@trabzonspor",
+      "subject_key": "orhan-kaynak",
+      "deck": "footballers-trabzonspor-1",
+      "title": "Orhan Kaynak",
+      "subtitle": "1993–1995",
+      "title_lang": "tr",
+      "popularity": 45,
+      "source_url": "https://en.wikipedia.org/w/index.php?title=Orhan_Kaynak&oldid=1382521978",
+      "birth_date": "1970-03-01",
+      "tags": [
+        "Mevki: Forvet",
+        "Ülke: Türkiye"
+      ],
+      "club_goals": 41
+    },
+    {
+      "external_key": "enwiki:Shota Arveladze",
+      "deck": "footballers-trabzonspor-1",
+      "title": "Shota Arveladze",
+      "subtitle": "1993–1997",
+      "title_lang": "tr",
+      "popularity": 50,
+      "source_url": "https://en.wikipedia.org/w/index.php?title=Shota_Arveladze&oldid=1381999641",
+      "birth_date": "1973-02-22",
+      "tags": [
+        "Mevki: Forvet",
+        "Ülke: Gürcistan"
+      ],
+      "club_goals": 61
+    },
+    {
+      "external_key": "enwiki:Ogün Temizkanoğlu",
+      "deck": "footballers-trabzonspor-1",
+      "title": "Ogün Temizkanoğlu",
+      "subtitle": "1989–1999",
+      "title_lang": "tr",
+      "popularity": 60,
+      "source_url": "https://en.wikipedia.org/w/index.php?title=Og%C3%BCn_Temizkano%C4%9Flu&oldid=1382505959",
+      "birth_date": "1969-10-06",
+      "tags": [
+        "Mevki: Defans",
+        "Ülke: Türkiye"
+      ],
+      "club_goals": 33
+    },
+    {
+      "external_key": "enwiki:Necmi Perekli",
+      "deck": "footballers-trabzonspor-1",
+      "title": "Necmi Perekli",
+      "subtitle": "1975–1977",
+      "title_lang": "tr",
+      "popularity": 40,
+      "source_url": "https://en.wikipedia.org/w/index.php?title=Necmi_Perekli&oldid=1382011792",
+      "birth_date": "1948-01-01",
+      "tags": [
+        "Mevki: Forvet",
+        "Ülke: Türkiye"
+      ],
+      "club_goals": 25
+    },
+    {
+      "external_key": "enwiki:Hasan Vezir",
+      "deck": "footballers-trabzonspor-1",
+      "title": "Hasan Vezir",
+      "subtitle": "1983–1987",
+      "title_lang": "tr",
+      "popularity": 40,
+      "source_url": "https://en.wikipedia.org/w/index.php?title=Hasan_Vezir&oldid=1383825230",
+      "birth_date": "1962-09-07",
+      "tags": [
+        "Mevki: Forvet",
+        "Ülke: Türkiye"
+      ],
+      "club_goals": 25
+    },
+    {
+      "external_key": "enwiki:Kemal Serdar",
+      "deck": "footballers-trabzonspor-1",
+      "title": "Kemal Serdar",
+      "subtitle": "1983–1995",
+      "title_lang": "tr",
+      "popularity": 40,
+      "source_url": "https://en.wikipedia.org/w/index.php?title=Kemal_Serdar&oldid=1382861738",
+      "birth_date": "1962-12-09",
+      "tags": [
+        "Mevki: Defans",
+        "Ülke: Türkiye"
+      ],
+      "club_goals": 18
+    },
+    {
+      "external_key": "enwiki:Tolunay Kafkas",
+      "deck": "footballers-trabzonspor-1",
+      "title": "Tolunay Kafkas",
+      "subtitle": "1993–1997",
+      "title_lang": "tr",
+      "popularity": 55,
+      "source_url": "https://en.wikipedia.org/w/index.php?title=Tolunay_Kafkas&oldid=1385277137",
+      "birth_date": "1968-03-21",
+      "tags": [
+        "Mevki: Orta saha",
+        "Ülke: Türkiye"
+      ],
+      "club_goals": 16
+    },
+    {
+      "external_key": "enwiki:Abdullah Ercan@trabzonspor",
+      "subject_key": "abdullah-ercan",
+      "deck": "footballers-trabzonspor-1",
+      "title": "Abdullah Ercan",
+      "subtitle": "1990–1999",
+      "title_lang": "tr",
+      "popularity": 50,
+      "source_url": "https://en.wikipedia.org/w/index.php?title=Abdullah_Ercan&oldid=1382791598",
+      "birth_date": "1971-12-08",
+      "tags": [
+        "Mevki: Defans",
+        "Ülke: Türkiye"
+      ],
+      "club_goals": 11
+    },
+    {
+      "external_key": "enwiki:Fatih Tekke",
+      "deck": "footballers-trabzonspor-1",
+      "title": "Fatih Tekke",
+      "subtitle": "1994–2006",
+      "title_lang": "tr",
+      "popularity": 65,
+      "source_url": "https://en.wikipedia.org/w/index.php?title=Fatih_Tekke&oldid=1385030066",
+      "birth_date": "1977-09-09",
+      "tags": [
+        "Mevki: Forvet",
+        "Ülke: Türkiye"
+      ],
+      "club_goals": 89
+    },
+    {
+      "external_key": "enwiki:Oktay Derelioğlu",
+      "deck": "footballers-trabzonspor-1",
+      "title": "Oktay Derelioğlu",
+      "subtitle": "1992–2001",
+      "title_lang": "tr",
+      "popularity": 55,
+      "source_url": "https://en.wikipedia.org/w/index.php?title=Oktay_Derelio%C4%9Flu&oldid=1382514496",
+      "birth_date": "1975-12-17",
+      "tags": [
+        "Mevki: Forvet",
+        "Ülke: Türkiye"
+      ],
+      "club_goals": 14
+    },
+    {
+      "external_key": "enwiki:Burak Yılmaz",
+      "subject_key": "burak-yilmaz",
+      "deck": "footballers-trabzonspor-2",
+      "title": "Burak Yılmaz",
+      "subtitle": "2010–2018",
+      "title_lang": "tr",
+      "popularity": 85,
+      "source_url": "https://en.wikipedia.org/w/index.php?title=Burak_Y%C4%B1lmaz&oldid=1384899238",
+      "birth_date": "1985-07-15",
+      "tags": [
+        "Mevki: Forvet",
+        "Ülke: Türkiye"
+      ],
+      "club_goals": 82
+    },
+    {
+      "external_key": "enwiki:Umut Bulut",
+      "subject_key": "umut-bulut",
+      "deck": "footballers-trabzonspor-2",
+      "title": "Umut Bulut",
+      "subtitle": "2006–2011",
+      "title_lang": "tr",
+      "popularity": 65,
+      "source_url": "https://en.wikipedia.org/w/index.php?title=Umut_Bulut&oldid=1385279569",
+      "birth_date": "1983-03-15",
+      "tags": [
+        "Mevki: Forvet",
+        "Ülke: Türkiye"
+      ],
+      "club_goals": 67
+    },
+    {
+      "external_key": "enwiki:Gökdeniz Karadeniz",
+      "deck": "footballers-trabzonspor-2",
+      "title": "Gökdeniz Karadeniz",
+      "subtitle": "1997–2008",
+      "title_lang": "tr",
+      "popularity": 65,
+      "source_url": "https://en.wikipedia.org/w/index.php?title=G%C3%B6kdeniz_Karadeniz&oldid=1384594592",
+      "birth_date": "1980-01-11",
+      "tags": [
+        "Mevki: Forvet",
+        "Ülke: Türkiye"
+      ],
+      "club_goals": 64
+    },
+    {
+      "external_key": "enwiki:Ibrahim Yattara",
+      "deck": "footballers-trabzonspor-2",
+      "title": "Ibrahima Yattara",
+      "subtitle": "2003–2011",
+      "title_lang": "tr",
+      "popularity": 55,
+      "source_url": "https://en.wikipedia.org/w/index.php?title=Ibrahim_Yattara&oldid=1384892049",
+      "birth_date": "1980-06-03",
+      "tags": [
+        "Mevki: Forvet",
+        "Ülke: Gine"
+      ],
+      "club_goals": 32
+    },
+    {
+      "external_key": "enwiki:Mehmet Yılmaz (footballer, born 1979)",
+      "deck": "footballers-trabzonspor-2",
+      "title": "Mehmet Yılmaz",
+      "subtitle": "2002–2006",
+      "title_lang": "tr",
+      "popularity": 40,
+      "source_url": "https://en.wikipedia.org/w/index.php?title=Mehmet_Y%C4%B1lmaz_%28footballer%2C_born_1979%29&oldid=1383836207",
+      "birth_date": "1979-05-22",
+      "tags": [
+        "Mevki: Forvet",
+        "Ülke: Türkiye"
+      ],
+      "club_goals": 23
+    },
+    {
+      "external_key": "enwiki:Olcan Adın",
+      "deck": "footballers-trabzonspor-2",
+      "title": "Olcan Adın",
+      "subtitle": "2012–2014",
+      "title_lang": "tr",
+      "popularity": 50,
+      "source_url": "https://en.wikipedia.org/w/index.php?title=Olcan_Ad%C4%B1n&oldid=1388269805",
+      "birth_date": "1985-09-30",
+      "tags": [
+        "Mevki: Defans",
+        "Ülke: Türkiye"
+      ],
+      "club_goals": 22
     },
     {
       "external_key": "enwiki:Gökhan Ünal",
+      "deck": "footballers-trabzonspor-2",
       "title": "Gökhan Ünal",
-      "subtitle": "1999–2015",
+      "subtitle": "2008–2010",
+      "title_lang": "tr",
+      "popularity": 50,
+      "source_url": "https://en.wikipedia.org/w/index.php?title=G%C3%B6khan_%C3%9Cnal&oldid=1385210057",
+      "birth_date": "1982-07-23",
+      "tags": [
+        "Mevki: Forvet",
+        "Ülke: Türkiye"
+      ],
+      "club_goals": 17
+    },
+    {
+      "external_key": "enwiki:Mehmet Aurélio",
+      "deck": "footballers-trabzonspor-2",
+      "title": "Mehmet Aurélio",
+      "subtitle": "2001–2003",
+      "title_lang": "tr",
+      "popularity": 60,
+      "source_url": "https://en.wikipedia.org/w/index.php?title=Mehmet_Aur%C3%A9lio&oldid=1385061720",
+      "birth_date": "1977-12-15",
+      "tags": [
+        "Mevki: Orta saha",
+        "Ülke: Türkiye"
+      ],
+      "club_goals": 15
+    },
+    {
+      "external_key": "enwiki:José Sosa",
+      "deck": "footballers-trabzonspor-2",
+      "title": "José Sosa",
+      "subtitle": "2017–2020",
       "title_lang": "tr",
       "popularity": 55,
+      "source_url": "https://en.wikipedia.org/w/index.php?title=Jos%C3%A9_Sosa&oldid=1385575232",
+      "birth_date": "1985-06-19",
       "tags": [
-        "Futbol",
-        "Süper Lig",
-        "Kayserispor",
-        "Trabzonspor",
-        "Balıkesirspor",
-        "Karabükspor",
-        "Gençlerbirliği",
-        "Fenerbahçe",
-        "İstanbul Başakşehir"
+        "Mevki: Orta saha",
+        "Ülke: Arjantin"
       ],
-      "source_url": "https://en.wikipedia.org/w/index.php?title=List_of_S%C3%BCper_Lig_top_scorers&oldid=1372501567",
-      "superlig_goals": 100,
-      "clubs": "Kayserispor (67), Trabzonspor (17), Balıkesirspor (5), Karabükspor (4), Gençlerbirliği (3), Fenerbahçe (2), İstanbul Başakşehir (2)"
+      "club_goals": 14
+    },
+    {
+      "external_key": "enwiki:Halil Altıntop",
+      "deck": "footballers-trabzonspor-2",
+      "title": "Halil Altıntop",
+      "subtitle": "2011–2013",
+      "title_lang": "tr",
+      "popularity": 60,
+      "source_url": "https://en.wikipedia.org/w/index.php?title=Halil_Alt%C4%B1ntop&oldid=1381394912",
+      "birth_date": "1982-12-08",
+      "tags": [
+        "Mevki: Orta saha",
+        "Ülke: Türkiye"
+      ],
+      "club_goals": 13
+    },
+    {
+      "external_key": "enwiki:Selçuk İnan@trabzonspor",
+      "subject_key": "selcuk-inan",
+      "deck": "footballers-trabzonspor-2",
+      "title": "Selçuk İnan",
+      "subtitle": "2008–2011",
+      "title_lang": "tr",
+      "popularity": 75,
+      "source_url": "https://en.wikipedia.org/w/index.php?title=Sel%C3%A7uk_%C4%B0nan&oldid=1389914555",
+      "birth_date": "1985-02-10",
+      "tags": [
+        "Mevki: Orta saha",
+        "Ülke: Türkiye"
+      ],
+      "club_goals": 7
+    },
+    {
+      "external_key": "enwiki:Onur Kıvrak",
+      "deck": "footballers-trabzonspor-2",
+      "title": "Onur Kıvrak",
+      "subtitle": "2008–2019",
+      "title_lang": "tr",
+      "popularity": 55,
+      "source_url": "https://en.wikipedia.org/w/index.php?title=Onur_K%C4%B1vrak&oldid=1385434871",
+      "birth_date": "1988-01-01",
+      "tags": [
+        "Mevki: Kaleci",
+        "Ülke: Türkiye"
+      ],
+      "club_goals": 0
+    },
+    {
+      "external_key": "enwiki:Diego Maradona",
+      "deck": "footballers-world-1",
+      "title": "Diego Maradona",
+      "subtitle": "Arjantin · Orta saha",
+      "title_lang": "tr",
+      "popularity": 95,
+      "source_url": "https://en.wikipedia.org/w/index.php?title=Diego_Maradona&oldid=1388252469",
+      "birth_date": "1960-10-30",
+      "tags": [
+        "Mevki: Orta saha",
+        "Ülke: Arjantin"
+      ],
+      "national_goals": 34
+    },
+    {
+      "external_key": "enwiki:Johan Cruyff",
+      "deck": "footballers-world-1",
+      "title": "Johan Cruyff",
+      "subtitle": "Hollanda · Forvet",
+      "title_lang": "tr",
+      "popularity": 75,
+      "source_url": "https://en.wikipedia.org/w/index.php?title=Johan_Cruyff&oldid=1390315946",
+      "birth_date": "1947-04-25",
+      "tags": [
+        "Mevki: Forvet",
+        "Ülke: Hollanda"
+      ],
+      "national_goals": 33
+    },
+    {
+      "external_key": "enwiki:Franz Beckenbauer",
+      "deck": "footballers-world-1",
+      "title": "Franz Beckenbauer",
+      "subtitle": "Almanya · Defans",
+      "title_lang": "tr",
+      "popularity": 75,
+      "source_url": "https://en.wikipedia.org/w/index.php?title=Franz_Beckenbauer&oldid=1390180729",
+      "birth_date": "1945-09-11",
+      "tags": [
+        "Mevki: Defans",
+        "Ülke: Almanya"
+      ],
+      "national_goals": 14
+    },
+    {
+      "external_key": "enwiki:Eusébio",
+      "deck": "footballers-world-1",
+      "title": "Eusébio",
+      "subtitle": "Portekiz · Forvet",
+      "title_lang": "tr",
+      "popularity": 60,
+      "source_url": "https://en.wikipedia.org/w/index.php?title=Eus%C3%A9bio&oldid=1390331126",
+      "birth_date": "1942-01-25",
+      "tags": [
+        "Mevki: Forvet",
+        "Ülke: Portekiz"
+      ],
+      "national_goals": 41
+    },
+    {
+      "external_key": "enwiki:Gerd Müller",
+      "deck": "footballers-world-1",
+      "title": "Gerd Müller",
+      "subtitle": "Almanya · Forvet",
+      "title_lang": "tr",
+      "popularity": 60,
+      "source_url": "https://en.wikipedia.org/w/index.php?title=Gerd_M%C3%BCller&oldid=1383823592",
+      "birth_date": "1945-11-03",
+      "tags": [
+        "Mevki: Forvet",
+        "Ülke: Almanya"
+      ],
+      "national_goals": 68
+    },
+    {
+      "external_key": "enwiki:Bobby Charlton",
+      "deck": "footballers-world-1",
+      "title": "Bobby Charlton",
+      "subtitle": "İngiltere · Orta saha",
+      "title_lang": "tr",
+      "popularity": 55,
+      "source_url": "https://en.wikipedia.org/w/index.php?title=Bobby_Charlton&oldid=1387339611",
+      "birth_date": "1937-10-11",
+      "tags": [
+        "Mevki: Orta saha",
+        "Ülke: İngiltere"
+      ],
+      "national_goals": 49
+    },
+    {
+      "external_key": "enwiki:George Best",
+      "deck": "footballers-world-1",
+      "title": "George Best",
+      "subtitle": "Kuzey İrlanda · Forvet",
+      "title_lang": "tr",
+      "popularity": 55,
+      "source_url": "https://en.wikipedia.org/w/index.php?title=George_Best&oldid=1387896608",
+      "birth_date": "1946-05-22",
+      "tags": [
+        "Mevki: Forvet",
+        "Ülke: Kuzey İrlanda"
+      ],
+      "national_goals": 9
+    },
+    {
+      "external_key": "enwiki:Lev Yashin",
+      "deck": "footballers-world-1",
+      "title": "Lev Yaşin",
+      "subtitle": "SSCB · Kaleci",
+      "title_lang": "tr",
+      "popularity": 55,
+      "source_url": "https://en.wikipedia.org/w/index.php?title=Lev_Yashin&oldid=1388045317",
+      "birth_date": "1929-10-22",
+      "tags": [
+        "Mevki: Kaleci",
+        "Ülke: SSCB"
+      ],
+      "national_goals": 0
+    },
+    {
+      "external_key": "enwiki:Marco van Basten",
+      "deck": "footballers-world-1",
+      "title": "Marco van Basten",
+      "subtitle": "Hollanda · Forvet",
+      "title_lang": "tr",
+      "popularity": 70,
+      "source_url": "https://en.wikipedia.org/w/index.php?title=Marco_van_Basten&oldid=1390162362",
+      "birth_date": "1964-10-31",
+      "tags": [
+        "Mevki: Forvet",
+        "Ülke: Hollanda"
+      ],
+      "national_goals": 24
+    },
+    {
+      "external_key": "enwiki:Lothar Matthäus",
+      "deck": "footballers-world-1",
+      "title": "Lothar Matthäus",
+      "subtitle": "Almanya · Orta saha",
+      "title_lang": "tr",
+      "popularity": 65,
+      "source_url": "https://en.wikipedia.org/w/index.php?title=Lothar_Matth%C3%A4us&oldid=1390195807",
+      "birth_date": "1961-03-21",
+      "tags": [
+        "Mevki: Orta saha",
+        "Ülke: Almanya"
+      ],
+      "national_goals": 23
+    },
+    {
+      "external_key": "enwiki:Roberto Baggio",
+      "deck": "footballers-world-1",
+      "title": "Roberto Baggio",
+      "subtitle": "İtalya · Forvet",
+      "title_lang": "tr",
+      "popularity": 75,
+      "source_url": "https://en.wikipedia.org/w/index.php?title=Roberto_Baggio&oldid=1389553733",
+      "birth_date": "1967-02-18",
+      "tags": [
+        "Mevki: Forvet",
+        "Ülke: İtalya"
+      ],
+      "national_goals": 27
+    },
+    {
+      "external_key": "enwiki:Paolo Maldini",
+      "deck": "footballers-world-1",
+      "title": "Paolo Maldini",
+      "subtitle": "İtalya · Defans",
+      "title_lang": "tr",
+      "popularity": 80,
+      "source_url": "https://en.wikipedia.org/w/index.php?title=Paolo_Maldini&oldid=1389934717",
+      "birth_date": "1968-06-26",
+      "tags": [
+        "Mevki: Defans",
+        "Ülke: İtalya"
+      ],
+      "national_goals": 7
+    },
+    {
+      "external_key": "enwiki:Zinedine Zidane",
+      "deck": "footballers-world-2",
+      "title": "Zinedine Zidane",
+      "subtitle": "Fransa · Orta saha",
+      "title_lang": "tr",
+      "popularity": 95,
+      "source_url": "https://en.wikipedia.org/w/index.php?title=Zinedine_Zidane&oldid=1389719877",
+      "birth_date": "1972-06-23",
+      "tags": [
+        "Mevki: Orta saha",
+        "Ülke: Fransa"
+      ],
+      "national_goals": 31
+    },
+    {
+      "external_key": "enwiki:Ronaldo (Brazilian footballer)",
+      "deck": "footballers-world-2",
+      "title": "Ronaldo Nazário",
+      "subtitle": "Brezilya · Forvet",
+      "title_lang": "tr",
+      "popularity": 95,
+      "source_url": "https://en.wikipedia.org/w/index.php?title=Ronaldo_%28Brazilian_footballer%29&oldid=1389013323",
+      "birth_date": "1976-09-18",
+      "tags": [
+        "Mevki: Forvet",
+        "Ülke: Brezilya"
+      ],
+      "national_goals": 62
+    },
+    {
+      "external_key": "enwiki:David Beckham",
+      "deck": "footballers-world-2",
+      "title": "David Beckham",
+      "subtitle": "İngiltere · Orta saha",
+      "title_lang": "tr",
+      "popularity": 95,
+      "source_url": "https://en.wikipedia.org/w/index.php?title=David_Beckham&oldid=1389725233",
+      "birth_date": "1975-05-02",
+      "tags": [
+        "Mevki: Orta saha",
+        "Ülke: İngiltere"
+      ],
+      "national_goals": 17
+    },
+    {
+      "external_key": "enwiki:Thierry Henry",
+      "deck": "footballers-world-2",
+      "title": "Thierry Henry",
+      "subtitle": "Fransa · Forvet",
+      "title_lang": "tr",
+      "popularity": 85,
+      "source_url": "https://en.wikipedia.org/w/index.php?title=Thierry_Henry&oldid=1390361891",
+      "birth_date": "1977-08-17",
+      "tags": [
+        "Mevki: Forvet",
+        "Ülke: Fransa"
+      ],
+      "national_goals": 51
+    },
+    {
+      "external_key": "enwiki:Kaká",
+      "deck": "footballers-world-2",
+      "title": "Kaká",
+      "subtitle": "Brezilya · Orta saha",
+      "title_lang": "tr",
+      "popularity": 85,
+      "source_url": "https://en.wikipedia.org/w/index.php?title=Kak%C3%A1&oldid=1389379863",
+      "birth_date": "1982-04-22",
+      "tags": [
+        "Mevki: Orta saha",
+        "Ülke: Brezilya"
+      ],
+      "national_goals": 29
+    },
+    {
+      "external_key": "enwiki:Luís Figo",
+      "deck": "footballers-world-2",
+      "title": "Luís Figo",
+      "subtitle": "Portekiz · Forvet",
+      "title_lang": "tr",
+      "popularity": 80,
+      "source_url": "https://en.wikipedia.org/w/index.php?title=Lu%C3%ADs_Figo&oldid=1390279605",
+      "birth_date": "1972-11-04",
+      "tags": [
+        "Mevki: Forvet",
+        "Ülke: Portekiz"
+      ],
+      "national_goals": 32
+    },
+    {
+      "external_key": "enwiki:Wayne Rooney",
+      "deck": "footballers-world-2",
+      "title": "Wayne Rooney",
+      "subtitle": "İngiltere · Forvet",
+      "title_lang": "tr",
+      "popularity": 85,
+      "source_url": "https://en.wikipedia.org/w/index.php?title=Wayne_Rooney&oldid=1390241149",
+      "birth_date": "1985-10-24",
+      "tags": [
+        "Mevki: Forvet",
+        "Ülke: İngiltere"
+      ],
+      "national_goals": 53
+    },
+    {
+      "external_key": "enwiki:Zlatan Ibrahimović",
+      "deck": "footballers-world-2",
+      "title": "Zlatan Ibrahimović",
+      "subtitle": "İsveç · Forvet",
+      "title_lang": "tr",
+      "popularity": 90,
+      "source_url": "https://en.wikipedia.org/w/index.php?title=Zlatan_Ibrahimovi%C4%87&oldid=1389535599",
+      "birth_date": "1981-10-03",
+      "tags": [
+        "Mevki: Forvet",
+        "Ülke: İsveç"
+      ],
+      "national_goals": 62
+    },
+    {
+      "external_key": "enwiki:Miroslav Klose",
+      "deck": "footballers-world-2",
+      "title": "Miroslav Klose",
+      "subtitle": "Almanya · Forvet",
+      "title_lang": "tr",
+      "popularity": 75,
+      "source_url": "https://en.wikipedia.org/w/index.php?title=Miroslav_Klose&oldid=1390374432",
+      "birth_date": "1978-06-09",
+      "tags": [
+        "Mevki: Forvet",
+        "Ülke: Almanya"
+      ],
+      "national_goals": 71
+    },
+    {
+      "external_key": "enwiki:Gabriel Batistuta",
+      "deck": "footballers-world-2",
+      "title": "Gabriel Batistuta",
+      "subtitle": "Arjantin · Forvet",
+      "title_lang": "tr",
+      "popularity": 75,
+      "source_url": "https://en.wikipedia.org/w/index.php?title=Gabriel_Batistuta&oldid=1388526493",
+      "birth_date": "1969-02-01",
+      "tags": [
+        "Mevki: Forvet",
+        "Ülke: Arjantin"
+      ],
+      "national_goals": 56
+    },
+    {
+      "external_key": "enwiki:Steven Gerrard",
+      "deck": "footballers-world-2",
+      "title": "Steven Gerrard",
+      "subtitle": "İngiltere · Orta saha",
+      "title_lang": "tr",
+      "popularity": 85,
+      "source_url": "https://en.wikipedia.org/w/index.php?title=Steven_Gerrard&oldid=1386962609",
+      "birth_date": "1980-05-30",
+      "tags": [
+        "Mevki: Orta saha",
+        "Ülke: İngiltere"
+      ],
+      "national_goals": 21
+    },
+    {
+      "external_key": "enwiki:Raúl González",
+      "deck": "footballers-world-2",
+      "title": "Raúl González",
+      "subtitle": "İspanya · Forvet",
+      "title_lang": "tr",
+      "popularity": 75,
+      "source_url": "https://en.wikipedia.org/w/index.php?title=Ra%C3%BAl_Gonz%C3%A1lez&oldid=1390311626",
+      "birth_date": "1977-06-27",
+      "tags": [
+        "Mevki: Forvet",
+        "Ülke: İspanya"
+      ],
+      "national_goals": 44
     }
   ]
 }
