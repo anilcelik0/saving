@@ -1,0 +1,532 @@
+{
+ "card_type": "celestial",
+ "definition": {
+  "key": "celestial",
+  "name": "Gök cismi",
+  "emoji": "🪐",
+  "description": "Güneş Sistemi'nin gezegenleri, cüce gezegenleri ve tanınmış uyduları. Çap = 2 × ortalama (hacimsel) yarıçap. Gezegen destesi: yarıçap İngilizce Vikipedi \"List of Solar System objects by size\", Güneş'e ortalama uzaklık (yarı büyük eksen) \"List of gravitationally rounded objects of the Solar System\". Uydu destesi: NASA JPL SSD \"Planetary Satellite Physical Parameters\" (ortalama yarıçap) ve \"Planetary Satellite Mean Elements\" (yarı büyük eksen a). Okunma 2026-12-09.",
+  "attributes": [
+   {
+    "key": "diameter_km",
+    "name": "Çap",
+    "value_type": "number",
+    "unit": "km",
+    "decimal_places": 0,
+    "lower_label": "daha küçük",
+    "higher_label": "daha büyük",
+    "required": true
+   },
+   {
+    "key": "sun_distance_mkm",
+    "name": "Güneş'e uzaklık",
+    "value_type": "number",
+    "unit": "milyon km",
+    "decimal_places": 1,
+    "lower_label": "daha yakın",
+    "higher_label": "daha uzak",
+    "required": false
+   },
+   {
+    "key": "planet_distance_km",
+    "name": "Gezegenine uzaklık",
+    "value_type": "number",
+    "unit": "km",
+    "decimal_places": 0,
+    "lower_label": "daha yakın",
+    "higher_label": "daha uzak",
+    "required": false
+   }
+  ],
+  "fields": []
+ },
+ "decks": [
+  {
+   "key": "celestial-planets-1",
+   "name": "Gezegenler ve cüce gezegenler",
+   "category": [
+    "Bilim",
+    "Uzay",
+    "Gök cisimleri",
+    "Gezegenler ve cüce gezegenler"
+   ],
+   "attributes": [
+    "diameter_km",
+    "sun_distance_mkm"
+   ],
+   "price": null
+  },
+  {
+   "key": "celestial-moons-1",
+   "name": "Uydular",
+   "category": [
+    "Bilim",
+    "Uzay",
+    "Gök cisimleri",
+    "Uydular"
+   ],
+   "attributes": [
+    "diameter_km",
+    "planet_distance_km"
+   ],
+   "price": null
+  }
+ ],
+ "cards": [
+  {
+   "external_key": "enwiki:Mercury (planet)",
+   "subject_key": "merkur",
+   "deck": "celestial-planets-1",
+   "title": "Merkür",
+   "subtitle": "Kayalık gezegen",
+   "title_lang": "tr",
+   "popularity": 80,
+   "tags": [
+    "Gök cismi: Gezegen"
+   ],
+   "source_url": "https://en.wikipedia.org/wiki/List_of_Solar_System_objects_by_size",
+   "diameter_km": 4879,
+   "sun_distance_mkm": 57.9,
+   "sources": {
+    "diameter_km": "https://en.wikipedia.org/wiki/List_of_Solar_System_objects_by_size",
+    "sun_distance_mkm": "https://en.wikipedia.org/wiki/List_of_gravitationally_rounded_objects_of_the_Solar_System"
+   }
+  },
+  {
+   "external_key": "enwiki:Venus",
+   "subject_key": "venus",
+   "deck": "celestial-planets-1",
+   "title": "Venüs",
+   "subtitle": "Kayalık gezegen",
+   "title_lang": "tr",
+   "popularity": 82,
+   "tags": [
+    "Gök cismi: Gezegen"
+   ],
+   "source_url": "https://en.wikipedia.org/wiki/List_of_Solar_System_objects_by_size",
+   "diameter_km": 12104,
+   "sun_distance_mkm": 108.2,
+   "sources": {
+    "diameter_km": "https://en.wikipedia.org/wiki/List_of_Solar_System_objects_by_size",
+    "sun_distance_mkm": "https://en.wikipedia.org/wiki/List_of_gravitationally_rounded_objects_of_the_Solar_System"
+   }
+  },
+  {
+   "external_key": "enwiki:Earth",
+   "subject_key": "dunya",
+   "deck": "celestial-planets-1",
+   "title": "Dünya",
+   "subtitle": "Yaşadığımız gezegen",
+   "title_lang": "tr",
+   "popularity": 95,
+   "tags": [
+    "Gök cismi: Gezegen"
+   ],
+   "source_url": "https://en.wikipedia.org/wiki/List_of_Solar_System_objects_by_size",
+   "diameter_km": 12742,
+   "sun_distance_mkm": 149.6,
+   "sources": {
+    "diameter_km": "https://en.wikipedia.org/wiki/List_of_Solar_System_objects_by_size",
+    "sun_distance_mkm": "https://en.wikipedia.org/wiki/List_of_gravitationally_rounded_objects_of_the_Solar_System"
+   }
+  },
+  {
+   "external_key": "enwiki:Mars",
+   "subject_key": "mars",
+   "deck": "celestial-planets-1",
+   "title": "Mars",
+   "subtitle": "Kızıl gezegen",
+   "title_lang": "tr",
+   "popularity": 92,
+   "tags": [
+    "Gök cismi: Gezegen"
+   ],
+   "source_url": "https://en.wikipedia.org/wiki/List_of_Solar_System_objects_by_size",
+   "diameter_km": 6779,
+   "sun_distance_mkm": 227.9,
+   "sources": {
+    "diameter_km": "https://en.wikipedia.org/wiki/List_of_Solar_System_objects_by_size",
+    "sun_distance_mkm": "https://en.wikipedia.org/wiki/List_of_gravitationally_rounded_objects_of_the_Solar_System"
+   }
+  },
+  {
+   "external_key": "enwiki:Jupiter",
+   "subject_key": "jupiter",
+   "deck": "celestial-planets-1",
+   "title": "Jüpiter",
+   "subtitle": "Gaz devi",
+   "title_lang": "tr",
+   "popularity": 90,
+   "tags": [
+    "Gök cismi: Gezegen"
+   ],
+   "source_url": "https://en.wikipedia.org/wiki/List_of_Solar_System_objects_by_size",
+   "diameter_km": 139772,
+   "sun_distance_mkm": 778.4,
+   "sources": {
+    "diameter_km": "https://en.wikipedia.org/wiki/List_of_Solar_System_objects_by_size",
+    "sun_distance_mkm": "https://en.wikipedia.org/wiki/List_of_gravitationally_rounded_objects_of_the_Solar_System"
+   }
+  },
+  {
+   "external_key": "enwiki:Saturn",
+   "subject_key": "saturn",
+   "deck": "celestial-planets-1",
+   "title": "Satürn",
+   "subtitle": "Gaz devi · halkalı",
+   "title_lang": "tr",
+   "popularity": 88,
+   "tags": [
+    "Gök cismi: Gezegen"
+   ],
+   "source_url": "https://en.wikipedia.org/wiki/List_of_Solar_System_objects_by_size",
+   "diameter_km": 116464,
+   "sun_distance_mkm": 1426.7,
+   "sources": {
+    "diameter_km": "https://en.wikipedia.org/wiki/List_of_Solar_System_objects_by_size",
+    "sun_distance_mkm": "https://en.wikipedia.org/wiki/List_of_gravitationally_rounded_objects_of_the_Solar_System"
+   }
+  },
+  {
+   "external_key": "enwiki:Uranus",
+   "subject_key": "uranus",
+   "deck": "celestial-planets-1",
+   "title": "Uranüs",
+   "subtitle": "Buz devi",
+   "title_lang": "tr",
+   "popularity": 72,
+   "tags": [
+    "Gök cismi: Gezegen"
+   ],
+   "source_url": "https://en.wikipedia.org/wiki/List_of_Solar_System_objects_by_size",
+   "diameter_km": 50724,
+   "sun_distance_mkm": 2871.0,
+   "sources": {
+    "diameter_km": "https://en.wikipedia.org/wiki/List_of_Solar_System_objects_by_size",
+    "sun_distance_mkm": "https://en.wikipedia.org/wiki/List_of_gravitationally_rounded_objects_of_the_Solar_System"
+   }
+  },
+  {
+   "external_key": "enwiki:Neptune",
+   "subject_key": "neptun",
+   "deck": "celestial-planets-1",
+   "title": "Neptün",
+   "subtitle": "Buz devi",
+   "title_lang": "tr",
+   "popularity": 74,
+   "tags": [
+    "Gök cismi: Gezegen"
+   ],
+   "source_url": "https://en.wikipedia.org/wiki/List_of_Solar_System_objects_by_size",
+   "diameter_km": 49244,
+   "sun_distance_mkm": 4498.3,
+   "sources": {
+    "diameter_km": "https://en.wikipedia.org/wiki/List_of_Solar_System_objects_by_size",
+    "sun_distance_mkm": "https://en.wikipedia.org/wiki/List_of_gravitationally_rounded_objects_of_the_Solar_System"
+   }
+  },
+  {
+   "external_key": "enwiki:Pluto",
+   "subject_key": "pluton",
+   "deck": "celestial-planets-1",
+   "title": "Plüton",
+   "subtitle": "Cüce gezegen · 1930'da keşfedildi",
+   "title_lang": "tr",
+   "popularity": 78,
+   "tags": [
+    "Gök cismi: Cüce gezegen"
+   ],
+   "source_url": "https://en.wikipedia.org/wiki/List_of_Solar_System_objects_by_size",
+   "diameter_km": 2377,
+   "sun_distance_mkm": 5906.4,
+   "sources": {
+    "diameter_km": "https://en.wikipedia.org/wiki/List_of_Solar_System_objects_by_size",
+    "sun_distance_mkm": "https://en.wikipedia.org/wiki/List_of_gravitationally_rounded_objects_of_the_Solar_System"
+   }
+  },
+  {
+   "external_key": "enwiki:Ceres (dwarf planet)",
+   "subject_key": "ceres",
+   "deck": "celestial-planets-1",
+   "title": "Ceres",
+   "subtitle": "Cüce gezegen · 1801'de keşfedildi",
+   "title_lang": "tr",
+   "popularity": 30,
+   "tags": [
+    "Gök cismi: Cüce gezegen"
+   ],
+   "source_url": "https://en.wikipedia.org/wiki/List_of_Solar_System_objects_by_size",
+   "diameter_km": 939,
+   "sun_distance_mkm": 413.7,
+   "sources": {
+    "diameter_km": "https://en.wikipedia.org/wiki/List_of_Solar_System_objects_by_size",
+    "sun_distance_mkm": "https://en.wikipedia.org/wiki/List_of_gravitationally_rounded_objects_of_the_Solar_System"
+   }
+  },
+  {
+   "external_key": "enwiki:Haumea",
+   "subject_key": "haumea",
+   "deck": "celestial-planets-1",
+   "title": "Haumea",
+   "subtitle": "Cüce gezegen · 2004'te keşfedildi",
+   "title_lang": "tr",
+   "popularity": 15,
+   "tags": [
+    "Gök cismi: Cüce gezegen"
+   ],
+   "source_url": "https://en.wikipedia.org/wiki/List_of_Solar_System_objects_by_size",
+   "diameter_km": 1544,
+   "sun_distance_mkm": 6484.0,
+   "sources": {
+    "diameter_km": "https://en.wikipedia.org/wiki/List_of_Solar_System_objects_by_size",
+    "sun_distance_mkm": "https://en.wikipedia.org/wiki/List_of_gravitationally_rounded_objects_of_the_Solar_System"
+   }
+  },
+  {
+   "external_key": "enwiki:Makemake",
+   "subject_key": "makemake",
+   "deck": "celestial-planets-1",
+   "title": "Makemake",
+   "subtitle": "Cüce gezegen · 2005'te keşfedildi",
+   "title_lang": "tr",
+   "popularity": 15,
+   "tags": [
+    "Gök cismi: Cüce gezegen"
+   ],
+   "source_url": "https://en.wikipedia.org/wiki/List_of_Solar_System_objects_by_size",
+   "diameter_km": 1430,
+   "sun_distance_mkm": 6850.0,
+   "sources": {
+    "diameter_km": "https://en.wikipedia.org/wiki/List_of_Solar_System_objects_by_size",
+    "sun_distance_mkm": "https://en.wikipedia.org/wiki/List_of_gravitationally_rounded_objects_of_the_Solar_System"
+   }
+  },
+  {
+   "external_key": "enwiki:Moon",
+   "subject_key": "ay",
+   "deck": "celestial-moons-1",
+   "title": "Ay",
+   "subtitle": "Dünya'nın uydusu",
+   "title_lang": "tr",
+   "popularity": 98,
+   "tags": [
+    "Gök cismi: Uydu"
+   ],
+   "source_url": "https://ssd.jpl.nasa.gov/sats/phys_par/",
+   "diameter_km": 3475,
+   "planet_distance_km": 384400,
+   "sources": {
+    "diameter_km": "https://ssd.jpl.nasa.gov/sats/phys_par/",
+    "planet_distance_km": "https://ssd.jpl.nasa.gov/sats/elem/"
+   }
+  },
+  {
+   "external_key": "enwiki:Phobos (moon)",
+   "subject_key": "phobos",
+   "deck": "celestial-moons-1",
+   "title": "Phobos",
+   "subtitle": "Mars'ın uydusu",
+   "title_lang": "tr",
+   "popularity": 35,
+   "tags": [
+    "Gök cismi: Uydu"
+   ],
+   "source_url": "https://ssd.jpl.nasa.gov/sats/phys_par/",
+   "diameter_km": 22,
+   "planet_distance_km": 9375,
+   "sources": {
+    "diameter_km": "https://ssd.jpl.nasa.gov/sats/phys_par/",
+    "planet_distance_km": "https://ssd.jpl.nasa.gov/sats/elem/"
+   }
+  },
+  {
+   "external_key": "enwiki:Deimos (moon)",
+   "subject_key": "deimos",
+   "deck": "celestial-moons-1",
+   "title": "Deimos",
+   "subtitle": "Mars'ın uydusu",
+   "title_lang": "tr",
+   "popularity": 32,
+   "tags": [
+    "Gök cismi: Uydu"
+   ],
+   "source_url": "https://ssd.jpl.nasa.gov/sats/phys_par/",
+   "diameter_km": 12,
+   "planet_distance_km": 23457,
+   "sources": {
+    "diameter_km": "https://ssd.jpl.nasa.gov/sats/phys_par/",
+    "planet_distance_km": "https://ssd.jpl.nasa.gov/sats/elem/"
+   }
+  },
+  {
+   "external_key": "enwiki:Io (moon)",
+   "subject_key": "io",
+   "deck": "celestial-moons-1",
+   "title": "Io",
+   "subtitle": "Jüpiter'in uydusu",
+   "title_lang": "tr",
+   "popularity": 45,
+   "tags": [
+    "Gök cismi: Uydu"
+   ],
+   "source_url": "https://ssd.jpl.nasa.gov/sats/phys_par/",
+   "diameter_km": 3643,
+   "planet_distance_km": 421800,
+   "sources": {
+    "diameter_km": "https://ssd.jpl.nasa.gov/sats/phys_par/",
+    "planet_distance_km": "https://ssd.jpl.nasa.gov/sats/elem/"
+   }
+  },
+  {
+   "external_key": "enwiki:Europa (moon)",
+   "subject_key": "europa",
+   "deck": "celestial-moons-1",
+   "title": "Europa",
+   "subtitle": "Jüpiter'in uydusu",
+   "title_lang": "tr",
+   "popularity": 50,
+   "tags": [
+    "Gök cismi: Uydu"
+   ],
+   "source_url": "https://ssd.jpl.nasa.gov/sats/phys_par/",
+   "diameter_km": 3122,
+   "planet_distance_km": 671100,
+   "sources": {
+    "diameter_km": "https://ssd.jpl.nasa.gov/sats/phys_par/",
+    "planet_distance_km": "https://ssd.jpl.nasa.gov/sats/elem/"
+   }
+  },
+  {
+   "external_key": "enwiki:Ganymede (moon)",
+   "subject_key": "ganymede",
+   "deck": "celestial-moons-1",
+   "title": "Ganymede",
+   "subtitle": "Jüpiter'in uydusu",
+   "title_lang": "tr",
+   "popularity": 45,
+   "tags": [
+    "Gök cismi: Uydu"
+   ],
+   "source_url": "https://ssd.jpl.nasa.gov/sats/phys_par/",
+   "diameter_km": 5262,
+   "planet_distance_km": 1070400,
+   "sources": {
+    "diameter_km": "https://ssd.jpl.nasa.gov/sats/phys_par/",
+    "planet_distance_km": "https://ssd.jpl.nasa.gov/sats/elem/"
+   }
+  },
+  {
+   "external_key": "enwiki:Callisto (moon)",
+   "subject_key": "callisto",
+   "deck": "celestial-moons-1",
+   "title": "Kallisto",
+   "subtitle": "Jüpiter'in uydusu",
+   "title_lang": "tr",
+   "popularity": 38,
+   "tags": [
+    "Gök cismi: Uydu"
+   ],
+   "source_url": "https://ssd.jpl.nasa.gov/sats/phys_par/",
+   "diameter_km": 4821,
+   "planet_distance_km": 1882700,
+   "sources": {
+    "diameter_km": "https://ssd.jpl.nasa.gov/sats/phys_par/",
+    "planet_distance_km": "https://ssd.jpl.nasa.gov/sats/elem/"
+   }
+  },
+  {
+   "external_key": "enwiki:Enceladus",
+   "subject_key": "enceladus",
+   "deck": "celestial-moons-1",
+   "title": "Enceladus",
+   "subtitle": "Satürn'ün uydusu",
+   "title_lang": "tr",
+   "popularity": 30,
+   "tags": [
+    "Gök cismi: Uydu"
+   ],
+   "source_url": "https://ssd.jpl.nasa.gov/sats/phys_par/",
+   "diameter_km": 504,
+   "planet_distance_km": 238400,
+   "sources": {
+    "diameter_km": "https://ssd.jpl.nasa.gov/sats/phys_par/",
+    "planet_distance_km": "https://ssd.jpl.nasa.gov/sats/elem/"
+   }
+  },
+  {
+   "external_key": "enwiki:Miranda (moon)",
+   "subject_key": "miranda",
+   "deck": "celestial-moons-1",
+   "title": "Miranda",
+   "subtitle": "Uranüs'ün uydusu",
+   "title_lang": "tr",
+   "popularity": 22,
+   "tags": [
+    "Gök cismi: Uydu"
+   ],
+   "source_url": "https://ssd.jpl.nasa.gov/sats/phys_par/",
+   "diameter_km": 472,
+   "planet_distance_km": 129846,
+   "sources": {
+    "diameter_km": "https://ssd.jpl.nasa.gov/sats/phys_par/",
+    "planet_distance_km": "https://ssd.jpl.nasa.gov/sats/elem/"
+   }
+  },
+  {
+   "external_key": "enwiki:Titania (moon)",
+   "subject_key": "titania",
+   "deck": "celestial-moons-1",
+   "title": "Titania",
+   "subtitle": "Uranüs'ün uydusu",
+   "title_lang": "tr",
+   "popularity": 22,
+   "tags": [
+    "Gök cismi: Uydu"
+   ],
+   "source_url": "https://ssd.jpl.nasa.gov/sats/phys_par/",
+   "diameter_km": 1578,
+   "planet_distance_km": 436298,
+   "sources": {
+    "diameter_km": "https://ssd.jpl.nasa.gov/sats/phys_par/",
+    "planet_distance_km": "https://ssd.jpl.nasa.gov/sats/elem/"
+   }
+  },
+  {
+   "external_key": "enwiki:Triton (moon)",
+   "subject_key": "triton",
+   "deck": "celestial-moons-1",
+   "title": "Triton",
+   "subtitle": "Neptün'ün uydusu",
+   "title_lang": "tr",
+   "popularity": 30,
+   "tags": [
+    "Gök cismi: Uydu"
+   ],
+   "source_url": "https://ssd.jpl.nasa.gov/sats/phys_par/",
+   "diameter_km": 2705,
+   "planet_distance_km": 354800,
+   "sources": {
+    "diameter_km": "https://ssd.jpl.nasa.gov/sats/phys_par/",
+    "planet_distance_km": "https://ssd.jpl.nasa.gov/sats/elem/"
+   }
+  },
+  {
+   "external_key": "enwiki:Charon (moon)",
+   "subject_key": "charon",
+   "deck": "celestial-moons-1",
+   "title": "Charon",
+   "subtitle": "Plüton'un uydusu",
+   "title_lang": "tr",
+   "popularity": 30,
+   "tags": [
+    "Gök cismi: Uydu"
+   ],
+   "source_url": "https://ssd.jpl.nasa.gov/sats/phys_par/",
+   "diameter_km": 1212,
+   "planet_distance_km": 19600,
+   "sources": {
+    "diameter_km": "https://ssd.jpl.nasa.gov/sats/phys_par/",
+    "planet_distance_km": "https://ssd.jpl.nasa.gov/sats/elem/"
+   }
+  }
+ ]
+}
