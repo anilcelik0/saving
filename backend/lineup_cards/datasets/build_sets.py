@@ -254,6 +254,8 @@ def build_provinces() -> None:
 
 
 # ---------------------------------------------------------------- footballers (Süper Lig 100+ goals)
+# Not in BUILDERS: footballers.json is hand-built now (decks per club, birth date, infobox goals); running this
+# would overwrite it with the old flat format.
 WIKI_EN = "https://en.wikipedia.org/w/api.php"
 SCORERS_PAGE = "List_of_Süper_Lig_top_scorers"
 
@@ -425,7 +427,7 @@ def build_films() -> None:
     })
 
 
-BUILDERS = {"provinces": build_provinces, "footballers": build_footballers}  # films.json is hand-built now
+BUILDERS = {"provinces": build_provinces}  # films.json and footballers.json are hand-built now
 
 if __name__ == "__main__":
     sys.stdout.reconfigure(encoding="utf-8")

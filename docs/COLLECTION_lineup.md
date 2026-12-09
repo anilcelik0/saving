@@ -165,7 +165,7 @@ Durum: bekliyor · toplanıyor · yüklendi (deste / kart). Sıra = HIERARCHY s�
 | 9.5 | actors | Oyuncular | yüklendi (4 / 48) |
 | 10.1 | songs | Şarkılar | toplanıyor |
 | 10.2 | albums | Albümler | toplanıyor |
-| 10.3 | singers | Şarkıcılar | bekliyor |
+| 10.3 | singers | Şarkıcılar | toplanıyor |
 | 10.4 | bands | Gruplar | bekliyor |
 | 10.5 | composers | Besteciler | bekliyor |
 | 11.1 | animals | Hayvanlar | bekliyor |
