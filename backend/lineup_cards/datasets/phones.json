@@ -1,0 +1,231 @@
+{
+ "card_type": "phones",
+ "definition": {
+  "key": "phones",
+  "name": "Cep telefonu",
+  "emoji": "📱",
+  "description": "Tarihe geçmiş cep telefonu modelleri. Çıkış yılı: modelin piyasaya ilk çıktığı yıl, İngilizce Vikipedi bilgi kutusu ya da giriş metninden (2026-12-09). Cep telefonunun icadı / ilk cep telefonu görüşmesi (1973) değil, modelin satışa çıkışı.",
+  "attributes": [
+   {
+    "key": "release_year",
+    "name": "Çıkış yılı",
+    "value_type": "date",
+    "unit": "",
+    "decimal_places": 0,
+    "lower_label": "daha eski",
+    "higher_label": "daha yeni",
+    "required": true
+   }
+  ],
+  "fields": []
+ },
+ "decks": [
+  {
+   "key": "phones-1",
+   "name": "Cep telefonları",
+   "category": [
+    "Teknoloji ve İcatlar",
+    "Dijital dünya",
+    "Cep telefonları"
+   ],
+   "attributes": [
+    "release_year"
+   ],
+   "price": null
+  }
+ ],
+ "cards": [
+  {
+   "external_key": "enwiki:Motorola DynaTAC",
+   "subject_key": "phone-motorola-dynatac-8000x",
+   "deck": "phones-1",
+   "title": "Motorola DynaTAC 8000X",
+   "subtitle": "Motorola",
+   "title_lang": "tr",
+   "popularity": 45,
+   "tags": [
+    "Tür: Tuşlu telefon",
+    "Üretici: Motorola",
+    "Ülke: ABD"
+   ],
+   "source_url": "https://en.wikipedia.org/wiki/Motorola_DynaTAC",
+   "release_year": "1983"
+  },
+  {
+   "external_key": "enwiki:IBM Simon",
+   "subject_key": "phone-ibm-simon",
+   "deck": "phones-1",
+   "title": "IBM Simon",
+   "subtitle": "IBM",
+   "title_lang": "tr",
+   "popularity": 25,
+   "tags": [
+    "Tür: Akıllı telefon",
+    "Üretici: IBM",
+    "Ülke: ABD"
+   ],
+   "source_url": "https://en.wikipedia.org/wiki/IBM_Simon",
+   "release_year": "1994"
+  },
+  {
+   "external_key": "enwiki:Motorola StarTAC",
+   "subject_key": "phone-motorola-startac",
+   "deck": "phones-1",
+   "title": "Motorola StarTAC",
+   "subtitle": "Motorola",
+   "title_lang": "tr",
+   "popularity": 45,
+   "tags": [
+    "Tür: Tuşlu telefon",
+    "Üretici: Motorola",
+    "Ülke: ABD"
+   ],
+   "source_url": "https://en.wikipedia.org/wiki/Motorola_StarTAC",
+   "release_year": "1996"
+  },
+  {
+   "external_key": "enwiki:Nokia 8110",
+   "subject_key": "phone-nokia-8110",
+   "deck": "phones-1",
+   "title": "Nokia 8110",
+   "subtitle": "Nokia",
+   "title_lang": "tr",
+   "popularity": 50,
+   "tags": [
+    "Tür: Tuşlu telefon",
+    "Üretici: Nokia",
+    "Ülke: Finlandiya"
+   ],
+   "source_url": "https://en.wikipedia.org/wiki/Nokia_8110",
+   "release_year": "1996"
+  },
+  {
+   "external_key": "enwiki:Nokia 3210",
+   "subject_key": "phone-nokia-3210",
+   "deck": "phones-1",
+   "title": "Nokia 3210",
+   "subtitle": "Nokia",
+   "title_lang": "tr",
+   "popularity": 70,
+   "tags": [
+    "Tür: Tuşlu telefon",
+    "Üretici: Nokia",
+    "Ülke: Finlandiya"
+   ],
+   "source_url": "https://en.wikipedia.org/wiki/Nokia_3210",
+   "release_year": "1999"
+  },
+  {
+   "external_key": "enwiki:Nokia 3310",
+   "subject_key": "phone-nokia-3310",
+   "deck": "phones-1",
+   "title": "Nokia 3310",
+   "subtitle": "Nokia",
+   "title_lang": "tr",
+   "popularity": 90,
+   "tags": [
+    "Tür: Tuşlu telefon",
+    "Üretici: Nokia",
+    "Ülke: Finlandiya"
+   ],
+   "source_url": "https://en.wikipedia.org/wiki/Nokia_3310",
+   "release_year": "2000"
+  },
+  {
+   "external_key": "enwiki:Nokia 1100",
+   "subject_key": "phone-nokia-1100",
+   "deck": "phones-1",
+   "title": "Nokia 1100",
+   "subtitle": "Nokia",
+   "title_lang": "tr",
+   "popularity": 65,
+   "tags": [
+    "Tür: Tuşlu telefon",
+    "Üretici: Nokia",
+    "Ülke: Finlandiya"
+   ],
+   "source_url": "https://en.wikipedia.org/wiki/Nokia_1100",
+   "release_year": "2003"
+  },
+  {
+   "external_key": "enwiki:Motorola Razr V3",
+   "subject_key": "phone-motorola-razr-v3",
+   "deck": "phones-1",
+   "title": "Motorola Razr V3",
+   "subtitle": "Motorola",
+   "title_lang": "tr",
+   "popularity": 60,
+   "tags": [
+    "Tür: Tuşlu telefon",
+    "Üretici: Motorola",
+    "Ülke: ABD"
+   ],
+   "source_url": "https://en.wikipedia.org/wiki/Motorola_Razr_V3",
+   "release_year": "2004"
+  },
+  {
+   "external_key": "enwiki:IPhone (1st generation)",
+   "subject_key": "phone-iphone-1",
+   "deck": "phones-1",
+   "title": "iPhone (ilk model)",
+   "subtitle": "Apple",
+   "title_lang": "tr",
+   "popularity": 90,
+   "tags": [
+    "Tür: Akıllı telefon",
+    "Üretici: Apple",
+    "Ülke: ABD"
+   ],
+   "source_url": "https://en.wikipedia.org/wiki/IPhone_(1st_generation)",
+   "release_year": "2007"
+  },
+  {
+   "external_key": "enwiki:HTC Dream",
+   "subject_key": "phone-htc-dream",
+   "deck": "phones-1",
+   "title": "HTC Dream (T-Mobile G1)",
+   "subtitle": "HTC",
+   "title_lang": "tr",
+   "popularity": 35,
+   "tags": [
+    "Tür: Akıllı telefon",
+    "Üretici: HTC",
+    "Ülke: Tayvan"
+   ],
+   "source_url": "https://en.wikipedia.org/wiki/HTC_Dream",
+   "release_year": "2008"
+  },
+  {
+   "external_key": "enwiki:Samsung Galaxy S (1st generation)",
+   "subject_key": "phone-samsung-galaxy-s",
+   "deck": "phones-1",
+   "title": "Samsung Galaxy S (ilk model)",
+   "subtitle": "Samsung",
+   "title_lang": "tr",
+   "popularity": 70,
+   "tags": [
+    "Tür: Akıllı telefon",
+    "Üretici: Samsung",
+    "Ülke: Güney Kore"
+   ],
+   "source_url": "https://en.wikipedia.org/wiki/Samsung_Galaxy_S_(1st_generation)",
+   "release_year": "2010"
+  },
+  {
+   "external_key": "enwiki:Samsung Galaxy Note (1st generation)",
+   "subject_key": "phone-samsung-galaxy-note",
+   "deck": "phones-1",
+   "title": "Samsung Galaxy Note (ilk model)",
+   "subtitle": "Samsung",
+   "title_lang": "tr",
+   "popularity": 60,
+   "tags": [
+    "Tür: Akıllı telefon",
+    "Üretici: Samsung",
+    "Ülke: Güney Kore"
+   ],
+   "source_url": "https://en.wikipedia.org/wiki/Samsung_Galaxy_Note_(1st_generation)",
+   "release_year": "2011"
+  }
+ ]
+}

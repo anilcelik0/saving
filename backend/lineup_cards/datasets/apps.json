@@ -1,0 +1,434 @@
+{
+ "card_type": "apps",
+ "definition": {
+  "key": "apps",
+  "name": "Uygulama ve site",
+  "emoji": "📱",
+  "description": "Tanınmış uygulamalar, sosyal medya ve internet hizmetleri. Çıkış yılı: hizmetin ilk yayına çıktığı yıl (bilgi kutusundaki launched / released; yalnızca kuruluş yılı verilen Türk hizmetlerinde (Yemeksepeti, Trendyol, Getir) şirket ve hizmet aynı yıl başladı), İngilizce Vikipedi'den (2026-12-09). Kullanıcı sayısı yok.",
+  "attributes": [
+   {
+    "key": "release_year",
+    "name": "Çıkış yılı",
+    "value_type": "date",
+    "unit": "",
+    "decimal_places": 0,
+    "lower_label": "daha eski",
+    "higher_label": "daha yeni",
+    "required": true
+   }
+  ],
+  "fields": []
+ },
+ "decks": [
+  {
+   "key": "apps-social-1",
+   "name": "Sosyal medya",
+   "category": [
+    "Teknoloji ve İcatlar",
+    "Dijital dünya",
+    "Uygulamalar ve sosyal medya"
+   ],
+   "attributes": [
+    "release_year"
+   ],
+   "price": null
+  },
+  {
+   "key": "apps-services-1",
+   "name": "Uygulamalar ve siteler",
+   "category": [
+    "Teknoloji ve İcatlar",
+    "Dijital dünya",
+    "Uygulamalar ve sosyal medya"
+   ],
+   "attributes": [
+    "release_year"
+   ],
+   "price": null
+  }
+ ],
+ "cards": [
+  {
+   "external_key": "enwiki:LinkedIn",
+   "subject_key": "app-linkedin",
+   "deck": "apps-social-1",
+   "title": "LinkedIn",
+   "subtitle": "Microsoft",
+   "title_lang": "tr",
+   "popularity": 60,
+   "tags": [
+    "Tür: İş ağı",
+    "Üretici: Microsoft",
+    "Ülke: ABD"
+   ],
+   "source_url": "https://en.wikipedia.org/wiki/LinkedIn",
+   "release_year": "2003"
+  },
+  {
+   "external_key": "enwiki:Skype",
+   "subject_key": "app-skype",
+   "deck": "apps-social-1",
+   "title": "Skype",
+   "subtitle": "Skype Technologies · Microsoft",
+   "title_lang": "tr",
+   "popularity": 65,
+   "tags": [
+    "Tür: Görüntülü görüşme",
+    "Üretici: Microsoft"
+   ],
+   "source_url": "https://en.wikipedia.org/wiki/Skype",
+   "release_year": "2003"
+  },
+  {
+   "external_key": "enwiki:Facebook",
+   "subject_key": "app-facebook",
+   "deck": "apps-social-1",
+   "title": "Facebook",
+   "subtitle": "Meta",
+   "title_lang": "tr",
+   "popularity": 95,
+   "tags": [
+    "Tür: Sosyal ağ",
+    "Üretici: Meta",
+    "Ülke: ABD"
+   ],
+   "source_url": "https://en.wikipedia.org/wiki/Facebook",
+   "release_year": "2004"
+  },
+  {
+   "external_key": "enwiki:YouTube",
+   "subject_key": "app-youtube",
+   "deck": "apps-social-1",
+   "title": "YouTube",
+   "subtitle": "Google",
+   "title_lang": "tr",
+   "popularity": 95,
+   "tags": [
+    "Tür: Video paylaşımı",
+    "Üretici: Google",
+    "Ülke: ABD"
+   ],
+   "source_url": "https://en.wikipedia.org/wiki/YouTube",
+   "release_year": "2005"
+  },
+  {
+   "external_key": "enwiki:Reddit",
+   "subject_key": "app-reddit",
+   "deck": "apps-social-1",
+   "title": "Reddit",
+   "subtitle": "Reddit, Inc.",
+   "title_lang": "tr",
+   "popularity": 45,
+   "tags": [
+    "Tür: Forum",
+    "Üretici: Reddit, Inc.",
+    "Ülke: ABD"
+   ],
+   "source_url": "https://en.wikipedia.org/wiki/Reddit",
+   "release_year": "2005"
+  },
+  {
+   "external_key": "enwiki:X (social network)",
+   "subject_key": "app-twitter",
+   "deck": "apps-social-1",
+   "title": "Twitter (X)",
+   "subtitle": "X Corp.",
+   "title_lang": "tr",
+   "popularity": 90,
+   "tags": [
+    "Tür: Sosyal ağ",
+    "Üretici: X Corp.",
+    "Ülke: ABD"
+   ],
+   "source_url": "https://en.wikipedia.org/wiki/X_(social_network)",
+   "release_year": "2006"
+  },
+  {
+   "external_key": "enwiki:WhatsApp",
+   "subject_key": "app-whatsapp",
+   "deck": "apps-social-1",
+   "title": "WhatsApp",
+   "subtitle": "Meta",
+   "title_lang": "tr",
+   "popularity": 95,
+   "tags": [
+    "Tür: Mesajlaşma",
+    "Üretici: Meta",
+    "Ülke: ABD"
+   ],
+   "source_url": "https://en.wikipedia.org/wiki/WhatsApp",
+   "release_year": "2009"
+  },
+  {
+   "external_key": "enwiki:Instagram",
+   "subject_key": "app-instagram",
+   "deck": "apps-social-1",
+   "title": "Instagram",
+   "subtitle": "Meta",
+   "title_lang": "tr",
+   "popularity": 95,
+   "tags": [
+    "Tür: Fotoğraf paylaşımı",
+    "Üretici: Meta",
+    "Ülke: ABD"
+   ],
+   "source_url": "https://en.wikipedia.org/wiki/Instagram",
+   "release_year": "2010"
+  },
+  {
+   "external_key": "enwiki:Snapchat",
+   "subject_key": "app-snapchat",
+   "deck": "apps-social-1",
+   "title": "Snapchat",
+   "subtitle": "Snap Inc.",
+   "title_lang": "tr",
+   "popularity": 70,
+   "tags": [
+    "Tür: Fotoğraf paylaşımı",
+    "Üretici: Snap Inc.",
+    "Ülke: ABD"
+   ],
+   "source_url": "https://en.wikipedia.org/wiki/Snapchat",
+   "release_year": "2011"
+  },
+  {
+   "external_key": "enwiki:Telegram (software)",
+   "subject_key": "app-telegram",
+   "deck": "apps-social-1",
+   "title": "Telegram",
+   "subtitle": "Telegram FZ-LLC",
+   "title_lang": "tr",
+   "popularity": 80,
+   "tags": [
+    "Tür: Mesajlaşma",
+    "Üretici: Telegram FZ-LLC"
+   ],
+   "source_url": "https://en.wikipedia.org/wiki/Telegram_(software)",
+   "release_year": "2013"
+  },
+  {
+   "external_key": "enwiki:Discord",
+   "subject_key": "app-discord",
+   "deck": "apps-social-1",
+   "title": "Discord",
+   "subtitle": "Discord Inc.",
+   "title_lang": "tr",
+   "popularity": 65,
+   "tags": [
+    "Tür: Mesajlaşma",
+    "Üretici: Discord Inc.",
+    "Ülke: ABD"
+   ],
+   "source_url": "https://en.wikipedia.org/wiki/Discord",
+   "release_year": "2015"
+  },
+  {
+   "external_key": "enwiki:TikTok",
+   "subject_key": "app-tiktok",
+   "deck": "apps-social-1",
+   "title": "TikTok",
+   "subtitle": "ByteDance",
+   "title_lang": "tr",
+   "popularity": 90,
+   "tags": [
+    "Tür: Video paylaşımı",
+    "Üretici: ByteDance",
+    "Ülke: Çin"
+   ],
+   "source_url": "https://en.wikipedia.org/wiki/TikTok",
+   "release_year": "2016"
+  },
+  {
+   "external_key": "enwiki:Ekşi Sözlük",
+   "subject_key": "app-eksi-sozluk",
+   "deck": "apps-services-1",
+   "title": "Ekşi Sözlük",
+   "subtitle": "Ekşi Teknoloji",
+   "title_lang": "tr",
+   "popularity": 75,
+   "tags": [
+    "Tür: Forum",
+    "Üretici: Ekşi Teknoloji",
+    "Ülke: Türkiye"
+   ],
+   "source_url": "https://en.wikipedia.org/wiki/Ekşi_Sözlük",
+   "release_year": "1999"
+  },
+  {
+   "external_key": "enwiki:Sahibinden.com",
+   "subject_key": "app-sahibinden",
+   "deck": "apps-services-1",
+   "title": "sahibinden.com",
+   "subtitle": "Taner Aksoy",
+   "title_lang": "tr",
+   "popularity": 85,
+   "tags": [
+    "Tür: İlan sitesi",
+    "Üretici: Taner Aksoy",
+    "Ülke: Türkiye"
+   ],
+   "source_url": "https://en.wikipedia.org/wiki/Sahibinden.com",
+   "release_year": "2000"
+  },
+  {
+   "external_key": "enwiki:Wikipedia",
+   "subject_key": "app-wikipedia",
+   "deck": "apps-services-1",
+   "title": "Vikipedi",
+   "subtitle": "Wikimedia Vakfı",
+   "title_lang": "tr",
+   "popularity": 85,
+   "tags": [
+    "Tür: Ansiklopedi",
+    "Üretici: Wikimedia Vakfı",
+    "Ülke: ABD"
+   ],
+   "source_url": "https://en.wikipedia.org/wiki/Wikipedia",
+   "release_year": "2001"
+  },
+  {
+   "external_key": "enwiki:Yemeksepeti",
+   "subject_key": "app-yemeksepeti",
+   "deck": "apps-services-1",
+   "title": "Yemeksepeti",
+   "subtitle": "Delivery Hero",
+   "title_lang": "tr",
+   "popularity": 90,
+   "tags": [
+    "Tür: Yemek siparişi",
+    "Üretici: Delivery Hero",
+    "Ülke: Türkiye"
+   ],
+   "source_url": "https://en.wikipedia.org/wiki/Yemeksepeti",
+   "release_year": "2001"
+  },
+  {
+   "external_key": "enwiki:Gmail",
+   "subject_key": "app-gmail",
+   "deck": "apps-services-1",
+   "title": "Gmail",
+   "subtitle": "Google",
+   "title_lang": "tr",
+   "popularity": 85,
+   "tags": [
+    "Tür: E-posta",
+    "Üretici: Google",
+    "Ülke: ABD"
+   ],
+   "source_url": "https://en.wikipedia.org/wiki/Gmail",
+   "release_year": "2004"
+  },
+  {
+   "external_key": "enwiki:Google Maps",
+   "subject_key": "app-google-maps",
+   "deck": "apps-services-1",
+   "title": "Google Haritalar",
+   "subtitle": "Google",
+   "title_lang": "tr",
+   "popularity": 85,
+   "tags": [
+    "Tür: Harita",
+    "Üretici: Google",
+    "Ülke: ABD"
+   ],
+   "source_url": "https://en.wikipedia.org/wiki/Google_Maps",
+   "release_year": "2005"
+  },
+  {
+   "external_key": "enwiki:Google Translate",
+   "subject_key": "app-google-translate",
+   "deck": "apps-services-1",
+   "title": "Google Çeviri",
+   "subtitle": "Google",
+   "title_lang": "tr",
+   "popularity": 85,
+   "tags": [
+    "Tür: Çeviri",
+    "Üretici: Google",
+    "Ülke: ABD"
+   ],
+   "source_url": "https://en.wikipedia.org/wiki/Google_Translate",
+   "release_year": "2006"
+  },
+  {
+   "external_key": "enwiki:Spotify",
+   "subject_key": "app-spotify",
+   "deck": "apps-services-1",
+   "title": "Spotify",
+   "subtitle": "Spotify AB",
+   "title_lang": "tr",
+   "popularity": 85,
+   "tags": [
+    "Tür: Müzik",
+    "Üretici: Spotify AB",
+    "Ülke: İsveç"
+   ],
+   "source_url": "https://en.wikipedia.org/wiki/Spotify",
+   "release_year": "2008"
+  },
+  {
+   "external_key": "enwiki:Trendyol",
+   "subject_key": "app-trendyol",
+   "deck": "apps-services-1",
+   "title": "Trendyol",
+   "subtitle": "Trendyol Grup",
+   "title_lang": "tr",
+   "popularity": 90,
+   "tags": [
+    "Tür: E-ticaret",
+    "Üretici: Trendyol Grup",
+    "Ülke: Türkiye"
+   ],
+   "source_url": "https://en.wikipedia.org/wiki/Trendyol",
+   "release_year": "2010"
+  },
+  {
+   "external_key": "enwiki:BiP (software)",
+   "subject_key": "app-bip",
+   "deck": "apps-services-1",
+   "title": "BiP",
+   "subtitle": "Turkcell",
+   "title_lang": "tr",
+   "popularity": 65,
+   "tags": [
+    "Tür: Mesajlaşma",
+    "Üretici: Turkcell",
+    "Ülke: Türkiye"
+   ],
+   "source_url": "https://en.wikipedia.org/wiki/BiP_(software)",
+   "release_year": "2013"
+  },
+  {
+   "external_key": "enwiki:Getir",
+   "subject_key": "app-getir",
+   "deck": "apps-services-1",
+   "title": "Getir",
+   "subtitle": "Getir",
+   "title_lang": "tr",
+   "popularity": 85,
+   "tags": [
+    "Tür: Hızlı teslimat",
+    "Üretici: Getir",
+    "Ülke: Türkiye"
+   ],
+   "source_url": "https://en.wikipedia.org/wiki/Getir",
+   "release_year": "2015"
+  },
+  {
+   "external_key": "enwiki:ChatGPT",
+   "subject_key": "app-chatgpt",
+   "deck": "apps-services-1",
+   "title": "ChatGPT",
+   "subtitle": "OpenAI",
+   "title_lang": "tr",
+   "popularity": 85,
+   "tags": [
+    "Tür: Yapay zekâ sohbet",
+    "Üretici: OpenAI",
+    "Ülke: ABD"
+   ],
+   "source_url": "https://en.wikipedia.org/wiki/ChatGPT",
+   "release_year": "2022"
+  }
+ ]
+}
