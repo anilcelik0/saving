@@ -1,0 +1,890 @@
+{
+  "card_type": "discoveries",
+  "definition": {
+    "key": "discoveries",
+    "name": "Bilimsel keşif",
+    "emoji": "🔬",
+    "description": "Doğada bulunan şeylerin (parçacık, ışınım, element, hücre, mikrop, molekül, fosil) ve doğa yasalarının keşfi. Keşif yılı: her keşfin İngilizce Vikipedi maddesinde keşif / yayın için verilen yıl (okunma 2026-12-09). Yapılan şeyler (icatlar) Teknoloji > İcatlar'da.",
+    "attributes": [
+      {
+        "key": "discovery_year",
+        "name": "Keşif yılı",
+        "value_type": "date",
+        "unit": "",
+        "decimal_places": 0,
+        "lower_label": "daha eski",
+        "higher_label": "daha yeni",
+        "required": true
+      }
+    ],
+    "fields": []
+  },
+  "decks": [
+    {
+      "key": "discoveries-physics-chemistry-1",
+      "name": "Fizik ve kimya",
+      "category": [
+        "Bilim",
+        "Bilim insanları ve keşifler",
+        "Bilimsel keşifler",
+        "Fizik ve kimya"
+      ],
+      "attributes": [
+        "discovery_year"
+      ],
+      "price": null
+    },
+    {
+      "key": "discoveries-physics-chemistry-2",
+      "name": "Fizik ve kimya 2",
+      "category": [
+        "Bilim",
+        "Bilim insanları ve keşifler",
+        "Bilimsel keşifler",
+        "Fizik ve kimya"
+      ],
+      "attributes": [
+        "discovery_year"
+      ],
+      "price": null
+    },
+    {
+      "key": "discoveries-biology-medicine-1",
+      "name": "Biyoloji ve tıp",
+      "category": [
+        "Bilim",
+        "Bilim insanları ve keşifler",
+        "Bilimsel keşifler",
+        "Biyoloji ve tıp"
+      ],
+      "attributes": [
+        "discovery_year"
+      ],
+      "price": null
+    },
+    {
+      "key": "discoveries-biology-medicine-2",
+      "name": "Biyoloji ve tıp 2",
+      "category": [
+        "Bilim",
+        "Bilim insanları ve keşifler",
+        "Bilimsel keşifler",
+        "Biyoloji ve tıp"
+      ],
+      "attributes": [
+        "discovery_year"
+      ],
+      "price": null
+    }
+  ],
+  "cards": [
+    {
+      "external_key": "enwiki:Boyle's law",
+      "subject_key": "boyle-yasasi",
+      "deck": "discoveries-physics-chemistry-1",
+      "title": "Boyle yasası",
+      "subtitle": "Robert Boyle",
+      "title_lang": "tr",
+      "popularity": 55,
+      "tags": [
+        "Alan: Fizik"
+      ],
+      "source_url": "https://en.wikipedia.org/wiki/Boyle's_law",
+      "discovery_year": "1662",
+      "sources": {
+        "discovery_year": "https://en.wikipedia.org/wiki/Boyle's_law"
+      }
+    },
+    {
+      "external_key": "enwiki:Uranium",
+      "subject_key": "uranyum",
+      "deck": "discoveries-physics-chemistry-1",
+      "title": "Uranyum elementi",
+      "subtitle": "Martin Heinrich Klaproth",
+      "title_lang": "tr",
+      "popularity": 60,
+      "tags": [
+        "Alan: Kimya"
+      ],
+      "source_url": "https://en.wikipedia.org/wiki/Uranium",
+      "discovery_year": "1789",
+      "sources": {
+        "discovery_year": "https://en.wikipedia.org/wiki/Uranium"
+      }
+    },
+    {
+      "external_key": "enwiki:Infrared",
+      "subject_key": "kizilotesi-isinim",
+      "deck": "discoveries-physics-chemistry-1",
+      "title": "Kızılötesi ışınım",
+      "subtitle": "William Herschel",
+      "title_lang": "tr",
+      "popularity": 60,
+      "tags": [
+        "Alan: Fizik"
+      ],
+      "source_url": "https://en.wikipedia.org/wiki/Infrared",
+      "discovery_year": "1800",
+      "sources": {
+        "discovery_year": "https://en.wikipedia.org/wiki/Infrared"
+      }
+    },
+    {
+      "external_key": "enwiki:Electromagnetic induction",
+      "subject_key": "elektromanyetik-induksiyon",
+      "deck": "discoveries-physics-chemistry-1",
+      "title": "Elektromanyetik indüksiyon",
+      "subtitle": "Michael Faraday",
+      "title_lang": "tr",
+      "popularity": 55,
+      "tags": [
+        "Alan: Fizik"
+      ],
+      "source_url": "https://en.wikipedia.org/wiki/Electromagnetic_induction",
+      "discovery_year": "1831",
+      "sources": {
+        "discovery_year": "https://en.wikipedia.org/wiki/Electromagnetic_induction"
+      }
+    },
+    {
+      "external_key": "enwiki:Periodic table",
+      "subject_key": "periyodik-tablo",
+      "deck": "discoveries-physics-chemistry-1",
+      "title": "Periyodik tablo",
+      "subtitle": "Dmitri Mendeleyev",
+      "title_lang": "tr",
+      "popularity": 85,
+      "tags": [
+        "Alan: Kimya"
+      ],
+      "source_url": "https://en.wikipedia.org/wiki/Periodic_table",
+      "discovery_year": "1869",
+      "sources": {
+        "discovery_year": "https://en.wikipedia.org/wiki/Periodic_table"
+      }
+    },
+    {
+      "external_key": "enwiki:X-ray",
+      "subject_key": "x-isinlari",
+      "deck": "discoveries-physics-chemistry-1",
+      "title": "X ışınları",
+      "subtitle": "Wilhelm Röntgen",
+      "title_lang": "tr",
+      "popularity": 85,
+      "tags": [
+        "Alan: Fizik"
+      ],
+      "source_url": "https://en.wikipedia.org/wiki/X-ray",
+      "discovery_year": "1895",
+      "sources": {
+        "discovery_year": "https://en.wikipedia.org/wiki/X-ray"
+      }
+    },
+    {
+      "external_key": "enwiki:Electron",
+      "subject_key": "elektron",
+      "deck": "discoveries-physics-chemistry-1",
+      "title": "Elektron",
+      "subtitle": "J. J. Thomson",
+      "title_lang": "tr",
+      "popularity": 80,
+      "tags": [
+        "Alan: Fizik"
+      ],
+      "source_url": "https://en.wikipedia.org/wiki/Electron",
+      "discovery_year": "1897",
+      "sources": {
+        "discovery_year": "https://en.wikipedia.org/wiki/Electron"
+      }
+    },
+    {
+      "external_key": "enwiki:Rutherford model",
+      "subject_key": "atom-cekirdegi",
+      "deck": "discoveries-physics-chemistry-1",
+      "title": "Atom çekirdeği",
+      "subtitle": "Ernest Rutherford",
+      "title_lang": "tr",
+      "popularity": 70,
+      "tags": [
+        "Alan: Fizik"
+      ],
+      "source_url": "https://en.wikipedia.org/wiki/Rutherford_model",
+      "discovery_year": "1911",
+      "sources": {
+        "discovery_year": "https://en.wikipedia.org/wiki/Rutherford_model"
+      }
+    },
+    {
+      "external_key": "enwiki:Neutron",
+      "subject_key": "notron",
+      "deck": "discoveries-physics-chemistry-1",
+      "title": "Nötron",
+      "subtitle": "James Chadwick",
+      "title_lang": "tr",
+      "popularity": 70,
+      "tags": [
+        "Alan: Fizik"
+      ],
+      "source_url": "https://en.wikipedia.org/wiki/Neutron",
+      "discovery_year": "1932",
+      "sources": {
+        "discovery_year": "https://en.wikipedia.org/wiki/Neutron"
+      }
+    },
+    {
+      "external_key": "enwiki:Nuclear fission",
+      "subject_key": "nukleer-fisyon",
+      "deck": "discoveries-physics-chemistry-1",
+      "title": "Nükleer fisyon",
+      "subtitle": "Otto Hahn, Fritz Strassmann",
+      "title_lang": "tr",
+      "popularity": 70,
+      "tags": [
+        "Alan: Fizik"
+      ],
+      "source_url": "https://en.wikipedia.org/wiki/Nuclear_fission",
+      "discovery_year": "1938",
+      "sources": {
+        "discovery_year": "https://en.wikipedia.org/wiki/Nuclear_fission"
+      }
+    },
+    {
+      "external_key": "enwiki:Ozone depletion",
+      "subject_key": "ozon-deligi",
+      "deck": "discoveries-physics-chemistry-1",
+      "title": "Antarktika ozon deliği",
+      "subtitle": "Joe Farman ve ekibi",
+      "title_lang": "tr",
+      "popularity": 65,
+      "tags": [],
+      "source_url": "https://en.wikipedia.org/wiki/Ozone_depletion",
+      "discovery_year": "1985",
+      "sources": {
+        "discovery_year": "https://en.wikipedia.org/wiki/Ozone_depletion"
+      }
+    },
+    {
+      "external_key": "enwiki:Higgs boson",
+      "subject_key": "higgs-bozonu",
+      "deck": "discoveries-physics-chemistry-1",
+      "title": "Higgs bozonu",
+      "subtitle": "CERN, ATLAS ve CMS deneyleri",
+      "title_lang": "tr",
+      "popularity": 65,
+      "tags": [
+        "Alan: Fizik"
+      ],
+      "source_url": "https://en.wikipedia.org/wiki/Higgs_boson",
+      "discovery_year": "2012",
+      "sources": {
+        "discovery_year": "https://en.wikipedia.org/wiki/Higgs_boson"
+      }
+    },
+    {
+      "external_key": "enwiki:Rømer's determination of the speed of light",
+      "subject_key": "isik-hizinin-sonlu-olmasi",
+      "deck": "discoveries-physics-chemistry-2",
+      "title": "Işık hızının sonlu olması",
+      "subtitle": "Ole Rømer",
+      "title_lang": "tr",
+      "popularity": 55,
+      "tags": [
+        "Alan: Fizik"
+      ],
+      "source_url": "https://en.wikipedia.org/wiki/Rømer's_determination_of_the_speed_of_light",
+      "discovery_year": "1676",
+      "sources": {
+        "discovery_year": "https://en.wikipedia.org/wiki/Rømer's_determination_of_the_speed_of_light"
+      }
+    },
+    {
+      "external_key": "enwiki:Ultraviolet",
+      "subject_key": "morotesi-isinim",
+      "deck": "discoveries-physics-chemistry-2",
+      "title": "Morötesi ışınım",
+      "subtitle": "Johann Wilhelm Ritter",
+      "title_lang": "tr",
+      "popularity": 60,
+      "tags": [
+        "Alan: Fizik"
+      ],
+      "source_url": "https://en.wikipedia.org/wiki/Ultraviolet",
+      "discovery_year": "1801",
+      "sources": {
+        "discovery_year": "https://en.wikipedia.org/wiki/Ultraviolet"
+      }
+    },
+    {
+      "external_key": "enwiki:Electromagnetism",
+      "subject_key": "elektrik-manyetizma-iliskisi",
+      "deck": "discoveries-physics-chemistry-2",
+      "title": "Elektrik akımının pusulayı saptırması",
+      "subtitle": "Hans Christian Ørsted",
+      "title_lang": "tr",
+      "popularity": 50,
+      "tags": [
+        "Alan: Fizik"
+      ],
+      "source_url": "https://en.wikipedia.org/wiki/Electromagnetism",
+      "discovery_year": "1820",
+      "sources": {
+        "discovery_year": "https://en.wikipedia.org/wiki/Electromagnetism"
+      }
+    },
+    {
+      "external_key": "enwiki:Photoelectric effect",
+      "subject_key": "fotoelektrik-etki",
+      "deck": "discoveries-physics-chemistry-2",
+      "title": "Fotoelektrik etki",
+      "subtitle": "Heinrich Hertz",
+      "title_lang": "tr",
+      "popularity": 55,
+      "tags": [
+        "Alan: Fizik"
+      ],
+      "source_url": "https://en.wikipedia.org/wiki/Photoelectric_effect",
+      "discovery_year": "1887",
+      "sources": {
+        "discovery_year": "https://en.wikipedia.org/wiki/Photoelectric_effect"
+      }
+    },
+    {
+      "external_key": "enwiki:Radioactive decay",
+      "subject_key": "radyoaktivite",
+      "deck": "discoveries-physics-chemistry-2",
+      "title": "Radyoaktivite",
+      "subtitle": "Henri Becquerel",
+      "title_lang": "tr",
+      "popularity": 75,
+      "tags": [
+        "Alan: Fizik"
+      ],
+      "source_url": "https://en.wikipedia.org/wiki/Radioactive_decay",
+      "discovery_year": "1896",
+      "sources": {
+        "discovery_year": "https://en.wikipedia.org/wiki/Radioactive_decay"
+      }
+    },
+    {
+      "external_key": "enwiki:Radium",
+      "subject_key": "radyum",
+      "deck": "discoveries-physics-chemistry-2",
+      "title": "Radyum elementi",
+      "subtitle": "Marie ve Pierre Curie",
+      "title_lang": "tr",
+      "popularity": 70,
+      "tags": [
+        "Alan: Kimya"
+      ],
+      "source_url": "https://en.wikipedia.org/wiki/Radium",
+      "discovery_year": "1898",
+      "sources": {
+        "discovery_year": "https://en.wikipedia.org/wiki/Radium"
+      }
+    },
+    {
+      "external_key": "enwiki:Superconductivity",
+      "subject_key": "superiletkenlik",
+      "deck": "discoveries-physics-chemistry-2",
+      "title": "Süperiletkenlik",
+      "subtitle": "Heike Kamerlingh Onnes",
+      "title_lang": "tr",
+      "popularity": 50,
+      "tags": [
+        "Alan: Fizik"
+      ],
+      "source_url": "https://en.wikipedia.org/wiki/Superconductivity",
+      "discovery_year": "1911",
+      "sources": {
+        "discovery_year": "https://en.wikipedia.org/wiki/Superconductivity"
+      }
+    },
+    {
+      "external_key": "enwiki:Cosmic ray",
+      "subject_key": "kozmik-isinlar",
+      "deck": "discoveries-physics-chemistry-2",
+      "title": "Kozmik ışınlar",
+      "subtitle": "Victor Hess",
+      "title_lang": "tr",
+      "popularity": 55,
+      "tags": [
+        "Alan: Fizik"
+      ],
+      "source_url": "https://en.wikipedia.org/wiki/Cosmic_ray",
+      "discovery_year": "1912",
+      "sources": {
+        "discovery_year": "https://en.wikipedia.org/wiki/Cosmic_ray"
+      }
+    },
+    {
+      "external_key": "enwiki:Positron",
+      "subject_key": "pozitron",
+      "deck": "discoveries-physics-chemistry-2",
+      "title": "Pozitron (karşıt madde)",
+      "subtitle": "Carl D. Anderson",
+      "title_lang": "tr",
+      "popularity": 55,
+      "tags": [
+        "Alan: Fizik"
+      ],
+      "source_url": "https://en.wikipedia.org/wiki/Positron",
+      "discovery_year": "1932",
+      "sources": {
+        "discovery_year": "https://en.wikipedia.org/wiki/Positron"
+      }
+    },
+    {
+      "external_key": "enwiki:Cowan–Reines neutrino experiment",
+      "subject_key": "notrino",
+      "deck": "discoveries-physics-chemistry-2",
+      "title": "Nötrinonun saptanması",
+      "subtitle": "Clyde Cowan, Frederick Reines",
+      "title_lang": "tr",
+      "popularity": 45,
+      "tags": [
+        "Alan: Fizik"
+      ],
+      "source_url": "https://en.wikipedia.org/wiki/Cowan–Reines_neutrino_experiment",
+      "discovery_year": "1956",
+      "sources": {
+        "discovery_year": "https://en.wikipedia.org/wiki/Cowan–Reines_neutrino_experiment"
+      }
+    },
+    {
+      "external_key": "enwiki:Graphene",
+      "subject_key": "grafen",
+      "deck": "discoveries-physics-chemistry-2",
+      "title": "Grafen",
+      "subtitle": "Andre Geim, Konstantin Novoselov",
+      "title_lang": "tr",
+      "popularity": 50,
+      "tags": [
+        "Alan: Fizik"
+      ],
+      "source_url": "https://en.wikipedia.org/wiki/Graphene",
+      "discovery_year": "2004",
+      "sources": {
+        "discovery_year": "https://en.wikipedia.org/wiki/Graphene"
+      }
+    },
+    {
+      "external_key": "enwiki:First observation of gravitational waves",
+      "subject_key": "kutlecekim-dalgalari",
+      "deck": "discoveries-physics-chemistry-2",
+      "title": "Kütleçekim dalgalarının gözlenmesi",
+      "subtitle": "LIGO ve Virgo iş birlikleri",
+      "title_lang": "tr",
+      "popularity": 60,
+      "tags": [
+        "Alan: Fizik"
+      ],
+      "source_url": "https://en.wikipedia.org/wiki/First_observation_of_gravitational_waves",
+      "discovery_year": "2015",
+      "sources": {
+        "discovery_year": "https://en.wikipedia.org/wiki/First_observation_of_gravitational_waves"
+      }
+    },
+    {
+      "external_key": "enwiki:William Harvey@kan-dolasimi",
+      "subject_key": "kan-dolasimi",
+      "deck": "discoveries-biology-medicine-1",
+      "title": "Kan dolaşımı",
+      "subtitle": "William Harvey",
+      "title_lang": "tr",
+      "popularity": 75,
+      "tags": [],
+      "source_url": "https://en.wikipedia.org/wiki/William_Harvey",
+      "discovery_year": "1628",
+      "sources": {
+        "discovery_year": "https://en.wikipedia.org/wiki/William_Harvey"
+      }
+    },
+    {
+      "external_key": "enwiki:Cell (biology)",
+      "subject_key": "hucre",
+      "deck": "discoveries-biology-medicine-1",
+      "title": "Hücre",
+      "subtitle": "Robert Hooke",
+      "title_lang": "tr",
+      "popularity": 80,
+      "tags": [
+        "Alan: Biyoloji"
+      ],
+      "source_url": "https://en.wikipedia.org/wiki/Cell_(biology)",
+      "discovery_year": "1665",
+      "sources": {
+        "discovery_year": "https://en.wikipedia.org/wiki/Cell_(biology)"
+      }
+    },
+    {
+      "external_key": "enwiki:Photosynthesis",
+      "subject_key": "fotosentez",
+      "deck": "discoveries-biology-medicine-1",
+      "title": "Fotosentez",
+      "subtitle": "Jan Ingenhousz",
+      "title_lang": "tr",
+      "popularity": 75,
+      "tags": [
+        "Alan: Biyoloji"
+      ],
+      "source_url": "https://en.wikipedia.org/wiki/Photosynthesis",
+      "discovery_year": "1779",
+      "sources": {
+        "discovery_year": "https://en.wikipedia.org/wiki/Photosynthesis"
+      }
+    },
+    {
+      "external_key": "enwiki:Neanderthal 1",
+      "subject_key": "neandertal-insani",
+      "deck": "discoveries-biology-medicine-1",
+      "title": "Neandertal insanı fosili",
+      "subtitle": "Neander Vadisi, Almanya",
+      "title_lang": "tr",
+      "popularity": 60,
+      "tags": [],
+      "source_url": "https://en.wikipedia.org/wiki/Neanderthal_1",
+      "discovery_year": "1856",
+      "sources": {
+        "discovery_year": "https://en.wikipedia.org/wiki/Neanderthal_1"
+      }
+    },
+    {
+      "external_key": "enwiki:Mycobacterium tuberculosis",
+      "subject_key": "verem-basili",
+      "deck": "discoveries-biology-medicine-1",
+      "title": "Verem mikrobu",
+      "subtitle": "Robert Koch",
+      "title_lang": "tr",
+      "popularity": 65,
+      "tags": [
+        "Alan: Tıp"
+      ],
+      "source_url": "https://en.wikipedia.org/wiki/Mycobacterium_tuberculosis",
+      "discovery_year": "1882",
+      "sources": {
+        "discovery_year": "https://en.wikipedia.org/wiki/Mycobacterium_tuberculosis"
+      }
+    },
+    {
+      "external_key": "enwiki:Dmitri Ivanovsky@virus",
+      "subject_key": "virus",
+      "deck": "discoveries-biology-medicine-1",
+      "title": "Virüs (tütün mozaik etkeni)",
+      "subtitle": "Dmitri İvanovski",
+      "title_lang": "tr",
+      "popularity": 60,
+      "tags": [
+        "Alan: Biyoloji"
+      ],
+      "source_url": "https://en.wikipedia.org/wiki/Dmitri_Ivanovsky",
+      "discovery_year": "1892",
+      "sources": {
+        "discovery_year": "https://en.wikipedia.org/wiki/Dmitri_Ivanovsky"
+      }
+    },
+    {
+      "external_key": "enwiki:Blood type",
+      "subject_key": "kan-gruplari",
+      "deck": "discoveries-biology-medicine-1",
+      "title": "Kan grupları",
+      "subtitle": "Karl Landsteiner",
+      "title_lang": "tr",
+      "popularity": 75,
+      "tags": [
+        "Alan: Tıp"
+      ],
+      "source_url": "https://en.wikipedia.org/wiki/Blood_type",
+      "discovery_year": "1901",
+      "sources": {
+        "discovery_year": "https://en.wikipedia.org/wiki/Blood_type"
+      }
+    },
+    {
+      "external_key": "enwiki:Vitamin",
+      "subject_key": "vitamin",
+      "deck": "discoveries-biology-medicine-1",
+      "title": "Vitamin",
+      "subtitle": "Casimir Funk",
+      "title_lang": "tr",
+      "popularity": 65,
+      "tags": [
+        "Alan: Biyoloji"
+      ],
+      "source_url": "https://en.wikipedia.org/wiki/Vitamin",
+      "discovery_year": "1912",
+      "sources": {
+        "discovery_year": "https://en.wikipedia.org/wiki/Vitamin"
+      }
+    },
+    {
+      "external_key": "enwiki:Insulin",
+      "subject_key": "insulin",
+      "deck": "discoveries-biology-medicine-1",
+      "title": "İnsülin",
+      "subtitle": "Frederick Banting, Charles Best",
+      "title_lang": "tr",
+      "popularity": 75,
+      "tags": [
+        "Alan: Tıp"
+      ],
+      "source_url": "https://en.wikipedia.org/wiki/Insulin",
+      "discovery_year": "1921",
+      "sources": {
+        "discovery_year": "https://en.wikipedia.org/wiki/Insulin"
+      }
+    },
+    {
+      "external_key": "enwiki:Coelacanth",
+      "subject_key": "selakant",
+      "deck": "discoveries-biology-medicine-1",
+      "title": "Yaşayan selakant balığı",
+      "subtitle": "Marjorie Courtenay-Latimer",
+      "title_lang": "tr",
+      "popularity": 35,
+      "tags": [
+        "Alan: Biyoloji"
+      ],
+      "source_url": "https://en.wikipedia.org/wiki/Coelacanth",
+      "discovery_year": "1938",
+      "sources": {
+        "discovery_year": "https://en.wikipedia.org/wiki/Coelacanth"
+      }
+    },
+    {
+      "external_key": "enwiki:Molecular Structure of Nucleic Acids: A Structure for Deoxyribose Nucleic Acid",
+      "subject_key": "dna-cift-sarmal",
+      "deck": "discoveries-biology-medicine-1",
+      "title": "DNA'nın çift sarmal yapısı",
+      "subtitle": "James Watson, Francis Crick",
+      "title_lang": "tr",
+      "popularity": 85,
+      "tags": [
+        "Alan: Biyoloji"
+      ],
+      "source_url": "https://en.wikipedia.org/wiki/Molecular_Structure_of_Nucleic_Acids:_A_Structure_for_Deoxyribose_Nucleic_Acid",
+      "discovery_year": "1953",
+      "sources": {
+        "discovery_year": "https://en.wikipedia.org/wiki/Molecular_Structure_of_Nucleic_Acids:_A_Structure_for_Deoxyribose_Nucleic_Acid"
+      }
+    },
+    {
+      "external_key": "enwiki:HIV",
+      "subject_key": "hiv",
+      "deck": "discoveries-biology-medicine-1",
+      "title": "HIV (AIDS virüsü)",
+      "subtitle": "Luc Montagnier, Robert Gallo",
+      "title_lang": "tr",
+      "popularity": 70,
+      "tags": [
+        "Alan: Tıp"
+      ],
+      "source_url": "https://en.wikipedia.org/wiki/HIV",
+      "discovery_year": "1983",
+      "sources": {
+        "discovery_year": "https://en.wikipedia.org/wiki/HIV"
+      }
+    },
+    {
+      "external_key": "enwiki:Marcello Malpighi@kilcal-damarlar",
+      "subject_key": "kilcal-damarlar",
+      "deck": "discoveries-biology-medicine-2",
+      "title": "Kılcal damarlar",
+      "subtitle": "Marcello Malpighi",
+      "title_lang": "tr",
+      "popularity": 50,
+      "tags": [
+        "Alan: Biyoloji"
+      ],
+      "source_url": "https://en.wikipedia.org/wiki/Marcello_Malpighi",
+      "discovery_year": "1661",
+      "sources": {
+        "discovery_year": "https://en.wikipedia.org/wiki/Marcello_Malpighi"
+      }
+    },
+    {
+      "external_key": "enwiki:Antonie van Leeuwenhoek@sperm-hucresi",
+      "subject_key": "sperm-hucresi",
+      "deck": "discoveries-biology-medicine-2",
+      "title": "Sperm hücresi",
+      "subtitle": "Antonie van Leeuwenhoek",
+      "title_lang": "tr",
+      "popularity": 50,
+      "tags": [
+        "Alan: Biyoloji"
+      ],
+      "source_url": "https://en.wikipedia.org/wiki/Antonie_van_Leeuwenhoek",
+      "discovery_year": "1677",
+      "sources": {
+        "discovery_year": "https://en.wikipedia.org/wiki/Antonie_van_Leeuwenhoek"
+      }
+    },
+    {
+      "external_key": "enwiki:Chlorophyll",
+      "subject_key": "klorofil",
+      "deck": "discoveries-biology-medicine-2",
+      "title": "Klorofil",
+      "subtitle": "Pierre Joseph Pelletier, Joseph Caventou",
+      "title_lang": "tr",
+      "popularity": 60,
+      "tags": [
+        "Alan: Biyoloji"
+      ],
+      "source_url": "https://en.wikipedia.org/wiki/Chlorophyll",
+      "discovery_year": "1817",
+      "sources": {
+        "discovery_year": "https://en.wikipedia.org/wiki/Chlorophyll"
+      }
+    },
+    {
+      "external_key": "enwiki:Friedrich Miescher@nuklein-dna",
+      "subject_key": "nuklein-dna",
+      "deck": "discoveries-biology-medicine-2",
+      "title": "Nükleik asit (nüklein)",
+      "subtitle": "Friedrich Miescher",
+      "title_lang": "tr",
+      "popularity": 45,
+      "tags": [
+        "Alan: Biyoloji"
+      ],
+      "source_url": "https://en.wikipedia.org/wiki/Friedrich_Miescher",
+      "discovery_year": "1869",
+      "sources": {
+        "discovery_year": "https://en.wikipedia.org/wiki/Friedrich_Miescher"
+      }
+    },
+    {
+      "external_key": "enwiki:Plasmodium",
+      "subject_key": "sitma-paraziti",
+      "deck": "discoveries-biology-medicine-2",
+      "title": "Sıtma paraziti",
+      "subtitle": "Alphonse Laveran",
+      "title_lang": "tr",
+      "popularity": 50,
+      "tags": [
+        "Alan: Tıp"
+      ],
+      "source_url": "https://en.wikipedia.org/wiki/Plasmodium",
+      "discovery_year": "1880",
+      "sources": {
+        "discovery_year": "https://en.wikipedia.org/wiki/Plasmodium"
+      }
+    },
+    {
+      "external_key": "enwiki:Yersinia pestis",
+      "subject_key": "veba-basili",
+      "deck": "discoveries-biology-medicine-2",
+      "title": "Veba mikrobu",
+      "subtitle": "Alexandre Yersin",
+      "title_lang": "tr",
+      "popularity": 55,
+      "tags": [
+        "Alan: Tıp"
+      ],
+      "source_url": "https://en.wikipedia.org/wiki/Yersinia_pestis",
+      "discovery_year": "1894",
+      "sources": {
+        "discovery_year": "https://en.wikipedia.org/wiki/Yersinia_pestis"
+      }
+    },
+    {
+      "external_key": "enwiki:Secretin",
+      "subject_key": "sekretin",
+      "deck": "discoveries-biology-medicine-2",
+      "title": "Sekretin hormonu",
+      "subtitle": "William Bayliss, Ernest Starling",
+      "title_lang": "tr",
+      "popularity": 35,
+      "tags": [
+        "Alan: Biyoloji"
+      ],
+      "source_url": "https://en.wikipedia.org/wiki/Secretin",
+      "discovery_year": "1902",
+      "sources": {
+        "discovery_year": "https://en.wikipedia.org/wiki/Secretin"
+      }
+    },
+    {
+      "external_key": "enwiki:Penicillin",
+      "subject_key": "penisilin",
+      "deck": "discoveries-biology-medicine-2",
+      "title": "Penisilin",
+      "subtitle": "Alexander Fleming",
+      "title_lang": "tr",
+      "popularity": 90,
+      "tags": [
+        "Alan: Tıp"
+      ],
+      "source_url": "https://en.wikipedia.org/wiki/Penicillin",
+      "discovery_year": "1928",
+      "sources": {
+        "discovery_year": "https://en.wikipedia.org/wiki/Penicillin"
+      }
+    },
+    {
+      "external_key": "enwiki:Citric acid cycle",
+      "subject_key": "krebs-dongusu",
+      "deck": "discoveries-biology-medicine-2",
+      "title": "Krebs döngüsü",
+      "subtitle": "Hans Krebs, William Arthur Johnson",
+      "title_lang": "tr",
+      "popularity": 50,
+      "tags": [
+        "Alan: Biyoloji"
+      ],
+      "source_url": "https://en.wikipedia.org/wiki/Citric_acid_cycle",
+      "discovery_year": "1937",
+      "sources": {
+        "discovery_year": "https://en.wikipedia.org/wiki/Citric_acid_cycle"
+      }
+    },
+    {
+      "external_key": "enwiki:Streptomycin",
+      "subject_key": "streptomisin",
+      "deck": "discoveries-biology-medicine-2",
+      "title": "Streptomisin",
+      "subtitle": "Albert Schatz, Selman Waksman",
+      "title_lang": "tr",
+      "popularity": 40,
+      "tags": [
+        "Alan: Tıp"
+      ],
+      "source_url": "https://en.wikipedia.org/wiki/Streptomycin",
+      "discovery_year": "1943",
+      "sources": {
+        "discovery_year": "https://en.wikipedia.org/wiki/Streptomycin"
+      }
+    },
+    {
+      "external_key": "enwiki:Lucy (Australopithecus)",
+      "subject_key": "lucy",
+      "deck": "discoveries-biology-medicine-2",
+      "title": "Lucy fosili",
+      "subtitle": "Donald Johanson, Etiyopya",
+      "title_lang": "tr",
+      "popularity": 55,
+      "tags": [],
+      "source_url": "https://en.wikipedia.org/wiki/Lucy_(Australopithecus)",
+      "discovery_year": "1974",
+      "sources": {
+        "discovery_year": "https://en.wikipedia.org/wiki/Lucy_(Australopithecus)"
+      }
+    },
+    {
+      "external_key": "enwiki:Prion",
+      "subject_key": "prion",
+      "deck": "discoveries-biology-medicine-2",
+      "title": "Prion",
+      "subtitle": "Stanley Prusiner",
+      "title_lang": "tr",
+      "popularity": 35,
+      "tags": [
+        "Alan: Tıp"
+      ],
+      "source_url": "https://en.wikipedia.org/wiki/Prion",
+      "discovery_year": "1982",
+      "sources": {
+        "discovery_year": "https://en.wikipedia.org/wiki/Prion"
+      }
+    }
+  ]
+}
