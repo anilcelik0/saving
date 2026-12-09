@@ -1,0 +1,1060 @@
+{
+ "card_type": "scientists",
+ "definition": {
+  "key": "scientists",
+  "name": "Bilim insanı",
+  "emoji": "🔬",
+  "description": "Tarihin ünlü bilim insanları (vefat etmiş kişiler).",
+  "attributes": [
+   {
+    "key": "birth_date",
+    "name": "Doğum tarihi",
+    "value_type": "date",
+    "unit": "",
+    "decimal_places": 0,
+    "lower_label": "daha yaşlı",
+    "higher_label": "daha genç",
+    "required": true
+   },
+   {
+    "key": "death_date",
+    "name": "Ölüm tarihi",
+    "value_type": "date",
+    "unit": "",
+    "decimal_places": 0,
+    "lower_label": "daha önce",
+    "higher_label": "daha sonra",
+    "required": false
+   },
+   {
+    "key": "lifespan_years",
+    "name": "Ömür",
+    "value_type": "number",
+    "unit": "yıl",
+    "decimal_places": 0,
+    "lower_label": "daha kısa",
+    "higher_label": "daha uzun",
+    "required": false
+   }
+  ],
+  "fields": []
+ },
+ "decks": [
+  {
+   "key": "scientists-physicists-1",
+   "name": "Fizikçiler",
+   "category": [
+    "Bilim",
+    "Bilim insanları ve keşifler",
+    "Bilim insanları",
+    "Fizikçiler"
+   ],
+   "attributes": [
+    "birth_date",
+    "death_date",
+    "lifespan_years"
+   ],
+   "price": null
+  },
+  {
+   "key": "scientists-physicists-2",
+   "name": "Fizikçiler 2",
+   "category": [
+    "Bilim",
+    "Bilim insanları ve keşifler",
+    "Bilim insanları",
+    "Fizikçiler"
+   ],
+   "attributes": [
+    "birth_date",
+    "death_date",
+    "lifespan_years"
+   ],
+   "price": null
+  },
+  {
+   "key": "scientists-chem-bio-1",
+   "name": "Kimyacılar ve biyologlar",
+   "category": [
+    "Bilim",
+    "Bilim insanları ve keşifler",
+    "Bilim insanları",
+    "Kimyacılar ve biyologlar"
+   ],
+   "attributes": [
+    "birth_date",
+    "death_date",
+    "lifespan_years"
+   ],
+   "price": null
+  },
+  {
+   "key": "scientists-chem-bio-2",
+   "name": "Kimyacılar ve biyologlar 2",
+   "category": [
+    "Bilim",
+    "Bilim insanları ve keşifler",
+    "Bilim insanları",
+    "Kimyacılar ve biyologlar"
+   ],
+   "attributes": [
+    "birth_date",
+    "death_date",
+    "lifespan_years"
+   ],
+   "price": null
+  },
+  {
+   "key": "scientists-turkish-islamic-1",
+   "name": "Türk ve İslam bilginleri",
+   "category": [
+    "Bilim",
+    "Bilim insanları ve keşifler",
+    "Bilim insanları",
+    "Türk ve İslam bilginleri"
+   ],
+   "attributes": [
+    "birth_date"
+   ],
+   "price": null
+  }
+ ],
+ "cards": [
+  {
+   "external_key": "enwiki:Galileo Galilei",
+   "subject_key": "galileo-galilei",
+   "deck": "scientists-physicists-1",
+   "title": "Galileo Galilei",
+   "subtitle": "İtalyan fizikçi ve astronom · Teleskop gözlemleri",
+   "title_lang": "tr",
+   "popularity": 90,
+   "tags": [
+    "Alan: Fizik"
+   ],
+   "source_url": "https://en.wikipedia.org/wiki/Galileo_Galilei",
+   "birth_date": "1564-02-15",
+   "death_date": "1642-01-08",
+   "lifespan_years": 77
+  },
+  {
+   "external_key": "enwiki:Isaac Newton",
+   "subject_key": "isaac-newton",
+   "deck": "scientists-physicists-1",
+   "title": "Isaac Newton",
+   "subtitle": "İngiliz fizikçi · Kütle çekim yasası",
+   "title_lang": "tr",
+   "popularity": 95,
+   "tags": [
+    "Alan: Fizik"
+   ],
+   "source_url": "https://en.wikipedia.org/wiki/Isaac_Newton",
+   "birth_date": "1643-01-04",
+   "death_date": "1727-03-31",
+   "lifespan_years": 84
+  },
+  {
+   "external_key": "enwiki:Michael Faraday",
+   "subject_key": "michael-faraday",
+   "deck": "scientists-physicists-1",
+   "title": "Michael Faraday",
+   "subtitle": "İngiliz bilim insanı · Elektromanyetik indüksiyon",
+   "title_lang": "tr",
+   "popularity": 60,
+   "tags": [
+    "Alan: Fizik"
+   ],
+   "source_url": "https://en.wikipedia.org/wiki/Michael_Faraday",
+   "birth_date": "1791-09-22",
+   "death_date": "1867-08-25",
+   "lifespan_years": 75
+  },
+  {
+   "external_key": "enwiki:James Clerk Maxwell",
+   "subject_key": "james-clerk-maxwell",
+   "deck": "scientists-physicists-1",
+   "title": "James Clerk Maxwell",
+   "subtitle": "İskoç fizikçi · Elektromanyetizma denklemleri",
+   "title_lang": "tr",
+   "popularity": 45,
+   "tags": [
+    "Alan: Fizik"
+   ],
+   "source_url": "https://en.wikipedia.org/wiki/James_Clerk_Maxwell",
+   "birth_date": "1831-06-13",
+   "death_date": "1879-11-05",
+   "lifespan_years": 48
+  },
+  {
+   "external_key": "enwiki:Nikola Tesla",
+   "subject_key": "nikola-tesla",
+   "deck": "scientists-physicists-1",
+   "title": "Nikola Tesla",
+   "subtitle": "Sırp asıllı mucit · Alternatif akım",
+   "title_lang": "tr",
+   "popularity": 85,
+   "tags": [
+    "Alan: Fizik"
+   ],
+   "source_url": "https://en.wikipedia.org/wiki/Nikola_Tesla",
+   "birth_date": "1856-07-10",
+   "death_date": "1943-01-07",
+   "lifespan_years": 86
+  },
+  {
+   "external_key": "enwiki:Max Planck",
+   "subject_key": "max-planck",
+   "deck": "scientists-physicists-1",
+   "title": "Max Planck",
+   "subtitle": "Alman fizikçi · Kuantum kuramı",
+   "title_lang": "tr",
+   "popularity": 55,
+   "tags": [
+    "Alan: Fizik"
+   ],
+   "source_url": "https://en.wikipedia.org/wiki/Max_Planck",
+   "birth_date": "1858-04-23",
+   "death_date": "1947-10-04",
+   "lifespan_years": 89
+  },
+  {
+   "external_key": "enwiki:Ernest Rutherford",
+   "subject_key": "ernest-rutherford",
+   "deck": "scientists-physicists-1",
+   "title": "Ernest Rutherford",
+   "subtitle": "Yeni Zelandalı fizikçi · Atom çekirdeği",
+   "title_lang": "tr",
+   "popularity": 55,
+   "tags": [
+    "Alan: Fizik"
+   ],
+   "source_url": "https://en.wikipedia.org/wiki/Ernest_Rutherford",
+   "birth_date": "1871-08-30",
+   "death_date": "1937-10-19",
+   "lifespan_years": 66
+  },
+  {
+   "external_key": "enwiki:Albert Einstein",
+   "subject_key": "albert-einstein",
+   "deck": "scientists-physicists-1",
+   "title": "Albert Einstein",
+   "subtitle": "Alman asıllı fizikçi · Görelilik kuramı",
+   "title_lang": "tr",
+   "popularity": 98,
+   "tags": [
+    "Alan: Fizik"
+   ],
+   "source_url": "https://en.wikipedia.org/wiki/Albert_Einstein",
+   "birth_date": "1879-03-14",
+   "death_date": "1955-04-18",
+   "lifespan_years": 76
+  },
+  {
+   "external_key": "enwiki:Niels Bohr",
+   "subject_key": "niels-bohr",
+   "deck": "scientists-physicists-1",
+   "title": "Niels Bohr",
+   "subtitle": "Danimarkalı fizikçi · Atom modeli",
+   "title_lang": "tr",
+   "popularity": 60,
+   "tags": [
+    "Alan: Fizik"
+   ],
+   "source_url": "https://en.wikipedia.org/wiki/Niels_Bohr",
+   "birth_date": "1885-10-07",
+   "death_date": "1962-11-18",
+   "lifespan_years": 77
+  },
+  {
+   "external_key": "enwiki:Enrico Fermi",
+   "subject_key": "enrico-fermi",
+   "deck": "scientists-physicists-1",
+   "title": "Enrico Fermi",
+   "subtitle": "İtalyan fizikçi · İlk nükleer reaktör",
+   "title_lang": "tr",
+   "popularity": 40,
+   "tags": [
+    "Alan: Fizik"
+   ],
+   "source_url": "https://en.wikipedia.org/wiki/Enrico_Fermi",
+   "birth_date": "1901-09-29",
+   "death_date": "1954-11-28",
+   "lifespan_years": 53
+  },
+  {
+   "external_key": "enwiki:Richard Feynman",
+   "subject_key": "richard-feynman",
+   "deck": "scientists-physicists-1",
+   "title": "Richard Feynman",
+   "subtitle": "Amerikalı fizikçi · Feynman diyagramları",
+   "title_lang": "tr",
+   "popularity": 45,
+   "tags": [
+    "Alan: Fizik"
+   ],
+   "source_url": "https://en.wikipedia.org/wiki/Richard_Feynman",
+   "birth_date": "1918-05-11",
+   "death_date": "1988-02-15",
+   "lifespan_years": 69
+  },
+  {
+   "external_key": "enwiki:Stephen Hawking",
+   "subject_key": "stephen-hawking",
+   "deck": "scientists-physicists-1",
+   "title": "Stephen Hawking",
+   "subtitle": "İngiliz fizikçi · Kara delikler",
+   "title_lang": "tr",
+   "popularity": 90,
+   "tags": [
+    "Alan: Fizik"
+   ],
+   "source_url": "https://en.wikipedia.org/wiki/Stephen_Hawking",
+   "birth_date": "1942-01-08",
+   "death_date": "2018-03-14",
+   "lifespan_years": 76
+  },
+  {
+   "external_key": "enwiki:Nicolaus Copernicus",
+   "subject_key": "nicolaus-copernicus",
+   "deck": "scientists-physicists-2",
+   "title": "Kopernik",
+   "subtitle": "Polonyalı astronom · Güneş merkezli sistem",
+   "title_lang": "tr",
+   "popularity": 75,
+   "tags": [
+    "Alan: Fizik"
+   ],
+   "source_url": "https://en.wikipedia.org/wiki/Nicolaus_Copernicus",
+   "birth_date": "1473-02-19",
+   "death_date": "1543-05-24",
+   "lifespan_years": 70
+  },
+  {
+   "external_key": "enwiki:Johannes Kepler",
+   "subject_key": "johannes-kepler",
+   "deck": "scientists-physicists-2",
+   "title": "Johannes Kepler",
+   "subtitle": "Alman astronom · Gezegen hareketi yasaları",
+   "title_lang": "tr",
+   "popularity": 60,
+   "tags": [
+    "Alan: Fizik"
+   ],
+   "source_url": "https://en.wikipedia.org/wiki/Johannes_Kepler",
+   "birth_date": "1571-12-27",
+   "death_date": "1630-11-15",
+   "lifespan_years": 58
+  },
+  {
+   "external_key": "enwiki:Christiaan Huygens",
+   "subject_key": "christiaan-huygens",
+   "deck": "scientists-physicists-2",
+   "title": "Christiaan Huygens",
+   "subtitle": "Hollandalı bilim insanı · Sarkaçlı saat",
+   "title_lang": "tr",
+   "popularity": 35,
+   "tags": [
+    "Alan: Fizik"
+   ],
+   "source_url": "https://en.wikipedia.org/wiki/Christiaan_Huygens",
+   "birth_date": "1629-04-14",
+   "death_date": "1695-07-08",
+   "lifespan_years": 66
+  },
+  {
+   "external_key": "enwiki:Alessandro Volta",
+   "subject_key": "alessandro-volta",
+   "deck": "scientists-physicists-2",
+   "title": "Alessandro Volta",
+   "subtitle": "İtalyan fizikçi · Elektrik pili",
+   "title_lang": "tr",
+   "popularity": 55,
+   "tags": [
+    "Alan: Fizik"
+   ],
+   "source_url": "https://en.wikipedia.org/wiki/Alessandro_Volta",
+   "birth_date": "1745-02-18",
+   "death_date": "1827-03-05",
+   "lifespan_years": 82
+  },
+  {
+   "external_key": "enwiki:André-Marie Ampère",
+   "subject_key": "andre-marie-ampere",
+   "deck": "scientists-physicists-2",
+   "title": "André-Marie Ampère",
+   "subtitle": "Fransız fizikçi · Elektrodinamik",
+   "title_lang": "tr",
+   "popularity": 50,
+   "tags": [
+    "Alan: Fizik"
+   ],
+   "source_url": "https://en.wikipedia.org/wiki/André-Marie_Ampère",
+   "birth_date": "1775-01-20",
+   "death_date": "1836-06-10",
+   "lifespan_years": 61
+  },
+  {
+   "external_key": "enwiki:James Prescott Joule",
+   "subject_key": "james-prescott-joule",
+   "deck": "scientists-physicists-2",
+   "title": "James Prescott Joule",
+   "subtitle": "İngiliz fizikçi · Enerjinin korunumu",
+   "title_lang": "tr",
+   "popularity": 45,
+   "tags": [
+    "Alan: Fizik"
+   ],
+   "source_url": "https://en.wikipedia.org/wiki/James_Prescott_Joule",
+   "birth_date": "1818-12-24",
+   "death_date": "1889-10-11",
+   "lifespan_years": 70
+  },
+  {
+   "external_key": "enwiki:Wilhelm Röntgen",
+   "subject_key": "wilhelm-rontgen",
+   "deck": "scientists-physicists-2",
+   "title": "Wilhelm Röntgen",
+   "subtitle": "Alman fizikçi · X ışınları",
+   "title_lang": "tr",
+   "popularity": 65,
+   "tags": [
+    "Alan: Fizik"
+   ],
+   "source_url": "https://en.wikipedia.org/wiki/Wilhelm_Röntgen",
+   "birth_date": "1845-03-27",
+   "death_date": "1923-02-10",
+   "lifespan_years": 77
+  },
+  {
+   "external_key": "enwiki:Heinrich Hertz",
+   "subject_key": "heinrich-hertz",
+   "deck": "scientists-physicists-2",
+   "title": "Heinrich Hertz",
+   "subtitle": "Alman fizikçi · Elektromanyetik dalgalar",
+   "title_lang": "tr",
+   "popularity": 45,
+   "tags": [
+    "Alan: Fizik"
+   ],
+   "source_url": "https://en.wikipedia.org/wiki/Heinrich_Hertz",
+   "birth_date": "1857-02-22",
+   "death_date": "1894-01-01",
+   "lifespan_years": 36
+  },
+  {
+   "external_key": "enwiki:Lise Meitner",
+   "subject_key": "lise-meitner",
+   "deck": "scientists-physicists-2",
+   "title": "Lise Meitner",
+   "subtitle": "Avusturyalı fizikçi · Nükleer fisyon",
+   "title_lang": "tr",
+   "popularity": 30,
+   "tags": [
+    "Alan: Fizik"
+   ],
+   "source_url": "https://en.wikipedia.org/wiki/Lise_Meitner",
+   "birth_date": "1878-11-07",
+   "death_date": "1968-10-27",
+   "lifespan_years": 89
+  },
+  {
+   "external_key": "enwiki:Erwin Schrödinger",
+   "subject_key": "erwin-schrodinger",
+   "deck": "scientists-physicists-2",
+   "title": "Erwin Schrödinger",
+   "subtitle": "Avusturyalı fizikçi · Dalga denklemi",
+   "title_lang": "tr",
+   "popularity": 55,
+   "tags": [
+    "Alan: Fizik"
+   ],
+   "source_url": "https://en.wikipedia.org/wiki/Erwin_Schrödinger",
+   "birth_date": "1887-08-12",
+   "death_date": "1961-01-04",
+   "lifespan_years": 73
+  },
+  {
+   "external_key": "enwiki:Werner Heisenberg",
+   "subject_key": "werner-heisenberg",
+   "deck": "scientists-physicists-2",
+   "title": "Werner Heisenberg",
+   "subtitle": "Alman fizikçi · Belirsizlik ilkesi",
+   "title_lang": "tr",
+   "popularity": 50,
+   "tags": [
+    "Alan: Fizik"
+   ],
+   "source_url": "https://en.wikipedia.org/wiki/Werner_Heisenberg",
+   "birth_date": "1901-12-05",
+   "death_date": "1976-02-01",
+   "lifespan_years": 74
+  },
+  {
+   "external_key": "enwiki:J. Robert Oppenheimer",
+   "subject_key": "j-robert-oppenheimer",
+   "deck": "scientists-physicists-2",
+   "title": "Robert Oppenheimer",
+   "subtitle": "Amerikalı fizikçi · Manhattan Projesi",
+   "title_lang": "tr",
+   "popularity": 65,
+   "tags": [
+    "Alan: Fizik"
+   ],
+   "source_url": "https://en.wikipedia.org/wiki/J._Robert_Oppenheimer",
+   "birth_date": "1904-04-22",
+   "death_date": "1967-02-18",
+   "lifespan_years": 62
+  },
+  {
+   "external_key": "enwiki:Carl Linnaeus",
+   "subject_key": "carl-linnaeus",
+   "deck": "scientists-chem-bio-1",
+   "title": "Carl Linnaeus",
+   "subtitle": "İsveçli doğa bilimci · Canlıların sınıflandırılması",
+   "title_lang": "tr",
+   "popularity": 40,
+   "tags": [
+    "Alan: Biyoloji"
+   ],
+   "source_url": "https://en.wikipedia.org/wiki/Carl_Linnaeus",
+   "birth_date": "1707-05-23",
+   "death_date": "1778-01-10",
+   "lifespan_years": 70
+  },
+  {
+   "external_key": "enwiki:Antoine Lavoisier",
+   "subject_key": "antoine-lavoisier",
+   "deck": "scientists-chem-bio-1",
+   "title": "Antoine Lavoisier",
+   "subtitle": "Fransız kimyager · Kütlenin korunumu",
+   "title_lang": "tr",
+   "popularity": 55,
+   "tags": [
+    "Alan: Kimya"
+   ],
+   "source_url": "https://en.wikipedia.org/wiki/Antoine_Lavoisier",
+   "birth_date": "1743-08-26",
+   "death_date": "1794-05-08",
+   "lifespan_years": 50
+  },
+  {
+   "external_key": "enwiki:Joseph Lister",
+   "subject_key": "joseph-lister",
+   "deck": "scientists-chem-bio-1",
+   "title": "Joseph Lister",
+   "subtitle": "İngiliz cerrah · Antiseptik cerrahi",
+   "title_lang": "tr",
+   "popularity": 30,
+   "tags": [
+    "Alan: Tıp"
+   ],
+   "source_url": "https://en.wikipedia.org/wiki/Joseph_Lister",
+   "birth_date": "1827-04-05",
+   "death_date": "1912-02-10",
+   "lifespan_years": 84
+  },
+  {
+   "external_key": "enwiki:Charles Darwin",
+   "subject_key": "charles-darwin",
+   "deck": "scientists-chem-bio-1",
+   "title": "Charles Darwin",
+   "subtitle": "İngiliz doğa bilimci · Evrim kuramı",
+   "title_lang": "tr",
+   "popularity": 90,
+   "tags": [
+    "Alan: Biyoloji"
+   ],
+   "source_url": "https://en.wikipedia.org/wiki/Charles_Darwin",
+   "birth_date": "1809-02-12",
+   "death_date": "1882-04-19",
+   "lifespan_years": 73
+  },
+  {
+   "external_key": "enwiki:Gregor Mendel",
+   "subject_key": "gregor-mendel",
+   "deck": "scientists-chem-bio-1",
+   "title": "Gregor Mendel",
+   "subtitle": "Avusturyalı keşiş ve bilim insanı · Kalıtım yasaları",
+   "title_lang": "tr",
+   "popularity": 70,
+   "tags": [
+    "Alan: Biyoloji"
+   ],
+   "source_url": "https://en.wikipedia.org/wiki/Gregor_Mendel",
+   "birth_date": "1822-07-20",
+   "death_date": "1884-01-06",
+   "lifespan_years": 61
+  },
+  {
+   "external_key": "enwiki:Louis Pasteur",
+   "subject_key": "louis-pasteur",
+   "deck": "scientists-chem-bio-1",
+   "title": "Louis Pasteur",
+   "subtitle": "Fransız kimyager ve mikrobiyolog · Pastörizasyon",
+   "title_lang": "tr",
+   "popularity": 75,
+   "tags": [
+    "Alan: Biyoloji"
+   ],
+   "source_url": "https://en.wikipedia.org/wiki/Louis_Pasteur",
+   "birth_date": "1822-12-27",
+   "death_date": "1895-09-28",
+   "lifespan_years": 72
+  },
+  {
+   "external_key": "enwiki:Alfred Nobel",
+   "subject_key": "alfred-nobel",
+   "deck": "scientists-chem-bio-1",
+   "title": "Alfred Nobel",
+   "subtitle": "İsveçli kimyager · Dinamit",
+   "title_lang": "tr",
+   "popularity": 75,
+   "tags": [
+    "Alan: Kimya"
+   ],
+   "source_url": "https://en.wikipedia.org/wiki/Alfred_Nobel",
+   "birth_date": "1833-10-21",
+   "death_date": "1896-12-10",
+   "lifespan_years": 63
+  },
+  {
+   "external_key": "enwiki:Dmitri Mendeleev",
+   "subject_key": "dmitri-mendeleev",
+   "deck": "scientists-chem-bio-1",
+   "title": "Dmitri Mendeleyev",
+   "subtitle": "Rus kimyager · Periyodik tablo",
+   "title_lang": "tr",
+   "popularity": 70,
+   "tags": [
+    "Alan: Kimya"
+   ],
+   "source_url": "https://en.wikipedia.org/wiki/Dmitri_Mendeleev",
+   "birth_date": "1834-02-08",
+   "death_date": "1907-02-02",
+   "lifespan_years": 72
+  },
+  {
+   "external_key": "enwiki:Robert Koch",
+   "subject_key": "robert-koch",
+   "deck": "scientists-chem-bio-1",
+   "title": "Robert Koch",
+   "subtitle": "Alman hekim · Verem mikrobu",
+   "title_lang": "tr",
+   "popularity": 50,
+   "tags": [
+    "Alan: Tıp"
+   ],
+   "source_url": "https://en.wikipedia.org/wiki/Robert_Koch",
+   "birth_date": "1843-12-11",
+   "death_date": "1910-05-27",
+   "lifespan_years": 66
+  },
+  {
+   "external_key": "enwiki:Marie Curie",
+   "subject_key": "marie-curie",
+   "deck": "scientists-chem-bio-1",
+   "title": "Marie Curie",
+   "subtitle": "Polonya doğumlu bilim insanı · Radyoaktivite",
+   "title_lang": "tr",
+   "popularity": 90,
+   "tags": [
+    "Alan: Kimya"
+   ],
+   "source_url": "https://en.wikipedia.org/wiki/Marie_Curie",
+   "birth_date": "1867-11-07",
+   "death_date": "1934-07-04",
+   "lifespan_years": 66
+  },
+  {
+   "external_key": "enwiki:Alexander Fleming",
+   "subject_key": "alexander-fleming",
+   "deck": "scientists-chem-bio-1",
+   "title": "Alexander Fleming",
+   "subtitle": "İskoç bakteriyolog · Penisilin",
+   "title_lang": "tr",
+   "popularity": 75,
+   "tags": [
+    "Alan: Tıp"
+   ],
+   "source_url": "https://en.wikipedia.org/wiki/Alexander_Fleming",
+   "birth_date": "1881-08-06",
+   "death_date": "1955-03-11",
+   "lifespan_years": 73
+  },
+  {
+   "external_key": "enwiki:James Watson",
+   "subject_key": "james-watson",
+   "deck": "scientists-chem-bio-1",
+   "title": "James Watson",
+   "subtitle": "Amerikalı biyolog · DNA'nın sarmal yapısı",
+   "title_lang": "tr",
+   "popularity": 50,
+   "tags": [
+    "Alan: Biyoloji"
+   ],
+   "source_url": "https://en.wikipedia.org/wiki/James_Watson",
+   "birth_date": "1928-04-06",
+   "death_date": "2025-11-06",
+   "lifespan_years": 97
+  },
+  {
+   "external_key": "enwiki:Robert Boyle",
+   "subject_key": "robert-boyle",
+   "deck": "scientists-chem-bio-2",
+   "title": "Robert Boyle",
+   "subtitle": "İrlandalı kimyager · Gaz basıncı yasası",
+   "title_lang": "tr",
+   "popularity": 45,
+   "tags": [
+    "Alan: Kimya"
+   ],
+   "source_url": "https://en.wikipedia.org/wiki/Robert_Boyle",
+   "birth_date": "1627-01-25",
+   "death_date": "1691-12-31",
+   "lifespan_years": 64
+  },
+  {
+   "external_key": "enwiki:Antonie van Leeuwenhoek",
+   "subject_key": "antonie-van-leeuwenhoek",
+   "deck": "scientists-chem-bio-2",
+   "title": "Antonie van Leeuwenhoek",
+   "subtitle": "Hollandalı bilim insanı · Mikroskopla mikroplar",
+   "title_lang": "tr",
+   "popularity": 35,
+   "tags": [
+    "Alan: Biyoloji"
+   ],
+   "source_url": "https://en.wikipedia.org/wiki/Antonie_van_Leeuwenhoek",
+   "birth_date": "1632-10-24",
+   "death_date": "1723-08-26",
+   "lifespan_years": 90
+  },
+  {
+   "external_key": "enwiki:Jean-Baptiste Lamarck",
+   "subject_key": "jean-baptiste-lamarck",
+   "deck": "scientists-chem-bio-2",
+   "title": "Jean-Baptiste Lamarck",
+   "subtitle": "Fransız doğa bilimci · Kazanılmış özellikler",
+   "title_lang": "tr",
+   "popularity": 40,
+   "tags": [
+    "Alan: Biyoloji"
+   ],
+   "source_url": "https://en.wikipedia.org/wiki/Jean-Baptiste_Lamarck",
+   "birth_date": "1744-08-01",
+   "death_date": "1829-12-18",
+   "lifespan_years": 85
+  },
+  {
+   "external_key": "enwiki:John Dalton",
+   "subject_key": "john-dalton",
+   "deck": "scientists-chem-bio-2",
+   "title": "John Dalton",
+   "subtitle": "İngiliz kimyager · Atom kuramı",
+   "title_lang": "tr",
+   "popularity": 50,
+   "tags": [
+    "Alan: Kimya"
+   ],
+   "source_url": "https://en.wikipedia.org/wiki/John_Dalton",
+   "birth_date": "1766-09-06",
+   "death_date": "1844-07-27",
+   "lifespan_years": 77
+  },
+  {
+   "external_key": "enwiki:Alexander von Humboldt",
+   "subject_key": "alexander-von-humboldt",
+   "deck": "scientists-chem-bio-2",
+   "title": "Alexander von Humboldt",
+   "subtitle": "Alman doğa bilimci · Bitki coğrafyası",
+   "title_lang": "tr",
+   "popularity": 30,
+   "tags": [
+    "Alan: Biyoloji"
+   ],
+   "source_url": "https://en.wikipedia.org/wiki/Alexander_von_Humboldt",
+   "birth_date": "1769-09-14",
+   "death_date": "1859-05-06",
+   "lifespan_years": 89
+  },
+  {
+   "external_key": "enwiki:Amedeo Avogadro",
+   "subject_key": "amedeo-avogadro",
+   "deck": "scientists-chem-bio-2",
+   "title": "Amedeo Avogadro",
+   "subtitle": "İtalyan bilim insanı · Avogadro sayısı",
+   "title_lang": "tr",
+   "popularity": 50,
+   "tags": [
+    "Alan: Kimya"
+   ],
+   "source_url": "https://en.wikipedia.org/wiki/Amedeo_Avogadro",
+   "birth_date": "1776-08-09",
+   "death_date": "1856-07-09",
+   "lifespan_years": 79
+  },
+  {
+   "external_key": "enwiki:Humphry Davy",
+   "subject_key": "humphry-davy",
+   "deck": "scientists-chem-bio-2",
+   "title": "Humphry Davy",
+   "subtitle": "İngiliz kimyager · Elektrolizle yeni elementler",
+   "title_lang": "tr",
+   "popularity": 30,
+   "tags": [
+    "Alan: Kimya"
+   ],
+   "source_url": "https://en.wikipedia.org/wiki/Humphry_Davy",
+   "birth_date": "1778-12-17",
+   "death_date": "1829-05-29",
+   "lifespan_years": 50
+  },
+  {
+   "external_key": "enwiki:Edward Jenner",
+   "subject_key": "edward-jenner",
+   "deck": "scientists-chem-bio-2",
+   "title": "Edward Jenner",
+   "subtitle": "İngiliz hekim · Çiçek aşısı",
+   "title_lang": "tr",
+   "popularity": 45,
+   "tags": [
+    "Alan: Tıp"
+   ],
+   "source_url": "https://en.wikipedia.org/wiki/Edward_Jenner",
+   "birth_date": "1749-05-17",
+   "death_date": "1823-01-26",
+   "lifespan_years": 73
+  },
+  {
+   "external_key": "enwiki:Ivan Pavlov",
+   "subject_key": "ivan-pavlov",
+   "deck": "scientists-chem-bio-2",
+   "title": "Ivan Pavlov",
+   "subtitle": "Rus fizyolog · Koşullu refleks",
+   "title_lang": "tr",
+   "popularity": 60,
+   "tags": [
+    "Alan: Biyoloji"
+   ],
+   "source_url": "https://en.wikipedia.org/wiki/Ivan_Pavlov",
+   "birth_date": "1849-09-14",
+   "death_date": "1936-02-27",
+   "lifespan_years": 86
+  },
+  {
+   "external_key": "enwiki:Fritz Haber",
+   "subject_key": "fritz-haber",
+   "deck": "scientists-chem-bio-2",
+   "title": "Fritz Haber",
+   "subtitle": "Alman kimyager · Amonyak sentezi",
+   "title_lang": "tr",
+   "popularity": 30,
+   "tags": [
+    "Alan: Kimya"
+   ],
+   "source_url": "https://en.wikipedia.org/wiki/Fritz_Haber",
+   "birth_date": "1868-12-09",
+   "death_date": "1934-01-29",
+   "lifespan_years": 65
+  },
+  {
+   "external_key": "enwiki:Francis Crick",
+   "subject_key": "francis-crick",
+   "deck": "scientists-chem-bio-2",
+   "title": "Francis Crick",
+   "subtitle": "İngiliz biyolog · DNA'nın sarmal yapısı",
+   "title_lang": "tr",
+   "popularity": 45,
+   "tags": [
+    "Alan: Biyoloji"
+   ],
+   "source_url": "https://en.wikipedia.org/wiki/Francis_Crick",
+   "birth_date": "1916-06-08",
+   "death_date": "2004-07-28",
+   "lifespan_years": 88
+  },
+  {
+   "external_key": "enwiki:Rosalind Franklin",
+   "subject_key": "rosalind-franklin",
+   "deck": "scientists-chem-bio-2",
+   "title": "Rosalind Franklin",
+   "subtitle": "İngiliz kimyager · DNA'nın X ışını fotoğrafı",
+   "title_lang": "tr",
+   "popularity": 35,
+   "tags": [
+    "Alan: Kimya"
+   ],
+   "source_url": "https://en.wikipedia.org/wiki/Rosalind_Franklin",
+   "birth_date": "1920-07-25",
+   "death_date": "1958-04-16",
+   "lifespan_years": 37
+  },
+  {
+   "external_key": "tdv:biruni",
+   "subject_key": "biruni",
+   "deck": "scientists-turkish-islamic-1",
+   "title": "Bîrûnî",
+   "subtitle": "Harezmli bilgin · Astronomi ve coğrafya",
+   "title_lang": "tr",
+   "popularity": 75,
+   "tags": [
+    "Alan: Astronomi"
+   ],
+   "source_url": "https://islamansiklopedisi.org.tr/biruni",
+   "birth_date": "0973-09-04"
+  },
+  {
+   "external_key": "tdv:tusi-nasiruddin",
+   "subject_key": "nasiruddin-i-tusi",
+   "deck": "scientists-turkish-islamic-1",
+   "title": "Nasîrüddîn-i Tûsî",
+   "subtitle": "Astronom ve filozof · Merâga Rasathanesi",
+   "title_lang": "tr",
+   "popularity": 35,
+   "tags": [
+    "Alan: Astronomi"
+   ],
+   "source_url": "https://islamansiklopedisi.org.tr/tusi-nasiruddin",
+   "birth_date": "1201-02-17"
+  },
+  {
+   "external_key": "tdv:aksemseddin",
+   "subject_key": "aksemseddin",
+   "deck": "scientists-turkish-islamic-1",
+   "title": "Akşemseddin",
+   "subtitle": "Hekim ve mutasavvıf · Gözle görülmeyen hastalık tohumları",
+   "title_lang": "tr",
+   "popularity": 65,
+   "tags": [
+    "Alan: Tıp"
+   ],
+   "source_url": "https://islamansiklopedisi.org.tr/aksemseddin",
+   "birth_date": "1390"
+  },
+  {
+   "external_key": "tdv:takiyyuddin-er-rasid",
+   "subject_key": "takiyuddin",
+   "deck": "scientists-turkish-islamic-1",
+   "title": "Takiyüddin",
+   "subtitle": "Astronom · İstanbul Rasathanesi",
+   "title_lang": "tr",
+   "popularity": 50,
+   "tags": [
+    "Alan: Astronomi"
+   ],
+   "source_url": "https://islamansiklopedisi.org.tr/takiyyuddin-er-rasid",
+   "birth_date": "1526-06-14"
+  },
+  {
+   "external_key": "tdv:katib-celebi",
+   "subject_key": "katib-celebi",
+   "deck": "scientists-turkish-islamic-1",
+   "title": "Kâtib Çelebi",
+   "subtitle": "Bilgin · Cihannümâ",
+   "title_lang": "tr",
+   "popularity": 60,
+   "tags": [
+    "Alan: Coğrafya"
+   ],
+   "source_url": "https://islamansiklopedisi.org.tr/katib-celebi",
+   "birth_date": "1609-02"
+  },
+  {
+   "external_key": "tdv:gelenbevi",
+   "subject_key": "gelenbevi-ismail-efendi",
+   "deck": "scientists-turkish-islamic-1",
+   "title": "Gelenbevî İsmâil Efendi",
+   "subtitle": "Matematikçi · Logaritma",
+   "title_lang": "tr",
+   "popularity": 25,
+   "tags": [
+    "Alan: Matematik"
+   ],
+   "source_url": "https://islamansiklopedisi.org.tr/gelenbevi",
+   "birth_date": "1730"
+  },
+  {
+   "external_key": "tdv:behcet-mustafa-efendi",
+   "subject_key": "behcet-mustafa-efendi",
+   "deck": "scientists-turkish-islamic-1",
+   "title": "Behçet Mustafa Efendi",
+   "subtitle": "Hekimbaşı ve şair",
+   "title_lang": "tr",
+   "popularity": 15,
+   "tags": [
+    "Alan: Tıp"
+   ],
+   "source_url": "https://islamansiklopedisi.org.tr/behcet-mustafa-efendi",
+   "birth_date": "1774"
+  },
+  {
+   "external_key": "tdv:huseyin-tevfik-pasa",
+   "subject_key": "huseyin-tevfik-pasa",
+   "deck": "scientists-turkish-islamic-1",
+   "title": "Hüseyin Tevfik Paşa",
+   "subtitle": "Matematikçi ve asker · Lineer cebir",
+   "title_lang": "tr",
+   "popularity": 15,
+   "tags": [
+    "Alan: Matematik"
+   ],
+   "source_url": "https://islamansiklopedisi.org.tr/huseyin-tevfik-pasa",
+   "birth_date": "1832"
+  },
+  {
+   "external_key": "tdv:salih-zeki",
+   "subject_key": "salih-zeki",
+   "deck": "scientists-turkish-islamic-1",
+   "title": "Sâlih Zeki",
+   "subtitle": "Matematikçi · Âsâr-ı Bâkıye",
+   "title_lang": "tr",
+   "popularity": 20,
+   "tags": [
+    "Alan: Matematik"
+   ],
+   "source_url": "https://islamansiklopedisi.org.tr/salih-zeki",
+   "birth_date": "1864"
+  },
+  {
+   "external_key": "tdv:adivar-abdulhak-adnan",
+   "subject_key": "abdulhak-adnan-adivar",
+   "deck": "scientists-turkish-islamic-1",
+   "title": "Abdülhak Adnan Adıvar",
+   "subtitle": "Hekim · Osmanlı bilim tarihi",
+   "title_lang": "tr",
+   "popularity": 30,
+   "tags": [
+    "Alan: Tıp"
+   ],
+   "source_url": "https://islamansiklopedisi.org.tr/adivar-abdulhak-adnan",
+   "birth_date": "1882"
+  },
+  {
+   "external_key": "tdv:behcet-hulusi",
+   "subject_key": "hulusi-behcet",
+   "deck": "scientists-turkish-islamic-1",
+   "title": "Hulusi Behçet",
+   "subtitle": "Deri hastalıkları uzmanı · Behçet hastalığı",
+   "title_lang": "tr",
+   "popularity": 50,
+   "tags": [
+    "Alan: Tıp"
+   ],
+   "source_url": "https://islamansiklopedisi.org.tr/behcet-hulusi",
+   "birth_date": "1889"
+  },
+  {
+   "external_key": "tdv:sayili-aydin",
+   "subject_key": "aydin-sayili",
+   "deck": "scientists-turkish-islamic-1",
+   "title": "Aydın Sayılı",
+   "subtitle": "Bilim tarihçisi · İslam rasathaneleri",
+   "title_lang": "tr",
+   "popularity": 15,
+   "tags": [
+    "Alan: Bilim tarihi"
+   ],
+   "source_url": "https://islamansiklopedisi.org.tr/sayili-aydin",
+   "birth_date": "1913"
+  }
+ ]
+}
