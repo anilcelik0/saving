@@ -1,0 +1,1055 @@
+{
+ "card_type": "video_games",
+ "definition": {
+  "key": "video_games",
+  "name": "Video oyunu",
+  "emoji": "🎮",
+  "description": "Klasik, modern ve Türk yapımı tanınmış video oyunları. Çıkış yılı: herhangi bir platformda dünyadaki ilk çıkış, Vikipedi bilgi kutusundan (erken erişim yalnızca bilgi kutusu çıkış olarak gösteriyorsa).",
+  "attributes": [
+   {
+    "key": "release_year",
+    "name": "Çıkış yılı",
+    "value_type": "date",
+    "unit": "",
+    "decimal_places": 0,
+    "lower_label": "daha eski",
+    "higher_label": "daha yeni",
+    "required": true
+   }
+  ],
+  "fields": []
+ },
+ "decks": [
+  {
+   "key": "video-games-classics-1",
+   "name": "Klasikler",
+   "category": [
+    "Teknoloji ve İcatlar",
+    "Dijital dünya",
+    "Video oyunları",
+    "Klasikler (2000 öncesi)"
+   ],
+   "attributes": [
+    "release_year"
+   ],
+   "price": null
+  },
+  {
+   "key": "video-games-classics-2",
+   "name": "Klasikler 2",
+   "category": [
+    "Teknoloji ve İcatlar",
+    "Dijital dünya",
+    "Video oyunları",
+    "Klasikler (2000 öncesi)"
+   ],
+   "attributes": [
+    "release_year"
+   ],
+   "price": null
+  },
+  {
+   "key": "video-games-modern-1",
+   "name": "Modern oyunlar",
+   "category": [
+    "Teknoloji ve İcatlar",
+    "Dijital dünya",
+    "Video oyunları",
+    "Modern oyunlar (2000 ve sonrası)"
+   ],
+   "attributes": [
+    "release_year"
+   ],
+   "price": null
+  },
+  {
+   "key": "video-games-modern-2",
+   "name": "Modern oyunlar 2",
+   "category": [
+    "Teknoloji ve İcatlar",
+    "Dijital dünya",
+    "Video oyunları",
+    "Modern oyunlar (2000 ve sonrası)"
+   ],
+   "attributes": [
+    "release_year"
+   ],
+   "price": null
+  },
+  {
+   "key": "video-games-turkish-1",
+   "name": "Türk yapımı oyunlar",
+   "category": [
+    "Teknoloji ve İcatlar",
+    "Dijital dünya",
+    "Video oyunları",
+    "Türk yapımı oyunlar"
+   ],
+   "attributes": [
+    "release_year"
+   ],
+   "price": null
+  }
+ ],
+ "cards": [
+  {
+   "external_key": "enwiki:Pong",
+   "subject_key": "game-pong",
+   "deck": "video-games-classics-1",
+   "title": "Pong",
+   "subtitle": "Atari",
+   "title_lang": "tr",
+   "popularity": 60,
+   "tags": [
+    "Tür: Spor",
+    "Üretici: Atari",
+    "Ülke: ABD"
+   ],
+   "source_url": "https://en.wikipedia.org/wiki/Pong",
+   "release_year": "1972"
+  },
+  {
+   "external_key": "enwiki:Space Invaders",
+   "subject_key": "game-space-invaders",
+   "deck": "video-games-classics-1",
+   "title": "Space Invaders",
+   "subtitle": "Taito",
+   "title_lang": "tr",
+   "popularity": 55,
+   "tags": [
+    "Tür: Nişancı",
+    "Üretici: Taito",
+    "Ülke: Japonya"
+   ],
+   "source_url": "https://en.wikipedia.org/wiki/Space_Invaders",
+   "release_year": "1978"
+  },
+  {
+   "external_key": "enwiki:Pac-Man",
+   "subject_key": "game-pac-man",
+   "deck": "video-games-classics-1",
+   "title": "Pac-Man",
+   "subtitle": "Namco",
+   "title_lang": "tr",
+   "popularity": 85,
+   "tags": [
+    "Tür: Labirent",
+    "Üretici: Namco",
+    "Ülke: Japonya"
+   ],
+   "source_url": "https://en.wikipedia.org/wiki/Pac-Man",
+   "release_year": "1980"
+  },
+  {
+   "external_key": "enwiki:Donkey Kong (1981 video game)",
+   "subject_key": "game-donkey-kong",
+   "deck": "video-games-classics-1",
+   "title": "Donkey Kong",
+   "subtitle": "Nintendo",
+   "title_lang": "tr",
+   "popularity": 65,
+   "tags": [
+    "Tür: Platform",
+    "Üretici: Nintendo",
+    "Ülke: Japonya"
+   ],
+   "source_url": "https://en.wikipedia.org/wiki/Donkey_Kong_(1981_video_game)",
+   "release_year": "1981"
+  },
+  {
+   "external_key": "enwiki:Duck Hunt",
+   "subject_key": "game-duck-hunt",
+   "deck": "video-games-classics-1",
+   "title": "Duck Hunt",
+   "subtitle": "Nintendo",
+   "title_lang": "tr",
+   "popularity": 60,
+   "tags": [
+    "Tür: Nişancı",
+    "Üretici: Nintendo",
+    "Ülke: Japonya"
+   ],
+   "source_url": "https://en.wikipedia.org/wiki/Duck_Hunt",
+   "release_year": "1984"
+  },
+  {
+   "external_key": "enwiki:Tetris",
+   "subject_key": "game-tetris",
+   "deck": "video-games-classics-1",
+   "title": "Tetris",
+   "subtitle": "Aleksey Pajitnov",
+   "title_lang": "tr",
+   "popularity": 90,
+   "tags": [
+    "Tür: Bulmaca",
+    "Ülke: Sovyetler Birliği"
+   ],
+   "source_url": "https://en.wikipedia.org/wiki/Tetris",
+   "release_year": "1985"
+  },
+  {
+   "external_key": "enwiki:Super Mario Bros.",
+   "subject_key": "game-super-mario-bros",
+   "deck": "video-games-classics-1",
+   "title": "Super Mario Bros.",
+   "subtitle": "Nintendo",
+   "title_lang": "tr",
+   "popularity": 90,
+   "tags": [
+    "Tür: Platform",
+    "Üretici: Nintendo",
+    "Ülke: Japonya"
+   ],
+   "source_url": "https://en.wikipedia.org/wiki/Super_Mario_Bros.",
+   "release_year": "1985"
+  },
+  {
+   "external_key": "enwiki:The Legend of Zelda (video game)",
+   "subject_key": "game-the-legend-of-zelda",
+   "deck": "video-games-classics-1",
+   "title": "The Legend of Zelda",
+   "subtitle": "Nintendo",
+   "title_lang": "tr",
+   "popularity": 55,
+   "tags": [
+    "Tür: Aksiyon-macera",
+    "Üretici: Nintendo",
+    "Ülke: Japonya"
+   ],
+   "source_url": "https://en.wikipedia.org/wiki/The_Legend_of_Zelda_(video_game)",
+   "release_year": "1986"
+  },
+  {
+   "external_key": "enwiki:Contra (video game)",
+   "subject_key": "game-contra",
+   "deck": "video-games-classics-1",
+   "title": "Contra",
+   "subtitle": "Konami",
+   "title_lang": "tr",
+   "popularity": 65,
+   "tags": [
+    "Tür: Aksiyon",
+    "Üretici: Konami",
+    "Ülke: Japonya"
+   ],
+   "source_url": "https://en.wikipedia.org/wiki/Contra_(video_game)",
+   "release_year": "1987"
+  },
+  {
+   "external_key": "enwiki:Prince of Persia (1989 video game)",
+   "subject_key": "game-prince-of-persia",
+   "deck": "video-games-classics-1",
+   "title": "Prince of Persia",
+   "subtitle": "Broderbund · Jordan Mechner",
+   "title_lang": "tr",
+   "popularity": 75,
+   "tags": [
+    "Tür: Platform",
+    "Üretici: Broderbund",
+    "Ülke: ABD"
+   ],
+   "source_url": "https://en.wikipedia.org/wiki/Prince_of_Persia_(1989_video_game)",
+   "release_year": "1989"
+  },
+  {
+   "external_key": "enwiki:Street Fighter II",
+   "subject_key": "game-street-fighter-ii",
+   "deck": "video-games-classics-1",
+   "title": "Street Fighter II",
+   "subtitle": "Capcom",
+   "title_lang": "tr",
+   "popularity": 70,
+   "tags": [
+    "Tür: Dövüş",
+    "Üretici: Capcom",
+    "Ülke: Japonya"
+   ],
+   "source_url": "https://en.wikipedia.org/wiki/Street_Fighter_II",
+   "release_year": "1991"
+  },
+  {
+   "external_key": "enwiki:Microsoft Solitaire",
+   "subject_key": "game-solitaire-windows",
+   "deck": "video-games-classics-1",
+   "title": "Solitaire (Windows)",
+   "subtitle": "Microsoft",
+   "title_lang": "tr",
+   "popularity": 70,
+   "tags": [
+    "Tür: Kart oyunu",
+    "Üretici: Microsoft",
+    "Ülke: ABD"
+   ],
+   "source_url": "https://en.wikipedia.org/wiki/Microsoft_Solitaire",
+   "release_year": "1990"
+  },
+  {
+   "external_key": "enwiki:Sonic the Hedgehog (1991 video game)",
+   "subject_key": "game-sonic-the-hedgehog",
+   "deck": "video-games-classics-2",
+   "title": "Sonic the Hedgehog",
+   "subtitle": "Sega · Sonic Team",
+   "title_lang": "tr",
+   "popularity": 80,
+   "tags": [
+    "Tür: Platform",
+    "Üretici: Sega",
+    "Ülke: Japonya"
+   ],
+   "source_url": "https://en.wikipedia.org/wiki/Sonic_the_Hedgehog_(1991_video_game)",
+   "release_year": "1991"
+  },
+  {
+   "external_key": "enwiki:Mortal Kombat (1992 video game)",
+   "subject_key": "game-mortal-kombat",
+   "deck": "video-games-classics-2",
+   "title": "Mortal Kombat",
+   "subtitle": "Midway",
+   "title_lang": "tr",
+   "popularity": 75,
+   "tags": [
+    "Tür: Dövüş",
+    "Üretici: Midway",
+    "Ülke: ABD"
+   ],
+   "source_url": "https://en.wikipedia.org/wiki/Mortal_Kombat_(1992_video_game)",
+   "release_year": "1992"
+  },
+  {
+   "external_key": "enwiki:Doom (1993 video game)",
+   "subject_key": "game-doom",
+   "deck": "video-games-classics-2",
+   "title": "Doom",
+   "subtitle": "id Software",
+   "title_lang": "tr",
+   "popularity": 65,
+   "tags": [
+    "Tür: Birinci şahıs nişancı",
+    "Üretici: id Software",
+    "Ülke: ABD"
+   ],
+   "source_url": "https://en.wikipedia.org/wiki/Doom_(1993_video_game)",
+   "release_year": "1993"
+  },
+  {
+   "external_key": "enwiki:FIFA International Soccer",
+   "subject_key": "game-fifa-international-soccer",
+   "deck": "video-games-classics-2",
+   "title": "FIFA International Soccer",
+   "subtitle": "Electronic Arts",
+   "title_lang": "tr",
+   "popularity": 60,
+   "tags": [
+    "Tür: Spor",
+    "Üretici: Electronic Arts",
+    "Ülke: Kanada"
+   ],
+   "source_url": "https://en.wikipedia.org/wiki/FIFA_International_Soccer",
+   "release_year": "1993"
+  },
+  {
+   "external_key": "enwiki:Tekken (video game)",
+   "subject_key": "game-tekken",
+   "deck": "video-games-classics-2",
+   "title": "Tekken",
+   "subtitle": "Namco",
+   "title_lang": "tr",
+   "popularity": 70,
+   "tags": [
+    "Tür: Dövüş",
+    "Üretici: Namco",
+    "Ülke: Japonya"
+   ],
+   "source_url": "https://en.wikipedia.org/wiki/Tekken_(video_game)",
+   "release_year": "1994"
+  },
+  {
+   "external_key": "enwiki:The Need for Speed",
+   "subject_key": "game-the-need-for-speed",
+   "deck": "video-games-classics-2",
+   "title": "The Need for Speed",
+   "subtitle": "EA Canada",
+   "title_lang": "tr",
+   "popularity": 70,
+   "tags": [
+    "Tür: Yarış",
+    "Üretici: Electronic Arts",
+    "Ülke: Kanada"
+   ],
+   "source_url": "https://en.wikipedia.org/wiki/The_Need_for_Speed",
+   "release_year": "1994"
+  },
+  {
+   "external_key": "enwiki:Command & Conquer (1995 video game)",
+   "subject_key": "game-command-conquer",
+   "deck": "video-games-classics-2",
+   "title": "Command & Conquer",
+   "subtitle": "Westwood Studios",
+   "title_lang": "tr",
+   "popularity": 55,
+   "tags": [
+    "Tür: Gerçek zamanlı strateji",
+    "Üretici: Westwood Studios",
+    "Ülke: ABD"
+   ],
+   "source_url": "https://en.wikipedia.org/wiki/Command_&_Conquer_(1995_video_game)",
+   "release_year": "1995"
+  },
+  {
+   "external_key": "enwiki:Tomb Raider (1996 video game)",
+   "subject_key": "game-tomb-raider",
+   "deck": "video-games-classics-2",
+   "title": "Tomb Raider",
+   "subtitle": "Core Design",
+   "title_lang": "tr",
+   "popularity": 70,
+   "tags": [
+    "Tür: Aksiyon-macera",
+    "Üretici: Core Design",
+    "Ülke: Birleşik Krallık"
+   ],
+   "source_url": "https://en.wikipedia.org/wiki/Tomb_Raider_(1996_video_game)",
+   "release_year": "1996"
+  },
+  {
+   "external_key": "enwiki:Pokémon Red, Blue, and Yellow",
+   "subject_key": "game-pokemon-red-ve-blue",
+   "deck": "video-games-classics-2",
+   "title": "Pokémon Red ve Blue",
+   "subtitle": "Game Freak",
+   "title_lang": "tr",
+   "popularity": 70,
+   "tags": [
+    "Tür: Rol yapma",
+    "Üretici: Game Freak",
+    "Ülke: Japonya"
+   ],
+   "source_url": "https://en.wikipedia.org/wiki/Pok%C3%A9mon_Red,_Blue,_and_Yellow",
+   "release_year": "1996"
+  },
+  {
+   "external_key": "enwiki:Grand Theft Auto (video game)",
+   "subject_key": "game-grand-theft-auto",
+   "deck": "video-games-classics-2",
+   "title": "Grand Theft Auto",
+   "subtitle": "DMA Design",
+   "title_lang": "tr",
+   "popularity": 70,
+   "tags": [
+    "Tür: Aksiyon-macera",
+    "Üretici: DMA Design",
+    "Ülke: Birleşik Krallık"
+   ],
+   "source_url": "https://en.wikipedia.org/wiki/Grand_Theft_Auto_(video_game)",
+   "release_year": "1997"
+  },
+  {
+   "external_key": "enwiki:Half-Life (video game)",
+   "subject_key": "game-half-life",
+   "deck": "video-games-classics-2",
+   "title": "Half-Life",
+   "subtitle": "Valve",
+   "title_lang": "tr",
+   "popularity": 60,
+   "tags": [
+    "Tür: Birinci şahıs nişancı",
+    "Üretici: Valve",
+    "Ülke: ABD"
+   ],
+   "source_url": "https://en.wikipedia.org/wiki/Half-Life_(video_game)",
+   "release_year": "1998"
+  },
+  {
+   "external_key": "enwiki:Age of Empires II",
+   "subject_key": "game-age-of-empires-ii",
+   "deck": "video-games-classics-2",
+   "title": "Age of Empires II",
+   "subtitle": "Ensemble Studios",
+   "title_lang": "tr",
+   "popularity": 75,
+   "tags": [
+    "Tür: Gerçek zamanlı strateji",
+    "Üretici: Ensemble Studios",
+    "Ülke: ABD"
+   ],
+   "source_url": "https://en.wikipedia.org/wiki/Age_of_Empires_II",
+   "release_year": "1999"
+  },
+  {
+   "external_key": "enwiki:The Sims (video game)",
+   "subject_key": "game-the-sims",
+   "deck": "video-games-modern-1",
+   "title": "The Sims",
+   "subtitle": "Maxis",
+   "title_lang": "tr",
+   "popularity": 80,
+   "tags": [
+    "Tür: Yaşam simülasyonu",
+    "Üretici: Maxis",
+    "Ülke: ABD"
+   ],
+   "source_url": "https://en.wikipedia.org/wiki/The_Sims_(video_game)",
+   "release_year": "2000"
+  },
+  {
+   "external_key": "enwiki:Counter-Strike (video game)",
+   "subject_key": "game-counter-strike",
+   "deck": "video-games-modern-1",
+   "title": "Counter-Strike",
+   "subtitle": "Valve",
+   "title_lang": "tr",
+   "popularity": 85,
+   "tags": [
+    "Tür: Birinci şahıs nişancı",
+    "Üretici: Valve",
+    "Ülke: ABD"
+   ],
+   "source_url": "https://en.wikipedia.org/wiki/Counter-Strike_(video_game)",
+   "release_year": "2000"
+  },
+  {
+   "external_key": "enwiki:Pro Evolution Soccer (video game)",
+   "subject_key": "game-pro-evolution-soccer",
+   "deck": "video-games-modern-1",
+   "title": "Pro Evolution Soccer",
+   "subtitle": "Konami",
+   "title_lang": "tr",
+   "popularity": 80,
+   "tags": [
+    "Tür: Spor",
+    "Üretici: Konami",
+    "Ülke: Japonya"
+   ],
+   "source_url": "https://en.wikipedia.org/wiki/Pro_Evolution_Soccer_(video_game)",
+   "release_year": "2001"
+  },
+  {
+   "external_key": "enwiki:Call of Duty (video game)",
+   "subject_key": "game-call-of-duty",
+   "deck": "video-games-modern-1",
+   "title": "Call of Duty",
+   "subtitle": "Infinity Ward",
+   "title_lang": "tr",
+   "popularity": 75,
+   "tags": [
+    "Tür: Birinci şahıs nişancı",
+    "Üretici: Infinity Ward",
+    "Ülke: ABD"
+   ],
+   "source_url": "https://en.wikipedia.org/wiki/Call_of_Duty_(video_game)",
+   "release_year": "2003"
+  },
+  {
+   "external_key": "enwiki:Grand Theft Auto: San Andreas",
+   "subject_key": "game-gta-san-andreas",
+   "deck": "video-games-modern-1",
+   "title": "GTA: San Andreas",
+   "subtitle": "Rockstar North",
+   "title_lang": "tr",
+   "popularity": 90,
+   "tags": [
+    "Tür: Aksiyon-macera",
+    "Üretici: Rockstar Games",
+    "Ülke: Birleşik Krallık"
+   ],
+   "source_url": "https://en.wikipedia.org/wiki/Grand_Theft_Auto:_San_Andreas",
+   "release_year": "2004"
+  },
+  {
+   "external_key": "enwiki:World of Warcraft",
+   "subject_key": "game-world-of-warcraft",
+   "deck": "video-games-modern-1",
+   "title": "World of Warcraft",
+   "subtitle": "Blizzard Entertainment",
+   "title_lang": "tr",
+   "popularity": 70,
+   "tags": [
+    "Tür: Çevrim içi rol yapma",
+    "Üretici: Blizzard Entertainment",
+    "Ülke: ABD"
+   ],
+   "source_url": "https://en.wikipedia.org/wiki/World_of_Warcraft",
+   "release_year": "2004"
+  },
+  {
+   "external_key": "enwiki:Assassin's Creed (video game)",
+   "subject_key": "game-assassin-s-creed",
+   "deck": "video-games-modern-1",
+   "title": "Assassin's Creed",
+   "subtitle": "Ubisoft Montreal",
+   "title_lang": "tr",
+   "popularity": 75,
+   "tags": [
+    "Tür: Aksiyon-macera",
+    "Üretici: Ubisoft",
+    "Ülke: Kanada"
+   ],
+   "source_url": "https://en.wikipedia.org/wiki/Assassin's_Creed_(video_game)",
+   "release_year": "2007"
+  },
+  {
+   "external_key": "enwiki:Angry Birds (video game)",
+   "subject_key": "game-angry-birds",
+   "deck": "video-games-modern-1",
+   "title": "Angry Birds",
+   "subtitle": "Rovio Entertainment",
+   "title_lang": "tr",
+   "popularity": 85,
+   "tags": [
+    "Tür: Bulmaca",
+    "Üretici: Rovio Entertainment",
+    "Ülke: Finlandiya"
+   ],
+   "source_url": "https://en.wikipedia.org/wiki/Angry_Birds_(video_game)",
+   "release_year": "2009"
+  },
+  {
+   "external_key": "enwiki:League of Legends",
+   "subject_key": "game-league-of-legends",
+   "deck": "video-games-modern-1",
+   "title": "League of Legends",
+   "subtitle": "Riot Games",
+   "title_lang": "tr",
+   "popularity": 80,
+   "tags": [
+    "Tür: MOBA",
+    "Üretici: Riot Games",
+    "Ülke: ABD"
+   ],
+   "source_url": "https://en.wikipedia.org/wiki/League_of_Legends",
+   "release_year": "2009"
+  },
+  {
+   "external_key": "enwiki:Fruit Ninja",
+   "subject_key": "game-fruit-ninja",
+   "deck": "video-games-modern-1",
+   "title": "Fruit Ninja",
+   "subtitle": "Halfbrick Studios",
+   "title_lang": "tr",
+   "popularity": 70,
+   "tags": [
+    "Tür: Arcade",
+    "Üretici: Halfbrick Studios",
+    "Ülke: Avustralya"
+   ],
+   "source_url": "https://en.wikipedia.org/wiki/Fruit_Ninja",
+   "release_year": "2010"
+  },
+  {
+   "external_key": "enwiki:Minecraft",
+   "subject_key": "game-minecraft",
+   "deck": "video-games-modern-1",
+   "title": "Minecraft",
+   "subtitle": "Mojang Studios",
+   "title_lang": "tr",
+   "popularity": 90,
+   "tags": [
+    "Tür: Sandbox",
+    "Üretici: Mojang Studios",
+    "Ülke: İsveç"
+   ],
+   "source_url": "https://en.wikipedia.org/wiki/Minecraft",
+   "release_year": "2011"
+  },
+  {
+   "external_key": "enwiki:Candy Crush Saga",
+   "subject_key": "game-candy-crush-saga",
+   "deck": "video-games-modern-1",
+   "title": "Candy Crush Saga",
+   "subtitle": "King",
+   "title_lang": "tr",
+   "popularity": 85,
+   "tags": [
+    "Tür: Bulmaca",
+    "Üretici: King",
+    "Ülke: İsveç"
+   ],
+   "source_url": "https://en.wikipedia.org/wiki/Candy_Crush_Saga",
+   "release_year": "2012"
+  },
+  {
+   "external_key": "enwiki:Clash of Clans",
+   "subject_key": "game-clash-of-clans",
+   "deck": "video-games-modern-2",
+   "title": "Clash of Clans",
+   "subtitle": "Supercell",
+   "title_lang": "tr",
+   "popularity": 85,
+   "tags": [
+    "Tür: Strateji",
+    "Üretici: Supercell",
+    "Ülke: Finlandiya"
+   ],
+   "source_url": "https://en.wikipedia.org/wiki/Clash_of_Clans",
+   "release_year": "2012"
+  },
+  {
+   "external_key": "enwiki:Subway Surfers",
+   "subject_key": "game-subway-surfers",
+   "deck": "video-games-modern-2",
+   "title": "Subway Surfers",
+   "subtitle": "Kiloo · SYBO Games",
+   "title_lang": "tr",
+   "popularity": 85,
+   "tags": [
+    "Tür: Sonsuz koşu",
+    "Üretici: SYBO Games",
+    "Ülke: Danimarka"
+   ],
+   "source_url": "https://en.wikipedia.org/wiki/Subway_Surfers",
+   "release_year": "2012"
+  },
+  {
+   "external_key": "enwiki:Grand Theft Auto V",
+   "subject_key": "game-gta-v",
+   "deck": "video-games-modern-2",
+   "title": "GTA V",
+   "subtitle": "Rockstar North",
+   "title_lang": "tr",
+   "popularity": 90,
+   "tags": [
+    "Tür: Aksiyon-macera",
+    "Üretici: Rockstar Games",
+    "Ülke: Birleşik Krallık"
+   ],
+   "source_url": "https://en.wikipedia.org/wiki/Grand_Theft_Auto_V",
+   "release_year": "2013"
+  },
+  {
+   "external_key": "enwiki:The Witcher 3: Wild Hunt",
+   "subject_key": "game-the-witcher-3-wild-hunt",
+   "deck": "video-games-modern-2",
+   "title": "The Witcher 3: Wild Hunt",
+   "subtitle": "CD Projekt Red",
+   "title_lang": "tr",
+   "popularity": 70,
+   "tags": [
+    "Tür: Aksiyon rol yapma",
+    "Üretici: CD Projekt",
+    "Ülke: Polonya"
+   ],
+   "source_url": "https://en.wikipedia.org/wiki/The_Witcher_3:_Wild_Hunt",
+   "release_year": "2015"
+  },
+  {
+   "external_key": "enwiki:Pokémon Go",
+   "subject_key": "game-pokemon-go",
+   "deck": "video-games-modern-2",
+   "title": "Pokémon Go",
+   "subtitle": "Niantic",
+   "title_lang": "tr",
+   "popularity": 80,
+   "tags": [
+    "Tür: Artırılmış gerçeklik",
+    "Üretici: Niantic",
+    "Ülke: ABD"
+   ],
+   "source_url": "https://en.wikipedia.org/wiki/Pok%C3%A9mon_Go",
+   "release_year": "2016"
+  },
+  {
+   "external_key": "enwiki:Clash Royale",
+   "subject_key": "game-clash-royale",
+   "deck": "video-games-modern-2",
+   "title": "Clash Royale",
+   "subtitle": "Supercell",
+   "title_lang": "tr",
+   "popularity": 75,
+   "tags": [
+    "Tür: Gerçek zamanlı strateji",
+    "Üretici: Supercell",
+    "Ülke: Finlandiya"
+   ],
+   "source_url": "https://en.wikipedia.org/wiki/Clash_Royale",
+   "release_year": "2016"
+  },
+  {
+   "external_key": "enwiki:Fortnite",
+   "subject_key": "game-fortnite",
+   "deck": "video-games-modern-2",
+   "title": "Fortnite",
+   "subtitle": "Epic Games",
+   "title_lang": "tr",
+   "popularity": 80,
+   "tags": [
+    "Tür: Battle royale",
+    "Üretici: Epic Games",
+    "Ülke: ABD"
+   ],
+   "source_url": "https://en.wikipedia.org/wiki/Fortnite",
+   "release_year": "2017"
+  },
+  {
+   "external_key": "enwiki:PUBG: Battlegrounds",
+   "subject_key": "game-pubg-battlegrounds",
+   "deck": "video-games-modern-2",
+   "title": "PUBG: Battlegrounds",
+   "subtitle": "PUBG Studios",
+   "title_lang": "tr",
+   "popularity": 85,
+   "tags": [
+    "Tür: Battle royale",
+    "Üretici: Krafton",
+    "Ülke: Güney Kore"
+   ],
+   "source_url": "https://en.wikipedia.org/wiki/PUBG:_Battlegrounds",
+   "release_year": "2017"
+  },
+  {
+   "external_key": "enwiki:Among Us",
+   "subject_key": "game-among-us",
+   "deck": "video-games-modern-2",
+   "title": "Among Us",
+   "subtitle": "Innersloth",
+   "title_lang": "tr",
+   "popularity": 75,
+   "tags": [
+    "Tür: Parti",
+    "Üretici: Innersloth",
+    "Ülke: ABD"
+   ],
+   "source_url": "https://en.wikipedia.org/wiki/Among_Us",
+   "release_year": "2018"
+  },
+  {
+   "external_key": "enwiki:Red Dead Redemption 2",
+   "subject_key": "game-red-dead-redemption-2",
+   "deck": "video-games-modern-2",
+   "title": "Red Dead Redemption 2",
+   "subtitle": "Rockstar Games",
+   "title_lang": "tr",
+   "popularity": 70,
+   "tags": [
+    "Tür: Aksiyon-macera",
+    "Üretici: Rockstar Games",
+    "Ülke: ABD"
+   ],
+   "source_url": "https://en.wikipedia.org/wiki/Red_Dead_Redemption_2",
+   "release_year": "2018"
+  },
+  {
+   "external_key": "enwiki:Valorant",
+   "subject_key": "game-valorant",
+   "deck": "video-games-modern-2",
+   "title": "Valorant",
+   "subtitle": "Riot Games",
+   "title_lang": "tr",
+   "popularity": 75,
+   "tags": [
+    "Tür: Taktik nişancı",
+    "Üretici: Riot Games",
+    "Ülke: ABD"
+   ],
+   "source_url": "https://en.wikipedia.org/wiki/Valorant",
+   "release_year": "2020"
+  },
+  {
+   "external_key": "enwiki:Elden Ring",
+   "subject_key": "game-elden-ring",
+   "deck": "video-games-modern-2",
+   "title": "Elden Ring",
+   "subtitle": "FromSoftware",
+   "title_lang": "tr",
+   "popularity": 60,
+   "tags": [
+    "Tür: Aksiyon rol yapma",
+    "Üretici: FromSoftware",
+    "Ülke: Japonya"
+   ],
+   "source_url": "https://en.wikipedia.org/wiki/Elden_Ring",
+   "release_year": "2022"
+  },
+  {
+   "external_key": "enwiki:İstanbul Efsaneleri: Lale Savaşçıları",
+   "subject_key": "game-lale-savascilari",
+   "deck": "video-games-turkish-1",
+   "title": "Lale Savaşçıları",
+   "subtitle": "SiliconWorx",
+   "title_lang": "tr",
+   "popularity": 40,
+   "tags": [
+    "Tür: Rol yapma",
+    "Üretici: SiliconWorx",
+    "Ülke: Türkiye"
+   ],
+   "source_url": "https://en.wikipedia.org/wiki/%C4%B0stanbul_Efsaneleri:_Lale_Sava%C5%9F%C3%A7%C4%B1lar%C4%B1",
+   "release_year": "1994"
+  },
+  {
+   "external_key": "enwiki:Kabus 22",
+   "subject_key": "game-kabus-22",
+   "deck": "video-games-turkish-1",
+   "title": "Kabus 22",
+   "subtitle": "Son Işık",
+   "title_lang": "tr",
+   "popularity": 50,
+   "tags": [
+    "Tür: Hayatta kalma korku",
+    "Üretici: Son Işık",
+    "Ülke: Türkiye"
+   ],
+   "source_url": "https://en.wikipedia.org/wiki/Kabus_22",
+   "release_year": "2006"
+  },
+  {
+   "external_key": "trwiki:İstanbul Kıyamet Vakti",
+   "subject_key": "game-i-stanbul-kiyamet-vakti",
+   "deck": "video-games-turkish-1",
+   "title": "İstanbul Kıyamet Vakti",
+   "subtitle": "Sobee",
+   "title_lang": "tr",
+   "popularity": 45,
+   "tags": [
+    "Tür: Çevrim içi rol yapma",
+    "Üretici: Sobee",
+    "Ülke: Türkiye"
+   ],
+   "source_url": "https://tr.wikipedia.org/wiki/%C4%B0stanbul_K%C4%B1yamet_Vakti",
+   "release_year": "2007"
+  },
+  {
+   "external_key": "enwiki:Mount & Blade",
+   "subject_key": "game-mount-blade",
+   "deck": "video-games-turkish-1",
+   "title": "Mount & Blade",
+   "subtitle": "TaleWorlds",
+   "title_lang": "tr",
+   "popularity": 65,
+   "tags": [
+    "Tür: Aksiyon rol yapma",
+    "Üretici: TaleWorlds",
+    "Ülke: Türkiye"
+   ],
+   "source_url": "https://en.wikipedia.org/wiki/Mount_&_Blade",
+   "release_year": "2008"
+  },
+  {
+   "external_key": "enwiki:Mount & Blade: Warband",
+   "subject_key": "game-mount-blade-warband",
+   "deck": "video-games-turkish-1",
+   "title": "Mount & Blade: Warband",
+   "subtitle": "TaleWorlds",
+   "title_lang": "tr",
+   "popularity": 65,
+   "tags": [
+    "Tür: Aksiyon rol yapma",
+    "Üretici: TaleWorlds",
+    "Ülke: Türkiye"
+   ],
+   "source_url": "https://en.wikipedia.org/wiki/Mount_&_Blade:_Warband",
+   "release_year": "2010"
+  },
+  {
+   "external_key": "enwiki:Süpercan",
+   "subject_key": "game-supercan",
+   "deck": "video-games-turkish-1",
+   "title": "Süpercan",
+   "subtitle": "Sobee Studios",
+   "title_lang": "tr",
+   "popularity": 40,
+   "tags": [
+    "Tür: Aksiyon-macera",
+    "Üretici: Sobee",
+    "Ülke: Türkiye"
+   ],
+   "source_url": "https://en.wikipedia.org/wiki/S%C3%BCpercan",
+   "release_year": "2011"
+  },
+  {
+   "external_key": "trwiki:Zula (video oyunu)",
+   "subject_key": "game-zula",
+   "deck": "video-games-turkish-1",
+   "title": "Zula",
+   "subtitle": "MadByte Games",
+   "title_lang": "tr",
+   "popularity": 65,
+   "tags": [
+    "Tür: Birinci şahıs nişancı",
+    "Üretici: MadByte Games",
+    "Ülke: Türkiye"
+   ],
+   "source_url": "https://tr.wikipedia.org/wiki/Zula_(video_oyunu)",
+   "release_year": "2015"
+  },
+  {
+   "external_key": "enwiki:Peak Games#toon-blast",
+   "subject_key": "game-toon-blast",
+   "deck": "video-games-turkish-1",
+   "title": "Toon Blast",
+   "subtitle": "Peak Games",
+   "title_lang": "tr",
+   "popularity": 65,
+   "tags": [
+    "Tür: Bulmaca",
+    "Üretici: Peak Games",
+    "Ülke: Türkiye"
+   ],
+   "source_url": "https://en.wikipedia.org/wiki/Peak_Games",
+   "release_year": "2017"
+  },
+  {
+   "external_key": "enwiki:Royal Match",
+   "subject_key": "game-royal-match",
+   "deck": "video-games-turkish-1",
+   "title": "Royal Match",
+   "subtitle": "Dream Games",
+   "title_lang": "tr",
+   "popularity": 75,
+   "tags": [
+    "Tür: Bulmaca",
+    "Üretici: Dream Games",
+    "Ülke: Türkiye"
+   ],
+   "source_url": "https://en.wikipedia.org/wiki/Royal_Match",
+   "release_year": "2020"
+  },
+  {
+   "external_key": "enwiki:Mount & Blade II: Bannerlord",
+   "subject_key": "game-mount-blade-ii-bannerlord",
+   "deck": "video-games-turkish-1",
+   "title": "Mount & Blade II: Bannerlord",
+   "subtitle": "TaleWorlds",
+   "title_lang": "tr",
+   "popularity": 65,
+   "tags": [
+    "Tür: Strateji",
+    "Üretici: TaleWorlds",
+    "Ülke: Türkiye"
+   ],
+   "source_url": "https://en.wikipedia.org/wiki/Mount_&_Blade_II:_Bannerlord",
+   "release_year": "2022"
+  },
+  {
+   "external_key": "trwiki:Supermarket Simulator",
+   "subject_key": "game-supermarket-simulator",
+   "deck": "video-games-turkish-1",
+   "title": "Supermarket Simulator",
+   "subtitle": "Nokta Games",
+   "title_lang": "tr",
+   "popularity": 60,
+   "tags": [
+    "Tür: İş simülasyonu",
+    "Üretici: Nokta Games",
+    "Ülke: Türkiye"
+   ],
+   "source_url": "https://tr.wikipedia.org/wiki/Supermarket_Simulator",
+   "release_year": "2024"
+  },
+  {
+   "external_key": "enwiki:Liar's Bar",
+   "subject_key": "game-liar-s-bar",
+   "deck": "video-games-turkish-1",
+   "title": "Liar's Bar",
+   "subtitle": "Curve Animation",
+   "title_lang": "tr",
+   "popularity": 55,
+   "tags": [
+    "Tür: Parti",
+    "Üretici: Curve Animation",
+    "Ülke: Türkiye"
+   ],
+   "source_url": "https://en.wikipedia.org/wiki/Liar's_Bar",
+   "release_year": "2024"
+  }
+ ]
+}
