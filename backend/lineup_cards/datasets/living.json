@@ -1,0 +1,850 @@
+{
+ "card_type": "living",
+ "definition": {
+  "key": "living",
+  "name": "Ülkede yaşam",
+  "emoji": "🌍",
+  "description": "Ülkelerde yaşam: doğumda ortalama yaşam süresi (WHO Global Health Observatory, 2023, iki cinsiyet), kişi başı GSYH (IMF World Economic Outlook Ekim 2026 veritabanı, 2025 yılı, cari ABD doları) ve kişi başı CO₂ salımı (Dünya Bankası EN.GHG.CO2.PC.CE.AR5, LULUCF hariç, 2024, ton CO₂e).",
+  "attributes": [
+   {
+    "key": "life_expectancy",
+    "name": "Ortalama yaşam süresi",
+    "value_type": "number",
+    "unit": "yıl",
+    "decimal_places": 1,
+    "lower_label": "daha kısa",
+    "higher_label": "daha uzun",
+    "required": true
+   },
+   {
+    "key": "gdp_per_capita",
+    "name": "Kişi başı gelir (IMF, 2025)",
+    "value_type": "number",
+    "unit": "$",
+    "decimal_places": 0,
+    "lower_label": "daha düşük",
+    "higher_label": "daha yüksek",
+    "required": false
+   },
+   {
+    "key": "co2_per_capita",
+    "name": "Kişi başı CO₂",
+    "value_type": "number",
+    "unit": "t",
+    "decimal_places": 1,
+    "lower_label": "daha az",
+    "higher_label": "daha çok",
+    "required": false
+   }
+  ],
+  "fields": []
+ },
+ "decks": [
+  {
+   "key": "living-g20-1",
+   "name": "G20 ülkeleri",
+   "category": [
+    "Sosyal",
+    "Toplum ve ekonomi",
+    "Ülkelerde yaşam",
+    "G20 ülkeleri"
+   ],
+   "attributes": [
+    "life_expectancy",
+    "gdp_per_capita",
+    "co2_per_capita"
+   ],
+   "price": null
+  },
+  {
+   "key": "living-europe-1",
+   "name": "Avrupa",
+   "category": [
+    "Sosyal",
+    "Toplum ve ekonomi",
+    "Ülkelerde yaşam",
+    "Avrupa"
+   ],
+   "attributes": [
+    "life_expectancy",
+    "gdp_per_capita",
+    "co2_per_capita"
+   ],
+   "price": null
+  },
+  {
+   "key": "living-europe-2",
+   "name": "Avrupa 2",
+   "category": [
+    "Sosyal",
+    "Toplum ve ekonomi",
+    "Ülkelerde yaşam",
+    "Avrupa"
+   ],
+   "attributes": [
+    "life_expectancy",
+    "gdp_per_capita",
+    "co2_per_capita"
+   ],
+   "price": null
+  }
+ ],
+ "cards": [
+  {
+   "external_key": "iso3:TUR@living",
+   "subject_key": "turkiye",
+   "deck": "living-g20-1",
+   "title": "Türkiye",
+   "subtitle": "Başkent: Ankara",
+   "title_lang": "tr",
+   "popularity": 99,
+   "tags": [
+    "Bölge: Batı Asya"
+   ],
+   "source_url": "https://www.who.int/data/gho/data/indicators/indicator-details/GHO/life-expectancy-at-birth-(years)",
+   "life_expectancy": 76.2,
+   "gdp_per_capita": 18676,
+   "co2_per_capita": 5.4,
+   "sources": {
+    "life_expectancy": "https://www.who.int/data/gho/data/indicators/indicator-details/GHO/life-expectancy-at-birth-(years)",
+    "gdp_per_capita": "https://data.imf.org/en/datasets/IMF.RES:WEO",
+    "co2_per_capita": "https://data.worldbank.org/indicator/EN.GHG.CO2.PC.CE.AR5"
+   }
+  },
+  {
+   "external_key": "iso3:USA@living",
+   "subject_key": "amerika-birlesik-devletleri",
+   "deck": "living-g20-1",
+   "title": "Amerika Birleşik Devletleri",
+   "subtitle": "Başkent: Washington",
+   "title_lang": "tr",
+   "popularity": 99,
+   "tags": [
+    "Bölge: Kuzey Amerika"
+   ],
+   "source_url": "https://www.who.int/data/gho/data/indicators/indicator-details/GHO/life-expectancy-at-birth-(years)",
+   "life_expectancy": 78.5,
+   "gdp_per_capita": 90267,
+   "co2_per_capita": 13.6,
+   "sources": {
+    "life_expectancy": "https://www.who.int/data/gho/data/indicators/indicator-details/GHO/life-expectancy-at-birth-(years)",
+    "gdp_per_capita": "https://data.imf.org/en/datasets/IMF.RES:WEO",
+    "co2_per_capita": "https://data.worldbank.org/indicator/EN.GHG.CO2.PC.CE.AR5"
+   }
+  },
+  {
+   "external_key": "iso3:CHN@living",
+   "subject_key": "cin",
+   "deck": "living-g20-1",
+   "title": "Çin",
+   "subtitle": "Başkent: Pekin",
+   "title_lang": "tr",
+   "popularity": 97,
+   "tags": [
+    "Bölge: Doğu Asya"
+   ],
+   "source_url": "https://www.who.int/data/gho/data/indicators/indicator-details/GHO/life-expectancy-at-birth-(years)",
+   "life_expectancy": 77.9,
+   "gdp_per_capita": 13970,
+   "co2_per_capita": 9.3,
+   "sources": {
+    "life_expectancy": "https://www.who.int/data/gho/data/indicators/indicator-details/GHO/life-expectancy-at-birth-(years)",
+    "gdp_per_capita": "https://data.imf.org/en/datasets/IMF.RES:WEO",
+    "co2_per_capita": "https://data.worldbank.org/indicator/EN.GHG.CO2.PC.CE.AR5"
+   }
+  },
+  {
+   "external_key": "iso3:JPN@living",
+   "subject_key": "japonya",
+   "deck": "living-g20-1",
+   "title": "Japonya",
+   "subtitle": "Başkent: Tokyo",
+   "title_lang": "tr",
+   "popularity": 96,
+   "tags": [
+    "Bölge: Doğu Asya"
+   ],
+   "source_url": "https://www.who.int/data/gho/data/indicators/indicator-details/GHO/life-expectancy-at-birth-(years)",
+   "life_expectancy": 83.9,
+   "gdp_per_capita": 36119,
+   "co2_per_capita": 7.8,
+   "sources": {
+    "life_expectancy": "https://www.who.int/data/gho/data/indicators/indicator-details/GHO/life-expectancy-at-birth-(years)",
+    "gdp_per_capita": "https://data.imf.org/en/datasets/IMF.RES:WEO",
+    "co2_per_capita": "https://data.worldbank.org/indicator/EN.GHG.CO2.PC.CE.AR5"
+   }
+  },
+  {
+   "external_key": "iso3:DEU@living",
+   "subject_key": "almanya",
+   "deck": "living-g20-1",
+   "title": "Almanya",
+   "subtitle": "Başkent: Berlin",
+   "title_lang": "tr",
+   "popularity": 97,
+   "tags": [
+    "Bölge: Batı Avrupa"
+   ],
+   "source_url": "https://www.who.int/data/gho/data/indicators/indicator-details/GHO/life-expectancy-at-birth-(years)",
+   "life_expectancy": 81.0,
+   "gdp_per_capita": 61255,
+   "co2_per_capita": 6.9,
+   "sources": {
+    "life_expectancy": "https://www.who.int/data/gho/data/indicators/indicator-details/GHO/life-expectancy-at-birth-(years)",
+    "gdp_per_capita": "https://data.imf.org/en/datasets/IMF.RES:WEO",
+    "co2_per_capita": "https://data.worldbank.org/indicator/EN.GHG.CO2.PC.CE.AR5"
+   }
+  },
+  {
+   "external_key": "iso3:IND@living",
+   "subject_key": "hindistan",
+   "deck": "living-g20-1",
+   "title": "Hindistan",
+   "subtitle": "Başkent: Yeni Delhi",
+   "title_lang": "tr",
+   "popularity": 95,
+   "tags": [
+    "Bölge: Güney Asya"
+   ],
+   "source_url": "https://www.who.int/data/gho/data/indicators/indicator-details/GHO/life-expectancy-at-birth-(years)",
+   "life_expectancy": 71.0,
+   "gdp_per_capita": 2670,
+   "co2_per_capita": 2.2,
+   "sources": {
+    "life_expectancy": "https://www.who.int/data/gho/data/indicators/indicator-details/GHO/life-expectancy-at-birth-(years)",
+    "gdp_per_capita": "https://data.imf.org/en/datasets/IMF.RES:WEO",
+    "co2_per_capita": "https://data.worldbank.org/indicator/EN.GHG.CO2.PC.CE.AR5"
+   }
+  },
+  {
+   "external_key": "iso3:GBR@living",
+   "subject_key": "birlesik-krallik",
+   "deck": "living-g20-1",
+   "title": "Birleşik Krallık",
+   "subtitle": "Başkent: Londra",
+   "title_lang": "tr",
+   "popularity": 93,
+   "tags": [
+    "Bölge: Kuzey Avrupa"
+   ],
+   "source_url": "https://www.who.int/data/gho/data/indicators/indicator-details/GHO/life-expectancy-at-birth-(years)",
+   "life_expectancy": 80.7,
+   "gdp_per_capita": 57741,
+   "co2_per_capita": 4.2,
+   "sources": {
+    "life_expectancy": "https://www.who.int/data/gho/data/indicators/indicator-details/GHO/life-expectancy-at-birth-(years)",
+    "gdp_per_capita": "https://data.imf.org/en/datasets/IMF.RES:WEO",
+    "co2_per_capita": "https://data.worldbank.org/indicator/EN.GHG.CO2.PC.CE.AR5"
+   }
+  },
+  {
+   "external_key": "iso3:BRA@living",
+   "subject_key": "brezilya",
+   "deck": "living-g20-1",
+   "title": "Brezilya",
+   "subtitle": "Başkent: Brasília",
+   "title_lang": "tr",
+   "popularity": 95,
+   "tags": [
+    "Bölge: Güney Amerika"
+   ],
+   "source_url": "https://www.who.int/data/gho/data/indicators/indicator-details/GHO/life-expectancy-at-birth-(years)",
+   "life_expectancy": 75.9,
+   "gdp_per_capita": 10683,
+   "co2_per_capita": 2.3,
+   "sources": {
+    "life_expectancy": "https://www.who.int/data/gho/data/indicators/indicator-details/GHO/life-expectancy-at-birth-(years)",
+    "gdp_per_capita": "https://data.imf.org/en/datasets/IMF.RES:WEO",
+    "co2_per_capita": "https://data.worldbank.org/indicator/EN.GHG.CO2.PC.CE.AR5"
+   }
+  },
+  {
+   "external_key": "iso3:RUS@living",
+   "subject_key": "rusya",
+   "deck": "living-g20-1",
+   "title": "Rusya",
+   "subtitle": "Başkent: Moskova",
+   "title_lang": "tr",
+   "popularity": 95,
+   "tags": [
+    "Bölge: Doğu Avrupa"
+   ],
+   "source_url": "https://www.who.int/data/gho/data/indicators/indicator-details/GHO/life-expectancy-at-birth-(years)",
+   "life_expectancy": 72.4,
+   "gdp_per_capita": 17864,
+   "co2_per_capita": 14.0,
+   "sources": {
+    "life_expectancy": "https://www.who.int/data/gho/data/indicators/indicator-details/GHO/life-expectancy-at-birth-(years)",
+    "gdp_per_capita": "https://data.imf.org/en/datasets/IMF.RES:WEO",
+    "co2_per_capita": "https://data.worldbank.org/indicator/EN.GHG.CO2.PC.CE.AR5"
+   }
+  },
+  {
+   "external_key": "iso3:ZAF@living",
+   "subject_key": "guney-afrika",
+   "deck": "living-g20-1",
+   "title": "Güney Afrika",
+   "subtitle": "Başkent: Pretorya",
+   "title_lang": "tr",
+   "popularity": 85,
+   "tags": [
+    "Bölge: Güney Afrika"
+   ],
+   "source_url": "https://www.who.int/data/gho/data/indicators/indicator-details/GHO/life-expectancy-at-birth-(years)",
+   "life_expectancy": 66.0,
+   "gdp_per_capita": 6769,
+   "co2_per_capita": 6.9,
+   "sources": {
+    "life_expectancy": "https://www.who.int/data/gho/data/indicators/indicator-details/GHO/life-expectancy-at-birth-(years)",
+    "gdp_per_capita": "https://data.imf.org/en/datasets/IMF.RES:WEO",
+    "co2_per_capita": "https://data.worldbank.org/indicator/EN.GHG.CO2.PC.CE.AR5"
+   }
+  },
+  {
+   "external_key": "iso3:SAU@living",
+   "subject_key": "suudi-arabistan",
+   "deck": "living-g20-1",
+   "title": "Suudi Arabistan",
+   "subtitle": "Başkent: Riyad",
+   "title_lang": "tr",
+   "popularity": 92,
+   "tags": [
+    "Bölge: Batı Asya"
+   ],
+   "source_url": "https://www.who.int/data/gho/data/indicators/indicator-details/GHO/life-expectancy-at-birth-(years)",
+   "life_expectancy": 78.9,
+   "gdp_per_capita": 35370,
+   "co2_per_capita": 18.5,
+   "sources": {
+    "life_expectancy": "https://www.who.int/data/gho/data/indicators/indicator-details/GHO/life-expectancy-at-birth-(years)",
+    "gdp_per_capita": "https://data.imf.org/en/datasets/IMF.RES:WEO",
+    "co2_per_capita": "https://data.worldbank.org/indicator/EN.GHG.CO2.PC.CE.AR5"
+   }
+  },
+  {
+   "external_key": "iso3:AUS@living",
+   "subject_key": "avustralya",
+   "deck": "living-g20-1",
+   "title": "Avustralya",
+   "subtitle": "Başkent: Canberra",
+   "title_lang": "tr",
+   "popularity": 96,
+   "tags": [
+    "Bölge: Avustralya ve Yeni Zelanda"
+   ],
+   "source_url": "https://www.who.int/data/gho/data/indicators/indicator-details/GHO/life-expectancy-at-birth-(years)",
+   "life_expectancy": 83.0,
+   "gdp_per_capita": 66379,
+   "co2_per_capita": 14.1,
+   "sources": {
+    "life_expectancy": "https://www.who.int/data/gho/data/indicators/indicator-details/GHO/life-expectancy-at-birth-(years)",
+    "gdp_per_capita": "https://data.imf.org/en/datasets/IMF.RES:WEO",
+    "co2_per_capita": "https://data.worldbank.org/indicator/EN.GHG.CO2.PC.CE.AR5"
+   }
+  },
+  {
+   "external_key": "iso3:CHE@living",
+   "subject_key": "isvicre",
+   "deck": "living-europe-1",
+   "title": "İsviçre",
+   "subtitle": "Başkent: Bern",
+   "title_lang": "tr",
+   "popularity": 90,
+   "tags": [
+    "Bölge: Batı Avrupa"
+   ],
+   "source_url": "https://www.who.int/data/gho/data/indicators/indicator-details/GHO/life-expectancy-at-birth-(years)",
+   "life_expectancy": 83.8,
+   "gdp_per_capita": 117191,
+   "co2_per_capita": 3.7,
+   "sources": {
+    "life_expectancy": "https://www.who.int/data/gho/data/indicators/indicator-details/GHO/life-expectancy-at-birth-(years)",
+    "gdp_per_capita": "https://data.imf.org/en/datasets/IMF.RES:WEO",
+    "co2_per_capita": "https://data.worldbank.org/indicator/EN.GHG.CO2.PC.CE.AR5"
+   }
+  },
+  {
+   "external_key": "iso3:ITA@living",
+   "subject_key": "italya",
+   "deck": "living-europe-1",
+   "title": "İtalya",
+   "subtitle": "Başkent: Roma",
+   "title_lang": "tr",
+   "popularity": 95,
+   "tags": [
+    "Bölge: Güney Avrupa"
+   ],
+   "source_url": "https://www.who.int/data/gho/data/indicators/indicator-details/GHO/life-expectancy-at-birth-(years)",
+   "life_expectancy": 82.9,
+   "gdp_per_capita": 43270,
+   "co2_per_capita": 5.1,
+   "sources": {
+    "life_expectancy": "https://www.who.int/data/gho/data/indicators/indicator-details/GHO/life-expectancy-at-birth-(years)",
+    "gdp_per_capita": "https://data.imf.org/en/datasets/IMF.RES:WEO",
+    "co2_per_capita": "https://data.worldbank.org/indicator/EN.GHG.CO2.PC.CE.AR5"
+   }
+  },
+  {
+   "external_key": "iso3:FRA@living",
+   "subject_key": "fransa",
+   "deck": "living-europe-1",
+   "title": "Fransa",
+   "subtitle": "Başkent: Paris",
+   "title_lang": "tr",
+   "popularity": 96,
+   "tags": [
+    "Bölge: Batı Avrupa"
+   ],
+   "source_url": "https://www.who.int/data/gho/data/indicators/indicator-details/GHO/life-expectancy-at-birth-(years)",
+   "life_expectancy": 82.5,
+   "gdp_per_capita": 49129,
+   "co2_per_capita": 4.0,
+   "sources": {
+    "life_expectancy": "https://www.who.int/data/gho/data/indicators/indicator-details/GHO/life-expectancy-at-birth-(years)",
+    "gdp_per_capita": "https://data.imf.org/en/datasets/IMF.RES:WEO",
+    "co2_per_capita": "https://data.worldbank.org/indicator/EN.GHG.CO2.PC.CE.AR5"
+   }
+  },
+  {
+   "external_key": "iso3:GRC@living",
+   "subject_key": "yunanistan",
+   "deck": "living-europe-1",
+   "title": "Yunanistan",
+   "subtitle": "Başkent: Atina",
+   "title_lang": "tr",
+   "popularity": 95,
+   "tags": [
+    "Bölge: Güney Avrupa"
+   ],
+   "source_url": "https://www.who.int/data/gho/data/indicators/indicator-details/GHO/life-expectancy-at-birth-(years)",
+   "life_expectancy": 81.9,
+   "gdp_per_capita": 27041,
+   "co2_per_capita": 5.0,
+   "sources": {
+    "life_expectancy": "https://www.who.int/data/gho/data/indicators/indicator-details/GHO/life-expectancy-at-birth-(years)",
+    "gdp_per_capita": "https://data.imf.org/en/datasets/IMF.RES:WEO",
+    "co2_per_capita": "https://data.worldbank.org/indicator/EN.GHG.CO2.PC.CE.AR5"
+   }
+  },
+  {
+   "external_key": "iso3:NLD@living",
+   "subject_key": "hollanda",
+   "deck": "living-europe-1",
+   "title": "Hollanda",
+   "subtitle": "Başkent: Amsterdam",
+   "title_lang": "tr",
+   "popularity": 92,
+   "tags": [
+    "Bölge: Batı Avrupa"
+   ],
+   "source_url": "https://www.who.int/data/gho/data/indicators/indicator-details/GHO/life-expectancy-at-birth-(years)",
+   "life_expectancy": 81.6,
+   "gdp_per_capita": 73264,
+   "co2_per_capita": 6.6,
+   "sources": {
+    "life_expectancy": "https://www.who.int/data/gho/data/indicators/indicator-details/GHO/life-expectancy-at-birth-(years)",
+    "gdp_per_capita": "https://data.imf.org/en/datasets/IMF.RES:WEO",
+    "co2_per_capita": "https://data.worldbank.org/indicator/EN.GHG.CO2.PC.CE.AR5"
+   }
+  },
+  {
+   "external_key": "iso3:FIN@living",
+   "subject_key": "finlandiya",
+   "deck": "living-europe-1",
+   "title": "Finlandiya",
+   "subtitle": "Başkent: Helsinki",
+   "title_lang": "tr",
+   "popularity": 84,
+   "tags": [
+    "Bölge: Kuzey Avrupa"
+   ],
+   "source_url": "https://www.who.int/data/gho/data/indicators/indicator-details/GHO/life-expectancy-at-birth-(years)",
+   "life_expectancy": 81.1,
+   "gdp_per_capita": 56753,
+   "co2_per_capita": 5.5,
+   "sources": {
+    "life_expectancy": "https://www.who.int/data/gho/data/indicators/indicator-details/GHO/life-expectancy-at-birth-(years)",
+    "gdp_per_capita": "https://data.imf.org/en/datasets/IMF.RES:WEO",
+    "co2_per_capita": "https://data.worldbank.org/indicator/EN.GHG.CO2.PC.CE.AR5"
+   }
+  },
+  {
+   "external_key": "iso3:CZE@living",
+   "subject_key": "cekya",
+   "deck": "living-europe-1",
+   "title": "Çekya",
+   "subtitle": "Başkent: Prag",
+   "title_lang": "tr",
+   "popularity": 82,
+   "tags": [
+    "Bölge: Doğu Avrupa"
+   ],
+   "source_url": "https://www.who.int/data/gho/data/indicators/indicator-details/GHO/life-expectancy-at-birth-(years)",
+   "life_expectancy": 79.7,
+   "gdp_per_capita": 36288,
+   "co2_per_capita": 7.1,
+   "sources": {
+    "life_expectancy": "https://www.who.int/data/gho/data/indicators/indicator-details/GHO/life-expectancy-at-birth-(years)",
+    "gdp_per_capita": "https://data.imf.org/en/datasets/IMF.RES:WEO",
+    "co2_per_capita": "https://data.worldbank.org/indicator/EN.GHG.CO2.PC.CE.AR5"
+   }
+  },
+  {
+   "external_key": "iso3:HRV@living",
+   "subject_key": "hirvatistan",
+   "deck": "living-europe-1",
+   "title": "Hırvatistan",
+   "subtitle": "Başkent: Zagreb",
+   "title_lang": "tr",
+   "popularity": 84,
+   "tags": [
+    "Bölge: Güney Avrupa"
+   ],
+   "source_url": "https://www.who.int/data/gho/data/indicators/indicator-details/GHO/life-expectancy-at-birth-(years)",
+   "life_expectancy": 78.6,
+   "gdp_per_capita": 27106,
+   "co2_per_capita": 4.8,
+   "sources": {
+    "life_expectancy": "https://www.who.int/data/gho/data/indicators/indicator-details/GHO/life-expectancy-at-birth-(years)",
+    "gdp_per_capita": "https://data.imf.org/en/datasets/IMF.RES:WEO",
+    "co2_per_capita": "https://data.worldbank.org/indicator/EN.GHG.CO2.PC.CE.AR5"
+   }
+  },
+  {
+   "external_key": "iso3:POL@living",
+   "subject_key": "polonya",
+   "deck": "living-europe-1",
+   "title": "Polonya",
+   "subtitle": "Başkent: Varşova",
+   "title_lang": "tr",
+   "popularity": 85,
+   "tags": [
+    "Bölge: Doğu Avrupa"
+   ],
+   "source_url": "https://www.who.int/data/gho/data/indicators/indicator-details/GHO/life-expectancy-at-birth-(years)",
+   "life_expectancy": 78.1,
+   "gdp_per_capita": 28510,
+   "co2_per_capita": 7.6,
+   "sources": {
+    "life_expectancy": "https://www.who.int/data/gho/data/indicators/indicator-details/GHO/life-expectancy-at-birth-(years)",
+    "gdp_per_capita": "https://data.imf.org/en/datasets/IMF.RES:WEO",
+    "co2_per_capita": "https://data.worldbank.org/indicator/EN.GHG.CO2.PC.CE.AR5"
+   }
+  },
+  {
+   "external_key": "iso3:HUN@living",
+   "subject_key": "macaristan",
+   "deck": "living-europe-1",
+   "title": "Macaristan",
+   "subtitle": "Başkent: Budapeşte",
+   "title_lang": "tr",
+   "popularity": 84,
+   "tags": [
+    "Bölge: Doğu Avrupa"
+   ],
+   "source_url": "https://www.who.int/data/gho/data/indicators/indicator-details/GHO/life-expectancy-at-birth-(years)",
+   "life_expectancy": 76.7,
+   "gdp_per_capita": 25850,
+   "co2_per_capita": 4.5,
+   "sources": {
+    "life_expectancy": "https://www.who.int/data/gho/data/indicators/indicator-details/GHO/life-expectancy-at-birth-(years)",
+    "gdp_per_capita": "https://data.imf.org/en/datasets/IMF.RES:WEO",
+    "co2_per_capita": "https://data.worldbank.org/indicator/EN.GHG.CO2.PC.CE.AR5"
+   }
+  },
+  {
+   "external_key": "iso3:BGR@living",
+   "subject_key": "bulgaristan",
+   "deck": "living-europe-1",
+   "title": "Bulgaristan",
+   "subtitle": "Başkent: Sofya",
+   "title_lang": "tr",
+   "popularity": 90,
+   "tags": [
+    "Bölge: Doğu Avrupa"
+   ],
+   "source_url": "https://www.who.int/data/gho/data/indicators/indicator-details/GHO/life-expectancy-at-birth-(years)",
+   "life_expectancy": 75.6,
+   "gdp_per_capita": 20399,
+   "co2_per_capita": 5.3,
+   "sources": {
+    "life_expectancy": "https://www.who.int/data/gho/data/indicators/indicator-details/GHO/life-expectancy-at-birth-(years)",
+    "gdp_per_capita": "https://data.imf.org/en/datasets/IMF.RES:WEO",
+    "co2_per_capita": "https://data.worldbank.org/indicator/EN.GHG.CO2.PC.CE.AR5"
+   }
+  },
+  {
+   "external_key": "iso3:UKR@living",
+   "subject_key": "ukrayna",
+   "deck": "living-europe-1",
+   "title": "Ukrayna",
+   "subtitle": "Başkent: Kiev",
+   "title_lang": "tr",
+   "popularity": 88,
+   "tags": [
+    "Bölge: Doğu Avrupa"
+   ],
+   "source_url": "https://www.who.int/data/gho/data/indicators/indicator-details/GHO/life-expectancy-at-birth-(years)",
+   "life_expectancy": 71.5,
+   "gdp_per_capita": 6519,
+   "co2_per_capita": 3.1,
+   "sources": {
+    "life_expectancy": "https://www.who.int/data/gho/data/indicators/indicator-details/GHO/life-expectancy-at-birth-(years)",
+    "gdp_per_capita": "https://data.imf.org/en/datasets/IMF.RES:WEO",
+    "co2_per_capita": "https://data.worldbank.org/indicator/EN.GHG.CO2.PC.CE.AR5"
+   }
+  },
+  {
+   "external_key": "iso3:ESP@living",
+   "subject_key": "ispanya",
+   "deck": "living-europe-2",
+   "title": "İspanya",
+   "subtitle": "Başkent: Madrid",
+   "title_lang": "tr",
+   "popularity": 94,
+   "tags": [
+    "Bölge: Güney Avrupa"
+   ],
+   "source_url": "https://www.who.int/data/gho/data/indicators/indicator-details/GHO/life-expectancy-at-birth-(years)",
+   "life_expectancy": 83.3,
+   "gdp_per_capita": 38595,
+   "co2_per_capita": 4.5,
+   "sources": {
+    "life_expectancy": "https://www.who.int/data/gho/data/indicators/indicator-details/GHO/life-expectancy-at-birth-(years)",
+    "gdp_per_capita": "https://data.imf.org/en/datasets/IMF.RES:WEO",
+    "co2_per_capita": "https://data.worldbank.org/indicator/EN.GHG.CO2.PC.CE.AR5"
+   }
+  },
+  {
+   "external_key": "iso3:SWE@living",
+   "subject_key": "isvec",
+   "deck": "living-europe-2",
+   "title": "İsveç",
+   "subtitle": "Başkent: Stockholm",
+   "title_lang": "tr",
+   "popularity": 87,
+   "tags": [
+    "Bölge: Kuzey Avrupa"
+   ],
+   "source_url": "https://www.who.int/data/gho/data/indicators/indicator-details/GHO/life-expectancy-at-birth-(years)",
+   "life_expectancy": 82.9,
+   "gdp_per_capita": 63368,
+   "co2_per_capita": 3.6,
+   "sources": {
+    "life_expectancy": "https://www.who.int/data/gho/data/indicators/indicator-details/GHO/life-expectancy-at-birth-(years)",
+    "gdp_per_capita": "https://data.imf.org/en/datasets/IMF.RES:WEO",
+    "co2_per_capita": "https://data.worldbank.org/indicator/EN.GHG.CO2.PC.CE.AR5"
+   }
+  },
+  {
+   "external_key": "iso3:NOR@living",
+   "subject_key": "norvec",
+   "deck": "living-europe-2",
+   "title": "Norveç",
+   "subtitle": "Başkent: Oslo",
+   "title_lang": "tr",
+   "popularity": 86,
+   "tags": [
+    "Bölge: Kuzey Avrupa"
+   ],
+   "source_url": "https://www.who.int/data/gho/data/indicators/indicator-details/GHO/life-expectancy-at-birth-(years)",
+   "life_expectancy": 82.7,
+   "gdp_per_capita": 94360,
+   "co2_per_capita": 7.2,
+   "sources": {
+    "life_expectancy": "https://www.who.int/data/gho/data/indicators/indicator-details/GHO/life-expectancy-at-birth-(years)",
+    "gdp_per_capita": "https://data.imf.org/en/datasets/IMF.RES:WEO",
+    "co2_per_capita": "https://data.worldbank.org/indicator/EN.GHG.CO2.PC.CE.AR5"
+   }
+  },
+  {
+   "external_key": "iso3:BEL@living",
+   "subject_key": "belcika",
+   "deck": "living-europe-2",
+   "title": "Belçika",
+   "subtitle": "Başkent: Brüksel",
+   "title_lang": "tr",
+   "popularity": 88,
+   "tags": [
+    "Bölge: Batı Avrupa"
+   ],
+   "source_url": "https://www.who.int/data/gho/data/indicators/indicator-details/GHO/life-expectancy-at-birth-(years)",
+   "life_expectancy": 82.2,
+   "gdp_per_capita": 61014,
+   "co2_per_capita": 7.3,
+   "sources": {
+    "life_expectancy": "https://www.who.int/data/gho/data/indicators/indicator-details/GHO/life-expectancy-at-birth-(years)",
+    "gdp_per_capita": "https://data.imf.org/en/datasets/IMF.RES:WEO",
+    "co2_per_capita": "https://data.worldbank.org/indicator/EN.GHG.CO2.PC.CE.AR5"
+   }
+  },
+  {
+   "external_key": "iso3:PRT@living",
+   "subject_key": "portekiz",
+   "deck": "living-europe-2",
+   "title": "Portekiz",
+   "subtitle": "Başkent: Lizbon",
+   "title_lang": "tr",
+   "popularity": 88,
+   "tags": [
+    "Bölge: Güney Avrupa"
+   ],
+   "source_url": "https://www.who.int/data/gho/data/indicators/indicator-details/GHO/life-expectancy-at-birth-(years)",
+   "life_expectancy": 81.9,
+   "gdp_per_capita": 32064,
+   "co2_per_capita": 3.3,
+   "sources": {
+    "life_expectancy": "https://www.who.int/data/gho/data/indicators/indicator-details/GHO/life-expectancy-at-birth-(years)",
+    "gdp_per_capita": "https://data.imf.org/en/datasets/IMF.RES:WEO",
+    "co2_per_capita": "https://data.worldbank.org/indicator/EN.GHG.CO2.PC.CE.AR5"
+   }
+  },
+  {
+   "external_key": "iso3:ALB@living",
+   "subject_key": "arnavutluk",
+   "deck": "living-europe-2",
+   "title": "Arnavutluk",
+   "subtitle": "Başkent: Tiran",
+   "title_lang": "tr",
+   "popularity": 83,
+   "tags": [
+    "Bölge: Güney Avrupa"
+   ],
+   "source_url": "https://www.who.int/data/gho/data/indicators/indicator-details/GHO/life-expectancy-at-birth-(years)",
+   "life_expectancy": 79.3,
+   "gdp_per_capita": 12814,
+   "co2_per_capita": 1.8,
+   "sources": {
+    "life_expectancy": "https://www.who.int/data/gho/data/indicators/indicator-details/GHO/life-expectancy-at-birth-(years)",
+    "gdp_per_capita": "https://data.imf.org/en/datasets/IMF.RES:WEO",
+    "co2_per_capita": "https://data.worldbank.org/indicator/EN.GHG.CO2.PC.CE.AR5"
+   }
+  },
+  {
+   "external_key": "iso3:BIH@living",
+   "subject_key": "bosna-hersek",
+   "deck": "living-europe-2",
+   "title": "Bosna-Hersek",
+   "subtitle": "Başkent: Saraybosna",
+   "title_lang": "tr",
+   "popularity": 88,
+   "tags": [
+    "Bölge: Güney Avrupa"
+   ],
+   "source_url": "https://www.who.int/data/gho/data/indicators/indicator-details/GHO/life-expectancy-at-birth-(years)",
+   "life_expectancy": 78.7,
+   "gdp_per_capita": 9750,
+   "co2_per_capita": 6.4,
+   "sources": {
+    "life_expectancy": "https://www.who.int/data/gho/data/indicators/indicator-details/GHO/life-expectancy-at-birth-(years)",
+    "gdp_per_capita": "https://data.imf.org/en/datasets/IMF.RES:WEO",
+    "co2_per_capita": "https://data.worldbank.org/indicator/EN.GHG.CO2.PC.CE.AR5"
+   }
+  },
+  {
+   "external_key": "iso3:SVK@living",
+   "subject_key": "slovakya",
+   "deck": "living-europe-2",
+   "title": "Slovakya",
+   "subtitle": "Başkent: Bratislava",
+   "title_lang": "tr",
+   "popularity": 74,
+   "tags": [
+    "Bölge: Doğu Avrupa"
+   ],
+   "source_url": "https://www.who.int/data/gho/data/indicators/indicator-details/GHO/life-expectancy-at-birth-(years)",
+   "life_expectancy": 78.0,
+   "gdp_per_capita": 28498,
+   "co2_per_capita": 5.5,
+   "sources": {
+    "life_expectancy": "https://www.who.int/data/gho/data/indicators/indicator-details/GHO/life-expectancy-at-birth-(years)",
+    "gdp_per_capita": "https://data.imf.org/en/datasets/IMF.RES:WEO",
+    "co2_per_capita": "https://data.worldbank.org/indicator/EN.GHG.CO2.PC.CE.AR5"
+   }
+  },
+  {
+   "external_key": "iso3:MKD@living",
+   "subject_key": "kuzey-makedonya",
+   "deck": "living-europe-2",
+   "title": "Kuzey Makedonya",
+   "subtitle": "Başkent: Üsküp",
+   "title_lang": "tr",
+   "popularity": 82,
+   "tags": [
+    "Bölge: Güney Avrupa"
+   ],
+   "source_url": "https://www.who.int/data/gho/data/indicators/indicator-details/GHO/life-expectancy-at-birth-(years)",
+   "life_expectancy": 77.2,
+   "gdp_per_capita": 10546,
+   "co2_per_capita": 4.0,
+   "sources": {
+    "life_expectancy": "https://www.who.int/data/gho/data/indicators/indicator-details/GHO/life-expectancy-at-birth-(years)",
+    "gdp_per_capita": "https://data.imf.org/en/datasets/IMF.RES:WEO",
+    "co2_per_capita": "https://data.worldbank.org/indicator/EN.GHG.CO2.PC.CE.AR5"
+   }
+  },
+  {
+   "external_key": "iso3:ROU@living",
+   "subject_key": "romanya",
+   "deck": "living-europe-2",
+   "title": "Romanya",
+   "subtitle": "Başkent: Bükreş",
+   "title_lang": "tr",
+   "popularity": 84,
+   "tags": [
+    "Bölge: Doğu Avrupa"
+   ],
+   "source_url": "https://www.who.int/data/gho/data/indicators/indicator-details/GHO/life-expectancy-at-birth-(years)",
+   "life_expectancy": 76.2,
+   "gdp_per_capita": 22543,
+   "co2_per_capita": 3.7,
+   "sources": {
+    "life_expectancy": "https://www.who.int/data/gho/data/indicators/indicator-details/GHO/life-expectancy-at-birth-(years)",
+    "gdp_per_capita": "https://data.imf.org/en/datasets/IMF.RES:WEO",
+    "co2_per_capita": "https://data.worldbank.org/indicator/EN.GHG.CO2.PC.CE.AR5"
+   }
+  },
+  {
+   "external_key": "iso3:BLR@living",
+   "subject_key": "belarus",
+   "deck": "living-europe-2",
+   "title": "Belarus",
+   "subtitle": "Başkent: Minsk",
+   "title_lang": "tr",
+   "popularity": 74,
+   "tags": [
+    "Bölge: Doğu Avrupa"
+   ],
+   "source_url": "https://www.who.int/data/gho/data/indicators/indicator-details/GHO/life-expectancy-at-birth-(years)",
+   "life_expectancy": 74.7,
+   "gdp_per_capita": 10575,
+   "co2_per_capita": 5.9,
+   "sources": {
+    "life_expectancy": "https://www.who.int/data/gho/data/indicators/indicator-details/GHO/life-expectancy-at-birth-(years)",
+    "gdp_per_capita": "https://data.imf.org/en/datasets/IMF.RES:WEO",
+    "co2_per_capita": "https://data.worldbank.org/indicator/EN.GHG.CO2.PC.CE.AR5"
+   }
+  },
+  {
+   "external_key": "iso3:MDA@living",
+   "subject_key": "moldova",
+   "deck": "living-europe-2",
+   "title": "Moldova",
+   "subtitle": "Başkent: Kişinev",
+   "title_lang": "tr",
+   "popularity": 70,
+   "tags": [
+    "Bölge: Doğu Avrupa"
+   ],
+   "source_url": "https://www.who.int/data/gho/data/indicators/indicator-details/GHO/life-expectancy-at-birth-(years)",
+   "life_expectancy": 71.6,
+   "gdp_per_capita": 8542,
+   "co2_per_capita": 3.4,
+   "sources": {
+    "life_expectancy": "https://www.who.int/data/gho/data/indicators/indicator-details/GHO/life-expectancy-at-birth-(years)",
+    "gdp_per_capita": "https://data.imf.org/en/datasets/IMF.RES:WEO",
+    "co2_per_capita": "https://data.worldbank.org/indicator/EN.GHG.CO2.PC.CE.AR5"
+   }
+  }
+ ]
+}

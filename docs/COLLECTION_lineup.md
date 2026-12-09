@@ -146,10 +146,10 @@ Durum: bekliyor · toplanıyor · yüklendi (deste / kart). Sıra = HIERARCHY s�
 | 5.5 | toys / festivals / emojis | Oyuncaklar ve kutu oyunları, Festivaller, Emojiler (3 dosya) | yüklendi (6 / 72) |
 | 6.1 | brands | Markalar | toplanıyor |
 | 6.2 | viral_videos | Viral videolar | toplanıyor |
-| 6.3 | living | Ülkelerde yaşam | bekliyor |
+| 6.3 | living | Ülkelerde yaşam | yüklendi (3 / 36; Türkiye'nin komşuları 9 ülke, deste yok) |
 | 7.1 | math_expr | İşlem sıralama (betikle üretilir, `build_math.py`) | yüklendi (6 / 72) |
-| 7.2 | mathematicians | Matematikçiler | bekliyor |
-| 7.3 | celestial | Gök cisimleri | bekliyor |
+| 7.2 | mathematicians | Matematikçiler | toplanıyor |
+| 7.3 | celestial | Gök cisimleri | toplanıyor |
 | 7.4 | space_missions | Uzay görevleri | bekliyor |
 | 7.5 | elements | Elementler (ilk 24, seri 2 × 12) | bekliyor |
 | 7.6 | scientists | Bilim insanları | bekliyor |
