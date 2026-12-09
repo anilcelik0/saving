@@ -74,7 +74,7 @@ Kategori (Futbol)
   tartışmalıysa kart alınmaz.
 - Tarihin bilinen kesinliği korunur: `1453`, `1453-05`, `1453-05-29`, MÖ için `-1200`. Bilinmeyen gün uydurulmaz.
 - Eşit değerler serbesttir (oyun iki sırayı da kabul eder) ama bir destede **aynı değer en çok 2 kartta** olsun.
-- Zorluk ayarı yok. Admin "değerler çok yakın" uyarısı verirse kart değiştirmek için bir işarettir, engel değildir.
+- Zorluk ayarı yok. Değerler birbirine yakın olabilir; yakınlık yüzünden kart elenmez ya da değiştirilmez (2026-12-09). Admin "değerler çok yakın" uyarısı yalnızca bilgi içindir.
 
 ## 6. Deste seçimi
 
