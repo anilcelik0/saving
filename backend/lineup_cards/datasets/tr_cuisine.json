@@ -1,0 +1,289 @@
+{
+ "card_type": "tr_cuisine",
+ "definition": {
+  "key": "tr_cuisine",
+  "name": "Türk yemeği",
+  "emoji": "🍲",
+  "description": "Türk mutfağının bilinen yemek, tatlı ve içecekleri; besin değerleri TürKomp'tan (100 g).",
+  "attributes": [
+   {
+    "key": "calories_100g",
+    "name": "Kalori (100 g)",
+    "value_type": "number",
+    "unit": "kcal",
+    "decimal_places": 0,
+    "lower_label": "daha az kalorili",
+    "higher_label": "daha kalorili",
+    "required": true
+   },
+   {
+    "key": "protein_100g",
+    "name": "Protein (100 g)",
+    "value_type": "number",
+    "unit": "g",
+    "decimal_places": 1,
+    "lower_label": "daha az",
+    "higher_label": "daha çok",
+    "required": false
+   },
+   {
+    "key": "fat_100g",
+    "name": "Yağ (100 g)",
+    "value_type": "number",
+    "unit": "g",
+    "decimal_places": 1,
+    "lower_label": "daha az",
+    "higher_label": "daha çok",
+    "required": false
+   }
+  ],
+  "fields": []
+ },
+ "decks": [
+  {
+   "key": "tr-cuisine-1",
+   "name": "Türk mutfağı",
+   "category": [
+    "Kültür",
+    "Mutfak",
+    "Türk mutfağı"
+   ],
+   "attributes": [
+    "calories_100g",
+    "protein_100g",
+    "fat_100g"
+   ],
+   "price": null
+  }
+ ],
+ "cards": [
+  {
+   "external_key": "turkomp:ayran-tam-yagli-700",
+   "subject_key": "ayran",
+   "deck": "tr-cuisine-1",
+   "title": "Ayran",
+   "subtitle": "Yoğurt, su ve tuzla yapılan soğuk içecek",
+   "title_lang": "tr",
+   "popularity": 95,
+   "tags": [
+    "Tür: İçecek"
+   ],
+   "source_url": "https://turkomp.tarimorman.gov.tr/food-ayran-tam-yagli-700",
+   "calories_100g": 37,
+   "protein_100g": 2.0,
+   "fat_100g": 2.0,
+   "sources": {
+    "calories_100g/protein_100g/fat_100g": "https://turkomp.tarimorman.gov.tr/food-ayran-tam-yagli-700 (TürKomp, yenilebilir 100 g, ortalama değer)"
+   }
+  },
+  {
+   "external_key": "turkomp:boza-istanbul-465",
+   "subject_key": "boza",
+   "deck": "tr-cuisine-1",
+   "title": "Boza",
+   "subtitle": "Darıdan mayalanan kış içeceği",
+   "title_lang": "tr",
+   "popularity": 80,
+   "tags": [
+    "Tür: İçecek"
+   ],
+   "source_url": "https://turkomp.tarimorman.gov.tr/food-boza-istanbul-465",
+   "calories_100g": 74,
+   "protein_100g": 0.6,
+   "fat_100g": 0.6,
+   "sources": {
+    "calories_100g/protein_100g/fat_100g": "https://turkomp.tarimorman.gov.tr/food-boza-istanbul-465 (TürKomp, yenilebilir 100 g, ortalama değer)"
+   }
+  },
+  {
+   "external_key": "turkomp:asure-ankara-452",
+   "subject_key": "asure",
+   "deck": "tr-cuisine-1",
+   "title": "Aşure",
+   "subtitle": "Buğday, baklagil ve kuru meyveli tatlı",
+   "title_lang": "tr",
+   "popularity": 90,
+   "tags": [
+    "Tür: Tatlı"
+   ],
+   "source_url": "https://turkomp.tarimorman.gov.tr/food-asure-ankara-452",
+   "calories_100g": 104,
+   "protein_100g": 1.0,
+   "fat_100g": 0.3,
+   "sources": {
+    "calories_100g/protein_100g/fat_100g": "https://turkomp.tarimorman.gov.tr/food-asure-ankara-452 (TürKomp, yenilebilir 100 g, ortalama değer)"
+   }
+  },
+  {
+   "external_key": "turkomp:sutlac-istanbul-628",
+   "subject_key": "sutlac",
+   "deck": "tr-cuisine-1",
+   "title": "Sütlaç",
+   "subtitle": "Pirinçli sütlü tatlı",
+   "title_lang": "tr",
+   "popularity": 90,
+   "tags": [
+    "Tür: Tatlı"
+   ],
+   "source_url": "https://turkomp.tarimorman.gov.tr/food-sutlac-istanbul-628",
+   "calories_100g": 136,
+   "protein_100g": 2.7,
+   "fat_100g": 6.1,
+   "sources": {
+    "calories_100g/protein_100g/fat_100g": "https://turkomp.tarimorman.gov.tr/food-sutlac-istanbul-628 (TürKomp, yenilebilir 100 g, ortalama değer)"
+   }
+  },
+  {
+   "external_key": "turkomp:kazandibi-istanbul-635",
+   "subject_key": "kazandibi",
+   "deck": "tr-cuisine-1",
+   "title": "Kazandibi",
+   "subtitle": "Altı yakılmış sütlü tatlı",
+   "title_lang": "tr",
+   "popularity": 75,
+   "tags": [
+    "Tür: Tatlı"
+   ],
+   "source_url": "https://turkomp.tarimorman.gov.tr/food-kazandibi-istanbul-635",
+   "calories_100g": 165,
+   "protein_100g": 4.7,
+   "fat_100g": 5.3,
+   "sources": {
+    "calories_100g/protein_100g/fat_100g": "https://turkomp.tarimorman.gov.tr/food-kazandibi-istanbul-635 (TürKomp, yenilebilir 100 g, ortalama değer)"
+   }
+  },
+  {
+   "external_key": "turkomp:yaprak-sarma-zeytinyagli-izmir-571",
+   "subject_key": "yaprak-sarma-zeytinyagli",
+   "deck": "tr-cuisine-1",
+   "title": "Zeytinyağlı yaprak sarma",
+   "subtitle": "Asma yaprağına sarılmış pirinç içi",
+   "title_lang": "tr",
+   "popularity": 90,
+   "tags": [
+    "Tür: Zeytinyağlı"
+   ],
+   "source_url": "https://turkomp.tarimorman.gov.tr/food-yaprak-sarma-zeytinyagli-izmir-571",
+   "calories_100g": 184,
+   "protein_100g": 3.2,
+   "fat_100g": 7.8,
+   "sources": {
+    "calories_100g/protein_100g/fat_100g": "https://turkomp.tarimorman.gov.tr/food-yaprak-sarma-zeytinyagli-izmir-571 (TürKomp, yenilebilir 100 g, ortalama değer)"
+   }
+  },
+  {
+   "external_key": "turkomp:ramazan-pidesi-581",
+   "subject_key": "ramazan-pidesi",
+   "deck": "tr-cuisine-1",
+   "title": "Ramazan pidesi",
+   "subtitle": "Çörek otlu, susamlı yuvarlak pide",
+   "title_lang": "tr",
+   "popularity": 90,
+   "tags": [
+    "Tür: Hamur işi"
+   ],
+   "source_url": "https://turkomp.tarimorman.gov.tr/food-ramazan-pidesi-581",
+   "calories_100g": 258,
+   "protein_100g": 7.6,
+   "fat_100g": 1.5,
+   "sources": {
+    "calories_100g/protein_100g/fat_100g": "https://turkomp.tarimorman.gov.tr/food-ramazan-pidesi-581 (TürKomp, yenilebilir 100 g, ortalama değer)"
+   }
+  },
+  {
+   "external_key": "turkomp:doner-et-kastamonu-pismis-604",
+   "subject_key": "doner",
+   "deck": "tr-cuisine-1",
+   "title": "Döner",
+   "subtitle": "Şişte pişen, ince dilimlenen et",
+   "title_lang": "tr",
+   "popularity": 95,
+   "tags": [
+    "Tür: Ana yemek"
+   ],
+   "source_url": "https://turkomp.tarimorman.gov.tr/food-doner-et-kastamonu-pismis-604",
+   "calories_100g": 316,
+   "protein_100g": 25.9,
+   "fat_100g": 23.6,
+   "sources": {
+    "calories_100g/protein_100g/fat_100g": "https://turkomp.tarimorman.gov.tr/food-doner-et-kastamonu-pismis-604 (TürKomp, yenilebilir 100 g, ortalama değer)"
+   }
+  },
+  {
+   "external_key": "turkomp:simit-izmir-623",
+   "subject_key": "simit",
+   "deck": "tr-cuisine-1",
+   "title": "Simit",
+   "subtitle": "Pekmeze batırılmış susamlı halka",
+   "title_lang": "tr",
+   "popularity": 95,
+   "tags": [
+    "Tür: Hamur işi"
+   ],
+   "source_url": "https://turkomp.tarimorman.gov.tr/food-simit-izmir-623",
+   "calories_100g": 368,
+   "protein_100g": 12.1,
+   "fat_100g": 16.5,
+   "sources": {
+    "calories_100g/protein_100g/fat_100g": "https://turkomp.tarimorman.gov.tr/food-simit-izmir-623 (TürKomp, yenilebilir 100 g, ortalama değer)"
+   }
+  },
+  {
+   "external_key": "turkomp:baklava-fistikli-istanbul-463",
+   "subject_key": "baklava",
+   "deck": "tr-cuisine-1",
+   "title": "Baklava",
+   "subtitle": "Fıstıklı, şerbetli yufka tatlısı",
+   "title_lang": "tr",
+   "popularity": 95,
+   "tags": [
+    "Tür: Tatlı"
+   ],
+   "source_url": "https://turkomp.tarimorman.gov.tr/food-baklava-fistikli-istanbul-463",
+   "calories_100g": 422,
+   "protein_100g": 5.1,
+   "fat_100g": 22.5,
+   "sources": {
+    "calories_100g/protein_100g/fat_100g": "https://turkomp.tarimorman.gov.tr/food-baklava-fistikli-istanbul-463 (TürKomp, yenilebilir 100 g, ortalama değer)"
+   }
+  },
+  {
+   "external_key": "turkomp:kavurma-et-konya-618",
+   "subject_key": "kavurma",
+   "deck": "tr-cuisine-1",
+   "title": "Et kavurma",
+   "subtitle": "Kendi yağında kavrulmuş et",
+   "title_lang": "tr",
+   "popularity": 75,
+   "tags": [
+    "Tür: Ana yemek"
+   ],
+   "source_url": "https://turkomp.tarimorman.gov.tr/food-kavurma-et-konya-618",
+   "calories_100g": 447,
+   "protein_100g": 31.7,
+   "fat_100g": 35.6,
+   "sources": {
+    "calories_100g/protein_100g/fat_100g": "https://turkomp.tarimorman.gov.tr/food-kavurma-et-konya-618 (TürKomp, yenilebilir 100 g, ortalama değer)"
+   }
+  },
+  {
+   "external_key": "turkomp:tahin-helvasi-istanbul-598",
+   "subject_key": "tahin-helvasi",
+   "deck": "tr-cuisine-1",
+   "title": "Tahin helvası",
+   "subtitle": "Tahin ve şekerle yapılan helva",
+   "title_lang": "tr",
+   "popularity": 85,
+   "tags": [
+    "Tür: Tatlı"
+   ],
+   "source_url": "https://turkomp.tarimorman.gov.tr/food-tahin-helvasi-istanbul-598",
+   "calories_100g": 533,
+   "protein_100g": 11.6,
+   "fat_100g": 32.2,
+   "sources": {
+    "calories_100g/protein_100g/fat_100g": "https://turkomp.tarimorman.gov.tr/food-tahin-helvasi-istanbul-598 (TürKomp, yenilebilir 100 g, ortalama değer)"
+   }
+  }
+ ]
+}

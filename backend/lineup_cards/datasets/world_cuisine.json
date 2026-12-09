@@ -1,0 +1,289 @@
+{
+ "card_type": "world_cuisine",
+ "definition": {
+  "key": "world_cuisine",
+  "name": "Dünya yemeği",
+  "emoji": "🍝",
+  "description": "Dünya mutfağının bilinen yemek ve tatlıları; besin değerleri USDA FoodData Central'dan (Survey FNDDS, 100 g).",
+  "attributes": [
+   {
+    "key": "calories_100g",
+    "name": "Kalori (100 g)",
+    "value_type": "number",
+    "unit": "kcal",
+    "decimal_places": 0,
+    "lower_label": "daha az kalorili",
+    "higher_label": "daha kalorili",
+    "required": true
+   },
+   {
+    "key": "protein_100g",
+    "name": "Protein (100 g)",
+    "value_type": "number",
+    "unit": "g",
+    "decimal_places": 1,
+    "lower_label": "daha az",
+    "higher_label": "daha çok",
+    "required": false
+   },
+   {
+    "key": "fat_100g",
+    "name": "Yağ (100 g)",
+    "value_type": "number",
+    "unit": "g",
+    "decimal_places": 1,
+    "lower_label": "daha az",
+    "higher_label": "daha çok",
+    "required": false
+   }
+  ],
+  "fields": []
+ },
+ "decks": [
+  {
+   "key": "world-cuisine-1",
+   "name": "Dünya mutfağı",
+   "category": [
+    "Kültür",
+    "Mutfak",
+    "Dünya mutfağı"
+   ],
+   "attributes": [
+    "calories_100g",
+    "protein_100g",
+    "fat_100g"
+   ],
+   "price": null
+  }
+ ],
+ "cards": [
+  {
+   "external_key": "fdc:2710106",
+   "subject_key": "gazpacho",
+   "deck": "world-cuisine-1",
+   "title": "Gazpacho",
+   "subtitle": "İspanyol soğuk domates çorbası",
+   "title_lang": "tr",
+   "popularity": 35,
+   "tags": [
+    "Tür: Çorba"
+   ],
+   "source_url": "https://fdc.nal.usda.gov/food-details/2710106/nutrients",
+   "calories_100g": 26,
+   "protein_100g": 0.8,
+   "fat_100g": 0.6,
+   "sources": {
+    "calories_100g/protein_100g/fat_100g": "https://fdc.nal.usda.gov/food-details/2710106/nutrients (USDA FoodData Central, Survey (FNDDS) 2021-2023, 100 g)"
+   }
+  },
+  {
+   "external_key": "fdc:2708959",
+   "subject_key": "sushi",
+   "deck": "world-cuisine-1",
+   "title": "Suşi",
+   "subtitle": "Japon pirinç ve balık rulosu",
+   "title_lang": "tr",
+   "popularity": 80,
+   "tags": [
+    "Tür: Ana yemek"
+   ],
+   "source_url": "https://fdc.nal.usda.gov/food-details/2708959/nutrients",
+   "calories_100g": 94,
+   "protein_100g": 2.9,
+   "fat_100g": 0.7,
+   "sources": {
+    "calories_100g/protein_100g/fat_100g": "https://fdc.nal.usda.gov/food-details/2708959/nutrients (USDA FoodData Central, Survey (FNDDS) 2021-2023, 100 g)"
+   }
+  },
+  {
+   "external_key": "fdc:2708750",
+   "subject_key": "lasagna",
+   "deck": "world-cuisine-1",
+   "title": "Lazanya",
+   "subtitle": "Kıymalı, katmanlı İtalyan makarnası",
+   "title_lang": "tr",
+   "popularity": 80,
+   "tags": [
+    "Tür: Ana yemek"
+   ],
+   "source_url": "https://fdc.nal.usda.gov/food-details/2708750/nutrients",
+   "calories_100g": 139,
+   "protein_100g": 7.5,
+   "fat_100g": 5.0,
+   "sources": {
+    "calories_100g/protein_100g/fat_100g": "https://fdc.nal.usda.gov/food-details/2708750/nutrients (USDA FoodData Central, Survey (FNDDS) 2021-2023, 100 g)"
+   }
+  },
+  {
+   "external_key": "fdc:2706723",
+   "subject_key": "paella",
+   "deck": "world-cuisine-1",
+   "title": "Paella",
+   "subtitle": "Safranlı İspanyol pilavı",
+   "title_lang": "tr",
+   "popularity": 55,
+   "tags": [
+    "Tür: Ana yemek"
+   ],
+   "source_url": "https://fdc.nal.usda.gov/food-details/2706723/nutrients",
+   "calories_100g": 169,
+   "protein_100g": 9.5,
+   "fat_100g": 7.2,
+   "sources": {
+    "calories_100g/protein_100g/fat_100g": "https://fdc.nal.usda.gov/food-details/2706723/nutrients (USDA FoodData Central, Survey (FNDDS) 2021-2023, 100 g)"
+   }
+  },
+  {
+   "external_key": "fdc:2705630",
+   "subject_key": "vanilla-ice-cream",
+   "deck": "world-cuisine-1",
+   "title": "Vanilyalı dondurma",
+   "subtitle": "Kremalı, vanilya aromalı dondurma",
+   "title_lang": "tr",
+   "popularity": 90,
+   "tags": [
+    "Tür: Tatlı"
+   ],
+   "source_url": "https://fdc.nal.usda.gov/food-details/2705630/nutrients",
+   "calories_100g": 207,
+   "protein_100g": 3.5,
+   "fat_100g": 11.0,
+   "sources": {
+    "calories_100g/protein_100g/fat_100g": "https://fdc.nal.usda.gov/food-details/2705630/nutrients (USDA FoodData Central, Survey (FNDDS) 2021-2023, 100 g)"
+   }
+  },
+  {
+   "external_key": "fdc:2707402",
+   "subject_key": "hummus",
+   "deck": "world-cuisine-1",
+   "title": "Humus",
+   "subtitle": "Nohut ve tahin ezmesi",
+   "title_lang": "tr",
+   "popularity": 75,
+   "tags": [
+    "Tür: Meze"
+   ],
+   "source_url": "https://fdc.nal.usda.gov/food-details/2707402/nutrients",
+   "calories_100g": 243,
+   "protein_100g": 7.4,
+   "fat_100g": 17.1,
+   "sources": {
+    "calories_100g/protein_100g/fat_100g": "https://fdc.nal.usda.gov/food-details/2707402/nutrients (USDA FoodData Central, Survey (FNDDS) 2021-2023, 100 g)"
+   }
+  },
+  {
+   "external_key": "fdc:2708614",
+   "subject_key": "pizza",
+   "deck": "world-cuisine-1",
+   "title": "Peynirli pizza",
+   "subtitle": "Restoranda pişmiş peynirli pizza",
+   "title_lang": "tr",
+   "popularity": 95,
+   "tags": [
+    "Tür: Hamur işi"
+   ],
+   "source_url": "https://fdc.nal.usda.gov/food-details/2708614/nutrients",
+   "calories_100g": 266,
+   "protein_100g": 11.4,
+   "fat_100g": 9.7,
+   "sources": {
+    "calories_100g/protein_100g/fat_100g": "https://fdc.nal.usda.gov/food-details/2708614/nutrients (USDA FoodData Central, Survey (FNDDS) 2021-2023, 100 g)"
+   }
+  },
+  {
+   "external_key": "fdc:2706920",
+   "subject_key": "hamburger",
+   "deck": "world-cuisine-1",
+   "title": "Hamburger",
+   "subtitle": "Ekmek arası köfte",
+   "title_lang": "tr",
+   "popularity": 95,
+   "tags": [
+    "Tür: Ana yemek"
+   ],
+   "source_url": "https://fdc.nal.usda.gov/food-details/2706920/nutrients",
+   "calories_100g": 288,
+   "protein_100g": 17.5,
+   "fat_100g": 14.4,
+   "sources": {
+    "calories_100g/protein_100g/fat_100g": "https://fdc.nal.usda.gov/food-details/2706920/nutrients (USDA FoodData Central, Survey (FNDDS) 2021-2023, 100 g)"
+   }
+  },
+  {
+   "external_key": "fdc:2705702",
+   "subject_key": "tiramisu",
+   "deck": "world-cuisine-1",
+   "title": "Tiramisu",
+   "subtitle": "Kahveli, maskarponeli İtalyan tatlısı",
+   "title_lang": "tr",
+   "popularity": 75,
+   "tags": [
+    "Tür: Tatlı"
+   ],
+   "source_url": "https://fdc.nal.usda.gov/food-details/2705702/nutrients",
+   "calories_100g": 353,
+   "protein_100g": 5.7,
+   "fat_100g": 23.9,
+   "sources": {
+    "calories_100g/protein_100g/fat_100g": "https://fdc.nal.usda.gov/food-details/2705702/nutrients (USDA FoodData Central, Survey (FNDDS) 2021-2023, 100 g)"
+   }
+  },
+  {
+   "external_key": "fdc:2707678",
+   "subject_key": "croissant",
+   "deck": "world-cuisine-1",
+   "title": "Kruvasan",
+   "subtitle": "Tereyağlı, katmerli Fransız çöreği",
+   "title_lang": "tr",
+   "popularity": 85,
+   "tags": [
+    "Tür: Hamur işi"
+   ],
+   "source_url": "https://fdc.nal.usda.gov/food-details/2707678/nutrients",
+   "calories_100g": 406,
+   "protein_100g": 8.2,
+   "fat_100g": 21.0,
+   "sources": {
+    "calories_100g/protein_100g/fat_100g": "https://fdc.nal.usda.gov/food-details/2707678/nutrients (USDA FoodData Central, Survey (FNDDS) 2021-2023, 100 g)"
+   }
+  },
+  {
+   "external_key": "fdc:2708062",
+   "subject_key": "doughnut",
+   "deck": "world-cuisine-1",
+   "title": "Donut",
+   "subtitle": "Kızartılmış halka hamur tatlısı",
+   "title_lang": "tr",
+   "popularity": 80,
+   "tags": [
+    "Tür: Tatlı"
+   ],
+   "source_url": "https://fdc.nal.usda.gov/food-details/2708062/nutrients",
+   "calories_100g": 426,
+   "protein_100g": 5.5,
+   "fat_100g": 22.9,
+   "sources": {
+    "calories_100g/protein_100g/fat_100g": "https://fdc.nal.usda.gov/food-details/2708062/nutrients (USDA FoodData Central, Survey (FNDDS) 2021-2023, 100 g)"
+   }
+  },
+  {
+   "external_key": "fdc:2707408",
+   "subject_key": "falafel",
+   "deck": "world-cuisine-1",
+   "title": "Falafel",
+   "subtitle": "Kızarmış nohut köftesi",
+   "title_lang": "tr",
+   "popularity": 60,
+   "tags": [
+    "Tür: Meze"
+   ],
+   "source_url": "https://fdc.nal.usda.gov/food-details/2707408/nutrients",
+   "calories_100g": 514,
+   "protein_100g": 8.3,
+   "fat_100g": 41.2,
+   "sources": {
+    "calories_100g/protein_100g/fat_100g": "https://fdc.nal.usda.gov/food-details/2707408/nutrients (USDA FoodData Central, Survey (FNDDS) 2021-2023, 100 g)"
+   }
+  }
+ ]
+}
