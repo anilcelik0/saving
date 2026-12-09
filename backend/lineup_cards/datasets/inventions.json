@@ -118,21 +118,109 @@
   ],
   "cards": [
     {
-      "external_key": "enwiki:Julian calendar",
-      "subject_key": "julyen-takvimi",
+      "external_key": "enwiki:Glass",
+      "subject_key": "cam",
       "deck": "inventions-ancient-1",
-      "title": "Jülyen takvimi",
-      "subtitle": "Julius Caesar",
+      "title": "Cam",
+      "subtitle": "İlk cam boncuklar",
       "title_lang": "tr",
-      "popularity": 55,
+      "popularity": 80,
       "tags": [
-        "Tür: Takvim",
-        "Ülke: İtalya"
+        "Tür: Malzeme"
       ],
-      "source_url": "https://en.wikipedia.org/wiki/Julian_calendar",
-      "invention_year": "-46",
+      "source_url": "https://en.wikipedia.org/wiki/Glass",
+      "invention_year": "-3600",
       "sources": {
-        "invention_year": "https://en.wikipedia.org/wiki/Julian_calendar"
+        "invention_year": "https://en.wikipedia.org/wiki/Glass"
+      }
+    },
+    {
+      "external_key": "enwiki:Wheel",
+      "subject_key": "tekerlek",
+      "deck": "inventions-ancient-1",
+      "title": "Tekerlek",
+      "subtitle": "Mezopotamya",
+      "title_lang": "tr",
+      "popularity": 95,
+      "tags": [
+        "Tür: Ulaşım"
+      ],
+      "source_url": "https://en.wikipedia.org/wiki/Wheel",
+      "invention_year": "-3500",
+      "sources": {
+        "invention_year": "https://en.wikipedia.org/wiki/Wheel"
+      }
+    },
+    {
+      "external_key": "enwiki:Cuneiform",
+      "subject_key": "civi-yazisi",
+      "deck": "inventions-ancient-1",
+      "title": "Çivi yazısı",
+      "subtitle": "Sümerler, Uruk",
+      "title_lang": "tr",
+      "popularity": 85,
+      "tags": [
+        "Tür: Yazı ve basım",
+        "Ülke: Irak"
+      ],
+      "source_url": "https://en.wikipedia.org/wiki/Cuneiform",
+      "invention_year": "-3300",
+      "sources": {
+        "invention_year": "https://en.wikipedia.org/wiki/Cuneiform"
+      }
+    },
+    {
+      "external_key": "enwiki:Soap",
+      "subject_key": "sabun",
+      "deck": "inventions-ancient-1",
+      "title": "Sabun",
+      "subtitle": "Babil",
+      "title_lang": "tr",
+      "popularity": 80,
+      "tags": [
+        "Tür: Gündelik eşya",
+        "Ülke: Irak"
+      ],
+      "source_url": "https://en.wikipedia.org/wiki/Soap",
+      "invention_year": "-2800",
+      "sources": {
+        "invention_year": "https://en.wikipedia.org/wiki/Soap"
+      }
+    },
+    {
+      "external_key": "enwiki:Abacus",
+      "subject_key": "abakus",
+      "deck": "inventions-ancient-1",
+      "title": "Abaküs",
+      "subtitle": "Sümerler",
+      "title_lang": "tr",
+      "popularity": 70,
+      "tags": [
+        "Tür: Bilişim",
+        "Ülke: Irak"
+      ],
+      "source_url": "https://en.wikipedia.org/wiki/Abacus",
+      "invention_year": "-2700",
+      "sources": {
+        "invention_year": "https://en.wikipedia.org/wiki/Abacus"
+      }
+    },
+    {
+      "external_key": "enwiki:Coin",
+      "subject_key": "madeni-para",
+      "deck": "inventions-ancient-1",
+      "title": "Madeni para",
+      "subtitle": "Lidya",
+      "title_lang": "tr",
+      "popularity": 85,
+      "tags": [
+        "Tür: Para",
+        "Ülke: Türkiye"
+      ],
+      "source_url": "https://en.wikipedia.org/wiki/Coin",
+      "invention_year": "-600",
+      "sources": {
+        "invention_year": "https://en.wikipedia.org/wiki/Coin"
       }
     },
     {
@@ -154,111 +242,21 @@
       }
     },
     {
-      "external_key": "enwiki:Zhang Heng",
-      "subject_key": "sismoskop",
+      "external_key": "enwiki:Gunpowder",
+      "subject_key": "barut",
       "deck": "inventions-ancient-1",
-      "title": "Deprem algılayıcı (sismoskop)",
-      "subtitle": "Zhang Heng",
+      "title": "Barut",
+      "subtitle": "Tang Çini",
       "title_lang": "tr",
-      "popularity": 45,
+      "popularity": 85,
       "tags": [
-        "Tür: Ölçüm",
+        "Tür: Kimya",
         "Ülke: Çin"
       ],
-      "source_url": "https://en.wikipedia.org/wiki/Zhang_Heng",
-      "invention_year": "132",
+      "source_url": "https://en.wikipedia.org/wiki/Gunpowder",
+      "invention_year": "808",
       "sources": {
-        "invention_year": "https://en.wikipedia.org/wiki/Zhang_Heng"
-      }
-    },
-    {
-      "external_key": "enwiki:Yi Xing",
-      "subject_key": "esapmanli-su-saati",
-      "deck": "inventions-ancient-1",
-      "title": "Eşapmanlı astronomik saat",
-      "subtitle": "Yi Xing",
-      "title_lang": "tr",
-      "popularity": 25,
-      "tags": [
-        "Tür: Saat",
-        "Ülke: Çin"
-      ],
-      "source_url": "https://en.wikipedia.org/wiki/Yi_Xing",
-      "invention_year": "725",
-      "sources": {
-        "invention_year": "https://en.wikipedia.org/wiki/Yi_Xing"
-      }
-    },
-    {
-      "external_key": "enwiki:Book of Ingenious Devices",
-      "subject_key": "beni-musa-otomatlari",
-      "deck": "inventions-ancient-1",
-      "title": "Hiyel kitabının otomatları",
-      "subtitle": "Benî Mûsâ kardeşler, Bağdat",
-      "title_lang": "tr",
-      "popularity": 30,
-      "tags": [
-        "Tür: Makine",
-        "Ülke: Irak"
-      ],
-      "source_url": "https://en.wikipedia.org/wiki/Book_of_Ingenious_Devices",
-      "invention_year": "850",
-      "sources": {
-        "invention_year": "https://en.wikipedia.org/wiki/Book_of_Ingenious_Devices"
-      }
-    },
-    {
-      "external_key": "enwiki:Diamond Sutra",
-      "subject_key": "elmas-sutra",
-      "deck": "inventions-ancient-1",
-      "title": "Tarihli en eski basılı kitap",
-      "subtitle": "Elmas Sutra, Dunhuang",
-      "title_lang": "tr",
-      "popularity": 35,
-      "tags": [
-        "Tür: Yazı ve basım",
-        "Ülke: Çin"
-      ],
-      "source_url": "https://en.wikipedia.org/wiki/Diamond_Sutra",
-      "invention_year": "868",
-      "sources": {
-        "invention_year": "https://en.wikipedia.org/wiki/Diamond_Sutra"
-      }
-    },
-    {
-      "external_key": "enwiki:Jiaozi (currency)",
-      "subject_key": "kagit-para",
-      "deck": "inventions-ancient-1",
-      "title": "Devlet basımı kâğıt para",
-      "subtitle": "Jiaozi, Song Hanedanı",
-      "title_lang": "tr",
-      "popularity": 55,
-      "tags": [
-        "Tür: Para",
-        "Ülke: Çin"
-      ],
-      "source_url": "https://en.wikipedia.org/wiki/Jiaozi_(currency)",
-      "invention_year": "1024",
-      "sources": {
-        "invention_year": "https://en.wikipedia.org/wiki/Jiaozi_(currency)"
-      }
-    },
-    {
-      "external_key": "enwiki:Jalali calendar",
-      "subject_key": "celali-takvimi",
-      "deck": "inventions-ancient-1",
-      "title": "Celâlî takvimi",
-      "subtitle": "Ömer Hayyam ve heyeti",
-      "title_lang": "tr",
-      "popularity": 55,
-      "tags": [
-        "Tür: Takvim",
-        "Ülke: İran"
-      ],
-      "source_url": "https://en.wikipedia.org/wiki/Jalali_calendar",
-      "invention_year": "1079",
-      "sources": {
-        "invention_year": "https://en.wikipedia.org/wiki/Jalali_calendar"
+        "invention_year": "https://en.wikipedia.org/wiki/Gunpowder"
       }
     },
     {
@@ -298,21 +296,21 @@
       }
     },
     {
-      "external_key": "enwiki:Xanadu Gun",
-      "subject_key": "xanadu-topu",
+      "external_key": "enwiki:Glasses",
+      "subject_key": "gozluk",
       "deck": "inventions-ancient-1",
-      "title": "Tarihli en eski top",
-      "subtitle": "Xanadu topu, Yuan Çini",
+      "title": "Gözlük",
+      "subtitle": "Kuzey İtalya",
       "title_lang": "tr",
-      "popularity": 35,
+      "popularity": 85,
       "tags": [
-        "Tür: Silah",
-        "Ülke: Çin"
+        "Tür: Tıp",
+        "Ülke: İtalya"
       ],
-      "source_url": "https://en.wikipedia.org/wiki/Xanadu_Gun",
-      "invention_year": "1298",
+      "source_url": "https://en.wikipedia.org/wiki/Glasses",
+      "invention_year": "1290",
       "sources": {
-        "invention_year": "https://en.wikipedia.org/wiki/Xanadu_Gun"
+        "invention_year": "https://en.wikipedia.org/wiki/Glasses"
       }
     },
     {
