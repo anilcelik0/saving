@@ -145,14 +145,14 @@ Durum: bekliyor · toplanıyor · yüklendi (deste / kart). Sıra = HIERARCHY s�
 | 5.4 | characters | Çizgi roman ve animasyon karakterleri | toplanıyor |
 | 5.5 | toys / festivals / emojis | Oyuncaklar ve kutu oyunları, Festivaller, Emojiler (3 dosya) | yüklendi (6 / 72) |
 | 6.1 | brands | Markalar | yüklendi (4 / 48) |
-| 6.2 | viral_videos | Viral videolar | toplanıyor |
+| 6.2 | viral_videos | Viral videolar | yüklendi (3 / 36; izlenme 2026-12-09) |
 | 6.3 | living | Ülkelerde yaşam | yüklendi (3 / 36; Türkiye'nin komşuları 9 ülke, deste yok) |
 | 7.1 | math_expr | İşlem sıralama (betikle üretilir, `build_math.py`) | yüklendi (6 / 72) |
 | 7.2 | mathematicians | Matematikçiler | yüklendi (2 / 24) |
 | 7.3 | celestial | Gök cisimleri | toplanıyor |
 | 7.4 | space_missions | Uzay görevleri | toplanıyor |
 | 7.5 | elements | Elementler (ilk 24, seri 2 × 12) | toplanıyor |
-| 7.6 | scientists | Bilim insanları | bekliyor |
+| 7.6 | scientists | Bilim insanları | toplanıyor |
 | 7.7 | discoveries | Bilimsel keşifler | bekliyor |
 | 8.1 | footballers | Futbolcular (hazır 35 kart yeni yapıya) | bekliyor |
 | 8.2 | clubs | Kulüpler | bekliyor |

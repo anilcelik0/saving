@@ -1,0 +1,621 @@
+{
+ "card_type": "viral_videos",
+ "definition": {
+  "key": "viral_videos",
+  "name": "Viral video",
+  "emoji": "📹",
+  "description": "YouTube'un ünlü viral videoları; yayın tarihi YouTube yükleme tarihi, izlenme 9 Aralık 2026'da videonun sayfasından okundu.",
+  "attributes": [
+   {
+    "key": "publish_date",
+    "name": "Yayın tarihi",
+    "value_type": "date",
+    "unit": "",
+    "decimal_places": 0,
+    "lower_label": "daha eski",
+    "higher_label": "daha yeni",
+    "required": true
+   },
+   {
+    "key": "views_2026_12",
+    "name": "İzlenme (Aralık 2026)",
+    "value_type": "number",
+    "unit": "",
+    "decimal_places": 0,
+    "lower_label": "daha az izlenen",
+    "higher_label": "daha çok izlenen",
+    "required": false
+   }
+  ],
+  "fields": []
+ },
+ "decks": [
+  {
+   "key": "viral-videos-world-1",
+   "name": "Dünyadan",
+   "category": [
+    "Sosyal",
+    "İnternet",
+    "Viral videolar",
+    "Dünyadan"
+   ],
+   "attributes": [
+    "publish_date",
+    "views_2026_12"
+   ],
+   "price": null
+  },
+  {
+   "key": "viral-videos-world-2",
+   "name": "Dünyadan 2",
+   "category": [
+    "Sosyal",
+    "İnternet",
+    "Viral videolar",
+    "Dünyadan"
+   ],
+   "attributes": [
+    "publish_date",
+    "views_2026_12"
+   ],
+   "price": null
+  },
+  {
+   "key": "viral-videos-tr-1",
+   "name": "Türkiye'den",
+   "category": [
+    "Sosyal",
+    "İnternet",
+    "Viral videolar",
+    "Türkiye'den"
+   ],
+   "attributes": [
+    "publish_date",
+    "views_2026_12"
+   ],
+   "price": null
+  }
+ ],
+ "cards": [
+  {
+   "external_key": "youtube:jNQXAC9IVRw",
+   "subject_key": "me-at-the-zoo",
+   "deck": "viral-videos-world-1",
+   "title": "Me at the Zoo",
+   "subtitle": "jawed (Jawed Karim)",
+   "title_lang": "tr",
+   "popularity": 55,
+   "tags": [
+    "Platform: YouTube"
+   ],
+   "source_url": "https://www.youtube.com/watch?v=jNQXAC9IVRw",
+   "publish_date": "2005-04-23",
+   "views_2026_12": 450646584
+  },
+  {
+   "external_key": "youtube:dMH0bHeiRNg",
+   "subject_key": "evolution-of-dance",
+   "deck": "viral-videos-world-1",
+   "title": "Evolution of Dance",
+   "subtitle": "Judson Laipply",
+   "title_lang": "tr",
+   "popularity": 35,
+   "tags": [
+    "Platform: YouTube"
+   ],
+   "source_url": "https://www.youtube.com/watch?v=dMH0bHeiRNg",
+   "publish_date": "2006-04-06",
+   "views_2026_12": 315958146
+  },
+  {
+   "external_key": "youtube:_OBlgSz8sSM",
+   "subject_key": "charlie-bit-my-finger",
+   "deck": "viral-videos-world-1",
+   "title": "Charlie Parmağımı Isırdı",
+   "subtitle": "HDCYT",
+   "title_lang": "tr",
+   "popularity": 55,
+   "tags": [
+    "Platform: YouTube"
+   ],
+   "source_url": "https://www.youtube.com/watch?v=_OBlgSz8sSM",
+   "publish_date": "2007-05-22",
+   "views_2026_12": 889691973
+  },
+  {
+   "external_key": "youtube:J---aiyznGQ",
+   "subject_key": "keyboard-cat",
+   "deck": "viral-videos-world-1",
+   "title": "Keyboard Cat",
+   "subtitle": "Keyboard Cat!",
+   "title_lang": "tr",
+   "popularity": 35,
+   "tags": [
+    "Platform: YouTube"
+   ],
+   "source_url": "https://www.youtube.com/watch?v=J---aiyznGQ",
+   "publish_date": "2007-06-07",
+   "views_2026_12": 97985327
+  },
+  {
+   "external_key": "youtube:4-94JhLEiN0",
+   "subject_key": "jk-wedding-entrance-dance",
+   "deck": "viral-videos-world-1",
+   "title": "JK Düğün Girişi Dansı",
+   "subtitle": "TheKheinz",
+   "title_lang": "tr",
+   "popularity": 30,
+   "tags": [
+    "Platform: YouTube"
+   ],
+   "source_url": "https://www.youtube.com/watch?v=4-94JhLEiN0",
+   "publish_date": "2009-07-19",
+   "views_2026_12": 107647489
+  },
+  {
+   "external_key": "youtube:0Bmhjf0rKe8",
+   "subject_key": "surprised-kitty",
+   "deck": "viral-videos-world-1",
+   "title": "Şaşkın Kedi (Surprised Kitty)",
+   "subtitle": "rozzzafly",
+   "title_lang": "tr",
+   "popularity": 40,
+   "tags": [
+    "Platform: YouTube"
+   ],
+   "source_url": "https://www.youtube.com/watch?v=0Bmhjf0rKe8",
+   "publish_date": "2009-10-13",
+   "views_2026_12": 79837593
+  },
+  {
+   "external_key": "youtube:OQSNhk5ICTI",
+   "subject_key": "double-rainbow",
+   "deck": "viral-videos-world-1",
+   "title": "Çift Gökkuşağı",
+   "subtitle": "Yosemitebear62",
+   "title_lang": "tr",
+   "popularity": 30,
+   "tags": [
+    "Platform: YouTube"
+   ],
+   "source_url": "https://www.youtube.com/watch?v=OQSNhk5ICTI",
+   "publish_date": "2010-01-08",
+   "views_2026_12": 52850039
+  },
+  {
+   "external_key": "youtube:RP4abiHdQpc",
+   "subject_key": "baby-laughing-ripping-paper",
+   "deck": "viral-videos-world-1",
+   "title": "Kâğıt Yırtılınca Gülen Bebek",
+   "subtitle": "BruBearBaby",
+   "title_lang": "tr",
+   "popularity": 35,
+   "tags": [
+    "Platform: YouTube"
+   ],
+   "source_url": "https://www.youtube.com/watch?v=RP4abiHdQpc",
+   "publish_date": "2011-01-24",
+   "views_2026_12": 129503438
+  },
+  {
+   "external_key": "youtube:_JmA2ClUvUY",
+   "subject_key": "talking-twin-babies",
+   "deck": "viral-videos-world-1",
+   "title": "Konuşan İkiz Bebekler",
+   "subtitle": "jayrandall22011",
+   "title_lang": "tr",
+   "popularity": 45,
+   "tags": [
+    "Platform: YouTube"
+   ],
+   "source_url": "https://www.youtube.com/watch?v=_JmA2ClUvUY",
+   "publish_date": "2011-02-14",
+   "views_2026_12": 233545410
+  },
+  {
+   "external_key": "youtube:nGeKSiCQkPw",
+   "subject_key": "ultimate-dog-tease",
+   "deck": "viral-videos-world-1",
+   "title": "Ultimate Dog Tease (Konuşan Köpek)",
+   "subtitle": "Talking Animals",
+   "title_lang": "tr",
+   "popularity": 40,
+   "tags": [
+    "Platform: YouTube"
+   ],
+   "source_url": "https://www.youtube.com/watch?v=nGeKSiCQkPw",
+   "publish_date": "2011-05-01",
+   "views_2026_12": 213740848
+  },
+  {
+   "external_key": "youtube:3GRSbr0EYYU",
+   "subject_key": "fenton-richmond-park",
+   "deck": "viral-videos-world-1",
+   "title": "Fenton ve Geyikler",
+   "subtitle": "JAGGL113",
+   "title_lang": "tr",
+   "popularity": 25,
+   "tags": [
+    "Platform: YouTube"
+   ],
+   "source_url": "https://www.youtube.com/watch?v=3GRSbr0EYYU",
+   "publish_date": "2011-11-13",
+   "views_2026_12": 29380145
+  },
+  {
+   "external_key": "youtube:4hpEnLtqUDg",
+   "subject_key": "harlem-shake-army-edition",
+   "deck": "viral-videos-world-1",
+   "title": "Harlem Shake (Ordu versiyonu)",
+   "subtitle": "XOTIC MATTR",
+   "title_lang": "tr",
+   "popularity": 50,
+   "tags": [
+    "Platform: YouTube"
+   ],
+   "source_url": "https://www.youtube.com/watch?v=4hpEnLtqUDg",
+   "publish_date": "2013-02-10",
+   "views_2026_12": 134583050
+  },
+  {
+   "external_key": "youtube:qg1ckCkm8YI",
+   "subject_key": "will-it-blend-iphone",
+   "deck": "viral-videos-world-2",
+   "title": "Will It Blend? iPhone",
+   "subtitle": "Blendtec",
+   "title_lang": "tr",
+   "popularity": 30,
+   "tags": [
+    "Platform: YouTube"
+   ],
+   "source_url": "https://www.youtube.com/watch?v=qg1ckCkm8YI",
+   "publish_date": "2007-07-10",
+   "views_2026_12": 13156431
+  },
+  {
+   "external_key": "youtube:Z19zFlPah-o",
+   "subject_key": "danny-macaskill-inspired-bicycles",
+   "deck": "viral-videos-world-2",
+   "title": "Danny MacAskill'in Bisiklet Şovu",
+   "subtitle": "Inspired Bicycles",
+   "title_lang": "tr",
+   "popularity": 30,
+   "tags": [
+    "Platform: YouTube"
+   ],
+   "source_url": "https://www.youtube.com/watch?v=Z19zFlPah-o",
+   "publish_date": "2009-04-19",
+   "views_2026_12": 40436683
+  },
+  {
+   "external_key": "youtube:T4giMyqv0qc",
+   "subject_key": "dude-perfect-trick-shot-basketball",
+   "deck": "viral-videos-world-2",
+   "title": "Basketbol Trick Shot'ları",
+   "subtitle": "Dude Perfect",
+   "title_lang": "tr",
+   "popularity": 40,
+   "tags": [
+    "Platform: YouTube"
+   ],
+   "source_url": "https://www.youtube.com/watch?v=T4giMyqv0qc",
+   "publish_date": "2009-08-30",
+   "views_2026_12": 21053959
+  },
+  {
+   "external_key": "youtube:lqT_dPApj9U",
+   "subject_key": "coca-cola-happiness-machine",
+   "deck": "viral-videos-world-2",
+   "title": "Mutluluk Makinesi",
+   "subtitle": "Coca-Cola",
+   "title_lang": "tr",
+   "popularity": 45,
+   "tags": [
+    "Platform: YouTube"
+   ],
+   "source_url": "https://www.youtube.com/watch?v=lqT_dPApj9U",
+   "publish_date": "2010-01-12",
+   "views_2026_12": 12121986
+  },
+  {
+   "external_key": "youtube:owGykVbfgUE",
+   "subject_key": "old-spice-the-man-your-man-could-smell-like",
+   "deck": "viral-videos-world-2",
+   "title": "The Man Your Man Could Smell Like",
+   "subtitle": "Old Spice",
+   "title_lang": "tr",
+   "popularity": 40,
+   "tags": [
+    "Platform: YouTube"
+   ],
+   "source_url": "https://www.youtube.com/watch?v=owGykVbfgUE",
+   "publish_date": "2010-02-04",
+   "views_2026_12": 63509375
+  },
+  {
+   "external_key": "youtube:KYniUCGPGLs",
+   "subject_key": "masha-and-the-bear-recipe-for-disaster",
+   "deck": "viral-videos-world-2",
+   "title": "Maşa ile Koca Ayı (17. bölüm)",
+   "subtitle": "Get Movies",
+   "title_lang": "tr",
+   "popularity": 80,
+   "tags": [
+    "Platform: YouTube"
+   ],
+   "source_url": "https://www.youtube.com/watch?v=KYniUCGPGLs",
+   "publish_date": "2012-01-31",
+   "views_2026_12": 4674937427
+  },
+  {
+   "external_key": "youtube:FHtvDA0W34I",
+   "subject_key": "red-bull-stratos",
+   "deck": "viral-videos-world-2",
+   "title": "Stratosferden Serbest Düşüş",
+   "subtitle": "Red Bull · Felix Baumgartner",
+   "title_lang": "tr",
+   "popularity": 70,
+   "tags": [
+    "Platform: YouTube"
+   ],
+   "source_url": "https://www.youtube.com/watch?v=FHtvDA0W34I",
+   "publish_date": "2012-10-14",
+   "views_2026_12": 49098419
+  },
+  {
+   "external_key": "youtube:M7FIvfx5J10",
+   "subject_key": "volvo-epic-split",
+   "deck": "viral-videos-world-2",
+   "title": "The Epic Split (Van Damme)",
+   "subtitle": "Volvo Trucks",
+   "title_lang": "tr",
+   "popularity": 55,
+   "tags": [
+    "Platform: YouTube"
+   ],
+   "source_url": "https://www.youtube.com/watch?v=M7FIvfx5J10",
+   "publish_date": "2013-11-13",
+   "views_2026_12": 128702249
+  },
+  {
+   "external_key": "youtube:XS6ysDFTbLU",
+   "subject_key": "bill-gates-ice-bucket-challenge",
+   "deck": "viral-videos-world-2",
+   "title": "Buz Kovası Meydan Okuması",
+   "subtitle": "Bill Gates",
+   "title_lang": "tr",
+   "popularity": 55,
+   "tags": [
+    "Platform: YouTube"
+   ],
+   "source_url": "https://www.youtube.com/watch?v=XS6ysDFTbLU",
+   "publish_date": "2014-08-15",
+   "views_2026_12": 38366074
+  },
+  {
+   "external_key": "youtube:XqZsoesa55w",
+   "subject_key": "baby-shark-dance",
+   "deck": "viral-videos-world-2",
+   "title": "Baby Shark Dance",
+   "subtitle": "Pinkfong",
+   "title_lang": "tr",
+   "popularity": 85,
+   "tags": [
+    "Platform: YouTube"
+   ],
+   "source_url": "https://www.youtube.com/watch?v=XqZsoesa55w",
+   "publish_date": "2016-06-17",
+   "views_2026_12": 17652672913
+  },
+  {
+   "external_key": "youtube:hFZFjoX2cGg",
+   "subject_key": "mark-rober-squirrel-maze",
+   "deck": "viral-videos-world-2",
+   "title": "Sincap Engel Parkuru",
+   "subtitle": "Mark Rober",
+   "title_lang": "tr",
+   "popularity": 35,
+   "tags": [
+    "Platform: YouTube"
+   ],
+   "source_url": "https://www.youtube.com/watch?v=hFZFjoX2cGg",
+   "publish_date": "2020-05-24",
+   "views_2026_12": 149163979
+  },
+  {
+   "external_key": "youtube:0e3GPea1Tyg",
+   "subject_key": "mrbeast-squid-game",
+   "deck": "viral-videos-world-2",
+   "title": "Gerçek Hayatta Squid Game",
+   "subtitle": "MrBeast",
+   "title_lang": "tr",
+   "popularity": 75,
+   "tags": [
+    "Platform: YouTube"
+   ],
+   "source_url": "https://www.youtube.com/watch?v=0e3GPea1Tyg",
+   "publish_date": "2021-11-24",
+   "views_2026_12": 992987534
+  },
+  {
+   "external_key": "youtube:xX3gT_Jrjb0",
+   "subject_key": "rafadan-tayfa-ekmek-teknesi",
+   "deck": "viral-videos-tr-1",
+   "title": "Rafadan Tayfa: Ekmek Teknesi",
+   "subtitle": "Rafadan Tayfa · 1. bölüm",
+   "title_lang": "tr",
+   "popularity": 80,
+   "tags": [
+    "Platform: YouTube"
+   ],
+   "source_url": "https://www.youtube.com/watch?v=xX3gT_Jrjb0",
+   "publish_date": "2014-12-01",
+   "views_2026_12": 8484273
+  },
+  {
+   "external_key": "youtube:e5iMQEnQyV4",
+   "subject_key": "niloya-cok-seker-yedim",
+   "deck": "viral-videos-tr-1",
+   "title": "Niloya: Çok Şeker Yedim",
+   "subtitle": "Niloya",
+   "title_lang": "tr",
+   "popularity": 80,
+   "tags": [
+    "Platform: YouTube"
+   ],
+   "source_url": "https://www.youtube.com/watch?v=e5iMQEnQyV4",
+   "publish_date": "2015-03-26",
+   "views_2026_12": 129646312
+  },
+  {
+   "external_key": "youtube:FXpnpQchL3Q",
+   "subject_key": "kral-sakir-1-bolum",
+   "deck": "viral-videos-tr-1",
+   "title": "Kral Şakir 1. Bölüm",
+   "subtitle": "Cartoon Network Türkiye",
+   "title_lang": "tr",
+   "popularity": 85,
+   "tags": [
+    "Platform: YouTube"
+   ],
+   "source_url": "https://www.youtube.com/watch?v=FXpnpQchL3Q",
+   "publish_date": "2016-06-24",
+   "views_2026_12": 2144440
+  },
+  {
+   "external_key": "youtube:0lkIaQRYpVM",
+   "subject_key": "orkun-isitmak-inna-ile-evleniyoruz",
+   "deck": "viral-videos-tr-1",
+   "title": "Inna ile Evleniyoruz!",
+   "subtitle": "Orkun Işıtmak",
+   "title_lang": "tr",
+   "popularity": 65,
+   "tags": [
+    "Platform: YouTube"
+   ],
+   "source_url": "https://www.youtube.com/watch?v=0lkIaQRYpVM",
+   "publish_date": "2018-02-12",
+   "views_2026_12": 14709844
+  },
+  {
+   "external_key": "youtube:fWkoJUjeO2Y",
+   "subject_key": "enes-batur-10-tl-ile-bir-gun",
+   "deck": "viral-videos-tr-1",
+   "title": "10 TL ile Bir Gün Geçirmek",
+   "subtitle": "Enes Batur",
+   "title_lang": "tr",
+   "popularity": 75,
+   "tags": [
+    "Platform: YouTube"
+   ],
+   "source_url": "https://www.youtube.com/watch?v=fWkoJUjeO2Y",
+   "publish_date": "2018-03-10",
+   "views_2026_12": 27133625
+  },
+  {
+   "external_key": "youtube:JQRrPDAMxjs",
+   "subject_key": "kafalar-hesap-kimde-czn-burak",
+   "deck": "viral-videos-tr-1",
+   "title": "Hesap Kimde? ft. CZN Burak",
+   "subtitle": "Kafalar",
+   "title_lang": "tr",
+   "popularity": 70,
+   "tags": [
+    "Platform: YouTube"
+   ],
+   "source_url": "https://www.youtube.com/watch?v=JQRrPDAMxjs",
+   "publish_date": "2018-11-09",
+   "views_2026_12": 17811633
+  },
+  {
+   "external_key": "youtube:5b7KjV75RT4",
+   "subject_key": "konusan-kediler-3",
+   "deck": "viral-videos-tr-1",
+   "title": "Konuşan Kediler 3",
+   "subtitle": "Pisi TV",
+   "title_lang": "tr",
+   "popularity": 60,
+   "tags": [
+    "Platform: YouTube"
+   ],
+   "source_url": "https://www.youtube.com/watch?v=5b7KjV75RT4",
+   "publish_date": "2019-01-02",
+   "views_2026_12": 126161937
+  },
+  {
+   "external_key": "youtube:VOtKPyzGyGw",
+   "subject_key": "guldur-guldur-okul-koridoru",
+   "deck": "viral-videos-tr-1",
+   "title": "Güldür Güldür: Okul Koridoru",
+   "subtitle": "Güldür Güldür Show",
+   "title_lang": "tr",
+   "popularity": 75,
+   "tags": [
+    "Platform: YouTube"
+   ],
+   "source_url": "https://www.youtube.com/watch?v=VOtKPyzGyGw",
+   "publish_date": "2019-02-23",
+   "views_2026_12": 23573685
+  },
+  {
+   "external_key": "youtube:o1-QYtqkxrU",
+   "subject_key": "cok-guzel-hareketler-canimiz-sikilir-2",
+   "deck": "viral-videos-tr-1",
+   "title": "Canımız Sıkılır 2",
+   "subtitle": "Çok Güzel Hareketler 2",
+   "title_lang": "tr",
+   "popularity": 70,
+   "tags": [
+    "Platform: YouTube"
+   ],
+   "source_url": "https://www.youtube.com/watch?v=o1-QYtqkxrU",
+   "publish_date": "2019-03-25",
+   "views_2026_12": 14727747
+  },
+  {
+   "external_key": "youtube:6vQcyT_YiPc",
+   "subject_key": "arda-ayten-milyonluk-soru",
+   "deck": "viral-videos-tr-1",
+   "title": "Arda Ayten'in Milyonluk Sorusu",
+   "subtitle": "Kim Milyoner Olmak İster? · atv",
+   "title_lang": "tr",
+   "popularity": 60,
+   "tags": [
+    "Platform: YouTube"
+   ],
+   "source_url": "https://www.youtube.com/watch?v=6vQcyT_YiPc",
+   "publish_date": "2019-10-05",
+   "views_2026_12": 9241042
+  },
+  {
+   "external_key": "youtube:YfVx_rA_dJQ",
+   "subject_key": "ruhi-cenet-yakutsk",
+   "deck": "viral-videos-tr-1",
+   "title": "Dünyanın En Soğuk Şehrine Yolculuk",
+   "subtitle": "Ruhi Çenet",
+   "title_lang": "tr",
+   "popularity": 65,
+   "tags": [
+    "Platform: YouTube"
+   ],
+   "source_url": "https://www.youtube.com/watch?v=YfVx_rA_dJQ",
+   "publish_date": "2021-02-20",
+   "views_2026_12": 32272679
+  },
+  {
+   "external_key": "youtube:drgMxoSu8bc",
+   "subject_key": "masterchef-tunahan-gulme-krizi",
+   "deck": "viral-videos-tr-1",
+   "title": "Tunahan Şefleri Gülme Krizine Soktu",
+   "subtitle": "MasterChef Türkiye",
+   "title_lang": "tr",
+   "popularity": 65,
+   "tags": [
+    "Platform: YouTube"
+   ],
+   "source_url": "https://www.youtube.com/watch?v=drgMxoSu8bc",
+   "publish_date": "2021-07-01",
+   "views_2026_12": 24805400
+  }
+ ]
+}
