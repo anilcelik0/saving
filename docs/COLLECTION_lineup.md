@@ -158,7 +158,7 @@ Durum: bekliyor · toplanıyor · yüklendi (deste / kart). Sıra = HIERARCHY s�
 | 8.2 | clubs | Kulüpler | yüklendi (4 / 48) |
 | 8.3 | stadiums | Stadyumlar | toplanıyor |
 | 8.4 | athletes | Sporcular | toplanıyor |
-| 9.1 | films | Filmler (hazır 25 kart yeni yapıya) | bekliyor |
+| 9.1 | films | Filmler (hazır 25 kart yeni yapıya) | toplanıyor |
 | 9.2 | oscar | Oscar En İyi Film | bekliyor |
 | 9.3 | directors | Yönetmenler | bekliyor |
 | 9.4 | series | Diziler | bekliyor |
