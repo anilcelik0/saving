@@ -150,14 +150,14 @@ Durum: bekliyor · toplanıyor · yüklendi (deste / kart). Sıra = HIERARCHY s�
 | 7.1 | math_expr | İşlem sıralama (betikle üretilir, `build_math.py`) | yüklendi (6 / 72) |
 | 7.2 | mathematicians | Matematikçiler | yüklendi (2 / 24) |
 | 7.3 | celestial | Gök cisimleri | yüklendi (2 / 24) |
-| 7.4 | space_missions | Uzay görevleri | toplanıyor |
+| 7.4 | space_missions | Uzay görevleri | yüklendi (5 / 60; tarihler UTC) |
 | 7.5 | elements | Elementler (ilk 24, seri 2 × 12) | yüklendi (2 / 24) |
 | 7.6 | scientists | Bilim insanları | toplanıyor |
 | 7.7 | discoveries | Bilimsel keşifler | toplanıyor |
 | 8.1 | footballers | Futbolcular (hazır 35 kart yeni yapıya) | toplanıyor |
 | 8.2 | clubs | Kulüpler | yüklendi (4 / 48) |
 | 8.3 | stadiums | Stadyumlar | toplanıyor |
-| 8.4 | athletes | Sporcular | bekliyor |
+| 8.4 | athletes | Sporcular | toplanıyor |
 | 9.1 | films | Filmler (hazır 25 kart yeni yapıya) | bekliyor |
 | 9.2 | oscar | Oscar En İyi Film | bekliyor |
 | 9.3 | directors | Yönetmenler | bekliyor |

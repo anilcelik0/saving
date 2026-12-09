@@ -1,0 +1,1152 @@
+{
+  "card_type": "space_missions",
+  "definition": {
+    "key": "space_missions",
+    "name": "Uzay görevleri",
+    "emoji": "🚀",
+    "description": "İnsanlı uçuşlar, insansız keşif araçları ve Türkiye'nin uzay görevleri; Fırlatma tarihi = İngilizce Vikipedi bilgi kutusundaki fırlatma günü (UTC).",
+    "attributes": [
+      {
+        "key": "launch_date",
+        "name": "Fırlatma tarihi",
+        "value_type": "date",
+        "unit": "",
+        "decimal_places": 0,
+        "lower_label": "daha eski",
+        "higher_label": "daha yeni",
+        "required": true
+      }
+    ],
+    "fields": []
+  },
+  "meta": {
+    "built_at": "2026-12-09",
+    "sources": {
+      "launch_date": "English Wikipedia, each mission article's infobox 'Launch date' (UTC day)"
+    }
+  },
+  "decks": [
+    {
+      "key": "space-missions-crewed-1",
+      "name": "İnsanlı uçuşlar",
+      "category": [
+        "Bilim",
+        "Uzay",
+        "Uzay görevleri",
+        "İnsanlı uçuşlar"
+      ],
+      "attributes": [
+        "launch_date"
+      ],
+      "price": null
+    },
+    {
+      "key": "space-missions-crewed-2",
+      "name": "İnsanlı uçuşlar 2",
+      "category": [
+        "Bilim",
+        "Uzay",
+        "Uzay görevleri",
+        "İnsanlı uçuşlar"
+      ],
+      "attributes": [
+        "launch_date"
+      ],
+      "price": null
+    },
+    {
+      "key": "space-missions-uncrewed-1",
+      "name": "İnsansız keşif araçları",
+      "category": [
+        "Bilim",
+        "Uzay",
+        "Uzay görevleri",
+        "İnsansız keşif araçları"
+      ],
+      "attributes": [
+        "launch_date"
+      ],
+      "price": null
+    },
+    {
+      "key": "space-missions-uncrewed-2",
+      "name": "İnsansız keşif araçları 2",
+      "category": [
+        "Bilim",
+        "Uzay",
+        "Uzay görevleri",
+        "İnsansız keşif araçları"
+      ],
+      "attributes": [
+        "launch_date"
+      ],
+      "price": null
+    },
+    {
+      "key": "space-missions-turkey-1",
+      "name": "Türkiye uzayda",
+      "category": [
+        "Bilim",
+        "Uzay",
+        "Uzay görevleri",
+        "Türkiye uzayda"
+      ],
+      "attributes": [
+        "launch_date"
+      ],
+      "price": null
+    }
+  ],
+  "cards": [
+    {
+      "external_key": "enwiki:Vostok 1",
+      "subject_key": "vostok-1",
+      "deck": "space-missions-crewed-1",
+      "title": "Vostok 1",
+      "subtitle": "SSCB · Yuri Gagarin",
+      "title_lang": "tr",
+      "popularity": 85,
+      "tags": [
+        "Ülke: SSCB"
+      ],
+      "source_url": "https://en.wikipedia.org/wiki/Vostok_1",
+      "launch_date": "1961-04-12",
+      "sources": {
+        "launch_date": "https://en.wikipedia.org/wiki/Vostok_1"
+      }
+    },
+    {
+      "external_key": "enwiki:Mercury-Redstone 3",
+      "subject_key": "freedom-7",
+      "deck": "space-missions-crewed-1",
+      "title": "Freedom 7",
+      "subtitle": "NASA · Alan Shepard",
+      "title_lang": "tr",
+      "popularity": 35,
+      "tags": [
+        "Ülke: ABD"
+      ],
+      "source_url": "https://en.wikipedia.org/wiki/Mercury-Redstone_3",
+      "launch_date": "1961-05-05",
+      "sources": {
+        "launch_date": "https://en.wikipedia.org/wiki/Mercury-Redstone_3"
+      }
+    },
+    {
+      "external_key": "enwiki:Mercury-Atlas 6",
+      "subject_key": "friendship-7",
+      "deck": "space-missions-crewed-1",
+      "title": "Friendship 7",
+      "subtitle": "NASA · John Glenn",
+      "title_lang": "tr",
+      "popularity": 35,
+      "tags": [
+        "Ülke: ABD"
+      ],
+      "source_url": "https://en.wikipedia.org/wiki/Mercury-Atlas_6",
+      "launch_date": "1962-02-20",
+      "sources": {
+        "launch_date": "https://en.wikipedia.org/wiki/Mercury-Atlas_6"
+      }
+    },
+    {
+      "external_key": "enwiki:Vostok 6",
+      "subject_key": "vostok-6",
+      "deck": "space-missions-crewed-1",
+      "title": "Vostok 6",
+      "subtitle": "SSCB · Valentina Tereşkova",
+      "title_lang": "tr",
+      "popularity": 50,
+      "tags": [
+        "Ülke: SSCB"
+      ],
+      "source_url": "https://en.wikipedia.org/wiki/Vostok_6",
+      "launch_date": "1963-06-16",
+      "sources": {
+        "launch_date": "https://en.wikipedia.org/wiki/Vostok_6"
+      }
+    },
+    {
+      "external_key": "enwiki:Voskhod 2",
+      "subject_key": "voskhod-2",
+      "deck": "space-missions-crewed-1",
+      "title": "Voshod 2",
+      "subtitle": "SSCB · ilk uzay yürüyüşü",
+      "title_lang": "tr",
+      "popularity": 45,
+      "tags": [
+        "Ülke: SSCB"
+      ],
+      "source_url": "https://en.wikipedia.org/wiki/Voskhod_2",
+      "launch_date": "1965-03-18",
+      "sources": {
+        "launch_date": "https://en.wikipedia.org/wiki/Voskhod_2"
+      }
+    },
+    {
+      "external_key": "enwiki:Gemini 4",
+      "subject_key": "gemini-4",
+      "deck": "space-missions-crewed-1",
+      "title": "Gemini 4",
+      "subtitle": "NASA · ilk Amerikan uzay yürüyüşü",
+      "title_lang": "tr",
+      "popularity": 30,
+      "tags": [
+        "Ülke: ABD"
+      ],
+      "source_url": "https://en.wikipedia.org/wiki/Gemini_4",
+      "launch_date": "1965-06-03",
+      "sources": {
+        "launch_date": "https://en.wikipedia.org/wiki/Gemini_4"
+      }
+    },
+    {
+      "external_key": "enwiki:Apollo 8",
+      "subject_key": "apollo-8",
+      "deck": "space-missions-crewed-1",
+      "title": "Apollo 8",
+      "subtitle": "NASA · Ay yörüngesine ilk insanlı uçuş",
+      "title_lang": "tr",
+      "popularity": 45,
+      "tags": [
+        "Ülke: ABD"
+      ],
+      "source_url": "https://en.wikipedia.org/wiki/Apollo_8",
+      "launch_date": "1968-12-21",
+      "sources": {
+        "launch_date": "https://en.wikipedia.org/wiki/Apollo_8"
+      }
+    },
+    {
+      "external_key": "enwiki:Apollo 11",
+      "subject_key": "apollo-11",
+      "deck": "space-missions-crewed-1",
+      "title": "Apollo 11",
+      "subtitle": "NASA · Ay'a ilk iniş",
+      "title_lang": "tr",
+      "popularity": 95,
+      "tags": [
+        "Ülke: ABD"
+      ],
+      "source_url": "https://en.wikipedia.org/wiki/Apollo_11",
+      "launch_date": "1969-07-16",
+      "sources": {
+        "launch_date": "https://en.wikipedia.org/wiki/Apollo_11"
+      }
+    },
+    {
+      "external_key": "enwiki:Apollo 13",
+      "subject_key": "apollo-13",
+      "deck": "space-missions-crewed-1",
+      "title": "Apollo 13",
+      "subtitle": "NASA · Lovell, Swigert, Haise",
+      "title_lang": "tr",
+      "popularity": 65,
+      "tags": [
+        "Ülke: ABD"
+      ],
+      "source_url": "https://en.wikipedia.org/wiki/Apollo_13",
+      "launch_date": "1970-04-11",
+      "sources": {
+        "launch_date": "https://en.wikipedia.org/wiki/Apollo_13"
+      }
+    },
+    {
+      "external_key": "enwiki:Apollo 17",
+      "subject_key": "apollo-17",
+      "deck": "space-missions-crewed-1",
+      "title": "Apollo 17",
+      "subtitle": "NASA · Ay'a son insanlı iniş",
+      "title_lang": "tr",
+      "popularity": 45,
+      "tags": [
+        "Ülke: ABD"
+      ],
+      "source_url": "https://en.wikipedia.org/wiki/Apollo_17",
+      "launch_date": "1972-12-07",
+      "sources": {
+        "launch_date": "https://en.wikipedia.org/wiki/Apollo_17"
+      }
+    },
+    {
+      "external_key": "enwiki:Apollo–Soyuz",
+      "subject_key": "apollo-soyuz",
+      "deck": "space-missions-crewed-1",
+      "title": "Apollo-Soyuz",
+      "subtitle": "NASA ve SSCB ortak uçuşu",
+      "title_lang": "tr",
+      "popularity": 40,
+      "tags": [],
+      "source_url": "https://en.wikipedia.org/wiki/Apollo–Soyuz",
+      "launch_date": "1975-07-15",
+      "sources": {
+        "launch_date": "https://en.wikipedia.org/wiki/Apollo–Soyuz"
+      }
+    },
+    {
+      "external_key": "enwiki:STS-1",
+      "subject_key": "sts-1",
+      "deck": "space-missions-crewed-1",
+      "title": "STS-1",
+      "subtitle": "NASA · ilk uzay mekiği uçuşu (Columbia)",
+      "title_lang": "tr",
+      "popularity": 45,
+      "tags": [
+        "Ülke: ABD"
+      ],
+      "source_url": "https://en.wikipedia.org/wiki/STS-1",
+      "launch_date": "1981-04-12",
+      "sources": {
+        "launch_date": "https://en.wikipedia.org/wiki/STS-1"
+      }
+    },
+    {
+      "external_key": "enwiki:Gemini 8",
+      "subject_key": "gemini-8",
+      "deck": "space-missions-crewed-2",
+      "title": "Gemini 8",
+      "subtitle": "NASA · ilk uzayda kenetlenme",
+      "title_lang": "tr",
+      "popularity": 30,
+      "tags": [
+        "Ülke: ABD"
+      ],
+      "source_url": "https://en.wikipedia.org/wiki/Gemini_8",
+      "launch_date": "1966-03-16",
+      "sources": {
+        "launch_date": "https://en.wikipedia.org/wiki/Gemini_8"
+      }
+    },
+    {
+      "external_key": "enwiki:Apollo 15",
+      "subject_key": "apollo-15",
+      "deck": "space-missions-crewed-2",
+      "title": "Apollo 15",
+      "subtitle": "NASA · Ay aracıyla ilk sürüş",
+      "title_lang": "tr",
+      "popularity": 35,
+      "tags": [
+        "Ülke: ABD"
+      ],
+      "source_url": "https://en.wikipedia.org/wiki/Apollo_15",
+      "launch_date": "1971-07-26",
+      "sources": {
+        "launch_date": "https://en.wikipedia.org/wiki/Apollo_15"
+      }
+    },
+    {
+      "external_key": "enwiki:Skylab 2",
+      "subject_key": "skylab-2",
+      "deck": "space-missions-crewed-2",
+      "title": "Skylab 2",
+      "subtitle": "NASA · Skylab'a ilk mürettebat",
+      "title_lang": "tr",
+      "popularity": 30,
+      "tags": [
+        "Ülke: ABD"
+      ],
+      "source_url": "https://en.wikipedia.org/wiki/Skylab_2",
+      "launch_date": "1973-05-25",
+      "sources": {
+        "launch_date": "https://en.wikipedia.org/wiki/Skylab_2"
+      }
+    },
+    {
+      "external_key": "enwiki:STS-7",
+      "subject_key": "sts-7",
+      "deck": "space-missions-crewed-2",
+      "title": "STS-7",
+      "subtitle": "NASA · Sally Ride, ilk Amerikalı kadın",
+      "title_lang": "tr",
+      "popularity": 30,
+      "tags": [
+        "Ülke: ABD"
+      ],
+      "source_url": "https://en.wikipedia.org/wiki/STS-7",
+      "launch_date": "1983-06-18",
+      "sources": {
+        "launch_date": "https://en.wikipedia.org/wiki/STS-7"
+      }
+    },
+    {
+      "external_key": "enwiki:Soyuz TM-31",
+      "subject_key": "soyuz-tm-31",
+      "deck": "space-missions-crewed-2",
+      "title": "Soyuz TM-31",
+      "subtitle": "Uluslararası Uzay İstasyonu'na ilk mürettebat",
+      "title_lang": "tr",
+      "popularity": 45,
+      "tags": [
+        "Ülke: Rusya"
+      ],
+      "source_url": "https://en.wikipedia.org/wiki/Soyuz_TM-31",
+      "launch_date": "2000-10-31",
+      "sources": {
+        "launch_date": "https://en.wikipedia.org/wiki/Soyuz_TM-31"
+      }
+    },
+    {
+      "external_key": "enwiki:Soyuz TM-32",
+      "subject_key": "soyuz-tm-32",
+      "deck": "space-missions-crewed-2",
+      "title": "Soyuz TM-32",
+      "subtitle": "Rusya · ilk uzay turisti Dennis Tito",
+      "title_lang": "tr",
+      "popularity": 35,
+      "tags": [
+        "Ülke: Rusya"
+      ],
+      "source_url": "https://en.wikipedia.org/wiki/Soyuz_TM-32",
+      "launch_date": "2001-04-28",
+      "sources": {
+        "launch_date": "https://en.wikipedia.org/wiki/Soyuz_TM-32"
+      }
+    },
+    {
+      "external_key": "enwiki:Shenzhou 5",
+      "subject_key": "shenzhou-5",
+      "deck": "space-missions-crewed-2",
+      "title": "Shenzhou 5",
+      "subtitle": "Çin · Yang Liwei, ilk Çinli astronot",
+      "title_lang": "tr",
+      "popularity": 40,
+      "tags": [
+        "Ülke: Çin"
+      ],
+      "source_url": "https://en.wikipedia.org/wiki/Shenzhou_5",
+      "launch_date": "2003-10-15",
+      "sources": {
+        "launch_date": "https://en.wikipedia.org/wiki/Shenzhou_5"
+      }
+    },
+    {
+      "external_key": "enwiki:Crew Dragon Demo-2",
+      "subject_key": "crew-dragon-demo-2",
+      "deck": "space-missions-crewed-2",
+      "title": "Crew Dragon Demo-2",
+      "subtitle": "SpaceX · ilk özel şirket insanlı uçuşu",
+      "title_lang": "tr",
+      "popularity": 50,
+      "tags": [
+        "Ülke: ABD"
+      ],
+      "source_url": "https://en.wikipedia.org/wiki/Crew_Dragon_Demo-2",
+      "launch_date": "2020-05-30",
+      "sources": {
+        "launch_date": "https://en.wikipedia.org/wiki/Crew_Dragon_Demo-2"
+      }
+    },
+    {
+      "external_key": "enwiki:Virgin Galactic Unity 22",
+      "subject_key": "unity-22",
+      "deck": "space-missions-crewed-2",
+      "title": "Virgin Galactic Unity 22",
+      "subtitle": "Richard Branson'lı uçuş",
+      "title_lang": "tr",
+      "popularity": 45,
+      "tags": [
+        "Ülke: ABD"
+      ],
+      "source_url": "https://en.wikipedia.org/wiki/Virgin_Galactic_Unity_22",
+      "launch_date": "2021-07-11",
+      "sources": {
+        "launch_date": "https://en.wikipedia.org/wiki/Virgin_Galactic_Unity_22"
+      }
+    },
+    {
+      "external_key": "enwiki:Blue Origin NS-16",
+      "subject_key": "blue-origin-ns-16",
+      "deck": "space-missions-crewed-2",
+      "title": "Blue Origin NS-16",
+      "subtitle": "New Shepard · Jeff Bezos'lu uçuş",
+      "title_lang": "tr",
+      "popularity": 45,
+      "tags": [
+        "Ülke: ABD"
+      ],
+      "source_url": "https://en.wikipedia.org/wiki/Blue_Origin_NS-16",
+      "launch_date": "2021-07-20",
+      "sources": {
+        "launch_date": "https://en.wikipedia.org/wiki/Blue_Origin_NS-16"
+      }
+    },
+    {
+      "external_key": "enwiki:Polaris Dawn",
+      "subject_key": "polaris-dawn",
+      "deck": "space-missions-crewed-2",
+      "title": "Polaris Dawn",
+      "subtitle": "SpaceX · ilk ticari uzay yürüyüşü",
+      "title_lang": "tr",
+      "popularity": 35,
+      "tags": [
+        "Ülke: ABD"
+      ],
+      "source_url": "https://en.wikipedia.org/wiki/Polaris_Dawn",
+      "launch_date": "2024-09-10",
+      "sources": {
+        "launch_date": "https://en.wikipedia.org/wiki/Polaris_Dawn"
+      }
+    },
+    {
+      "external_key": "enwiki:Artemis II",
+      "subject_key": "artemis-2",
+      "deck": "space-missions-crewed-2",
+      "title": "Artemis II",
+      "subtitle": "NASA · Orion ile Ay'ın çevresinde",
+      "title_lang": "tr",
+      "popularity": 50,
+      "tags": [
+        "Ülke: ABD"
+      ],
+      "source_url": "https://en.wikipedia.org/wiki/Artemis_II",
+      "launch_date": "2026-04-01",
+      "sources": {
+        "launch_date": "https://en.wikipedia.org/wiki/Artemis_II"
+      }
+    },
+    {
+      "external_key": "enwiki:Sputnik 1",
+      "subject_key": "sputnik-1",
+      "deck": "space-missions-uncrewed-1",
+      "title": "Sputnik 1",
+      "subtitle": "SSCB · ilk yapay uydu",
+      "title_lang": "tr",
+      "popularity": 85,
+      "tags": [
+        "Ülke: SSCB",
+        "Tür: Uydu"
+      ],
+      "source_url": "https://en.wikipedia.org/wiki/Sputnik_1",
+      "launch_date": "1957-10-04",
+      "sources": {
+        "launch_date": "https://en.wikipedia.org/wiki/Sputnik_1"
+      }
+    },
+    {
+      "external_key": "enwiki:Explorer 1",
+      "subject_key": "explorer-1",
+      "deck": "space-missions-uncrewed-1",
+      "title": "Explorer 1",
+      "subtitle": "ABD'nin ilk uydusu",
+      "title_lang": "tr",
+      "popularity": 40,
+      "tags": [
+        "Ülke: ABD",
+        "Tür: Uydu"
+      ],
+      "source_url": "https://en.wikipedia.org/wiki/Explorer_1",
+      "launch_date": "1958-02-01",
+      "sources": {
+        "launch_date": "https://en.wikipedia.org/wiki/Explorer_1"
+      }
+    },
+    {
+      "external_key": "enwiki:Mariner 4",
+      "subject_key": "mariner-4",
+      "deck": "space-missions-uncrewed-1",
+      "title": "Mariner 4",
+      "subtitle": "NASA · Mars'ın ilk yakın fotoğrafları",
+      "title_lang": "tr",
+      "popularity": 35,
+      "tags": [
+        "Ülke: ABD",
+        "Tür: Uzay sondası"
+      ],
+      "source_url": "https://en.wikipedia.org/wiki/Mariner_4",
+      "launch_date": "1964-11-28",
+      "sources": {
+        "launch_date": "https://en.wikipedia.org/wiki/Mariner_4"
+      }
+    },
+    {
+      "external_key": "enwiki:Luna 9",
+      "subject_key": "luna-9",
+      "deck": "space-missions-uncrewed-1",
+      "title": "Luna 9",
+      "subtitle": "SSCB · Ay'a ilk yumuşak iniş",
+      "title_lang": "tr",
+      "popularity": 40,
+      "tags": [
+        "Ülke: SSCB",
+        "Tür: İniş aracı"
+      ],
+      "source_url": "https://en.wikipedia.org/wiki/Luna_9",
+      "launch_date": "1966-01-31",
+      "sources": {
+        "launch_date": "https://en.wikipedia.org/wiki/Luna_9"
+      }
+    },
+    {
+      "external_key": "enwiki:Venera 7",
+      "subject_key": "venera-7",
+      "deck": "space-missions-uncrewed-1",
+      "title": "Venera 7",
+      "subtitle": "SSCB · Venüs'e ilk iniş",
+      "title_lang": "tr",
+      "popularity": 35,
+      "tags": [
+        "Ülke: SSCB",
+        "Tür: İniş aracı"
+      ],
+      "source_url": "https://en.wikipedia.org/wiki/Venera_7",
+      "launch_date": "1970-08-17",
+      "sources": {
+        "launch_date": "https://en.wikipedia.org/wiki/Venera_7"
+      }
+    },
+    {
+      "external_key": "enwiki:Pioneer 10",
+      "subject_key": "pioneer-10",
+      "deck": "space-missions-uncrewed-1",
+      "title": "Pioneer 10",
+      "subtitle": "NASA · Jüpiter'e ilk yolculuk",
+      "title_lang": "tr",
+      "popularity": 40,
+      "tags": [
+        "Ülke: ABD",
+        "Tür: Uzay sondası"
+      ],
+      "source_url": "https://en.wikipedia.org/wiki/Pioneer_10",
+      "launch_date": "1972-03-03",
+      "sources": {
+        "launch_date": "https://en.wikipedia.org/wiki/Pioneer_10"
+      }
+    },
+    {
+      "external_key": "enwiki:Viking 1",
+      "subject_key": "viking-1",
+      "deck": "space-missions-uncrewed-1",
+      "title": "Viking 1",
+      "subtitle": "NASA · Mars'a ilk başarılı Amerikan inişi",
+      "title_lang": "tr",
+      "popularity": 40,
+      "tags": [
+        "Ülke: ABD",
+        "Tür: İniş aracı"
+      ],
+      "source_url": "https://en.wikipedia.org/wiki/Viking_1",
+      "launch_date": "1975-08-20",
+      "sources": {
+        "launch_date": "https://en.wikipedia.org/wiki/Viking_1"
+      }
+    },
+    {
+      "external_key": "enwiki:Voyager 1",
+      "subject_key": "voyager-1",
+      "deck": "space-missions-uncrewed-1",
+      "title": "Voyager 1",
+      "subtitle": "NASA · yıldızlararası uzaya ulaşan sonda",
+      "title_lang": "tr",
+      "popularity": 75,
+      "tags": [
+        "Ülke: ABD",
+        "Tür: Uzay sondası"
+      ],
+      "source_url": "https://en.wikipedia.org/wiki/Voyager_1",
+      "launch_date": "1977-09-05",
+      "sources": {
+        "launch_date": "https://en.wikipedia.org/wiki/Voyager_1"
+      }
+    },
+    {
+      "external_key": "enwiki:Hubble Space Telescope",
+      "subject_key": "hubble",
+      "deck": "space-missions-uncrewed-1",
+      "title": "Hubble Uzay Teleskobu",
+      "subtitle": "NASA ve ESA",
+      "title_lang": "tr",
+      "popularity": 85,
+      "tags": [
+        "Tür: Teleskop"
+      ],
+      "source_url": "https://en.wikipedia.org/wiki/Hubble_Space_Telescope",
+      "launch_date": "1990-04-24",
+      "sources": {
+        "launch_date": "https://en.wikipedia.org/wiki/Hubble_Space_Telescope"
+      }
+    },
+    {
+      "external_key": "enwiki:Cassini–Huygens",
+      "subject_key": "cassini-huygens",
+      "deck": "space-missions-uncrewed-1",
+      "title": "Cassini-Huygens",
+      "subtitle": "NASA, ESA, ASI · Satürn",
+      "title_lang": "tr",
+      "popularity": 50,
+      "tags": [
+        "Tür: Uzay sondası"
+      ],
+      "source_url": "https://en.wikipedia.org/wiki/Cassini–Huygens",
+      "launch_date": "1997-10-15",
+      "sources": {
+        "launch_date": "https://en.wikipedia.org/wiki/Cassini–Huygens"
+      }
+    },
+    {
+      "external_key": "enwiki:Mars Science Laboratory",
+      "subject_key": "curiosity",
+      "deck": "space-missions-uncrewed-1",
+      "title": "Curiosity",
+      "subtitle": "NASA · Mars gezgini",
+      "title_lang": "tr",
+      "popularity": 65,
+      "tags": [
+        "Ülke: ABD",
+        "Tür: Gezgin"
+      ],
+      "source_url": "https://en.wikipedia.org/wiki/Mars_Science_Laboratory",
+      "launch_date": "2011-11-26",
+      "sources": {
+        "launch_date": "https://en.wikipedia.org/wiki/Mars_Science_Laboratory"
+      }
+    },
+    {
+      "external_key": "enwiki:James Webb Space Telescope",
+      "subject_key": "james-webb",
+      "deck": "space-missions-uncrewed-1",
+      "title": "James Webb Uzay Teleskobu",
+      "subtitle": "NASA, ESA, CSA",
+      "title_lang": "tr",
+      "popularity": 75,
+      "tags": [
+        "Tür: Teleskop"
+      ],
+      "source_url": "https://en.wikipedia.org/wiki/James_Webb_Space_Telescope",
+      "launch_date": "2021-12-25",
+      "sources": {
+        "launch_date": "https://en.wikipedia.org/wiki/James_Webb_Space_Telescope"
+      }
+    },
+    {
+      "external_key": "enwiki:Sputnik 2",
+      "subject_key": "sputnik-2",
+      "deck": "space-missions-uncrewed-2",
+      "title": "Sputnik 2",
+      "subtitle": "SSCB · köpek Layka",
+      "title_lang": "tr",
+      "popularity": 55,
+      "tags": [
+        "Ülke: SSCB",
+        "Tür: Uydu"
+      ],
+      "source_url": "https://en.wikipedia.org/wiki/Sputnik_2",
+      "launch_date": "1957-11-03",
+      "sources": {
+        "launch_date": "https://en.wikipedia.org/wiki/Sputnik_2"
+      }
+    },
+    {
+      "external_key": "enwiki:Luna 2",
+      "subject_key": "luna-2",
+      "deck": "space-missions-uncrewed-2",
+      "title": "Luna 2",
+      "subtitle": "SSCB · Ay'a ulaşan ilk araç",
+      "title_lang": "tr",
+      "popularity": 35,
+      "tags": [
+        "Ülke: SSCB",
+        "Tür: Uzay sondası"
+      ],
+      "source_url": "https://en.wikipedia.org/wiki/Luna_2",
+      "launch_date": "1959-09-12",
+      "sources": {
+        "launch_date": "https://en.wikipedia.org/wiki/Luna_2"
+      }
+    },
+    {
+      "external_key": "enwiki:Voyager 2",
+      "subject_key": "voyager-2",
+      "deck": "space-missions-uncrewed-2",
+      "title": "Voyager 2",
+      "subtitle": "NASA · Uranüs ve Neptün",
+      "title_lang": "tr",
+      "popularity": 60,
+      "tags": [
+        "Ülke: ABD",
+        "Tür: Uzay sondası"
+      ],
+      "source_url": "https://en.wikipedia.org/wiki/Voyager_2",
+      "launch_date": "1977-08-20",
+      "sources": {
+        "launch_date": "https://en.wikipedia.org/wiki/Voyager_2"
+      }
+    },
+    {
+      "external_key": "enwiki:Galileo (spacecraft)",
+      "subject_key": "galileo-spacecraft",
+      "deck": "space-missions-uncrewed-2",
+      "title": "Galileo sondası",
+      "subtitle": "NASA · Jüpiter yörüngesi",
+      "title_lang": "tr",
+      "popularity": 40,
+      "tags": [
+        "Ülke: ABD",
+        "Tür: Uzay sondası"
+      ],
+      "source_url": "https://en.wikipedia.org/wiki/Galileo_(spacecraft)",
+      "launch_date": "1989-10-18",
+      "sources": {
+        "launch_date": "https://en.wikipedia.org/wiki/Galileo_(spacecraft)"
+      }
+    },
+    {
+      "external_key": "enwiki:Mars Pathfinder",
+      "subject_key": "mars-pathfinder",
+      "deck": "space-missions-uncrewed-2",
+      "title": "Mars Pathfinder",
+      "subtitle": "NASA · Sojourner gezgini",
+      "title_lang": "tr",
+      "popularity": 40,
+      "tags": [
+        "Ülke: ABD",
+        "Tür: İniş aracı"
+      ],
+      "source_url": "https://en.wikipedia.org/wiki/Mars_Pathfinder",
+      "launch_date": "1996-12-04",
+      "sources": {
+        "launch_date": "https://en.wikipedia.org/wiki/Mars_Pathfinder"
+      }
+    },
+    {
+      "external_key": "enwiki:Rosetta (spacecraft)",
+      "subject_key": "rosetta",
+      "deck": "space-missions-uncrewed-2",
+      "title": "Rosetta",
+      "subtitle": "ESA · kuyruklu yıldıza iniş",
+      "title_lang": "tr",
+      "popularity": 40,
+      "tags": [
+        "Tür: Uzay sondası"
+      ],
+      "source_url": "https://en.wikipedia.org/wiki/Rosetta_(spacecraft)",
+      "launch_date": "2004-03-02",
+      "sources": {
+        "launch_date": "https://en.wikipedia.org/wiki/Rosetta_(spacecraft)"
+      }
+    },
+    {
+      "external_key": "enwiki:New Horizons",
+      "subject_key": "new-horizons",
+      "deck": "space-missions-uncrewed-2",
+      "title": "New Horizons",
+      "subtitle": "NASA · Plüton",
+      "title_lang": "tr",
+      "popularity": 45,
+      "tags": [
+        "Ülke: ABD",
+        "Tür: Uzay sondası"
+      ],
+      "source_url": "https://en.wikipedia.org/wiki/New_Horizons",
+      "launch_date": "2006-01-19",
+      "sources": {
+        "launch_date": "https://en.wikipedia.org/wiki/New_Horizons"
+      }
+    },
+    {
+      "external_key": "enwiki:Juno (spacecraft)",
+      "subject_key": "juno-spacecraft",
+      "deck": "space-missions-uncrewed-2",
+      "title": "Juno",
+      "subtitle": "NASA · Jüpiter yörüngesi",
+      "title_lang": "tr",
+      "popularity": 40,
+      "tags": [
+        "Ülke: ABD",
+        "Tür: Uzay sondası"
+      ],
+      "source_url": "https://en.wikipedia.org/wiki/Juno_(spacecraft)",
+      "launch_date": "2011-08-05",
+      "sources": {
+        "launch_date": "https://en.wikipedia.org/wiki/Juno_(spacecraft)"
+      }
+    },
+    {
+      "external_key": "enwiki:Parker Solar Probe",
+      "subject_key": "parker-solar-probe",
+      "deck": "space-missions-uncrewed-2",
+      "title": "Parker Güneş Sondası",
+      "subtitle": "NASA · Güneş'e en çok yaklaşan araç",
+      "title_lang": "tr",
+      "popularity": 45,
+      "tags": [
+        "Ülke: ABD",
+        "Tür: Uzay sondası"
+      ],
+      "source_url": "https://en.wikipedia.org/wiki/Parker_Solar_Probe",
+      "launch_date": "2018-08-12",
+      "sources": {
+        "launch_date": "https://en.wikipedia.org/wiki/Parker_Solar_Probe"
+      }
+    },
+    {
+      "external_key": "enwiki:Chang'e 4",
+      "subject_key": "change-4",
+      "deck": "space-missions-uncrewed-2",
+      "title": "Chang'e 4",
+      "subtitle": "Çin · Ay'ın uzak yüzüne ilk iniş",
+      "title_lang": "tr",
+      "popularity": 40,
+      "tags": [
+        "Ülke: Çin",
+        "Tür: İniş aracı"
+      ],
+      "source_url": "https://en.wikipedia.org/wiki/Chang'e_4",
+      "launch_date": "2018-12-07",
+      "sources": {
+        "launch_date": "https://en.wikipedia.org/wiki/Chang'e_4"
+      }
+    },
+    {
+      "external_key": "enwiki:Mars 2020",
+      "subject_key": "perseverance",
+      "deck": "space-missions-uncrewed-2",
+      "title": "Perseverance",
+      "subtitle": "NASA · Mars gezgini ve Ingenuity",
+      "title_lang": "tr",
+      "popularity": 60,
+      "tags": [
+        "Ülke: ABD",
+        "Tür: Gezgin"
+      ],
+      "source_url": "https://en.wikipedia.org/wiki/Mars_2020",
+      "launch_date": "2020-07-30",
+      "sources": {
+        "launch_date": "https://en.wikipedia.org/wiki/Mars_2020"
+      }
+    },
+    {
+      "external_key": "enwiki:Chandrayaan-3",
+      "subject_key": "chandrayaan-3",
+      "deck": "space-missions-uncrewed-2",
+      "title": "Chandrayaan-3",
+      "subtitle": "Hindistan · Ay'ın güney kutbuna iniş",
+      "title_lang": "tr",
+      "popularity": 40,
+      "tags": [
+        "Ülke: Hindistan",
+        "Tür: İniş aracı"
+      ],
+      "source_url": "https://en.wikipedia.org/wiki/Chandrayaan-3",
+      "launch_date": "2023-07-14",
+      "sources": {
+        "launch_date": "https://en.wikipedia.org/wiki/Chandrayaan-3"
+      }
+    },
+    {
+      "external_key": "enwiki:Türksat 1B",
+      "subject_key": "turksat-1b",
+      "deck": "space-missions-turkey-1",
+      "title": "Türksat 1B",
+      "subtitle": "Türksat · Ariane 4 ile fırlatıldı",
+      "title_lang": "tr",
+      "popularity": 55,
+      "tags": [
+        "Ülke: Türkiye",
+        "Tür: Haberleşme uydusu"
+      ],
+      "source_url": "https://en.wikipedia.org/wiki/Türksat_1B",
+      "launch_date": "1994-08-10",
+      "sources": {
+        "launch_date": "https://en.wikipedia.org/wiki/Türksat_1B"
+      }
+    },
+    {
+      "external_key": "enwiki:Türksat 2A",
+      "subject_key": "turksat-2a",
+      "deck": "space-missions-turkey-1",
+      "title": "Türksat 2A",
+      "subtitle": "Türksat · Ariane 4 ile fırlatıldı",
+      "title_lang": "tr",
+      "popularity": 40,
+      "tags": [
+        "Ülke: Türkiye",
+        "Tür: Haberleşme uydusu"
+      ],
+      "source_url": "https://en.wikipedia.org/wiki/Türksat_2A",
+      "launch_date": "2001-01-10",
+      "sources": {
+        "launch_date": "https://en.wikipedia.org/wiki/Türksat_2A"
+      }
+    },
+    {
+      "external_key": "enwiki:Türksat 3A",
+      "subject_key": "turksat-3a",
+      "deck": "space-missions-turkey-1",
+      "title": "Türksat 3A",
+      "subtitle": "Türksat · Ariane 5 ile fırlatıldı",
+      "title_lang": "tr",
+      "popularity": 40,
+      "tags": [
+        "Ülke: Türkiye",
+        "Tür: Haberleşme uydusu"
+      ],
+      "source_url": "https://en.wikipedia.org/wiki/Türksat_3A",
+      "launch_date": "2008-06-12",
+      "sources": {
+        "launch_date": "https://en.wikipedia.org/wiki/Türksat_3A"
+      }
+    },
+    {
+      "external_key": "enwiki:RASAT",
+      "subject_key": "rasat",
+      "deck": "space-missions-turkey-1",
+      "title": "RASAT",
+      "subtitle": "TÜBİTAK UZAY · ilk yerli gözlem uydusu",
+      "title_lang": "tr",
+      "popularity": 45,
+      "tags": [
+        "Ülke: Türkiye",
+        "Tür: Gözlem uydusu"
+      ],
+      "source_url": "https://en.wikipedia.org/wiki/RASAT",
+      "launch_date": "2011-08-17",
+      "sources": {
+        "launch_date": "https://en.wikipedia.org/wiki/RASAT"
+      }
+    },
+    {
+      "external_key": "enwiki:Göktürk-2",
+      "subject_key": "gokturk-2",
+      "deck": "space-missions-turkey-1",
+      "title": "Göktürk-2",
+      "subtitle": "TÜBİTAK UZAY ve TUSAŞ · gözlem uydusu",
+      "title_lang": "tr",
+      "popularity": 50,
+      "tags": [
+        "Ülke: Türkiye",
+        "Tür: Gözlem uydusu"
+      ],
+      "source_url": "https://en.wikipedia.org/wiki/Göktürk-2",
+      "launch_date": "2012-12-18",
+      "sources": {
+        "launch_date": "https://en.wikipedia.org/wiki/Göktürk-2"
+      }
+    },
+    {
+      "external_key": "enwiki:Türksat 4A",
+      "subject_key": "turksat-4a",
+      "deck": "space-missions-turkey-1",
+      "title": "Türksat 4A",
+      "subtitle": "Türksat · Proton ile Baykonur'dan",
+      "title_lang": "tr",
+      "popularity": 40,
+      "tags": [
+        "Ülke: Türkiye",
+        "Tür: Haberleşme uydusu"
+      ],
+      "source_url": "https://en.wikipedia.org/wiki/Türksat_4A",
+      "launch_date": "2014-02-14",
+      "sources": {
+        "launch_date": "https://en.wikipedia.org/wiki/Türksat_4A"
+      }
+    },
+    {
+      "external_key": "enwiki:Göktürk-1",
+      "subject_key": "gokturk-1",
+      "deck": "space-missions-turkey-1",
+      "title": "Göktürk-1",
+      "subtitle": "Millî Savunma Bakanlığı · Vega ile Kourou'dan",
+      "title_lang": "tr",
+      "popularity": 50,
+      "tags": [
+        "Ülke: Türkiye",
+        "Tür: Gözlem uydusu"
+      ],
+      "source_url": "https://en.wikipedia.org/wiki/Göktürk-1",
+      "launch_date": "2016-12-05",
+      "sources": {
+        "launch_date": "https://en.wikipedia.org/wiki/Göktürk-1"
+      }
+    },
+    {
+      "external_key": "enwiki:Türksat 5A",
+      "subject_key": "turksat-5a",
+      "deck": "space-missions-turkey-1",
+      "title": "Türksat 5A",
+      "subtitle": "Türksat · SpaceX Falcon 9",
+      "title_lang": "tr",
+      "popularity": 50,
+      "tags": [
+        "Ülke: Türkiye",
+        "Tür: Haberleşme uydusu"
+      ],
+      "source_url": "https://en.wikipedia.org/wiki/Türksat_5A",
+      "launch_date": "2021-01-08",
+      "sources": {
+        "launch_date": "https://en.wikipedia.org/wiki/Türksat_5A"
+      }
+    },
+    {
+      "external_key": "enwiki:IMECE",
+      "subject_key": "imece",
+      "deck": "space-missions-turkey-1",
+      "title": "İMECE",
+      "subtitle": "TÜBİTAK UZAY · yerli yüksek çözünürlüklü gözlem uydusu",
+      "title_lang": "tr",
+      "popularity": 55,
+      "tags": [
+        "Ülke: Türkiye",
+        "Tür: Gözlem uydusu"
+      ],
+      "source_url": "https://en.wikipedia.org/wiki/IMECE",
+      "launch_date": "2023-04-15",
+      "sources": {
+        "launch_date": "https://en.wikipedia.org/wiki/IMECE"
+      }
+    },
+    {
+      "external_key": "enwiki:Axiom Mission 3",
+      "subject_key": "axiom-mission-3",
+      "deck": "space-missions-turkey-1",
+      "title": "Ax-3",
+      "subtitle": "Alper Gezeravcı · Uluslararası Uzay İstasyonu",
+      "title_lang": "tr",
+      "popularity": 75,
+      "tags": [
+        "Ülke: Türkiye",
+        "Tür: İnsanlı uçuş"
+      ],
+      "source_url": "https://en.wikipedia.org/wiki/Axiom_Mission_3",
+      "launch_date": "2024-01-18",
+      "sources": {
+        "launch_date": "https://en.wikipedia.org/wiki/Axiom_Mission_3"
+      }
+    },
+    {
+      "external_key": "enwiki:Galactic 07",
+      "subject_key": "galactic-07",
+      "deck": "space-missions-turkey-1",
+      "title": "Galactic 07",
+      "subtitle": "Tuva Cihangir Atasever · Virgin Galactic",
+      "title_lang": "tr",
+      "popularity": 60,
+      "tags": [
+        "Ülke: Türkiye",
+        "Tür: İnsanlı uçuş"
+      ],
+      "source_url": "https://en.wikipedia.org/wiki/Galactic_07",
+      "launch_date": "2024-06-08",
+      "sources": {
+        "launch_date": "https://en.wikipedia.org/wiki/Galactic_07"
+      }
+    },
+    {
+      "external_key": "enwiki:Türksat 6A",
+      "subject_key": "turksat-6a",
+      "deck": "space-missions-turkey-1",
+      "title": "Türksat 6A",
+      "subtitle": "Türksat · ilk yerli haberleşme uydusu",
+      "title_lang": "tr",
+      "popularity": 65,
+      "tags": [
+        "Ülke: Türkiye",
+        "Tür: Haberleşme uydusu"
+      ],
+      "source_url": "https://en.wikipedia.org/wiki/Türksat_6A",
+      "launch_date": "2024-07-08",
+      "sources": {
+        "launch_date": "https://en.wikipedia.org/wiki/Türksat_6A"
+      }
+    }
+  ]
+}
