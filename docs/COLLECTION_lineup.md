@@ -142,7 +142,7 @@ Durum: bekliyor · toplanıyor · yüklendi (deste / kart). Sıra = HIERARCHY s�
 | 5.1 | cuisine | Türk mutfağı + Dünya mutfağı (2 dosya: tr_cuisine, world_cuisine) | yüklendi (2 / 24) |
 | 5.2 | unesco | UNESCO Dünya Mirası | yüklendi (3 / 36) |
 | 5.3 | languages | Dünya dilleri | yüklendi (3 / 36; Türk dilleri ana dil, dünya L1+L2) |
-| 5.4 | characters | Çizgi roman ve animasyon karakterleri | toplanıyor |
+| 5.4 | characters | Çizgi roman ve animasyon karakterleri | yüklendi (7 / 84) |
 | 5.5 | toys / festivals / emojis | Oyuncaklar ve kutu oyunları, Festivaller, Emojiler (3 dosya) | yüklendi (6 / 72) |
 | 6.1 | brands | Markalar | yüklendi (4 / 48) |
 | 6.2 | viral_videos | Viral videolar | yüklendi (3 / 36; izlenme 2026-12-09) |

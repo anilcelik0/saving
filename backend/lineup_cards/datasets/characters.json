@@ -1,0 +1,1286 @@
+{
+ "card_type": "characters",
+ "definition": {
+  "key": "characters",
+  "name": "Çizgi roman ve animasyon karakteri",
+  "emoji": "🦸",
+  "description": "Çizgi roman ve çizgi film karakterleri; değer: karakterin ilk çıkış yılı (Vikipedi bilgi kutusu, ilk yayın tarihi).",
+  "attributes": [
+   {
+    "key": "first_appearance",
+    "name": "İlk çıkış yılı",
+    "value_type": "date",
+    "unit": "",
+    "decimal_places": 0,
+    "lower_label": "daha eski",
+    "higher_label": "daha yeni",
+    "required": true
+   }
+  ],
+  "fields": []
+ },
+ "decks": [
+  {
+   "key": "characters-superheroes-1",
+   "name": "Süper kahramanlar",
+   "category": [
+    "Kültür",
+    "Popüler kültür",
+    "Çizgi roman ve animasyon karakterleri",
+    "Süper kahramanlar"
+   ],
+   "attributes": [
+    "first_appearance"
+   ],
+   "price": null
+  },
+  {
+   "key": "characters-superheroes-2",
+   "name": "Süper kahramanlar 2",
+   "category": [
+    "Kültür",
+    "Popüler kültür",
+    "Çizgi roman ve animasyon karakterleri",
+    "Süper kahramanlar"
+   ],
+   "attributes": [
+    "first_appearance"
+   ],
+   "price": null
+  },
+  {
+   "key": "characters-european-1",
+   "name": "Avrupa çizgi romanları",
+   "category": [
+    "Kültür",
+    "Popüler kültür",
+    "Çizgi roman ve animasyon karakterleri",
+    "Avrupa çizgi romanları"
+   ],
+   "attributes": [
+    "first_appearance"
+   ],
+   "price": null
+  },
+  {
+   "key": "characters-european-2",
+   "name": "Avrupa çizgi romanları 2",
+   "category": [
+    "Kültür",
+    "Popüler kültür",
+    "Çizgi roman ve animasyon karakterleri",
+    "Avrupa çizgi romanları"
+   ],
+   "attributes": [
+    "first_appearance"
+   ],
+   "price": null
+  },
+  {
+   "key": "characters-cartoons-1",
+   "name": "Çizgi film karakterleri",
+   "category": [
+    "Kültür",
+    "Popüler kültür",
+    "Çizgi roman ve animasyon karakterleri",
+    "Çizgi film karakterleri"
+   ],
+   "attributes": [
+    "first_appearance"
+   ],
+   "price": null
+  },
+  {
+   "key": "characters-cartoons-2",
+   "name": "Çizgi film karakterleri 2",
+   "category": [
+    "Kültür",
+    "Popüler kültür",
+    "Çizgi roman ve animasyon karakterleri",
+    "Çizgi film karakterleri"
+   ],
+   "attributes": [
+    "first_appearance"
+   ],
+   "price": null
+  },
+  {
+   "key": "characters-turkish-1",
+   "name": "Türk karakterleri",
+   "category": [
+    "Kültür",
+    "Popüler kültür",
+    "Çizgi roman ve animasyon karakterleri",
+    "Türk karakterleri"
+   ],
+   "attributes": [
+    "first_appearance"
+   ],
+   "price": null
+  }
+ ],
+ "cards": [
+  {
+   "external_key": "enwiki:The Phantom",
+   "subject_key": "kizilmaske",
+   "deck": "characters-superheroes-1",
+   "title": "Kızılmaske",
+   "subtitle": "Lee Falk · gazete çizgi romanı",
+   "title_lang": "tr",
+   "popularity": 60,
+   "tags": [
+    "Yayıncı: King Features"
+   ],
+   "source_url": "https://en.wikipedia.org/wiki/The_Phantom",
+   "first_appearance": "1936"
+  },
+  {
+   "external_key": "enwiki:Superman",
+   "subject_key": "superman",
+   "deck": "characters-superheroes-1",
+   "title": "Süpermen",
+   "subtitle": "DC Comics · Siegel ve Shuster",
+   "title_lang": "tr",
+   "popularity": 95,
+   "tags": [
+    "Yayıncı: DC"
+   ],
+   "source_url": "https://en.wikipedia.org/wiki/Superman",
+   "first_appearance": "1938"
+  },
+  {
+   "external_key": "enwiki:Batman",
+   "subject_key": "batman",
+   "deck": "characters-superheroes-1",
+   "title": "Batman",
+   "subtitle": "DC Comics · Bob Kane ve Bill Finger",
+   "title_lang": "tr",
+   "popularity": 95,
+   "tags": [
+    "Yayıncı: DC"
+   ],
+   "source_url": "https://en.wikipedia.org/wiki/Batman",
+   "first_appearance": "1939"
+  },
+  {
+   "external_key": "enwiki:Captain America",
+   "subject_key": "captain-america",
+   "deck": "characters-superheroes-1",
+   "title": "Kaptan Amerika",
+   "subtitle": "Marvel · Joe Simon ve Jack Kirby",
+   "title_lang": "tr",
+   "popularity": 85,
+   "tags": [
+    "Yayıncı: Marvel"
+   ],
+   "source_url": "https://en.wikipedia.org/wiki/Captain_America",
+   "first_appearance": "1940"
+  },
+  {
+   "external_key": "enwiki:Wonder Woman",
+   "subject_key": "wonder-woman",
+   "deck": "characters-superheroes-1",
+   "title": "Wonder Woman",
+   "subtitle": "DC Comics · William Moulton Marston",
+   "title_lang": "tr",
+   "popularity": 85,
+   "tags": [
+    "Yayıncı: DC"
+   ],
+   "source_url": "https://en.wikipedia.org/wiki/Wonder_Woman",
+   "first_appearance": "1941"
+  },
+  {
+   "external_key": "enwiki:Spider-Man",
+   "subject_key": "spider-man",
+   "deck": "characters-superheroes-1",
+   "title": "Örümcek Adam",
+   "subtitle": "Marvel · Stan Lee ve Steve Ditko",
+   "title_lang": "tr",
+   "popularity": 95,
+   "tags": [
+    "Yayıncı: Marvel"
+   ],
+   "source_url": "https://en.wikipedia.org/wiki/Spider-Man",
+   "first_appearance": "1962"
+  },
+  {
+   "external_key": "enwiki:Iron Man",
+   "subject_key": "iron-man",
+   "deck": "characters-superheroes-1",
+   "title": "Iron Man",
+   "subtitle": "Marvel · Tony Stark",
+   "title_lang": "tr",
+   "popularity": 90,
+   "tags": [
+    "Yayıncı: Marvel"
+   ],
+   "source_url": "https://en.wikipedia.org/wiki/Iron_Man",
+   "first_appearance": "1962"
+  },
+  {
+   "external_key": "enwiki:Doctor Strange",
+   "subject_key": "doctor-strange",
+   "deck": "characters-superheroes-1",
+   "title": "Doktor Strange",
+   "subtitle": "Marvel · Steve Ditko",
+   "title_lang": "tr",
+   "popularity": 75,
+   "tags": [
+    "Yayıncı: Marvel"
+   ],
+   "source_url": "https://en.wikipedia.org/wiki/Doctor_Strange",
+   "first_appearance": "1963"
+  },
+  {
+   "external_key": "enwiki:Black Panther (character)",
+   "subject_key": "black-panther",
+   "deck": "characters-superheroes-1",
+   "title": "Kara Panter",
+   "subtitle": "Marvel · Wakanda kralı",
+   "title_lang": "tr",
+   "popularity": 75,
+   "tags": [
+    "Yayıncı: Marvel"
+   ],
+   "source_url": "https://en.wikipedia.org/wiki/Black_Panther_(character)",
+   "first_appearance": "1966"
+  },
+  {
+   "external_key": "enwiki:Wolverine (character)",
+   "subject_key": "wolverine",
+   "deck": "characters-superheroes-1",
+   "title": "Wolverine",
+   "subtitle": "Marvel · X-Men",
+   "title_lang": "tr",
+   "popularity": 80,
+   "tags": [
+    "Yayıncı: Marvel"
+   ],
+   "source_url": "https://en.wikipedia.org/wiki/Wolverine_(character)",
+   "first_appearance": "1974"
+  },
+  {
+   "external_key": "enwiki:Leonardo (Teenage Mutant Ninja Turtles)",
+   "subject_key": "leonardo-tmnt",
+   "deck": "characters-superheroes-1",
+   "title": "Leonardo",
+   "subtitle": "Ninja Kaplumbağalar · Eastman ve Laird",
+   "title_lang": "tr",
+   "popularity": 70,
+   "tags": [
+    "Yayıncı: Mirage"
+   ],
+   "source_url": "https://en.wikipedia.org/wiki/Leonardo_(Teenage_Mutant_Ninja_Turtles)",
+   "first_appearance": "1984"
+  },
+  {
+   "external_key": "enwiki:Deadpool",
+   "subject_key": "deadpool",
+   "deck": "characters-superheroes-1",
+   "title": "Deadpool",
+   "subtitle": "Marvel · Rob Liefeld",
+   "title_lang": "tr",
+   "popularity": 80,
+   "tags": [
+    "Yayıncı: Marvel"
+   ],
+   "source_url": "https://en.wikipedia.org/wiki/Deadpool",
+   "first_appearance": "1991"
+  },
+  {
+   "external_key": "enwiki:Robin (character)",
+   "subject_key": "robin",
+   "deck": "characters-superheroes-2",
+   "title": "Robin",
+   "subtitle": "DC Comics · Batman'in yardımcısı",
+   "title_lang": "tr",
+   "popularity": 70,
+   "tags": [
+    "Yayıncı: DC"
+   ],
+   "source_url": "https://en.wikipedia.org/wiki/Robin_(character)",
+   "first_appearance": "1940"
+  },
+  {
+   "external_key": "enwiki:Aquaman",
+   "subject_key": "aquaman",
+   "deck": "characters-superheroes-2",
+   "title": "Aquaman",
+   "subtitle": "DC Comics · Atlantis kralı",
+   "title_lang": "tr",
+   "popularity": 70,
+   "tags": [
+    "Yayıncı: DC"
+   ],
+   "source_url": "https://en.wikipedia.org/wiki/Aquaman",
+   "first_appearance": "1941"
+  },
+  {
+   "external_key": "enwiki:Hulk",
+   "subject_key": "hulk",
+   "deck": "characters-superheroes-2",
+   "title": "Hulk",
+   "subtitle": "Marvel · Bruce Banner",
+   "title_lang": "tr",
+   "popularity": 90,
+   "tags": [
+    "Yayıncı: Marvel"
+   ],
+   "source_url": "https://en.wikipedia.org/wiki/Hulk",
+   "first_appearance": "1962"
+  },
+  {
+   "external_key": "enwiki:Thor (Marvel Comics)",
+   "subject_key": "thor-marvel",
+   "deck": "characters-superheroes-2",
+   "title": "Thor",
+   "subtitle": "Marvel · Asgard'ın tanrısı",
+   "title_lang": "tr",
+   "popularity": 85,
+   "tags": [
+    "Yayıncı: Marvel"
+   ],
+   "source_url": "https://en.wikipedia.org/wiki/Thor_(Marvel_Comics)",
+   "first_appearance": "1962"
+  },
+  {
+   "external_key": "enwiki:Daredevil (Marvel Comics character)",
+   "subject_key": "daredevil",
+   "deck": "characters-superheroes-2",
+   "title": "Daredevil",
+   "subtitle": "Marvel · kör avukat Matt Murdock",
+   "title_lang": "tr",
+   "popularity": 65,
+   "tags": [
+    "Yayıncı: Marvel"
+   ],
+   "source_url": "https://en.wikipedia.org/wiki/Daredevil_(Marvel_Comics_character)",
+   "first_appearance": "1964"
+  },
+  {
+   "external_key": "enwiki:Black Widow (Natasha Romanova)",
+   "subject_key": "black-widow",
+   "deck": "characters-superheroes-2",
+   "title": "Kara Dul",
+   "subtitle": "Marvel · Natasha Romanoff",
+   "title_lang": "tr",
+   "popularity": 75,
+   "tags": [
+    "Yayıncı: Marvel"
+   ],
+   "source_url": "https://en.wikipedia.org/wiki/Black_Widow_(Natasha_Romanova)",
+   "first_appearance": "1964"
+  },
+  {
+   "external_key": "enwiki:Silver Surfer",
+   "subject_key": "silver-surfer",
+   "deck": "characters-superheroes-2",
+   "title": "Gümüş Sörfçü",
+   "subtitle": "Marvel · Galactus'un habercisi",
+   "title_lang": "tr",
+   "popularity": 60,
+   "tags": [
+    "Yayıncı: Marvel"
+   ],
+   "source_url": "https://en.wikipedia.org/wiki/Silver_Surfer",
+   "first_appearance": "1966"
+  },
+  {
+   "external_key": "enwiki:Ghost Rider",
+   "subject_key": "ghost-rider",
+   "deck": "characters-superheroes-2",
+   "title": "Hayalet Sürücü",
+   "subtitle": "Marvel · Johnny Blaze",
+   "title_lang": "tr",
+   "popularity": 65,
+   "tags": [
+    "Yayıncı: Marvel"
+   ],
+   "source_url": "https://en.wikipedia.org/wiki/Ghost_Rider",
+   "first_appearance": "1972"
+  },
+  {
+   "external_key": "enwiki:Punisher",
+   "subject_key": "punisher",
+   "deck": "characters-superheroes-2",
+   "title": "Punisher",
+   "subtitle": "Marvel · Frank Castle",
+   "title_lang": "tr",
+   "popularity": 65,
+   "tags": [
+    "Yayıncı: Marvel"
+   ],
+   "source_url": "https://en.wikipedia.org/wiki/Punisher",
+   "first_appearance": "1974"
+  },
+  {
+   "external_key": "enwiki:Storm (Marvel Comics)",
+   "subject_key": "storm-marvel",
+   "deck": "characters-superheroes-2",
+   "title": "Storm",
+   "subtitle": "Marvel · X-Men",
+   "title_lang": "tr",
+   "popularity": 60,
+   "tags": [
+    "Yayıncı: Marvel"
+   ],
+   "source_url": "https://en.wikipedia.org/wiki/Storm_(Marvel_Comics)",
+   "first_appearance": "1975"
+  },
+  {
+   "external_key": "enwiki:Spawn (character)",
+   "subject_key": "spawn",
+   "deck": "characters-superheroes-2",
+   "title": "Spawn",
+   "subtitle": "Image Comics · Todd McFarlane",
+   "title_lang": "tr",
+   "popularity": 55,
+   "tags": [
+    "Yayıncı: Image"
+   ],
+   "source_url": "https://en.wikipedia.org/wiki/Spawn_(character)",
+   "first_appearance": "1992"
+  },
+  {
+   "external_key": "enwiki:Hellboy",
+   "subject_key": "hellboy",
+   "deck": "characters-superheroes-2",
+   "title": "Hellboy",
+   "subtitle": "Dark Horse · Mike Mignola",
+   "title_lang": "tr",
+   "popularity": 65,
+   "tags": [
+    "Yayıncı: Dark Horse"
+   ],
+   "source_url": "https://en.wikipedia.org/wiki/Hellboy",
+   "first_appearance": "1993"
+  },
+  {
+   "external_key": "enwiki:Tintin (character)",
+   "subject_key": "tenten",
+   "deck": "characters-european-1",
+   "title": "Tenten",
+   "subtitle": "Hergé · Belçika",
+   "title_lang": "tr",
+   "popularity": 80,
+   "tags": [
+    "Ülke: Belçika"
+   ],
+   "source_url": "https://en.wikipedia.org/wiki/Tintin_(character)",
+   "first_appearance": "1929"
+  },
+  {
+   "external_key": "enwiki:Lucky Luke",
+   "subject_key": "red-kit",
+   "deck": "characters-european-1",
+   "title": "Red Kit",
+   "subtitle": "Morris · Belçika",
+   "title_lang": "tr",
+   "popularity": 85,
+   "tags": [
+    "Ülke: Belçika"
+   ],
+   "source_url": "https://en.wikipedia.org/wiki/Lucky_Luke",
+   "first_appearance": "1946"
+  },
+  {
+   "external_key": "enwiki:Tex Willer",
+   "subject_key": "teksas",
+   "deck": "characters-european-1",
+   "title": "Teksas",
+   "subtitle": "Bonelli ve Galleppini · İtalya",
+   "title_lang": "tr",
+   "popularity": 75,
+   "tags": [
+    "Ülke: İtalya"
+   ],
+   "source_url": "https://en.wikipedia.org/wiki/Tex_Willer",
+   "first_appearance": "1948"
+  },
+  {
+   "external_key": "enwiki:Captain Miki",
+   "subject_key": "tommiks",
+   "deck": "characters-european-1",
+   "title": "Tommiks",
+   "subtitle": "EsseGesse · İtalya",
+   "title_lang": "tr",
+   "popularity": 70,
+   "tags": [
+    "Ülke: İtalya"
+   ],
+   "source_url": "https://en.wikipedia.org/wiki/Captain_Miki",
+   "first_appearance": "1951"
+  },
+  {
+   "external_key": "enwiki:Il Grande Blek",
+   "subject_key": "blek",
+   "deck": "characters-european-1",
+   "title": "Blek",
+   "subtitle": "EsseGesse · İtalya",
+   "title_lang": "tr",
+   "popularity": 65,
+   "tags": [
+    "Ülke: İtalya"
+   ],
+   "source_url": "https://en.wikipedia.org/wiki/Il_Grande_Blek",
+   "first_appearance": "1954"
+  },
+  {
+   "external_key": "enwiki:The Smurfs",
+   "subject_key": "sirinler",
+   "deck": "characters-european-1",
+   "title": "Şirinler",
+   "subtitle": "Peyo · Belçika",
+   "title_lang": "tr",
+   "popularity": 90,
+   "tags": [
+    "Ülke: Belçika"
+   ],
+   "source_url": "https://en.wikipedia.org/wiki/The_Smurfs",
+   "first_appearance": "1958"
+  },
+  {
+   "external_key": "enwiki:Asterix (character)",
+   "subject_key": "asteriks",
+   "deck": "characters-european-1",
+   "title": "Asteriks",
+   "subtitle": "Goscinny ve Uderzo · Fransa",
+   "title_lang": "tr",
+   "popularity": 85,
+   "tags": [
+    "Ülke: Fransa"
+   ],
+   "source_url": "https://en.wikipedia.org/wiki/Asterix_(character)",
+   "first_appearance": "1959"
+  },
+  {
+   "external_key": "enwiki:Zagor (comics)",
+   "subject_key": "zagor",
+   "deck": "characters-european-1",
+   "title": "Zagor",
+   "subtitle": "Sergio Bonelli · İtalya",
+   "title_lang": "tr",
+   "popularity": 75,
+   "tags": [
+    "Ülke: İtalya"
+   ],
+   "source_url": "https://en.wikipedia.org/wiki/Zagor_(comics)",
+   "first_appearance": "1961"
+  },
+  {
+   "external_key": "enwiki:Diabolik",
+   "subject_key": "diabolik",
+   "deck": "characters-european-1",
+   "title": "Diabolik",
+   "subtitle": "Giussani kardeşler · İtalya",
+   "title_lang": "tr",
+   "popularity": 45,
+   "tags": [
+    "Ülke: İtalya"
+   ],
+   "source_url": "https://en.wikipedia.org/wiki/Diabolik",
+   "first_appearance": "1962"
+  },
+  {
+   "external_key": "enwiki:Mister No",
+   "subject_key": "mister-no",
+   "deck": "characters-european-1",
+   "title": "Mister No",
+   "subtitle": "Sergio Bonelli · İtalya",
+   "title_lang": "tr",
+   "popularity": 60,
+   "tags": [
+    "Ülke: İtalya"
+   ],
+   "source_url": "https://en.wikipedia.org/wiki/Mister_No",
+   "first_appearance": "1975"
+  },
+  {
+   "external_key": "enwiki:Martin Mystère",
+   "subject_key": "martin-mystere",
+   "deck": "characters-european-1",
+   "title": "Martin Mystère",
+   "subtitle": "Alfredo Castelli · İtalya",
+   "title_lang": "tr",
+   "popularity": 50,
+   "tags": [
+    "Ülke: İtalya"
+   ],
+   "source_url": "https://en.wikipedia.org/wiki/Martin_Mystère",
+   "first_appearance": "1982"
+  },
+  {
+   "external_key": "enwiki:Dylan Dog",
+   "subject_key": "dylan-dog",
+   "deck": "characters-european-1",
+   "title": "Dylan Dog",
+   "subtitle": "Tiziano Sclavi · İtalya",
+   "title_lang": "tr",
+   "popularity": 55,
+   "tags": [
+    "Ülke: İtalya"
+   ],
+   "source_url": "https://en.wikipedia.org/wiki/Dylan_Dog",
+   "first_appearance": "1986"
+  },
+  {
+   "external_key": "enwiki:Spirou (comics)",
+   "subject_key": "spirou",
+   "deck": "characters-european-2",
+   "title": "Spirou",
+   "subtitle": "Rob-Vel · Belçika",
+   "title_lang": "tr",
+   "popularity": 40,
+   "tags": [
+    "Ülke: Belçika"
+   ],
+   "source_url": "https://en.wikipedia.org/wiki/Spirou_(comics)",
+   "first_appearance": "1938"
+  },
+  {
+   "external_key": "enwiki:Captain Haddock",
+   "subject_key": "kaptan-haddock",
+   "deck": "characters-european-2",
+   "title": "Kaptan Haddock",
+   "subtitle": "Tenten · Hergé",
+   "title_lang": "tr",
+   "popularity": 65,
+   "tags": [
+    "Ülke: Belçika"
+   ],
+   "source_url": "https://en.wikipedia.org/wiki/Captain_Haddock",
+   "first_appearance": "1941"
+  },
+  {
+   "external_key": "enwiki:Marsupilami",
+   "subject_key": "marsupilami",
+   "deck": "characters-european-2",
+   "title": "Marsupilami",
+   "subtitle": "André Franquin · Belçika",
+   "title_lang": "tr",
+   "popularity": 45,
+   "tags": [
+    "Ülke: Belçika"
+   ],
+   "source_url": "https://en.wikipedia.org/wiki/Marsupilami",
+   "first_appearance": "1952"
+  },
+  {
+   "external_key": "enwiki:Gaston (comics)",
+   "subject_key": "gaston-lagaffe",
+   "deck": "characters-european-2",
+   "title": "Gaston Lagaffe",
+   "subtitle": "André Franquin · Belçika",
+   "title_lang": "tr",
+   "popularity": 35,
+   "tags": [
+    "Ülke: Belçika"
+   ],
+   "source_url": "https://en.wikipedia.org/wiki/Gaston_(comics)",
+   "first_appearance": "1957"
+  },
+  {
+   "external_key": "enwiki:The Daltons (Lucky Luke)",
+   "subject_key": "daltonlar",
+   "deck": "characters-european-2",
+   "title": "Daltonlar",
+   "subtitle": "Red Kit · Morris",
+   "title_lang": "tr",
+   "popularity": 70,
+   "tags": [
+    "Ülke: Belçika"
+   ],
+   "source_url": "https://en.wikipedia.org/wiki/The_Daltons_(Lucky_Luke)",
+   "first_appearance": "1958"
+  },
+  {
+   "external_key": "enwiki:Obelix",
+   "subject_key": "obeliks",
+   "deck": "characters-european-2",
+   "title": "Obeliks",
+   "subtitle": "Asteriks · Goscinny ve Uderzo",
+   "title_lang": "tr",
+   "popularity": 80,
+   "tags": [
+    "Ülke: Fransa"
+   ],
+   "source_url": "https://en.wikipedia.org/wiki/Obelix",
+   "first_appearance": "1959"
+  },
+  {
+   "external_key": "enwiki:Rantanplan",
+   "subject_key": "rantanplan",
+   "deck": "characters-european-2",
+   "title": "Rantanplan",
+   "subtitle": "Red Kit · Morris ve Goscinny",
+   "title_lang": "tr",
+   "popularity": 55,
+   "tags": [
+    "Ülke: Belçika"
+   ],
+   "source_url": "https://en.wikipedia.org/wiki/Rantanplan",
+   "first_appearance": "1960"
+  },
+  {
+   "external_key": "enwiki:Iznogoud",
+   "subject_key": "iznogoud",
+   "deck": "characters-european-2",
+   "title": "İznogud",
+   "subtitle": "Goscinny ve Tabary · Fransa",
+   "title_lang": "tr",
+   "popularity": 40,
+   "tags": [
+    "Ülke: Fransa"
+   ],
+   "source_url": "https://en.wikipedia.org/wiki/Iznogoud",
+   "first_appearance": "1962"
+  },
+  {
+   "external_key": "enwiki:Blueberry (comics)",
+   "subject_key": "blueberry",
+   "deck": "characters-european-2",
+   "title": "Blueberry",
+   "subtitle": "Charlier ve Giraud · Fransa",
+   "title_lang": "tr",
+   "popularity": 40,
+   "tags": [
+    "Ülke: Fransa"
+   ],
+   "source_url": "https://en.wikipedia.org/wiki/Blueberry_(comics)",
+   "first_appearance": "1963"
+  },
+  {
+   "external_key": "enwiki:Corto Maltese",
+   "subject_key": "corto-maltese",
+   "deck": "characters-european-2",
+   "title": "Corto Maltese",
+   "subtitle": "Hugo Pratt · İtalya",
+   "title_lang": "tr",
+   "popularity": 40,
+   "tags": [
+    "Ülke: İtalya"
+   ],
+   "source_url": "https://en.wikipedia.org/wiki/Corto_Maltese",
+   "first_appearance": "1967"
+  },
+  {
+   "external_key": "enwiki:Alan Ford (comics)",
+   "subject_key": "alan-ford",
+   "deck": "characters-european-2",
+   "title": "Alan Ford",
+   "subtitle": "Max Bunker ve Magnus · İtalya",
+   "title_lang": "tr",
+   "popularity": 45,
+   "tags": [
+    "Ülke: İtalya"
+   ],
+   "source_url": "https://en.wikipedia.org/wiki/Alan_Ford_(comics)",
+   "first_appearance": "1969"
+  },
+  {
+   "external_key": "enwiki:Thorgal",
+   "subject_key": "thorgal",
+   "deck": "characters-european-2",
+   "title": "Thorgal",
+   "subtitle": "Van Hamme ve Rosiński · Belçika",
+   "title_lang": "tr",
+   "popularity": 30,
+   "tags": [
+    "Ülke: Belçika"
+   ],
+   "source_url": "https://en.wikipedia.org/wiki/Thorgal",
+   "first_appearance": "1977"
+  },
+  {
+   "external_key": "enwiki:Felix the Cat",
+   "subject_key": "kedi-felix",
+   "deck": "characters-cartoons-1",
+   "title": "Kedi Felix",
+   "subtitle": "Otto Messmer · sessiz film",
+   "title_lang": "tr",
+   "popularity": 55,
+   "tags": [],
+   "source_url": "https://en.wikipedia.org/wiki/Felix_the_Cat",
+   "first_appearance": "1919"
+  },
+  {
+   "external_key": "enwiki:Mickey Mouse",
+   "subject_key": "mickey-mouse",
+   "deck": "characters-cartoons-1",
+   "title": "Mickey Mouse",
+   "subtitle": "Walt Disney ve Ub Iwerks",
+   "title_lang": "tr",
+   "popularity": 95,
+   "tags": [
+    "Stüdyo: Disney"
+   ],
+   "source_url": "https://en.wikipedia.org/wiki/Mickey_Mouse",
+   "first_appearance": "1928"
+  },
+  {
+   "external_key": "enwiki:Donald Duck",
+   "subject_key": "donald-duck",
+   "deck": "characters-cartoons-1",
+   "title": "Donald Duck",
+   "subtitle": "Disney",
+   "title_lang": "tr",
+   "popularity": 90,
+   "tags": [
+    "Stüdyo: Disney"
+   ],
+   "source_url": "https://en.wikipedia.org/wiki/Donald_Duck",
+   "first_appearance": "1934"
+  },
+  {
+   "external_key": "enwiki:Bugs Bunny",
+   "subject_key": "bugs-bunny",
+   "deck": "characters-cartoons-1",
+   "title": "Bugs Bunny",
+   "subtitle": "Looney Tunes",
+   "title_lang": "tr",
+   "popularity": 90,
+   "tags": [
+    "Stüdyo: Warner Bros."
+   ],
+   "source_url": "https://en.wikipedia.org/wiki/Bugs_Bunny",
+   "first_appearance": "1938"
+  },
+  {
+   "external_key": "enwiki:Tom Cat",
+   "subject_key": "tom-ve-jerry",
+   "deck": "characters-cartoons-1",
+   "title": "Tom ve Jerry",
+   "subtitle": "Hanna ve Barbera · MGM",
+   "title_lang": "tr",
+   "popularity": 95,
+   "tags": [
+    "Stüdyo: MGM"
+   ],
+   "source_url": "https://en.wikipedia.org/wiki/Tom_Cat",
+   "first_appearance": "1940"
+  },
+  {
+   "external_key": "enwiki:Wile E. Coyote and the Road Runner",
+   "subject_key": "road-runner",
+   "deck": "characters-cartoons-1",
+   "title": "Road Runner ve Çakal",
+   "subtitle": "Looney Tunes · Chuck Jones",
+   "title_lang": "tr",
+   "popularity": 80,
+   "tags": [
+    "Stüdyo: Warner Bros."
+   ],
+   "source_url": "https://en.wikipedia.org/wiki/Wile_E._Coyote_and_the_Road_Runner",
+   "first_appearance": "1949"
+  },
+  {
+   "external_key": "enwiki:Pink Panther (character)",
+   "subject_key": "pembe-panter",
+   "deck": "characters-cartoons-1",
+   "title": "Pembe Panter",
+   "subtitle": "Blake Edwards ve Friz Freleng",
+   "title_lang": "tr",
+   "popularity": 85,
+   "tags": [],
+   "source_url": "https://en.wikipedia.org/wiki/Pink_Panther_(character)",
+   "first_appearance": "1963"
+  },
+  {
+   "external_key": "enwiki:Scooby-Doo (character)",
+   "subject_key": "scooby-doo",
+   "deck": "characters-cartoons-1",
+   "title": "Scooby-Doo",
+   "subtitle": "Hanna-Barbera",
+   "title_lang": "tr",
+   "popularity": 85,
+   "tags": [
+    "Stüdyo: Hanna-Barbera"
+   ],
+   "source_url": "https://en.wikipedia.org/wiki/Scooby-Doo_(character)",
+   "first_appearance": "1969"
+  },
+  {
+   "external_key": "enwiki:Homer Simpson",
+   "subject_key": "homer-simpson",
+   "deck": "characters-cartoons-1",
+   "title": "Homer Simpson",
+   "subtitle": "Simpsonlar · Matt Groening",
+   "title_lang": "tr",
+   "popularity": 85,
+   "tags": [],
+   "source_url": "https://en.wikipedia.org/wiki/Homer_Simpson",
+   "first_appearance": "1987"
+  },
+  {
+   "external_key": "enwiki:SpongeBob SquarePants (character)",
+   "subject_key": "sungerbob",
+   "deck": "characters-cartoons-1",
+   "title": "SüngerBob",
+   "subtitle": "Nickelodeon · Stephen Hillenburg",
+   "title_lang": "tr",
+   "popularity": 85,
+   "tags": [
+    "Stüdyo: Nickelodeon"
+   ],
+   "source_url": "https://en.wikipedia.org/wiki/SpongeBob_SquarePants_(character)",
+   "first_appearance": "1999"
+  },
+  {
+   "external_key": "enwiki:Ben Tennyson",
+   "subject_key": "ben-10",
+   "deck": "characters-cartoons-1",
+   "title": "Ben 10",
+   "subtitle": "Cartoon Network · Man of Action",
+   "title_lang": "tr",
+   "popularity": 70,
+   "tags": [
+    "Stüdyo: Cartoon Network"
+   ],
+   "source_url": "https://en.wikipedia.org/wiki/Ben_Tennyson",
+   "first_appearance": "2005"
+  },
+  {
+   "external_key": "enwiki:Rick Sanchez",
+   "subject_key": "rick-sanchez",
+   "deck": "characters-cartoons-1",
+   "title": "Rick Sanchez",
+   "subtitle": "Rick and Morty · Roiland ve Harmon",
+   "title_lang": "tr",
+   "popularity": 60,
+   "tags": [],
+   "source_url": "https://en.wikipedia.org/wiki/Rick_Sanchez",
+   "first_appearance": "2013"
+  },
+  {
+   "external_key": "enwiki:Minnie Mouse",
+   "subject_key": "minnie-mouse",
+   "deck": "characters-cartoons-2",
+   "title": "Minnie Mouse",
+   "subtitle": "Disney · Mickey'nin sevgilisi",
+   "title_lang": "tr",
+   "popularity": 80,
+   "tags": [
+    "Stüdyo: Disney"
+   ],
+   "source_url": "https://en.wikipedia.org/wiki/Minnie_Mouse",
+   "first_appearance": "1928"
+  },
+  {
+   "external_key": "enwiki:Betty Boop",
+   "subject_key": "betty-boop",
+   "deck": "characters-cartoons-2",
+   "title": "Betty Boop",
+   "subtitle": "Max Fleischer",
+   "title_lang": "tr",
+   "popularity": 55,
+   "tags": [],
+   "source_url": "https://en.wikipedia.org/wiki/Betty_Boop",
+   "first_appearance": "1930"
+  },
+  {
+   "external_key": "enwiki:Goofy",
+   "subject_key": "goofy",
+   "deck": "characters-cartoons-2",
+   "title": "Goofy",
+   "subtitle": "Disney",
+   "title_lang": "tr",
+   "popularity": 80,
+   "tags": [
+    "Stüdyo: Disney"
+   ],
+   "source_url": "https://en.wikipedia.org/wiki/Goofy",
+   "first_appearance": "1932"
+  },
+  {
+   "external_key": "enwiki:Porky Pig",
+   "subject_key": "porky-pig",
+   "deck": "characters-cartoons-2",
+   "title": "Porky Pig",
+   "subtitle": "Looney Tunes",
+   "title_lang": "tr",
+   "popularity": 65,
+   "tags": [
+    "Stüdyo: Warner Bros."
+   ],
+   "source_url": "https://en.wikipedia.org/wiki/Porky_Pig",
+   "first_appearance": "1935"
+  },
+  {
+   "external_key": "enwiki:Daffy Duck",
+   "subject_key": "daffy-duck",
+   "deck": "characters-cartoons-2",
+   "title": "Daffy Duck",
+   "subtitle": "Looney Tunes",
+   "title_lang": "tr",
+   "popularity": 75,
+   "tags": [
+    "Stüdyo: Warner Bros."
+   ],
+   "source_url": "https://en.wikipedia.org/wiki/Daffy_Duck",
+   "first_appearance": "1937"
+  },
+  {
+   "external_key": "enwiki:Woody Woodpecker",
+   "subject_key": "woody-woodpecker",
+   "deck": "characters-cartoons-2",
+   "title": "Ağaçkakan Woody",
+   "subtitle": "Walter Lantz",
+   "title_lang": "tr",
+   "popularity": 75,
+   "tags": [],
+   "source_url": "https://en.wikipedia.org/wiki/Woody_Woodpecker",
+   "first_appearance": "1940"
+  },
+  {
+   "external_key": "enwiki:Casper the Friendly Ghost",
+   "subject_key": "casper",
+   "deck": "characters-cartoons-2",
+   "title": "Sevimli Hayalet Casper",
+   "subtitle": "Seymour Reit ve Joe Oriolo",
+   "title_lang": "tr",
+   "popularity": 75,
+   "tags": [],
+   "source_url": "https://en.wikipedia.org/wiki/Casper_the_Friendly_Ghost",
+   "first_appearance": "1945"
+  },
+  {
+   "external_key": "enwiki:Tasmanian Devil (Looney Tunes)",
+   "subject_key": "taz",
+   "deck": "characters-cartoons-2",
+   "title": "Tazmanya Canavarı",
+   "subtitle": "Looney Tunes · Robert McKimson",
+   "title_lang": "tr",
+   "popularity": 75,
+   "tags": [
+    "Stüdyo: Warner Bros."
+   ],
+   "source_url": "https://en.wikipedia.org/wiki/Tasmanian_Devil_(Looney_Tunes)",
+   "first_appearance": "1954"
+  },
+  {
+   "external_key": "enwiki:Yogi Bear",
+   "subject_key": "yogi-ayi",
+   "deck": "characters-cartoons-2",
+   "title": "Yogi Ayı",
+   "subtitle": "Hanna-Barbera",
+   "title_lang": "tr",
+   "popularity": 70,
+   "tags": [
+    "Stüdyo: Hanna-Barbera"
+   ],
+   "source_url": "https://en.wikipedia.org/wiki/Yogi_Bear",
+   "first_appearance": "1958"
+  },
+  {
+   "external_key": "enwiki:George Jetson",
+   "subject_key": "george-jetson",
+   "deck": "characters-cartoons-2",
+   "title": "George Jetson",
+   "subtitle": "Jetgiller · Hanna-Barbera",
+   "title_lang": "tr",
+   "popularity": 50,
+   "tags": [
+    "Stüdyo: Hanna-Barbera"
+   ],
+   "source_url": "https://en.wikipedia.org/wiki/George_Jetson",
+   "first_appearance": "1962"
+  },
+  {
+   "external_key": "enwiki:Dora (Dora the Explorer)",
+   "subject_key": "dora",
+   "deck": "characters-cartoons-2",
+   "title": "Kâşif Dora",
+   "subtitle": "Nickelodeon",
+   "title_lang": "tr",
+   "popularity": 70,
+   "tags": [
+    "Stüdyo: Nickelodeon"
+   ],
+   "source_url": "https://en.wikipedia.org/wiki/Dora_(Dora_the_Explorer)",
+   "first_appearance": "2000"
+  },
+  {
+   "external_key": "enwiki:Phineas Flynn",
+   "subject_key": "phineas",
+   "deck": "characters-cartoons-2",
+   "title": "Phineas",
+   "subtitle": "Phineas ve Ferb · Disney",
+   "title_lang": "tr",
+   "popularity": 60,
+   "tags": [
+    "Stüdyo: Disney"
+   ],
+   "source_url": "https://en.wikipedia.org/wiki/Phineas_Flynn",
+   "first_appearance": "2007"
+  },
+  {
+   "external_key": "trwiki:Amcabey",
+   "subject_key": "amcabey",
+   "deck": "characters-turkish-1",
+   "title": "Amcabey",
+   "subtitle": "Cemal Nadir Güler",
+   "title_lang": "tr",
+   "popularity": 45,
+   "tags": [
+    "Tür: Çizgi roman"
+   ],
+   "source_url": "https://tr.wikipedia.org/wiki/Amcabey",
+   "first_appearance": "1929"
+  },
+  {
+   "external_key": "trwiki:Abdülcanbaz",
+   "subject_key": "abdulcanbaz",
+   "deck": "characters-turkish-1",
+   "title": "Abdülcanbaz",
+   "subtitle": "Turhan Selçuk",
+   "title_lang": "tr",
+   "popularity": 65,
+   "tags": [
+    "Tür: Çizgi roman"
+   ],
+   "source_url": "https://tr.wikipedia.org/wiki/Abdülcanbaz",
+   "first_appearance": "1957"
+  },
+  {
+   "external_key": "trwiki:Tarkan (çizgi roman)",
+   "subject_key": "tarkan",
+   "deck": "characters-turkish-1",
+   "title": "Tarkan",
+   "subtitle": "Sezgin Burak",
+   "title_lang": "tr",
+   "popularity": 80,
+   "tags": [
+    "Tür: Çizgi roman"
+   ],
+   "source_url": "https://tr.wikipedia.org/wiki/Tarkan_(çizgi_roman)",
+   "first_appearance": "1967"
+  },
+  {
+   "external_key": "trwiki:Kara Murat",
+   "subject_key": "kara-murat",
+   "deck": "characters-turkish-1",
+   "title": "Kara Murat",
+   "subtitle": "Rahmi Turan · Fatih'in fedaisi",
+   "title_lang": "tr",
+   "popularity": 80,
+   "tags": [
+    "Tür: Çizgi roman"
+   ],
+   "source_url": "https://tr.wikipedia.org/wiki/Kara_Murat",
+   "first_appearance": "1971"
+  },
+  {
+   "external_key": "trwiki:Avanak Avni",
+   "subject_key": "avanak-avni",
+   "deck": "characters-turkish-1",
+   "title": "Avanak Avni",
+   "subtitle": "Oğuz Aral · Gırgır",
+   "title_lang": "tr",
+   "popularity": 60,
+   "tags": [
+    "Tür: Çizgi roman"
+   ],
+   "source_url": "https://tr.wikipedia.org/wiki/Avanak_Avni",
+   "first_appearance": "1973"
+  },
+  {
+   "external_key": "trwiki:Kötü Kedi Şerafettin",
+   "subject_key": "kotu-kedi-serafettin",
+   "deck": "characters-turkish-1",
+   "title": "Kötü Kedi Şerafettin",
+   "subtitle": "Bülent Üstün · L-Manyak",
+   "title_lang": "tr",
+   "popularity": 75,
+   "tags": [
+    "Tür: Çizgi roman"
+   ],
+   "source_url": "https://tr.wikipedia.org/wiki/Kötü_Kedi_Şerafettin",
+   "first_appearance": "1996"
+  },
+  {
+   "external_key": "trwiki:Pepee",
+   "subject_key": "pepee",
+   "deck": "characters-turkish-1",
+   "title": "Pepee",
+   "subtitle": "Ayşe Şule Bilgiç · çizgi dizi",
+   "title_lang": "tr",
+   "popularity": 85,
+   "tags": [
+    "Tür: Çizgi film"
+   ],
+   "source_url": "https://tr.wikipedia.org/wiki/Pepee",
+   "first_appearance": "2008"
+  },
+  {
+   "external_key": "trwiki:Küçük Hezarfen",
+   "subject_key": "kucuk-hezarfen",
+   "deck": "characters-turkish-1",
+   "title": "Küçük Hezarfen",
+   "subtitle": "TRT Çocuk",
+   "title_lang": "tr",
+   "popularity": 45,
+   "tags": [
+    "Tür: Çizgi film"
+   ],
+   "source_url": "https://tr.wikipedia.org/wiki/Küçük_Hezarfen",
+   "first_appearance": "2010"
+  },
+  {
+   "external_key": "trwiki:Niloya",
+   "subject_key": "niloya",
+   "deck": "characters-turkish-1",
+   "title": "Niloya",
+   "subtitle": "çizgi dizi · TRT Çocuk",
+   "title_lang": "tr",
+   "popularity": 75,
+   "tags": [
+    "Tür: Çizgi film"
+   ],
+   "source_url": "https://tr.wikipedia.org/wiki/Niloya",
+   "first_appearance": "2014"
+  },
+  {
+   "external_key": "trwiki:Rafadan Tayfa",
+   "subject_key": "rafadan-tayfa",
+   "deck": "characters-turkish-1",
+   "title": "Rafadan Tayfa",
+   "subtitle": "İsmail Fidan · TRT Çocuk",
+   "title_lang": "tr",
+   "popularity": 80,
+   "tags": [
+    "Tür: Çizgi film"
+   ],
+   "source_url": "https://tr.wikipedia.org/wiki/Rafadan_Tayfa",
+   "first_appearance": "2014"
+  },
+  {
+   "external_key": "trwiki:Kral Şakir",
+   "subject_key": "kral-sakir",
+   "deck": "characters-turkish-1",
+   "title": "Kral Şakir",
+   "subtitle": "Varol Yaşaroğlu · çizgi dizi",
+   "title_lang": "tr",
+   "popularity": 85,
+   "tags": [
+    "Tür: Çizgi film"
+   ],
+   "source_url": "https://tr.wikipedia.org/wiki/Kral_Şakir",
+   "first_appearance": "2016"
+  },
+  {
+   "external_key": "trwiki:Akıllı Tavşan Momo",
+   "subject_key": "akilli-tavsan-momo",
+   "deck": "characters-turkish-1",
+   "title": "Akıllı Tavşan Momo",
+   "subtitle": "TRT Çocuk",
+   "title_lang": "tr",
+   "popularity": 55,
+   "tags": [
+    "Tür: Çizgi film"
+   ],
+   "source_url": "https://tr.wikipedia.org/wiki/Akıllı_Tavşan_Momo",
+   "first_appearance": "2017"
+  }
+ ]
+}
