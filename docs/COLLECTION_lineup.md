@@ -161,7 +161,7 @@ Durum: bekliyor · toplanıyor · yüklendi (deste / kart). Sıra = HIERARCHY s�
 | 9.1 | films | Filmler (hazır 25 kart yeni yapıya) | yüklendi (9 / 108) |
 | 9.2 | oscar | Oscar En İyi Film | yüklendi (2 / 24) |
 | 9.3 | directors | Yönetmenler | yüklendi (4 / 48) |
-| 9.4 | series | Diziler | toplanıyor |
+| 9.4 | series | Diziler | yüklendi (4 / 48) |
 | 9.5 | actors | Oyuncular | toplanıyor |
 | 10.1 | songs | Şarkılar | toplanıyor |
 | 10.2 | albums | Albümler | bekliyor |

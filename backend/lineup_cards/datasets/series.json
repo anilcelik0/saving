@@ -1,0 +1,790 @@
+{
+ "card_type": "series",
+ "definition": {
+  "key": "series",
+  "name": "Dizi",
+  "emoji": "📺",
+  "description": "Türk ve yabancı televizyon / internet dizileri. Bölüm sayısı yalnızca bitmiş dizilerin destelerinde.",
+  "attributes": [
+   {
+    "key": "first_air_year",
+    "name": "İlk yayın yılı",
+    "value_type": "date",
+    "unit": "",
+    "decimal_places": 0,
+    "lower_label": "daha eski",
+    "higher_label": "daha yeni",
+    "required": true
+   },
+   {
+    "key": "episodes",
+    "name": "Bölüm sayısı",
+    "value_type": "number",
+    "unit": "",
+    "decimal_places": 0,
+    "lower_label": "daha az",
+    "higher_label": "daha çok",
+    "required": false
+   }
+  ],
+  "fields": []
+ },
+ "decks": [
+  {
+   "key": "series-turkish-1",
+   "name": "Türk dizileri",
+   "category": [
+    "Sinema ve Dizi",
+    "Dizi",
+    "Diziler",
+    "Türk dizileri"
+   ],
+   "attributes": [
+    "first_air_year",
+    "episodes"
+   ],
+   "price": null
+  },
+  {
+   "key": "series-turkish-2",
+   "name": "Türk dizileri 2",
+   "category": [
+    "Sinema ve Dizi",
+    "Dizi",
+    "Diziler",
+    "Türk dizileri"
+   ],
+   "attributes": [
+    "first_air_year",
+    "episodes"
+   ],
+   "price": null
+  },
+  {
+   "key": "series-foreign-1",
+   "name": "Yabancı diziler",
+   "category": [
+    "Sinema ve Dizi",
+    "Dizi",
+    "Diziler",
+    "Yabancı diziler"
+   ],
+   "attributes": [
+    "first_air_year",
+    "episodes"
+   ],
+   "price": null
+  },
+  {
+   "key": "series-foreign-2",
+   "name": "Yabancı diziler 2",
+   "category": [
+    "Sinema ve Dizi",
+    "Dizi",
+    "Diziler",
+    "Yabancı diziler"
+   ],
+   "attributes": [
+    "first_air_year"
+   ],
+   "price": null
+  }
+ ],
+ "cards": [
+  {
+   "external_key": "trwiki:Perihan Abla",
+   "subject_key": "dizi-perihan-abla",
+   "deck": "series-turkish-1",
+   "title": "Perihan Abla",
+   "subtitle": "TRT 2",
+   "title_lang": "tr",
+   "popularity": 75,
+   "tags": [
+    "Tür: Komedi"
+   ],
+   "source_url": "https://tr.wikipedia.org/wiki/Perihan_Abla",
+   "first_air_year": "1986",
+   "episodes": 74
+  },
+  {
+   "external_key": "trwiki:Bizimkiler (dizi)",
+   "subject_key": "dizi-bizimkiler",
+   "deck": "series-turkish-1",
+   "title": "Bizimkiler",
+   "subtitle": "TRT 1 · Star TV · Show TV",
+   "title_lang": "tr",
+   "popularity": 85,
+   "tags": [],
+   "source_url": "https://tr.wikipedia.org/wiki/Bizimkiler_(dizi)",
+   "first_air_year": "1989",
+   "episodes": 460
+  },
+  {
+   "external_key": "trwiki:Şehnaz Tango",
+   "subject_key": "dizi-sehnaz-tango",
+   "deck": "series-turkish-1",
+   "title": "Şehnaz Tango",
+   "subtitle": "Show TV · Star TV",
+   "title_lang": "tr",
+   "popularity": 60,
+   "tags": [
+    "Tür: Komedi"
+   ],
+   "source_url": "https://tr.wikipedia.org/wiki/%C5%9Eehnaz_Tango",
+   "first_air_year": "1994",
+   "episodes": 130
+  },
+  {
+   "external_key": "trwiki:Ruhsar",
+   "subject_key": "dizi-ruhsar",
+   "deck": "series-turkish-1",
+   "title": "Ruhsar",
+   "subtitle": "Kanal D",
+   "title_lang": "tr",
+   "popularity": 65,
+   "tags": [
+    "Tür: Komedi"
+   ],
+   "source_url": "https://tr.wikipedia.org/wiki/Ruhsar",
+   "first_air_year": "1998",
+   "episodes": 108
+  },
+  {
+   "external_key": "trwiki:Asmalı Konak",
+   "subject_key": "dizi-asmali-konak",
+   "deck": "series-turkish-1",
+   "title": "Asmalı Konak",
+   "subtitle": "atv",
+   "title_lang": "tr",
+   "popularity": 75,
+   "tags": [],
+   "source_url": "https://tr.wikipedia.org/wiki/Asmal%C4%B1_Konak",
+   "first_air_year": "2002",
+   "episodes": 54
+  },
+  {
+   "external_key": "trwiki:Avrupa Yakası (dizi)",
+   "subject_key": "dizi-avrupa-yakasi",
+   "deck": "series-turkish-1",
+   "title": "Avrupa Yakası",
+   "subtitle": "atv",
+   "title_lang": "tr",
+   "popularity": 85,
+   "tags": [
+    "Tür: Komedi"
+   ],
+   "source_url": "https://tr.wikipedia.org/wiki/Avrupa_Yakas%C4%B1_(dizi)",
+   "first_air_year": "2004",
+   "episodes": 190
+  },
+  {
+   "external_key": "trwiki:Yaprak Dökümü (dizi, 2006)",
+   "subject_key": "dizi-yaprak-dokumu",
+   "deck": "series-turkish-1",
+   "title": "Yaprak Dökümü",
+   "subtitle": "Kanal D",
+   "title_lang": "tr",
+   "popularity": 80,
+   "tags": [],
+   "source_url": "https://tr.wikipedia.org/wiki/Yaprak_D%C3%B6k%C3%BCm%C3%BC_(dizi,_2006)",
+   "first_air_year": "2006",
+   "episodes": 174
+  },
+  {
+   "external_key": "trwiki:Aşk-ı Memnu (dizi, 2008)",
+   "subject_key": "dizi-ask-i-memnu",
+   "deck": "series-turkish-1",
+   "title": "Aşk-ı Memnu",
+   "subtitle": "Kanal D",
+   "title_lang": "tr",
+   "popularity": 85,
+   "tags": [],
+   "source_url": "https://tr.wikipedia.org/wiki/A%C5%9Fk-%C4%B1_Memnu_(dizi,_2008)",
+   "first_air_year": "2008",
+   "episodes": 79
+  },
+  {
+   "external_key": "trwiki:Ezel (dizi)",
+   "subject_key": "dizi-ezel",
+   "deck": "series-turkish-1",
+   "title": "Ezel",
+   "subtitle": "Show TV · atv",
+   "title_lang": "tr",
+   "popularity": 80,
+   "tags": [],
+   "source_url": "https://tr.wikipedia.org/wiki/Ezel_(dizi)",
+   "first_air_year": "2009",
+   "episodes": 71
+  },
+  {
+   "external_key": "trwiki:Muhteşem Yüzyıl",
+   "subject_key": "dizi-muhtesem-yuzyil",
+   "deck": "series-turkish-1",
+   "title": "Muhteşem Yüzyıl",
+   "subtitle": "Show TV · Star TV",
+   "title_lang": "tr",
+   "popularity": 85,
+   "tags": [],
+   "source_url": "https://tr.wikipedia.org/wiki/Muhte%C5%9Fem_Y%C3%BCzy%C4%B1l",
+   "first_air_year": "2011",
+   "episodes": 139
+  },
+  {
+   "external_key": "trwiki:Erkenci Kuş",
+   "subject_key": "dizi-erkenci-kus",
+   "deck": "series-turkish-1",
+   "title": "Erkenci Kuş",
+   "subtitle": "Star TV",
+   "title_lang": "tr",
+   "popularity": 65,
+   "tags": [
+    "Tür: Komedi"
+   ],
+   "source_url": "https://tr.wikipedia.org/wiki/Erkenci_Ku%C5%9F",
+   "first_air_year": "2018",
+   "episodes": 51
+  },
+  {
+   "external_key": "trwiki:Gibi",
+   "subject_key": "dizi-gibi",
+   "deck": "series-turkish-1",
+   "title": "Gibi",
+   "subtitle": "Exxen",
+   "title_lang": "tr",
+   "popularity": 65,
+   "tags": [
+    "Tür: Komedi",
+    "Platform: Exxen"
+   ],
+   "source_url": "https://tr.wikipedia.org/wiki/Gibi",
+   "first_air_year": "2021",
+   "episodes": 68
+  },
+  {
+   "external_key": "trwiki:Süper Baba (dizi)",
+   "subject_key": "dizi-super-baba",
+   "deck": "series-turkish-2",
+   "title": "Süper Baba",
+   "subtitle": "atv",
+   "title_lang": "tr",
+   "popularity": 75,
+   "tags": [],
+   "source_url": "https://tr.wikipedia.org/wiki/S%C3%BCper_Baba_(dizi)",
+   "first_air_year": "1993",
+   "episodes": 137
+  },
+  {
+   "external_key": "trwiki:Bir Demet Tiyatro",
+   "subject_key": "dizi-bir-demet-tiyatro",
+   "deck": "series-turkish-2",
+   "title": "Bir Demet Tiyatro",
+   "subtitle": "Star TV · atv",
+   "title_lang": "tr",
+   "popularity": 70,
+   "tags": [
+    "Tür: Komedi"
+   ],
+   "source_url": "https://tr.wikipedia.org/wiki/Bir_Demet_Tiyatro",
+   "first_air_year": "1995",
+   "episodes": 156
+  },
+  {
+   "external_key": "trwiki:Yedi Numara",
+   "subject_key": "dizi-yedi-numara",
+   "deck": "series-turkish-2",
+   "title": "Yedi Numara",
+   "subtitle": "TRT 1",
+   "title_lang": "tr",
+   "popularity": 70,
+   "tags": [
+    "Tür: Komedi"
+   ],
+   "source_url": "https://tr.wikipedia.org/wiki/Yedi_Numara",
+   "first_air_year": "2000",
+   "episodes": 92
+  },
+  {
+   "external_key": "trwiki:Çocuklar Duymasın",
+   "subject_key": "dizi-cocuklar-duymasin",
+   "deck": "series-turkish-2",
+   "title": "Çocuklar Duymasın",
+   "subtitle": "atv · Star TV · Kanal D",
+   "title_lang": "tr",
+   "popularity": 85,
+   "tags": [
+    "Tür: Komedi"
+   ],
+   "source_url": "https://tr.wikipedia.org/wiki/%C3%87ocuklar_Duymas%C4%B1n",
+   "first_air_year": "2002",
+   "episodes": 464
+  },
+  {
+   "external_key": "trwiki:Bir İstanbul Masalı",
+   "subject_key": "dizi-bir-istanbul-masali",
+   "deck": "series-turkish-2",
+   "title": "Bir İstanbul Masalı",
+   "subtitle": "atv",
+   "title_lang": "tr",
+   "popularity": 65,
+   "tags": [],
+   "source_url": "https://tr.wikipedia.org/wiki/Bir_%C4%B0stanbul_Masal%C4%B1",
+   "first_air_year": "2003",
+   "episodes": 71
+  },
+  {
+   "external_key": "trwiki:Sihirli Annem",
+   "subject_key": "dizi-sihirli-annem",
+   "deck": "series-turkish-2",
+   "title": "Sihirli Annem",
+   "subtitle": "Kanal D · Star TV",
+   "title_lang": "tr",
+   "popularity": 80,
+   "tags": [
+    "Tür: Komedi"
+   ],
+   "source_url": "https://tr.wikipedia.org/wiki/Sihirli_Annem",
+   "first_air_year": "2003",
+   "episodes": 240
+  },
+  {
+   "external_key": "trwiki:Ihlamurlar Altında",
+   "subject_key": "dizi-ihlamurlar-altinda",
+   "deck": "series-turkish-2",
+   "title": "Ihlamurlar Altında",
+   "subtitle": "Kanal D",
+   "title_lang": "tr",
+   "popularity": 65,
+   "tags": [],
+   "source_url": "https://tr.wikipedia.org/wiki/Ihlamurlar_Alt%C4%B1nda",
+   "first_air_year": "2005",
+   "episodes": 80
+  },
+  {
+   "external_key": "trwiki:Akasya Durağı",
+   "subject_key": "dizi-akasya-duragi",
+   "deck": "series-turkish-2",
+   "title": "Akasya Durağı",
+   "subtitle": "Kanal D · Star TV",
+   "title_lang": "tr",
+   "popularity": 70,
+   "tags": [
+    "Tür: Komedi"
+   ],
+   "source_url": "https://tr.wikipedia.org/wiki/Akasya_Dura%C4%9F%C4%B1",
+   "first_air_year": "2008",
+   "episodes": 174
+  },
+  {
+   "external_key": "trwiki:Behzat Ç. Bir Ankara Polisiyesi",
+   "subject_key": "dizi-behzat-c",
+   "deck": "series-turkish-2",
+   "title": "Behzat Ç.",
+   "subtitle": "Star TV · BluTV",
+   "title_lang": "tr",
+   "popularity": 75,
+   "tags": [],
+   "source_url": "https://tr.wikipedia.org/wiki/Behzat_%C3%87._Bir_Ankara_Polisiyesi",
+   "first_air_year": "2010",
+   "episodes": 105
+  },
+  {
+   "external_key": "trwiki:Leyla ile Mecnun (dizi)",
+   "subject_key": "dizi-leyla-ile-mecnun",
+   "deck": "series-turkish-2",
+   "title": "Leyla ile Mecnun",
+   "subtitle": "TRT 1 · Exxen",
+   "title_lang": "tr",
+   "popularity": 80,
+   "tags": [
+    "Tür: Komedi"
+   ],
+   "source_url": "https://tr.wikipedia.org/wiki/Leyla_ile_Mecnun_(dizi)",
+   "first_air_year": "2011",
+   "episodes": 144
+  },
+  {
+   "external_key": "trwiki:Çukur (dizi)",
+   "subject_key": "dizi-cukur",
+   "deck": "series-turkish-2",
+   "title": "Çukur",
+   "subtitle": "Show TV",
+   "title_lang": "tr",
+   "popularity": 75,
+   "tags": [],
+   "source_url": "https://tr.wikipedia.org/wiki/%C3%87ukur_(dizi)",
+   "first_air_year": "2017",
+   "episodes": 131
+  },
+  {
+   "external_key": "trwiki:Hakan: Muhafız",
+   "subject_key": "dizi-hakan-muhafiz",
+   "deck": "series-turkish-2",
+   "title": "Hakan: Muhafız",
+   "subtitle": "Netflix",
+   "title_lang": "tr",
+   "popularity": 55,
+   "tags": [
+    "Platform: Netflix"
+   ],
+   "source_url": "https://tr.wikipedia.org/wiki/Hakan:_Muhaf%C4%B1z",
+   "first_air_year": "2018",
+   "episodes": 32
+  },
+  {
+   "external_key": "enwiki:Seinfeld",
+   "subject_key": "dizi-seinfeld",
+   "deck": "series-foreign-1",
+   "title": "Seinfeld",
+   "subtitle": "NBC",
+   "title_lang": "tr",
+   "popularity": 50,
+   "tags": [
+    "Tür: Komedi",
+    "Ülke: ABD"
+   ],
+   "source_url": "https://en.wikipedia.org/wiki/Seinfeld",
+   "first_air_year": "1989",
+   "episodes": 180
+  },
+  {
+   "external_key": "enwiki:Mr. Bean",
+   "subject_key": "dizi-mr-bean",
+   "deck": "series-foreign-1",
+   "title": "Mr. Bean",
+   "subtitle": "ITV",
+   "title_lang": "tr",
+   "popularity": 90,
+   "tags": [
+    "Tür: Komedi",
+    "Ülke: Birleşik Krallık"
+   ],
+   "source_url": "https://en.wikipedia.org/wiki/Mr._Bean",
+   "first_air_year": "1990",
+   "episodes": 14
+  },
+  {
+   "external_key": "enwiki:Friends",
+   "subject_key": "dizi-friends",
+   "deck": "series-foreign-1",
+   "title": "Friends",
+   "subtitle": "NBC",
+   "title_lang": "tr",
+   "popularity": 85,
+   "tags": [
+    "Tür: Komedi",
+    "Ülke: ABD"
+   ],
+   "source_url": "https://en.wikipedia.org/wiki/Friends",
+   "first_air_year": "1994",
+   "episodes": 236
+  },
+  {
+   "external_key": "enwiki:The Sopranos",
+   "subject_key": "dizi-the-sopranos",
+   "deck": "series-foreign-1",
+   "title": "Sopranolar",
+   "subtitle": "HBO",
+   "title_lang": "tr",
+   "popularity": 55,
+   "tags": [
+    "Ülke: ABD"
+   ],
+   "source_url": "https://en.wikipedia.org/wiki/The_Sopranos",
+   "first_air_year": "1999",
+   "episodes": 86
+  },
+  {
+   "external_key": "enwiki:Lost (TV series)",
+   "subject_key": "dizi-lost",
+   "deck": "series-foreign-1",
+   "title": "Lost",
+   "subtitle": "ABC",
+   "title_lang": "tr",
+   "popularity": 70,
+   "tags": [
+    "Ülke: ABD"
+   ],
+   "source_url": "https://en.wikipedia.org/wiki/Lost_(TV_series)",
+   "first_air_year": "2004",
+   "episodes": 121
+  },
+  {
+   "external_key": "enwiki:Prison Break",
+   "subject_key": "dizi-prison-break",
+   "deck": "series-foreign-1",
+   "title": "Prison Break",
+   "subtitle": "Fox",
+   "title_lang": "tr",
+   "popularity": 80,
+   "tags": [
+    "Ülke: ABD"
+   ],
+   "source_url": "https://en.wikipedia.org/wiki/Prison_Break",
+   "first_air_year": "2005",
+   "episodes": 90
+  },
+  {
+   "external_key": "enwiki:The Office (American TV series)",
+   "subject_key": "dizi-the-office",
+   "deck": "series-foreign-1",
+   "title": "The Office",
+   "subtitle": "NBC",
+   "title_lang": "tr",
+   "popularity": 60,
+   "tags": [
+    "Ülke: ABD"
+   ],
+   "source_url": "https://en.wikipedia.org/wiki/The_Office_(American_TV_series)",
+   "first_air_year": "2005",
+   "episodes": 201
+  },
+  {
+   "external_key": "enwiki:Breaking Bad",
+   "subject_key": "dizi-breaking-bad",
+   "deck": "series-foreign-1",
+   "title": "Breaking Bad",
+   "subtitle": "AMC",
+   "title_lang": "tr",
+   "popularity": 80,
+   "tags": [
+    "Ülke: ABD"
+   ],
+   "source_url": "https://en.wikipedia.org/wiki/Breaking_Bad",
+   "first_air_year": "2008",
+   "episodes": 62
+  },
+  {
+   "external_key": "enwiki:Game of Thrones",
+   "subject_key": "dizi-game-of-thrones",
+   "deck": "series-foreign-1",
+   "title": "Game of Thrones",
+   "subtitle": "HBO",
+   "title_lang": "tr",
+   "popularity": 85,
+   "tags": [
+    "Ülke: ABD"
+   ],
+   "source_url": "https://en.wikipedia.org/wiki/Game_of_Thrones",
+   "first_air_year": "2011",
+   "episodes": 73
+  },
+  {
+   "external_key": "enwiki:Stranger Things",
+   "subject_key": "dizi-stranger-things",
+   "deck": "series-foreign-1",
+   "title": "Stranger Things",
+   "subtitle": "Netflix",
+   "title_lang": "tr",
+   "popularity": 80,
+   "tags": [
+    "Ülke: ABD",
+    "Platform: Netflix"
+   ],
+   "source_url": "https://en.wikipedia.org/wiki/Stranger_Things",
+   "first_air_year": "2016",
+   "episodes": 42
+  },
+  {
+   "external_key": "enwiki:Dark (TV series)",
+   "subject_key": "dizi-dark",
+   "deck": "series-foreign-1",
+   "title": "Dark",
+   "subtitle": "Netflix",
+   "title_lang": "tr",
+   "popularity": 60,
+   "tags": [
+    "Ülke: Almanya",
+    "Platform: Netflix"
+   ],
+   "source_url": "https://en.wikipedia.org/wiki/Dark_(TV_series)",
+   "first_air_year": "2017",
+   "episodes": 26
+  },
+  {
+   "external_key": "enwiki:Squid Game",
+   "subject_key": "dizi-squid-game",
+   "deck": "series-foreign-1",
+   "title": "Squid Game",
+   "subtitle": "Netflix",
+   "title_lang": "tr",
+   "popularity": 85,
+   "tags": [
+    "Ülke: Güney Kore",
+    "Platform: Netflix"
+   ],
+   "source_url": "https://en.wikipedia.org/wiki/Squid_Game",
+   "first_air_year": "2021",
+   "episodes": 22
+  },
+  {
+   "external_key": "enwiki:Sherlock (TV series)",
+   "subject_key": "dizi-sherlock",
+   "deck": "series-foreign-2",
+   "title": "Sherlock",
+   "subtitle": "BBC One",
+   "title_lang": "tr",
+   "popularity": 70,
+   "tags": [
+    "Ülke: Birleşik Krallık"
+   ],
+   "source_url": "https://en.wikipedia.org/wiki/Sherlock_(TV_series)",
+   "first_air_year": "2010"
+  },
+  {
+   "external_key": "enwiki:Dallas (TV series)",
+   "subject_key": "dizi-dallas",
+   "deck": "series-foreign-2",
+   "title": "Dallas",
+   "subtitle": "CBS",
+   "title_lang": "tr",
+   "popularity": 65,
+   "tags": [
+    "Ülke: ABD"
+   ],
+   "source_url": "https://en.wikipedia.org/wiki/Dallas_(TV_series)",
+   "first_air_year": "1978"
+  },
+  {
+   "external_key": "enwiki:Knight Rider (1982 TV series)",
+   "subject_key": "dizi-knight-rider",
+   "deck": "series-foreign-2",
+   "title": "Kara Şimşek",
+   "subtitle": "NBC · Knight Rider",
+   "title_lang": "tr",
+   "popularity": 75,
+   "tags": [
+    "Ülke: ABD"
+   ],
+   "source_url": "https://en.wikipedia.org/wiki/Knight_Rider_(1982_TV_series)",
+   "first_air_year": "1982"
+  },
+  {
+   "external_key": "enwiki:MacGyver (1985 TV series)",
+   "subject_key": "dizi-macgyver",
+   "deck": "series-foreign-2",
+   "title": "MacGyver",
+   "subtitle": "ABC",
+   "title_lang": "tr",
+   "popularity": 75,
+   "tags": [
+    "Ülke: ABD"
+   ],
+   "source_url": "https://en.wikipedia.org/wiki/MacGyver_(1985_TV_series)",
+   "first_air_year": "1985"
+  },
+  {
+   "external_key": "enwiki:The Simpsons",
+   "subject_key": "dizi-the-simpsons",
+   "deck": "series-foreign-2",
+   "title": "Simpsonlar",
+   "subtitle": "Fox",
+   "title_lang": "tr",
+   "popularity": 85,
+   "tags": [
+    "Ülke: ABD"
+   ],
+   "source_url": "https://en.wikipedia.org/wiki/The_Simpsons",
+   "first_air_year": "1989"
+  },
+  {
+   "external_key": "enwiki:South Park",
+   "subject_key": "dizi-south-park",
+   "deck": "series-foreign-2",
+   "title": "South Park",
+   "subtitle": "Comedy Central",
+   "title_lang": "tr",
+   "popularity": 65,
+   "tags": [
+    "Ülke: ABD"
+   ],
+   "source_url": "https://en.wikipedia.org/wiki/South_Park",
+   "first_air_year": "1997"
+  },
+  {
+   "external_key": "enwiki:Family Guy",
+   "subject_key": "dizi-family-guy",
+   "deck": "series-foreign-2",
+   "title": "Family Guy",
+   "subtitle": "Fox",
+   "title_lang": "tr",
+   "popularity": 60,
+   "tags": [
+    "Ülke: ABD"
+   ],
+   "source_url": "https://en.wikipedia.org/wiki/Family_Guy",
+   "first_air_year": "1999"
+  },
+  {
+   "external_key": "enwiki:Grey's Anatomy",
+   "subject_key": "dizi-greys-anatomy",
+   "deck": "series-foreign-2",
+   "title": "Grey's Anatomy",
+   "subtitle": "ABC",
+   "title_lang": "tr",
+   "popularity": 70,
+   "tags": [
+    "Ülke: ABD"
+   ],
+   "source_url": "https://en.wikipedia.org/wiki/Grey's_Anatomy",
+   "first_air_year": "2005"
+  },
+  {
+   "external_key": "enwiki:The Big Bang Theory",
+   "subject_key": "dizi-the-big-bang-theory",
+   "deck": "series-foreign-2",
+   "title": "The Big Bang Theory",
+   "subtitle": "CBS",
+   "title_lang": "tr",
+   "popularity": 75,
+   "tags": [
+    "Tür: Komedi",
+    "Ülke: ABD"
+   ],
+   "source_url": "https://en.wikipedia.org/wiki/The_Big_Bang_Theory",
+   "first_air_year": "2007"
+  },
+  {
+   "external_key": "enwiki:Money Heist",
+   "subject_key": "dizi-la-casa-de-papel",
+   "deck": "series-foreign-2",
+   "title": "La Casa de Papel",
+   "subtitle": "Antena 3 · Netflix",
+   "title_lang": "tr",
+   "popularity": 85,
+   "tags": [
+    "Ülke: İspanya"
+   ],
+   "source_url": "https://en.wikipedia.org/wiki/Money_Heist",
+   "first_air_year": "2017"
+  },
+  {
+   "external_key": "enwiki:Wednesday (TV series)",
+   "subject_key": "dizi-wednesday",
+   "deck": "series-foreign-2",
+   "title": "Wednesday",
+   "subtitle": "Netflix",
+   "title_lang": "tr",
+   "popularity": 80,
+   "tags": [
+    "Ülke: ABD",
+    "Platform: Netflix"
+   ],
+   "source_url": "https://en.wikipedia.org/wiki/Wednesday_(TV_series)",
+   "first_air_year": "2022"
+  },
+  {
+   "external_key": "enwiki:The Last of Us (TV series)",
+   "subject_key": "dizi-the-last-of-us",
+   "deck": "series-foreign-2",
+   "title": "The Last of Us",
+   "subtitle": "HBO",
+   "title_lang": "tr",
+   "popularity": 70,
+   "tags": [
+    "Ülke: ABD"
+   ],
+   "source_url": "https://en.wikipedia.org/wiki/The_Last_of_Us_(TV_series)",
+   "first_air_year": "2023"
+  }
+ ]
+}
