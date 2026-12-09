@@ -1,0 +1,412 @@
+{
+ "card_type": "toys",
+ "definition": {
+  "key": "toys",
+  "name": "Oyuncak ve kutu oyunu",
+  "emoji": "🧸",
+  "description": "Tanınmış oyuncaklar ve kutu oyunları; çıkış yılı (İngilizce Vikipedi bilgi kutusu).",
+  "attributes": [
+   {
+    "key": "release_year",
+    "name": "Çıkış yılı",
+    "value_type": "date",
+    "unit": "",
+    "decimal_places": 0,
+    "lower_label": "daha eski",
+    "higher_label": "daha yeni",
+    "required": true
+   }
+  ],
+  "fields": []
+ },
+ "decks": [
+  {
+   "key": "toys-toys-1",
+   "name": "Oyuncaklar",
+   "category": [
+    "Kültür",
+    "Popüler kültür",
+    "Oyuncaklar ve kutu oyunları"
+   ],
+   "attributes": [
+    "release_year"
+   ],
+   "price": null
+  },
+  {
+   "key": "toys-boardgames-1",
+   "name": "Kutu oyunları",
+   "category": [
+    "Kültür",
+    "Popüler kültür",
+    "Oyuncaklar ve kutu oyunları"
+   ],
+   "attributes": [
+    "release_year"
+   ],
+   "price": null
+  }
+ ],
+ "cards": [
+  {
+   "external_key": "enwiki:Slinky",
+   "subject_key": "slinky",
+   "deck": "toys-toys-1",
+   "title": "Slinky",
+   "subtitle": "Merdivenden inen yay oyuncak",
+   "title_lang": "tr",
+   "popularity": 55,
+   "tags": [],
+   "source_url": "https://en.wikipedia.org/wiki/Slinky",
+   "release_year": "1945",
+   "sources": {
+    "release_year": "https://en.wikipedia.org/wiki/Slinky"
+   }
+  },
+  {
+   "external_key": "enwiki:Lego",
+   "subject_key": "lego",
+   "deck": "toys-toys-1",
+   "title": "LEGO",
+   "subtitle": "Danimarkalı yapı oyuncağı",
+   "title_lang": "tr",
+   "popularity": 95,
+   "tags": [],
+   "source_url": "https://en.wikipedia.org/wiki/Lego",
+   "release_year": "1949",
+   "sources": {
+    "release_year": "https://en.wikipedia.org/wiki/Lego"
+   }
+  },
+  {
+   "external_key": "enwiki:Mr. Potato Head",
+   "subject_key": "mr-potato-head",
+   "deck": "toys-toys-1",
+   "title": "Bay Patates",
+   "subtitle": "Parçaları takılan patates oyuncak",
+   "title_lang": "tr",
+   "popularity": 70,
+   "tags": [],
+   "source_url": "https://en.wikipedia.org/wiki/Mr._Potato_Head",
+   "release_year": "1952",
+   "sources": {
+    "release_year": "https://en.wikipedia.org/wiki/Mr._Potato_Head"
+   }
+  },
+  {
+   "external_key": "enwiki:Play-Doh",
+   "subject_key": "play-doh",
+   "deck": "toys-toys-1",
+   "title": "Play-Doh",
+   "subtitle": "Oyun hamuru",
+   "title_lang": "tr",
+   "popularity": 75,
+   "tags": [],
+   "source_url": "https://en.wikipedia.org/wiki/Play-Doh",
+   "release_year": "1956",
+   "sources": {
+    "release_year": "https://en.wikipedia.org/wiki/Play-Doh"
+   }
+  },
+  {
+   "external_key": "enwiki:Barbie",
+   "subject_key": "barbie",
+   "deck": "toys-toys-1",
+   "title": "Barbie",
+   "subtitle": "Mattel'in moda bebeği",
+   "title_lang": "tr",
+   "popularity": 95,
+   "tags": [],
+   "source_url": "https://en.wikipedia.org/wiki/Barbie",
+   "release_year": "1959",
+   "sources": {
+    "release_year": "https://en.wikipedia.org/wiki/Barbie"
+   }
+  },
+  {
+   "external_key": "enwiki:Hot Wheels",
+   "subject_key": "hot-wheels",
+   "deck": "toys-toys-1",
+   "title": "Hot Wheels",
+   "subtitle": "Mattel'in oyuncak arabaları",
+   "title_lang": "tr",
+   "popularity": 75,
+   "tags": [],
+   "source_url": "https://en.wikipedia.org/wiki/Hot_Wheels",
+   "release_year": "1968",
+   "sources": {
+    "release_year": "https://en.wikipedia.org/wiki/Hot_Wheels"
+   }
+  },
+  {
+   "external_key": "enwiki:Nerf",
+   "subject_key": "nerf",
+   "deck": "toys-toys-1",
+   "title": "Nerf",
+   "subtitle": "Köpük top ve atıcılar",
+   "title_lang": "tr",
+   "popularity": 60,
+   "tags": [],
+   "source_url": "https://en.wikipedia.org/wiki/Nerf",
+   "release_year": "1969",
+   "sources": {
+    "release_year": "https://en.wikipedia.org/wiki/Nerf"
+   }
+  },
+  {
+   "external_key": "enwiki:Rubik's Cube",
+   "subject_key": "rubik-kupu",
+   "deck": "toys-toys-1",
+   "title": "Rubik küpü",
+   "subtitle": "Ernő Rubik'in bulmaca küpü",
+   "title_lang": "tr",
+   "popularity": 90,
+   "tags": [],
+   "source_url": "https://en.wikipedia.org/wiki/Rubik%27s_Cube",
+   "release_year": "1980",
+   "sources": {
+    "release_year": "https://en.wikipedia.org/wiki/Rubik%27s_Cube"
+   }
+  },
+  {
+   "external_key": "enwiki:Transformers (toy line)",
+   "subject_key": "transformers",
+   "deck": "toys-toys-1",
+   "title": "Transformers",
+   "subtitle": "Robota dönüşen araç oyuncakları",
+   "title_lang": "tr",
+   "popularity": 80,
+   "tags": [],
+   "source_url": "https://en.wikipedia.org/wiki/Transformers_(toy_line)",
+   "release_year": "1984",
+   "sources": {
+    "release_year": "https://en.wikipedia.org/wiki/Transformers_(toy_line)"
+   }
+  },
+  {
+   "external_key": "enwiki:Tamagotchi",
+   "subject_key": "tamagotchi",
+   "deck": "toys-toys-1",
+   "title": "Tamagotchi",
+   "subtitle": "Elde taşınan sanal evcil hayvan",
+   "title_lang": "tr",
+   "popularity": 75,
+   "tags": [],
+   "source_url": "https://en.wikipedia.org/wiki/Tamagotchi",
+   "release_year": "1996",
+   "sources": {
+    "release_year": "https://en.wikipedia.org/wiki/Tamagotchi"
+   }
+  },
+  {
+   "external_key": "enwiki:Furby",
+   "subject_key": "furby",
+   "deck": "toys-toys-1",
+   "title": "Furby",
+   "subtitle": "Konuşan peluş robot",
+   "title_lang": "tr",
+   "popularity": 60,
+   "tags": [],
+   "source_url": "https://en.wikipedia.org/wiki/Furby",
+   "release_year": "1998",
+   "sources": {
+    "release_year": "https://en.wikipedia.org/wiki/Furby"
+   }
+  },
+  {
+   "external_key": "enwiki:Beyblade",
+   "subject_key": "beyblade",
+   "deck": "toys-toys-1",
+   "title": "Beyblade",
+   "subtitle": "Yarışan topaçlar",
+   "title_lang": "tr",
+   "popularity": 70,
+   "tags": [],
+   "source_url": "https://en.wikipedia.org/wiki/Beyblade",
+   "release_year": "1999",
+   "sources": {
+    "release_year": "https://en.wikipedia.org/wiki/Beyblade"
+   }
+  },
+  {
+   "external_key": "enwiki:Mensch ärgere Dich nicht",
+   "subject_key": "kizma-birader",
+   "deck": "toys-boardgames-1",
+   "title": "Kızma Birader",
+   "subtitle": "Zarla oynanan Alman kutu oyunu",
+   "title_lang": "tr",
+   "popularity": 85,
+   "tags": [],
+   "source_url": "https://en.wikipedia.org/wiki/Mensch_%C3%A4rgere_Dich_nicht",
+   "release_year": "1914",
+   "sources": {
+    "release_year": "https://en.wikipedia.org/wiki/Mensch_%C3%A4rgere_Dich_nicht"
+   }
+  },
+  {
+   "external_key": "enwiki:Monopoly (game)",
+   "subject_key": "monopoly",
+   "deck": "toys-boardgames-1",
+   "title": "Monopoly",
+   "subtitle": "Emlak alım satım oyunu",
+   "title_lang": "tr",
+   "popularity": 95,
+   "tags": [],
+   "source_url": "https://en.wikipedia.org/wiki/Monopoly_(game)",
+   "release_year": "1935",
+   "sources": {
+    "release_year": "https://en.wikipedia.org/wiki/Monopoly_(game)"
+   }
+  },
+  {
+   "external_key": "enwiki:Scrabble",
+   "subject_key": "scrabble",
+   "deck": "toys-boardgames-1",
+   "title": "Scrabble",
+   "subtitle": "Harf taşlarıyla kelime oyunu",
+   "title_lang": "tr",
+   "popularity": 80,
+   "tags": [],
+   "source_url": "https://en.wikipedia.org/wiki/Scrabble",
+   "release_year": "1948",
+   "sources": {
+    "release_year": "https://en.wikipedia.org/wiki/Scrabble"
+   }
+  },
+  {
+   "external_key": "enwiki:Cluedo",
+   "subject_key": "cluedo",
+   "deck": "toys-boardgames-1",
+   "title": "Cluedo",
+   "subtitle": "Katili bulma oyunu",
+   "title_lang": "tr",
+   "popularity": 65,
+   "tags": [],
+   "source_url": "https://en.wikipedia.org/wiki/Cluedo",
+   "release_year": "1949",
+   "sources": {
+    "release_year": "https://en.wikipedia.org/wiki/Cluedo"
+   }
+  },
+  {
+   "external_key": "enwiki:Risk (game)",
+   "subject_key": "risk",
+   "deck": "toys-boardgames-1",
+   "title": "Risk",
+   "subtitle": "Dünya haritasında strateji oyunu",
+   "title_lang": "tr",
+   "popularity": 75,
+   "tags": [],
+   "source_url": "https://en.wikipedia.org/wiki/Risk_(game)",
+   "release_year": "1957",
+   "sources": {
+    "release_year": "https://en.wikipedia.org/wiki/Risk_(game)"
+   }
+  },
+  {
+   "external_key": "enwiki:Twister (game)",
+   "subject_key": "twister",
+   "deck": "toys-boardgames-1",
+   "title": "Twister",
+   "subtitle": "Renkli dairelerde beden oyunu",
+   "title_lang": "tr",
+   "popularity": 70,
+   "tags": [],
+   "source_url": "https://en.wikipedia.org/wiki/Twister_(game)",
+   "release_year": "1966",
+   "sources": {
+    "release_year": "https://en.wikipedia.org/wiki/Twister_(game)"
+   }
+  },
+  {
+   "external_key": "enwiki:Connect Four",
+   "subject_key": "connect-four",
+   "deck": "toys-boardgames-1",
+   "title": "Connect Four",
+   "subtitle": "Dikey ızgarada dörtlü dizme oyunu",
+   "title_lang": "tr",
+   "popularity": 55,
+   "tags": [],
+   "source_url": "https://en.wikipedia.org/wiki/Connect_Four",
+   "release_year": "1974",
+   "sources": {
+    "release_year": "https://en.wikipedia.org/wiki/Connect_Four"
+   }
+  },
+  {
+   "external_key": "enwiki:Guess Who?",
+   "subject_key": "guess-who",
+   "deck": "toys-boardgames-1",
+   "title": "Guess Who?",
+   "subtitle": "Bil bakalım kim: yüz tahmin oyunu",
+   "title_lang": "tr",
+   "popularity": 60,
+   "tags": [],
+   "source_url": "https://en.wikipedia.org/wiki/Guess_Who%3F",
+   "release_year": "1979",
+   "sources": {
+    "release_year": "https://en.wikipedia.org/wiki/Guess_Who%3F"
+   }
+  },
+  {
+   "external_key": "enwiki:Jenga",
+   "subject_key": "jenga",
+   "deck": "toys-boardgames-1",
+   "title": "Jenga",
+   "subtitle": "Tahta blok kulesi oyunu",
+   "title_lang": "tr",
+   "popularity": 90,
+   "tags": [],
+   "source_url": "https://en.wikipedia.org/wiki/Jenga",
+   "release_year": "1983",
+   "sources": {
+    "release_year": "https://en.wikipedia.org/wiki/Jenga"
+   }
+  },
+  {
+   "external_key": "enwiki:Pictionary",
+   "subject_key": "pictionary",
+   "deck": "toys-boardgames-1",
+   "title": "Pictionary",
+   "subtitle": "Çizerek anlatma oyunu",
+   "title_lang": "tr",
+   "popularity": 60,
+   "tags": [],
+   "source_url": "https://en.wikipedia.org/wiki/Pictionary",
+   "release_year": "1985",
+   "sources": {
+    "release_year": "https://en.wikipedia.org/wiki/Pictionary"
+   }
+  },
+  {
+   "external_key": "enwiki:Taboo (game)",
+   "subject_key": "tabu",
+   "deck": "toys-boardgames-1",
+   "title": "Tabu",
+   "subtitle": "Yasak kelimelerle anlatma oyunu",
+   "title_lang": "tr",
+   "popularity": 90,
+   "tags": [],
+   "source_url": "https://en.wikipedia.org/wiki/Taboo_(game)",
+   "release_year": "1989",
+   "sources": {
+    "release_year": "https://en.wikipedia.org/wiki/Taboo_(game)"
+   }
+  },
+  {
+   "external_key": "enwiki:Catan",
+   "subject_key": "catan",
+   "deck": "toys-boardgames-1",
+   "title": "Catan",
+   "subtitle": "Ada kolonileri strateji oyunu",
+   "title_lang": "tr",
+   "popularity": 60,
+   "tags": [],
+   "source_url": "https://en.wikipedia.org/wiki/Catan",
+   "release_year": "1995",
+   "sources": {
+    "release_year": "https://en.wikipedia.org/wiki/Catan"
+   }
+  }
+ ]
+}

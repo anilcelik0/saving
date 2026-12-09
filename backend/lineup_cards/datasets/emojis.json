@@ -1,0 +1,219 @@
+{
+ "card_type": "emojis",
+ "definition": {
+  "key": "emojis",
+  "name": "Emoji",
+  "emoji": "😀",
+  "description": "Tanınmış emojiler; karakterin Unicode'a eklendiği yıl (Emojipedia).",
+  "attributes": [
+   {
+    "key": "unicode_year",
+    "name": "Unicode'a eklenme yılı",
+    "value_type": "date",
+    "unit": "",
+    "decimal_places": 0,
+    "lower_label": "daha eski",
+    "higher_label": "daha yeni",
+    "required": true
+   }
+  ],
+  "fields": []
+ },
+ "decks": [
+  {
+   "key": "emojis-emojis-1",
+   "name": "Emojiler",
+   "category": [
+    "Kültür",
+    "Popüler kültür",
+    "Emojiler"
+   ],
+   "attributes": [
+    "unicode_year"
+   ],
+   "price": null
+  }
+ ],
+ "cards": [
+  {
+   "external_key": "emojipedia:red-heart",
+   "subject_key": "emoji-red-heart",
+   "deck": "emojis-emojis-1",
+   "title": "❤️ Kırmızı kalp",
+   "subtitle": "Red Heart",
+   "title_lang": "tr",
+   "popularity": 95,
+   "tags": [],
+   "source_url": "https://emojipedia.org/red-heart",
+   "unicode_year": "1993",
+   "sources": {
+    "unicode_year": "https://emojipedia.org/red-heart"
+   }
+  },
+  {
+   "external_key": "emojipedia:hot-beverage",
+   "subject_key": "emoji-hot-beverage",
+   "deck": "emojis-emojis-1",
+   "title": "☕ Sıcak içecek",
+   "subtitle": "Hot Beverage",
+   "title_lang": "tr",
+   "popularity": 80,
+   "tags": [],
+   "source_url": "https://emojipedia.org/hot-beverage",
+   "unicode_year": "2003",
+   "sources": {
+    "unicode_year": "https://emojipedia.org/hot-beverage"
+   }
+  },
+  {
+   "external_key": "emojipedia:face-with-tears-of-joy",
+   "subject_key": "emoji-face-with-tears-of-joy",
+   "deck": "emojis-emojis-1",
+   "title": "😂 Sevinç gözyaşları",
+   "subtitle": "Face with Tears of Joy",
+   "title_lang": "tr",
+   "popularity": 95,
+   "tags": [],
+   "source_url": "https://emojipedia.org/face-with-tears-of-joy",
+   "unicode_year": "2010",
+   "sources": {
+    "unicode_year": "https://emojipedia.org/face-with-tears-of-joy"
+   }
+  },
+  {
+   "external_key": "emojipedia:thinking-face",
+   "subject_key": "emoji-thinking-face",
+   "deck": "emojis-emojis-1",
+   "title": "🤔 Düşünen yüz",
+   "subtitle": "Thinking Face",
+   "title_lang": "tr",
+   "popularity": 90,
+   "tags": [],
+   "source_url": "https://emojipedia.org/thinking-face",
+   "unicode_year": "2015",
+   "sources": {
+    "unicode_year": "https://emojipedia.org/thinking-face"
+   }
+  },
+  {
+   "external_key": "emojipedia:unicorn",
+   "subject_key": "emoji-unicorn",
+   "deck": "emojis-emojis-1",
+   "title": "🦄 Tek boynuzlu at",
+   "subtitle": "Unicorn",
+   "title_lang": "tr",
+   "popularity": 80,
+   "tags": [],
+   "source_url": "https://emojipedia.org/unicorn",
+   "unicode_year": "2015",
+   "sources": {
+    "unicode_year": "https://emojipedia.org/unicorn"
+   }
+  },
+  {
+   "external_key": "emojipedia:rolling-on-the-floor-laughing",
+   "subject_key": "emoji-rolling-on-the-floor-laughing",
+   "deck": "emojis-emojis-1",
+   "title": "🤣 Yerlere yatarak gülen yüz",
+   "subtitle": "Rolling on the Floor Laughing",
+   "title_lang": "tr",
+   "popularity": 90,
+   "tags": [],
+   "source_url": "https://emojipedia.org/rolling-on-the-floor-laughing",
+   "unicode_year": "2016",
+   "sources": {
+    "unicode_year": "https://emojipedia.org/rolling-on-the-floor-laughing"
+   }
+  },
+  {
+   "external_key": "emojipedia:exploding-head",
+   "subject_key": "emoji-exploding-head",
+   "deck": "emojis-emojis-1",
+   "title": "🤯 Kafası patlayan yüz",
+   "subtitle": "Exploding Head",
+   "title_lang": "tr",
+   "popularity": 80,
+   "tags": [],
+   "source_url": "https://emojipedia.org/exploding-head",
+   "unicode_year": "2017",
+   "sources": {
+    "unicode_year": "https://emojipedia.org/exploding-head"
+   }
+  },
+  {
+   "external_key": "emojipedia:partying-face",
+   "subject_key": "emoji-partying-face",
+   "deck": "emojis-emojis-1",
+   "title": "🥳 Parti yapan yüz",
+   "subtitle": "Partying Face",
+   "title_lang": "tr",
+   "popularity": 85,
+   "tags": [],
+   "source_url": "https://emojipedia.org/partying-face",
+   "unicode_year": "2018",
+   "sources": {
+    "unicode_year": "https://emojipedia.org/partying-face"
+   }
+  },
+  {
+   "external_key": "emojipedia:yawning-face",
+   "subject_key": "emoji-yawning-face",
+   "deck": "emojis-emojis-1",
+   "title": "🥱 Esneyen yüz",
+   "subtitle": "Yawning Face",
+   "title_lang": "tr",
+   "popularity": 80,
+   "tags": [],
+   "source_url": "https://emojipedia.org/yawning-face",
+   "unicode_year": "2019",
+   "sources": {
+    "unicode_year": "https://emojipedia.org/yawning-face"
+   }
+  },
+  {
+   "external_key": "emojipedia:smiling-face-with-tear",
+   "subject_key": "emoji-smiling-face-with-tear",
+   "deck": "emojis-emojis-1",
+   "title": "🥲 Gözü yaşlı gülümseyen yüz",
+   "subtitle": "Smiling Face with Tear",
+   "title_lang": "tr",
+   "popularity": 85,
+   "tags": [],
+   "source_url": "https://emojipedia.org/smiling-face-with-tear",
+   "unicode_year": "2020",
+   "sources": {
+    "unicode_year": "https://emojipedia.org/smiling-face-with-tear"
+   }
+  },
+  {
+   "external_key": "emojipedia:melting-face",
+   "subject_key": "emoji-melting-face",
+   "deck": "emojis-emojis-1",
+   "title": "🫠 Eriyen yüz",
+   "subtitle": "Melting Face",
+   "title_lang": "tr",
+   "popularity": 75,
+   "tags": [],
+   "source_url": "https://emojipedia.org/melting-face",
+   "unicode_year": "2021",
+   "sources": {
+    "unicode_year": "https://emojipedia.org/melting-face"
+   }
+  },
+  {
+   "external_key": "emojipedia:shaking-face",
+   "subject_key": "emoji-shaking-face",
+   "deck": "emojis-emojis-1",
+   "title": "🫨 Titreyen yüz",
+   "subtitle": "Shaking Face",
+   "title_lang": "tr",
+   "popularity": 65,
+   "tags": [],
+   "source_url": "https://emojipedia.org/shaking-face",
+   "unicode_year": "2022",
+   "sources": {
+    "unicode_year": "https://emojipedia.org/shaking-face"
+   }
+  }
+ ]
+}

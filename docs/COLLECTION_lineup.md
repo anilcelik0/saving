@@ -143,7 +143,7 @@ Durum: bekliyor · toplanıyor · yüklendi (deste / kart). Sıra = HIERARCHY s�
 | 5.2 | unesco | UNESCO Dünya Mirası | yüklendi (3 / 36) |
 | 5.3 | languages | Dünya dilleri | yüklendi (3 / 36; Türk dilleri ana dil, dünya L1+L2) |
 | 5.4 | characters | Çizgi roman ve animasyon karakterleri | toplanıyor |
-| 5.5 | toys / festivals / emojis | Oyuncaklar ve kutu oyunları, Festivaller, Emojiler (3 dosya) | toplanıyor |
+| 5.5 | toys / festivals / emojis | Oyuncaklar ve kutu oyunları, Festivaller, Emojiler (3 dosya) | yüklendi (6 / 72) |
 | 6.1 | brands | Markalar | toplanıyor |
 | 6.2 | viral_videos | Viral videolar | toplanıyor |
 | 6.3 | living | Ülkelerde yaşam | bekliyor |

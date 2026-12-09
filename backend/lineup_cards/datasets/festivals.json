@@ -1,0 +1,704 @@
+{
+ "card_type": "festivals",
+ "definition": {
+  "key": "festivals",
+  "name": "Festival",
+  "emoji": "🎪",
+  "description": "Türkiye ve dünyadan tanınmış festivaller; ilk düzenlenme yılı (Vikipedi).",
+  "attributes": [
+   {
+    "key": "first_held",
+    "name": "İlk düzenlenme yılı",
+    "value_type": "date",
+    "unit": "",
+    "decimal_places": 0,
+    "lower_label": "daha eski",
+    "higher_label": "daha yeni",
+    "required": true
+   }
+  ],
+  "fields": []
+ },
+ "decks": [
+  {
+   "key": "festivals-turkey-1",
+   "name": "Türkiye",
+   "category": [
+    "Kültür",
+    "Popüler kültür",
+    "Festivaller",
+    "Türkiye"
+   ],
+   "attributes": [
+    "first_held"
+   ],
+   "price": null
+  },
+  {
+   "key": "festivals-world-1",
+   "name": "Dünya",
+   "category": [
+    "Kültür",
+    "Popüler kültür",
+    "Festivaller",
+    "Dünya"
+   ],
+   "attributes": [
+    "first_held"
+   ],
+   "price": null
+  },
+  {
+   "key": "festivals-world-2",
+   "name": "Dünya 2",
+   "category": [
+    "Kültür",
+    "Popüler kültür",
+    "Festivaller",
+    "Dünya"
+   ],
+   "attributes": [
+    "first_held"
+   ],
+   "price": null
+  }
+ ],
+ "cards": [
+  {
+   "external_key": "trwiki:Uluslararası Bursa Festivali",
+   "subject_key": "bursa-festivali",
+   "deck": "festivals-turkey-1",
+   "title": "Uluslararası Bursa Festivali",
+   "subtitle": "Bursa · sanat festivali",
+   "title_lang": "tr",
+   "popularity": 40,
+   "tags": [
+    "Tür: Sanat"
+   ],
+   "source_url": "https://tr.wikipedia.org/wiki/Uluslararası_Bursa_Festivali",
+   "first_held": "1962",
+   "sources": {
+    "first_held": "https://tr.wikipedia.org/wiki/Uluslararası_Bursa_Festivali"
+   }
+  },
+  {
+   "external_key": "trwiki:Altın Koza Film Festivali",
+   "subject_key": "altin-koza",
+   "deck": "festivals-turkey-1",
+   "title": "Altın Koza Film Festivali",
+   "subtitle": "Adana",
+   "title_lang": "tr",
+   "popularity": 65,
+   "tags": [
+    "Tür: Film"
+   ],
+   "source_url": "https://tr.wikipedia.org/wiki/Altın_Koza_Film_Festivali",
+   "first_held": "1969",
+   "sources": {
+    "first_held": "https://tr.wikipedia.org/wiki/Altın_Koza_Film_Festivali"
+   }
+  },
+  {
+   "external_key": "trwiki:İstanbul Müzik Festivali",
+   "subject_key": "istanbul-muzik-festivali",
+   "deck": "festivals-turkey-1",
+   "title": "İstanbul Müzik Festivali",
+   "subtitle": "İKSV · klasik müzik",
+   "title_lang": "tr",
+   "popularity": 55,
+   "tags": [
+    "Tür: Müzik"
+   ],
+   "source_url": "https://tr.wikipedia.org/wiki/İstanbul_Müzik_Festivali",
+   "first_held": "1973",
+   "sources": {
+    "first_held": "https://tr.wikipedia.org/wiki/İstanbul_Müzik_Festivali"
+   }
+  },
+  {
+   "external_key": "trwiki:TRT Uluslararası 23 Nisan Çocuk Şenliği",
+   "subject_key": "trt-23-nisan-cocuk-senligi",
+   "deck": "festivals-turkey-1",
+   "title": "TRT 23 Nisan Çocuk Şenliği",
+   "subtitle": "Dünyadan çocuk toplulukları Türkiye'de",
+   "title_lang": "tr",
+   "popularity": 75,
+   "tags": [
+    "Tür: Halk"
+   ],
+   "source_url": "https://tr.wikipedia.org/wiki/TRT_Uluslararası_23_Nisan_Çocuk_Şenliği",
+   "first_held": "1979",
+   "sources": {
+    "first_held": "https://tr.wikipedia.org/wiki/TRT_Uluslararası_23_Nisan_Çocuk_Şenliği"
+   }
+  },
+  {
+   "external_key": "trwiki:İstanbul Film Festivali",
+   "subject_key": "istanbul-film-festivali",
+   "deck": "festivals-turkey-1",
+   "title": "İstanbul Film Festivali",
+   "subtitle": "İKSV · Altın Lale ödülleri",
+   "title_lang": "tr",
+   "popularity": 70,
+   "tags": [
+    "Tür: Film"
+   ],
+   "source_url": "https://tr.wikipedia.org/wiki/İstanbul_Film_Festivali",
+   "first_held": "1982",
+   "sources": {
+    "first_held": "https://tr.wikipedia.org/wiki/İstanbul_Film_Festivali"
+   }
+  },
+  {
+   "external_key": "trwiki:Uluslararası İzmir Festivali",
+   "subject_key": "izmir-festivali",
+   "deck": "festivals-turkey-1",
+   "title": "Uluslararası İzmir Festivali",
+   "subtitle": "İzmir, Efes · müzik ve dans",
+   "title_lang": "tr",
+   "popularity": 40,
+   "tags": [
+    "Tür: Sanat"
+   ],
+   "source_url": "https://tr.wikipedia.org/wiki/Uluslararası_İzmir_Festivali",
+   "first_held": "1987",
+   "sources": {
+    "first_held": "https://tr.wikipedia.org/wiki/Uluslararası_İzmir_Festivali"
+   }
+  },
+  {
+   "external_key": "trwiki:İstanbul Bienali",
+   "subject_key": "istanbul-bienali",
+   "deck": "festivals-turkey-1",
+   "title": "İstanbul Bienali",
+   "subtitle": "İKSV · çağdaş sanat",
+   "title_lang": "tr",
+   "popularity": 60,
+   "tags": [
+    "Tür: Sanat"
+   ],
+   "source_url": "https://tr.wikipedia.org/wiki/İstanbul_Bienali",
+   "first_held": "1987",
+   "sources": {
+    "first_held": "https://tr.wikipedia.org/wiki/İstanbul_Bienali"
+   }
+  },
+  {
+   "external_key": "trwiki:Ankara Uluslararası Film Festivali",
+   "subject_key": "ankara-film-festivali",
+   "deck": "festivals-turkey-1",
+   "title": "Ankara Film Festivali",
+   "subtitle": "Ankara · sinema",
+   "title_lang": "tr",
+   "popularity": 50,
+   "tags": [
+    "Tür: Film"
+   ],
+   "source_url": "https://tr.wikipedia.org/wiki/Ankara_Uluslararası_Film_Festivali",
+   "first_held": "1988",
+   "sources": {
+    "first_held": "https://tr.wikipedia.org/wiki/Ankara_Uluslararası_Film_Festivali"
+   }
+  },
+  {
+   "external_key": "trwiki:İstanbul Tiyatro Festivali",
+   "subject_key": "istanbul-tiyatro-festivali",
+   "deck": "festivals-turkey-1",
+   "title": "İstanbul Tiyatro Festivali",
+   "subtitle": "İKSV · tiyatro",
+   "title_lang": "tr",
+   "popularity": 55,
+   "tags": [
+    "Tür: Sanat"
+   ],
+   "source_url": "https://tr.wikipedia.org/wiki/İstanbul_Tiyatro_Festivali",
+   "first_held": "1989",
+   "sources": {
+    "first_held": "https://tr.wikipedia.org/wiki/İstanbul_Tiyatro_Festivali"
+   }
+  },
+  {
+   "external_key": "trwiki:Akbank Caz Festivali",
+   "subject_key": "akbank-caz-festivali",
+   "deck": "festivals-turkey-1",
+   "title": "Akbank Caz Festivali",
+   "subtitle": "İstanbul · caz",
+   "title_lang": "tr",
+   "popularity": 50,
+   "tags": [
+    "Tür: Müzik"
+   ],
+   "source_url": "https://tr.wikipedia.org/wiki/Akbank_Caz_Festivali",
+   "first_held": "1991",
+   "sources": {
+    "first_held": "https://tr.wikipedia.org/wiki/Akbank_Caz_Festivali"
+   }
+  },
+  {
+   "external_key": "trwiki:Aspendos Uluslararası Opera ve Bale Festivali",
+   "subject_key": "aspendos-festivali",
+   "deck": "festivals-turkey-1",
+   "title": "Aspendos Opera ve Bale Festivali",
+   "subtitle": "Antalya · antik tiyatroda",
+   "title_lang": "tr",
+   "popularity": 55,
+   "tags": [
+    "Tür: Müzik"
+   ],
+   "source_url": "https://tr.wikipedia.org/wiki/Aspendos_Uluslararası_Opera_ve_Bale_Festivali",
+   "first_held": "1994",
+   "sources": {
+    "first_held": "https://tr.wikipedia.org/wiki/Aspendos_Uluslararası_Opera_ve_Bale_Festivali"
+   }
+  },
+  {
+   "external_key": "trwiki:Rock'n Coke",
+   "subject_key": "rockn-coke",
+   "deck": "festivals-turkey-1",
+   "title": "Rock'n Coke",
+   "subtitle": "İstanbul · rock festivali",
+   "title_lang": "tr",
+   "popularity": 60,
+   "tags": [
+    "Tür: Müzik"
+   ],
+   "source_url": "https://tr.wikipedia.org/wiki/Rock'n_Coke",
+   "first_held": "2003",
+   "sources": {
+    "first_held": "https://tr.wikipedia.org/wiki/Rock'n_Coke"
+   }
+  },
+  {
+   "external_key": "enwiki:Oktoberfest",
+   "subject_key": "oktoberfest",
+   "deck": "festivals-world-1",
+   "title": "Oktoberfest",
+   "subtitle": "Münih · bira festivali",
+   "title_lang": "tr",
+   "popularity": 90,
+   "tags": [
+    "Tür: Halk",
+    "Kıta: Avrupa"
+   ],
+   "source_url": "https://en.wikipedia.org/wiki/Oktoberfest",
+   "first_held": "1810",
+   "sources": {
+    "first_held": "https://en.wikipedia.org/wiki/Oktoberfest"
+   }
+  },
+  {
+   "external_key": "enwiki:Venice Film Festival",
+   "subject_key": "venedik-film-festivali",
+   "deck": "festivals-world-1",
+   "title": "Venedik Film Festivali",
+   "subtitle": "İtalya · Altın Aslan",
+   "title_lang": "tr",
+   "popularity": 75,
+   "tags": [
+    "Tür: Film",
+    "Kıta: Avrupa"
+   ],
+   "source_url": "https://en.wikipedia.org/wiki/Venice_Film_Festival",
+   "first_held": "1932",
+   "sources": {
+    "first_held": "https://en.wikipedia.org/wiki/Venice_Film_Festival"
+   }
+  },
+  {
+   "external_key": "enwiki:La Tomatina",
+   "subject_key": "la-tomatina",
+   "deck": "festivals-world-1",
+   "title": "La Tomatina",
+   "subtitle": "Buñol, İspanya · domates savaşı",
+   "title_lang": "tr",
+   "popularity": 70,
+   "tags": [
+    "Tür: Halk",
+    "Kıta: Avrupa"
+   ],
+   "source_url": "https://en.wikipedia.org/wiki/La_Tomatina",
+   "first_held": "1945",
+   "sources": {
+    "first_held": "https://en.wikipedia.org/wiki/La_Tomatina"
+   }
+  },
+  {
+   "external_key": "enwiki:Cannes Film Festival",
+   "subject_key": "cannes-film-festivali",
+   "deck": "festivals-world-1",
+   "title": "Cannes Film Festivali",
+   "subtitle": "Fransa · Altın Palmiye",
+   "title_lang": "tr",
+   "popularity": 90,
+   "tags": [
+    "Tür: Film",
+    "Kıta: Avrupa"
+   ],
+   "source_url": "https://en.wikipedia.org/wiki/Cannes_Film_Festival",
+   "first_held": "1946",
+   "sources": {
+    "first_held": "https://en.wikipedia.org/wiki/Cannes_Film_Festival"
+   }
+  },
+  {
+   "external_key": "enwiki:Berlin International Film Festival",
+   "subject_key": "berlinale",
+   "deck": "festivals-world-1",
+   "title": "Berlin Film Festivali",
+   "subtitle": "Berlinale · Altın Ayı",
+   "title_lang": "tr",
+   "popularity": 70,
+   "tags": [
+    "Tür: Film",
+    "Kıta: Avrupa"
+   ],
+   "source_url": "https://en.wikipedia.org/wiki/Berlin_International_Film_Festival",
+   "first_held": "1951",
+   "sources": {
+    "first_held": "https://en.wikipedia.org/wiki/Berlin_International_Film_Festival"
+   }
+  },
+  {
+   "external_key": "enwiki:Woodstock",
+   "subject_key": "woodstock",
+   "deck": "festivals-world-1",
+   "title": "Woodstock",
+   "subtitle": "New York eyaleti · rock festivali",
+   "title_lang": "tr",
+   "popularity": 85,
+   "tags": [
+    "Tür: Müzik",
+    "Kıta: Kuzey Amerika"
+   ],
+   "source_url": "https://en.wikipedia.org/wiki/Woodstock",
+   "first_held": "1969",
+   "sources": {
+    "first_held": "https://en.wikipedia.org/wiki/Woodstock"
+   }
+  },
+  {
+   "external_key": "enwiki:Glastonbury Festival",
+   "subject_key": "glastonbury",
+   "deck": "festivals-world-1",
+   "title": "Glastonbury",
+   "subtitle": "İngiltere · müzik festivali",
+   "title_lang": "tr",
+   "popularity": 65,
+   "tags": [
+    "Tür: Müzik",
+    "Kıta: Avrupa"
+   ],
+   "source_url": "https://en.wikipedia.org/wiki/Glastonbury_Festival",
+   "first_held": "1970",
+   "sources": {
+    "first_held": "https://en.wikipedia.org/wiki/Glastonbury_Festival"
+   }
+  },
+  {
+   "external_key": "enwiki:Sundance Film Festival",
+   "subject_key": "sundance",
+   "deck": "festivals-world-1",
+   "title": "Sundance Film Festivali",
+   "subtitle": "ABD · bağımsız sinema",
+   "title_lang": "tr",
+   "popularity": 60,
+   "tags": [
+    "Tür: Film",
+    "Kıta: Kuzey Amerika"
+   ],
+   "source_url": "https://en.wikipedia.org/wiki/Sundance_Film_Festival",
+   "first_held": "1978",
+   "sources": {
+    "first_held": "https://en.wikipedia.org/wiki/Sundance_Film_Festival"
+   }
+  },
+  {
+   "external_key": "enwiki:Rock in Rio",
+   "subject_key": "rock-in-rio",
+   "deck": "festivals-world-1",
+   "title": "Rock in Rio",
+   "subtitle": "Rio de Janeiro · müzik festivali",
+   "title_lang": "tr",
+   "popularity": 65,
+   "tags": [
+    "Tür: Müzik",
+    "Kıta: Güney Amerika"
+   ],
+   "source_url": "https://en.wikipedia.org/wiki/Rock_in_Rio",
+   "first_held": "1985",
+   "sources": {
+    "first_held": "https://en.wikipedia.org/wiki/Rock_in_Rio"
+   }
+  },
+  {
+   "external_key": "enwiki:Burning Man",
+   "subject_key": "burning-man",
+   "deck": "festivals-world-1",
+   "title": "Burning Man",
+   "subtitle": "Nevada çölü · sanat buluşması",
+   "title_lang": "tr",
+   "popularity": 60,
+   "tags": [
+    "Tür: Sanat",
+    "Kıta: Kuzey Amerika"
+   ],
+   "source_url": "https://en.wikipedia.org/wiki/Burning_Man",
+   "first_held": "1986",
+   "sources": {
+    "first_held": "https://en.wikipedia.org/wiki/Burning_Man"
+   }
+  },
+  {
+   "external_key": "enwiki:Lollapalooza",
+   "subject_key": "lollapalooza",
+   "deck": "festivals-world-1",
+   "title": "Lollapalooza",
+   "subtitle": "Chicago · müzik festivali",
+   "title_lang": "tr",
+   "popularity": 55,
+   "tags": [
+    "Tür: Müzik",
+    "Kıta: Kuzey Amerika"
+   ],
+   "source_url": "https://en.wikipedia.org/wiki/Lollapalooza",
+   "first_held": "1991",
+   "sources": {
+    "first_held": "https://en.wikipedia.org/wiki/Lollapalooza"
+   }
+  },
+  {
+   "external_key": "enwiki:Coachella",
+   "subject_key": "coachella",
+   "deck": "festivals-world-1",
+   "title": "Coachella",
+   "subtitle": "Kaliforniya · müzik festivali",
+   "title_lang": "tr",
+   "popularity": 75,
+   "tags": [
+    "Tür: Müzik",
+    "Kıta: Kuzey Amerika"
+   ],
+   "source_url": "https://en.wikipedia.org/wiki/Coachella",
+   "first_held": "1999",
+   "sources": {
+    "first_held": "https://en.wikipedia.org/wiki/Coachella"
+   }
+  },
+  {
+   "external_key": "enwiki:Bayreuth Festival",
+   "subject_key": "bayreuth-festivali",
+   "deck": "festivals-world-2",
+   "title": "Bayreuth Festivali",
+   "subtitle": "Almanya · Wagner operaları",
+   "title_lang": "tr",
+   "popularity": 35,
+   "tags": [
+    "Tür: Müzik",
+    "Kıta: Avrupa"
+   ],
+   "source_url": "https://en.wikipedia.org/wiki/Bayreuth_Festival",
+   "first_held": "1876",
+   "sources": {
+    "first_held": "https://en.wikipedia.org/wiki/Bayreuth_Festival"
+   }
+  },
+  {
+   "external_key": "enwiki:Edinburgh Festival Fringe",
+   "subject_key": "edinburgh-fringe",
+   "deck": "festivals-world-2",
+   "title": "Edinburgh Fringe",
+   "subtitle": "İskoçya · sahne sanatları",
+   "title_lang": "tr",
+   "popularity": 45,
+   "tags": [
+    "Tür: Sanat",
+    "Kıta: Avrupa"
+   ],
+   "source_url": "https://en.wikipedia.org/wiki/Edinburgh_Festival_Fringe",
+   "first_held": "1947",
+   "sources": {
+    "first_held": "https://en.wikipedia.org/wiki/Edinburgh_Festival_Fringe"
+   }
+  },
+  {
+   "external_key": "enwiki:Sapporo Snow Festival",
+   "subject_key": "sapporo-kar-festivali",
+   "deck": "festivals-world-2",
+   "title": "Sapporo Kar Festivali",
+   "subtitle": "Japonya · kar heykelleri",
+   "title_lang": "tr",
+   "popularity": 45,
+   "tags": [
+    "Tür: Halk",
+    "Kıta: Asya"
+   ],
+   "source_url": "https://en.wikipedia.org/wiki/Sapporo_Snow_Festival",
+   "first_held": "1950",
+   "sources": {
+    "first_held": "https://en.wikipedia.org/wiki/Sapporo_Snow_Festival"
+   }
+  },
+  {
+   "external_key": "enwiki:Sanremo Music Festival",
+   "subject_key": "sanremo",
+   "deck": "festivals-world-2",
+   "title": "Sanremo Müzik Festivali",
+   "subtitle": "İtalya · şarkı yarışması",
+   "title_lang": "tr",
+   "popularity": 50,
+   "tags": [
+    "Tür: Müzik",
+    "Kıta: Avrupa"
+   ],
+   "source_url": "https://en.wikipedia.org/wiki/Sanremo_Music_Festival",
+   "first_held": "1951",
+   "sources": {
+    "first_held": "https://en.wikipedia.org/wiki/Sanremo_Music_Festival"
+   }
+  },
+  {
+   "external_key": "enwiki:Montreux Jazz Festival",
+   "subject_key": "montreux-caz-festivali",
+   "deck": "festivals-world-2",
+   "title": "Montreux Caz Festivali",
+   "subtitle": "İsviçre · caz",
+   "title_lang": "tr",
+   "popularity": 50,
+   "tags": [
+    "Tür: Müzik",
+    "Kıta: Avrupa"
+   ],
+   "source_url": "https://en.wikipedia.org/wiki/Montreux_Jazz_Festival",
+   "first_held": "1967",
+   "sources": {
+    "first_held": "https://en.wikipedia.org/wiki/Montreux_Jazz_Festival"
+   }
+  },
+  {
+   "external_key": "enwiki:Isle of Wight Festival",
+   "subject_key": "isle-of-wight-festivali",
+   "deck": "festivals-world-2",
+   "title": "Isle of Wight Festivali",
+   "subtitle": "İngiltere · müzik festivali",
+   "title_lang": "tr",
+   "popularity": 40,
+   "tags": [
+    "Tür: Müzik",
+    "Kıta: Avrupa"
+   ],
+   "source_url": "https://en.wikipedia.org/wiki/Isle_of_Wight_Festival",
+   "first_held": "1968",
+   "sources": {
+    "first_held": "https://en.wikipedia.org/wiki/Isle_of_Wight_Festival"
+   }
+  },
+  {
+   "external_key": "enwiki:Roskilde Festival",
+   "subject_key": "roskilde",
+   "deck": "festivals-world-2",
+   "title": "Roskilde Festivali",
+   "subtitle": "Danimarka · müzik festivali",
+   "title_lang": "tr",
+   "popularity": 40,
+   "tags": [
+    "Tür: Müzik",
+    "Kıta: Avrupa"
+   ],
+   "source_url": "https://en.wikipedia.org/wiki/Roskilde_Festival",
+   "first_held": "1971",
+   "sources": {
+    "first_held": "https://en.wikipedia.org/wiki/Roskilde_Festival"
+   }
+  },
+  {
+   "external_key": "enwiki:Albuquerque International Balloon Fiesta",
+   "subject_key": "albuquerque-balon-festivali",
+   "deck": "festivals-world-2",
+   "title": "Albuquerque Balon Festivali",
+   "subtitle": "New Mexico · sıcak hava balonları",
+   "title_lang": "tr",
+   "popularity": 40,
+   "tags": [
+    "Tür: Halk",
+    "Kıta: Kuzey Amerika"
+   ],
+   "source_url": "https://en.wikipedia.org/wiki/Albuquerque_International_Balloon_Fiesta",
+   "first_held": "1972",
+   "sources": {
+    "first_held": "https://en.wikipedia.org/wiki/Albuquerque_International_Balloon_Fiesta"
+   }
+  },
+  {
+   "external_key": "enwiki:Toronto International Film Festival",
+   "subject_key": "toronto-film-festivali",
+   "deck": "festivals-world-2",
+   "title": "Toronto Film Festivali",
+   "subtitle": "Kanada · sinema",
+   "title_lang": "tr",
+   "popularity": 50,
+   "tags": [
+    "Tür: Film",
+    "Kıta: Kuzey Amerika"
+   ],
+   "source_url": "https://en.wikipedia.org/wiki/Toronto_International_Film_Festival",
+   "first_held": "1976",
+   "sources": {
+    "first_held": "https://en.wikipedia.org/wiki/Toronto_International_Film_Festival"
+   }
+  },
+  {
+   "external_key": "enwiki:Wacken Open Air",
+   "subject_key": "wacken",
+   "deck": "festivals-world-2",
+   "title": "Wacken Open Air",
+   "subtitle": "Almanya · metal festivali",
+   "title_lang": "tr",
+   "popularity": 45,
+   "tags": [
+    "Tür: Müzik",
+    "Kıta: Avrupa"
+   ],
+   "source_url": "https://en.wikipedia.org/wiki/Wacken_Open_Air",
+   "first_held": "1990",
+   "sources": {
+    "first_held": "https://en.wikipedia.org/wiki/Wacken_Open_Air"
+   }
+  },
+  {
+   "external_key": "enwiki:Sziget Festival",
+   "subject_key": "sziget",
+   "deck": "festivals-world-2",
+   "title": "Sziget Festivali",
+   "subtitle": "Budapeşte · müzik festivali",
+   "title_lang": "tr",
+   "popularity": 45,
+   "tags": [
+    "Tür: Müzik",
+    "Kıta: Avrupa"
+   ],
+   "source_url": "https://en.wikipedia.org/wiki/Sziget_Festival",
+   "first_held": "1993",
+   "sources": {
+    "first_held": "https://en.wikipedia.org/wiki/Sziget_Festival"
+   }
+  },
+  {
+   "external_key": "enwiki:Exit (festival)",
+   "subject_key": "exit-festivali",
+   "deck": "festivals-world-2",
+   "title": "EXIT Festivali",
+   "subtitle": "Novi Sad, Sırbistan · müzik",
+   "title_lang": "tr",
+   "popularity": 40,
+   "tags": [
+    "Tür: Müzik",
+    "Kıta: Avrupa"
+   ],
+   "source_url": "https://en.wikipedia.org/wiki/Exit_(festival)",
+   "first_held": "2000",
+   "sources": {
+    "first_held": "https://en.wikipedia.org/wiki/Exit_(festival)"
+   }
+  }
+ ]
+}
