@@ -1,0 +1,898 @@
+{
+ "card_type": "clubs",
+ "definition": {
+  "key": "clubs",
+  "name": "Futbol kulübü",
+  "emoji": "⚽",
+  "description": "Türk ve Avrupa futbol kulüpleri; kuruluş yılına göre sıralanır.",
+  "attributes": [
+   {
+    "key": "founding_year",
+    "name": "Kuruluş yılı",
+    "value_type": "date",
+    "unit": "",
+    "decimal_places": 0,
+    "lower_label": "daha eski",
+    "higher_label": "daha yeni",
+    "required": true
+   }
+  ],
+  "fields": []
+ },
+ "decks": [
+  {
+   "key": "clubs-tr-1",
+   "name": "Türk kulüpleri",
+   "category": [
+    "Spor",
+    "Futbol",
+    "Kulüpler",
+    "Türk kulüpleri"
+   ],
+   "attributes": [
+    "founding_year"
+   ],
+   "price": null
+  },
+  {
+   "key": "clubs-tr-2",
+   "name": "Türk kulüpleri 2",
+   "category": [
+    "Spor",
+    "Futbol",
+    "Kulüpler",
+    "Türk kulüpleri"
+   ],
+   "attributes": [
+    "founding_year"
+   ],
+   "price": null
+  },
+  {
+   "key": "clubs-europe-1",
+   "name": "Avrupa kulüpleri",
+   "category": [
+    "Spor",
+    "Futbol",
+    "Kulüpler",
+    "Avrupa kulüpleri"
+   ],
+   "attributes": [
+    "founding_year"
+   ],
+   "price": null
+  },
+  {
+   "key": "clubs-europe-2",
+   "name": "Avrupa kulüpleri 2",
+   "category": [
+    "Spor",
+    "Futbol",
+    "Kulüpler",
+    "Avrupa kulüpleri"
+   ],
+   "attributes": [
+    "founding_year"
+   ],
+   "price": null
+  }
+ ],
+ "cards": [
+  {
+   "external_key": "trwiki:Beşiktaş (futbol takımı)",
+   "subject_key": "besiktas",
+   "deck": "clubs-tr-1",
+   "title": "Beşiktaş",
+   "subtitle": "İstanbul",
+   "title_lang": "tr",
+   "popularity": 98,
+   "tags": [
+    "Ülke: Türkiye"
+   ],
+   "source_url": "https://tr.wikipedia.org/wiki/Be%C5%9Fikta%C5%9F_(futbol_tak%C4%B1m%C4%B1)",
+   "founding_year": "1903",
+   "sources": {
+    "founding_year": "https://tr.wikipedia.org/wiki/Be%C5%9Fikta%C5%9F_(futbol_tak%C4%B1m%C4%B1)"
+   }
+  },
+  {
+   "external_key": "trwiki:Fenerbahçe (futbol takımı)",
+   "subject_key": "fenerbahce",
+   "deck": "clubs-tr-1",
+   "title": "Fenerbahçe",
+   "subtitle": "İstanbul",
+   "title_lang": "tr",
+   "popularity": 98,
+   "tags": [
+    "Ülke: Türkiye"
+   ],
+   "source_url": "https://tr.wikipedia.org/wiki/Fenerbah%C3%A7e_(futbol_tak%C4%B1m%C4%B1)",
+   "founding_year": "1907",
+   "sources": {
+    "founding_year": "https://tr.wikipedia.org/wiki/Fenerbah%C3%A7e_(futbol_tak%C4%B1m%C4%B1)"
+   }
+  },
+  {
+   "external_key": "trwiki:MKE Ankaragücü GSK",
+   "subject_key": "ankaragucu",
+   "deck": "clubs-tr-1",
+   "title": "Ankaragücü",
+   "subtitle": "Ankara",
+   "title_lang": "tr",
+   "popularity": 80,
+   "tags": [
+    "Ülke: Türkiye"
+   ],
+   "source_url": "https://tr.wikipedia.org/wiki/MKE_Ankarag%C3%BCc%C3%BC_GSK",
+   "founding_year": "1910",
+   "sources": {
+    "founding_year": "https://tr.wikipedia.org/wiki/MKE_Ankarag%C3%BCc%C3%BC_GSK"
+   }
+  },
+  {
+   "external_key": "trwiki:Kasımpaşa SK",
+   "subject_key": "kasimpasa",
+   "deck": "clubs-tr-1",
+   "title": "Kasımpaşa",
+   "subtitle": "İstanbul",
+   "title_lang": "tr",
+   "popularity": 72,
+   "tags": [
+    "Ülke: Türkiye"
+   ],
+   "source_url": "https://tr.wikipedia.org/wiki/Kas%C4%B1mpa%C5%9Fa_SK",
+   "founding_year": "1921",
+   "sources": {
+    "founding_year": "https://tr.wikipedia.org/wiki/Kas%C4%B1mpa%C5%9Fa_SK"
+   }
+  },
+  {
+   "external_key": "trwiki:Göztepe SK",
+   "subject_key": "goztepe",
+   "deck": "clubs-tr-1",
+   "title": "Göztepe",
+   "subtitle": "İzmir",
+   "title_lang": "tr",
+   "popularity": 75,
+   "tags": [
+    "Ülke: Türkiye"
+   ],
+   "source_url": "https://tr.wikipedia.org/wiki/G%C3%B6ztepe_SK",
+   "founding_year": "1925",
+   "sources": {
+    "founding_year": "https://tr.wikipedia.org/wiki/G%C3%B6ztepe_SK"
+   }
+  },
+  {
+   "external_key": "trwiki:Fatih Karagümrük SK",
+   "subject_key": "fatih-karagumruk",
+   "deck": "clubs-tr-1",
+   "title": "Fatih Karagümrük",
+   "subtitle": "İstanbul",
+   "title_lang": "tr",
+   "popularity": 65,
+   "tags": [
+    "Ülke: Türkiye"
+   ],
+   "source_url": "https://tr.wikipedia.org/wiki/Fatih_Karag%C3%BCmr%C3%BCk_SK",
+   "founding_year": "1926",
+   "sources": {
+    "founding_year": "https://tr.wikipedia.org/wiki/Fatih_Karag%C3%BCmr%C3%BCk_SK"
+   }
+  },
+  {
+   "external_key": "trwiki:Adana Demirspor",
+   "subject_key": "adana-demirspor",
+   "deck": "clubs-tr-1",
+   "title": "Adana Demirspor",
+   "subtitle": "Adana",
+   "title_lang": "tr",
+   "popularity": 72,
+   "tags": [
+    "Ülke: Türkiye"
+   ],
+   "source_url": "https://tr.wikipedia.org/wiki/Adana_Demirspor",
+   "founding_year": "1940",
+   "sources": {
+    "founding_year": "https://tr.wikipedia.org/wiki/Adana_Demirspor"
+   }
+  },
+  {
+   "external_key": "trwiki:Çaykur Rizespor",
+   "subject_key": "rizespor",
+   "deck": "clubs-tr-1",
+   "title": "Çaykur Rizespor",
+   "subtitle": "Rize",
+   "title_lang": "tr",
+   "popularity": 72,
+   "tags": [
+    "Ülke: Türkiye"
+   ],
+   "source_url": "https://tr.wikipedia.org/wiki/%C3%87aykur_Rizespor",
+   "founding_year": "1953",
+   "sources": {
+    "founding_year": "https://tr.wikipedia.org/wiki/%C3%87aykur_Rizespor"
+   }
+  },
+  {
+   "external_key": "trwiki:Bursaspor",
+   "subject_key": "bursaspor",
+   "deck": "clubs-tr-1",
+   "title": "Bursaspor",
+   "subtitle": "Bursa",
+   "title_lang": "tr",
+   "popularity": 85,
+   "tags": [
+    "Ülke: Türkiye"
+   ],
+   "source_url": "https://tr.wikipedia.org/wiki/Bursaspor",
+   "founding_year": "1963",
+   "sources": {
+    "founding_year": "https://tr.wikipedia.org/wiki/Bursaspor"
+   }
+  },
+  {
+   "external_key": "trwiki:Kocaelispor",
+   "subject_key": "kocaelispor",
+   "deck": "clubs-tr-1",
+   "title": "Kocaelispor",
+   "subtitle": "Kocaeli",
+   "title_lang": "tr",
+   "popularity": 70,
+   "tags": [
+    "Ülke: Türkiye"
+   ],
+   "source_url": "https://tr.wikipedia.org/wiki/Kocaelispor",
+   "founding_year": "1966",
+   "sources": {
+    "founding_year": "https://tr.wikipedia.org/wiki/Kocaelispor"
+   }
+  },
+  {
+   "external_key": "trwiki:Sivasspor",
+   "subject_key": "sivasspor",
+   "deck": "clubs-tr-1",
+   "title": "Sivasspor",
+   "subtitle": "Sivas",
+   "title_lang": "tr",
+   "popularity": 75,
+   "tags": [
+    "Ülke: Türkiye"
+   ],
+   "source_url": "https://tr.wikipedia.org/wiki/Sivasspor",
+   "founding_year": "1967",
+   "sources": {
+    "founding_year": "https://tr.wikipedia.org/wiki/Sivasspor"
+   }
+  },
+  {
+   "external_key": "trwiki:İstanbul Başakşehir FK",
+   "subject_key": "basaksehir",
+   "deck": "clubs-tr-1",
+   "title": "Başakşehir",
+   "subtitle": "İstanbul",
+   "title_lang": "tr",
+   "popularity": 78,
+   "tags": [
+    "Ülke: Türkiye"
+   ],
+   "source_url": "https://tr.wikipedia.org/wiki/%C4%B0stanbul_Ba%C5%9Fak%C5%9Fehir_FK",
+   "founding_year": "1990",
+   "sources": {
+    "founding_year": "https://tr.wikipedia.org/wiki/%C4%B0stanbul_Ba%C5%9Fak%C5%9Fehir_FK"
+   }
+  },
+  {
+   "external_key": "trwiki:Galatasaray (futbol takımı)",
+   "subject_key": "galatasaray",
+   "deck": "clubs-tr-2",
+   "title": "Galatasaray",
+   "subtitle": "İstanbul",
+   "title_lang": "tr",
+   "popularity": 98,
+   "tags": [
+    "Ülke: Türkiye"
+   ],
+   "source_url": "https://tr.wikipedia.org/wiki/Galatasaray_(futbol_tak%C4%B1m%C4%B1)",
+   "founding_year": "1905",
+   "sources": {
+    "founding_year": "https://tr.wikipedia.org/wiki/Galatasaray_(futbol_tak%C4%B1m%C4%B1)"
+   }
+  },
+  {
+   "external_key": "trwiki:Karşıyaka SK",
+   "subject_key": "karsiyaka",
+   "deck": "clubs-tr-2",
+   "title": "Karşıyaka",
+   "subtitle": "İzmir",
+   "title_lang": "tr",
+   "popularity": 72,
+   "tags": [
+    "Ülke: Türkiye"
+   ],
+   "source_url": "https://tr.wikipedia.org/wiki/Kar%C5%9F%C4%B1yaka_SK",
+   "founding_year": "1912",
+   "sources": {
+    "founding_year": "https://tr.wikipedia.org/wiki/Kar%C5%9F%C4%B1yaka_SK"
+   }
+  },
+  {
+   "external_key": "trwiki:Altay SK",
+   "subject_key": "altay",
+   "deck": "clubs-tr-2",
+   "title": "Altay",
+   "subtitle": "İzmir",
+   "title_lang": "tr",
+   "popularity": 70,
+   "tags": [
+    "Ülke: Türkiye"
+   ],
+   "source_url": "https://tr.wikipedia.org/wiki/Altay_SK",
+   "founding_year": "1914",
+   "sources": {
+    "founding_year": "https://tr.wikipedia.org/wiki/Altay_SK"
+   }
+  },
+  {
+   "external_key": "trwiki:Eyüpspor",
+   "subject_key": "eyupspor",
+   "deck": "clubs-tr-2",
+   "title": "Eyüpspor",
+   "subtitle": "İstanbul",
+   "title_lang": "tr",
+   "popularity": 65,
+   "tags": [
+    "Ülke: Türkiye"
+   ],
+   "source_url": "https://tr.wikipedia.org/wiki/Ey%C3%BCpspor",
+   "founding_year": "1919",
+   "sources": {
+    "founding_year": "https://tr.wikipedia.org/wiki/Ey%C3%BCpspor"
+   }
+  },
+  {
+   "external_key": "trwiki:Konyaspor",
+   "subject_key": "konyaspor",
+   "deck": "clubs-tr-2",
+   "title": "Konyaspor",
+   "subtitle": "Konya",
+   "title_lang": "tr",
+   "popularity": 75,
+   "tags": [
+    "Ülke: Türkiye"
+   ],
+   "source_url": "https://tr.wikipedia.org/wiki/Konyaspor",
+   "founding_year": "1922",
+   "sources": {
+    "founding_year": "https://tr.wikipedia.org/wiki/Konyaspor"
+   }
+  },
+  {
+   "external_key": "trwiki:Gençlerbirliği SK",
+   "subject_key": "genclerbirligi",
+   "deck": "clubs-tr-2",
+   "title": "Gençlerbirliği",
+   "subtitle": "Ankara",
+   "title_lang": "tr",
+   "popularity": 75,
+   "tags": [
+    "Ülke: Türkiye"
+   ],
+   "source_url": "https://tr.wikipedia.org/wiki/Gen%C3%A7lerbirli%C4%9Fi_SK",
+   "founding_year": "1923",
+   "sources": {
+    "founding_year": "https://tr.wikipedia.org/wiki/Gen%C3%A7lerbirli%C4%9Fi_SK"
+   }
+  },
+  {
+   "external_key": "trwiki:Alanyaspor",
+   "subject_key": "alanyaspor",
+   "deck": "clubs-tr-2",
+   "title": "Alanyaspor",
+   "subtitle": "Alanya",
+   "title_lang": "tr",
+   "popularity": 70,
+   "tags": [
+    "Ülke: Türkiye"
+   ],
+   "source_url": "https://tr.wikipedia.org/wiki/Alanyaspor",
+   "founding_year": "1948",
+   "sources": {
+    "founding_year": "https://tr.wikipedia.org/wiki/Alanyaspor"
+   }
+  },
+  {
+   "external_key": "trwiki:Adanaspor",
+   "subject_key": "adanaspor",
+   "deck": "clubs-tr-2",
+   "title": "Adanaspor",
+   "subtitle": "Adana",
+   "title_lang": "tr",
+   "popularity": 65,
+   "tags": [
+    "Ülke: Türkiye"
+   ],
+   "source_url": "https://tr.wikipedia.org/wiki/Adanaspor",
+   "founding_year": "1954",
+   "sources": {
+    "founding_year": "https://tr.wikipedia.org/wiki/Adanaspor"
+   }
+  },
+  {
+   "external_key": "trwiki:Eskişehirspor",
+   "subject_key": "eskisehirspor",
+   "deck": "clubs-tr-2",
+   "title": "Eskişehirspor",
+   "subtitle": "Eskişehir",
+   "title_lang": "tr",
+   "popularity": 75,
+   "tags": [
+    "Ülke: Türkiye"
+   ],
+   "source_url": "https://tr.wikipedia.org/wiki/Eski%C5%9Fehirspor",
+   "founding_year": "1965",
+   "sources": {
+    "founding_year": "https://tr.wikipedia.org/wiki/Eski%C5%9Fehirspor"
+   }
+  },
+  {
+   "external_key": "trwiki:Antalyaspor",
+   "subject_key": "antalyaspor",
+   "deck": "clubs-tr-2",
+   "title": "Antalyaspor",
+   "subtitle": "Antalya",
+   "title_lang": "tr",
+   "popularity": 75,
+   "tags": [
+    "Ülke: Türkiye"
+   ],
+   "source_url": "https://tr.wikipedia.org/wiki/Antalyaspor",
+   "founding_year": "1966",
+   "sources": {
+    "founding_year": "https://tr.wikipedia.org/wiki/Antalyaspor"
+   }
+  },
+  {
+   "external_key": "trwiki:Trabzonspor",
+   "subject_key": "trabzonspor",
+   "deck": "clubs-tr-2",
+   "title": "Trabzonspor",
+   "subtitle": "Trabzon",
+   "title_lang": "tr",
+   "popularity": 95,
+   "tags": [
+    "Ülke: Türkiye"
+   ],
+   "source_url": "https://tr.wikipedia.org/wiki/Trabzonspor",
+   "founding_year": "1967",
+   "sources": {
+    "founding_year": "https://tr.wikipedia.org/wiki/Trabzonspor"
+   }
+  },
+  {
+   "external_key": "trwiki:Gaziantep FK",
+   "subject_key": "gaziantep-fk",
+   "deck": "clubs-tr-2",
+   "title": "Gaziantep FK",
+   "subtitle": "Gaziantep",
+   "title_lang": "tr",
+   "popularity": 65,
+   "tags": [
+    "Ülke: Türkiye"
+   ],
+   "source_url": "https://tr.wikipedia.org/wiki/Gaziantep_FK",
+   "founding_year": "1988",
+   "sources": {
+    "founding_year": "https://tr.wikipedia.org/wiki/Gaziantep_FK"
+   }
+  },
+  {
+   "external_key": "enwiki:Tottenham Hotspur F.C.",
+   "subject_key": "tottenham",
+   "deck": "clubs-europe-1",
+   "title": "Tottenham Hotspur",
+   "subtitle": "Londra",
+   "title_lang": "tr",
+   "popularity": 85,
+   "tags": [
+    "Ülke: İngiltere"
+   ],
+   "source_url": "https://en.wikipedia.org/wiki/Tottenham_Hotspur_F.C.",
+   "founding_year": "1882",
+   "sources": {
+    "founding_year": "https://en.wikipedia.org/wiki/Tottenham_Hotspur_F.C."
+   }
+  },
+  {
+   "external_key": "enwiki:Arsenal F.C.",
+   "subject_key": "arsenal",
+   "deck": "clubs-europe-1",
+   "title": "Arsenal",
+   "subtitle": "Londra",
+   "title_lang": "tr",
+   "popularity": 92,
+   "tags": [
+    "Ülke: İngiltere"
+   ],
+   "source_url": "https://en.wikipedia.org/wiki/Arsenal_F.C.",
+   "founding_year": "1886",
+   "sources": {
+    "founding_year": "https://en.wikipedia.org/wiki/Arsenal_F.C."
+   }
+  },
+  {
+   "external_key": "enwiki:Liverpool F.C.",
+   "subject_key": "liverpool",
+   "deck": "clubs-europe-1",
+   "title": "Liverpool",
+   "subtitle": "Liverpool",
+   "title_lang": "tr",
+   "popularity": 95,
+   "tags": [
+    "Ülke: İngiltere"
+   ],
+   "source_url": "https://en.wikipedia.org/wiki/Liverpool_F.C.",
+   "founding_year": "1892",
+   "sources": {
+    "founding_year": "https://en.wikipedia.org/wiki/Liverpool_F.C."
+   }
+  },
+  {
+   "external_key": "enwiki:FC Barcelona",
+   "subject_key": "barcelona",
+   "deck": "clubs-europe-1",
+   "title": "Barcelona",
+   "subtitle": "Barselona",
+   "title_lang": "tr",
+   "popularity": 98,
+   "tags": [
+    "Ülke: İspanya"
+   ],
+   "source_url": "https://en.wikipedia.org/wiki/FC_Barcelona",
+   "founding_year": "1899",
+   "sources": {
+    "founding_year": "https://en.wikipedia.org/wiki/FC_Barcelona"
+   }
+  },
+  {
+   "external_key": "enwiki:AC Milan",
+   "subject_key": "ac-milan",
+   "deck": "clubs-europe-1",
+   "title": "Milan",
+   "subtitle": "Milano",
+   "title_lang": "tr",
+   "popularity": 92,
+   "tags": [
+    "Ülke: İtalya"
+   ],
+   "source_url": "https://en.wikipedia.org/wiki/AC_Milan",
+   "founding_year": "1899",
+   "sources": {
+    "founding_year": "https://en.wikipedia.org/wiki/AC_Milan"
+   }
+  },
+  {
+   "external_key": "enwiki:FC Bayern Munich",
+   "subject_key": "bayern-munih",
+   "deck": "clubs-europe-1",
+   "title": "Bayern Münih",
+   "subtitle": "Münih",
+   "title_lang": "tr",
+   "popularity": 95,
+   "tags": [
+    "Ülke: Almanya"
+   ],
+   "source_url": "https://en.wikipedia.org/wiki/FC_Bayern_Munich",
+   "founding_year": "1900",
+   "sources": {
+    "founding_year": "https://en.wikipedia.org/wiki/FC_Bayern_Munich"
+   }
+  },
+  {
+   "external_key": "enwiki:Real Madrid CF",
+   "subject_key": "real-madrid",
+   "deck": "clubs-europe-1",
+   "title": "Real Madrid",
+   "subtitle": "Madrid",
+   "title_lang": "tr",
+   "popularity": 98,
+   "tags": [
+    "Ülke: İspanya"
+   ],
+   "source_url": "https://en.wikipedia.org/wiki/Real_Madrid_CF",
+   "founding_year": "1902",
+   "sources": {
+    "founding_year": "https://en.wikipedia.org/wiki/Real_Madrid_CF"
+   }
+  },
+  {
+   "external_key": "enwiki:Chelsea F.C.",
+   "subject_key": "chelsea",
+   "deck": "clubs-europe-1",
+   "title": "Chelsea",
+   "subtitle": "Londra",
+   "title_lang": "tr",
+   "popularity": 92,
+   "tags": [
+    "Ülke: İngiltere"
+   ],
+   "source_url": "https://en.wikipedia.org/wiki/Chelsea_F.C.",
+   "founding_year": "1905",
+   "sources": {
+    "founding_year": "https://en.wikipedia.org/wiki/Chelsea_F.C."
+   }
+  },
+  {
+   "external_key": "enwiki:Inter Milan",
+   "subject_key": "inter",
+   "deck": "clubs-europe-1",
+   "title": "Inter",
+   "subtitle": "Milano",
+   "title_lang": "tr",
+   "popularity": 90,
+   "tags": [
+    "Ülke: İtalya"
+   ],
+   "source_url": "https://en.wikipedia.org/wiki/Inter_Milan",
+   "founding_year": "1908",
+   "sources": {
+    "founding_year": "https://en.wikipedia.org/wiki/Inter_Milan"
+   }
+  },
+  {
+   "external_key": "enwiki:Borussia Dortmund",
+   "subject_key": "borussia-dortmund",
+   "deck": "clubs-europe-1",
+   "title": "Borussia Dortmund",
+   "subtitle": "Dortmund",
+   "title_lang": "tr",
+   "popularity": 90,
+   "tags": [
+    "Ülke: Almanya"
+   ],
+   "source_url": "https://en.wikipedia.org/wiki/Borussia_Dortmund",
+   "founding_year": "1909",
+   "sources": {
+    "founding_year": "https://en.wikipedia.org/wiki/Borussia_Dortmund"
+   }
+  },
+  {
+   "external_key": "enwiki:AS Roma",
+   "subject_key": "as-roma",
+   "deck": "clubs-europe-1",
+   "title": "Roma",
+   "subtitle": "Roma",
+   "title_lang": "tr",
+   "popularity": 85,
+   "tags": [
+    "Ülke: İtalya"
+   ],
+   "source_url": "https://en.wikipedia.org/wiki/AS_Roma",
+   "founding_year": "1927",
+   "sources": {
+    "founding_year": "https://en.wikipedia.org/wiki/AS_Roma"
+   }
+  },
+  {
+   "external_key": "enwiki:Paris Saint-Germain FC",
+   "subject_key": "paris-saint-germain",
+   "deck": "clubs-europe-1",
+   "title": "Paris Saint-Germain",
+   "subtitle": "Paris",
+   "title_lang": "tr",
+   "popularity": 92,
+   "tags": [
+    "Ülke: Fransa"
+   ],
+   "source_url": "https://en.wikipedia.org/wiki/Paris_Saint-Germain_FC",
+   "founding_year": "1970",
+   "sources": {
+    "founding_year": "https://en.wikipedia.org/wiki/Paris_Saint-Germain_FC"
+   }
+  },
+  {
+   "external_key": "enwiki:Aston Villa F.C.",
+   "subject_key": "aston-villa",
+   "deck": "clubs-europe-2",
+   "title": "Aston Villa",
+   "subtitle": "Birmingham",
+   "title_lang": "tr",
+   "popularity": 70,
+   "tags": [
+    "Ülke: İngiltere"
+   ],
+   "source_url": "https://en.wikipedia.org/wiki/Aston_Villa_F.C.",
+   "founding_year": "1874",
+   "sources": {
+    "founding_year": "https://en.wikipedia.org/wiki/Aston_Villa_F.C."
+   }
+  },
+  {
+   "external_key": "enwiki:Everton F.C.",
+   "subject_key": "everton",
+   "deck": "clubs-europe-2",
+   "title": "Everton",
+   "subtitle": "Liverpool",
+   "title_lang": "tr",
+   "popularity": 72,
+   "tags": [
+    "Ülke: İngiltere"
+   ],
+   "source_url": "https://en.wikipedia.org/wiki/Everton_F.C.",
+   "founding_year": "1878",
+   "sources": {
+    "founding_year": "https://en.wikipedia.org/wiki/Everton_F.C."
+   }
+  },
+  {
+   "external_key": "enwiki:Celtic F.C.",
+   "subject_key": "celtic",
+   "deck": "clubs-europe-2",
+   "title": "Celtic",
+   "subtitle": "Glasgow",
+   "title_lang": "tr",
+   "popularity": 75,
+   "tags": [
+    "Ülke: İskoçya"
+   ],
+   "source_url": "https://en.wikipedia.org/wiki/Celtic_F.C.",
+   "founding_year": "1887",
+   "sources": {
+    "founding_year": "https://en.wikipedia.org/wiki/Celtic_F.C."
+   }
+  },
+  {
+   "external_key": "enwiki:Olympique de Marseille",
+   "subject_key": "marseille",
+   "deck": "clubs-europe-2",
+   "title": "Marsilya",
+   "subtitle": "Marsilya",
+   "title_lang": "tr",
+   "popularity": 78,
+   "tags": [
+    "Ülke: Fransa"
+   ],
+   "source_url": "https://en.wikipedia.org/wiki/Olympique_de_Marseille",
+   "founding_year": "1899",
+   "sources": {
+    "founding_year": "https://en.wikipedia.org/wiki/Olympique_de_Marseille"
+   }
+  },
+  {
+   "external_key": "enwiki:AFC Ajax",
+   "subject_key": "ajax",
+   "deck": "clubs-europe-2",
+   "title": "Ajax",
+   "subtitle": "Amsterdam",
+   "title_lang": "tr",
+   "popularity": 85,
+   "tags": [
+    "Ülke: Hollanda"
+   ],
+   "source_url": "https://en.wikipedia.org/wiki/AFC_Ajax",
+   "founding_year": "1900",
+   "sources": {
+    "founding_year": "https://en.wikipedia.org/wiki/AFC_Ajax"
+   }
+  },
+  {
+   "external_key": "enwiki:Atlético Madrid",
+   "subject_key": "atletico-madrid",
+   "deck": "clubs-europe-2",
+   "title": "Atlético Madrid",
+   "subtitle": "Madrid",
+   "title_lang": "tr",
+   "popularity": 88,
+   "tags": [
+    "Ülke: İspanya"
+   ],
+   "source_url": "https://en.wikipedia.org/wiki/Atl%C3%A9tico_Madrid",
+   "founding_year": "1903",
+   "sources": {
+    "founding_year": "https://en.wikipedia.org/wiki/Atl%C3%A9tico_Madrid"
+   }
+  },
+  {
+   "external_key": "enwiki:S.L. Benfica",
+   "subject_key": "benfica",
+   "deck": "clubs-europe-2",
+   "title": "Benfica",
+   "subtitle": "Lizbon",
+   "title_lang": "tr",
+   "popularity": 82,
+   "tags": [
+    "Ülke: Portekiz"
+   ],
+   "source_url": "https://en.wikipedia.org/wiki/S.L._Benfica",
+   "founding_year": "1904",
+   "sources": {
+    "founding_year": "https://en.wikipedia.org/wiki/S.L._Benfica"
+   }
+  },
+  {
+   "external_key": "enwiki:FC Schalke 04",
+   "subject_key": "schalke-04",
+   "deck": "clubs-europe-2",
+   "title": "Schalke 04",
+   "subtitle": "Gelsenkirchen",
+   "title_lang": "tr",
+   "popularity": 75,
+   "tags": [
+    "Ülke: Almanya"
+   ],
+   "source_url": "https://en.wikipedia.org/wiki/FC_Schalke_04",
+   "founding_year": "1904",
+   "sources": {
+    "founding_year": "https://en.wikipedia.org/wiki/FC_Schalke_04"
+   }
+  },
+  {
+   "external_key": "enwiki:Feyenoord",
+   "subject_key": "feyenoord",
+   "deck": "clubs-europe-2",
+   "title": "Feyenoord",
+   "subtitle": "Rotterdam",
+   "title_lang": "tr",
+   "popularity": 75,
+   "tags": [
+    "Ülke: Hollanda"
+   ],
+   "source_url": "https://en.wikipedia.org/wiki/Feyenoord",
+   "founding_year": "1908",
+   "sources": {
+    "founding_year": "https://en.wikipedia.org/wiki/Feyenoord"
+   }
+  },
+  {
+   "external_key": "enwiki:Valencia CF",
+   "subject_key": "valencia",
+   "deck": "clubs-europe-2",
+   "title": "Valencia",
+   "subtitle": "Valensiya",
+   "title_lang": "tr",
+   "popularity": 78,
+   "tags": [
+    "Ülke: İspanya"
+   ],
+   "source_url": "https://en.wikipedia.org/wiki/Valencia_CF",
+   "founding_year": "1919",
+   "sources": {
+    "founding_year": "https://en.wikipedia.org/wiki/Valencia_CF"
+   }
+  },
+  {
+   "external_key": "enwiki:Olympiacos F.C.",
+   "subject_key": "olympiakos",
+   "deck": "clubs-europe-2",
+   "title": "Olympiakos",
+   "subtitle": "Pire",
+   "title_lang": "tr",
+   "popularity": 75,
+   "tags": [
+    "Ülke: Yunanistan"
+   ],
+   "source_url": "https://en.wikipedia.org/wiki/Olympiacos_F.C.",
+   "founding_year": "1925",
+   "sources": {
+    "founding_year": "https://en.wikipedia.org/wiki/Olympiacos_F.C."
+   }
+  },
+  {
+   "external_key": "enwiki:Olympique Lyonnais",
+   "subject_key": "lyon",
+   "deck": "clubs-europe-2",
+   "title": "Lyon",
+   "subtitle": "Lyon",
+   "title_lang": "tr",
+   "popularity": 75,
+   "tags": [
+    "Ülke: Fransa"
+   ],
+   "source_url": "https://en.wikipedia.org/wiki/Olympique_Lyonnais",
+   "founding_year": "1950",
+   "sources": {
+    "founding_year": "https://en.wikipedia.org/wiki/Olympique_Lyonnais"
+   }
+  }
+ ]
+}

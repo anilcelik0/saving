@@ -155,8 +155,8 @@ Durum: bekliyor · toplanıyor · yüklendi (deste / kart). Sıra = HIERARCHY s�
 | 7.6 | scientists | Bilim insanları | toplanıyor |
 | 7.7 | discoveries | Bilimsel keşifler | toplanıyor |
 | 8.1 | footballers | Futbolcular (hazır 35 kart yeni yapıya) | toplanıyor |
-| 8.2 | clubs | Kulüpler | toplanıyor |
-| 8.3 | stadiums | Stadyumlar | bekliyor |
+| 8.2 | clubs | Kulüpler | yüklendi (4 / 48) |
+| 8.3 | stadiums | Stadyumlar | toplanıyor |
 | 8.4 | athletes | Sporcular | bekliyor |
 | 9.1 | films | Filmler (hazır 25 kart yeni yapıya) | bekliyor |
 | 9.2 | oscar | Oscar En İyi Film | bekliyor |
