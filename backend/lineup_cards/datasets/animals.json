@@ -1,0 +1,1218 @@
+{
+ "card_type": "animals",
+ "definition": {
+  "key": "animals",
+  "name": "Hayvan",
+  "emoji": "🐾",
+  "description": "Hayvan türleri; ağırlık Animal Diversity Web (ADW) tür sayfasından: ortalama kütle verilmişse o, yoksa kütle aralığının ortası.",
+  "attributes": [
+   {
+    "key": "adult_weight_kg",
+    "name": "Ortalama yetişkin ağırlığı",
+    "value_type": "number",
+    "unit": "kg",
+    "decimal_places": 1,
+    "lower_label": "daha hafif",
+    "higher_label": "daha ağır",
+    "required": true
+   }
+  ],
+  "fields": []
+ },
+ "decks": [
+  {
+   "key": "animals-mammals-1",
+   "name": "Memeliler",
+   "category": [
+    "Doğa ve Hayvanlar",
+    "Hayvanlar",
+    "Hayvanlar",
+    "Memeliler"
+   ],
+   "attributes": [
+    "adult_weight_kg"
+   ],
+   "price": null
+  },
+  {
+   "key": "animals-mammals-2",
+   "name": "Memeliler 2",
+   "category": [
+    "Doğa ve Hayvanlar",
+    "Hayvanlar",
+    "Hayvanlar",
+    "Memeliler"
+   ],
+   "attributes": [
+    "adult_weight_kg"
+   ],
+   "price": null
+  },
+  {
+   "key": "animals-birds-1",
+   "name": "Kuşlar",
+   "category": [
+    "Doğa ve Hayvanlar",
+    "Hayvanlar",
+    "Hayvanlar",
+    "Kuşlar"
+   ],
+   "attributes": [
+    "adult_weight_kg"
+   ],
+   "price": null
+  },
+  {
+   "key": "animals-sea-1",
+   "name": "Deniz canlıları",
+   "category": [
+    "Doğa ve Hayvanlar",
+    "Hayvanlar",
+    "Hayvanlar",
+    "Deniz canlıları"
+   ],
+   "attributes": [
+    "adult_weight_kg"
+   ],
+   "price": null
+  },
+  {
+   "key": "animals-reptiles-1",
+   "name": "Sürüngenler ve amfibiler",
+   "category": [
+    "Doğa ve Hayvanlar",
+    "Hayvanlar",
+    "Hayvanlar",
+    "Sürüngenler ve amfibiler"
+   ],
+   "attributes": [
+    "adult_weight_kg"
+   ],
+   "price": null
+  },
+  {
+   "key": "animals-turkey-1",
+   "name": "Türkiye'nin hayvanları",
+   "category": [
+    "Doğa ve Hayvanlar",
+    "Hayvanlar",
+    "Hayvanlar",
+    "Türkiye'nin hayvanları"
+   ],
+   "attributes": [
+    "adult_weight_kg"
+   ],
+   "price": null
+  }
+ ],
+ "cards": [
+  {
+   "external_key": "adw:Loxodonta_africana",
+   "subject_key": "afrika-fili",
+   "deck": "animals-mammals-1",
+   "title": "Afrika fili",
+   "subtitle": "Loxodonta africana",
+   "title_lang": "tr",
+   "popularity": 95,
+   "tags": [
+    "Sınıf: Memeli",
+    "Beslenme: Otçul",
+    "Kıta: Afrika"
+   ],
+   "source_url": "https://animaldiversity.org/accounts/Loxodonta_africana/",
+   "adult_weight_kg": 4050
+  },
+  {
+   "external_key": "adw:Giraffa_camelopardalis",
+   "subject_key": "zurafa",
+   "deck": "animals-mammals-1",
+   "title": "Zürafa",
+   "subtitle": "Giraffa camelopardalis",
+   "title_lang": "tr",
+   "popularity": 95,
+   "tags": [
+    "Sınıf: Memeli",
+    "Beslenme: Otçul",
+    "Kıta: Afrika"
+   ],
+   "source_url": "https://animaldiversity.org/accounts/Giraffa_camelopardalis/",
+   "adult_weight_kg": 1555
+  },
+  {
+   "external_key": "adw:Ursus_maritimus",
+   "subject_key": "kutup-ayisi",
+   "deck": "animals-mammals-1",
+   "title": "Kutup ayısı",
+   "subtitle": "Ursus maritimus",
+   "title_lang": "tr",
+   "popularity": 95,
+   "tags": [
+    "Sınıf: Memeli",
+    "Beslenme: Etçil"
+   ],
+   "source_url": "https://animaldiversity.org/accounts/Ursus_maritimus/",
+   "adult_weight_kg": 475
+  },
+  {
+   "external_key": "adw:Panthera_tigris",
+   "subject_key": "kaplan",
+   "deck": "animals-mammals-1",
+   "title": "Kaplan",
+   "subtitle": "Panthera tigris",
+   "title_lang": "tr",
+   "popularity": 95,
+   "tags": [
+    "Sınıf: Memeli",
+    "Beslenme: Etçil",
+    "Kıta: Asya"
+   ],
+   "source_url": "https://animaldiversity.org/accounts/Panthera_tigris/",
+   "adult_weight_kg": 257
+  },
+  {
+   "external_key": "adw:Gorilla_gorilla",
+   "subject_key": "bati-gorili",
+   "deck": "animals-mammals-1",
+   "title": "Batı gorili",
+   "subtitle": "Gorilla gorilla",
+   "title_lang": "tr",
+   "popularity": 85,
+   "tags": [
+    "Sınıf: Memeli",
+    "Beslenme: Otçul",
+    "Kıta: Afrika"
+   ],
+   "source_url": "https://animaldiversity.org/accounts/Gorilla_gorilla/",
+   "adult_weight_kg": 180
+  },
+  {
+   "external_key": "adw:Ailuropoda_melanoleuca",
+   "subject_key": "dev-panda",
+   "deck": "animals-mammals-1",
+   "title": "Dev panda",
+   "subtitle": "Ailuropoda melanoleuca",
+   "title_lang": "tr",
+   "popularity": 90,
+   "tags": [
+    "Sınıf: Memeli",
+    "Beslenme: Otçul",
+    "Kıta: Asya"
+   ],
+   "source_url": "https://animaldiversity.org/accounts/Ailuropoda_melanoleuca/",
+   "adult_weight_kg": 102.5
+  },
+  {
+   "external_key": "adw:Acinonyx_jubatus",
+   "subject_key": "cita",
+   "deck": "animals-mammals-1",
+   "title": "Çita",
+   "subtitle": "Acinonyx jubatus",
+   "title_lang": "tr",
+   "popularity": 90,
+   "tags": [
+    "Sınıf: Memeli",
+    "Beslenme: Etçil"
+   ],
+   "source_url": "https://animaldiversity.org/accounts/Acinonyx_jubatus/",
+   "adult_weight_kg": 46.5
+  },
+  {
+   "external_key": "adw:Myrmecophaga_tridactyla",
+   "subject_key": "dev-karincayiyen",
+   "deck": "animals-mammals-1",
+   "title": "Dev karıncayiyen",
+   "subtitle": "Myrmecophaga tridactyla",
+   "title_lang": "tr",
+   "popularity": 65,
+   "tags": [
+    "Sınıf: Memeli",
+    "Beslenme: Etçil",
+    "Kıta: Amerika"
+   ],
+   "source_url": "https://animaldiversity.org/accounts/Myrmecophaga_tridactyla/",
+   "adult_weight_kg": 28.5
+  },
+  {
+   "external_key": "adw:Phascolarctos_cinereus",
+   "subject_key": "koala",
+   "deck": "animals-mammals-1",
+   "title": "Koala",
+   "subtitle": "Phascolarctos cinereus",
+   "title_lang": "tr",
+   "popularity": 90,
+   "tags": [
+    "Sınıf: Memeli",
+    "Beslenme: Otçul",
+    "Kıta: Okyanusya"
+   ],
+   "source_url": "https://animaldiversity.org/accounts/Phascolarctos_cinereus/",
+   "adult_weight_kg": 8.5
+  },
+  {
+   "external_key": "adw:Ailurus_fulgens",
+   "subject_key": "kizil-panda",
+   "deck": "animals-mammals-1",
+   "title": "Kızıl panda",
+   "subtitle": "Ailurus fulgens",
+   "title_lang": "tr",
+   "popularity": 70,
+   "tags": [
+    "Sınıf: Memeli",
+    "Beslenme: Otçul",
+    "Kıta: Asya"
+   ],
+   "source_url": "https://animaldiversity.org/accounts/Ailurus_fulgens/",
+   "adult_weight_kg": 5
+  },
+  {
+   "external_key": "adw:Ornithorhynchus_anatinus",
+   "subject_key": "ornitorenk",
+   "deck": "animals-mammals-1",
+   "title": "Ornitorenk",
+   "subtitle": "Ornithorhynchus anatinus",
+   "title_lang": "tr",
+   "popularity": 70,
+   "tags": [
+    "Sınıf: Memeli",
+    "Beslenme: Etçil",
+    "Kıta: Okyanusya"
+   ],
+   "source_url": "https://animaldiversity.org/accounts/Ornithorhynchus_anatinus/",
+   "adult_weight_kg": 1.5
+  },
+  {
+   "external_key": "adw:Sciurus_vulgaris",
+   "subject_key": "kizil-sincap",
+   "deck": "animals-mammals-1",
+   "title": "Kızıl sincap",
+   "subtitle": "Sciurus vulgaris",
+   "title_lang": "tr",
+   "popularity": 75,
+   "tags": [
+    "Sınıf: Memeli",
+    "Beslenme: Otçul"
+   ],
+   "source_url": "https://animaldiversity.org/accounts/Sciurus_vulgaris/",
+   "adult_weight_kg": 0.6
+  },
+  {
+   "external_key": "adw:Hippopotamus_amphibius",
+   "subject_key": "su-aygiri",
+   "deck": "animals-mammals-2",
+   "title": "Su aygırı",
+   "subtitle": "Hippopotamus amphibius",
+   "title_lang": "tr",
+   "popularity": 90,
+   "tags": [
+    "Sınıf: Memeli",
+    "Beslenme: Otçul",
+    "Kıta: Afrika"
+   ],
+   "source_url": "https://animaldiversity.org/accounts/Hippopotamus_amphibius/",
+   "adult_weight_kg": 2900
+  },
+  {
+   "external_key": "adw:Ceratotherium_simum",
+   "subject_key": "beyaz-gergedan",
+   "deck": "animals-mammals-2",
+   "title": "Beyaz gergedan",
+   "subtitle": "Ceratotherium simum",
+   "title_lang": "tr",
+   "popularity": 80,
+   "tags": [
+    "Sınıf: Memeli",
+    "Beslenme: Otçul",
+    "Kıta: Afrika"
+   ],
+   "source_url": "https://animaldiversity.org/accounts/Ceratotherium_simum/",
+   "adult_weight_kg": 2300
+  },
+  {
+   "external_key": "adw:Camelus_dromedarius",
+   "subject_key": "tek-horguclu-deve",
+   "deck": "animals-mammals-2",
+   "title": "Tek hörgüçlü deve",
+   "subtitle": "Camelus dromedarius",
+   "title_lang": "tr",
+   "popularity": 85,
+   "tags": [
+    "Sınıf: Memeli",
+    "Beslenme: Otçul"
+   ],
+   "source_url": "https://animaldiversity.org/accounts/Camelus_dromedarius/",
+   "adult_weight_kg": 495
+  },
+  {
+   "external_key": "adw:Panthera_leo",
+   "subject_key": "aslan",
+   "deck": "animals-mammals-2",
+   "title": "Aslan",
+   "subtitle": "Panthera leo",
+   "title_lang": "tr",
+   "popularity": 95,
+   "tags": [
+    "Sınıf: Memeli",
+    "Beslenme: Etçil"
+   ],
+   "source_url": "https://animaldiversity.org/accounts/Panthera_leo/",
+   "adult_weight_kg": 199
+  },
+  {
+   "external_key": "adw:Lama_glama",
+   "subject_key": "lama",
+   "deck": "animals-mammals-2",
+   "title": "Lama",
+   "subtitle": "Lama glama",
+   "title_lang": "tr",
+   "popularity": 80,
+   "tags": [
+    "Sınıf: Memeli",
+    "Beslenme: Otçul",
+    "Kıta: Amerika"
+   ],
+   "source_url": "https://animaldiversity.org/accounts/Lama_glama/",
+   "adult_weight_kg": 140
+  },
+  {
+   "external_key": "adw:Pongo_pygmaeus",
+   "subject_key": "borneo-orangutani",
+   "deck": "animals-mammals-2",
+   "title": "Borneo orangutanı",
+   "subtitle": "Pongo pygmaeus",
+   "title_lang": "tr",
+   "popularity": 75,
+   "tags": [
+    "Sınıf: Memeli",
+    "Beslenme: Otçul",
+    "Kıta: Asya"
+   ],
+   "source_url": "https://animaldiversity.org/accounts/Pongo_pygmaeus/",
+   "adult_weight_kg": 87
+  },
+  {
+   "external_key": "adw:Crocuta_crocuta",
+   "subject_key": "benekli-sirtlan",
+   "deck": "animals-mammals-2",
+   "title": "Benekli sırtlan",
+   "subtitle": "Crocuta crocuta",
+   "title_lang": "tr",
+   "popularity": 75,
+   "tags": [
+    "Sınıf: Memeli",
+    "Beslenme: Etçil",
+    "Kıta: Afrika"
+   ],
+   "source_url": "https://animaldiversity.org/accounts/Crocuta_crocuta/",
+   "adult_weight_kg": 62.5
+  },
+  {
+   "external_key": "adw:Pan_troglodytes",
+   "subject_key": "sempanze",
+   "deck": "animals-mammals-2",
+   "title": "Şempanze",
+   "subtitle": "Pan troglodytes",
+   "title_lang": "tr",
+   "popularity": 90,
+   "tags": [
+    "Sınıf: Memeli",
+    "Beslenme: Hepçil",
+    "Kıta: Afrika"
+   ],
+   "source_url": "https://animaldiversity.org/accounts/Pan_troglodytes/",
+   "adult_weight_kg": 48
+  },
+  {
+   "external_key": "adw:Procyon_lotor",
+   "subject_key": "rakun",
+   "deck": "animals-mammals-2",
+   "title": "Rakun",
+   "subtitle": "Procyon lotor",
+   "title_lang": "tr",
+   "popularity": 80,
+   "tags": [
+    "Sınıf: Memeli",
+    "Beslenme: Hepçil",
+    "Kıta: Amerika"
+   ],
+   "source_url": "https://animaldiversity.org/accounts/Procyon_lotor/",
+   "adult_weight_kg": 6
+  },
+  {
+   "external_key": "adw:Bradypus_variegatus",
+   "subject_key": "uc-parmakli-tembel-hayvan",
+   "deck": "animals-mammals-2",
+   "title": "Üç parmaklı tembel hayvan",
+   "subtitle": "Bradypus variegatus",
+   "title_lang": "tr",
+   "popularity": 70,
+   "tags": [
+    "Sınıf: Memeli",
+    "Beslenme: Otçul",
+    "Kıta: Amerika"
+   ],
+   "source_url": "https://animaldiversity.org/accounts/Bradypus_variegatus/",
+   "adult_weight_kg": 4.3
+  },
+  {
+   "external_key": "adw:Lemur_catta",
+   "subject_key": "halka-kuyruklu-lemur",
+   "deck": "animals-mammals-2",
+   "title": "Halka kuyruklu lemur",
+   "subtitle": "Lemur catta",
+   "title_lang": "tr",
+   "popularity": 65,
+   "tags": [
+    "Sınıf: Memeli",
+    "Beslenme: Hepçil",
+    "Kıta: Afrika"
+   ],
+   "source_url": "https://animaldiversity.org/accounts/Lemur_catta/",
+   "adult_weight_kg": 2.2
+  },
+  {
+   "external_key": "adw:Suricata_suricatta",
+   "subject_key": "mirket",
+   "deck": "animals-mammals-2",
+   "title": "Mirket",
+   "subtitle": "Suricata suricatta",
+   "title_lang": "tr",
+   "popularity": 75,
+   "tags": [
+    "Sınıf: Memeli",
+    "Beslenme: Etçil",
+    "Kıta: Afrika"
+   ],
+   "source_url": "https://animaldiversity.org/accounts/Suricata_suricatta/",
+   "adult_weight_kg": 0.7
+  },
+  {
+   "external_key": "adw:Struthio_camelus",
+   "subject_key": "devekusu",
+   "deck": "animals-birds-1",
+   "title": "Devekuşu",
+   "subtitle": "Struthio camelus",
+   "title_lang": "tr",
+   "popularity": 95,
+   "tags": [
+    "Sınıf: Kuş",
+    "Beslenme: Otçul",
+    "Kıta: Afrika"
+   ],
+   "source_url": "https://animaldiversity.org/accounts/Struthio_camelus/",
+   "adult_weight_kg": 110
+  },
+  {
+   "external_key": "adw:Aptenodytes_forsteri",
+   "subject_key": "imparator-penguen",
+   "deck": "animals-birds-1",
+   "title": "İmparator penguen",
+   "subtitle": "Aptenodytes forsteri",
+   "title_lang": "tr",
+   "popularity": 85,
+   "tags": [
+    "Sınıf: Kuş",
+    "Beslenme: Etçil",
+    "Kıta: Antarktika"
+   ],
+   "source_url": "https://animaldiversity.org/accounts/Aptenodytes_forsteri/",
+   "adult_weight_kg": 35
+  },
+  {
+   "external_key": "adw:Vultur_gryphus",
+   "subject_key": "and-kondoru",
+   "deck": "animals-birds-1",
+   "title": "And kondoru",
+   "subtitle": "Vultur gryphus",
+   "title_lang": "tr",
+   "popularity": 60,
+   "tags": [
+    "Sınıf: Kuş",
+    "Beslenme: Etçil",
+    "Kıta: Amerika"
+   ],
+   "source_url": "https://animaldiversity.org/accounts/Vultur_gryphus/",
+   "adult_weight_kg": 10.8
+  },
+  {
+   "external_key": "adw:Diomedea_exulans",
+   "subject_key": "gezgin-albatros",
+   "deck": "animals-birds-1",
+   "title": "Gezgin albatros",
+   "subtitle": "Diomedea exulans",
+   "title_lang": "tr",
+   "popularity": 55,
+   "tags": [
+    "Sınıf: Kuş",
+    "Beslenme: Etçil"
+   ],
+   "source_url": "https://animaldiversity.org/accounts/Diomedea_exulans/",
+   "adult_weight_kg": 8.1
+  },
+  {
+   "external_key": "adw:Haliaeetus_leucocephalus",
+   "subject_key": "ak-basli-kartal",
+   "deck": "animals-birds-1",
+   "title": "Ak başlı kartal",
+   "subtitle": "Haliaeetus leucocephalus",
+   "title_lang": "tr",
+   "popularity": 75,
+   "tags": [
+    "Sınıf: Kuş",
+    "Beslenme: Etçil",
+    "Kıta: Amerika"
+   ],
+   "source_url": "https://animaldiversity.org/accounts/Haliaeetus_leucocephalus/",
+   "adult_weight_kg": 4.3
+  },
+  {
+   "external_key": "adw:Apteryx_australis",
+   "subject_key": "kivi",
+   "deck": "animals-birds-1",
+   "title": "Kivi",
+   "subtitle": "Apteryx australis",
+   "title_lang": "tr",
+   "popularity": 70,
+   "tags": [
+    "Sınıf: Kuş",
+    "Kıta: Okyanusya"
+   ],
+   "source_url": "https://animaldiversity.org/accounts/Apteryx_australis/",
+   "adult_weight_kg": 3.2
+  },
+  {
+   "external_key": "adw:Phoenicopterus_roseus",
+   "subject_key": "buyuk-flamingo",
+   "deck": "animals-birds-1",
+   "title": "Büyük flamingo",
+   "subtitle": "Phoenicopterus roseus",
+   "title_lang": "tr",
+   "popularity": 85,
+   "tags": [
+    "Sınıf: Kuş"
+   ],
+   "source_url": "https://animaldiversity.org/accounts/Phoenicopterus_roseus/",
+   "adult_weight_kg": 2.5
+  },
+  {
+   "external_key": "adw:Ara_macao",
+   "subject_key": "kirmizi-ara-papagani",
+   "deck": "animals-birds-1",
+   "title": "Kırmızı ara papağanı",
+   "subtitle": "Ara macao",
+   "title_lang": "tr",
+   "popularity": 70,
+   "tags": [
+    "Sınıf: Kuş",
+    "Beslenme: Otçul",
+    "Kıta: Amerika"
+   ],
+   "source_url": "https://animaldiversity.org/accounts/Ara_macao/",
+   "adult_weight_kg": 1.2
+  },
+  {
+   "external_key": "adw:Falco_peregrinus",
+   "subject_key": "gokdogan",
+   "deck": "animals-birds-1",
+   "title": "Gökdoğan",
+   "subtitle": "Falco peregrinus",
+   "title_lang": "tr",
+   "popularity": 60,
+   "tags": [
+    "Sınıf: Kuş",
+    "Beslenme: Etçil"
+   ],
+   "source_url": "https://animaldiversity.org/accounts/Falco_peregrinus/",
+   "adult_weight_kg": 0.9
+  },
+  {
+   "external_key": "adw:Ramphastos_toco",
+   "subject_key": "toko-tukani",
+   "deck": "animals-birds-1",
+   "title": "Toko tukanı",
+   "subtitle": "Ramphastos toco",
+   "title_lang": "tr",
+   "popularity": 70,
+   "tags": [
+    "Sınıf: Kuş",
+    "Beslenme: Otçul",
+    "Kıta: Amerika"
+   ],
+   "source_url": "https://animaldiversity.org/accounts/Ramphastos_toco/",
+   "adult_weight_kg": 0.7
+  },
+  {
+   "external_key": "adw:Tyto_alba",
+   "subject_key": "peceli-baykus",
+   "deck": "animals-birds-1",
+   "title": "Peçeli baykuş",
+   "subtitle": "Tyto alba",
+   "title_lang": "tr",
+   "popularity": 70,
+   "tags": [
+    "Sınıf: Kuş",
+    "Beslenme: Etçil"
+   ],
+   "source_url": "https://animaldiversity.org/accounts/Tyto_alba/",
+   "adult_weight_kg": 0.5
+  },
+  {
+   "external_key": "adw:Columba_livia",
+   "subject_key": "kaya-guvercini",
+   "deck": "animals-birds-1",
+   "title": "Kaya güvercini",
+   "subtitle": "Columba livia",
+   "title_lang": "tr",
+   "popularity": 85,
+   "tags": [
+    "Sınıf: Kuş"
+   ],
+   "source_url": "https://animaldiversity.org/accounts/Columba_livia/",
+   "adult_weight_kg": 0.4
+  },
+  {
+   "external_key": "adw:Balaenoptera_musculus",
+   "subject_key": "mavi-balina",
+   "deck": "animals-sea-1",
+   "title": "Mavi balina",
+   "subtitle": "Balaenoptera musculus",
+   "title_lang": "tr",
+   "popularity": 95,
+   "tags": [
+    "Sınıf: Memeli",
+    "Beslenme: Etçil"
+   ],
+   "source_url": "https://animaldiversity.org/accounts/Balaenoptera_musculus/",
+   "adult_weight_kg": 190000
+  },
+  {
+   "external_key": "adw:Megaptera_novaeangliae",
+   "subject_key": "kambur-balina",
+   "deck": "animals-sea-1",
+   "title": "Kambur balina",
+   "subtitle": "Megaptera novaeangliae",
+   "title_lang": "tr",
+   "popularity": 75,
+   "tags": [
+    "Sınıf: Memeli",
+    "Beslenme: Etçil"
+   ],
+   "source_url": "https://animaldiversity.org/accounts/Megaptera_novaeangliae/",
+   "adult_weight_kg": 30000
+  },
+  {
+   "external_key": "adw:Orcinus_orca",
+   "subject_key": "katil-balina",
+   "deck": "animals-sea-1",
+   "title": "Katil balina",
+   "subtitle": "Orcinus orca",
+   "title_lang": "tr",
+   "popularity": 90,
+   "tags": [
+    "Sınıf: Memeli",
+    "Beslenme: Etçil"
+   ],
+   "source_url": "https://animaldiversity.org/accounts/Orcinus_orca/",
+   "adult_weight_kg": 7200
+  },
+  {
+   "external_key": "adw:Mirounga_leonina",
+   "subject_key": "guney-deniz-fili",
+   "deck": "animals-sea-1",
+   "title": "Güney deniz fili",
+   "subtitle": "Mirounga leonina",
+   "title_lang": "tr",
+   "popularity": 60,
+   "tags": [
+    "Sınıf: Memeli",
+    "Beslenme: Etçil"
+   ],
+   "source_url": "https://animaldiversity.org/accounts/Mirounga_leonina/",
+   "adult_weight_kg": 2050
+  },
+  {
+   "external_key": "adw:Odobenus_rosmarus",
+   "subject_key": "mors",
+   "deck": "animals-sea-1",
+   "title": "Mors",
+   "subtitle": "Odobenus rosmarus",
+   "title_lang": "tr",
+   "popularity": 75,
+   "tags": [
+    "Sınıf: Memeli",
+    "Beslenme: Etçil"
+   ],
+   "source_url": "https://animaldiversity.org/accounts/Odobenus_rosmarus/",
+   "adult_weight_kg": 1000
+  },
+  {
+   "external_key": "adw:Galeocerdo_cuvier",
+   "subject_key": "kaplan-kopekbaligi",
+   "deck": "animals-sea-1",
+   "title": "Kaplan köpekbalığı",
+   "subtitle": "Galeocerdo cuvier",
+   "title_lang": "tr",
+   "popularity": 70,
+   "tags": [
+    "Sınıf: Balık",
+    "Beslenme: Etçil"
+   ],
+   "source_url": "https://animaldiversity.org/accounts/Galeocerdo_cuvier/",
+   "adult_weight_kg": 623.5
+  },
+  {
+   "external_key": "adw:Tursiops_truncatus",
+   "subject_key": "sise-burunlu-yunus",
+   "deck": "animals-sea-1",
+   "title": "Şişe burunlu yunus",
+   "subtitle": "Tursiops truncatus",
+   "title_lang": "tr",
+   "popularity": 90,
+   "tags": [
+    "Sınıf: Memeli",
+    "Beslenme: Etçil"
+   ],
+   "source_url": "https://animaldiversity.org/accounts/Tursiops_truncatus/",
+   "adult_weight_kg": 400
+  },
+  {
+   "external_key": "adw:Thunnus_thynnus",
+   "subject_key": "mavi-yuzgecli-orkinos",
+   "deck": "animals-sea-1",
+   "title": "Mavi yüzgeçli orkinos",
+   "subtitle": "Thunnus thynnus",
+   "title_lang": "tr",
+   "popularity": 70,
+   "tags": [
+    "Sınıf: Balık",
+    "Beslenme: Etçil"
+   ],
+   "source_url": "https://animaldiversity.org/accounts/Thunnus_thynnus/",
+   "adult_weight_kg": 250
+  },
+  {
+   "external_key": "adw:Phoca_vitulina",
+   "subject_key": "liman-foku",
+   "deck": "animals-sea-1",
+   "title": "Liman foku",
+   "subtitle": "Phoca vitulina",
+   "title_lang": "tr",
+   "popularity": 65,
+   "tags": [
+    "Sınıf: Memeli",
+    "Beslenme: Etçil"
+   ],
+   "source_url": "https://animaldiversity.org/accounts/Phoca_vitulina/",
+   "adult_weight_kg": 125
+  },
+  {
+   "external_key": "adw:Enteroctopus_dofleini",
+   "subject_key": "dev-pasifik-ahtapotu",
+   "deck": "animals-sea-1",
+   "title": "Dev Pasifik ahtapotu",
+   "subtitle": "Enteroctopus dofleini",
+   "title_lang": "tr",
+   "popularity": 70,
+   "tags": [
+    "Sınıf: Yumuşakça",
+    "Beslenme: Etçil"
+   ],
+   "source_url": "https://animaldiversity.org/accounts/Enteroctopus_dofleini/",
+   "adult_weight_kg": 60
+  },
+  {
+   "external_key": "adw:Enhydra_lutris",
+   "subject_key": "deniz-samuru",
+   "deck": "animals-sea-1",
+   "title": "Deniz samuru",
+   "subtitle": "Enhydra lutris",
+   "title_lang": "tr",
+   "popularity": 65,
+   "tags": [
+    "Sınıf: Memeli",
+    "Beslenme: Etçil"
+   ],
+   "source_url": "https://animaldiversity.org/accounts/Enhydra_lutris/",
+   "adult_weight_kg": 29.5
+  },
+  {
+   "external_key": "adw:Salmo_salar",
+   "subject_key": "atlantik-somonu",
+   "deck": "animals-sea-1",
+   "title": "Atlantik somonu",
+   "subtitle": "Salmo salar",
+   "title_lang": "tr",
+   "popularity": 80,
+   "tags": [
+    "Sınıf: Balık",
+    "Beslenme: Etçil"
+   ],
+   "source_url": "https://animaldiversity.org/accounts/Salmo_salar/",
+   "adult_weight_kg": 19.1
+  },
+  {
+   "external_key": "adw:Crocodylus_porosus",
+   "subject_key": "tuzlu-su-timsahi",
+   "deck": "animals-reptiles-1",
+   "title": "Tuzlu su timsahı",
+   "subtitle": "Crocodylus porosus",
+   "title_lang": "tr",
+   "popularity": 80,
+   "tags": [
+    "Sınıf: Sürüngen",
+    "Beslenme: Etçil"
+   ],
+   "source_url": "https://animaldiversity.org/accounts/Crocodylus_porosus/",
+   "adult_weight_kg": 1100
+  },
+  {
+   "external_key": "adw:Dermochelys_coriacea",
+   "subject_key": "deri-sirtli-deniz-kaplumbagasi",
+   "deck": "animals-reptiles-1",
+   "title": "Deri sırtlı deniz kaplumbağası",
+   "subtitle": "Dermochelys coriacea",
+   "title_lang": "tr",
+   "popularity": 60,
+   "tags": [
+    "Sınıf: Sürüngen",
+    "Beslenme: Etçil"
+   ],
+   "source_url": "https://animaldiversity.org/accounts/Dermochelys_coriacea/",
+   "adult_weight_kg": 575
+  },
+  {
+   "external_key": "adw:Chelonoidis_nigra",
+   "subject_key": "galapagos-dev-kaplumbagasi",
+   "deck": "animals-reptiles-1",
+   "title": "Galapagos dev kaplumbağası",
+   "subtitle": "Chelonoidis nigra",
+   "title_lang": "tr",
+   "popularity": 75,
+   "tags": [
+    "Sınıf: Sürüngen",
+    "Beslenme: Otçul"
+   ],
+   "source_url": "https://animaldiversity.org/accounts/Chelonoidis_nigra/",
+   "adult_weight_kg": 175
+  },
+  {
+   "external_key": "adw:Python_reticulatus",
+   "subject_key": "ag-desenli-piton",
+   "deck": "animals-reptiles-1",
+   "title": "Ağ desenli piton",
+   "subtitle": "Python reticulatus",
+   "title_lang": "tr",
+   "popularity": 65,
+   "tags": [
+    "Sınıf: Sürüngen",
+    "Beslenme: Etçil"
+   ],
+   "source_url": "https://animaldiversity.org/accounts/Python_reticulatus/",
+   "adult_weight_kg": 150
+  },
+  {
+   "external_key": "adw:Macrochelys_temminckii",
+   "subject_key": "timsah-kaplumbagasi",
+   "deck": "animals-reptiles-1",
+   "title": "Timsah kaplumbağası",
+   "subtitle": "Macrochelys temminckii",
+   "title_lang": "tr",
+   "popularity": 55,
+   "tags": [
+    "Sınıf: Sürüngen",
+    "Beslenme: Etçil",
+    "Kıta: Amerika"
+   ],
+   "source_url": "https://animaldiversity.org/accounts/Macrochelys_temminckii/",
+   "adult_weight_kg": 75
+  },
+  {
+   "external_key": "adw:Caiman_crocodilus",
+   "subject_key": "gozluklu-kayman",
+   "deck": "animals-reptiles-1",
+   "title": "Gözlüklü kayman",
+   "subtitle": "Caiman crocodilus",
+   "title_lang": "tr",
+   "popularity": 55,
+   "tags": [
+    "Sınıf: Sürüngen",
+    "Beslenme: Etçil",
+    "Kıta: Amerika"
+   ],
+   "source_url": "https://animaldiversity.org/accounts/Caiman_crocodilus/",
+   "adult_weight_kg": 40
+  },
+  {
+   "external_key": "adw:Andrias_davidianus",
+   "subject_key": "cin-dev-semenderi",
+   "deck": "animals-reptiles-1",
+   "title": "Çin dev semenderi",
+   "subtitle": "Andrias davidianus",
+   "title_lang": "tr",
+   "popularity": 50,
+   "tags": [
+    "Sınıf: Amfibi",
+    "Beslenme: Etçil",
+    "Kıta: Asya"
+   ],
+   "source_url": "https://animaldiversity.org/accounts/Andrias_davidianus/",
+   "adult_weight_kg": 11
+  },
+  {
+   "external_key": "adw:Iguana_iguana",
+   "subject_key": "yesil-iguana",
+   "deck": "animals-reptiles-1",
+   "title": "Yeşil iguana",
+   "subtitle": "Iguana iguana",
+   "title_lang": "tr",
+   "popularity": 75,
+   "tags": [
+    "Sınıf: Sürüngen",
+    "Kıta: Amerika"
+   ],
+   "source_url": "https://animaldiversity.org/accounts/Iguana_iguana/",
+   "adult_weight_kg": 7
+  },
+  {
+   "external_key": "adw:Testudo_hermanni",
+   "subject_key": "hermann-kaplumbagasi",
+   "deck": "animals-reptiles-1",
+   "title": "Hermann kaplumbağası",
+   "subtitle": "Testudo hermanni",
+   "title_lang": "tr",
+   "popularity": 55,
+   "tags": [
+    "Sınıf: Sürüngen",
+    "Beslenme: Otçul",
+    "Kıta: Avrupa"
+   ],
+   "source_url": "https://animaldiversity.org/accounts/Testudo_hermanni/",
+   "adult_weight_kg": 2.3
+  },
+  {
+   "external_key": "adw:Conraua_goliath",
+   "subject_key": "goliath-kurbagasi",
+   "deck": "animals-reptiles-1",
+   "title": "Goliath kurbağası",
+   "subtitle": "Conraua goliath",
+   "title_lang": "tr",
+   "popularity": 55,
+   "tags": [
+    "Sınıf: Amfibi",
+    "Beslenme: Etçil",
+    "Kıta: Afrika"
+   ],
+   "source_url": "https://animaldiversity.org/accounts/Conraua_goliath/",
+   "adult_weight_kg": 1.9
+  },
+  {
+   "external_key": "adw:Basiliscus_basiliscus",
+   "subject_key": "basilisk-kertenkelesi",
+   "deck": "animals-reptiles-1",
+   "title": "Basilisk kertenkelesi",
+   "subtitle": "Basiliscus basiliscus",
+   "title_lang": "tr",
+   "popularity": 55,
+   "tags": [
+    "Sınıf: Sürüngen",
+    "Kıta: Amerika"
+   ],
+   "source_url": "https://animaldiversity.org/accounts/Basiliscus_basiliscus/",
+   "adult_weight_kg": 0.4
+  },
+  {
+   "external_key": "adw:Ambystoma_mexicanum",
+   "subject_key": "aksolotl",
+   "deck": "animals-reptiles-1",
+   "title": "Aksolotl",
+   "subtitle": "Ambystoma mexicanum",
+   "title_lang": "tr",
+   "popularity": 65,
+   "tags": [
+    "Sınıf: Amfibi",
+    "Beslenme: Etçil",
+    "Kıta: Amerika"
+   ],
+   "source_url": "https://animaldiversity.org/accounts/Ambystoma_mexicanum/",
+   "adult_weight_kg": 0.1
+  },
+  {
+   "external_key": "adw:Ursus_arctos",
+   "subject_key": "bozayi",
+   "deck": "animals-turkey-1",
+   "title": "Bozayı",
+   "subtitle": "Ursus arctos",
+   "title_lang": "tr",
+   "popularity": 95,
+   "tags": [
+    "Sınıf: Memeli",
+    "Beslenme: Hepçil"
+   ],
+   "source_url": "https://animaldiversity.org/accounts/Ursus_arctos/",
+   "adult_weight_kg": 340
+  },
+  {
+   "external_key": "adw:Cervus_elaphus",
+   "subject_key": "kizil-geyik",
+   "deck": "animals-turkey-1",
+   "title": "Kızıl geyik",
+   "subtitle": "Cervus elaphus",
+   "title_lang": "tr",
+   "popularity": 80,
+   "tags": [
+    "Sınıf: Memeli",
+    "Beslenme: Otçul"
+   ],
+   "source_url": "https://animaldiversity.org/accounts/Cervus_elaphus/",
+   "adult_weight_kg": 154.2
+  },
+  {
+   "external_key": "adw:Caretta_caretta",
+   "subject_key": "caretta-caretta",
+   "deck": "animals-turkey-1",
+   "title": "İribaş deniz kaplumbağası",
+   "subtitle": "Caretta caretta",
+   "title_lang": "tr",
+   "popularity": 90,
+   "tags": [
+    "Sınıf: Sürüngen",
+    "Beslenme: Hepçil"
+   ],
+   "source_url": "https://animaldiversity.org/accounts/Caretta_caretta/",
+   "adult_weight_kg": 135
+  },
+  {
+   "external_key": "adw:Canis_lupus",
+   "subject_key": "kurt",
+   "deck": "animals-turkey-1",
+   "title": "Kurt",
+   "subtitle": "Canis lupus",
+   "title_lang": "tr",
+   "popularity": 95,
+   "tags": [
+    "Sınıf: Memeli",
+    "Beslenme: Etçil"
+   ],
+   "source_url": "https://animaldiversity.org/accounts/Canis_lupus/",
+   "adult_weight_kg": 51.5
+  },
+  {
+   "external_key": "adw:Panthera_pardus",
+   "subject_key": "anadolu-parsi",
+   "deck": "animals-turkey-1",
+   "title": "Leopar (Anadolu parsı)",
+   "subtitle": "Panthera pardus",
+   "title_lang": "tr",
+   "popularity": 80,
+   "tags": [
+    "Sınıf: Memeli",
+    "Beslenme: Etçil"
+   ],
+   "source_url": "https://animaldiversity.org/accounts/Panthera_pardus/",
+   "adult_weight_kg": 41
+  },
+  {
+   "external_key": "adw:Lynx_lynx",
+   "subject_key": "vasak",
+   "deck": "animals-turkey-1",
+   "title": "Vaşak",
+   "subtitle": "Lynx lynx",
+   "title_lang": "tr",
+   "popularity": 75,
+   "tags": [
+    "Sınıf: Memeli",
+    "Beslenme: Etçil"
+   ],
+   "source_url": "https://animaldiversity.org/accounts/Lynx_lynx/",
+   "adult_weight_kg": 27
+  },
+  {
+   "external_key": "adw:Caracal_caracal",
+   "subject_key": "karakulak",
+   "deck": "animals-turkey-1",
+   "title": "Karakulak",
+   "subtitle": "Caracal caracal",
+   "title_lang": "tr",
+   "popularity": 60,
+   "tags": [
+    "Sınıf: Memeli",
+    "Beslenme: Etçil"
+   ],
+   "source_url": "https://animaldiversity.org/accounts/Caracal_caracal/",
+   "adult_weight_kg": 13.5
+  },
+  {
+   "external_key": "adw:Pelecanus_onocrotalus",
+   "subject_key": "ak-pelikan",
+   "deck": "animals-turkey-1",
+   "title": "Ak pelikan",
+   "subtitle": "Pelecanus onocrotalus",
+   "title_lang": "tr",
+   "popularity": 65,
+   "tags": [
+    "Sınıf: Kuş",
+    "Beslenme: Etçil"
+   ],
+   "source_url": "https://animaldiversity.org/accounts/Pelecanus_onocrotalus/",
+   "adult_weight_kg": 10.4
+  },
+  {
+   "external_key": "adw:Vulpes_vulpes",
+   "subject_key": "kizil-tilki",
+   "deck": "animals-turkey-1",
+   "title": "Kızıl tilki",
+   "subtitle": "Vulpes vulpes",
+   "title_lang": "tr",
+   "popularity": 90,
+   "tags": [
+    "Sınıf: Memeli",
+    "Beslenme: Hepçil"
+   ],
+   "source_url": "https://animaldiversity.org/accounts/Vulpes_vulpes/",
+   "adult_weight_kg": 8.5
+  },
+  {
+   "external_key": "adw:Lutra_lutra",
+   "subject_key": "avrasya-su-samuru",
+   "deck": "animals-turkey-1",
+   "title": "Avrasya su samuru",
+   "subtitle": "Lutra lutra",
+   "title_lang": "tr",
+   "popularity": 60,
+   "tags": [
+    "Sınıf: Memeli",
+    "Beslenme: Etçil"
+   ],
+   "source_url": "https://animaldiversity.org/accounts/Lutra_lutra/",
+   "adult_weight_kg": 6.8
+  },
+  {
+   "external_key": "adw:Geronticus_eremita",
+   "subject_key": "kelaynak",
+   "deck": "animals-turkey-1",
+   "title": "Kelaynak",
+   "subtitle": "Geronticus eremita",
+   "title_lang": "tr",
+   "popularity": 75,
+   "tags": [
+    "Sınıf: Kuş"
+   ],
+   "source_url": "https://animaldiversity.org/accounts/Geronticus_eremita/",
+   "adult_weight_kg": 1.1
+  },
+  {
+   "external_key": "adw:Sciurus_anomalus",
+   "subject_key": "anadolu-sincabi",
+   "deck": "animals-turkey-1",
+   "title": "Anadolu sincabı",
+   "subtitle": "Sciurus anomalus",
+   "title_lang": "tr",
+   "popularity": 60,
+   "tags": [
+    "Sınıf: Memeli",
+    "Beslenme: Otçul"
+   ],
+   "source_url": "https://animaldiversity.org/accounts/Sciurus_anomalus/",
+   "adult_weight_kg": 0.3
+  }
+ ]
+}
