@@ -171,7 +171,7 @@ Durum: bekliyor · toplanıyor · yüklendi (deste / kart). Sıra = HIERARCHY s�
 | 10.4 | bands | Gruplar | yüklendi (4 / 48) |
 | 10.5 | composers | Besteciler | yüklendi (2 / 24) |
 | 11.1 | animals | Hayvanlar | yüklendi (6 / 72) |
-| 11.2 | dinosaurs | Dinozorlar | toplanıyor |
+| 11.2 | dinosaurs | Dinozorlar | yüklendi (2 / 24) |
 | 12.1 | inventions | İcatlar | yüklendi (6 / 72) |
 | 12.2 | video_games | Video oyunları | yüklendi (5 / 60) |
 | 12.3 | consoles / apps / phones | Oyun konsolları, Uygulamalar ve sosyal medya, Cep telefonları (3 dosya) | toplanıyor |

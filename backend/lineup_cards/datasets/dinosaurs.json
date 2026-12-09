@@ -1,0 +1,412 @@
+{
+ "card_type": "dinosaurs",
+ "definition": {
+  "key": "dinosaurs",
+  "name": "Dinozor",
+  "emoji": "🦕",
+  "description": "Dinozor cinsleri; yaşadığı dönem = Vikipedi (İngilizce) bilgi kutusundaki fosil aralığının ortası (milyon yıl önce).",
+  "attributes": [
+   {
+    "key": "mya",
+    "name": "Yaşadığı dönem",
+    "value_type": "number",
+    "unit": "milyon yıl önce",
+    "decimal_places": 0,
+    "lower_label": "daha yeni",
+    "higher_label": "daha eski",
+    "required": true
+   }
+  ],
+  "fields": []
+ },
+ "decks": [
+  {
+   "key": "dinosaurs-1",
+   "name": "Dinozorlar",
+   "category": [
+    "Doğa ve Hayvanlar",
+    "Dinozorlar",
+    "Dinozorlar"
+   ],
+   "attributes": [
+    "mya"
+   ],
+   "price": null
+  },
+  {
+   "key": "dinosaurs-2",
+   "name": "Dinozorlar 2",
+   "category": [
+    "Doğa ve Hayvanlar",
+    "Dinozorlar",
+    "Dinozorlar"
+   ],
+   "attributes": [
+    "mya"
+   ],
+   "price": null
+  }
+ ],
+ "cards": [
+  {
+   "external_key": "enwiki:Herrerasaurus",
+   "subject_key": "herrerasaurus",
+   "deck": "dinosaurs-1",
+   "title": "Herrerasaurus",
+   "subtitle": "Geç Triyas",
+   "title_lang": "tr",
+   "popularity": 30,
+   "tags": [
+    "Beslenme: Etçil",
+    "Dönem: Triyas"
+   ],
+   "source_url": "https://en.wikipedia.org/wiki/Herrerasaurus",
+   "mya": 230
+  },
+  {
+   "external_key": "enwiki:Plateosaurus",
+   "subject_key": "plateosaurus",
+   "deck": "dinosaurs-1",
+   "title": "Plateosaurus",
+   "subtitle": "Geç Triyas",
+   "title_lang": "tr",
+   "popularity": 30,
+   "tags": [
+    "Beslenme: Otçul",
+    "Dönem: Triyas"
+   ],
+   "source_url": "https://en.wikipedia.org/wiki/Plateosaurus",
+   "mya": 216
+  },
+  {
+   "external_key": "enwiki:Dilophosaurus",
+   "subject_key": "dilophosaurus",
+   "deck": "dinosaurs-1",
+   "title": "Dilophosaurus",
+   "subtitle": "Erken Jura",
+   "title_lang": "tr",
+   "popularity": 45,
+   "tags": [
+    "Beslenme: Etçil",
+    "Dönem: Jura"
+   ],
+   "source_url": "https://en.wikipedia.org/wiki/Dilophosaurus",
+   "mya": 189
+  },
+  {
+   "external_key": "enwiki:Megalosaurus",
+   "subject_key": "megalosaurus",
+   "deck": "dinosaurs-1",
+   "title": "Megalosaurus",
+   "subtitle": "Orta Jura",
+   "title_lang": "tr",
+   "popularity": 35,
+   "tags": [
+    "Beslenme: Etçil",
+    "Dönem: Jura"
+   ],
+   "source_url": "https://en.wikipedia.org/wiki/Megalosaurus",
+   "mya": 166
+  },
+  {
+   "external_key": "enwiki:Stegosaurus",
+   "subject_key": "stegosaurus",
+   "deck": "dinosaurs-1",
+   "title": "Stegosaurus",
+   "subtitle": "Geç Jura",
+   "title_lang": "tr",
+   "popularity": 75,
+   "tags": [
+    "Beslenme: Otçul",
+    "Dönem: Jura"
+   ],
+   "source_url": "https://en.wikipedia.org/wiki/Stegosaurus",
+   "mya": 150
+  },
+  {
+   "external_key": "enwiki:Utahraptor",
+   "subject_key": "utahraptor",
+   "deck": "dinosaurs-1",
+   "title": "Utahraptor",
+   "subtitle": "Erken Kretase",
+   "title_lang": "tr",
+   "popularity": 35,
+   "tags": [
+    "Beslenme: Etçil",
+    "Dönem: Kretase"
+   ],
+   "source_url": "https://en.wikipedia.org/wiki/Utahraptor",
+   "mya": 137
+  },
+  {
+   "external_key": "enwiki:Iguanodon",
+   "subject_key": "iguanodon",
+   "deck": "dinosaurs-1",
+   "title": "Iguanodon",
+   "subtitle": "Erken Kretase",
+   "title_lang": "tr",
+   "popularity": 50,
+   "tags": [
+    "Beslenme: Otçul",
+    "Dönem: Kretase"
+   ],
+   "source_url": "https://en.wikipedia.org/wiki/Iguanodon",
+   "mya": 124
+  },
+  {
+   "external_key": "enwiki:Microraptor",
+   "subject_key": "microraptor",
+   "deck": "dinosaurs-1",
+   "title": "Microraptor",
+   "subtitle": "Erken Kretase",
+   "title_lang": "tr",
+   "popularity": 25,
+   "tags": [
+    "Beslenme: Etçil",
+    "Dönem: Kretase"
+   ],
+   "source_url": "https://en.wikipedia.org/wiki/Microraptor",
+   "mya": 120
+  },
+  {
+   "external_key": "enwiki:Giganotosaurus",
+   "subject_key": "giganotosaurus",
+   "deck": "dinosaurs-1",
+   "title": "Giganotosaurus",
+   "subtitle": "Erken Kretase",
+   "title_lang": "tr",
+   "popularity": 45,
+   "tags": [
+    "Beslenme: Etçil",
+    "Dönem: Kretase"
+   ],
+   "source_url": "https://en.wikipedia.org/wiki/Giganotosaurus",
+   "mya": 109
+  },
+  {
+   "external_key": "enwiki:Carcharodontosaurus",
+   "subject_key": "carcharodontosaurus",
+   "deck": "dinosaurs-1",
+   "title": "Carcharodontosaurus",
+   "subtitle": "Geç Kretase",
+   "title_lang": "tr",
+   "popularity": 30,
+   "tags": [
+    "Beslenme: Etçil",
+    "Dönem: Kretase"
+   ],
+   "source_url": "https://en.wikipedia.org/wiki/Carcharodontosaurus",
+   "mya": 97
+  },
+  {
+   "external_key": "enwiki:Velociraptor",
+   "subject_key": "velociraptor",
+   "deck": "dinosaurs-1",
+   "title": "Velociraptor",
+   "subtitle": "Geç Kretase",
+   "title_lang": "tr",
+   "popularity": 80,
+   "tags": [
+    "Beslenme: Etçil",
+    "Dönem: Kretase"
+   ],
+   "source_url": "https://en.wikipedia.org/wiki/Velociraptor",
+   "mya": 73
+  },
+  {
+   "external_key": "enwiki:Tyrannosaurus",
+   "subject_key": "tyrannosaurus-rex",
+   "deck": "dinosaurs-1",
+   "title": "Tyrannosaurus rex",
+   "subtitle": "Geç Kretase",
+   "title_lang": "tr",
+   "popularity": 95,
+   "tags": [
+    "Beslenme: Etçil",
+    "Dönem: Kretase"
+   ],
+   "source_url": "https://en.wikipedia.org/wiki/Tyrannosaurus",
+   "mya": 68
+  },
+  {
+   "external_key": "enwiki:Eoraptor",
+   "subject_key": "eoraptor",
+   "deck": "dinosaurs-2",
+   "title": "Eoraptor",
+   "subtitle": "Geç Triyas",
+   "title_lang": "tr",
+   "popularity": 25,
+   "tags": [
+    "Beslenme: Hepçil",
+    "Dönem: Triyas"
+   ],
+   "source_url": "https://en.wikipedia.org/wiki/Eoraptor",
+   "mya": 230
+  },
+  {
+   "external_key": "enwiki:Riojasaurus",
+   "subject_key": "riojasaurus",
+   "deck": "dinosaurs-2",
+   "title": "Riojasaurus",
+   "subtitle": "Geç Triyas",
+   "title_lang": "tr",
+   "popularity": 20,
+   "tags": [
+    "Beslenme: Otçul",
+    "Dönem: Triyas"
+   ],
+   "source_url": "https://en.wikipedia.org/wiki/Riojasaurus",
+   "mya": 219
+  },
+  {
+   "external_key": "enwiki:Heterodontosaurus",
+   "subject_key": "heterodontosaurus",
+   "deck": "dinosaurs-2",
+   "title": "Heterodontosaurus",
+   "subtitle": "Erken Jura",
+   "title_lang": "tr",
+   "popularity": 20,
+   "tags": [
+    "Beslenme: Otçul",
+    "Dönem: Jura"
+   ],
+   "source_url": "https://en.wikipedia.org/wiki/Heterodontosaurus",
+   "mya": 195
+  },
+  {
+   "external_key": "enwiki:Cryolophosaurus",
+   "subject_key": "cryolophosaurus",
+   "deck": "dinosaurs-2",
+   "title": "Cryolophosaurus",
+   "subtitle": "Erken Jura",
+   "title_lang": "tr",
+   "popularity": 20,
+   "tags": [
+    "Beslenme: Etçil",
+    "Dönem: Jura"
+   ],
+   "source_url": "https://en.wikipedia.org/wiki/Cryolophosaurus",
+   "mya": 188
+  },
+  {
+   "external_key": "enwiki:Cetiosaurus",
+   "subject_key": "cetiosaurus",
+   "deck": "dinosaurs-2",
+   "title": "Cetiosaurus",
+   "subtitle": "Orta Jura",
+   "title_lang": "tr",
+   "popularity": 20,
+   "tags": [
+    "Beslenme: Otçul",
+    "Dönem: Jura"
+   ],
+   "source_url": "https://en.wikipedia.org/wiki/Cetiosaurus",
+   "mya": 168
+  },
+  {
+   "external_key": "enwiki:Guanlong",
+   "subject_key": "guanlong",
+   "deck": "dinosaurs-2",
+   "title": "Guanlong",
+   "subtitle": "Geç Jura",
+   "title_lang": "tr",
+   "popularity": 20,
+   "tags": [
+    "Beslenme: Etçil",
+    "Dönem: Jura"
+   ],
+   "source_url": "https://en.wikipedia.org/wiki/Guanlong",
+   "mya": 160
+  },
+  {
+   "external_key": "enwiki:Brachiosaurus",
+   "subject_key": "brachiosaurus",
+   "deck": "dinosaurs-2",
+   "title": "Brachiosaurus",
+   "subtitle": "Geç Jura",
+   "title_lang": "tr",
+   "popularity": 70,
+   "tags": [
+    "Beslenme: Otçul",
+    "Dönem: Jura"
+   ],
+   "source_url": "https://en.wikipedia.org/wiki/Brachiosaurus",
+   "mya": 151
+  },
+  {
+   "external_key": "enwiki:Baryonyx",
+   "subject_key": "baryonyx",
+   "deck": "dinosaurs-2",
+   "title": "Baryonyx",
+   "subtitle": "Erken Kretase",
+   "title_lang": "tr",
+   "popularity": 30,
+   "tags": [
+    "Beslenme: Etçil",
+    "Dönem: Kretase"
+   ],
+   "source_url": "https://en.wikipedia.org/wiki/Baryonyx",
+   "mya": 128
+  },
+  {
+   "external_key": "enwiki:Tenontosaurus",
+   "subject_key": "tenontosaurus",
+   "deck": "dinosaurs-2",
+   "title": "Tenontosaurus",
+   "subtitle": "Erken Kretase",
+   "title_lang": "tr",
+   "popularity": 20,
+   "tags": [
+    "Beslenme: Otçul",
+    "Dönem: Kretase"
+   ],
+   "source_url": "https://en.wikipedia.org/wiki/Tenontosaurus",
+   "mya": 112
+  },
+  {
+   "external_key": "enwiki:Argentinosaurus",
+   "subject_key": "argentinosaurus",
+   "deck": "dinosaurs-2",
+   "title": "Argentinosaurus",
+   "subtitle": "Erken Kretase",
+   "title_lang": "tr",
+   "popularity": 35,
+   "tags": [
+    "Beslenme: Otçul",
+    "Dönem: Kretase"
+   ],
+   "source_url": "https://en.wikipedia.org/wiki/Argentinosaurus",
+   "mya": 106
+  },
+  {
+   "external_key": "enwiki:Parasaurolophus",
+   "subject_key": "parasaurolophus",
+   "deck": "dinosaurs-2",
+   "title": "Parasaurolophus",
+   "subtitle": "Geç Kretase",
+   "title_lang": "tr",
+   "popularity": 50,
+   "tags": [
+    "Beslenme: Otçul",
+    "Dönem: Kretase"
+   ],
+   "source_url": "https://en.wikipedia.org/wiki/Parasaurolophus",
+   "mya": 75
+  },
+  {
+   "external_key": "enwiki:Triceratops",
+   "subject_key": "triceratops",
+   "deck": "dinosaurs-2",
+   "title": "Triceratops",
+   "subtitle": "Geç Kretase",
+   "title_lang": "tr",
+   "popularity": 85,
+   "tags": [
+    "Beslenme: Otçul",
+    "Dönem: Kretase"
+   ],
+   "source_url": "https://en.wikipedia.org/wiki/Triceratops",
+   "mya": 68
+  }
+ ]
+}
