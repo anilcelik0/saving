@@ -1,0 +1,412 @@
+{
+ "card_type": "oscar",
+ "definition": {
+  "key": "oscar",
+  "name": "Oscar En İyi Film",
+  "emoji": "🏆",
+  "description": "Oscar En İyi Film ödülünü kazanan filmler; değer ödül yılı (törenin yapıldığı yıl).",
+  "attributes": [
+   {
+    "key": "award_year",
+    "name": "Ödül yılı",
+    "value_type": "date",
+    "unit": "",
+    "decimal_places": 0,
+    "lower_label": "daha eski",
+    "higher_label": "daha yeni",
+    "required": true
+   }
+  ],
+  "fields": []
+ },
+ "decks": [
+  {
+   "key": "oscar-best-picture-1",
+   "name": "Oscar En İyi Film",
+   "category": [
+    "Sinema ve Dizi",
+    "Sinema",
+    "Oscar En İyi Film"
+   ],
+   "attributes": [
+    "award_year"
+   ],
+   "price": null
+  },
+  {
+   "key": "oscar-best-picture-2",
+   "name": "Oscar En İyi Film 2",
+   "category": [
+    "Sinema ve Dizi",
+    "Sinema",
+    "Oscar En İyi Film"
+   ],
+   "attributes": [
+    "award_year"
+   ],
+   "price": null
+  }
+ ],
+ "cards": [
+  {
+   "external_key": "oscar:best-picture/12",
+   "subject_key": "film-gone-with-the-wind",
+   "deck": "oscar-best-picture-1",
+   "title": "Rüzgâr Gibi Geçti",
+   "subtitle": "Victor Fleming",
+   "title_lang": "tr",
+   "popularity": 75,
+   "tags": [],
+   "source_url": "https://en.wikipedia.org/wiki/List_of_Academy_Awards_ceremonies",
+   "award_year": "1940",
+   "sources": {
+    "award_year": "https://en.wikipedia.org/wiki/List_of_Academy_Awards_ceremonies"
+   }
+  },
+  {
+   "external_key": "oscar:best-picture/16",
+   "subject_key": "film-casablanca",
+   "deck": "oscar-best-picture-1",
+   "title": "Kazablanka",
+   "subtitle": "Michael Curtiz",
+   "title_lang": "tr",
+   "popularity": 75,
+   "tags": [],
+   "source_url": "https://en.wikipedia.org/wiki/List_of_Academy_Awards_ceremonies",
+   "award_year": "1944",
+   "sources": {
+    "award_year": "https://en.wikipedia.org/wiki/List_of_Academy_Awards_ceremonies"
+   }
+  },
+  {
+   "external_key": "oscar:best-picture/32",
+   "subject_key": "film-ben-hur",
+   "deck": "oscar-best-picture-1",
+   "title": "Ben-Hur",
+   "subtitle": "William Wyler",
+   "title_lang": "tr",
+   "popularity": 70,
+   "tags": [],
+   "source_url": "https://en.wikipedia.org/wiki/List_of_Academy_Awards_ceremonies",
+   "award_year": "1960",
+   "sources": {
+    "award_year": "https://en.wikipedia.org/wiki/List_of_Academy_Awards_ceremonies"
+   }
+  },
+  {
+   "external_key": "oscar:best-picture/35",
+   "subject_key": "film-lawrence-of-arabia",
+   "deck": "oscar-best-picture-1",
+   "title": "Arabistanlı Lawrence",
+   "subtitle": "David Lean",
+   "title_lang": "tr",
+   "popularity": 55,
+   "tags": [],
+   "source_url": "https://en.wikipedia.org/wiki/List_of_Academy_Awards_ceremonies",
+   "award_year": "1963",
+   "sources": {
+    "award_year": "https://en.wikipedia.org/wiki/List_of_Academy_Awards_ceremonies"
+   }
+  },
+  {
+   "external_key": "oscar:best-picture/45",
+   "subject_key": "film-the-godfather",
+   "deck": "oscar-best-picture-1",
+   "title": "Baba",
+   "subtitle": "Francis Ford Coppola",
+   "title_lang": "tr",
+   "popularity": 95,
+   "tags": [],
+   "source_url": "https://en.wikipedia.org/wiki/List_of_Academy_Awards_ceremonies",
+   "award_year": "1973",
+   "sources": {
+    "award_year": "https://en.wikipedia.org/wiki/List_of_Academy_Awards_ceremonies"
+   }
+  },
+  {
+   "external_key": "oscar:best-picture/48",
+   "subject_key": "film-one-flew-over-the-cuckoos-nest",
+   "deck": "oscar-best-picture-1",
+   "title": "Guguk Kuşu",
+   "subtitle": "Miloš Forman",
+   "title_lang": "tr",
+   "popularity": 85,
+   "tags": [],
+   "source_url": "https://en.wikipedia.org/wiki/List_of_Academy_Awards_ceremonies",
+   "award_year": "1976",
+   "sources": {
+    "award_year": "https://en.wikipedia.org/wiki/List_of_Academy_Awards_ceremonies"
+   }
+  },
+  {
+   "external_key": "oscar:best-picture/49",
+   "subject_key": "film-rocky",
+   "deck": "oscar-best-picture-1",
+   "title": "Rocky",
+   "subtitle": "John G. Avildsen",
+   "title_lang": "tr",
+   "popularity": 85,
+   "tags": [],
+   "source_url": "https://en.wikipedia.org/wiki/List_of_Academy_Awards_ceremonies",
+   "award_year": "1977",
+   "sources": {
+    "award_year": "https://en.wikipedia.org/wiki/List_of_Academy_Awards_ceremonies"
+   }
+  },
+  {
+   "external_key": "oscar:best-picture/64",
+   "subject_key": "film-the-silence-of-the-lambs",
+   "deck": "oscar-best-picture-1",
+   "title": "Kuzuların Sessizliği",
+   "subtitle": "Jonathan Demme",
+   "title_lang": "tr",
+   "popularity": 85,
+   "tags": [],
+   "source_url": "https://en.wikipedia.org/wiki/List_of_Academy_Awards_ceremonies",
+   "award_year": "1992",
+   "sources": {
+    "award_year": "https://en.wikipedia.org/wiki/List_of_Academy_Awards_ceremonies"
+   }
+  },
+  {
+   "external_key": "oscar:best-picture/67",
+   "subject_key": "film-forrest-gump",
+   "deck": "oscar-best-picture-1",
+   "title": "Forrest Gump",
+   "subtitle": "Robert Zemeckis",
+   "title_lang": "tr",
+   "popularity": 95,
+   "tags": [],
+   "source_url": "https://en.wikipedia.org/wiki/List_of_Academy_Awards_ceremonies",
+   "award_year": "1995",
+   "sources": {
+    "award_year": "https://en.wikipedia.org/wiki/List_of_Academy_Awards_ceremonies"
+   }
+  },
+  {
+   "external_key": "oscar:best-picture/70",
+   "subject_key": "film-titanic",
+   "deck": "oscar-best-picture-1",
+   "title": "Titanik",
+   "subtitle": "James Cameron",
+   "title_lang": "tr",
+   "popularity": 95,
+   "tags": [],
+   "source_url": "https://en.wikipedia.org/wiki/List_of_Academy_Awards_ceremonies",
+   "award_year": "1998",
+   "sources": {
+    "award_year": "https://en.wikipedia.org/wiki/List_of_Academy_Awards_ceremonies"
+   }
+  },
+  {
+   "external_key": "oscar:best-picture/73",
+   "subject_key": "film-gladiator",
+   "deck": "oscar-best-picture-1",
+   "title": "Gladyatör",
+   "subtitle": "Ridley Scott",
+   "title_lang": "tr",
+   "popularity": 90,
+   "tags": [],
+   "source_url": "https://en.wikipedia.org/wiki/List_of_Academy_Awards_ceremonies",
+   "award_year": "2001",
+   "sources": {
+    "award_year": "https://en.wikipedia.org/wiki/List_of_Academy_Awards_ceremonies"
+   }
+  },
+  {
+   "external_key": "oscar:best-picture/92",
+   "subject_key": "film-parasite",
+   "deck": "oscar-best-picture-1",
+   "title": "Parazit",
+   "subtitle": "Bong Joon-ho",
+   "title_lang": "tr",
+   "popularity": 75,
+   "tags": [],
+   "source_url": "https://en.wikipedia.org/wiki/List_of_Academy_Awards_ceremonies",
+   "award_year": "2020",
+   "sources": {
+    "award_year": "https://en.wikipedia.org/wiki/List_of_Academy_Awards_ceremonies"
+   }
+  },
+  {
+   "external_key": "oscar:best-picture/30",
+   "subject_key": "film-the-bridge-on-the-river-kwai",
+   "deck": "oscar-best-picture-2",
+   "title": "Kwai Köprüsü",
+   "subtitle": "David Lean",
+   "title_lang": "tr",
+   "popularity": 55,
+   "tags": [],
+   "source_url": "https://en.wikipedia.org/wiki/List_of_Academy_Awards_ceremonies",
+   "award_year": "1958",
+   "sources": {
+    "award_year": "https://en.wikipedia.org/wiki/List_of_Academy_Awards_ceremonies"
+   }
+  },
+  {
+   "external_key": "oscar:best-picture/38",
+   "subject_key": "film-the-sound-of-music",
+   "deck": "oscar-best-picture-2",
+   "title": "Neşeli Günler",
+   "subtitle": "Robert Wise",
+   "title_lang": "tr",
+   "popularity": 55,
+   "tags": [],
+   "source_url": "https://en.wikipedia.org/wiki/List_of_Academy_Awards_ceremonies",
+   "award_year": "1966",
+   "sources": {
+    "award_year": "https://en.wikipedia.org/wiki/List_of_Academy_Awards_ceremonies"
+   }
+  },
+  {
+   "external_key": "oscar:best-picture/47",
+   "subject_key": "film-the-godfather-part-ii",
+   "deck": "oscar-best-picture-2",
+   "title": "Baba 2",
+   "subtitle": "Francis Ford Coppola",
+   "title_lang": "tr",
+   "popularity": 85,
+   "tags": [],
+   "source_url": "https://en.wikipedia.org/wiki/List_of_Academy_Awards_ceremonies",
+   "award_year": "1975",
+   "sources": {
+    "award_year": "https://en.wikipedia.org/wiki/List_of_Academy_Awards_ceremonies"
+   }
+  },
+  {
+   "external_key": "oscar:best-picture/57",
+   "subject_key": "film-amadeus",
+   "deck": "oscar-best-picture-2",
+   "title": "Amadeus",
+   "subtitle": "Miloš Forman",
+   "title_lang": "tr",
+   "popularity": 65,
+   "tags": [],
+   "source_url": "https://en.wikipedia.org/wiki/List_of_Academy_Awards_ceremonies",
+   "award_year": "1985",
+   "sources": {
+    "award_year": "https://en.wikipedia.org/wiki/List_of_Academy_Awards_ceremonies"
+   }
+  },
+  {
+   "external_key": "oscar:best-picture/61",
+   "subject_key": "film-rain-man",
+   "deck": "oscar-best-picture-2",
+   "title": "Yağmur Adam",
+   "subtitle": "Barry Levinson",
+   "title_lang": "tr",
+   "popularity": 70,
+   "tags": [],
+   "source_url": "https://en.wikipedia.org/wiki/List_of_Academy_Awards_ceremonies",
+   "award_year": "1989",
+   "sources": {
+    "award_year": "https://en.wikipedia.org/wiki/List_of_Academy_Awards_ceremonies"
+   }
+  },
+  {
+   "external_key": "oscar:best-picture/63",
+   "subject_key": "film-dances-with-wolves",
+   "deck": "oscar-best-picture-2",
+   "title": "Kurtlarla Dans",
+   "subtitle": "Kevin Costner",
+   "title_lang": "tr",
+   "popularity": 70,
+   "tags": [],
+   "source_url": "https://en.wikipedia.org/wiki/List_of_Academy_Awards_ceremonies",
+   "award_year": "1991",
+   "sources": {
+    "award_year": "https://en.wikipedia.org/wiki/List_of_Academy_Awards_ceremonies"
+   }
+  },
+  {
+   "external_key": "oscar:best-picture/66",
+   "subject_key": "film-schindlers-list",
+   "deck": "oscar-best-picture-2",
+   "title": "Schindler'in Listesi",
+   "subtitle": "Steven Spielberg",
+   "title_lang": "tr",
+   "popularity": 85,
+   "tags": [],
+   "source_url": "https://en.wikipedia.org/wiki/List_of_Academy_Awards_ceremonies",
+   "award_year": "1994",
+   "sources": {
+    "award_year": "https://en.wikipedia.org/wiki/List_of_Academy_Awards_ceremonies"
+   }
+  },
+  {
+   "external_key": "oscar:best-picture/68",
+   "subject_key": "film-braveheart",
+   "deck": "oscar-best-picture-2",
+   "title": "Cesur Yürek",
+   "subtitle": "Mel Gibson",
+   "title_lang": "tr",
+   "popularity": 85,
+   "tags": [],
+   "source_url": "https://en.wikipedia.org/wiki/List_of_Academy_Awards_ceremonies",
+   "award_year": "1996",
+   "sources": {
+    "award_year": "https://en.wikipedia.org/wiki/List_of_Academy_Awards_ceremonies"
+   }
+  },
+  {
+   "external_key": "oscar:best-picture/74",
+   "subject_key": "film-a-beautiful-mind",
+   "deck": "oscar-best-picture-2",
+   "title": "Akıl Oyunları",
+   "subtitle": "Ron Howard",
+   "title_lang": "tr",
+   "popularity": 80,
+   "tags": [],
+   "source_url": "https://en.wikipedia.org/wiki/List_of_Academy_Awards_ceremonies",
+   "award_year": "2002",
+   "sources": {
+    "award_year": "https://en.wikipedia.org/wiki/List_of_Academy_Awards_ceremonies"
+   }
+  },
+  {
+   "external_key": "oscar:best-picture/76",
+   "subject_key": "film-the-lord-of-the-rings-the-return-of-the-king",
+   "deck": "oscar-best-picture-2",
+   "title": "Yüzüklerin Efendisi: Kralın Dönüşü",
+   "subtitle": "Peter Jackson",
+   "title_lang": "tr",
+   "popularity": 90,
+   "tags": [],
+   "source_url": "https://en.wikipedia.org/wiki/List_of_Academy_Awards_ceremonies",
+   "award_year": "2004",
+   "sources": {
+    "award_year": "https://en.wikipedia.org/wiki/List_of_Academy_Awards_ceremonies"
+   }
+  },
+  {
+   "external_key": "oscar:best-picture/79",
+   "subject_key": "film-the-departed",
+   "deck": "oscar-best-picture-2",
+   "title": "Köstebek",
+   "subtitle": "Martin Scorsese",
+   "title_lang": "tr",
+   "popularity": 75,
+   "tags": [],
+   "source_url": "https://en.wikipedia.org/wiki/List_of_Academy_Awards_ceremonies",
+   "award_year": "2007",
+   "sources": {
+    "award_year": "https://en.wikipedia.org/wiki/List_of_Academy_Awards_ceremonies"
+   }
+  },
+  {
+   "external_key": "oscar:best-picture/96",
+   "subject_key": "film-oppenheimer",
+   "deck": "oscar-best-picture-2",
+   "title": "Oppenheimer",
+   "subtitle": "Christopher Nolan",
+   "title_lang": "tr",
+   "popularity": 85,
+   "tags": [],
+   "source_url": "https://en.wikipedia.org/wiki/List_of_Academy_Awards_ceremonies",
+   "award_year": "2024",
+   "sources": {
+    "award_year": "https://en.wikipedia.org/wiki/List_of_Academy_Awards_ceremonies"
+   }
+  }
+ ]
+}
