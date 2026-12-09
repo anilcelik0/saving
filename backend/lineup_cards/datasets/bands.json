@@ -1,0 +1,802 @@
+{
+ "card_type": "bands",
+ "definition": {
+  "key": "bands",
+  "name": "Müzik grubu",
+  "emoji": "🎸",
+  "description": "Türk ve dünya müzik grupları. Kuruluş yılı Vikipedi bilgi kutusundaki etkinlik başlangıcıdır (Türk grupları trwiki, dünya grupları enwiki).",
+  "attributes": [
+   {
+    "key": "founding_year",
+    "name": "Kuruluş yılı",
+    "value_type": "date",
+    "unit": "",
+    "decimal_places": 0,
+    "lower_label": "daha eski",
+    "higher_label": "daha yeni",
+    "required": true
+   }
+  ],
+  "fields": []
+ },
+ "decks": [
+  {
+   "key": "bands-turkish-1",
+   "name": "Türk grupları",
+   "category": [
+    "Müzik",
+    "Sanatçılar",
+    "Gruplar",
+    "Türk grupları"
+   ],
+   "attributes": [
+    "founding_year"
+   ],
+   "price": null
+  },
+  {
+   "key": "bands-turkish-2",
+   "name": "Türk grupları 2",
+   "category": [
+    "Müzik",
+    "Sanatçılar",
+    "Gruplar",
+    "Türk grupları"
+   ],
+   "attributes": [
+    "founding_year"
+   ],
+   "price": null
+  },
+  {
+   "key": "bands-world-1",
+   "name": "Dünya grupları",
+   "category": [
+    "Müzik",
+    "Sanatçılar",
+    "Gruplar",
+    "Dünya grupları"
+   ],
+   "attributes": [
+    "founding_year"
+   ],
+   "price": null
+  },
+  {
+   "key": "bands-world-2",
+   "name": "Dünya grupları 2",
+   "category": [
+    "Müzik",
+    "Sanatçılar",
+    "Gruplar",
+    "Dünya grupları"
+   ],
+   "attributes": [
+    "founding_year"
+   ],
+   "price": null
+  }
+ ],
+ "cards": [
+  {
+   "external_key": "trwiki:Moğollar (müzik grubu)",
+   "subject_key": "grup-mogollar",
+   "deck": "bands-turkish-1",
+   "title": "Moğollar",
+   "subtitle": "Ilgaz",
+   "title_lang": "tr",
+   "popularity": 55,
+   "tags": [
+    "Tür: Anadolu rock",
+    "Ülke: Türkiye"
+   ],
+   "source_url": "https://tr.wikipedia.org/wiki/Mo%C4%9Follar_(m%C3%BCzik_grubu)",
+   "founding_year": "1967"
+  },
+  {
+   "external_key": "trwiki:Kurtalan Ekspres",
+   "subject_key": "grup-kurtalan-ekspres",
+   "deck": "bands-turkish-1",
+   "title": "Kurtalan Ekspres",
+   "subtitle": "Barış Manço · Dönence",
+   "title_lang": "tr",
+   "popularity": 65,
+   "tags": [
+    "Tür: Anadolu rock",
+    "Ülke: Türkiye"
+   ],
+   "source_url": "https://tr.wikipedia.org/wiki/Kurtalan_Ekspres",
+   "founding_year": "1972"
+  },
+  {
+   "external_key": "trwiki:Yeni Türkü",
+   "subject_key": "grup-yeni-turku",
+   "deck": "bands-turkish-1",
+   "title": "Yeni Türkü",
+   "subtitle": "Aşk Yeniden",
+   "title_lang": "tr",
+   "popularity": 55,
+   "tags": [
+    "Tür: Pop",
+    "Ülke: Türkiye"
+   ],
+   "source_url": "https://tr.wikipedia.org/wiki/Yeni_T%C3%BCrk%C3%BC",
+   "founding_year": "1977"
+  },
+  {
+   "external_key": "trwiki:Bulutsuzluk Özlemi",
+   "subject_key": "grup-bulutsuzluk-ozlemi",
+   "deck": "bands-turkish-1",
+   "title": "Bulutsuzluk Özlemi",
+   "subtitle": "Sözlerimi Geri Alamam",
+   "title_lang": "tr",
+   "popularity": 55,
+   "tags": [
+    "Tür: Rock",
+    "Ülke: Türkiye"
+   ],
+   "source_url": "https://tr.wikipedia.org/wiki/Bulutsuzluk_%C3%96zlemi",
+   "founding_year": "1984"
+  },
+  {
+   "external_key": "trwiki:Athena (müzik grubu)",
+   "subject_key": "grup-athena",
+   "deck": "bands-turkish-1",
+   "title": "Athena",
+   "subtitle": "Holigan",
+   "title_lang": "tr",
+   "popularity": 75,
+   "tags": [
+    "Tür: Rock",
+    "Ülke: Türkiye"
+   ],
+   "source_url": "https://tr.wikipedia.org/wiki/Athena_(m%C3%BCzik_grubu)",
+   "founding_year": "1987"
+  },
+  {
+   "external_key": "trwiki:Kargo (müzik grubu)",
+   "subject_key": "grup-kargo",
+   "deck": "bands-turkish-1",
+   "title": "Kargo",
+   "subtitle": "Yıldızların Altında",
+   "title_lang": "tr",
+   "popularity": 65,
+   "tags": [
+    "Tür: Rock",
+    "Ülke: Türkiye"
+   ],
+   "source_url": "https://tr.wikipedia.org/wiki/Kargo_(m%C3%BCzik_grubu)",
+   "founding_year": "1993"
+  },
+  {
+   "external_key": "trwiki:Mor ve ötesi",
+   "subject_key": "grup-mor-ve-otesi",
+   "deck": "bands-turkish-1",
+   "title": "Mor ve Ötesi",
+   "subtitle": "Bir Derdim Var",
+   "title_lang": "tr",
+   "popularity": 75,
+   "tags": [
+    "Tür: Rock",
+    "Ülke: Türkiye"
+   ],
+   "source_url": "https://tr.wikipedia.org/wiki/Mor_ve_%C3%B6tesi",
+   "founding_year": "1995"
+  },
+  {
+   "external_key": "trwiki:Badem (müzik grubu)",
+   "subject_key": "grup-badem",
+   "deck": "bands-turkish-1",
+   "title": "Badem",
+   "subtitle": "Sen Ağlama",
+   "title_lang": "tr",
+   "popularity": 55,
+   "tags": [
+    "Tür: Rock",
+    "Ülke: Türkiye"
+   ],
+   "source_url": "https://tr.wikipedia.org/wiki/Badem_(m%C3%BCzik_grubu)",
+   "founding_year": "1995"
+  },
+  {
+   "external_key": "trwiki:Duman (müzik grubu)",
+   "subject_key": "grup-duman",
+   "deck": "bands-turkish-1",
+   "title": "Duman",
+   "subtitle": "Eski Köprünün Altında",
+   "title_lang": "tr",
+   "popularity": 85,
+   "tags": [
+    "Tür: Rock",
+    "Ülke: Türkiye"
+   ],
+   "source_url": "https://tr.wikipedia.org/wiki/Duman_(m%C3%BCzik_grubu)",
+   "founding_year": "1999"
+  },
+  {
+   "external_key": "trwiki:MaNga",
+   "subject_key": "grup-manga",
+   "deck": "bands-turkish-1",
+   "title": "maNga",
+   "subtitle": "Cevapsız Sorular",
+   "title_lang": "tr",
+   "popularity": 80,
+   "tags": [
+    "Tür: Rock",
+    "Ülke: Türkiye"
+   ],
+   "source_url": "https://tr.wikipedia.org/wiki/MaNga",
+   "founding_year": "2001"
+  },
+  {
+   "external_key": "trwiki:Pinhâni",
+   "subject_key": "grup-pinhani",
+   "deck": "bands-turkish-1",
+   "title": "Pinhâni",
+   "subtitle": "Dön Bak Dünyaya",
+   "title_lang": "tr",
+   "popularity": 65,
+   "tags": [
+    "Tür: Rock",
+    "Ülke: Türkiye"
+   ],
+   "source_url": "https://tr.wikipedia.org/wiki/Pinh%C3%A2ni",
+   "founding_year": "2004"
+  },
+  {
+   "external_key": "trwiki:Model (müzik grubu)",
+   "subject_key": "grup-model",
+   "deck": "bands-turkish-1",
+   "title": "Model",
+   "subtitle": "Pembe Mezarlık",
+   "title_lang": "tr",
+   "popularity": 65,
+   "tags": [
+    "Tür: Rock",
+    "Ülke: Türkiye"
+   ],
+   "source_url": "https://tr.wikipedia.org/wiki/Model_(m%C3%BCzik_grubu)",
+   "founding_year": "2005"
+  },
+  {
+   "external_key": "trwiki:Ezginin Günlüğü",
+   "subject_key": "grup-ezginin-gunlugu",
+   "deck": "bands-turkish-2",
+   "title": "Ezginin Günlüğü",
+   "subtitle": "Ölüdeniz",
+   "title_lang": "tr",
+   "popularity": 50,
+   "tags": [
+    "Tür: Halk müziği",
+    "Ülke: Türkiye"
+   ],
+   "source_url": "https://tr.wikipedia.org/wiki/Ezginin_G%C3%BCnl%C3%BC%C4%9F%C3%BC",
+   "founding_year": "1982"
+  },
+  {
+   "external_key": "trwiki:Grup Gündoğarken",
+   "subject_key": "grup-grup-gundogarken",
+   "deck": "bands-turkish-2",
+   "title": "Grup Gündoğarken",
+   "subtitle": "Bir Yaz Daha Bitiyor",
+   "title_lang": "tr",
+   "popularity": 50,
+   "tags": [
+    "Tür: Pop",
+    "Ülke: Türkiye"
+   ],
+   "source_url": "https://tr.wikipedia.org/wiki/Grup_G%C3%BCndo%C4%9Farken",
+   "founding_year": "1982"
+  },
+  {
+   "external_key": "trwiki:Grup Vitamin",
+   "subject_key": "grup-grup-vitamin",
+   "deck": "bands-turkish-2",
+   "title": "Grup Vitamin",
+   "subtitle": "Üşüttük",
+   "title_lang": "tr",
+   "popularity": 55,
+   "tags": [
+    "Tür: Pop",
+    "Ülke: Türkiye"
+   ],
+   "source_url": "https://tr.wikipedia.org/wiki/Grup_Vitamin",
+   "founding_year": "1990"
+  },
+  {
+   "external_key": "trwiki:Kardeş Türküler",
+   "subject_key": "grup-kardes-turkuler",
+   "deck": "bands-turkish-2",
+   "title": "Kardeş Türküler",
+   "subtitle": "Vizontele",
+   "title_lang": "tr",
+   "popularity": 55,
+   "tags": [
+    "Tür: Halk müziği",
+    "Ülke: Türkiye"
+   ],
+   "source_url": "https://tr.wikipedia.org/wiki/Karde%C5%9F_T%C3%BCrk%C3%BCler",
+   "founding_year": "1993"
+  },
+  {
+   "external_key": "trwiki:Ayna (müzik grubu)",
+   "subject_key": "grup-ayna",
+   "deck": "bands-turkish-2",
+   "title": "Ayna",
+   "subtitle": "Gittiğin Yağmurla Gel",
+   "title_lang": "tr",
+   "popularity": 50,
+   "tags": [
+    "Tür: Pop",
+    "Ülke: Türkiye"
+   ],
+   "source_url": "https://tr.wikipedia.org/wiki/Ayna_(m%C3%BCzik_grubu)",
+   "founding_year": "1996"
+  },
+  {
+   "external_key": "trwiki:Redd",
+   "subject_key": "grup-redd",
+   "deck": "bands-turkish-2",
+   "title": "Redd",
+   "subtitle": "Kirli Suyunda Parıltılar",
+   "title_lang": "tr",
+   "popularity": 55,
+   "tags": [
+    "Tür: Rock",
+    "Ülke: Türkiye"
+   ],
+   "source_url": "https://tr.wikipedia.org/wiki/Redd",
+   "founding_year": "1996"
+  },
+  {
+   "external_key": "trwiki:Gripin (müzik grubu)",
+   "subject_key": "grup-gripin",
+   "deck": "bands-turkish-2",
+   "title": "Gripin",
+   "subtitle": "Böyle Kahpedir Dünya",
+   "title_lang": "tr",
+   "popularity": 65,
+   "tags": [
+    "Tür: Rock",
+    "Ülke: Türkiye"
+   ],
+   "source_url": "https://tr.wikipedia.org/wiki/Gripin_(m%C3%BCzik_grubu)",
+   "founding_year": "1999"
+  },
+  {
+   "external_key": "trwiki:Kolpa",
+   "subject_key": "grup-kolpa",
+   "deck": "bands-turkish-2",
+   "title": "Kolpa",
+   "subtitle": "Yatağın Soğuk Tarafı",
+   "title_lang": "tr",
+   "popularity": 50,
+   "tags": [
+    "Tür: Rock",
+    "Ülke: Türkiye"
+   ],
+   "source_url": "https://tr.wikipedia.org/wiki/Kolpa",
+   "founding_year": "2005"
+  },
+  {
+   "external_key": "trwiki:Madrigal (müzik grubu)",
+   "subject_key": "grup-madrigal",
+   "deck": "bands-turkish-2",
+   "title": "Madrigal",
+   "subtitle": "Seni Dert Etmeler",
+   "title_lang": "tr",
+   "popularity": 55,
+   "tags": [
+    "Tür: Indie",
+    "Ülke: Türkiye"
+   ],
+   "source_url": "https://tr.wikipedia.org/wiki/Madrigal_(m%C3%BCzik_grubu)",
+   "founding_year": "2007"
+  },
+  {
+   "external_key": "trwiki:Büyük Ev Ablukada",
+   "subject_key": "grup-buyuk-ev-ablukada",
+   "deck": "bands-turkish-2",
+   "title": "Büyük Ev Ablukada",
+   "subtitle": "Full Faça",
+   "title_lang": "tr",
+   "popularity": 50,
+   "tags": [
+    "Tür: Rock",
+    "Ülke: Türkiye"
+   ],
+   "source_url": "https://tr.wikipedia.org/wiki/B%C3%BCy%C3%BCk_Ev_Ablukada",
+   "founding_year": "2008"
+  },
+  {
+   "external_key": "trwiki:Yüzyüzeyken Konuşuruz",
+   "subject_key": "grup-yuzyuzeyken-konusuruz",
+   "deck": "bands-turkish-2",
+   "title": "Yüzyüzeyken Konuşuruz",
+   "subtitle": "Dinle Beni Bi",
+   "title_lang": "tr",
+   "popularity": 55,
+   "tags": [
+    "Tür: Indie",
+    "Ülke: Türkiye"
+   ],
+   "source_url": "https://tr.wikipedia.org/wiki/Y%C3%BCzy%C3%BCzeyken_Konu%C5%9Furuz",
+   "founding_year": "2011"
+  },
+  {
+   "external_key": "trwiki:Dolu Kadehi Ters Tut",
+   "subject_key": "grup-dolu-kadehi-ters-tut",
+   "deck": "bands-turkish-2",
+   "title": "Dolu Kadehi Ters Tut",
+   "subtitle": "Belki",
+   "title_lang": "tr",
+   "popularity": 55,
+   "tags": [
+    "Tür: Rock",
+    "Ülke: Türkiye"
+   ],
+   "source_url": "https://tr.wikipedia.org/wiki/Dolu_Kadehi_Ters_Tut",
+   "founding_year": "2014"
+  },
+  {
+   "external_key": "enwiki:The Beatles",
+   "subject_key": "grup-the-beatles",
+   "deck": "bands-world-1",
+   "title": "The Beatles",
+   "subtitle": "Hey Jude",
+   "title_lang": "tr",
+   "popularity": 95,
+   "tags": [
+    "Tür: Rock",
+    "Ülke: Birleşik Krallık"
+   ],
+   "source_url": "https://en.wikipedia.org/wiki/The_Beatles",
+   "founding_year": "1960"
+  },
+  {
+   "external_key": "enwiki:The Rolling Stones",
+   "subject_key": "grup-the-rolling-stones",
+   "deck": "bands-world-1",
+   "title": "The Rolling Stones",
+   "subtitle": "(I Can't Get No) Satisfaction",
+   "title_lang": "tr",
+   "popularity": 85,
+   "tags": [
+    "Tür: Rock",
+    "Ülke: Birleşik Krallık"
+   ],
+   "source_url": "https://en.wikipedia.org/wiki/The_Rolling_Stones",
+   "founding_year": "1962"
+  },
+  {
+   "external_key": "enwiki:Pink Floyd",
+   "subject_key": "grup-pink-floyd",
+   "deck": "bands-world-1",
+   "title": "Pink Floyd",
+   "subtitle": "The Wall",
+   "title_lang": "tr",
+   "popularity": 85,
+   "tags": [
+    "Tür: Rock",
+    "Ülke: Birleşik Krallık"
+   ],
+   "source_url": "https://en.wikipedia.org/wiki/Pink_Floyd",
+   "founding_year": "1965"
+  },
+  {
+   "external_key": "enwiki:Led Zeppelin",
+   "subject_key": "grup-led-zeppelin",
+   "deck": "bands-world-1",
+   "title": "Led Zeppelin",
+   "subtitle": "Stairway to Heaven",
+   "title_lang": "tr",
+   "popularity": 75,
+   "tags": [
+    "Tür: Rock",
+    "Ülke: Birleşik Krallık"
+   ],
+   "source_url": "https://en.wikipedia.org/wiki/Led_Zeppelin",
+   "founding_year": "1968"
+  },
+  {
+   "external_key": "enwiki:Queen (band)",
+   "subject_key": "grup-queen",
+   "deck": "bands-world-1",
+   "title": "Queen",
+   "subtitle": "Bohemian Rhapsody",
+   "title_lang": "tr",
+   "popularity": 95,
+   "tags": [
+    "Tür: Rock",
+    "Ülke: Birleşik Krallık"
+   ],
+   "source_url": "https://en.wikipedia.org/wiki/Queen_(band)",
+   "founding_year": "1970"
+  },
+  {
+   "external_key": "enwiki:ABBA",
+   "subject_key": "grup-abba",
+   "deck": "bands-world-1",
+   "title": "ABBA",
+   "subtitle": "Dancing Queen",
+   "title_lang": "tr",
+   "popularity": 85,
+   "tags": [
+    "Tür: Pop",
+    "Ülke: İsveç"
+   ],
+   "source_url": "https://en.wikipedia.org/wiki/ABBA",
+   "founding_year": "1972"
+  },
+  {
+   "external_key": "enwiki:AC/DC",
+   "subject_key": "grup-ac-dc",
+   "deck": "bands-world-1",
+   "title": "AC/DC",
+   "subtitle": "Highway to Hell",
+   "title_lang": "tr",
+   "popularity": 75,
+   "tags": [
+    "Tür: Rock",
+    "Ülke: Avustralya"
+   ],
+   "source_url": "https://en.wikipedia.org/wiki/AC/DC",
+   "founding_year": "1973"
+  },
+  {
+   "external_key": "enwiki:U2",
+   "subject_key": "grup-u2",
+   "deck": "bands-world-1",
+   "title": "U2",
+   "subtitle": "With or Without You",
+   "title_lang": "tr",
+   "popularity": 75,
+   "tags": [
+    "Tür: Rock",
+    "Ülke: İrlanda"
+   ],
+   "source_url": "https://en.wikipedia.org/wiki/U2",
+   "founding_year": "1976"
+  },
+  {
+   "external_key": "enwiki:Metallica",
+   "subject_key": "grup-metallica",
+   "deck": "bands-world-1",
+   "title": "Metallica",
+   "subtitle": "Nothing Else Matters",
+   "title_lang": "tr",
+   "popularity": 85,
+   "tags": [
+    "Tür: Metal",
+    "Ülke: ABD"
+   ],
+   "source_url": "https://en.wikipedia.org/wiki/Metallica",
+   "founding_year": "1981"
+  },
+  {
+   "external_key": "enwiki:Nirvana (band)",
+   "subject_key": "grup-nirvana",
+   "deck": "bands-world-1",
+   "title": "Nirvana",
+   "subtitle": "Smells Like Teen Spirit",
+   "title_lang": "tr",
+   "popularity": 80,
+   "tags": [
+    "Tür: Rock",
+    "Ülke: ABD"
+   ],
+   "source_url": "https://en.wikipedia.org/wiki/Nirvana_(band)",
+   "founding_year": "1987"
+  },
+  {
+   "external_key": "enwiki:Coldplay",
+   "subject_key": "grup-coldplay",
+   "deck": "bands-world-1",
+   "title": "Coldplay",
+   "subtitle": "Yellow",
+   "title_lang": "tr",
+   "popularity": 85,
+   "tags": [
+    "Tür: Rock",
+    "Ülke: Birleşik Krallık"
+   ],
+   "source_url": "https://en.wikipedia.org/wiki/Coldplay",
+   "founding_year": "1997"
+  },
+  {
+   "external_key": "enwiki:BTS",
+   "subject_key": "grup-bts",
+   "deck": "bands-world-1",
+   "title": "BTS",
+   "subtitle": "Dynamite",
+   "title_lang": "tr",
+   "popularity": 80,
+   "tags": [
+    "Tür: K-pop",
+    "Ülke: Güney Kore"
+   ],
+   "source_url": "https://en.wikipedia.org/wiki/BTS",
+   "founding_year": "2013"
+  },
+  {
+   "external_key": "enwiki:The Doors",
+   "subject_key": "grup-the-doors",
+   "deck": "bands-world-2",
+   "title": "The Doors",
+   "subtitle": "Light My Fire",
+   "title_lang": "tr",
+   "popularity": 65,
+   "tags": [
+    "Tür: Rock",
+    "Ülke: ABD"
+   ],
+   "source_url": "https://en.wikipedia.org/wiki/The_Doors",
+   "founding_year": "1965"
+  },
+  {
+   "external_key": "enwiki:Scorpions (band)",
+   "subject_key": "grup-scorpions",
+   "deck": "bands-world-2",
+   "title": "Scorpions",
+   "subtitle": "Wind of Change",
+   "title_lang": "tr",
+   "popularity": 75,
+   "tags": [
+    "Tür: Rock",
+    "Ülke: Almanya"
+   ],
+   "source_url": "https://en.wikipedia.org/wiki/Scorpions_(band)",
+   "founding_year": "1965"
+  },
+  {
+   "external_key": "enwiki:Deep Purple",
+   "subject_key": "grup-deep-purple",
+   "deck": "bands-world-2",
+   "title": "Deep Purple",
+   "subtitle": "Smoke on the Water",
+   "title_lang": "tr",
+   "popularity": 65,
+   "tags": [
+    "Tür: Rock",
+    "Ülke: Birleşik Krallık"
+   ],
+   "source_url": "https://en.wikipedia.org/wiki/Deep_Purple",
+   "founding_year": "1968"
+  },
+  {
+   "external_key": "enwiki:Eagles (band)",
+   "subject_key": "grup-eagles",
+   "deck": "bands-world-2",
+   "title": "Eagles",
+   "subtitle": "Hotel California",
+   "title_lang": "tr",
+   "popularity": 70,
+   "tags": [
+    "Tür: Rock",
+    "Ülke: ABD"
+   ],
+   "source_url": "https://en.wikipedia.org/wiki/Eagles_(band)",
+   "founding_year": "1971"
+  },
+  {
+   "external_key": "enwiki:Iron Maiden",
+   "subject_key": "grup-iron-maiden",
+   "deck": "bands-world-2",
+   "title": "Iron Maiden",
+   "subtitle": "The Number of the Beast",
+   "title_lang": "tr",
+   "popularity": 65,
+   "tags": [
+    "Tür: Metal",
+    "Ülke: Birleşik Krallık"
+   ],
+   "source_url": "https://en.wikipedia.org/wiki/Iron_Maiden",
+   "founding_year": "1975"
+  },
+  {
+   "external_key": "enwiki:Bon Jovi",
+   "subject_key": "grup-bon-jovi",
+   "deck": "bands-world-2",
+   "title": "Bon Jovi",
+   "subtitle": "It's My Life",
+   "title_lang": "tr",
+   "popularity": 75,
+   "tags": [
+    "Tür: Rock",
+    "Ülke: ABD"
+   ],
+   "source_url": "https://en.wikipedia.org/wiki/Bon_Jovi",
+   "founding_year": "1983"
+  },
+  {
+   "external_key": "enwiki:Guns N' Roses",
+   "subject_key": "grup-guns-n-roses",
+   "deck": "bands-world-2",
+   "title": "Guns N' Roses",
+   "subtitle": "November Rain",
+   "title_lang": "tr",
+   "popularity": 80,
+   "tags": [
+    "Tür: Rock",
+    "Ülke: ABD"
+   ],
+   "source_url": "https://en.wikipedia.org/wiki/Guns_N'_Roses",
+   "founding_year": "1985"
+  },
+  {
+   "external_key": "enwiki:Backstreet Boys",
+   "subject_key": "grup-backstreet-boys",
+   "deck": "bands-world-2",
+   "title": "Backstreet Boys",
+   "subtitle": "I Want It That Way",
+   "title_lang": "tr",
+   "popularity": 75,
+   "tags": [
+    "Tür: Pop",
+    "Ülke: ABD"
+   ],
+   "source_url": "https://en.wikipedia.org/wiki/Backstreet_Boys",
+   "founding_year": "1993"
+  },
+  {
+   "external_key": "enwiki:Linkin Park",
+   "subject_key": "grup-linkin-park",
+   "deck": "bands-world-2",
+   "title": "Linkin Park",
+   "subtitle": "Numb",
+   "title_lang": "tr",
+   "popularity": 85,
+   "tags": [
+    "Tür: Rock",
+    "Ülke: ABD"
+   ],
+   "source_url": "https://en.wikipedia.org/wiki/Linkin_Park",
+   "founding_year": "1996"
+  },
+  {
+   "external_key": "enwiki:Arctic Monkeys",
+   "subject_key": "grup-arctic-monkeys",
+   "deck": "bands-world-2",
+   "title": "Arctic Monkeys",
+   "subtitle": "Do I Wanna Know?",
+   "title_lang": "tr",
+   "popularity": 70,
+   "tags": [
+    "Tür: Rock",
+    "Ülke: Birleşik Krallık"
+   ],
+   "source_url": "https://en.wikipedia.org/wiki/Arctic_Monkeys",
+   "founding_year": "2002"
+  },
+  {
+   "external_key": "enwiki:Imagine Dragons",
+   "subject_key": "grup-imagine-dragons",
+   "deck": "bands-world-2",
+   "title": "Imagine Dragons",
+   "subtitle": "Believer",
+   "title_lang": "tr",
+   "popularity": 80,
+   "tags": [
+    "Tür: Pop",
+    "Ülke: ABD"
+   ],
+   "source_url": "https://en.wikipedia.org/wiki/Imagine_Dragons",
+   "founding_year": "2008"
+  },
+  {
+   "external_key": "enwiki:One Direction",
+   "subject_key": "grup-one-direction",
+   "deck": "bands-world-2",
+   "title": "One Direction",
+   "subtitle": "What Makes You Beautiful",
+   "title_lang": "tr",
+   "popularity": 75,
+   "tags": [
+    "Tür: Pop",
+    "Ülke: Birleşik Krallık"
+   ],
+   "source_url": "https://en.wikipedia.org/wiki/One_Direction",
+   "founding_year": "2010"
+  }
+ ]
+}
