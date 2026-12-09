@@ -168,7 +168,7 @@ Durum: bekliyor · toplanıyor · yüklendi (deste / kart). Sıra = HIERARCHY s�
 | 10.2 | albums | Albümler | toplanıyor |
 | 10.3 | singers | Şarkıcılar | toplanıyor |
 | 10.4 | bands | Gruplar | toplanıyor (ilk çıkış yılına geçiliyor) |
-| 10.5 | composers | Besteciler | toplanıyor |
+| 10.5 | composers | Besteciler | yüklendi (2 / 24) |
 | 11.1 | animals | Hayvanlar | bekliyor |
 | 11.2 | dinosaurs | Dinozorlar | bekliyor |
 | 12.1 | inventions | İcatlar | bekliyor |

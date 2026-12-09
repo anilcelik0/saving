@@ -1,0 +1,483 @@
+{
+ "card_type": "composers",
+ "definition": {
+  "key": "composers",
+  "name": "Besteci",
+  "emoji": "🎼",
+  "description": "Klasik müzik bestecileri (vefat etmiş kişiler).",
+  "attributes": [
+   {
+    "key": "birth_date",
+    "name": "Doğum tarihi",
+    "value_type": "date",
+    "unit": "",
+    "decimal_places": 0,
+    "lower_label": "daha yaşlı",
+    "higher_label": "daha genç",
+    "required": true
+   },
+   {
+    "key": "death_date",
+    "name": "Ölüm tarihi",
+    "value_type": "date",
+    "unit": "",
+    "decimal_places": 0,
+    "lower_label": "daha önce",
+    "higher_label": "daha sonra",
+    "required": false
+   },
+   {
+    "key": "lifespan_years",
+    "name": "Ömür",
+    "value_type": "number",
+    "unit": "yıl",
+    "decimal_places": 0,
+    "lower_label": "daha kısa",
+    "higher_label": "daha uzun",
+    "required": false
+   }
+  ],
+  "fields": []
+ },
+ "decks": [
+  {
+   "key": "composers-1",
+   "name": "Besteciler",
+   "category": [
+    "Müzik",
+    "Klasik müzik",
+    "Besteciler"
+   ],
+   "attributes": [
+    "birth_date",
+    "death_date",
+    "lifespan_years"
+   ],
+   "price": null
+  },
+  {
+   "key": "composers-2",
+   "name": "Besteciler 2",
+   "category": [
+    "Müzik",
+    "Klasik müzik",
+    "Besteciler"
+   ],
+   "attributes": [
+    "birth_date",
+    "death_date",
+    "lifespan_years"
+   ],
+   "price": null
+  }
+ ],
+ "cards": [
+  {
+   "external_key": "enwiki:Antonio Vivaldi",
+   "subject_key": "antonio-vivaldi",
+   "deck": "composers-1",
+   "title": "Antonio Vivaldi",
+   "subtitle": "İtalyan besteci · Dört Mevsim",
+   "title_lang": "tr",
+   "popularity": 75,
+   "tags": [
+    "Dönem: Barok",
+    "Ülke: İtalya"
+   ],
+   "source_url": "https://en.wikipedia.org/wiki/Antonio_Vivaldi",
+   "birth_date": "1678-03-04",
+   "death_date": "1741-07-28",
+   "lifespan_years": 63
+  },
+  {
+   "external_key": "enwiki:Johann Sebastian Bach",
+   "subject_key": "johann-sebastian-bach",
+   "deck": "composers-1",
+   "title": "Johann Sebastian Bach",
+   "subtitle": "Alman besteci · Brandenburg Konçertoları",
+   "title_lang": "tr",
+   "popularity": 85,
+   "tags": [
+    "Dönem: Barok",
+    "Ülke: Almanya"
+   ],
+   "source_url": "https://en.wikipedia.org/wiki/Johann_Sebastian_Bach",
+   "birth_date": "1685-03-31",
+   "death_date": "1750-07-28",
+   "lifespan_years": 65
+  },
+  {
+   "external_key": "enwiki:Joseph Haydn",
+   "subject_key": "joseph-haydn",
+   "deck": "composers-1",
+   "title": "Joseph Haydn",
+   "subtitle": "Avusturyalı besteci · Sürpriz Senfonisi",
+   "title_lang": "tr",
+   "popularity": 50,
+   "tags": [
+    "Dönem: Klasik",
+    "Ülke: Avusturya"
+   ],
+   "source_url": "https://en.wikipedia.org/wiki/Joseph_Haydn",
+   "birth_date": "1732-03-31",
+   "death_date": "1809-05-31",
+   "lifespan_years": 77
+  },
+  {
+   "external_key": "enwiki:Wolfgang Amadeus Mozart",
+   "subject_key": "wolfgang-amadeus-mozart",
+   "deck": "composers-1",
+   "title": "Wolfgang Amadeus Mozart",
+   "subtitle": "Avusturyalı besteci · Türk Marşı",
+   "title_lang": "tr",
+   "popularity": 95,
+   "tags": [
+    "Dönem: Klasik",
+    "Ülke: Avusturya"
+   ],
+   "source_url": "https://en.wikipedia.org/wiki/Wolfgang_Amadeus_Mozart",
+   "birth_date": "1756-01-27",
+   "death_date": "1791-12-05",
+   "lifespan_years": 35
+  },
+  {
+   "external_key": "enwiki:Franz Schubert",
+   "subject_key": "franz-schubert",
+   "deck": "composers-1",
+   "title": "Franz Schubert",
+   "subtitle": "Avusturyalı besteci · Bitmemiş Senfoni",
+   "title_lang": "tr",
+   "popularity": 55,
+   "tags": [
+    "Dönem: Romantik",
+    "Ülke: Avusturya"
+   ],
+   "source_url": "https://en.wikipedia.org/wiki/Franz_Schubert",
+   "birth_date": "1797-01-31",
+   "death_date": "1828-11-19",
+   "lifespan_years": 31
+  },
+  {
+   "external_key": "enwiki:Richard Wagner",
+   "subject_key": "richard-wagner",
+   "deck": "composers-1",
+   "title": "Richard Wagner",
+   "subtitle": "Alman besteci · Valkürlerin Uçuşu",
+   "title_lang": "tr",
+   "popularity": 60,
+   "tags": [
+    "Dönem: Romantik",
+    "Ülke: Almanya"
+   ],
+   "source_url": "https://en.wikipedia.org/wiki/Richard_Wagner",
+   "birth_date": "1813-05-22",
+   "death_date": "1883-02-13",
+   "lifespan_years": 69
+  },
+  {
+   "external_key": "enwiki:Johannes Brahms",
+   "subject_key": "johannes-brahms",
+   "deck": "composers-1",
+   "title": "Johannes Brahms",
+   "subtitle": "Alman besteci · Macar Dansları",
+   "title_lang": "tr",
+   "popularity": 55,
+   "tags": [
+    "Dönem: Romantik",
+    "Ülke: Almanya"
+   ],
+   "source_url": "https://en.wikipedia.org/wiki/Johannes_Brahms",
+   "birth_date": "1833-05-07",
+   "death_date": "1897-04-03",
+   "lifespan_years": 63
+  },
+  {
+   "external_key": "enwiki:Giacomo Puccini",
+   "subject_key": "giacomo-puccini",
+   "deck": "composers-1",
+   "title": "Giacomo Puccini",
+   "subtitle": "İtalyan besteci · Tosca",
+   "title_lang": "tr",
+   "popularity": 50,
+   "tags": [
+    "Dönem: Romantik",
+    "Ülke: İtalya"
+   ],
+   "source_url": "https://en.wikipedia.org/wiki/Giacomo_Puccini",
+   "birth_date": "1858-12-22",
+   "death_date": "1924-11-29",
+   "lifespan_years": 65
+  },
+  {
+   "external_key": "enwiki:Claude Debussy",
+   "subject_key": "claude-debussy",
+   "deck": "composers-1",
+   "title": "Claude Debussy",
+   "subtitle": "Fransız besteci · Clair de Lune",
+   "title_lang": "tr",
+   "popularity": 55,
+   "tags": [
+    "Dönem: Romantik",
+    "Ülke: Fransa"
+   ],
+   "source_url": "https://en.wikipedia.org/wiki/Claude_Debussy",
+   "birth_date": "1862-08-22",
+   "death_date": "1918-03-25",
+   "lifespan_years": 55
+  },
+  {
+   "external_key": "enwiki:Igor Stravinsky",
+   "subject_key": "igor-stravinsky",
+   "deck": "composers-1",
+   "title": "İgor Stravinski",
+   "subtitle": "Rus besteci · Bahar Ayini",
+   "title_lang": "tr",
+   "popularity": 45,
+   "tags": [
+    "Dönem: 20. yüzyıl",
+    "Ülke: Rusya"
+   ],
+   "source_url": "https://en.wikipedia.org/wiki/Igor_Stravinsky",
+   "birth_date": "1882-06-17",
+   "death_date": "1971-04-06",
+   "lifespan_years": 88
+  },
+  {
+   "external_key": "enwiki:George Gershwin",
+   "subject_key": "george-gershwin",
+   "deck": "composers-1",
+   "title": "George Gershwin",
+   "subtitle": "Amerikalı besteci · Rhapsody in Blue",
+   "title_lang": "tr",
+   "popularity": 50,
+   "tags": [
+    "Dönem: 20. yüzyıl",
+    "Ülke: ABD"
+   ],
+   "source_url": "https://en.wikipedia.org/wiki/George_Gershwin",
+   "birth_date": "1898-09-26",
+   "death_date": "1937-07-11",
+   "lifespan_years": 38
+  },
+  {
+   "external_key": "trwiki:Ahmet Adnan Saygun",
+   "subject_key": "ahmed-adnan-saygun",
+   "deck": "composers-1",
+   "title": "Ahmed Adnan Saygun",
+   "subtitle": "Türk besteci · Yunus Emre Oratoryosu",
+   "title_lang": "tr",
+   "popularity": 55,
+   "tags": [
+    "Dönem: 20. yüzyıl",
+    "Ülke: Türkiye"
+   ],
+   "source_url": "https://tr.wikipedia.org/wiki/Ahmet_Adnan_Saygun",
+   "birth_date": "1907-09-07",
+   "death_date": "1991-01-06",
+   "lifespan_years": 83
+  },
+  {
+   "external_key": "enwiki:George Frideric Handel",
+   "subject_key": "georg-friedrich-handel",
+   "deck": "composers-2",
+   "title": "Georg Friedrich Händel",
+   "subtitle": "Alman-İngiliz besteci · Mesih",
+   "title_lang": "tr",
+   "popularity": 55,
+   "tags": [
+    "Dönem: Barok",
+    "Ülke: Almanya"
+   ],
+   "source_url": "https://en.wikipedia.org/wiki/George_Frideric_Handel",
+   "birth_date": "1685-03-05",
+   "death_date": "1759-04-14",
+   "lifespan_years": 74
+  },
+  {
+   "external_key": "trwiki:Hammâmîzâde İsmâil Dede Efendi",
+   "subject_key": "dede-efendi",
+   "deck": "composers-2",
+   "title": "Dede Efendi",
+   "subtitle": "Osmanlı bestekârı · Bayâtî-Arabân Âyin-i Şerîf",
+   "title_lang": "tr",
+   "popularity": 55,
+   "tags": [
+    "Ülke: Türkiye"
+   ],
+   "source_url": "https://tr.wikipedia.org/wiki/Hamm%C3%A2m%C3%AEz%C3%A2de_%C4%B0sm%C3%A2il_Dede_Efendi",
+   "birth_date": "1778-01-09",
+   "death_date": "1846-11-29",
+   "lifespan_years": 68
+  },
+  {
+   "external_key": "enwiki:Niccolò Paganini",
+   "subject_key": "niccolo-paganini",
+   "deck": "composers-2",
+   "title": "Niccolò Paganini",
+   "subtitle": "İtalyan kemancı ve besteci · 24 Kapris",
+   "title_lang": "tr",
+   "popularity": 45,
+   "tags": [
+    "Dönem: Romantik",
+    "Ülke: İtalya"
+   ],
+   "source_url": "https://en.wikipedia.org/wiki/Niccol%C3%B2_Paganini",
+   "birth_date": "1782-10-27",
+   "death_date": "1840-05-27",
+   "lifespan_years": 57
+  },
+  {
+   "external_key": "enwiki:Gioachino Rossini",
+   "subject_key": "gioachino-rossini",
+   "deck": "composers-2",
+   "title": "Gioachino Rossini",
+   "subtitle": "İtalyan besteci · Sevil Berberi",
+   "title_lang": "tr",
+   "popularity": 55,
+   "tags": [
+    "Dönem: Romantik",
+    "Ülke: İtalya"
+   ],
+   "source_url": "https://en.wikipedia.org/wiki/Gioachino_Rossini",
+   "birth_date": "1792-02-29",
+   "death_date": "1868-11-13",
+   "lifespan_years": 76
+  },
+  {
+   "external_key": "enwiki:Franz Liszt",
+   "subject_key": "franz-liszt",
+   "deck": "composers-2",
+   "title": "Franz Liszt",
+   "subtitle": "Macar besteci · Macar Rapsodileri",
+   "title_lang": "tr",
+   "popularity": 50,
+   "tags": [
+    "Dönem: Romantik",
+    "Ülke: Macaristan"
+   ],
+   "source_url": "https://en.wikipedia.org/wiki/Franz_Liszt",
+   "birth_date": "1811-10-22",
+   "death_date": "1886-07-31",
+   "lifespan_years": 74
+  },
+  {
+   "external_key": "enwiki:Johann Strauss II",
+   "subject_key": "johann-strauss-ii",
+   "deck": "composers-2",
+   "title": "Johann Strauss (oğul)",
+   "subtitle": "Avusturyalı besteci · Mavi Tuna",
+   "title_lang": "tr",
+   "popularity": 60,
+   "tags": [
+    "Dönem: Romantik",
+    "Ülke: Avusturya"
+   ],
+   "source_url": "https://en.wikipedia.org/wiki/Johann_Strauss_II",
+   "birth_date": "1825-10-25",
+   "death_date": "1899-06-03",
+   "lifespan_years": 73
+  },
+  {
+   "external_key": "enwiki:Georges Bizet",
+   "subject_key": "georges-bizet",
+   "deck": "composers-2",
+   "title": "Georges Bizet",
+   "subtitle": "Fransız besteci · Carmen",
+   "title_lang": "tr",
+   "popularity": 55,
+   "tags": [
+    "Dönem: Romantik",
+    "Ülke: Fransa"
+   ],
+   "source_url": "https://en.wikipedia.org/wiki/Georges_Bizet",
+   "birth_date": "1838-10-25",
+   "death_date": "1875-06-03",
+   "lifespan_years": 36
+  },
+  {
+   "external_key": "enwiki:Pyotr Ilyich Tchaikovsky",
+   "subject_key": "pyotr-ilyich-tchaikovsky",
+   "deck": "composers-2",
+   "title": "Çaykovski",
+   "subtitle": "Rus besteci · Kuğu Gölü",
+   "title_lang": "tr",
+   "popularity": 85,
+   "tags": [
+    "Dönem: Romantik",
+    "Ülke: Rusya"
+   ],
+   "source_url": "https://en.wikipedia.org/wiki/Pyotr_Ilyich_Tchaikovsky",
+   "birth_date": "1840-05-07",
+   "death_date": "1893-11-06",
+   "lifespan_years": 53
+  },
+  {
+   "external_key": "enwiki:Edvard Grieg",
+   "subject_key": "edvard-grieg",
+   "deck": "composers-2",
+   "title": "Edvard Grieg",
+   "subtitle": "Norveçli besteci · Peer Gynt",
+   "title_lang": "tr",
+   "popularity": 40,
+   "tags": [
+    "Dönem: Romantik",
+    "Ülke: Norveç"
+   ],
+   "source_url": "https://en.wikipedia.org/wiki/Edvard_Grieg",
+   "birth_date": "1843-06-15",
+   "death_date": "1907-09-04",
+   "lifespan_years": 64
+  },
+  {
+   "external_key": "enwiki:Sergei Rachmaninoff",
+   "subject_key": "sergei-rachmaninoff",
+   "deck": "composers-2",
+   "title": "Sergey Rahmaninov",
+   "subtitle": "Rus besteci · 2. Piyano Konçertosu",
+   "title_lang": "tr",
+   "popularity": 45,
+   "tags": [
+    "Dönem: 20. yüzyıl",
+    "Ülke: Rusya"
+   ],
+   "source_url": "https://en.wikipedia.org/wiki/Sergei_Rachmaninoff",
+   "birth_date": "1873-04-01",
+   "death_date": "1943-03-28",
+   "lifespan_years": 69
+  },
+  {
+   "external_key": "enwiki:Maurice Ravel",
+   "subject_key": "maurice-ravel",
+   "deck": "composers-2",
+   "title": "Maurice Ravel",
+   "subtitle": "Fransız besteci · Bolero",
+   "title_lang": "tr",
+   "popularity": 55,
+   "tags": [
+    "Dönem: 20. yüzyıl",
+    "Ülke: Fransa"
+   ],
+   "source_url": "https://en.wikipedia.org/wiki/Maurice_Ravel",
+   "birth_date": "1875-03-07",
+   "death_date": "1937-12-28",
+   "lifespan_years": 62
+  },
+  {
+   "external_key": "trwiki:Ulvi Cemal Erkin",
+   "subject_key": "ulvi-cemal-erkin",
+   "deck": "composers-2",
+   "title": "Ulvi Cemal Erkin",
+   "subtitle": "Türk besteci · Köçekçe",
+   "title_lang": "tr",
+   "popularity": 40,
+   "tags": [
+    "Dönem: 20. yüzyıl",
+    "Ülke: Türkiye"
+   ],
+   "source_url": "https://tr.wikipedia.org/wiki/Ulvi_Cemal_Erkin",
+   "birth_date": "1906-03-14",
+   "death_date": "1972-09-15",
+   "lifespan_years": 66
+  }
+ ]
+}
