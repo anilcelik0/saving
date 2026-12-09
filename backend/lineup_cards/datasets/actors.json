@@ -1,0 +1,746 @@
+{
+ "card_type": "actors",
+ "definition": {
+  "key": "actors",
+  "name": "Oyuncu",
+  "emoji": "🎭",
+  "description": "Türk ve dünya sinema / dizi oyuncuları. Doğum tarihi saklanır; yaşayanların destesinde yaş gösterilir (Türk oyuncular: Türkçe Vikipedi, dünya oyuncuları: İngilizce Vikipedi bilgi kutusu, 2026-12-09).",
+  "attributes": [
+   {
+    "key": "birth_date",
+    "name": "Doğum tarihi",
+    "value_type": "date",
+    "unit": "",
+    "decimal_places": 0,
+    "lower_label": "daha yaşlı",
+    "higher_label": "daha genç",
+    "required": true
+   }
+  ],
+  "fields": []
+ },
+ "decks": [
+  {
+   "key": "actors-turkish-1",
+   "name": "Türk oyuncular",
+   "category": [
+    "Sinema ve Dizi",
+    "Oyuncular",
+    "Oyuncular",
+    "Türk oyuncular"
+   ],
+   "attributes": [
+    "birth_date"
+   ],
+   "price": null
+  },
+  {
+   "key": "actors-turkish-2",
+   "name": "Türk oyuncular 2",
+   "category": [
+    "Sinema ve Dizi",
+    "Oyuncular",
+    "Oyuncular",
+    "Türk oyuncular"
+   ],
+   "attributes": [
+    "birth_date"
+   ],
+   "price": null
+  },
+  {
+   "key": "actors-world-1",
+   "name": "Dünya oyuncuları",
+   "category": [
+    "Sinema ve Dizi",
+    "Oyuncular",
+    "Oyuncular",
+    "Dünya oyuncuları"
+   ],
+   "attributes": [
+    "birth_date"
+   ],
+   "price": null
+  },
+  {
+   "key": "actors-world-2",
+   "name": "Dünya oyuncuları 2",
+   "category": [
+    "Sinema ve Dizi",
+    "Oyuncular",
+    "Oyuncular",
+    "Dünya oyuncuları"
+   ],
+   "attributes": [
+    "birth_date"
+   ],
+   "price": null
+  }
+ ],
+ "cards": [
+  {
+   "external_key": "trwiki:Kemal Sunal",
+   "subject_key": "kemal-sunal",
+   "deck": "actors-turkish-1",
+   "title": "Kemal Sunal",
+   "subtitle": "Kibar Feyzo",
+   "title_lang": "tr",
+   "popularity": 95,
+   "tags": [
+    "Ülke: Türkiye"
+   ],
+   "source_url": "https://tr.wikipedia.org/wiki/Kemal_Sunal",
+   "birth_date": "1944-11"
+  },
+  {
+   "external_key": "trwiki:Türkan Şoray",
+   "subject_key": "turkan-soray",
+   "deck": "actors-turkish-1",
+   "title": "Türkan Şoray",
+   "subtitle": "Selvi Boylum Al Yazmalım",
+   "title_lang": "tr",
+   "popularity": 90,
+   "tags": [
+    "Ülke: Türkiye"
+   ],
+   "source_url": "https://tr.wikipedia.org/wiki/Türkan_Şoray",
+   "birth_date": "1945-06-28"
+  },
+  {
+   "external_key": "trwiki:Cüneyt Arkın",
+   "subject_key": "cuneyt-arkin",
+   "deck": "actors-turkish-1",
+   "title": "Cüneyt Arkın",
+   "subtitle": "Dünyayı Kurtaran Adam",
+   "title_lang": "tr",
+   "popularity": 88,
+   "tags": [
+    "Ülke: Türkiye"
+   ],
+   "source_url": "https://tr.wikipedia.org/wiki/Cüneyt_Arkın",
+   "birth_date": "1937-09-07"
+  },
+  {
+   "external_key": "trwiki:Tarık Akan",
+   "subject_key": "tarik-akan",
+   "deck": "actors-turkish-1",
+   "title": "Tarık Akan",
+   "subtitle": "Sürü",
+   "title_lang": "tr",
+   "popularity": 85,
+   "tags": [
+    "Ülke: Türkiye"
+   ],
+   "source_url": "https://tr.wikipedia.org/wiki/Tarık_Akan",
+   "birth_date": "1949-10-13"
+  },
+  {
+   "external_key": "trwiki:Şener Şen",
+   "subject_key": "sener-sen",
+   "deck": "actors-turkish-1",
+   "title": "Şener Şen",
+   "subtitle": "Eşkıya",
+   "title_lang": "tr",
+   "popularity": 92,
+   "tags": [
+    "Ülke: Türkiye"
+   ],
+   "source_url": "https://tr.wikipedia.org/wiki/Şener_Şen",
+   "birth_date": "1941-12-26"
+  },
+  {
+   "external_key": "trwiki:Hülya Koçyiğit",
+   "subject_key": "hulya-kocyigit",
+   "deck": "actors-turkish-1",
+   "title": "Hülya Koçyiğit",
+   "subtitle": "Susuz Yaz",
+   "title_lang": "tr",
+   "popularity": 80,
+   "tags": [
+    "Ülke: Türkiye"
+   ],
+   "source_url": "https://tr.wikipedia.org/wiki/Hülya_Koçyiğit",
+   "birth_date": "1947-12-12"
+  },
+  {
+   "external_key": "trwiki:Kadir İnanır",
+   "subject_key": "kadir-inanir",
+   "deck": "actors-turkish-1",
+   "title": "Kadir İnanır",
+   "subtitle": "Bir Yudum Sevgi",
+   "title_lang": "tr",
+   "popularity": 85,
+   "tags": [
+    "Ülke: Türkiye"
+   ],
+   "source_url": "https://tr.wikipedia.org/wiki/Kadir_İnanır",
+   "birth_date": "1949-04-15"
+  },
+  {
+   "external_key": "trwiki:Filiz Akın",
+   "subject_key": "filiz-akin",
+   "deck": "actors-turkish-1",
+   "title": "Filiz Akın",
+   "subtitle": "Ankara Ekspresi",
+   "title_lang": "tr",
+   "popularity": 75,
+   "tags": [
+    "Ülke: Türkiye"
+   ],
+   "source_url": "https://tr.wikipedia.org/wiki/Filiz_Akın",
+   "birth_date": "1943-01-02"
+  },
+  {
+   "external_key": "trwiki:Ayhan Işık",
+   "subject_key": "ayhan-isik",
+   "deck": "actors-turkish-1",
+   "title": "Ayhan Işık",
+   "subtitle": "Kanun Namına",
+   "title_lang": "tr",
+   "popularity": 65,
+   "tags": [
+    "Ülke: Türkiye"
+   ],
+   "source_url": "https://tr.wikipedia.org/wiki/Ayhan_Işık",
+   "birth_date": "1929-05-05"
+  },
+  {
+   "external_key": "trwiki:Münir Özkul",
+   "subject_key": "munir-ozkul",
+   "deck": "actors-turkish-1",
+   "title": "Münir Özkul",
+   "subtitle": "Bizim Aile",
+   "title_lang": "tr",
+   "popularity": 85,
+   "tags": [
+    "Ülke: Türkiye"
+   ],
+   "source_url": "https://tr.wikipedia.org/wiki/Münir_Özkul",
+   "birth_date": "1925-08-15"
+  },
+  {
+   "external_key": "trwiki:Adile Naşit",
+   "subject_key": "adile-nasit",
+   "deck": "actors-turkish-1",
+   "title": "Adile Naşit",
+   "subtitle": "Neşeli Günler",
+   "title_lang": "tr",
+   "popularity": 85,
+   "tags": [
+    "Ülke: Türkiye"
+   ],
+   "source_url": "https://tr.wikipedia.org/wiki/Adile_Naşit",
+   "birth_date": "1930-06-17"
+  },
+  {
+   "external_key": "trwiki:Halit Akçatepe",
+   "subject_key": "halit-akcatepe",
+   "deck": "actors-turkish-1",
+   "title": "Halit Akçatepe",
+   "subtitle": "Hababam Sınıfı",
+   "title_lang": "tr",
+   "popularity": 75,
+   "tags": [
+    "Ülke: Türkiye"
+   ],
+   "source_url": "https://tr.wikipedia.org/wiki/Halit_Akçatepe",
+   "birth_date": "1938-11-19"
+  },
+  {
+   "external_key": "trwiki:Haluk Bilginer",
+   "subject_key": "haluk-bilginer",
+   "deck": "actors-turkish-2",
+   "title": "Haluk Bilginer",
+   "subtitle": "Kış Uykusu",
+   "title_lang": "tr",
+   "popularity": 80,
+   "tags": [
+    "Ülke: Türkiye"
+   ],
+   "source_url": "https://tr.wikipedia.org/wiki/Haluk_Bilginer",
+   "birth_date": "1954-06-05"
+  },
+  {
+   "external_key": "trwiki:Halit Ergenç",
+   "subject_key": "halit-ergenc",
+   "deck": "actors-turkish-2",
+   "title": "Halit Ergenç",
+   "subtitle": "Muhteşem Yüzyıl",
+   "title_lang": "tr",
+   "popularity": 85,
+   "tags": [
+    "Ülke: Türkiye"
+   ],
+   "source_url": "https://tr.wikipedia.org/wiki/Halit_Ergenç",
+   "birth_date": "1970-04-30"
+  },
+  {
+   "external_key": "trwiki:Cem Yılmaz",
+   "subject_key": "cem-yilmaz",
+   "deck": "actors-turkish-2",
+   "title": "Cem Yılmaz",
+   "subtitle": "G.O.R.A.",
+   "title_lang": "tr",
+   "popularity": 95,
+   "tags": [
+    "Ülke: Türkiye"
+   ],
+   "source_url": "https://tr.wikipedia.org/wiki/Cem_Yılmaz",
+   "birth_date": "1973-04-23"
+  },
+  {
+   "external_key": "trwiki:Kenan İmirzalıoğlu",
+   "subject_key": "kenan-imirzalioglu",
+   "deck": "actors-turkish-2",
+   "title": "Kenan İmirzalıoğlu",
+   "subtitle": "Ezel",
+   "title_lang": "tr",
+   "popularity": 88,
+   "tags": [
+    "Ülke: Türkiye"
+   ],
+   "source_url": "https://tr.wikipedia.org/wiki/Kenan_İmirzalıoğlu",
+   "birth_date": "1974-06-18"
+  },
+  {
+   "external_key": "trwiki:Engin Altan Düzyatan",
+   "subject_key": "engin-altan-duzyatan",
+   "deck": "actors-turkish-2",
+   "title": "Engin Altan Düzyatan",
+   "subtitle": "Diriliş: Ertuğrul",
+   "title_lang": "tr",
+   "popularity": 80,
+   "tags": [
+    "Ülke: Türkiye"
+   ],
+   "source_url": "https://tr.wikipedia.org/wiki/Engin_Altan_Düzyatan",
+   "birth_date": "1979-07-26"
+  },
+  {
+   "external_key": "trwiki:Tuba Büyüküstün",
+   "subject_key": "tuba-buyukustun",
+   "deck": "actors-turkish-2",
+   "title": "Tuba Büyüküstün",
+   "subtitle": "Kara Para Aşk",
+   "title_lang": "tr",
+   "popularity": 78,
+   "tags": [
+    "Ülke: Türkiye"
+   ],
+   "source_url": "https://tr.wikipedia.org/wiki/Tuba_Büyüküstün",
+   "birth_date": "1982-07-05"
+  },
+  {
+   "external_key": "trwiki:Kıvanç Tatlıtuğ",
+   "subject_key": "kivanc-tatlitug",
+   "deck": "actors-turkish-2",
+   "title": "Kıvanç Tatlıtuğ",
+   "subtitle": "Aşk-ı Memnu",
+   "title_lang": "tr",
+   "popularity": 90,
+   "tags": [
+    "Ülke: Türkiye"
+   ],
+   "source_url": "https://tr.wikipedia.org/wiki/Kıvanç_Tatlıtuğ",
+   "birth_date": "1983-10-27"
+  },
+  {
+   "external_key": "trwiki:Beren Saat",
+   "subject_key": "beren-saat",
+   "deck": "actors-turkish-2",
+   "title": "Beren Saat",
+   "subtitle": "Fatmagül'ün Suçu Ne?",
+   "title_lang": "tr",
+   "popularity": 88,
+   "tags": [
+    "Ülke: Türkiye"
+   ],
+   "source_url": "https://tr.wikipedia.org/wiki/Beren_Saat",
+   "birth_date": "1984-02-26"
+  },
+  {
+   "external_key": "trwiki:Burak Özçivit",
+   "subject_key": "burak-ozcivit",
+   "deck": "actors-turkish-2",
+   "title": "Burak Özçivit",
+   "subtitle": "Kuruluş: Osman",
+   "title_lang": "tr",
+   "popularity": 85,
+   "tags": [
+    "Ülke: Türkiye"
+   ],
+   "source_url": "https://tr.wikipedia.org/wiki/Burak_Özçivit",
+   "birth_date": "1984-12-24"
+  },
+  {
+   "external_key": "trwiki:Çağatay Ulusoy",
+   "subject_key": "cagatay-ulusoy",
+   "deck": "actors-turkish-2",
+   "title": "Çağatay Ulusoy",
+   "subtitle": "İçerde",
+   "title_lang": "tr",
+   "popularity": 82,
+   "tags": [
+    "Ülke: Türkiye"
+   ],
+   "source_url": "https://tr.wikipedia.org/wiki/Çağatay_Ulusoy",
+   "birth_date": "1990-09-23"
+  },
+  {
+   "external_key": "trwiki:Serenay Sarıkaya",
+   "subject_key": "serenay-sarikaya",
+   "deck": "actors-turkish-2",
+   "title": "Serenay Sarıkaya",
+   "subtitle": "Medcezir",
+   "title_lang": "tr",
+   "popularity": 82,
+   "tags": [
+    "Ülke: Türkiye"
+   ],
+   "source_url": "https://tr.wikipedia.org/wiki/Serenay_Sarıkaya",
+   "birth_date": "1992-07-01"
+  },
+  {
+   "external_key": "trwiki:Hande Erçel",
+   "subject_key": "hande-ercel",
+   "deck": "actors-turkish-2",
+   "title": "Hande Erçel",
+   "subtitle": "Sen Çal Kapımı",
+   "title_lang": "tr",
+   "popularity": 82,
+   "tags": [
+    "Ülke: Türkiye"
+   ],
+   "source_url": "https://tr.wikipedia.org/wiki/Hande_Erçel",
+   "birth_date": "1993-11-24"
+  },
+  {
+   "external_key": "enwiki:Morgan Freeman",
+   "subject_key": "morgan-freeman",
+   "deck": "actors-world-1",
+   "title": "Morgan Freeman",
+   "subtitle": "Esaretin Bedeli",
+   "title_lang": "tr",
+   "popularity": 85,
+   "tags": [
+    "Ülke: ABD"
+   ],
+   "source_url": "https://en.wikipedia.org/wiki/Morgan_Freeman",
+   "birth_date": "1937-06-01"
+  },
+  {
+   "external_key": "enwiki:Meryl Streep",
+   "subject_key": "meryl-streep",
+   "deck": "actors-world-1",
+   "title": "Meryl Streep",
+   "subtitle": "Şeytan Marka Giyer",
+   "title_lang": "tr",
+   "popularity": 80,
+   "tags": [
+    "Ülke: ABD"
+   ],
+   "source_url": "https://en.wikipedia.org/wiki/Meryl_Streep",
+   "birth_date": "1949-06-22"
+  },
+  {
+   "external_key": "enwiki:Tom Hanks",
+   "subject_key": "tom-hanks",
+   "deck": "actors-world-1",
+   "title": "Tom Hanks",
+   "subtitle": "Forrest Gump",
+   "title_lang": "tr",
+   "popularity": 88,
+   "tags": [
+    "Ülke: ABD"
+   ],
+   "source_url": "https://en.wikipedia.org/wiki/Tom_Hanks",
+   "birth_date": "1956-07-09"
+  },
+  {
+   "external_key": "enwiki:Tom Cruise",
+   "subject_key": "tom-cruise",
+   "deck": "actors-world-1",
+   "title": "Tom Cruise",
+   "subtitle": "Görevimiz Tehlike",
+   "title_lang": "tr",
+   "popularity": 90,
+   "tags": [
+    "Ülke: ABD"
+   ],
+   "source_url": "https://en.wikipedia.org/wiki/Tom_Cruise",
+   "birth_date": "1962-07-03"
+  },
+  {
+   "external_key": "enwiki:Johnny Depp",
+   "subject_key": "johnny-depp",
+   "deck": "actors-world-1",
+   "title": "Johnny Depp",
+   "subtitle": "Karayip Korsanları",
+   "title_lang": "tr",
+   "popularity": 90,
+   "tags": [
+    "Ülke: ABD"
+   ],
+   "source_url": "https://en.wikipedia.org/wiki/Johnny_Depp",
+   "birth_date": "1963-06-09"
+  },
+  {
+   "external_key": "enwiki:Brad Pitt",
+   "subject_key": "brad-pitt",
+   "deck": "actors-world-1",
+   "title": "Brad Pitt",
+   "subtitle": "Dövüş Kulübü",
+   "title_lang": "tr",
+   "popularity": 90,
+   "tags": [
+    "Ülke: ABD"
+   ],
+   "source_url": "https://en.wikipedia.org/wiki/Brad_Pitt",
+   "birth_date": "1963-12-18"
+  },
+  {
+   "external_key": "enwiki:Keanu Reeves",
+   "subject_key": "keanu-reeves",
+   "deck": "actors-world-1",
+   "title": "Keanu Reeves",
+   "subtitle": "Matrix",
+   "title_lang": "tr",
+   "popularity": 88,
+   "tags": [
+    "Ülke: Kanada"
+   ],
+   "source_url": "https://en.wikipedia.org/wiki/Keanu_Reeves",
+   "birth_date": "1964-09-02"
+  },
+  {
+   "external_key": "enwiki:Will Smith",
+   "subject_key": "will-smith",
+   "deck": "actors-world-1",
+   "title": "Will Smith",
+   "subtitle": "Siyah Giyen Adamlar",
+   "title_lang": "tr",
+   "popularity": 88,
+   "tags": [
+    "Ülke: ABD"
+   ],
+   "source_url": "https://en.wikipedia.org/wiki/Will_Smith",
+   "birth_date": "1968-09-25"
+  },
+  {
+   "external_key": "enwiki:Leonardo DiCaprio",
+   "subject_key": "leonardo-dicaprio",
+   "deck": "actors-world-1",
+   "title": "Leonardo DiCaprio",
+   "subtitle": "Titanik",
+   "title_lang": "tr",
+   "popularity": 95,
+   "tags": [
+    "Ülke: ABD"
+   ],
+   "source_url": "https://en.wikipedia.org/wiki/Leonardo_DiCaprio",
+   "birth_date": "1974-11-11"
+  },
+  {
+   "external_key": "enwiki:Angelina Jolie",
+   "subject_key": "angelina-jolie",
+   "deck": "actors-world-1",
+   "title": "Angelina Jolie",
+   "subtitle": "Tomb Raider",
+   "title_lang": "tr",
+   "popularity": 88,
+   "tags": [
+    "Ülke: ABD"
+   ],
+   "source_url": "https://en.wikipedia.org/wiki/Angelina_Jolie",
+   "birth_date": "1975-06-04"
+  },
+  {
+   "external_key": "enwiki:Margot Robbie",
+   "subject_key": "margot-robbie",
+   "deck": "actors-world-1",
+   "title": "Margot Robbie",
+   "subtitle": "Barbie",
+   "title_lang": "tr",
+   "popularity": 78,
+   "tags": [
+    "Ülke: Avustralya"
+   ],
+   "source_url": "https://en.wikipedia.org/wiki/Margot_Robbie",
+   "birth_date": "1990-07-02"
+  },
+  {
+   "external_key": "enwiki:Zendaya",
+   "subject_key": "zendaya",
+   "deck": "actors-world-1",
+   "title": "Zendaya",
+   "subtitle": "Dune",
+   "title_lang": "tr",
+   "popularity": 75,
+   "tags": [
+    "Ülke: ABD"
+   ],
+   "source_url": "https://en.wikipedia.org/wiki/Zendaya",
+   "birth_date": "1996-09-01"
+  },
+  {
+   "external_key": "enwiki:Charlie Chaplin",
+   "subject_key": "charlie-chaplin",
+   "deck": "actors-world-2",
+   "title": "Charlie Chaplin",
+   "subtitle": "Modern Zamanlar",
+   "title_lang": "tr",
+   "popularity": 90,
+   "tags": [
+    "Ülke: İngiltere"
+   ],
+   "source_url": "https://en.wikipedia.org/wiki/Charlie_Chaplin",
+   "birth_date": "1889-04-16"
+  },
+  {
+   "external_key": "enwiki:Humphrey Bogart",
+   "subject_key": "humphrey-bogart",
+   "deck": "actors-world-2",
+   "title": "Humphrey Bogart",
+   "subtitle": "Kazablanka",
+   "title_lang": "tr",
+   "popularity": 60,
+   "tags": [
+    "Ülke: ABD"
+   ],
+   "source_url": "https://en.wikipedia.org/wiki/Humphrey_Bogart",
+   "birth_date": "1899-12-25"
+  },
+  {
+   "external_key": "enwiki:Clark Gable",
+   "subject_key": "clark-gable",
+   "deck": "actors-world-2",
+   "title": "Clark Gable",
+   "subtitle": "Rüzgâr Gibi Geçti",
+   "title_lang": "tr",
+   "popularity": 60,
+   "tags": [
+    "Ülke: ABD"
+   ],
+   "source_url": "https://en.wikipedia.org/wiki/Clark_Gable",
+   "birth_date": "1901-02-01"
+  },
+  {
+   "external_key": "enwiki:Cary Grant",
+   "subject_key": "cary-grant",
+   "deck": "actors-world-2",
+   "title": "Cary Grant",
+   "subtitle": "North by Northwest",
+   "title_lang": "tr",
+   "popularity": 50,
+   "tags": [],
+   "source_url": "https://en.wikipedia.org/wiki/Cary_Grant",
+   "birth_date": "1904-01-18"
+  },
+  {
+   "external_key": "enwiki:Gregory Peck",
+   "subject_key": "gregory-peck",
+   "deck": "actors-world-2",
+   "title": "Gregory Peck",
+   "subtitle": "Bülbülü Öldürmek",
+   "title_lang": "tr",
+   "popularity": 55,
+   "tags": [
+    "Ülke: ABD"
+   ],
+   "source_url": "https://en.wikipedia.org/wiki/Gregory_Peck",
+   "birth_date": "1916-04-05"
+  },
+  {
+   "external_key": "enwiki:Marlon Brando",
+   "subject_key": "marlon-brando",
+   "deck": "actors-world-2",
+   "title": "Marlon Brando",
+   "subtitle": "Baba",
+   "title_lang": "tr",
+   "popularity": 85,
+   "tags": [
+    "Ülke: ABD"
+   ],
+   "source_url": "https://en.wikipedia.org/wiki/Marlon_Brando",
+   "birth_date": "1924-04-03"
+  },
+  {
+   "external_key": "enwiki:Marilyn Monroe",
+   "subject_key": "marilyn-monroe",
+   "deck": "actors-world-2",
+   "title": "Marilyn Monroe",
+   "subtitle": "Bazıları Sıcak Sever",
+   "title_lang": "tr",
+   "popularity": 88,
+   "tags": [
+    "Ülke: ABD"
+   ],
+   "source_url": "https://en.wikipedia.org/wiki/Marilyn_Monroe",
+   "birth_date": "1926-06-01"
+  },
+  {
+   "external_key": "enwiki:Audrey Hepburn",
+   "subject_key": "audrey-hepburn",
+   "deck": "actors-world-2",
+   "title": "Audrey Hepburn",
+   "subtitle": "Tiffany'de Kahvaltı",
+   "title_lang": "tr",
+   "popularity": 75,
+   "tags": [],
+   "source_url": "https://en.wikipedia.org/wiki/Audrey_Hepburn",
+   "birth_date": "1929-05-04"
+  },
+  {
+   "external_key": "enwiki:James Dean",
+   "subject_key": "james-dean",
+   "deck": "actors-world-2",
+   "title": "James Dean",
+   "subtitle": "Asi Gençlik",
+   "title_lang": "tr",
+   "popularity": 65,
+   "tags": [
+    "Ülke: ABD"
+   ],
+   "source_url": "https://en.wikipedia.org/wiki/James_Dean",
+   "birth_date": "1931-02-08"
+  },
+  {
+   "external_key": "enwiki:Elizabeth Taylor",
+   "subject_key": "elizabeth-taylor",
+   "deck": "actors-world-2",
+   "title": "Elizabeth Taylor",
+   "subtitle": "Kleopatra",
+   "title_lang": "tr",
+   "popularity": 70,
+   "tags": [],
+   "source_url": "https://en.wikipedia.org/wiki/Elizabeth_Taylor",
+   "birth_date": "1932-02-27"
+  },
+  {
+   "external_key": "enwiki:Alain Delon",
+   "subject_key": "alain-delon",
+   "deck": "actors-world-2",
+   "title": "Alain Delon",
+   "subtitle": "Samuray",
+   "title_lang": "tr",
+   "popularity": 70,
+   "tags": [
+    "Ülke: Fransa"
+   ],
+   "source_url": "https://en.wikipedia.org/wiki/Alain_Delon",
+   "birth_date": "1935-11-08"
+  },
+  {
+   "external_key": "enwiki:Bruce Lee",
+   "subject_key": "bruce-lee",
+   "deck": "actors-world-2",
+   "title": "Bruce Lee",
+   "subtitle": "Enter the Dragon",
+   "title_lang": "tr",
+   "popularity": 88,
+   "tags": [],
+   "source_url": "https://en.wikipedia.org/wiki/Bruce_Lee",
+   "birth_date": "1940-11-27"
+  }
+ ]
+}
