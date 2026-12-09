@@ -196,7 +196,7 @@ Oynanış kategorisi = 3. kat (tahtada yeşil, ortak parametresiyle), konular = 
 | Şarkılar | Şarkılar | Çıkış yılı | 90'lar Türk pop · 2000 sonrası Türk pop · Arabesk ve fantezi · Anadolu rock ve Türk rock · Yabancı pop · Yabancı rock · Türkiye'nin Eurovision şarkıları 1975–2012 (ek: Eurovision sırası) |
 | Şarkılar | Albümler | Çıkış yılı | Türk albümleri · Dünya albümleri |
 | Sanatçılar | Şarkıcılar | Yaş | Türk şarkıcılar · Dünya şarkıcıları |
-| Sanatçılar | Gruplar | Kuruluş yılı | Türk grupları · Dünya grupları |
+| Sanatçılar | Gruplar | İlk şarkı / albüm yılı (hangisi önceyse) | Türk grupları · Dünya grupları |
 | Klasik müzik | Besteciler | Doğum tarihi | 1–2 deste; ek: Ölüm tarihi, Ömür |
 
 - Dinlenme / izlenme sayısı yok (hızla değişir, platformlar arasında tutarsız).

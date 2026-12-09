@@ -76,6 +76,7 @@ CARDS §7 biçimi. Ek kurallar:
 | first_held | İlk düzenlenme yılı | d | | 0 | daha eski | daha yeni |
 | unicode_year | Unicode'a eklenme yılı | d | | 0 | daha eski | daha yeni |
 | founding_year | Kuruluş yılı | d | | 0 | daha eski | daha yeni |
+| debut_year | İlk şarkı / albüm yılı | d | | 0 | daha eski | daha yeni |
 | publish_date | Yayın tarihi | d | | 0 | daha eski | daha yeni |
 | views_2026_12 | İzlenme (Aralık 2026) | n | | 0 | daha az izlenen | daha çok izlenen |
 | life_expectancy | Ortalama yaşam süresi | n | yıl | 1 | daha kısa | daha uzun |
@@ -166,7 +167,7 @@ Durum: bekliyor · toplanıyor · yüklendi (deste / kart). Sıra = HIERARCHY s�
 | 10.1 | songs | Şarkılar | toplanıyor |
 | 10.2 | albums | Albümler | toplanıyor |
 | 10.3 | singers | Şarkıcılar | toplanıyor |
-| 10.4 | bands | Gruplar | yüklendi (4 / 48) |
+| 10.4 | bands | Gruplar | toplanıyor (ilk çıkış yılına geçiliyor) |
 | 10.5 | composers | Besteciler | toplanıyor |
 | 11.1 | animals | Hayvanlar | bekliyor |
 | 11.2 | dinosaurs | Dinozorlar | bekliyor |
