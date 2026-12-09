@@ -1,0 +1,802 @@
+{
+ "card_type": "brands",
+ "definition": {
+  "key": "brands",
+  "name": "Marka",
+  "emoji": "🏷️",
+  "description": "İyi bilinen Türk ve dünya markaları; kuruluş yılına göre sıralanır.",
+  "attributes": [
+   {
+    "key": "founding_year",
+    "name": "Kuruluş yılı",
+    "value_type": "date",
+    "unit": "",
+    "decimal_places": 0,
+    "lower_label": "daha eski",
+    "higher_label": "daha yeni",
+    "required": true
+   }
+  ],
+  "fields": []
+ },
+ "decks": [
+  {
+   "key": "brands-tr-1",
+   "name": "Türk markaları",
+   "category": [
+    "Sosyal",
+    "Markalar",
+    "Markalar",
+    "Türk markaları"
+   ],
+   "attributes": [
+    "founding_year"
+   ],
+   "price": null
+  },
+  {
+   "key": "brands-tr-2",
+   "name": "Türk markaları 2",
+   "category": [
+    "Sosyal",
+    "Markalar",
+    "Markalar",
+    "Türk markaları"
+   ],
+   "attributes": [
+    "founding_year"
+   ],
+   "price": null
+  },
+  {
+   "key": "brands-world-1",
+   "name": "Dünya markaları",
+   "category": [
+    "Sosyal",
+    "Markalar",
+    "Markalar",
+    "Dünya markaları"
+   ],
+   "attributes": [
+    "founding_year"
+   ],
+   "price": null
+  },
+  {
+   "key": "brands-world-2",
+   "name": "Dünya markaları 2",
+   "category": [
+    "Sosyal",
+    "Markalar",
+    "Markalar",
+    "Dünya markaları"
+   ],
+   "attributes": [
+    "founding_year"
+   ],
+   "price": null
+  }
+ ],
+ "cards": [
+  {
+   "external_key": "trwiki:Kurukahveci Mehmet Efendi",
+   "subject_key": "kurukahveci-mehmet-efendi",
+   "deck": "brands-tr-1",
+   "title": "Kurukahveci Mehmet Efendi",
+   "subtitle": "Kahve",
+   "title_lang": "tr",
+   "popularity": 85,
+   "tags": [
+    "Sektör: Kahve",
+    "Ülke: Türkiye"
+   ],
+   "source_url": "https://tr.wikipedia.org/wiki/Kurukahveci_Mehmet_Efendi",
+   "founding_year": "1871"
+  },
+  {
+   "external_key": "trwiki:Uludağ İçecek",
+   "subject_key": "uludag-icecek",
+   "deck": "brands-tr-1",
+   "title": "Uludağ",
+   "subtitle": "İçecek",
+   "title_lang": "tr",
+   "popularity": 80,
+   "tags": [
+    "Sektör: İçecek",
+    "Ülke: Türkiye"
+   ],
+   "source_url": "https://tr.wikipedia.org/wiki/Uluda%C4%9F_%C4%B0%C3%A7ecek",
+   "founding_year": "1930"
+  },
+  {
+   "external_key": "trwiki:Türk Hava Yolları",
+   "subject_key": "turk-hava-yollari",
+   "deck": "brands-tr-1",
+   "title": "Türk Hava Yolları",
+   "subtitle": "Havayolu",
+   "title_lang": "tr",
+   "popularity": 95,
+   "tags": [
+    "Sektör: Havayolu",
+    "Ülke: Türkiye"
+   ],
+   "source_url": "https://tr.wikipedia.org/wiki/T%C3%BCrk_Hava_Yollar%C4%B1",
+   "founding_year": "1933"
+  },
+  {
+   "external_key": "trwiki:Ülker (şirket)",
+   "subject_key": "ulker",
+   "deck": "brands-tr-1",
+   "title": "Ülker",
+   "subtitle": "Gıda",
+   "title_lang": "tr",
+   "popularity": 95,
+   "tags": [
+    "Sektör: Gıda",
+    "Ülke: Türkiye"
+   ],
+   "source_url": "https://tr.wikipedia.org/wiki/%C3%9Clker_(%C5%9Firket)",
+   "founding_year": "1944"
+  },
+  {
+   "external_key": "trwiki:Arçelik",
+   "subject_key": "arcelik",
+   "deck": "brands-tr-1",
+   "title": "Arçelik",
+   "subtitle": "Beyaz eşya",
+   "title_lang": "tr",
+   "popularity": 95,
+   "tags": [
+    "Sektör: Beyaz eşya",
+    "Ülke: Türkiye"
+   ],
+   "source_url": "https://tr.wikipedia.org/wiki/Ar%C3%A7elik",
+   "founding_year": "1955"
+  },
+  {
+   "external_key": "trwiki:Eti (şirket)",
+   "subject_key": "eti",
+   "deck": "brands-tr-1",
+   "title": "Eti",
+   "subtitle": "Gıda",
+   "title_lang": "tr",
+   "popularity": 90,
+   "tags": [
+    "Sektör: Gıda",
+    "Ülke: Türkiye"
+   ],
+   "source_url": "https://tr.wikipedia.org/wiki/Eti_(%C5%9Firket)",
+   "founding_year": "1962"
+  },
+  {
+   "external_key": "trwiki:TOFAŞ",
+   "subject_key": "tofas",
+   "deck": "brands-tr-1",
+   "title": "Tofaş",
+   "subtitle": "Otomotiv",
+   "title_lang": "tr",
+   "popularity": 80,
+   "tags": [
+    "Sektör: Otomotiv",
+    "Ülke: Türkiye"
+   ],
+   "source_url": "https://tr.wikipedia.org/wiki/TOFA%C5%9E",
+   "founding_year": "1968"
+  },
+  {
+   "external_key": "trwiki:Vestel",
+   "subject_key": "vestel",
+   "deck": "brands-tr-1",
+   "title": "Vestel",
+   "subtitle": "Elektronik",
+   "title_lang": "tr",
+   "popularity": 90,
+   "tags": [
+    "Sektör: Elektronik",
+    "Ülke: Türkiye"
+   ],
+   "source_url": "https://tr.wikipedia.org/wiki/Vestel",
+   "founding_year": "1984"
+  },
+  {
+   "external_key": "trwiki:LC Waikiki",
+   "subject_key": "lc-waikiki",
+   "deck": "brands-tr-1",
+   "title": "LC Waikiki",
+   "subtitle": "Giyim",
+   "title_lang": "tr",
+   "popularity": 90,
+   "tags": [
+    "Sektör: Giyim",
+    "Ülke: Türkiye"
+   ],
+   "source_url": "https://tr.wikipedia.org/wiki/LC_Waikiki",
+   "founding_year": "1985"
+  },
+  {
+   "external_key": "trwiki:Mavi (şirket)",
+   "subject_key": "mavi",
+   "deck": "brands-tr-1",
+   "title": "Mavi",
+   "subtitle": "Giyim",
+   "title_lang": "tr",
+   "popularity": 80,
+   "tags": [
+    "Sektör: Giyim",
+    "Ülke: Türkiye"
+   ],
+   "source_url": "https://tr.wikipedia.org/wiki/Mavi_(%C5%9Firket)",
+   "founding_year": "1991"
+  },
+  {
+   "external_key": "trwiki:Turkcell",
+   "subject_key": "turkcell",
+   "deck": "brands-tr-1",
+   "title": "Turkcell",
+   "subtitle": "İletişim",
+   "title_lang": "tr",
+   "popularity": 95,
+   "tags": [
+    "Sektör: İletişim",
+    "Ülke: Türkiye"
+   ],
+   "source_url": "https://tr.wikipedia.org/wiki/Turkcell",
+   "founding_year": "1994"
+  },
+  {
+   "external_key": "trwiki:A101",
+   "subject_key": "a101",
+   "deck": "brands-tr-1",
+   "title": "A101",
+   "subtitle": "Market",
+   "title_lang": "tr",
+   "popularity": 90,
+   "tags": [
+    "Sektör: Market",
+    "Ülke: Türkiye"
+   ],
+   "source_url": "https://tr.wikipedia.org/wiki/A101",
+   "founding_year": "2008"
+  },
+  {
+   "external_key": "trwiki:Kütahya Porselen",
+   "subject_key": "kutahya-porselen",
+   "deck": "brands-tr-2",
+   "title": "Kütahya Porselen",
+   "subtitle": "Porselen",
+   "title_lang": "tr",
+   "popularity": 75,
+   "tags": [
+    "Sektör: Porselen",
+    "Ülke: Türkiye"
+   ],
+   "source_url": "https://tr.wikipedia.org/wiki/K%C3%BCtahya_Porselen",
+   "founding_year": "1974"
+  },
+  {
+   "external_key": "trwiki:Vakko",
+   "subject_key": "vakko",
+   "deck": "brands-tr-2",
+   "title": "Vakko",
+   "subtitle": "Moda",
+   "title_lang": "tr",
+   "popularity": 70,
+   "tags": [
+    "Sektör: Moda",
+    "Ülke: Türkiye"
+   ],
+   "source_url": "https://tr.wikipedia.org/wiki/Vakko",
+   "founding_year": "1934"
+  },
+  {
+   "external_key": "trwiki:Paşabahçe",
+   "subject_key": "pasabahce",
+   "deck": "brands-tr-2",
+   "title": "Paşabahçe",
+   "subtitle": "Cam ve züccaciye",
+   "title_lang": "tr",
+   "popularity": 75,
+   "tags": [
+    "Sektör: Cam ve züccaciye",
+    "Ülke: Türkiye"
+   ],
+   "source_url": "https://tr.wikipedia.org/wiki/Pa%C5%9Fabah%C3%A7e",
+   "founding_year": "1935"
+  },
+  {
+   "external_key": "trwiki:Migros (Türkiye)",
+   "subject_key": "migros",
+   "deck": "brands-tr-2",
+   "title": "Migros",
+   "subtitle": "Market",
+   "title_lang": "tr",
+   "popularity": 90,
+   "tags": [
+    "Sektör: Market",
+    "Ülke: Türkiye"
+   ],
+   "source_url": "https://tr.wikipedia.org/wiki/Migros_(T%C3%BCrkiye)",
+   "founding_year": "1954"
+  },
+  {
+   "external_key": "trwiki:Beko",
+   "subject_key": "beko",
+   "deck": "brands-tr-2",
+   "title": "Beko",
+   "subtitle": "Beyaz eşya",
+   "title_lang": "tr",
+   "popularity": 85,
+   "tags": [
+    "Sektör: Beyaz eşya",
+    "Ülke: Türkiye"
+   ],
+   "source_url": "https://tr.wikipedia.org/wiki/Beko",
+   "founding_year": "1955"
+  },
+  {
+   "external_key": "trwiki:Dimes",
+   "subject_key": "dimes",
+   "deck": "brands-tr-2",
+   "title": "Dimes",
+   "subtitle": "Meyve suyu",
+   "title_lang": "tr",
+   "popularity": 80,
+   "tags": [
+    "Sektör: Meyve suyu",
+    "Ülke: Türkiye"
+   ],
+   "source_url": "https://tr.wikipedia.org/wiki/Dimes",
+   "founding_year": "1963"
+  },
+  {
+   "external_key": "trwiki:Tat Gıda",
+   "subject_key": "tat",
+   "deck": "brands-tr-2",
+   "title": "Tat",
+   "subtitle": "Gıda",
+   "title_lang": "tr",
+   "popularity": 75,
+   "tags": [
+    "Sektör: Gıda",
+    "Ülke: Türkiye"
+   ],
+   "source_url": "https://tr.wikipedia.org/wiki/Tat_G%C4%B1da",
+   "founding_year": "1967"
+  },
+  {
+   "external_key": "trwiki:Karaca Züccaciye",
+   "subject_key": "karaca",
+   "deck": "brands-tr-2",
+   "title": "Karaca",
+   "subtitle": "Züccaciye",
+   "title_lang": "tr",
+   "popularity": 70,
+   "tags": [
+    "Sektör: Züccaciye",
+    "Ülke: Türkiye"
+   ],
+   "source_url": "https://tr.wikipedia.org/wiki/Karaca_Z%C3%BCccaciye",
+   "founding_year": "1973"
+  },
+  {
+   "external_key": "trwiki:Koton",
+   "subject_key": "koton",
+   "deck": "brands-tr-2",
+   "title": "Koton",
+   "subtitle": "Giyim",
+   "title_lang": "tr",
+   "popularity": 80,
+   "tags": [
+    "Sektör: Giyim",
+    "Ülke: Türkiye"
+   ],
+   "source_url": "https://tr.wikipedia.org/wiki/Koton",
+   "founding_year": "1988"
+  },
+  {
+   "external_key": "trwiki:Pegasus Hava Yolları",
+   "subject_key": "pegasus",
+   "deck": "brands-tr-2",
+   "title": "Pegasus",
+   "subtitle": "Havayolu",
+   "title_lang": "tr",
+   "popularity": 85,
+   "tags": [
+    "Sektör: Havayolu",
+    "Ülke: Türkiye"
+   ],
+   "source_url": "https://tr.wikipedia.org/wiki/Pegasus_Hava_Yollar%C4%B1",
+   "founding_year": "1989"
+  },
+  {
+   "external_key": "trwiki:BİM",
+   "subject_key": "bim",
+   "deck": "brands-tr-2",
+   "title": "BİM",
+   "subtitle": "Market",
+   "title_lang": "tr",
+   "popularity": 95,
+   "tags": [
+    "Sektör: Market",
+    "Ülke: Türkiye"
+   ],
+   "source_url": "https://tr.wikipedia.org/wiki/B%C4%B0M",
+   "founding_year": "1995"
+  },
+  {
+   "external_key": "trwiki:Simit Sarayı",
+   "subject_key": "simit-sarayi",
+   "deck": "brands-tr-2",
+   "title": "Simit Sarayı",
+   "subtitle": "Kafe ve fırın",
+   "title_lang": "tr",
+   "popularity": 80,
+   "tags": [
+    "Sektör: Kafe ve fırın",
+    "Ülke: Türkiye"
+   ],
+   "source_url": "https://tr.wikipedia.org/wiki/Simit_Saray%C4%B1",
+   "founding_year": "2002"
+  },
+  {
+   "external_key": "enwiki:Levi Strauss & Co.",
+   "subject_key": "levis",
+   "deck": "brands-world-1",
+   "title": "Levi's",
+   "subtitle": "Giyim",
+   "title_lang": "tr",
+   "popularity": 75,
+   "tags": [
+    "Sektör: Giyim",
+    "Ülke: ABD"
+   ],
+   "source_url": "https://en.wikipedia.org/wiki/Levi_Strauss_&_Co.",
+   "founding_year": "1853"
+  },
+  {
+   "external_key": "enwiki:Nokia",
+   "subject_key": "nokia",
+   "deck": "brands-world-1",
+   "title": "Nokia",
+   "subtitle": "Elektronik",
+   "title_lang": "tr",
+   "popularity": 85,
+   "tags": [
+    "Sektör: Elektronik",
+    "Ülke: Finlandiya"
+   ],
+   "source_url": "https://en.wikipedia.org/wiki/Nokia",
+   "founding_year": "1865"
+  },
+  {
+   "external_key": "enwiki:Coca-Cola",
+   "subject_key": "coca-cola",
+   "deck": "brands-world-1",
+   "title": "Coca-Cola",
+   "subtitle": "İçecek",
+   "title_lang": "tr",
+   "popularity": 95,
+   "tags": [
+    "Sektör: İçecek",
+    "Ülke: ABD"
+   ],
+   "source_url": "https://en.wikipedia.org/wiki/Coca-Cola",
+   "founding_year": "1886"
+  },
+  {
+   "external_key": "enwiki:Gillette",
+   "subject_key": "gillette",
+   "deck": "brands-world-1",
+   "title": "Gillette",
+   "subtitle": "Kişisel bakım",
+   "title_lang": "tr",
+   "popularity": 75,
+   "tags": [
+    "Sektör: Kişisel bakım",
+    "Ülke: ABD"
+   ],
+   "source_url": "https://en.wikipedia.org/wiki/Gillette",
+   "founding_year": "1901"
+  },
+  {
+   "external_key": "enwiki:Chanel",
+   "subject_key": "chanel",
+   "deck": "brands-world-1",
+   "title": "Chanel",
+   "subtitle": "Moda",
+   "title_lang": "tr",
+   "popularity": 75,
+   "tags": [
+    "Sektör: Moda",
+    "Ülke: Fransa"
+   ],
+   "source_url": "https://en.wikipedia.org/wiki/Chanel",
+   "founding_year": "1910"
+  },
+  {
+   "external_key": "enwiki:Mercedes-Benz",
+   "subject_key": "mercedes-benz",
+   "deck": "brands-world-1",
+   "title": "Mercedes-Benz",
+   "subtitle": "Otomotiv",
+   "title_lang": "tr",
+   "popularity": 90,
+   "tags": [
+    "Sektör: Otomotiv",
+    "Ülke: Almanya"
+   ],
+   "source_url": "https://en.wikipedia.org/wiki/Mercedes-Benz",
+   "founding_year": "1926"
+  },
+  {
+   "external_key": "enwiki:IKEA",
+   "subject_key": "ikea",
+   "deck": "brands-world-1",
+   "title": "IKEA",
+   "subtitle": "Mobilya",
+   "title_lang": "tr",
+   "popularity": 85,
+   "tags": [
+    "Sektör: Mobilya",
+    "Ülke: İsveç"
+   ],
+   "source_url": "https://en.wikipedia.org/wiki/IKEA",
+   "founding_year": "1943"
+  },
+  {
+   "external_key": "enwiki:Adidas",
+   "subject_key": "adidas",
+   "deck": "brands-world-1",
+   "title": "Adidas",
+   "subtitle": "Spor giyim",
+   "title_lang": "tr",
+   "popularity": 90,
+   "tags": [
+    "Sektör: Spor giyim",
+    "Ülke: Almanya"
+   ],
+   "source_url": "https://en.wikipedia.org/wiki/Adidas",
+   "founding_year": "1949"
+  },
+  {
+   "external_key": "enwiki:Nutella",
+   "subject_key": "nutella",
+   "deck": "brands-world-1",
+   "title": "Nutella",
+   "subtitle": "Gıda",
+   "title_lang": "tr",
+   "popularity": 90,
+   "tags": [
+    "Sektör: Gıda",
+    "Ülke: İtalya"
+   ],
+   "source_url": "https://en.wikipedia.org/wiki/Nutella",
+   "founding_year": "1964"
+  },
+  {
+   "external_key": "enwiki:Zara (retailer)",
+   "subject_key": "zara",
+   "deck": "brands-world-1",
+   "title": "Zara",
+   "subtitle": "Giyim",
+   "title_lang": "tr",
+   "popularity": 85,
+   "tags": [
+    "Sektör: Giyim",
+    "Ülke: İspanya"
+   ],
+   "source_url": "https://en.wikipedia.org/wiki/Zara_(retailer)",
+   "founding_year": "1975"
+  },
+  {
+   "external_key": "enwiki:Red Bull",
+   "subject_key": "red-bull",
+   "deck": "brands-world-1",
+   "title": "Red Bull",
+   "subtitle": "İçecek",
+   "title_lang": "tr",
+   "popularity": 85,
+   "tags": [
+    "Sektör: İçecek",
+    "Ülke: Avusturya"
+   ],
+   "source_url": "https://en.wikipedia.org/wiki/Red_Bull",
+   "founding_year": "1987"
+  },
+  {
+   "external_key": "enwiki:Tesla, Inc.",
+   "subject_key": "tesla",
+   "deck": "brands-world-1",
+   "title": "Tesla",
+   "subtitle": "Otomotiv",
+   "title_lang": "tr",
+   "popularity": 85,
+   "tags": [
+    "Sektör: Otomotiv",
+    "Ülke: ABD"
+   ],
+   "source_url": "https://en.wikipedia.org/wiki/Tesla,_Inc.",
+   "founding_year": "2003"
+  },
+  {
+   "external_key": "enwiki:Louis Vuitton",
+   "subject_key": "louis-vuitton",
+   "deck": "brands-world-2",
+   "title": "Louis Vuitton",
+   "subtitle": "Moda",
+   "title_lang": "tr",
+   "popularity": 70,
+   "tags": [
+    "Sektör: Moda",
+    "Ülke: Fransa"
+   ],
+   "source_url": "https://en.wikipedia.org/wiki/Louis_Vuitton",
+   "founding_year": "1854"
+  },
+  {
+   "external_key": "enwiki:Nintendo",
+   "subject_key": "nintendo",
+   "deck": "brands-world-2",
+   "title": "Nintendo",
+   "subtitle": "Oyun ve eğlence",
+   "title_lang": "tr",
+   "popularity": 75,
+   "tags": [
+    "Sektör: Oyun ve eğlence",
+    "Ülke: Japonya"
+   ],
+   "source_url": "https://en.wikipedia.org/wiki/Nintendo",
+   "founding_year": "1889"
+  },
+  {
+   "external_key": "enwiki:Philips",
+   "subject_key": "philips",
+   "deck": "brands-world-2",
+   "title": "Philips",
+   "subtitle": "Elektronik",
+   "title_lang": "tr",
+   "popularity": 80,
+   "tags": [
+    "Sektör: Elektronik",
+    "Ülke: Hollanda"
+   ],
+   "source_url": "https://en.wikipedia.org/wiki/Philips",
+   "founding_year": "1891"
+  },
+  {
+   "external_key": "enwiki:Harley-Davidson",
+   "subject_key": "harley-davidson",
+   "deck": "brands-world-2",
+   "title": "Harley-Davidson",
+   "subtitle": "Motosiklet",
+   "title_lang": "tr",
+   "popularity": 65,
+   "tags": [
+    "Sektör: Motosiklet",
+    "Ülke: ABD"
+   ],
+   "source_url": "https://en.wikipedia.org/wiki/Harley-Davidson",
+   "founding_year": "1903"
+  },
+  {
+   "external_key": "enwiki:Oreo",
+   "subject_key": "oreo",
+   "deck": "brands-world-2",
+   "title": "Oreo",
+   "subtitle": "Gıda",
+   "title_lang": "tr",
+   "popularity": 80,
+   "tags": [
+    "Sektör: Gıda",
+    "Ülke: ABD"
+   ],
+   "source_url": "https://en.wikipedia.org/wiki/Oreo",
+   "founding_year": "1912"
+  },
+  {
+   "external_key": "enwiki:Toyota",
+   "subject_key": "toyota",
+   "deck": "brands-world-2",
+   "title": "Toyota",
+   "subtitle": "Otomotiv",
+   "title_lang": "tr",
+   "popularity": 90,
+   "tags": [
+    "Sektör: Otomotiv",
+    "Ülke: Japonya"
+   ],
+   "source_url": "https://en.wikipedia.org/wiki/Toyota",
+   "founding_year": "1937"
+  },
+  {
+   "external_key": "enwiki:Sony",
+   "subject_key": "sony",
+   "deck": "brands-world-2",
+   "title": "Sony",
+   "subtitle": "Elektronik",
+   "title_lang": "tr",
+   "popularity": 90,
+   "tags": [
+    "Sektör: Elektronik",
+    "Ülke: Japonya"
+   ],
+   "source_url": "https://en.wikipedia.org/wiki/Sony",
+   "founding_year": "1946"
+  },
+  {
+   "external_key": "enwiki:Puma (brand)",
+   "subject_key": "puma",
+   "deck": "brands-world-2",
+   "title": "Puma",
+   "subtitle": "Spor giyim",
+   "title_lang": "tr",
+   "popularity": 85,
+   "tags": [
+    "Sektör: Spor giyim",
+    "Ülke: Almanya"
+   ],
+   "source_url": "https://en.wikipedia.org/wiki/Puma_(brand)",
+   "founding_year": "1948"
+  },
+  {
+   "external_key": "enwiki:Nike, Inc.",
+   "subject_key": "nike",
+   "deck": "brands-world-2",
+   "title": "Nike",
+   "subtitle": "Spor giyim",
+   "title_lang": "tr",
+   "popularity": 95,
+   "tags": [
+    "Sektör: Spor giyim",
+    "Ülke: ABD"
+   ],
+   "source_url": "https://en.wikipedia.org/wiki/Nike,_Inc.",
+   "founding_year": "1964"
+  },
+  {
+   "external_key": "enwiki:Starbucks",
+   "subject_key": "starbucks",
+   "deck": "brands-world-2",
+   "title": "Starbucks",
+   "subtitle": "Kahve",
+   "title_lang": "tr",
+   "popularity": 90,
+   "tags": [
+    "Sektör: Kahve",
+    "Ülke: ABD"
+   ],
+   "source_url": "https://en.wikipedia.org/wiki/Starbucks",
+   "founding_year": "1971"
+  },
+  {
+   "external_key": "enwiki:Apple Inc.",
+   "subject_key": "apple",
+   "deck": "brands-world-2",
+   "title": "Apple",
+   "subtitle": "Elektronik",
+   "title_lang": "tr",
+   "popularity": 95,
+   "tags": [
+    "Sektör: Elektronik",
+    "Ülke: ABD"
+   ],
+   "source_url": "https://en.wikipedia.org/wiki/Apple_Inc.",
+   "founding_year": "1976"
+  },
+  {
+   "external_key": "enwiki:Xiaomi",
+   "subject_key": "xiaomi",
+   "deck": "brands-world-2",
+   "title": "Xiaomi",
+   "subtitle": "Elektronik",
+   "title_lang": "tr",
+   "popularity": 80,
+   "tags": [
+    "Sektör: Elektronik",
+    "Ülke: Çin"
+   ],
+   "source_url": "https://en.wikipedia.org/wiki/Xiaomi",
+   "founding_year": "2010"
+  }
+ ]
+}
