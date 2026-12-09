@@ -4,7 +4,7 @@ A development tool, run by hand when a source publishes new figures; the app its
 (cards enter the pool only through JSON files). Load the result with `manage.py load_lineup_sets`.
 
     docker compose exec web python lineup_cards/datasets/build_sets.py            # every set
-    docker compose exec web python lineup_cards/datasets/build_sets.py films      # one set
+    docker compose exec web python lineup_cards/datasets/build_sets.py provinces  # one set
 
 Sources (every compared value is read from these, never typed in):
 - provinces.json: population on 31.12.2025 from TÜİK's Address Based Population Registration System (Nüfus
@@ -425,7 +425,7 @@ def build_films() -> None:
     })
 
 
-BUILDERS = {"provinces": build_provinces, "footballers": build_footballers, "films": build_films}
+BUILDERS = {"provinces": build_provinces, "footballers": build_footballers}  # films.json is hand-built now
 
 if __name__ == "__main__":
     sys.stdout.reconfigure(encoding="utf-8")

@@ -4,8 +4,38 @@
     "key": "film",
     "name": "Film",
     "emoji": "🎬",
-    "description": "Dünya sinemasının bilinen klasikleri: çıkış yılı ve IMDb puanı.",
+    "description": "Filmler: çıkış (vizyon) yılı, süre ve gişe rekortmenlerinde dünya gişe hasılatı.",
     "attributes": [
+      {
+        "key": "release_year",
+        "name": "Çıkış yılı",
+        "value_type": "date",
+        "unit": "",
+        "decimal_places": 0,
+        "lower_label": "daha eski",
+        "higher_label": "daha yeni",
+        "required": true
+      },
+      {
+        "key": "runtime_min",
+        "name": "Süre",
+        "value_type": "number",
+        "unit": "dk",
+        "decimal_places": 0,
+        "lower_label": "daha kısa",
+        "higher_label": "daha uzun",
+        "required": false
+      },
+      {
+        "key": "box_office_usd",
+        "name": "Gişe hasılatı (Aralık 2026)",
+        "value_type": "number",
+        "unit": "$",
+        "decimal_places": 0,
+        "lower_label": "daha az",
+        "higher_label": "daha çok",
+        "required": false
+      },
       {
         "key": "date",
         "name": "Tarih",
@@ -14,7 +44,7 @@
         "decimal_places": 0,
         "lower_label": "daha eski",
         "higher_label": "daha yeni",
-        "required": true
+        "required": false
       },
       {
         "key": "imdb_rating",
@@ -24,7 +54,7 @@
         "decimal_places": 1,
         "lower_label": "daha düşük puanlı",
         "higher_label": "daha yüksek puanlı",
-        "required": true
+        "required": false
       }
     ],
     "fields": [
@@ -36,491 +66,2358 @@
     ]
   },
   "meta": {
-    "built_at": "2026-11-23T21:59:45+00:00",
     "sources": {
-      "imdb_rating": "IMDb dataset title.ratings.tsv.gz (indirildi 2026-11-23)",
-      "date": "Wikidata P577, en erken yayın tarihinin yılı",
-      "title": "Türkçe Vikipedi madde adı"
-    },
-    "imdb_votes": {
-      "tt0033467": 498913,
-      "tt0034583": 664742,
-      "tt0047478": 408205,
-      "tt0050083": 1013111,
-      "tt0052357": 465369,
-      "tt0054215": 800647,
-      "tt0060196": 907443,
-      "tt0062622": 797964,
-      "tt0068646": 2274014,
-      "tt0073486": 1174691,
-      "tt0076759": 1599071,
-      "tt0081505": 1255272,
-      "tt0088763": 1488884,
-      "tt0099685": 1424899,
-      "tt0102926": 1768170,
-      "tt0108052": 1614626,
-      "tt0111161": 3267483,
-      "tt0110912": 2485128,
-      "tt0109830": 2555151,
-      "tt0118799": 828520,
-      "tt0120338": 1421326,
-      "tt0133093": 2295858,
-      "tt0245429": 994602,
-      "tt0167260": 2209578,
-      "tt0468569": 3253223
-    },
-    "license": "IMDb verisi yalnızca kişisel ve ticari olmayan kullanım içindir; yayından önce lisans gerekir."
+      "release_year": "Dünya filmleri: İngilizce Vikipedi bilgi kutusu 'Release dates', ilk gösterimin yılı; Türk filmleri: Türkçe Vikipedi bilgi kutusu 'Çıkış tarihi' (okundu 2026-12-09)",
+      "runtime_min": "Aynı bilgi kutularının 'Running time' / 'Süre' alanı (ilk yazılan değer)",
+      "box_office_usd": "Box Office Mojo, Top Lifetime Grosses (worldwide), 'as of Tue Dec 8 2026' (okundu 2026-12-09)"
+    }
   },
+  "decks": [
+    {
+      "key": "films-classics-1",
+      "name": "Dünya klasikleri",
+      "category": [
+        "Sinema ve Dizi",
+        "Sinema",
+        "Filmler",
+        "Dünya klasikleri"
+      ],
+      "attributes": [
+        "release_year",
+        "runtime_min"
+      ],
+      "price": null
+    },
+    {
+      "key": "films-classics-2",
+      "name": "Dünya klasikleri 2",
+      "category": [
+        "Sinema ve Dizi",
+        "Sinema",
+        "Filmler",
+        "Dünya klasikleri"
+      ],
+      "attributes": [
+        "release_year",
+        "runtime_min"
+      ],
+      "price": null
+    },
+    {
+      "key": "films-yesilcam-1",
+      "name": "Yeşilçam",
+      "category": [
+        "Sinema ve Dizi",
+        "Sinema",
+        "Filmler",
+        "Yeşilçam"
+      ],
+      "attributes": [
+        "release_year",
+        "runtime_min"
+      ],
+      "price": null
+    },
+    {
+      "key": "films-yesilcam-2",
+      "name": "Yeşilçam 2",
+      "category": [
+        "Sinema ve Dizi",
+        "Sinema",
+        "Filmler",
+        "Yeşilçam"
+      ],
+      "attributes": [
+        "release_year",
+        "runtime_min"
+      ],
+      "price": null
+    },
+    {
+      "key": "films-tr2000-1",
+      "name": "2000 sonrası Türk filmleri",
+      "category": [
+        "Sinema ve Dizi",
+        "Sinema",
+        "Filmler",
+        "2000 sonrası Türk filmleri"
+      ],
+      "attributes": [
+        "release_year",
+        "runtime_min"
+      ],
+      "price": null
+    },
+    {
+      "key": "films-tr2000-2",
+      "name": "2000 sonrası Türk filmleri 2",
+      "category": [
+        "Sinema ve Dizi",
+        "Sinema",
+        "Filmler",
+        "2000 sonrası Türk filmleri"
+      ],
+      "attributes": [
+        "release_year",
+        "runtime_min"
+      ],
+      "price": null
+    },
+    {
+      "key": "films-animation-1",
+      "name": "Animasyon filmleri",
+      "category": [
+        "Sinema ve Dizi",
+        "Sinema",
+        "Filmler",
+        "Animasyon filmleri"
+      ],
+      "attributes": [
+        "release_year",
+        "runtime_min"
+      ],
+      "price": null
+    },
+    {
+      "key": "films-animation-2",
+      "name": "Animasyon filmleri 2",
+      "category": [
+        "Sinema ve Dizi",
+        "Sinema",
+        "Filmler",
+        "Animasyon filmleri"
+      ],
+      "attributes": [
+        "release_year",
+        "runtime_min"
+      ],
+      "price": null
+    },
+    {
+      "key": "films-boxoffice-1",
+      "name": "Gişe rekortmenleri",
+      "category": [
+        "Sinema ve Dizi",
+        "Sinema",
+        "Filmler",
+        "Gişe rekortmenleri"
+      ],
+      "attributes": [
+        "release_year",
+        "runtime_min",
+        "box_office_usd"
+      ],
+      "price": null
+    }
+  ],
   "cards": [
     {
       "external_key": "imdb:tt0033467",
+      "subject_key": "film-citizen-kane",
+      "deck": "films-classics-1",
       "title": "Yurttaş Kane",
-      "subtitle": "Citizen Kane",
+      "subtitle": "Orson Welles",
       "title_lang": "tr",
       "popularity": 60,
       "tags": [
-        "Sinema",
-        "Dünya klasikleri"
+        "Ülke: ABD"
       ],
-      "source_url": "https://www.imdb.com/title/tt0033467/",
-      "date": "1941",
-      "imdb_rating": "8.2",
+      "source_url": "https://en.wikipedia.org/wiki/Citizen_Kane",
+      "release_year": "1941",
+      "runtime_min": "119",
       "director": "Orson Welles",
       "sources": {
-        "date": "https://www.wikidata.org/wiki/Q24815"
-      }
-    },
-    {
-      "external_key": "imdb:tt0034583",
-      "title": "Kazablanka",
-      "subtitle": "Casablanca",
-      "title_lang": "tr",
-      "popularity": 63,
-      "tags": [
-        "Sinema",
-        "Dünya klasikleri"
-      ],
-      "source_url": "https://www.imdb.com/title/tt0034583/",
-      "date": "1942",
-      "imdb_rating": "8.5",
-      "director": "Michael Curtiz",
-      "sources": {
-        "date": "https://www.wikidata.org/wiki/Q132689"
+        "release_year": "https://en.wikipedia.org/wiki/Citizen_Kane",
+        "runtime_min": "https://en.wikipedia.org/wiki/Citizen_Kane"
       }
     },
     {
       "external_key": "imdb:tt0047478",
+      "subject_key": "film-seven-samurai",
+      "deck": "films-classics-1",
       "title": "Yedi Samuray",
-      "subtitle": "Seven Samurai",
+      "subtitle": "Akira Kurosava",
       "title_lang": "tr",
       "popularity": 58,
       "tags": [
-        "Sinema",
-        "Dünya klasikleri"
+        "Ülke: Japonya"
       ],
-      "source_url": "https://www.imdb.com/title/tt0047478/",
-      "date": "1954",
-      "imdb_rating": "8.6",
+      "source_url": "https://en.wikipedia.org/wiki/Seven_Samurai",
+      "release_year": "1954",
+      "runtime_min": "207",
       "director": "Akira Kurosava",
       "sources": {
-        "date": "https://www.wikidata.org/wiki/Q189540"
-      }
-    },
-    {
-      "external_key": "imdb:tt0050083",
-      "title": "12 Öfkeli Adam",
-      "subtitle": "12 Angry Men",
-      "title_lang": "tr",
-      "popularity": 68,
-      "tags": [
-        "Sinema",
-        "Dünya klasikleri"
-      ],
-      "source_url": "https://www.imdb.com/title/tt0050083/",
-      "date": "1957",
-      "imdb_rating": "9.0",
-      "director": "Sidney Lumet",
-      "sources": {
-        "date": "https://www.wikidata.org/wiki/Q2345"
+        "release_year": "https://en.wikipedia.org/wiki/Seven_Samurai",
+        "runtime_min": "https://en.wikipedia.org/wiki/Seven_Samurai"
       }
     },
     {
       "external_key": "imdb:tt0052357",
+      "subject_key": "film-vertigo",
+      "deck": "films-classics-1",
       "title": "Ölüm Korkusu",
-      "subtitle": "Vertigo",
+      "subtitle": "Alfred Hitchcock",
       "title_lang": "tr",
       "popularity": 59,
       "tags": [
-        "Sinema",
-        "Dünya klasikleri"
+        "Ülke: ABD"
       ],
-      "source_url": "https://www.imdb.com/title/tt0052357/",
-      "date": "1958",
-      "imdb_rating": "8.2",
+      "source_url": "https://en.wikipedia.org/wiki/Vertigo_%28film%29",
+      "release_year": "1958",
+      "runtime_min": "128",
       "director": "Alfred Hitchcock",
       "sources": {
-        "date": "https://www.wikidata.org/wiki/Q202548"
-      }
-    },
-    {
-      "external_key": "imdb:tt0054215",
-      "title": "Sapık",
-      "subtitle": "Psycho",
-      "title_lang": "tr",
-      "popularity": 65,
-      "tags": [
-        "Sinema",
-        "Dünya klasikleri"
-      ],
-      "source_url": "https://www.imdb.com/title/tt0054215/",
-      "date": "1960",
-      "imdb_rating": "8.5",
-      "director": "Alfred Hitchcock",
-      "sources": {
-        "date": "https://www.wikidata.org/wiki/Q163038"
+        "release_year": "https://en.wikipedia.org/wiki/Vertigo_%28film%29",
+        "runtime_min": "https://en.wikipedia.org/wiki/Vertigo_%28film%29"
       }
     },
     {
       "external_key": "imdb:tt0060196",
+      "subject_key": "film-the-good-the-bad-and-the-ugly",
+      "deck": "films-classics-1",
       "title": "İyi, Kötü ve Çirkin",
-      "subtitle": "The Good, the Bad and the Ugly",
+      "subtitle": "Sergio Leone",
       "title_lang": "tr",
       "popularity": 66,
       "tags": [
-        "Sinema",
-        "Dünya klasikleri"
+        "Ülke: İtalya"
       ],
-      "source_url": "https://www.imdb.com/title/tt0060196/",
-      "date": "1966",
-      "imdb_rating": "8.8",
+      "source_url": "https://en.wikipedia.org/wiki/The_Good%2C_the_Bad_and_the_Ugly",
+      "release_year": "1966",
+      "runtime_min": "174",
       "director": "Sergio Leone",
       "sources": {
-        "date": "https://www.wikidata.org/wiki/Q41483"
-      }
-    },
-    {
-      "external_key": "imdb:tt0062622",
-      "title": "2001: Bir Uzay Destanı",
-      "subtitle": "2001: A Space Odyssey",
-      "title_lang": "tr",
-      "popularity": 65,
-      "tags": [
-        "Sinema",
-        "Dünya klasikleri"
-      ],
-      "source_url": "https://www.imdb.com/title/tt0062622/",
-      "date": "1968",
-      "imdb_rating": "8.3",
-      "director": "Stanley Kubrick",
-      "sources": {
-        "date": "https://www.wikidata.org/wiki/Q103474"
+        "release_year": "https://en.wikipedia.org/wiki/The_Good%2C_the_Bad_and_the_Ugly",
+        "runtime_min": "https://en.wikipedia.org/wiki/The_Good%2C_the_Bad_and_the_Ugly"
       }
     },
     {
       "external_key": "imdb:tt0068646",
+      "subject_key": "film-the-godfather",
+      "deck": "films-classics-1",
       "title": "Baba",
-      "subtitle": "The Godfather",
+      "subtitle": "Francis Ford Coppola",
       "title_lang": "tr",
       "popularity": 76,
       "tags": [
-        "Sinema",
-        "Dünya klasikleri"
+        "Ülke: ABD"
       ],
-      "source_url": "https://www.imdb.com/title/tt0068646/",
-      "date": "1972",
-      "imdb_rating": "9.2",
+      "source_url": "https://en.wikipedia.org/wiki/The_Godfather",
+      "release_year": "1972",
+      "runtime_min": "175",
       "director": "Francis Ford Coppola",
       "sources": {
-        "date": "https://www.wikidata.org/wiki/Q47703"
-      }
-    },
-    {
-      "external_key": "imdb:tt0073486",
-      "title": "Guguk Kuşu",
-      "subtitle": "One Flew Over the Cuckoo's Nest",
-      "title_lang": "tr",
-      "popularity": 69,
-      "tags": [
-        "Sinema",
-        "Dünya klasikleri"
-      ],
-      "source_url": "https://www.imdb.com/title/tt0073486/",
-      "date": "1975",
-      "imdb_rating": "8.6",
-      "director": "Miloš Forman",
-      "sources": {
-        "date": "https://www.wikidata.org/wiki/Q171669"
+        "release_year": "https://en.wikipedia.org/wiki/The_Godfather",
+        "runtime_min": "https://en.wikipedia.org/wiki/The_Godfather"
       }
     },
     {
       "external_key": "imdb:tt0076759",
+      "subject_key": "film-star-wars",
+      "deck": "films-classics-1",
       "title": "Yıldız Savaşları: Bölüm IV - Yeni Bir Umut",
-      "subtitle": "Star Wars",
+      "subtitle": "George Lucas",
       "title_lang": "tr",
       "popularity": 73,
       "tags": [
-        "Sinema",
-        "Dünya klasikleri"
+        "Ülke: ABD"
       ],
-      "source_url": "https://www.imdb.com/title/tt0076759/",
-      "date": "1977",
-      "imdb_rating": "8.6",
+      "source_url": "https://en.wikipedia.org/wiki/Star_Wars_%28film%29",
+      "release_year": "1977",
+      "runtime_min": "121",
       "director": "George Lucas",
       "sources": {
-        "date": "https://www.wikidata.org/wiki/Q17738"
-      }
-    },
-    {
-      "external_key": "imdb:tt0081505",
-      "title": "Cinnet",
-      "subtitle": "The Shining",
-      "title_lang": "tr",
-      "popularity": 70,
-      "tags": [
-        "Sinema",
-        "Dünya klasikleri"
-      ],
-      "source_url": "https://www.imdb.com/title/tt0081505/",
-      "date": "1980",
-      "imdb_rating": "8.4",
-      "director": "Stanley Kubrick",
-      "sources": {
-        "date": "https://www.wikidata.org/wiki/Q186341"
+        "release_year": "https://en.wikipedia.org/wiki/Star_Wars_%28film%29",
+        "runtime_min": "https://en.wikipedia.org/wiki/Star_Wars_%28film%29"
       }
     },
     {
       "external_key": "imdb:tt0088763",
+      "subject_key": "film-back-to-the-future",
+      "deck": "films-classics-1",
       "title": "Geleceğe Dönüş",
-      "subtitle": "Back to the Future",
+      "subtitle": "Robert Zemeckis",
       "title_lang": "tr",
       "popularity": 72,
       "tags": [
-        "Sinema",
-        "Dünya klasikleri"
+        "Ülke: ABD"
       ],
-      "source_url": "https://www.imdb.com/title/tt0088763/",
-      "date": "1985",
-      "imdb_rating": "8.5",
+      "source_url": "https://en.wikipedia.org/wiki/Back_to_the_Future",
+      "release_year": "1985",
+      "runtime_min": "116",
       "director": "Robert Zemeckis",
       "sources": {
-        "date": "https://www.wikidata.org/wiki/Q91540"
-      }
-    },
-    {
-      "external_key": "imdb:tt0099685",
-      "title": "Sıkı Dostlar",
-      "subtitle": "Goodfellas",
-      "title_lang": "tr",
-      "popularity": 71,
-      "tags": [
-        "Sinema",
-        "Dünya klasikleri"
-      ],
-      "source_url": "https://www.imdb.com/title/tt0099685/",
-      "date": "1990",
-      "imdb_rating": "8.7",
-      "director": "Martin Scorsese",
-      "sources": {
-        "date": "https://www.wikidata.org/wiki/Q42047"
+        "release_year": "https://en.wikipedia.org/wiki/Back_to_the_Future",
+        "runtime_min": "https://en.wikipedia.org/wiki/Back_to_the_Future"
       }
     },
     {
       "external_key": "imdb:tt0102926",
+      "subject_key": "film-the-silence-of-the-lambs",
+      "deck": "films-classics-1",
       "title": "Kuzuların Sessizliği",
-      "subtitle": "The Silence of the Lambs",
+      "subtitle": "Jonathan Demme",
       "title_lang": "tr",
       "popularity": 74,
       "tags": [
-        "Sinema",
-        "Dünya klasikleri"
+        "Ülke: ABD"
       ],
-      "source_url": "https://www.imdb.com/title/tt0102926/",
-      "date": "1991",
-      "imdb_rating": "8.6",
+      "source_url": "https://en.wikipedia.org/wiki/The_Silence_of_the_Lambs_%28film%29",
+      "release_year": "1991",
+      "runtime_min": "118",
       "director": "Jonathan Demme",
       "sources": {
-        "date": "https://www.wikidata.org/wiki/Q133654"
-      }
-    },
-    {
-      "external_key": "imdb:tt0108052",
-      "title": "Schindler'in Listesi",
-      "subtitle": "Schindler's List",
-      "title_lang": "tr",
-      "popularity": 73,
-      "tags": [
-        "Sinema",
-        "Dünya klasikleri"
-      ],
-      "source_url": "https://www.imdb.com/title/tt0108052/",
-      "date": "1993",
-      "imdb_rating": "9.0",
-      "director": "Steven Spielberg",
-      "sources": {
-        "date": "https://www.wikidata.org/wiki/Q483941"
+        "release_year": "https://en.wikipedia.org/wiki/The_Silence_of_the_Lambs_%28film%29",
+        "runtime_min": "https://en.wikipedia.org/wiki/The_Silence_of_the_Lambs_%28film%29"
       }
     },
     {
       "external_key": "imdb:tt0111161",
+      "subject_key": "film-the-shawshank-redemption",
+      "deck": "films-classics-1",
       "title": "Esaretin Bedeli",
-      "subtitle": "The Shawshank Redemption",
+      "subtitle": "Frank Darabont",
       "title_lang": "tr",
       "popularity": 80,
       "tags": [
-        "Sinema",
-        "Dünya klasikleri"
+        "Ülke: ABD"
       ],
-      "source_url": "https://www.imdb.com/title/tt0111161/",
-      "date": "1994",
-      "imdb_rating": "9.3",
+      "source_url": "https://en.wikipedia.org/wiki/The_Shawshank_Redemption",
+      "release_year": "1994",
+      "runtime_min": "142",
       "director": "Frank Darabont",
       "sources": {
-        "date": "https://www.wikidata.org/wiki/Q172241"
-      }
-    },
-    {
-      "external_key": "imdb:tt0110912",
-      "title": "Ucuz Roman",
-      "subtitle": "Pulp Fiction",
-      "title_lang": "tr",
-      "popularity": 77,
-      "tags": [
-        "Sinema",
-        "Dünya klasikleri"
-      ],
-      "source_url": "https://www.imdb.com/title/tt0110912/",
-      "date": "1994",
-      "imdb_rating": "8.8",
-      "director": "Quentin Tarantino",
-      "sources": {
-        "date": "https://www.wikidata.org/wiki/Q104123"
+        "release_year": "https://en.wikipedia.org/wiki/The_Shawshank_Redemption",
+        "runtime_min": "https://en.wikipedia.org/wiki/The_Shawshank_Redemption"
       }
     },
     {
       "external_key": "imdb:tt0109830",
+      "subject_key": "film-forrest-gump",
+      "deck": "films-classics-1",
       "title": "Forrest Gump",
-      "subtitle": "Forrest Gump",
+      "subtitle": "Robert Zemeckis",
       "title_lang": "tr",
       "popularity": 78,
       "tags": [
-        "Sinema",
-        "Dünya klasikleri"
+        "Ülke: ABD"
       ],
-      "source_url": "https://www.imdb.com/title/tt0109830/",
-      "date": "1994",
-      "imdb_rating": "8.8",
+      "source_url": "https://en.wikipedia.org/wiki/Forrest_Gump",
+      "release_year": "1994",
+      "runtime_min": "142",
       "director": "Robert Zemeckis",
       "sources": {
-        "date": "https://www.wikidata.org/wiki/Q134773"
-      }
-    },
-    {
-      "external_key": "imdb:tt0118799",
-      "title": "Hayat Güzeldir",
-      "subtitle": "Life Is Beautiful",
-      "title_lang": "tr",
-      "popularity": 65,
-      "tags": [
-        "Sinema",
-        "Dünya klasikleri"
-      ],
-      "source_url": "https://www.imdb.com/title/tt0118799/",
-      "date": "1997",
-      "imdb_rating": "8.6",
-      "director": "Roberto Benigni",
-      "sources": {
-        "date": "https://www.wikidata.org/wiki/Q19355"
+        "release_year": "https://en.wikipedia.org/wiki/Forrest_Gump",
+        "runtime_min": "https://en.wikipedia.org/wiki/Forrest_Gump"
       }
     },
     {
       "external_key": "imdb:tt0120338",
+      "subject_key": "film-titanic",
+      "deck": "films-classics-1",
       "title": "Titanik",
-      "subtitle": "Titanic",
+      "subtitle": "James Cameron",
       "title_lang": "tr",
       "popularity": 71,
       "tags": [
-        "Sinema",
-        "Dünya klasikleri"
+        "Ülke: ABD"
       ],
-      "source_url": "https://www.imdb.com/title/tt0120338/",
-      "date": "1997",
-      "imdb_rating": "8.0",
+      "source_url": "https://en.wikipedia.org/wiki/Titanic_%281997_film%29",
+      "release_year": "1997",
+      "runtime_min": "195",
       "director": "James Cameron",
       "sources": {
-        "date": "https://www.wikidata.org/wiki/Q44578"
-      }
-    },
-    {
-      "external_key": "imdb:tt0133093",
-      "title": "Matrix",
-      "subtitle": "The Matrix",
-      "title_lang": "tr",
-      "popularity": 77,
-      "tags": [
-        "Sinema",
-        "Dünya klasikleri"
-      ],
-      "source_url": "https://www.imdb.com/title/tt0133093/",
-      "date": "1999",
-      "imdb_rating": "8.7",
-      "director": "Lana Vahovski, Lilly Vahovski",
-      "sources": {
-        "date": "https://www.wikidata.org/wiki/Q83495"
-      }
-    },
-    {
-      "external_key": "imdb:tt0245429",
-      "title": "Ruhların Kaçışı",
-      "subtitle": "Spirited Away",
-      "title_lang": "tr",
-      "popularity": 67,
-      "tags": [
-        "Sinema",
-        "Dünya klasikleri"
-      ],
-      "source_url": "https://www.imdb.com/title/tt0245429/",
-      "date": "2001",
-      "imdb_rating": "8.6",
-      "director": "Hayao Miyazaki",
-      "sources": {
-        "date": "https://www.wikidata.org/wiki/Q155653"
+        "release_year": "https://en.wikipedia.org/wiki/Titanic_%281997_film%29",
+        "runtime_min": "https://en.wikipedia.org/wiki/Titanic_%281997_film%29"
       }
     },
     {
       "external_key": "imdb:tt0167260",
+      "subject_key": "film-the-lord-of-the-rings-the-return-of-the-king",
+      "deck": "films-classics-1",
       "title": "Yüzüklerin Efendisi: Kralın Dönüşü",
-      "subtitle": "The Lord of the Rings: The Return of the King",
+      "subtitle": "Peter Jackson",
       "title_lang": "tr",
       "popularity": 76,
       "tags": [
-        "Sinema",
-        "Dünya klasikleri"
+        "Ülke: Yeni Zelanda"
       ],
-      "source_url": "https://www.imdb.com/title/tt0167260/",
-      "date": "2003",
-      "imdb_rating": "9.0",
+      "source_url": "https://en.wikipedia.org/wiki/The_Lord_of_the_Rings%3A_The_Return_of_the_King",
+      "release_year": "2003",
+      "runtime_min": "201",
       "director": "Peter Jackson",
       "sources": {
-        "date": "https://www.wikidata.org/wiki/Q131074"
+        "release_year": "https://en.wikipedia.org/wiki/The_Lord_of_the_Rings%3A_The_Return_of_the_King",
+        "runtime_min": "https://en.wikipedia.org/wiki/The_Lord_of_the_Rings%3A_The_Return_of_the_King"
+      }
+    },
+    {
+      "external_key": "imdb:tt0034583",
+      "subject_key": "film-casablanca",
+      "deck": "films-classics-2",
+      "title": "Kazablanka",
+      "subtitle": "Michael Curtiz",
+      "title_lang": "tr",
+      "popularity": 63,
+      "tags": [
+        "Ülke: ABD"
+      ],
+      "source_url": "https://en.wikipedia.org/wiki/Casablanca_%28film%29",
+      "release_year": "1942",
+      "runtime_min": "102",
+      "director": "Michael Curtiz",
+      "sources": {
+        "release_year": "https://en.wikipedia.org/wiki/Casablanca_%28film%29",
+        "runtime_min": "https://en.wikipedia.org/wiki/Casablanca_%28film%29"
+      }
+    },
+    {
+      "external_key": "imdb:tt0050083",
+      "subject_key": "film-12-angry-men",
+      "deck": "films-classics-2",
+      "title": "12 Öfkeli Adam",
+      "subtitle": "Sidney Lumet",
+      "title_lang": "tr",
+      "popularity": 68,
+      "tags": [
+        "Ülke: ABD"
+      ],
+      "source_url": "https://en.wikipedia.org/wiki/12_Angry_Men",
+      "release_year": "1957",
+      "runtime_min": "96",
+      "director": "Sidney Lumet",
+      "sources": {
+        "release_year": "https://en.wikipedia.org/wiki/12_Angry_Men",
+        "runtime_min": "https://en.wikipedia.org/wiki/12_Angry_Men"
+      }
+    },
+    {
+      "external_key": "imdb:tt0054215",
+      "subject_key": "film-psycho",
+      "deck": "films-classics-2",
+      "title": "Sapık",
+      "subtitle": "Alfred Hitchcock",
+      "title_lang": "tr",
+      "popularity": 65,
+      "tags": [
+        "Ülke: ABD"
+      ],
+      "source_url": "https://en.wikipedia.org/wiki/Psycho_%281960_film%29",
+      "release_year": "1960",
+      "runtime_min": "109",
+      "director": "Alfred Hitchcock",
+      "sources": {
+        "release_year": "https://en.wikipedia.org/wiki/Psycho_%281960_film%29",
+        "runtime_min": "https://en.wikipedia.org/wiki/Psycho_%281960_film%29"
+      }
+    },
+    {
+      "external_key": "imdb:tt0062622",
+      "subject_key": "film-2001-a-space-odyssey",
+      "deck": "films-classics-2",
+      "title": "2001: Bir Uzay Destanı",
+      "subtitle": "Stanley Kubrick",
+      "title_lang": "tr",
+      "popularity": 65,
+      "tags": [
+        "Ülke: Birleşik Krallık"
+      ],
+      "source_url": "https://en.wikipedia.org/wiki/2001%3A_A_Space_Odyssey",
+      "release_year": "1968",
+      "runtime_min": "139",
+      "director": "Stanley Kubrick",
+      "sources": {
+        "release_year": "https://en.wikipedia.org/wiki/2001%3A_A_Space_Odyssey",
+        "runtime_min": "https://en.wikipedia.org/wiki/2001%3A_A_Space_Odyssey"
+      }
+    },
+    {
+      "external_key": "imdb:tt0073486",
+      "subject_key": "film-one-flew-over-the-cuckoos-nest",
+      "deck": "films-classics-2",
+      "title": "Guguk Kuşu",
+      "subtitle": "Miloš Forman",
+      "title_lang": "tr",
+      "popularity": 69,
+      "tags": [
+        "Ülke: ABD"
+      ],
+      "source_url": "https://en.wikipedia.org/wiki/One_Flew_Over_the_Cuckoo%27s_Nest_%28film%29",
+      "release_year": "1975",
+      "runtime_min": "135",
+      "director": "Miloš Forman",
+      "sources": {
+        "release_year": "https://en.wikipedia.org/wiki/One_Flew_Over_the_Cuckoo%27s_Nest_%28film%29",
+        "runtime_min": "https://en.wikipedia.org/wiki/One_Flew_Over_the_Cuckoo%27s_Nest_%28film%29"
+      }
+    },
+    {
+      "external_key": "imdb:tt0081505",
+      "subject_key": "film-the-shining",
+      "deck": "films-classics-2",
+      "title": "Cinnet",
+      "subtitle": "Stanley Kubrick",
+      "title_lang": "tr",
+      "popularity": 70,
+      "tags": [
+        "Ülke: ABD"
+      ],
+      "source_url": "https://en.wikipedia.org/wiki/The_Shining_%28film%29",
+      "release_year": "1980",
+      "runtime_min": "146",
+      "director": "Stanley Kubrick",
+      "sources": {
+        "release_year": "https://en.wikipedia.org/wiki/The_Shining_%28film%29",
+        "runtime_min": "https://en.wikipedia.org/wiki/The_Shining_%28film%29"
+      }
+    },
+    {
+      "external_key": "imdb:tt0099685",
+      "subject_key": "film-goodfellas",
+      "deck": "films-classics-2",
+      "title": "Sıkı Dostlar",
+      "subtitle": "Martin Scorsese",
+      "title_lang": "tr",
+      "popularity": 71,
+      "tags": [
+        "Ülke: ABD"
+      ],
+      "source_url": "https://en.wikipedia.org/wiki/Goodfellas",
+      "release_year": "1990",
+      "runtime_min": "146",
+      "director": "Martin Scorsese",
+      "sources": {
+        "release_year": "https://en.wikipedia.org/wiki/Goodfellas",
+        "runtime_min": "https://en.wikipedia.org/wiki/Goodfellas"
+      }
+    },
+    {
+      "external_key": "imdb:tt0108052",
+      "subject_key": "film-schindlers-list",
+      "deck": "films-classics-2",
+      "title": "Schindler'in Listesi",
+      "subtitle": "Steven Spielberg",
+      "title_lang": "tr",
+      "popularity": 73,
+      "tags": [
+        "Ülke: ABD"
+      ],
+      "source_url": "https://en.wikipedia.org/wiki/Schindler%27s_List",
+      "release_year": "1993",
+      "runtime_min": "195",
+      "director": "Steven Spielberg",
+      "sources": {
+        "release_year": "https://en.wikipedia.org/wiki/Schindler%27s_List",
+        "runtime_min": "https://en.wikipedia.org/wiki/Schindler%27s_List"
+      }
+    },
+    {
+      "external_key": "imdb:tt0110912",
+      "subject_key": "film-pulp-fiction",
+      "deck": "films-classics-2",
+      "title": "Ucuz Roman",
+      "subtitle": "Quentin Tarantino",
+      "title_lang": "tr",
+      "popularity": 77,
+      "tags": [
+        "Ülke: ABD"
+      ],
+      "source_url": "https://en.wikipedia.org/wiki/Pulp_Fiction",
+      "release_year": "1994",
+      "runtime_min": "154",
+      "director": "Quentin Tarantino",
+      "sources": {
+        "release_year": "https://en.wikipedia.org/wiki/Pulp_Fiction",
+        "runtime_min": "https://en.wikipedia.org/wiki/Pulp_Fiction"
+      }
+    },
+    {
+      "external_key": "imdb:tt0118799",
+      "subject_key": "film-life-is-beautiful",
+      "deck": "films-classics-2",
+      "title": "Hayat Güzeldir",
+      "subtitle": "Roberto Benigni",
+      "title_lang": "tr",
+      "popularity": 65,
+      "tags": [
+        "Ülke: İtalya"
+      ],
+      "source_url": "https://en.wikipedia.org/wiki/Life_Is_Beautiful",
+      "release_year": "1997",
+      "runtime_min": "116",
+      "director": "Roberto Benigni",
+      "sources": {
+        "release_year": "https://en.wikipedia.org/wiki/Life_Is_Beautiful",
+        "runtime_min": "https://en.wikipedia.org/wiki/Life_Is_Beautiful"
+      }
+    },
+    {
+      "external_key": "imdb:tt0133093",
+      "subject_key": "film-the-matrix",
+      "deck": "films-classics-2",
+      "title": "Matrix",
+      "subtitle": "Lana Vahovski, Lilly Vahovski",
+      "title_lang": "tr",
+      "popularity": 77,
+      "tags": [
+        "Ülke: ABD"
+      ],
+      "source_url": "https://en.wikipedia.org/wiki/The_Matrix",
+      "release_year": "1999",
+      "runtime_min": "136",
+      "director": "Lana Vahovski, Lilly Vahovski",
+      "sources": {
+        "release_year": "https://en.wikipedia.org/wiki/The_Matrix",
+        "runtime_min": "https://en.wikipedia.org/wiki/The_Matrix"
       }
     },
     {
       "external_key": "imdb:tt0468569",
+      "subject_key": "film-the-dark-knight",
+      "deck": "films-classics-2",
       "title": "Kara Şövalye",
-      "subtitle": "The Dark Knight",
+      "subtitle": "Christopher Nolan",
       "title_lang": "tr",
       "popularity": 80,
       "tags": [
-        "Sinema",
-        "Dünya klasikleri"
+        "Ülke: ABD"
       ],
-      "source_url": "https://www.imdb.com/title/tt0468569/",
-      "date": "2008",
-      "imdb_rating": "9.1",
+      "source_url": "https://en.wikipedia.org/wiki/The_Dark_Knight",
+      "release_year": "2008",
+      "runtime_min": "152",
       "director": "Christopher Nolan",
       "sources": {
-        "date": "https://www.wikidata.org/wiki/Q163872"
+        "release_year": "https://en.wikipedia.org/wiki/The_Dark_Knight",
+        "runtime_min": "https://en.wikipedia.org/wiki/The_Dark_Knight"
       }
+    },
+    {
+      "external_key": "trwiki:Yılanların Öcü (film, 1962)",
+      "subject_key": "film-yilanlarin-ocu",
+      "deck": "films-yesilcam-1",
+      "title": "Yılanların Öcü",
+      "subtitle": "Metin Erksan",
+      "title_lang": "tr",
+      "popularity": 45,
+      "tags": [
+        "Ülke: Türkiye"
+      ],
+      "source_url": "https://tr.wikipedia.org/wiki/Y%C4%B1lanlar%C4%B1n_%C3%96c%C3%BC_%28film%2C_1962%29",
+      "release_year": "1962",
+      "runtime_min": "82",
+      "director": "Metin Erksan",
+      "sources": {
+        "release_year": "https://tr.wikipedia.org/wiki/Y%C4%B1lanlar%C4%B1n_%C3%96c%C3%BC_%28film%2C_1962%29",
+        "runtime_min": "https://tr.wikipedia.org/wiki/Y%C4%B1lanlar%C4%B1n_%C3%96c%C3%BC_%28film%2C_1962%29"
+      }
+    },
+    {
+      "external_key": "trwiki:Malkoçoğlu (film)",
+      "subject_key": "film-malkocoglu",
+      "deck": "films-yesilcam-1",
+      "title": "Malkoçoğlu",
+      "subtitle": "Süreyya Duru",
+      "title_lang": "tr",
+      "popularity": 58,
+      "tags": [
+        "Ülke: Türkiye"
+      ],
+      "source_url": "https://tr.wikipedia.org/wiki/Malko%C3%A7o%C4%9Flu_%28film%29",
+      "release_year": "1966",
+      "runtime_min": "88",
+      "director": "Süreyya Duru",
+      "sources": {
+        "release_year": "https://tr.wikipedia.org/wiki/Malko%C3%A7o%C4%9Flu_%28film%29",
+        "runtime_min": "https://tr.wikipedia.org/wiki/Malko%C3%A7o%C4%9Flu_%28film%29"
+      }
+    },
+    {
+      "external_key": "trwiki:Umut (film, 1970)",
+      "subject_key": "film-umut",
+      "deck": "films-yesilcam-1",
+      "title": "Umut",
+      "subtitle": "Yılmaz Güney",
+      "title_lang": "tr",
+      "popularity": 50,
+      "tags": [
+        "Ülke: Türkiye"
+      ],
+      "source_url": "https://tr.wikipedia.org/wiki/Umut_%28film%2C_1970%29",
+      "release_year": "1970",
+      "runtime_min": "100",
+      "director": "Yılmaz Güney",
+      "sources": {
+        "release_year": "https://tr.wikipedia.org/wiki/Umut_%28film%2C_1970%29",
+        "runtime_min": "https://tr.wikipedia.org/wiki/Umut_%28film%2C_1970%29"
+      }
+    },
+    {
+      "external_key": "trwiki:Canım Kardeşim",
+      "subject_key": "film-canim-kardesim",
+      "deck": "films-yesilcam-1",
+      "title": "Canım Kardeşim",
+      "subtitle": "Ertem Eğilmez",
+      "title_lang": "tr",
+      "popularity": 65,
+      "tags": [
+        "Ülke: Türkiye"
+      ],
+      "source_url": "https://tr.wikipedia.org/wiki/Can%C4%B1m_Karde%C5%9Fim",
+      "release_year": "1973",
+      "runtime_min": "90",
+      "director": "Ertem Eğilmez",
+      "sources": {
+        "release_year": "https://tr.wikipedia.org/wiki/Can%C4%B1m_Karde%C5%9Fim",
+        "runtime_min": "https://tr.wikipedia.org/wiki/Can%C4%B1m_Karde%C5%9Fim"
+      }
+    },
+    {
+      "external_key": "trwiki:Arkadaş (film)",
+      "subject_key": "film-arkadas",
+      "deck": "films-yesilcam-1",
+      "title": "Arkadaş",
+      "subtitle": "Yılmaz Güney",
+      "title_lang": "tr",
+      "popularity": 48,
+      "tags": [
+        "Ülke: Türkiye"
+      ],
+      "source_url": "https://tr.wikipedia.org/wiki/Arkada%C5%9F_%28film%29",
+      "release_year": "1974",
+      "runtime_min": "94",
+      "director": "Yılmaz Güney",
+      "sources": {
+        "release_year": "https://tr.wikipedia.org/wiki/Arkada%C5%9F_%28film%29",
+        "runtime_min": "https://tr.wikipedia.org/wiki/Arkada%C5%9F_%28film%29"
+      }
+    },
+    {
+      "external_key": "trwiki:Hababam Sınıfı (film)",
+      "subject_key": "film-hababam-sinifi",
+      "deck": "films-yesilcam-1",
+      "title": "Hababam Sınıfı",
+      "subtitle": "Ertem Eğilmez",
+      "title_lang": "tr",
+      "popularity": 90,
+      "tags": [
+        "Ülke: Türkiye"
+      ],
+      "source_url": "https://tr.wikipedia.org/wiki/Hababam_S%C4%B1n%C4%B1f%C4%B1_%28film%29",
+      "release_year": "1975",
+      "runtime_min": "88",
+      "director": "Ertem Eğilmez",
+      "sources": {
+        "release_year": "https://tr.wikipedia.org/wiki/Hababam_S%C4%B1n%C4%B1f%C4%B1_%28film%29",
+        "runtime_min": "https://tr.wikipedia.org/wiki/Hababam_S%C4%B1n%C4%B1f%C4%B1_%28film%29"
+      }
+    },
+    {
+      "external_key": "trwiki:Süt Kardeşler",
+      "subject_key": "film-sut-kardesler",
+      "deck": "films-yesilcam-1",
+      "title": "Süt Kardeşler",
+      "subtitle": "Ertem Eğilmez",
+      "title_lang": "tr",
+      "popularity": 78,
+      "tags": [
+        "Ülke: Türkiye"
+      ],
+      "source_url": "https://tr.wikipedia.org/wiki/S%C3%BCt_Karde%C5%9Fler",
+      "release_year": "1976",
+      "runtime_min": "80",
+      "director": "Ertem Eğilmez",
+      "sources": {
+        "release_year": "https://tr.wikipedia.org/wiki/S%C3%BCt_Karde%C5%9Fler",
+        "runtime_min": "https://tr.wikipedia.org/wiki/S%C3%BCt_Karde%C5%9Fler"
+      }
+    },
+    {
+      "external_key": "trwiki:Gülen Gözler",
+      "subject_key": "film-gulen-gozler",
+      "deck": "films-yesilcam-1",
+      "title": "Gülen Gözler",
+      "subtitle": "Ertem Eğilmez",
+      "title_lang": "tr",
+      "popularity": 72,
+      "tags": [
+        "Ülke: Türkiye"
+      ],
+      "source_url": "https://tr.wikipedia.org/wiki/G%C3%BClen_G%C3%B6zler",
+      "release_year": "1977",
+      "runtime_min": "89",
+      "director": "Ertem Eğilmez",
+      "sources": {
+        "release_year": "https://tr.wikipedia.org/wiki/G%C3%BClen_G%C3%B6zler",
+        "runtime_min": "https://tr.wikipedia.org/wiki/G%C3%BClen_G%C3%B6zler"
+      }
+    },
+    {
+      "external_key": "trwiki:Kibar Feyzo",
+      "subject_key": "film-kibar-feyzo",
+      "deck": "films-yesilcam-1",
+      "title": "Kibar Feyzo",
+      "subtitle": "Atıf Yılmaz",
+      "title_lang": "tr",
+      "popularity": 78,
+      "tags": [
+        "Ülke: Türkiye"
+      ],
+      "source_url": "https://tr.wikipedia.org/wiki/Kibar_Feyzo",
+      "release_year": "1978",
+      "runtime_min": "82",
+      "director": "Atıf Yılmaz",
+      "sources": {
+        "release_year": "https://tr.wikipedia.org/wiki/Kibar_Feyzo",
+        "runtime_min": "https://tr.wikipedia.org/wiki/Kibar_Feyzo"
+      }
+    },
+    {
+      "external_key": "trwiki:Sürü (film)",
+      "subject_key": "film-suru",
+      "deck": "films-yesilcam-1",
+      "title": "Sürü",
+      "subtitle": "Zeki Ökten",
+      "title_lang": "tr",
+      "popularity": 48,
+      "tags": [
+        "Ülke: Türkiye"
+      ],
+      "source_url": "https://tr.wikipedia.org/wiki/S%C3%BCr%C3%BC_%28film%29",
+      "release_year": "1979",
+      "runtime_min": "116",
+      "director": "Zeki Ökten",
+      "sources": {
+        "release_year": "https://tr.wikipedia.org/wiki/S%C3%BCr%C3%BC_%28film%29",
+        "runtime_min": "https://tr.wikipedia.org/wiki/S%C3%BCr%C3%BC_%28film%29"
+      }
+    },
+    {
+      "external_key": "trwiki:Davaro",
+      "subject_key": "film-davaro",
+      "deck": "films-yesilcam-1",
+      "title": "Davaro",
+      "subtitle": "Kartal Tibet",
+      "title_lang": "tr",
+      "popularity": 66,
+      "tags": [
+        "Ülke: Türkiye"
+      ],
+      "source_url": "https://tr.wikipedia.org/wiki/Davaro",
+      "release_year": "1981",
+      "runtime_min": "80",
+      "director": "Kartal Tibet",
+      "sources": {
+        "release_year": "https://tr.wikipedia.org/wiki/Davaro",
+        "runtime_min": "https://tr.wikipedia.org/wiki/Davaro"
+      }
+    },
+    {
+      "external_key": "trwiki:Namuslu",
+      "subject_key": "film-namuslu",
+      "deck": "films-yesilcam-1",
+      "title": "Namuslu",
+      "subtitle": "Ertem Eğilmez",
+      "title_lang": "tr",
+      "popularity": 60,
+      "tags": [
+        "Ülke: Türkiye"
+      ],
+      "source_url": "https://tr.wikipedia.org/wiki/Namuslu",
+      "release_year": "1984",
+      "runtime_min": "92",
+      "director": "Ertem Eğilmez",
+      "sources": {
+        "release_year": "https://tr.wikipedia.org/wiki/Namuslu",
+        "runtime_min": "https://tr.wikipedia.org/wiki/Namuslu"
+      }
+    },
+    {
+      "external_key": "trwiki:Susuz Yaz",
+      "subject_key": "film-susuz-yaz",
+      "deck": "films-yesilcam-2",
+      "title": "Susuz Yaz",
+      "subtitle": "Metin Erksan",
+      "title_lang": "tr",
+      "popularity": 50,
+      "tags": [
+        "Ülke: Türkiye"
+      ],
+      "source_url": "https://tr.wikipedia.org/wiki/Susuz_Yaz",
+      "release_year": "1964",
+      "runtime_min": "90",
+      "director": "Metin Erksan",
+      "sources": {
+        "release_year": "https://tr.wikipedia.org/wiki/Susuz_Yaz",
+        "runtime_min": "https://tr.wikipedia.org/wiki/Susuz_Yaz"
+      }
+    },
+    {
+      "external_key": "trwiki:Vesikalı Yarim",
+      "subject_key": "film-vesikali-yarim",
+      "deck": "films-yesilcam-2",
+      "title": "Vesikalı Yarim",
+      "subtitle": "Lütfi Ömer Akad",
+      "title_lang": "tr",
+      "popularity": 55,
+      "tags": [
+        "Ülke: Türkiye"
+      ],
+      "source_url": "https://tr.wikipedia.org/wiki/Vesikal%C4%B1_Yarim",
+      "release_year": "1968",
+      "runtime_min": "88",
+      "director": "Lütfi Ömer Akad",
+      "sources": {
+        "release_year": "https://tr.wikipedia.org/wiki/Vesikal%C4%B1_Yarim",
+        "runtime_min": "https://tr.wikipedia.org/wiki/Vesikal%C4%B1_Yarim"
+      }
+    },
+    {
+      "external_key": "trwiki:Gelin (film)",
+      "subject_key": "film-gelin",
+      "deck": "films-yesilcam-2",
+      "title": "Gelin",
+      "subtitle": "Lütfi Ömer Akad",
+      "title_lang": "tr",
+      "popularity": 45,
+      "tags": [
+        "Ülke: Türkiye"
+      ],
+      "source_url": "https://tr.wikipedia.org/wiki/Gelin_%28film%29",
+      "release_year": "1973",
+      "runtime_min": "93",
+      "director": "Lütfi Ömer Akad",
+      "sources": {
+        "release_year": "https://tr.wikipedia.org/wiki/Gelin_%28film%29",
+        "runtime_min": "https://tr.wikipedia.org/wiki/Gelin_%28film%29"
+      }
+    },
+    {
+      "external_key": "trwiki:Kızım Ayşe",
+      "subject_key": "film-kizim-ayse",
+      "deck": "films-yesilcam-2",
+      "title": "Kızım Ayşe",
+      "subtitle": "Yücel Çakmaklı",
+      "title_lang": "tr",
+      "popularity": 45,
+      "tags": [
+        "Ülke: Türkiye"
+      ],
+      "source_url": "https://tr.wikipedia.org/wiki/K%C4%B1z%C4%B1m_Ay%C5%9Fe",
+      "release_year": "1974",
+      "runtime_min": "100",
+      "director": "Yücel Çakmaklı",
+      "sources": {
+        "release_year": "https://tr.wikipedia.org/wiki/K%C4%B1z%C4%B1m_Ay%C5%9Fe",
+        "runtime_min": "https://tr.wikipedia.org/wiki/K%C4%B1z%C4%B1m_Ay%C5%9Fe"
+      }
+    },
+    {
+      "external_key": "trwiki:Endişe (film)",
+      "subject_key": "film-endise",
+      "deck": "films-yesilcam-2",
+      "title": "Endişe",
+      "subtitle": "Şerif Gören",
+      "title_lang": "tr",
+      "popularity": 40,
+      "tags": [
+        "Ülke: Türkiye"
+      ],
+      "source_url": "https://tr.wikipedia.org/wiki/Endi%C5%9Fe_%28film%29",
+      "release_year": "1975",
+      "runtime_min": "79",
+      "director": "Şerif Gören",
+      "sources": {
+        "release_year": "https://tr.wikipedia.org/wiki/Endi%C5%9Fe_%28film%29",
+        "runtime_min": "https://tr.wikipedia.org/wiki/Endi%C5%9Fe_%28film%29"
+      }
+    },
+    {
+      "external_key": "trwiki:Bizim Aile (film)",
+      "subject_key": "film-bizim-aile",
+      "deck": "films-yesilcam-2",
+      "title": "Bizim Aile",
+      "subtitle": "Ergin Orbey",
+      "title_lang": "tr",
+      "popularity": 70,
+      "tags": [
+        "Ülke: Türkiye"
+      ],
+      "source_url": "https://tr.wikipedia.org/wiki/Bizim_Aile_%28film%29",
+      "release_year": "1976",
+      "runtime_min": "93",
+      "director": "Ergin Orbey",
+      "sources": {
+        "release_year": "https://tr.wikipedia.org/wiki/Bizim_Aile_%28film%29",
+        "runtime_min": "https://tr.wikipedia.org/wiki/Bizim_Aile_%28film%29"
+      }
+    },
+    {
+      "external_key": "trwiki:Hababam Sınıfı Tatilde",
+      "subject_key": "film-hababam-sinifi-tatilde",
+      "deck": "films-yesilcam-2",
+      "title": "Hababam Sınıfı Tatilde",
+      "subtitle": "Ertem Eğilmez",
+      "title_lang": "tr",
+      "popularity": 75,
+      "tags": [
+        "Ülke: Türkiye"
+      ],
+      "source_url": "https://tr.wikipedia.org/wiki/Hababam_S%C4%B1n%C4%B1f%C4%B1_Tatilde",
+      "release_year": "1977",
+      "runtime_min": "95",
+      "director": "Ertem Eğilmez",
+      "sources": {
+        "release_year": "https://tr.wikipedia.org/wiki/Hababam_S%C4%B1n%C4%B1f%C4%B1_Tatilde",
+        "runtime_min": "https://tr.wikipedia.org/wiki/Hababam_S%C4%B1n%C4%B1f%C4%B1_Tatilde"
+      }
+    },
+    {
+      "external_key": "trwiki:Kapıcılar Kralı",
+      "subject_key": "film-kapicilar-krali",
+      "deck": "films-yesilcam-2",
+      "title": "Kapıcılar Kralı",
+      "subtitle": "Zeki Ökten",
+      "title_lang": "tr",
+      "popularity": 68,
+      "tags": [
+        "Ülke: Türkiye"
+      ],
+      "source_url": "https://tr.wikipedia.org/wiki/Kap%C4%B1c%C4%B1lar_Kral%C4%B1",
+      "release_year": "1977",
+      "runtime_min": "84",
+      "director": "Zeki Ökten",
+      "sources": {
+        "release_year": "https://tr.wikipedia.org/wiki/Kap%C4%B1c%C4%B1lar_Kral%C4%B1",
+        "runtime_min": "https://tr.wikipedia.org/wiki/Kap%C4%B1c%C4%B1lar_Kral%C4%B1"
+      }
+    },
+    {
+      "external_key": "trwiki:Çöpçüler Kralı",
+      "subject_key": "film-copculer-krali",
+      "deck": "films-yesilcam-2",
+      "title": "Çöpçüler Kralı",
+      "subtitle": "Zeki Ökten",
+      "title_lang": "tr",
+      "popularity": 65,
+      "tags": [
+        "Ülke: Türkiye"
+      ],
+      "source_url": "https://tr.wikipedia.org/wiki/%C3%87%C3%B6p%C3%A7%C3%BCler_Kral%C4%B1",
+      "release_year": "1978",
+      "runtime_min": "90",
+      "director": "Zeki Ökten",
+      "sources": {
+        "release_year": "https://tr.wikipedia.org/wiki/%C3%87%C3%B6p%C3%A7%C3%BCler_Kral%C4%B1",
+        "runtime_min": "https://tr.wikipedia.org/wiki/%C3%87%C3%B6p%C3%A7%C3%BCler_Kral%C4%B1"
+      }
+    },
+    {
+      "external_key": "trwiki:Banker Bilo",
+      "subject_key": "film-banker-bilo",
+      "deck": "films-yesilcam-2",
+      "title": "Banker Bilo",
+      "subtitle": "Ertem Eğilmez",
+      "title_lang": "tr",
+      "popularity": 60,
+      "tags": [
+        "Ülke: Türkiye"
+      ],
+      "source_url": "https://tr.wikipedia.org/wiki/Banker_Bilo",
+      "release_year": "1980",
+      "runtime_min": "85",
+      "director": "Ertem Eğilmez",
+      "sources": {
+        "release_year": "https://tr.wikipedia.org/wiki/Banker_Bilo",
+        "runtime_min": "https://tr.wikipedia.org/wiki/Banker_Bilo"
+      }
+    },
+    {
+      "external_key": "trwiki:Gırgıriye",
+      "subject_key": "film-girgiriye",
+      "deck": "films-yesilcam-2",
+      "title": "Gırgıriye",
+      "subtitle": "Kartal Tibet",
+      "title_lang": "tr",
+      "popularity": 55,
+      "tags": [
+        "Ülke: Türkiye"
+      ],
+      "source_url": "https://tr.wikipedia.org/wiki/G%C4%B1rg%C4%B1riye",
+      "release_year": "1981",
+      "runtime_min": "86",
+      "director": "Kartal Tibet",
+      "sources": {
+        "release_year": "https://tr.wikipedia.org/wiki/G%C4%B1rg%C4%B1riye",
+        "runtime_min": "https://tr.wikipedia.org/wiki/G%C4%B1rg%C4%B1riye"
+      }
+    },
+    {
+      "external_key": "trwiki:Bir Yudum Sevgi",
+      "subject_key": "film-bir-yudum-sevgi",
+      "deck": "films-yesilcam-2",
+      "title": "Bir Yudum Sevgi",
+      "subtitle": "Atıf Yılmaz",
+      "title_lang": "tr",
+      "popularity": 45,
+      "tags": [
+        "Ülke: Türkiye"
+      ],
+      "source_url": "https://tr.wikipedia.org/wiki/Bir_Yudum_Sevgi",
+      "release_year": "1984",
+      "runtime_min": "100",
+      "director": "Atıf Yılmaz",
+      "sources": {
+        "release_year": "https://tr.wikipedia.org/wiki/Bir_Yudum_Sevgi",
+        "runtime_min": "https://tr.wikipedia.org/wiki/Bir_Yudum_Sevgi"
+      }
+    },
+    {
+      "external_key": "trwiki:Vizontele",
+      "subject_key": "film-vizontele",
+      "deck": "films-tr2000-1",
+      "title": "Vizontele",
+      "subtitle": "Yılmaz Erdoğan, Ömer Faruk Sorak",
+      "title_lang": "tr",
+      "popularity": 85,
+      "tags": [
+        "Ülke: Türkiye"
+      ],
+      "source_url": "https://tr.wikipedia.org/wiki/Vizontele",
+      "release_year": "2001",
+      "runtime_min": "119",
+      "director": "Yılmaz Erdoğan, Ömer Faruk Sorak",
+      "sources": {
+        "release_year": "https://tr.wikipedia.org/wiki/Vizontele",
+        "runtime_min": "https://tr.wikipedia.org/wiki/Vizontele"
+      }
+    },
+    {
+      "external_key": "trwiki:Uzak (film, 2002)",
+      "subject_key": "film-uzak",
+      "deck": "films-tr2000-1",
+      "title": "Uzak",
+      "subtitle": "Nuri Bilge Ceylan",
+      "title_lang": "tr",
+      "popularity": 50,
+      "tags": [
+        "Ülke: Türkiye"
+      ],
+      "source_url": "https://tr.wikipedia.org/wiki/Uzak_%28film%2C_2002%29",
+      "release_year": "2002",
+      "runtime_min": "110",
+      "director": "Nuri Bilge Ceylan",
+      "sources": {
+        "release_year": "https://tr.wikipedia.org/wiki/Uzak_%28film%2C_2002%29",
+        "runtime_min": "https://tr.wikipedia.org/wiki/Uzak_%28film%2C_2002%29"
+      }
+    },
+    {
+      "external_key": "trwiki:G.O.R.A.",
+      "subject_key": "film-g-o-r-a",
+      "deck": "films-tr2000-1",
+      "title": "G.O.R.A.",
+      "subtitle": "Ömer Faruk Sorak",
+      "title_lang": "tr",
+      "popularity": 88,
+      "tags": [
+        "Ülke: Türkiye"
+      ],
+      "source_url": "https://tr.wikipedia.org/wiki/G.O.R.A.",
+      "release_year": "2004",
+      "runtime_min": "127",
+      "director": "Ömer Faruk Sorak",
+      "sources": {
+        "release_year": "https://tr.wikipedia.org/wiki/G.O.R.A.",
+        "runtime_min": "https://tr.wikipedia.org/wiki/G.O.R.A."
+      }
+    },
+    {
+      "external_key": "trwiki:Babam ve Oğlum",
+      "subject_key": "film-babam-ve-oglum",
+      "deck": "films-tr2000-1",
+      "title": "Babam ve Oğlum",
+      "subtitle": "Çağan Irmak",
+      "title_lang": "tr",
+      "popularity": 85,
+      "tags": [
+        "Ülke: Türkiye"
+      ],
+      "source_url": "https://tr.wikipedia.org/wiki/Babam_ve_O%C4%9Flum",
+      "release_year": "2005",
+      "runtime_min": "108",
+      "director": "Çağan Irmak",
+      "sources": {
+        "release_year": "https://tr.wikipedia.org/wiki/Babam_ve_O%C4%9Flum",
+        "runtime_min": "https://tr.wikipedia.org/wiki/Babam_ve_O%C4%9Flum"
+      }
+    },
+    {
+      "external_key": "trwiki:Kurtlar Vadisi Irak",
+      "subject_key": "film-kurtlar-vadisi-irak",
+      "deck": "films-tr2000-1",
+      "title": "Kurtlar Vadisi Irak",
+      "subtitle": "Serdar Akar",
+      "title_lang": "tr",
+      "popularity": 75,
+      "tags": [
+        "Ülke: Türkiye"
+      ],
+      "source_url": "https://tr.wikipedia.org/wiki/Kurtlar_Vadisi_Irak",
+      "release_year": "2006",
+      "runtime_min": "122",
+      "director": "Serdar Akar",
+      "sources": {
+        "release_year": "https://tr.wikipedia.org/wiki/Kurtlar_Vadisi_Irak",
+        "runtime_min": "https://tr.wikipedia.org/wiki/Kurtlar_Vadisi_Irak"
+      }
+    },
+    {
+      "external_key": "trwiki:Recep İvedik (film)",
+      "subject_key": "film-recep-ivedik",
+      "deck": "films-tr2000-1",
+      "title": "Recep İvedik",
+      "subtitle": "Togan Gökbakar",
+      "title_lang": "tr",
+      "popularity": 85,
+      "tags": [
+        "Ülke: Türkiye"
+      ],
+      "source_url": "https://tr.wikipedia.org/wiki/Recep_%C4%B0vedik_%28film%29",
+      "release_year": "2008",
+      "runtime_min": "100",
+      "director": "Togan Gökbakar",
+      "sources": {
+        "release_year": "https://tr.wikipedia.org/wiki/Recep_%C4%B0vedik_%28film%29",
+        "runtime_min": "https://tr.wikipedia.org/wiki/Recep_%C4%B0vedik_%28film%29"
+      }
+    },
+    {
+      "external_key": "trwiki:Eyyvah Eyvah",
+      "subject_key": "film-eyyvah-eyvah",
+      "deck": "films-tr2000-1",
+      "title": "Eyyvah Eyvah",
+      "subtitle": "Hakan Algül",
+      "title_lang": "tr",
+      "popularity": 72,
+      "tags": [
+        "Ülke: Türkiye"
+      ],
+      "source_url": "https://tr.wikipedia.org/wiki/Eyyvah_Eyvah",
+      "release_year": "2010",
+      "runtime_min": "104",
+      "director": "Hakan Algül",
+      "sources": {
+        "release_year": "https://tr.wikipedia.org/wiki/Eyyvah_Eyvah",
+        "runtime_min": "https://tr.wikipedia.org/wiki/Eyyvah_Eyvah"
+      }
+    },
+    {
+      "external_key": "trwiki:Bir Zamanlar Anadolu'da",
+      "subject_key": "film-bir-zamanlar-anadoluda",
+      "deck": "films-tr2000-1",
+      "title": "Bir Zamanlar Anadolu'da",
+      "subtitle": "Nuri Bilge Ceylan",
+      "title_lang": "tr",
+      "popularity": 55,
+      "tags": [
+        "Ülke: Türkiye"
+      ],
+      "source_url": "https://tr.wikipedia.org/wiki/Bir_Zamanlar_Anadolu%27da",
+      "release_year": "2011",
+      "runtime_min": "163",
+      "director": "Nuri Bilge Ceylan",
+      "sources": {
+        "release_year": "https://tr.wikipedia.org/wiki/Bir_Zamanlar_Anadolu%27da",
+        "runtime_min": "https://tr.wikipedia.org/wiki/Bir_Zamanlar_Anadolu%27da"
+      }
+    },
+    {
+      "external_key": "trwiki:Fetih 1453",
+      "subject_key": "film-fetih-1453",
+      "deck": "films-tr2000-1",
+      "title": "Fetih 1453",
+      "subtitle": "Faruk Aksoy",
+      "title_lang": "tr",
+      "popularity": 78,
+      "tags": [
+        "Ülke: Türkiye"
+      ],
+      "source_url": "https://tr.wikipedia.org/wiki/Fetih_1453",
+      "release_year": "2012",
+      "runtime_min": "160",
+      "director": "Faruk Aksoy",
+      "sources": {
+        "release_year": "https://tr.wikipedia.org/wiki/Fetih_1453",
+        "runtime_min": "https://tr.wikipedia.org/wiki/Fetih_1453"
+      }
+    },
+    {
+      "external_key": "trwiki:Düğün Dernek",
+      "subject_key": "film-dugun-dernek",
+      "deck": "films-tr2000-1",
+      "title": "Düğün Dernek",
+      "subtitle": "Selçuk Aydemir",
+      "title_lang": "tr",
+      "popularity": 72,
+      "tags": [
+        "Ülke: Türkiye"
+      ],
+      "source_url": "https://tr.wikipedia.org/wiki/D%C3%BC%C4%9F%C3%BCn_Dernek",
+      "release_year": "2013",
+      "runtime_min": "106",
+      "director": "Selçuk Aydemir",
+      "sources": {
+        "release_year": "https://tr.wikipedia.org/wiki/D%C3%BC%C4%9F%C3%BCn_Dernek",
+        "runtime_min": "https://tr.wikipedia.org/wiki/D%C3%BC%C4%9F%C3%BCn_Dernek"
+      }
+    },
+    {
+      "external_key": "trwiki:Ayla (film)",
+      "subject_key": "film-ayla-savasin-kizi",
+      "deck": "films-tr2000-1",
+      "title": "Ayla: Savaşın Kızı",
+      "subtitle": "Can Ulkay",
+      "title_lang": "tr",
+      "popularity": 70,
+      "tags": [
+        "Ülke: Türkiye"
+      ],
+      "source_url": "https://tr.wikipedia.org/wiki/Ayla_%28film%29",
+      "release_year": "2017",
+      "runtime_min": "125",
+      "director": "Can Ulkay",
+      "sources": {
+        "release_year": "https://tr.wikipedia.org/wiki/Ayla_%28film%29",
+        "runtime_min": "https://tr.wikipedia.org/wiki/Ayla_%28film%29"
+      }
+    },
+    {
+      "external_key": "trwiki:7. Koğuştaki Mucize",
+      "subject_key": "film-7-kogustaki-mucize",
+      "deck": "films-tr2000-1",
+      "title": "7. Koğuştaki Mucize",
+      "subtitle": "Mehmet Ada Öztekin",
+      "title_lang": "tr",
+      "popularity": 80,
+      "tags": [
+        "Ülke: Türkiye"
+      ],
+      "source_url": "https://tr.wikipedia.org/wiki/7._Ko%C4%9Fu%C5%9Ftaki_Mucize",
+      "release_year": "2019",
+      "runtime_min": "132",
+      "director": "Mehmet Ada Öztekin",
+      "sources": {
+        "release_year": "https://tr.wikipedia.org/wiki/7._Ko%C4%9Fu%C5%9Ftaki_Mucize",
+        "runtime_min": "https://tr.wikipedia.org/wiki/7._Ko%C4%9Fu%C5%9Ftaki_Mucize"
+      }
+    },
+    {
+      "external_key": "trwiki:Vizontele Tuuba",
+      "subject_key": "film-vizontele-tuuba",
+      "deck": "films-tr2000-2",
+      "title": "Vizontele Tuuba",
+      "subtitle": "Yılmaz Erdoğan",
+      "title_lang": "tr",
+      "popularity": 68,
+      "tags": [
+        "Ülke: Türkiye"
+      ],
+      "source_url": "https://tr.wikipedia.org/wiki/Vizontele_Tuuba",
+      "release_year": "2004",
+      "runtime_min": "111",
+      "director": "Yılmaz Erdoğan",
+      "sources": {
+        "release_year": "https://tr.wikipedia.org/wiki/Vizontele_Tuuba",
+        "runtime_min": "https://tr.wikipedia.org/wiki/Vizontele_Tuuba"
+      }
+    },
+    {
+      "external_key": "trwiki:Organize İşler",
+      "subject_key": "film-organize-isler",
+      "deck": "films-tr2000-2",
+      "title": "Organize İşler",
+      "subtitle": "Yılmaz Erdoğan",
+      "title_lang": "tr",
+      "popularity": 78,
+      "tags": [
+        "Ülke: Türkiye"
+      ],
+      "source_url": "https://tr.wikipedia.org/wiki/Organize_%C4%B0%C5%9Fler",
+      "release_year": "2005",
+      "runtime_min": "114",
+      "director": "Yılmaz Erdoğan",
+      "sources": {
+        "release_year": "https://tr.wikipedia.org/wiki/Organize_%C4%B0%C5%9Fler",
+        "runtime_min": "https://tr.wikipedia.org/wiki/Organize_%C4%B0%C5%9Fler"
+      }
+    },
+    {
+      "external_key": "trwiki:Hokkabaz (film)",
+      "subject_key": "film-hokkabaz",
+      "deck": "films-tr2000-2",
+      "title": "Hokkabaz",
+      "subtitle": "Cem Yılmaz, Ali Taner Baltacı",
+      "title_lang": "tr",
+      "popularity": 72,
+      "tags": [
+        "Ülke: Türkiye"
+      ],
+      "source_url": "https://tr.wikipedia.org/wiki/Hokkabaz_%28film%29",
+      "release_year": "2006",
+      "runtime_min": "119",
+      "director": "Cem Yılmaz, Ali Taner Baltacı",
+      "sources": {
+        "release_year": "https://tr.wikipedia.org/wiki/Hokkabaz_%28film%29",
+        "runtime_min": "https://tr.wikipedia.org/wiki/Hokkabaz_%28film%29"
+      }
+    },
+    {
+      "external_key": "trwiki:A.R.O.G",
+      "subject_key": "film-a-r-o-g",
+      "deck": "films-tr2000-2",
+      "title": "A.R.O.G",
+      "subtitle": "Ali Taner Baltacı, Cem Yılmaz",
+      "title_lang": "tr",
+      "popularity": 78,
+      "tags": [
+        "Ülke: Türkiye"
+      ],
+      "source_url": "https://tr.wikipedia.org/wiki/A.R.O.G",
+      "release_year": "2008",
+      "runtime_min": "128",
+      "director": "Ali Taner Baltacı, Cem Yılmaz",
+      "sources": {
+        "release_year": "https://tr.wikipedia.org/wiki/A.R.O.G",
+        "runtime_min": "https://tr.wikipedia.org/wiki/A.R.O.G"
+      }
+    },
+    {
+      "external_key": "trwiki:Neşeli Hayat",
+      "subject_key": "film-neseli-hayat",
+      "deck": "films-tr2000-2",
+      "title": "Neşeli Hayat",
+      "subtitle": "Yılmaz Erdoğan",
+      "title_lang": "tr",
+      "popularity": 60,
+      "tags": [
+        "Ülke: Türkiye"
+      ],
+      "source_url": "https://tr.wikipedia.org/wiki/Ne%C5%9Feli_Hayat",
+      "release_year": "2009",
+      "runtime_min": "100",
+      "director": "Yılmaz Erdoğan",
+      "sources": {
+        "release_year": "https://tr.wikipedia.org/wiki/Ne%C5%9Feli_Hayat",
+        "runtime_min": "https://tr.wikipedia.org/wiki/Ne%C5%9Feli_Hayat"
+      }
+    },
+    {
+      "external_key": "trwiki:Yahşi Batı",
+      "subject_key": "film-yahsi-bati",
+      "deck": "films-tr2000-2",
+      "title": "Yahşi Batı",
+      "subtitle": "Ömer Faruk Sorak",
+      "title_lang": "tr",
+      "popularity": 72,
+      "tags": [
+        "Ülke: Türkiye"
+      ],
+      "source_url": "https://tr.wikipedia.org/wiki/Yah%C5%9Fi_Bat%C4%B1",
+      "release_year": "2010",
+      "runtime_min": "112",
+      "director": "Ömer Faruk Sorak",
+      "sources": {
+        "release_year": "https://tr.wikipedia.org/wiki/Yah%C5%9Fi_Bat%C4%B1",
+        "runtime_min": "https://tr.wikipedia.org/wiki/Yah%C5%9Fi_Bat%C4%B1"
+      }
+    },
+    {
+      "external_key": "trwiki:Dedemin İnsanları",
+      "subject_key": "film-dedemin-insanlari",
+      "deck": "films-tr2000-2",
+      "title": "Dedemin İnsanları",
+      "subtitle": "Çağan Irmak",
+      "title_lang": "tr",
+      "popularity": 62,
+      "tags": [
+        "Ülke: Türkiye"
+      ],
+      "source_url": "https://tr.wikipedia.org/wiki/Dedemin_%C4%B0nsanlar%C4%B1",
+      "release_year": "2011",
+      "runtime_min": "118",
+      "director": "Çağan Irmak",
+      "sources": {
+        "release_year": "https://tr.wikipedia.org/wiki/Dedemin_%C4%B0nsanlar%C4%B1",
+        "runtime_min": "https://tr.wikipedia.org/wiki/Dedemin_%C4%B0nsanlar%C4%B1"
+      }
+    },
+    {
+      "external_key": "trwiki:Kelebeğin Rüyası",
+      "subject_key": "film-kelebegin-ruyasi",
+      "deck": "films-tr2000-2",
+      "title": "Kelebeğin Rüyası",
+      "subtitle": "Yılmaz Erdoğan",
+      "title_lang": "tr",
+      "popularity": 65,
+      "tags": [
+        "Ülke: Türkiye"
+      ],
+      "source_url": "https://tr.wikipedia.org/wiki/Kelebe%C4%9Fin_R%C3%BCyas%C4%B1",
+      "release_year": "2013",
+      "runtime_min": "138",
+      "director": "Yılmaz Erdoğan",
+      "sources": {
+        "release_year": "https://tr.wikipedia.org/wiki/Kelebe%C4%9Fin_R%C3%BCyas%C4%B1",
+        "runtime_min": "https://tr.wikipedia.org/wiki/Kelebe%C4%9Fin_R%C3%BCyas%C4%B1"
+      }
+    },
+    {
+      "external_key": "trwiki:Kış Uykusu (film)",
+      "subject_key": "film-kis-uykusu",
+      "deck": "films-tr2000-2",
+      "title": "Kış Uykusu",
+      "subtitle": "Nuri Bilge Ceylan",
+      "title_lang": "tr",
+      "popularity": 58,
+      "tags": [
+        "Ülke: Türkiye"
+      ],
+      "source_url": "https://tr.wikipedia.org/wiki/K%C4%B1%C5%9F_Uykusu_%28film%29",
+      "release_year": "2014",
+      "runtime_min": "196",
+      "director": "Nuri Bilge Ceylan",
+      "sources": {
+        "release_year": "https://tr.wikipedia.org/wiki/K%C4%B1%C5%9F_Uykusu_%28film%29",
+        "runtime_min": "https://tr.wikipedia.org/wiki/K%C4%B1%C5%9F_Uykusu_%28film%29"
+      }
+    },
+    {
+      "external_key": "trwiki:Ali Baba ve 7 Cüceler",
+      "subject_key": "film-ali-baba-ve-7-cuceler",
+      "deck": "films-tr2000-2",
+      "title": "Ali Baba ve 7 Cüceler",
+      "subtitle": "Cem Yılmaz",
+      "title_lang": "tr",
+      "popularity": 62,
+      "tags": [
+        "Ülke: Türkiye"
+      ],
+      "source_url": "https://tr.wikipedia.org/wiki/Ali_Baba_ve_7_C%C3%BCceler",
+      "release_year": "2015",
+      "runtime_min": "114",
+      "director": "Cem Yılmaz",
+      "sources": {
+        "release_year": "https://tr.wikipedia.org/wiki/Ali_Baba_ve_7_C%C3%BCceler",
+        "runtime_min": "https://tr.wikipedia.org/wiki/Ali_Baba_ve_7_C%C3%BCceler"
+      }
+    },
+    {
+      "external_key": "trwiki:Müslüm (film)",
+      "subject_key": "film-muslum",
+      "deck": "films-tr2000-2",
+      "title": "Müslüm",
+      "subtitle": "Ketche, Can Ulkay",
+      "title_lang": "tr",
+      "popularity": 70,
+      "tags": [
+        "Ülke: Türkiye"
+      ],
+      "source_url": "https://tr.wikipedia.org/wiki/M%C3%BCsl%C3%BCm_%28film%29",
+      "release_year": "2018",
+      "runtime_min": "132",
+      "director": "Ketche, Can Ulkay",
+      "sources": {
+        "release_year": "https://tr.wikipedia.org/wiki/M%C3%BCsl%C3%BCm_%28film%29",
+        "runtime_min": "https://tr.wikipedia.org/wiki/M%C3%BCsl%C3%BCm_%28film%29"
+      }
+    },
+    {
+      "external_key": "trwiki:Bergen (film)",
+      "subject_key": "film-bergen",
+      "deck": "films-tr2000-2",
+      "title": "Bergen",
+      "subtitle": "Mehmet Binay, Caner Alper",
+      "title_lang": "tr",
+      "popularity": 60,
+      "tags": [
+        "Ülke: Türkiye"
+      ],
+      "source_url": "https://tr.wikipedia.org/wiki/Bergen_%28film%29",
+      "release_year": "2022",
+      "runtime_min": "145",
+      "director": "Mehmet Binay, Caner Alper",
+      "sources": {
+        "release_year": "https://tr.wikipedia.org/wiki/Bergen_%28film%29",
+        "runtime_min": "https://tr.wikipedia.org/wiki/Bergen_%28film%29"
+      }
+    },
+    {
+      "external_key": "enwiki:Snow White and the Seven Dwarfs (film)",
+      "subject_key": "film-snow-white-and-the-seven-dwarfs",
+      "deck": "films-animation-1",
+      "title": "Pamuk Prenses ve Yedi Cüceler",
+      "subtitle": "David Hand",
+      "title_lang": "tr",
+      "popularity": 62,
+      "tags": [
+        "Ülke: ABD",
+        "Tür: Animasyon"
+      ],
+      "source_url": "https://en.wikipedia.org/wiki/Snow_White_and_the_Seven_Dwarfs_%28film%29",
+      "release_year": "1937",
+      "runtime_min": "83",
+      "director": "David Hand",
+      "sources": {
+        "release_year": "https://en.wikipedia.org/wiki/Snow_White_and_the_Seven_Dwarfs_%28film%29",
+        "runtime_min": "https://en.wikipedia.org/wiki/Snow_White_and_the_Seven_Dwarfs_%28film%29"
+      }
+    },
+    {
+      "external_key": "enwiki:Cinderella (1950 film)",
+      "subject_key": "film-cinderella",
+      "deck": "films-animation-1",
+      "title": "Sindirella",
+      "subtitle": "Wilfred Jackson, Hamilton Luske, Clyde Geronimi",
+      "title_lang": "tr",
+      "popularity": 60,
+      "tags": [
+        "Ülke: ABD",
+        "Tür: Animasyon"
+      ],
+      "source_url": "https://en.wikipedia.org/wiki/Cinderella_%281950_film%29",
+      "release_year": "1950",
+      "runtime_min": "74",
+      "director": "Wilfred Jackson, Hamilton Luske, Clyde Geronimi",
+      "sources": {
+        "release_year": "https://en.wikipedia.org/wiki/Cinderella_%281950_film%29",
+        "runtime_min": "https://en.wikipedia.org/wiki/Cinderella_%281950_film%29"
+      }
+    },
+    {
+      "external_key": "enwiki:The Jungle Book (1967 film)",
+      "subject_key": "film-the-jungle-book",
+      "deck": "films-animation-1",
+      "title": "Orman Çocuğu",
+      "subtitle": "Wolfgang Reitherman",
+      "title_lang": "tr",
+      "popularity": 62,
+      "tags": [
+        "Ülke: ABD",
+        "Tür: Animasyon"
+      ],
+      "source_url": "https://en.wikipedia.org/wiki/The_Jungle_Book_%281967_film%29",
+      "release_year": "1967",
+      "runtime_min": "78",
+      "director": "Wolfgang Reitherman",
+      "sources": {
+        "release_year": "https://en.wikipedia.org/wiki/The_Jungle_Book_%281967_film%29",
+        "runtime_min": "https://en.wikipedia.org/wiki/The_Jungle_Book_%281967_film%29"
+      }
+    },
+    {
+      "external_key": "enwiki:The Little Mermaid (1989 film)",
+      "subject_key": "film-the-little-mermaid",
+      "deck": "films-animation-1",
+      "title": "Küçük Deniz Kızı",
+      "subtitle": "John Musker, Ron Clements",
+      "title_lang": "tr",
+      "popularity": 64,
+      "tags": [
+        "Ülke: ABD",
+        "Tür: Animasyon"
+      ],
+      "source_url": "https://en.wikipedia.org/wiki/The_Little_Mermaid_%281989_film%29",
+      "release_year": "1989",
+      "runtime_min": "83",
+      "director": "John Musker, Ron Clements",
+      "sources": {
+        "release_year": "https://en.wikipedia.org/wiki/The_Little_Mermaid_%281989_film%29",
+        "runtime_min": "https://en.wikipedia.org/wiki/The_Little_Mermaid_%281989_film%29"
+      }
+    },
+    {
+      "external_key": "enwiki:Aladdin (1992 Disney film)",
+      "subject_key": "film-aladdin",
+      "deck": "films-animation-1",
+      "title": "Aladdin",
+      "subtitle": "John Musker, Ron Clements",
+      "title_lang": "tr",
+      "popularity": 68,
+      "tags": [
+        "Ülke: ABD",
+        "Tür: Animasyon"
+      ],
+      "source_url": "https://en.wikipedia.org/wiki/Aladdin_%281992_Disney_film%29",
+      "release_year": "1992",
+      "runtime_min": "90",
+      "director": "John Musker, Ron Clements",
+      "sources": {
+        "release_year": "https://en.wikipedia.org/wiki/Aladdin_%281992_Disney_film%29",
+        "runtime_min": "https://en.wikipedia.org/wiki/Aladdin_%281992_Disney_film%29"
+      }
+    },
+    {
+      "external_key": "enwiki:Toy Story",
+      "subject_key": "film-toy-story",
+      "deck": "films-animation-1",
+      "title": "Oyuncak Hikâyesi",
+      "subtitle": "John Lasseter",
+      "title_lang": "tr",
+      "popularity": 72,
+      "tags": [
+        "Ülke: ABD",
+        "Tür: Animasyon"
+      ],
+      "source_url": "https://en.wikipedia.org/wiki/Toy_Story",
+      "release_year": "1995",
+      "runtime_min": "81",
+      "director": "John Lasseter",
+      "sources": {
+        "release_year": "https://en.wikipedia.org/wiki/Toy_Story",
+        "runtime_min": "https://en.wikipedia.org/wiki/Toy_Story"
+      }
+    },
+    {
+      "external_key": "enwiki:Mulan (1998 film)",
+      "subject_key": "film-mulan",
+      "deck": "films-animation-1",
+      "title": "Mulan",
+      "subtitle": "Barry Cook, Tony Bancroft",
+      "title_lang": "tr",
+      "popularity": 62,
+      "tags": [
+        "Ülke: ABD",
+        "Tür: Animasyon"
+      ],
+      "source_url": "https://en.wikipedia.org/wiki/Mulan_%281998_film%29",
+      "release_year": "1998",
+      "runtime_min": "88",
+      "director": "Barry Cook, Tony Bancroft",
+      "sources": {
+        "release_year": "https://en.wikipedia.org/wiki/Mulan_%281998_film%29",
+        "runtime_min": "https://en.wikipedia.org/wiki/Mulan_%281998_film%29"
+      }
+    },
+    {
+      "external_key": "enwiki:Shrek",
+      "subject_key": "film-shrek",
+      "deck": "films-animation-1",
+      "title": "Şrek",
+      "subtitle": "Andrew Adamson, Vicky Jenson",
+      "title_lang": "tr",
+      "popularity": 76,
+      "tags": [
+        "Ülke: ABD",
+        "Tür: Animasyon"
+      ],
+      "source_url": "https://en.wikipedia.org/wiki/Shrek",
+      "release_year": "2001",
+      "runtime_min": "90",
+      "director": "Andrew Adamson, Vicky Jenson",
+      "sources": {
+        "release_year": "https://en.wikipedia.org/wiki/Shrek",
+        "runtime_min": "https://en.wikipedia.org/wiki/Shrek"
+      }
+    },
+    {
+      "external_key": "enwiki:Finding Nemo",
+      "subject_key": "film-finding-nemo",
+      "deck": "films-animation-1",
+      "title": "Kayıp Balık Nemo",
+      "subtitle": "Andrew Stanton",
+      "title_lang": "tr",
+      "popularity": 75,
+      "tags": [
+        "Ülke: ABD",
+        "Tür: Animasyon"
+      ],
+      "source_url": "https://en.wikipedia.org/wiki/Finding_Nemo",
+      "release_year": "2003",
+      "runtime_min": "100",
+      "director": "Andrew Stanton",
+      "sources": {
+        "release_year": "https://en.wikipedia.org/wiki/Finding_Nemo",
+        "runtime_min": "https://en.wikipedia.org/wiki/Finding_Nemo"
+      }
+    },
+    {
+      "external_key": "enwiki:Cars (film)",
+      "subject_key": "film-cars",
+      "deck": "films-animation-1",
+      "title": "Arabalar",
+      "subtitle": "John Lasseter",
+      "title_lang": "tr",
+      "popularity": 70,
+      "tags": [
+        "Ülke: ABD",
+        "Tür: Animasyon"
+      ],
+      "source_url": "https://en.wikipedia.org/wiki/Cars_%28film%29",
+      "release_year": "2006",
+      "runtime_min": "116",
+      "director": "John Lasseter",
+      "sources": {
+        "release_year": "https://en.wikipedia.org/wiki/Cars_%28film%29",
+        "runtime_min": "https://en.wikipedia.org/wiki/Cars_%28film%29"
+      }
+    },
+    {
+      "external_key": "enwiki:Up (2009 film)",
+      "subject_key": "film-up",
+      "deck": "films-animation-1",
+      "title": "Yukarı Bak",
+      "subtitle": "Pete Docter",
+      "title_lang": "tr",
+      "popularity": 66,
+      "tags": [
+        "Ülke: ABD",
+        "Tür: Animasyon"
+      ],
+      "source_url": "https://en.wikipedia.org/wiki/Up_%282009_film%29",
+      "release_year": "2009",
+      "runtime_min": "96",
+      "director": "Pete Docter",
+      "sources": {
+        "release_year": "https://en.wikipedia.org/wiki/Up_%282009_film%29",
+        "runtime_min": "https://en.wikipedia.org/wiki/Up_%282009_film%29"
+      }
+    },
+    {
+      "external_key": "enwiki:Frozen (2013 film)",
+      "subject_key": "film-frozen",
+      "deck": "films-animation-1",
+      "title": "Karlar Ülkesi",
+      "subtitle": "Chris Buck, Jennifer Lee",
+      "title_lang": "tr",
+      "popularity": 74,
+      "tags": [
+        "Ülke: ABD",
+        "Tür: Animasyon"
+      ],
+      "source_url": "https://en.wikipedia.org/wiki/Frozen_%282013_film%29",
+      "release_year": "2013",
+      "runtime_min": "102",
+      "director": "Chris Buck, Jennifer Lee",
+      "sources": {
+        "release_year": "https://en.wikipedia.org/wiki/Frozen_%282013_film%29",
+        "runtime_min": "https://en.wikipedia.org/wiki/Frozen_%282013_film%29"
+      }
+    },
+    {
+      "external_key": "enwiki:Pinocchio (1940 film)",
+      "subject_key": "film-pinocchio",
+      "deck": "films-animation-2",
+      "title": "Pinokyo",
+      "subtitle": "Ben Sharpsteen, Hamilton Luske",
+      "title_lang": "tr",
+      "popularity": 60,
+      "tags": [
+        "Ülke: ABD",
+        "Tür: Animasyon"
+      ],
+      "source_url": "https://en.wikipedia.org/wiki/Pinocchio_%281940_film%29",
+      "release_year": "1940",
+      "runtime_min": "88",
+      "director": "Ben Sharpsteen, Hamilton Luske",
+      "sources": {
+        "release_year": "https://en.wikipedia.org/wiki/Pinocchio_%281940_film%29",
+        "runtime_min": "https://en.wikipedia.org/wiki/Pinocchio_%281940_film%29"
+      }
+    },
+    {
+      "external_key": "enwiki:Bambi",
+      "subject_key": "film-bambi",
+      "deck": "films-animation-2",
+      "title": "Bambi",
+      "subtitle": "David Hand",
+      "title_lang": "tr",
+      "popularity": 60,
+      "tags": [
+        "Ülke: ABD",
+        "Tür: Animasyon"
+      ],
+      "source_url": "https://en.wikipedia.org/wiki/Bambi",
+      "release_year": "1942",
+      "runtime_min": "70",
+      "director": "David Hand",
+      "sources": {
+        "release_year": "https://en.wikipedia.org/wiki/Bambi",
+        "runtime_min": "https://en.wikipedia.org/wiki/Bambi"
+      }
+    },
+    {
+      "external_key": "enwiki:Lady and the Tramp",
+      "subject_key": "film-lady-and-the-tramp",
+      "deck": "films-animation-2",
+      "title": "Leydi ile Sokak Köpeği",
+      "subtitle": "Hamilton Luske, Clyde Geronimi, Wilfred Jackson",
+      "title_lang": "tr",
+      "popularity": 52,
+      "tags": [
+        "Ülke: ABD",
+        "Tür: Animasyon"
+      ],
+      "source_url": "https://en.wikipedia.org/wiki/Lady_and_the_Tramp",
+      "release_year": "1955",
+      "runtime_min": "76",
+      "director": "Hamilton Luske, Clyde Geronimi, Wilfred Jackson",
+      "sources": {
+        "release_year": "https://en.wikipedia.org/wiki/Lady_and_the_Tramp",
+        "runtime_min": "https://en.wikipedia.org/wiki/Lady_and_the_Tramp"
+      }
+    },
+    {
+      "external_key": "enwiki:One Hundred and One Dalmatians",
+      "subject_key": "film-one-hundred-and-one-dalmatians",
+      "deck": "films-animation-2",
+      "title": "101 Dalmaçyalı",
+      "subtitle": "Clyde Geronimi, Hamilton Luske, Wolfgang Reitherman",
+      "title_lang": "tr",
+      "popularity": 60,
+      "tags": [
+        "Ülke: ABD",
+        "Tür: Animasyon"
+      ],
+      "source_url": "https://en.wikipedia.org/wiki/One_Hundred_and_One_Dalmatians",
+      "release_year": "1961",
+      "runtime_min": "79",
+      "director": "Clyde Geronimi, Hamilton Luske, Wolfgang Reitherman",
+      "sources": {
+        "release_year": "https://en.wikipedia.org/wiki/One_Hundred_and_One_Dalmatians",
+        "runtime_min": "https://en.wikipedia.org/wiki/One_Hundred_and_One_Dalmatians"
+      }
+    },
+    {
+      "external_key": "enwiki:Beauty and the Beast (1991 film)",
+      "subject_key": "film-beauty-and-the-beast",
+      "deck": "films-animation-2",
+      "title": "Güzel ve Çirkin",
+      "subtitle": "Gary Trousdale, Kirk Wise",
+      "title_lang": "tr",
+      "popularity": 65,
+      "tags": [
+        "Ülke: ABD",
+        "Tür: Animasyon"
+      ],
+      "source_url": "https://en.wikipedia.org/wiki/Beauty_and_the_Beast_%281991_film%29",
+      "release_year": "1991",
+      "runtime_min": "84",
+      "director": "Gary Trousdale, Kirk Wise",
+      "sources": {
+        "release_year": "https://en.wikipedia.org/wiki/Beauty_and_the_Beast_%281991_film%29",
+        "runtime_min": "https://en.wikipedia.org/wiki/Beauty_and_the_Beast_%281991_film%29"
+      }
+    },
+    {
+      "external_key": "enwiki:The Lion King",
+      "subject_key": "film-the-lion-king",
+      "deck": "films-animation-2",
+      "title": "Aslan Kral",
+      "subtitle": "Roger Allers, Rob Minkoff",
+      "title_lang": "tr",
+      "popularity": 78,
+      "tags": [
+        "Ülke: ABD",
+        "Tür: Animasyon"
+      ],
+      "source_url": "https://en.wikipedia.org/wiki/The_Lion_King",
+      "release_year": "1994",
+      "runtime_min": "88",
+      "director": "Roger Allers, Rob Minkoff",
+      "sources": {
+        "release_year": "https://en.wikipedia.org/wiki/The_Lion_King",
+        "runtime_min": "https://en.wikipedia.org/wiki/The_Lion_King"
+      }
+    },
+    {
+      "external_key": "imdb:tt0245429",
+      "subject_key": "film-spirited-away",
+      "deck": "films-animation-2",
+      "title": "Ruhların Kaçışı",
+      "subtitle": "Hayao Miyazaki",
+      "title_lang": "tr",
+      "popularity": 67,
+      "tags": [
+        "Ülke: Japonya",
+        "Tür: Animasyon"
+      ],
+      "source_url": "https://en.wikipedia.org/wiki/Spirited_Away",
+      "release_year": "2001",
+      "runtime_min": "124",
+      "director": "Hayao Miyazaki",
+      "sources": {
+        "release_year": "https://en.wikipedia.org/wiki/Spirited_Away",
+        "runtime_min": "https://en.wikipedia.org/wiki/Spirited_Away"
+      }
+    },
+    {
+      "external_key": "enwiki:Ice Age (2002 film)",
+      "subject_key": "film-ice-age",
+      "deck": "films-animation-2",
+      "title": "Buz Devri",
+      "subtitle": "Chris Wedge",
+      "title_lang": "tr",
+      "popularity": 74,
+      "tags": [
+        "Ülke: ABD",
+        "Tür: Animasyon"
+      ],
+      "source_url": "https://en.wikipedia.org/wiki/Ice_Age_%282002_film%29",
+      "release_year": "2002",
+      "runtime_min": "81",
+      "director": "Chris Wedge",
+      "sources": {
+        "release_year": "https://en.wikipedia.org/wiki/Ice_Age_%282002_film%29",
+        "runtime_min": "https://en.wikipedia.org/wiki/Ice_Age_%282002_film%29"
+      }
+    },
+    {
+      "external_key": "enwiki:The Incredibles",
+      "subject_key": "film-the-incredibles",
+      "deck": "films-animation-2",
+      "title": "İnanılmaz Aile",
+      "subtitle": "Brad Bird",
+      "title_lang": "tr",
+      "popularity": 68,
+      "tags": [
+        "Ülke: ABD",
+        "Tür: Animasyon"
+      ],
+      "source_url": "https://en.wikipedia.org/wiki/The_Incredibles",
+      "release_year": "2004",
+      "runtime_min": "115",
+      "director": "Brad Bird",
+      "sources": {
+        "release_year": "https://en.wikipedia.org/wiki/The_Incredibles",
+        "runtime_min": "https://en.wikipedia.org/wiki/The_Incredibles"
+      }
+    },
+    {
+      "external_key": "enwiki:Ratatouille (film)",
+      "subject_key": "film-ratatouille",
+      "deck": "films-animation-2",
+      "title": "Ratatuy",
+      "subtitle": "Brad Bird",
+      "title_lang": "tr",
+      "popularity": 64,
+      "tags": [
+        "Ülke: ABD",
+        "Tür: Animasyon"
+      ],
+      "source_url": "https://en.wikipedia.org/wiki/Ratatouille_%28film%29",
+      "release_year": "2007",
+      "runtime_min": "111",
+      "director": "Brad Bird",
+      "sources": {
+        "release_year": "https://en.wikipedia.org/wiki/Ratatouille_%28film%29",
+        "runtime_min": "https://en.wikipedia.org/wiki/Ratatouille_%28film%29"
+      }
+    },
+    {
+      "external_key": "enwiki:Toy Story 3",
+      "subject_key": "film-toy-story-3",
+      "deck": "films-animation-2",
+      "title": "Oyuncak Hikâyesi 3",
+      "subtitle": "Lee Unkrich",
+      "title_lang": "tr",
+      "popularity": 62,
+      "tags": [
+        "Ülke: ABD",
+        "Tür: Animasyon"
+      ],
+      "source_url": "https://en.wikipedia.org/wiki/Toy_Story_3",
+      "release_year": "2010",
+      "runtime_min": "103",
+      "director": "Lee Unkrich",
+      "sources": {
+        "release_year": "https://en.wikipedia.org/wiki/Toy_Story_3",
+        "runtime_min": "https://en.wikipedia.org/wiki/Toy_Story_3"
+      }
+    },
+    {
+      "external_key": "enwiki:Zootopia",
+      "subject_key": "film-zootopia",
+      "deck": "films-animation-2",
+      "title": "Zootropolis: Hayvanlar Şehri",
+      "subtitle": "Byron Howard, Rich Moore",
+      "title_lang": "tr",
+      "popularity": 66,
+      "tags": [
+        "Ülke: ABD",
+        "Tür: Animasyon"
+      ],
+      "source_url": "https://en.wikipedia.org/wiki/Zootopia",
+      "release_year": "2016",
+      "runtime_min": "108",
+      "director": "Byron Howard, Rich Moore",
+      "sources": {
+        "release_year": "https://en.wikipedia.org/wiki/Zootopia",
+        "runtime_min": "https://en.wikipedia.org/wiki/Zootopia"
+      }
+    },
+    {
+      "external_key": "enwiki:Avatar (2009 film)",
+      "subject_key": "film-avatar",
+      "deck": "films-boxoffice-1",
+      "title": "Avatar",
+      "subtitle": "James Cameron",
+      "title_lang": "tr",
+      "popularity": 80,
+      "tags": [
+        "Ülke: ABD"
+      ],
+      "source_url": "https://en.wikipedia.org/wiki/Avatar_%282009_film%29",
+      "release_year": "2009",
+      "runtime_min": "162",
+      "director": "James Cameron",
+      "sources": {
+        "release_year": "https://en.wikipedia.org/wiki/Avatar_%282009_film%29",
+        "runtime_min": "https://en.wikipedia.org/wiki/Avatar_%282009_film%29",
+        "box_office_usd": "https://www.boxofficemojo.com/chart/ww_top_lifetime_gross/"
+      },
+      "box_office_usd": "2923710708"
+    },
+    {
+      "external_key": "enwiki:Avatar: The Way of Water",
+      "subject_key": "film-avatar-the-way-of-water",
+      "deck": "films-boxoffice-1",
+      "title": "Avatar: Suyun Yolu",
+      "subtitle": "James Cameron",
+      "title_lang": "tr",
+      "popularity": 68,
+      "tags": [
+        "Ülke: ABD"
+      ],
+      "source_url": "https://en.wikipedia.org/wiki/Avatar%3A_The_Way_of_Water",
+      "release_year": "2022",
+      "runtime_min": "192",
+      "director": "James Cameron",
+      "sources": {
+        "release_year": "https://en.wikipedia.org/wiki/Avatar%3A_The_Way_of_Water",
+        "runtime_min": "https://en.wikipedia.org/wiki/Avatar%3A_The_Way_of_Water",
+        "box_office_usd": "https://www.boxofficemojo.com/chart/ww_top_lifetime_gross/"
+      },
+      "box_office_usd": "2334484620"
+    },
+    {
+      "external_key": "enwiki:Star Wars: The Force Awakens",
+      "subject_key": "film-star-wars-the-force-awakens",
+      "deck": "films-boxoffice-1",
+      "title": "Star Wars: Güç Uyanıyor",
+      "subtitle": "J. J. Abrams",
+      "title_lang": "tr",
+      "popularity": 62,
+      "tags": [
+        "Ülke: ABD"
+      ],
+      "source_url": "https://en.wikipedia.org/wiki/Star_Wars%3A_The_Force_Awakens",
+      "release_year": "2015",
+      "runtime_min": "138",
+      "director": "J. J. Abrams",
+      "sources": {
+        "release_year": "https://en.wikipedia.org/wiki/Star_Wars%3A_The_Force_Awakens",
+        "runtime_min": "https://en.wikipedia.org/wiki/Star_Wars%3A_The_Force_Awakens",
+        "box_office_usd": "https://www.boxofficemojo.com/chart/ww_top_lifetime_gross/"
+      },
+      "box_office_usd": "2071310218"
+    },
+    {
+      "external_key": "enwiki:Spider-Man: No Way Home",
+      "subject_key": "film-spider-man-no-way-home",
+      "deck": "films-boxoffice-1",
+      "title": "Örümcek-Adam: Eve Dönüş Yok",
+      "subtitle": "Jon Watts",
+      "title_lang": "tr",
+      "popularity": 68,
+      "tags": [
+        "Ülke: ABD"
+      ],
+      "source_url": "https://en.wikipedia.org/wiki/Spider-Man%3A_No_Way_Home",
+      "release_year": "2021",
+      "runtime_min": "148",
+      "director": "Jon Watts",
+      "sources": {
+        "release_year": "https://en.wikipedia.org/wiki/Spider-Man%3A_No_Way_Home",
+        "runtime_min": "https://en.wikipedia.org/wiki/Spider-Man%3A_No_Way_Home",
+        "box_office_usd": "https://www.boxofficemojo.com/chart/ww_top_lifetime_gross/"
+      },
+      "box_office_usd": "1921426073"
+    },
+    {
+      "external_key": "enwiki:Inside Out 2",
+      "subject_key": "film-inside-out-2",
+      "deck": "films-boxoffice-1",
+      "title": "Ters Yüz 2",
+      "subtitle": "Kelsey Mann",
+      "title_lang": "tr",
+      "popularity": 60,
+      "tags": [
+        "Ülke: ABD"
+      ],
+      "source_url": "https://en.wikipedia.org/wiki/Inside_Out_2",
+      "release_year": "2024",
+      "runtime_min": "96",
+      "director": "Kelsey Mann",
+      "sources": {
+        "release_year": "https://en.wikipedia.org/wiki/Inside_Out_2",
+        "runtime_min": "https://en.wikipedia.org/wiki/Inside_Out_2",
+        "box_office_usd": "https://www.boxofficemojo.com/chart/ww_top_lifetime_gross/"
+      },
+      "box_office_usd": "1698863816"
+    },
+    {
+      "external_key": "enwiki:The Avengers (2012 film)",
+      "subject_key": "film-the-avengers",
+      "deck": "films-boxoffice-1",
+      "title": "Yenilmezler",
+      "subtitle": "Joss Whedon",
+      "title_lang": "tr",
+      "popularity": 70,
+      "tags": [
+        "Ülke: ABD"
+      ],
+      "source_url": "https://en.wikipedia.org/wiki/The_Avengers_%282012_film%29",
+      "release_year": "2012",
+      "runtime_min": "143",
+      "director": "Joss Whedon",
+      "sources": {
+        "release_year": "https://en.wikipedia.org/wiki/The_Avengers_%282012_film%29",
+        "runtime_min": "https://en.wikipedia.org/wiki/The_Avengers_%282012_film%29",
+        "box_office_usd": "https://www.boxofficemojo.com/chart/ww_top_lifetime_gross/"
+      },
+      "box_office_usd": "1520538536"
+    },
+    {
+      "external_key": "enwiki:Barbie (film)",
+      "subject_key": "film-barbie",
+      "deck": "films-boxoffice-1",
+      "title": "Barbie",
+      "subtitle": "Greta Gerwig",
+      "title_lang": "tr",
+      "popularity": 70,
+      "tags": [
+        "Ülke: ABD"
+      ],
+      "source_url": "https://en.wikipedia.org/wiki/Barbie_%28film%29",
+      "release_year": "2023",
+      "runtime_min": "114",
+      "director": "Greta Gerwig",
+      "sources": {
+        "release_year": "https://en.wikipedia.org/wiki/Barbie_%28film%29",
+        "runtime_min": "https://en.wikipedia.org/wiki/Barbie_%28film%29",
+        "box_office_usd": "https://www.boxofficemojo.com/chart/ww_top_lifetime_gross/"
+      },
+      "box_office_usd": "1447138421"
+    },
+    {
+      "external_key": "enwiki:Harry Potter and the Deathly Hallows – Part 2",
+      "subject_key": "film-harry-potter-and-the-deathly-hallows-part-2",
+      "deck": "films-boxoffice-1",
+      "title": "Harry Potter ve Ölüm Yadigârları: Bölüm 2",
+      "subtitle": "David Yates",
+      "title_lang": "tr",
+      "popularity": 72,
+      "tags": [
+        "Ülke: Birleşik Krallık"
+      ],
+      "source_url": "https://en.wikipedia.org/wiki/Harry_Potter_and_the_Deathly_Hallows_%E2%80%93_Part_2",
+      "release_year": "2011",
+      "runtime_min": "130",
+      "director": "David Yates",
+      "sources": {
+        "release_year": "https://en.wikipedia.org/wiki/Harry_Potter_and_the_Deathly_Hallows_%E2%80%93_Part_2",
+        "runtime_min": "https://en.wikipedia.org/wiki/Harry_Potter_and_the_Deathly_Hallows_%E2%80%93_Part_2",
+        "box_office_usd": "https://www.boxofficemojo.com/chart/ww_top_lifetime_gross/"
+      },
+      "box_office_usd": "1342945821"
+    },
+    {
+      "external_key": "enwiki:Incredibles 2",
+      "subject_key": "film-incredibles-2",
+      "deck": "films-boxoffice-1",
+      "title": "İnanılmaz Aile 2",
+      "subtitle": "Brad Bird",
+      "title_lang": "tr",
+      "popularity": 60,
+      "tags": [
+        "Ülke: ABD"
+      ],
+      "source_url": "https://en.wikipedia.org/wiki/Incredibles_2",
+      "release_year": "2018",
+      "runtime_min": "118",
+      "director": "Brad Bird",
+      "sources": {
+        "release_year": "https://en.wikipedia.org/wiki/Incredibles_2",
+        "runtime_min": "https://en.wikipedia.org/wiki/Incredibles_2",
+        "box_office_usd": "https://www.boxofficemojo.com/chart/ww_top_lifetime_gross/"
+      },
+      "box_office_usd": "1243225667"
+    },
+    {
+      "external_key": "enwiki:Minions (film)",
+      "subject_key": "film-minions",
+      "deck": "films-boxoffice-1",
+      "title": "Minyonlar",
+      "subtitle": "Pierre Coffin, Kyle Balda",
+      "title_lang": "tr",
+      "popularity": 70,
+      "tags": [
+        "Ülke: ABD"
+      ],
+      "source_url": "https://en.wikipedia.org/wiki/Minions_%28film%29",
+      "release_year": "2015",
+      "runtime_min": "91",
+      "director": "Pierre Coffin, Kyle Balda",
+      "sources": {
+        "release_year": "https://en.wikipedia.org/wiki/Minions_%28film%29",
+        "runtime_min": "https://en.wikipedia.org/wiki/Minions_%28film%29",
+        "box_office_usd": "https://www.boxofficemojo.com/chart/ww_top_lifetime_gross/"
+      },
+      "box_office_usd": "1159457503"
+    },
+    {
+      "external_key": "enwiki:Jurassic Park",
+      "subject_key": "film-jurassic-park",
+      "deck": "films-boxoffice-1",
+      "title": "Jurassic Park",
+      "subtitle": "Steven Spielberg",
+      "title_lang": "tr",
+      "popularity": 76,
+      "tags": [
+        "Ülke: ABD"
+      ],
+      "source_url": "https://en.wikipedia.org/wiki/Jurassic_Park",
+      "release_year": "1993",
+      "runtime_min": "127",
+      "director": "Steven Spielberg",
+      "sources": {
+        "release_year": "https://en.wikipedia.org/wiki/Jurassic_Park",
+        "runtime_min": "https://en.wikipedia.org/wiki/Jurassic_Park",
+        "box_office_usd": "https://www.boxofficemojo.com/chart/ww_top_lifetime_gross/"
+      },
+      "box_office_usd": "1103142074"
+    },
+    {
+      "external_key": "enwiki:Pirates of the Caribbean: Dead Man's Chest",
+      "subject_key": "film-pirates-of-the-caribbean-dead-mans-chest",
+      "deck": "films-boxoffice-1",
+      "title": "Karayip Korsanları: Ölü Adamın Sandığı",
+      "subtitle": "Gore Verbinski",
+      "title_lang": "tr",
+      "popularity": 70,
+      "tags": [
+        "Ülke: ABD"
+      ],
+      "source_url": "https://en.wikipedia.org/wiki/Pirates_of_the_Caribbean%3A_Dead_Man%27s_Chest",
+      "release_year": "2006",
+      "runtime_min": "150",
+      "director": "Gore Verbinski",
+      "sources": {
+        "release_year": "https://en.wikipedia.org/wiki/Pirates_of_the_Caribbean%3A_Dead_Man%27s_Chest",
+        "runtime_min": "https://en.wikipedia.org/wiki/Pirates_of_the_Caribbean%3A_Dead_Man%27s_Chest",
+        "box_office_usd": "https://www.boxofficemojo.com/chart/ww_top_lifetime_gross/"
+      },
+      "box_office_usd": "1066185783"
     }
   ]
 }
