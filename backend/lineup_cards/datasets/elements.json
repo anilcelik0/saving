@@ -1,0 +1,396 @@
+{
+  "card_type": "elements",
+  "definition": {
+    "key": "elements",
+    "name": "Element",
+    "emoji": "⚗️",
+    "description": "Periyodik tablonun ilk 24 elementi: atom numarası (IUPAC periyodik tablosu, 4 Mayıs 2022).",
+    "attributes": [
+      {
+        "key": "atomic_number",
+        "name": "Atom numarası",
+        "value_type": "number",
+        "unit": "",
+        "decimal_places": 0,
+        "lower_label": "daha küçük",
+        "higher_label": "daha büyük",
+        "required": true
+      }
+    ],
+    "fields": []
+  },
+  "meta": {
+    "sources": {
+      "atomic_number": "IUPAC Periodic Table of the Elements, 4 May 2022 (https://iupac.org/what-we-do/periodic-table-of-elements/; PDF https://iupac.org/wp-content/uploads/2022/07/IUPAC_Periodic_Table-04May22_CRA.pdf)",
+      "element_group": "grup sütunu aynı tablodan (1 alkali, 2 toprak alkali, 3-12 geçiş, 17 halojen, 18 soy gaz); H, C, N, O, P, S ametal; B, Si yarı metal; Al diğer metal"
+    },
+    "deck_seed": 20261234,
+    "deck_rule": "rastgele dağılım; her destede 6 kart 1-12, 6 kart 13-24; bir destede ardışık 3 numara yok"
+  },
+  "decks": [
+    {
+      "key": "elements-1",
+      "name": "Elementler",
+      "category": [
+        "Bilim",
+        "Kimya",
+        "Elementler"
+      ],
+      "attributes": [
+        "atomic_number"
+      ],
+      "price": null
+    },
+    {
+      "key": "elements-2",
+      "name": "Elementler",
+      "category": [
+        "Bilim",
+        "Kimya",
+        "Elementler"
+      ],
+      "attributes": [
+        "atomic_number"
+      ],
+      "price": null
+    }
+  ],
+  "cards": [
+    {
+      "external_key": "iupac:H",
+      "subject_key": "hidrojen",
+      "deck": "elements-2",
+      "title": "Hidrojen",
+      "subtitle": "H",
+      "title_lang": "tr",
+      "popularity": 90,
+      "tags": [
+        "Element grubu: Ametal"
+      ],
+      "source_url": "https://iupac.org/what-we-do/periodic-table-of-elements/",
+      "atomic_number": 1
+    },
+    {
+      "external_key": "iupac:He",
+      "subject_key": "helyum",
+      "deck": "elements-1",
+      "title": "Helyum",
+      "subtitle": "He",
+      "title_lang": "tr",
+      "popularity": 80,
+      "tags": [
+        "Element grubu: Soy gaz"
+      ],
+      "source_url": "https://iupac.org/what-we-do/periodic-table-of-elements/",
+      "atomic_number": 2
+    },
+    {
+      "external_key": "iupac:Li",
+      "subject_key": "lityum",
+      "deck": "elements-2",
+      "title": "Lityum",
+      "subtitle": "Li",
+      "title_lang": "tr",
+      "popularity": 70,
+      "tags": [
+        "Element grubu: Alkali metal"
+      ],
+      "source_url": "https://iupac.org/what-we-do/periodic-table-of-elements/",
+      "atomic_number": 3
+    },
+    {
+      "external_key": "iupac:Be",
+      "subject_key": "berilyum",
+      "deck": "elements-2",
+      "title": "Berilyum",
+      "subtitle": "Be",
+      "title_lang": "tr",
+      "popularity": 40,
+      "tags": [
+        "Element grubu: Toprak alkali metal"
+      ],
+      "source_url": "https://iupac.org/what-we-do/periodic-table-of-elements/",
+      "atomic_number": 4
+    },
+    {
+      "external_key": "iupac:B",
+      "subject_key": "bor",
+      "deck": "elements-1",
+      "title": "Bor",
+      "subtitle": "B",
+      "title_lang": "tr",
+      "popularity": 70,
+      "tags": [
+        "Element grubu: Yarı metal"
+      ],
+      "source_url": "https://iupac.org/what-we-do/periodic-table-of-elements/",
+      "atomic_number": 5
+    },
+    {
+      "external_key": "iupac:C",
+      "subject_key": "karbon",
+      "deck": "elements-1",
+      "title": "Karbon",
+      "subtitle": "C",
+      "title_lang": "tr",
+      "popularity": 88,
+      "tags": [
+        "Element grubu: Ametal"
+      ],
+      "source_url": "https://iupac.org/what-we-do/periodic-table-of-elements/",
+      "atomic_number": 6
+    },
+    {
+      "external_key": "iupac:N",
+      "subject_key": "azot",
+      "deck": "elements-2",
+      "title": "Azot",
+      "subtitle": "N",
+      "title_lang": "tr",
+      "popularity": 80,
+      "tags": [
+        "Element grubu: Ametal"
+      ],
+      "source_url": "https://iupac.org/what-we-do/periodic-table-of-elements/",
+      "atomic_number": 7
+    },
+    {
+      "external_key": "iupac:O",
+      "subject_key": "oksijen",
+      "deck": "elements-2",
+      "title": "Oksijen",
+      "subtitle": "O",
+      "title_lang": "tr",
+      "popularity": 92,
+      "tags": [
+        "Element grubu: Ametal"
+      ],
+      "source_url": "https://iupac.org/what-we-do/periodic-table-of-elements/",
+      "atomic_number": 8
+    },
+    {
+      "external_key": "iupac:F",
+      "subject_key": "flor",
+      "deck": "elements-1",
+      "title": "Flor",
+      "subtitle": "F",
+      "title_lang": "tr",
+      "popularity": 65,
+      "tags": [
+        "Element grubu: Halojen"
+      ],
+      "source_url": "https://iupac.org/what-we-do/periodic-table-of-elements/",
+      "atomic_number": 9
+    },
+    {
+      "external_key": "iupac:Ne",
+      "subject_key": "neon",
+      "deck": "elements-1",
+      "title": "Neon",
+      "subtitle": "Ne",
+      "title_lang": "tr",
+      "popularity": 65,
+      "tags": [
+        "Element grubu: Soy gaz"
+      ],
+      "source_url": "https://iupac.org/what-we-do/periodic-table-of-elements/",
+      "atomic_number": 10
+    },
+    {
+      "external_key": "iupac:Na",
+      "subject_key": "sodyum",
+      "deck": "elements-2",
+      "title": "Sodyum",
+      "subtitle": "Na",
+      "title_lang": "tr",
+      "popularity": 80,
+      "tags": [
+        "Element grubu: Alkali metal"
+      ],
+      "source_url": "https://iupac.org/what-we-do/periodic-table-of-elements/",
+      "atomic_number": 11
+    },
+    {
+      "external_key": "iupac:Mg",
+      "subject_key": "magnezyum",
+      "deck": "elements-1",
+      "title": "Magnezyum",
+      "subtitle": "Mg",
+      "title_lang": "tr",
+      "popularity": 75,
+      "tags": [
+        "Element grubu: Toprak alkali metal"
+      ],
+      "source_url": "https://iupac.org/what-we-do/periodic-table-of-elements/",
+      "atomic_number": 12
+    },
+    {
+      "external_key": "iupac:Al",
+      "subject_key": "aluminyum",
+      "deck": "elements-1",
+      "title": "Alüminyum",
+      "subtitle": "Al",
+      "title_lang": "tr",
+      "popularity": 80,
+      "tags": [
+        "Element grubu: Diğer metal"
+      ],
+      "source_url": "https://iupac.org/what-we-do/periodic-table-of-elements/",
+      "atomic_number": 13
+    },
+    {
+      "external_key": "iupac:Si",
+      "subject_key": "silisyum",
+      "deck": "elements-2",
+      "title": "Silisyum",
+      "subtitle": "Si",
+      "title_lang": "tr",
+      "popularity": 55,
+      "tags": [
+        "Element grubu: Yarı metal"
+      ],
+      "source_url": "https://iupac.org/what-we-do/periodic-table-of-elements/",
+      "atomic_number": 14
+    },
+    {
+      "external_key": "iupac:P",
+      "subject_key": "fosfor",
+      "deck": "elements-2",
+      "title": "Fosfor",
+      "subtitle": "P",
+      "title_lang": "tr",
+      "popularity": 65,
+      "tags": [
+        "Element grubu: Ametal"
+      ],
+      "source_url": "https://iupac.org/what-we-do/periodic-table-of-elements/",
+      "atomic_number": 15
+    },
+    {
+      "external_key": "iupac:S",
+      "subject_key": "kukurt",
+      "deck": "elements-1",
+      "title": "Kükürt",
+      "subtitle": "S",
+      "title_lang": "tr",
+      "popularity": 70,
+      "tags": [
+        "Element grubu: Ametal"
+      ],
+      "source_url": "https://iupac.org/what-we-do/periodic-table-of-elements/",
+      "atomic_number": 16
+    },
+    {
+      "external_key": "iupac:Cl",
+      "subject_key": "klor",
+      "deck": "elements-2",
+      "title": "Klor",
+      "subtitle": "Cl",
+      "title_lang": "tr",
+      "popularity": 75,
+      "tags": [
+        "Element grubu: Halojen"
+      ],
+      "source_url": "https://iupac.org/what-we-do/periodic-table-of-elements/",
+      "atomic_number": 17
+    },
+    {
+      "external_key": "iupac:Ar",
+      "subject_key": "argon",
+      "deck": "elements-1",
+      "title": "Argon",
+      "subtitle": "Ar",
+      "title_lang": "tr",
+      "popularity": 50,
+      "tags": [
+        "Element grubu: Soy gaz"
+      ],
+      "source_url": "https://iupac.org/what-we-do/periodic-table-of-elements/",
+      "atomic_number": 18
+    },
+    {
+      "external_key": "iupac:K",
+      "subject_key": "potasyum",
+      "deck": "elements-2",
+      "title": "Potasyum",
+      "subtitle": "K",
+      "title_lang": "tr",
+      "popularity": 75,
+      "tags": [
+        "Element grubu: Alkali metal"
+      ],
+      "source_url": "https://iupac.org/what-we-do/periodic-table-of-elements/",
+      "atomic_number": 19
+    },
+    {
+      "external_key": "iupac:Ca",
+      "subject_key": "kalsiyum",
+      "deck": "elements-1",
+      "title": "Kalsiyum",
+      "subtitle": "Ca",
+      "title_lang": "tr",
+      "popularity": 82,
+      "tags": [
+        "Element grubu: Toprak alkali metal"
+      ],
+      "source_url": "https://iupac.org/what-we-do/periodic-table-of-elements/",
+      "atomic_number": 20
+    },
+    {
+      "external_key": "iupac:Sc",
+      "subject_key": "skandiyum",
+      "deck": "elements-2",
+      "title": "Skandiyum",
+      "subtitle": "Sc",
+      "title_lang": "tr",
+      "popularity": 25,
+      "tags": [
+        "Element grubu: Geçiş metali"
+      ],
+      "source_url": "https://iupac.org/what-we-do/periodic-table-of-elements/",
+      "atomic_number": 21
+    },
+    {
+      "external_key": "iupac:Ti",
+      "subject_key": "titanyum",
+      "deck": "elements-2",
+      "title": "Titanyum",
+      "subtitle": "Ti",
+      "title_lang": "tr",
+      "popularity": 60,
+      "tags": [
+        "Element grubu: Geçiş metali"
+      ],
+      "source_url": "https://iupac.org/what-we-do/periodic-table-of-elements/",
+      "atomic_number": 22
+    },
+    {
+      "external_key": "iupac:V",
+      "subject_key": "vanadyum",
+      "deck": "elements-1",
+      "title": "Vanadyum",
+      "subtitle": "V",
+      "title_lang": "tr",
+      "popularity": 30,
+      "tags": [
+        "Element grubu: Geçiş metali"
+      ],
+      "source_url": "https://iupac.org/what-we-do/periodic-table-of-elements/",
+      "atomic_number": 23
+    },
+    {
+      "external_key": "iupac:Cr",
+      "subject_key": "krom",
+      "deck": "elements-1",
+      "title": "Krom",
+      "subtitle": "Cr",
+      "title_lang": "tr",
+      "popularity": 60,
+      "tags": [
+        "Element grubu: Geçiş metali"
+      ],
+      "source_url": "https://iupac.org/what-we-do/periodic-table-of-elements/",
+      "atomic_number": 24
+    }
+  ]
+}
