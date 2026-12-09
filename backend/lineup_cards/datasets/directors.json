@@ -1,0 +1,754 @@
+{
+ "card_type": "directors",
+ "definition": {
+  "key": "directors",
+  "name": "Yönetmen",
+  "emoji": "🎬",
+  "description": "Türk ve dünya sinemasının yönetmenleri (doğum tarihi; yaşayanlar ve vefat etmiş kişiler).",
+  "attributes": [
+   {
+    "key": "birth_date",
+    "name": "Doğum tarihi",
+    "value_type": "date",
+    "unit": "",
+    "decimal_places": 0,
+    "lower_label": "daha yaşlı",
+    "higher_label": "daha genç",
+    "required": true
+   }
+  ],
+  "fields": []
+ },
+ "decks": [
+  {
+   "key": "directors-turkish-1",
+   "name": "Türk yönetmenler",
+   "category": [
+    "Sinema ve Dizi",
+    "Sinema",
+    "Yönetmenler",
+    "Türk yönetmenler"
+   ],
+   "attributes": [
+    "birth_date"
+   ],
+   "price": null
+  },
+  {
+   "key": "directors-turkish-2",
+   "name": "Türk yönetmenler 2",
+   "category": [
+    "Sinema ve Dizi",
+    "Sinema",
+    "Yönetmenler",
+    "Türk yönetmenler"
+   ],
+   "attributes": [
+    "birth_date"
+   ],
+   "price": null
+  },
+  {
+   "key": "directors-world-1",
+   "name": "Dünya yönetmenleri",
+   "category": [
+    "Sinema ve Dizi",
+    "Sinema",
+    "Yönetmenler",
+    "Dünya yönetmenleri"
+   ],
+   "attributes": [
+    "birth_date"
+   ],
+   "price": null
+  },
+  {
+   "key": "directors-world-2",
+   "name": "Dünya yönetmenleri 2",
+   "category": [
+    "Sinema ve Dizi",
+    "Sinema",
+    "Yönetmenler",
+    "Dünya yönetmenleri"
+   ],
+   "attributes": [
+    "birth_date"
+   ],
+   "price": null
+  }
+ ],
+ "cards": [
+  {
+   "external_key": "trwiki:Muhsin Ertuğrul",
+   "subject_key": "muhsin-ertugrul",
+   "deck": "directors-turkish-1",
+   "title": "Muhsin Ertuğrul",
+   "subtitle": "Ateşten Gömlek",
+   "title_lang": "tr",
+   "popularity": 55,
+   "tags": [
+    "Ülke: Türkiye"
+   ],
+   "source_url": "https://tr.wikipedia.org/wiki/Muhsin_Ertu%C4%9Frul",
+   "birth_date": "1892-02-28"
+  },
+  {
+   "external_key": "trwiki:Lütfi Ömer Akad",
+   "subject_key": "lutfi-omer-akad",
+   "deck": "directors-turkish-1",
+   "title": "Lütfi Ömer Akad",
+   "subtitle": "Kanun Namına",
+   "title_lang": "tr",
+   "popularity": 45,
+   "tags": [
+    "Ülke: Türkiye"
+   ],
+   "source_url": "https://tr.wikipedia.org/wiki/L%C3%BCtfi_%C3%96mer_Akad",
+   "birth_date": "1916-09-02"
+  },
+  {
+   "external_key": "trwiki:Atıf Yılmaz",
+   "subject_key": "atif-yilmaz",
+   "deck": "directors-turkish-1",
+   "title": "Atıf Yılmaz",
+   "subtitle": "Selvi Boylum Al Yazmalım",
+   "title_lang": "tr",
+   "popularity": 60,
+   "tags": [
+    "Ülke: Türkiye"
+   ],
+   "source_url": "https://tr.wikipedia.org/wiki/At%C4%B1f_Y%C4%B1lmaz",
+   "birth_date": "1926-12-09"
+  },
+  {
+   "external_key": "trwiki:Metin Erksan",
+   "subject_key": "metin-erksan",
+   "deck": "directors-turkish-1",
+   "title": "Metin Erksan",
+   "subtitle": "Susuz Yaz",
+   "title_lang": "tr",
+   "popularity": 45,
+   "tags": [
+    "Ülke: Türkiye"
+   ],
+   "source_url": "https://tr.wikipedia.org/wiki/Metin_Erksan",
+   "birth_date": "1929-01-01"
+  },
+  {
+   "external_key": "trwiki:Ertem Eğilmez",
+   "subject_key": "ertem-egilmez",
+   "deck": "directors-turkish-1",
+   "title": "Ertem Eğilmez",
+   "subtitle": "Hababam Sınıfı",
+   "title_lang": "tr",
+   "popularity": 70,
+   "tags": [
+    "Ülke: Türkiye"
+   ],
+   "source_url": "https://tr.wikipedia.org/wiki/Ertem_E%C4%9Filmez",
+   "birth_date": "1929-02-18"
+  },
+  {
+   "external_key": "trwiki:Yılmaz Güney",
+   "subject_key": "yilmaz-guney",
+   "deck": "directors-turkish-1",
+   "title": "Yılmaz Güney",
+   "subtitle": "Umut",
+   "title_lang": "tr",
+   "popularity": 75,
+   "tags": [
+    "Ülke: Türkiye"
+   ],
+   "source_url": "https://tr.wikipedia.org/wiki/Y%C4%B1lmaz_G%C3%BCney",
+   "birth_date": "1937-04-01"
+  },
+  {
+   "external_key": "trwiki:Tunç Başaran",
+   "subject_key": "tunc-basaran",
+   "deck": "directors-turkish-1",
+   "title": "Tunç Başaran",
+   "subtitle": "Uçurtmayı Vurmasınlar",
+   "title_lang": "tr",
+   "popularity": 40,
+   "tags": [
+    "Ülke: Türkiye"
+   ],
+   "source_url": "https://tr.wikipedia.org/wiki/Tun%C3%A7_Ba%C5%9Faran",
+   "birth_date": "1938-10-01"
+  },
+  {
+   "external_key": "trwiki:Zeki Ökten",
+   "subject_key": "zeki-okten",
+   "deck": "directors-turkish-1",
+   "title": "Zeki Ökten",
+   "subtitle": "Çöpçüler Kralı",
+   "title_lang": "tr",
+   "popularity": 45,
+   "tags": [
+    "Ülke: Türkiye"
+   ],
+   "source_url": "https://tr.wikipedia.org/wiki/Zeki_%C3%96kten",
+   "birth_date": "1941-08-04"
+  },
+  {
+   "external_key": "trwiki:Erden Kıral",
+   "subject_key": "erden-kiral",
+   "deck": "directors-turkish-1",
+   "title": "Erden Kıral",
+   "subtitle": "Hakkâri'de Bir Mevsim",
+   "title_lang": "tr",
+   "popularity": 35,
+   "tags": [
+    "Ülke: Türkiye"
+   ],
+   "source_url": "https://tr.wikipedia.org/wiki/Erden_K%C4%B1ral",
+   "birth_date": "1942-04-10"
+  },
+  {
+   "external_key": "trwiki:Ömer Kavur",
+   "subject_key": "omer-kavur",
+   "deck": "directors-turkish-1",
+   "title": "Ömer Kavur",
+   "subtitle": "Anayurt Oteli",
+   "title_lang": "tr",
+   "popularity": 40,
+   "tags": [
+    "Ülke: Türkiye"
+   ],
+   "source_url": "https://tr.wikipedia.org/wiki/%C3%96mer_Kavur",
+   "birth_date": "1944-06-18"
+  },
+  {
+   "external_key": "trwiki:Şerif Gören",
+   "subject_key": "serif-goren",
+   "deck": "directors-turkish-1",
+   "title": "Şerif Gören",
+   "subtitle": "Yol",
+   "title_lang": "tr",
+   "popularity": 40,
+   "tags": [
+    "Ülke: Türkiye"
+   ],
+   "source_url": "https://tr.wikipedia.org/wiki/%C5%9Eerif_G%C3%B6ren",
+   "birth_date": "1944-07-01"
+  },
+  {
+   "external_key": "trwiki:Yavuz Turgul",
+   "subject_key": "yavuz-turgul",
+   "deck": "directors-turkish-1",
+   "title": "Yavuz Turgul",
+   "subtitle": "Eşkıya",
+   "title_lang": "tr",
+   "popularity": 70,
+   "tags": [
+    "Ülke: Türkiye"
+   ],
+   "source_url": "https://tr.wikipedia.org/wiki/Yavuz_Turgul",
+   "birth_date": "1946-04-05"
+  },
+  {
+   "external_key": "trwiki:Sinan Çetin",
+   "subject_key": "sinan-cetin",
+   "deck": "directors-turkish-2",
+   "title": "Sinan Çetin",
+   "subtitle": "Propaganda",
+   "title_lang": "tr",
+   "popularity": 55,
+   "tags": [
+    "Ülke: Türkiye"
+   ],
+   "source_url": "https://tr.wikipedia.org/wiki/Sinan_%C3%87etin",
+   "birth_date": "1953-03-01"
+  },
+  {
+   "external_key": "trwiki:Mustafa Altıoklar",
+   "subject_key": "mustafa-altioklar",
+   "deck": "directors-turkish-2",
+   "title": "Mustafa Altıoklar",
+   "subtitle": "Ağır Roman",
+   "title_lang": "tr",
+   "popularity": 50,
+   "tags": [
+    "Ülke: Türkiye"
+   ],
+   "source_url": "https://tr.wikipedia.org/wiki/Mustafa_Alt%C4%B1oklar",
+   "birth_date": "1958-06-17"
+  },
+  {
+   "external_key": "trwiki:Nuri Bilge Ceylan",
+   "subject_key": "nuri-bilge-ceylan",
+   "deck": "directors-turkish-2",
+   "title": "Nuri Bilge Ceylan",
+   "subtitle": "Kış Uykusu",
+   "title_lang": "tr",
+   "popularity": 75,
+   "tags": [
+    "Ülke: Türkiye"
+   ],
+   "source_url": "https://tr.wikipedia.org/wiki/Nuri_Bilge_Ceylan",
+   "birth_date": "1959-01-26"
+  },
+  {
+   "external_key": "trwiki:Ferzan Özpetek",
+   "subject_key": "ferzan-ozpetek",
+   "deck": "directors-turkish-2",
+   "title": "Ferzan Özpetek",
+   "subtitle": "Hamam",
+   "title_lang": "tr",
+   "popularity": 60,
+   "tags": [
+    "Ülke: Türkiye"
+   ],
+   "source_url": "https://tr.wikipedia.org/wiki/Ferzan_%C3%96zpetek",
+   "birth_date": "1959-02-03"
+  },
+  {
+   "external_key": "trwiki:Reha Erdem",
+   "subject_key": "reha-erdem",
+   "deck": "directors-turkish-2",
+   "title": "Reha Erdem",
+   "subtitle": "Kosmos",
+   "title_lang": "tr",
+   "popularity": 40,
+   "tags": [
+    "Ülke: Türkiye"
+   ],
+   "source_url": "https://tr.wikipedia.org/wiki/Reha_Erdem",
+   "birth_date": "1960-11-09"
+  },
+  {
+   "external_key": "trwiki:Yeşim Ustaoğlu",
+   "subject_key": "yesim-ustaoglu",
+   "deck": "directors-turkish-2",
+   "title": "Yeşim Ustaoğlu",
+   "subtitle": "Güneşe Yolculuk",
+   "title_lang": "tr",
+   "popularity": 35,
+   "tags": [
+    "Ülke: Türkiye"
+   ],
+   "source_url": "https://tr.wikipedia.org/wiki/Ye%C5%9Fim_Ustao%C4%9Flu",
+   "birth_date": "1960-11-18"
+  },
+  {
+   "external_key": "trwiki:Ezel Akay",
+   "subject_key": "ezel-akay",
+   "deck": "directors-turkish-2",
+   "title": "Ezel Akay",
+   "subtitle": "Neredesin Firuze",
+   "title_lang": "tr",
+   "popularity": 40,
+   "tags": [
+    "Ülke: Türkiye"
+   ],
+   "source_url": "https://tr.wikipedia.org/wiki/Ezel_Akay",
+   "birth_date": "1961-01-20"
+  },
+  {
+   "external_key": "trwiki:Zeki Demirkubuz",
+   "subject_key": "zeki-demirkubuz",
+   "deck": "directors-turkish-2",
+   "title": "Zeki Demirkubuz",
+   "subtitle": "Masumiyet",
+   "title_lang": "tr",
+   "popularity": 45,
+   "tags": [
+    "Ülke: Türkiye"
+   ],
+   "source_url": "https://tr.wikipedia.org/wiki/Zeki_Demirkubuz",
+   "birth_date": "1964-07-25"
+  },
+  {
+   "external_key": "trwiki:Çağan Irmak",
+   "subject_key": "cagan-irmak",
+   "deck": "directors-turkish-2",
+   "title": "Çağan Irmak",
+   "subtitle": "Babam ve Oğlum",
+   "title_lang": "tr",
+   "popularity": 70,
+   "tags": [
+    "Ülke: Türkiye"
+   ],
+   "source_url": "https://tr.wikipedia.org/wiki/%C3%87a%C4%9Fan_Irmak",
+   "birth_date": "1970-04-04"
+  },
+  {
+   "external_key": "trwiki:Tolga Örnek",
+   "subject_key": "tolga-ornek",
+   "deck": "directors-turkish-2",
+   "title": "Tolga Örnek",
+   "subtitle": "Devrim Arabaları",
+   "title_lang": "tr",
+   "popularity": 40,
+   "tags": [
+    "Ülke: Türkiye"
+   ],
+   "source_url": "https://tr.wikipedia.org/wiki/Tolga_%C3%96rnek",
+   "birth_date": "1972-08-25"
+  },
+  {
+   "external_key": "trwiki:Fatih Akın",
+   "subject_key": "fatih-akin",
+   "deck": "directors-turkish-2",
+   "title": "Fatih Akın",
+   "subtitle": "Duvara Karşı",
+   "title_lang": "tr",
+   "popularity": 65,
+   "tags": [
+    "Ülke: Türkiye"
+   ],
+   "source_url": "https://tr.wikipedia.org/wiki/Fatih_Ak%C4%B1n",
+   "birth_date": "1973-08-25"
+  },
+  {
+   "external_key": "trwiki:Togan Gökbakar",
+   "subject_key": "togan-gokbakar",
+   "deck": "directors-turkish-2",
+   "title": "Togan Gökbakar",
+   "subtitle": "Recep İvedik",
+   "title_lang": "tr",
+   "popularity": 60,
+   "tags": [
+    "Ülke: Türkiye"
+   ],
+   "source_url": "https://tr.wikipedia.org/wiki/Togan_G%C3%B6kbakar",
+   "birth_date": "1984-05-29"
+  },
+  {
+   "external_key": "enwiki:Alfred Hitchcock",
+   "subject_key": "alfred-hitchcock",
+   "deck": "directors-world-1",
+   "title": "Alfred Hitchcock",
+   "subtitle": "Sapık",
+   "title_lang": "tr",
+   "popularity": 85,
+   "tags": [
+    "Ülke: Birleşik Krallık"
+   ],
+   "source_url": "https://en.wikipedia.org/wiki/Alfred_Hitchcock",
+   "birth_date": "1899-08-13"
+  },
+  {
+   "external_key": "enwiki:Stanley Kubrick",
+   "subject_key": "stanley-kubrick",
+   "deck": "directors-world-1",
+   "title": "Stanley Kubrick",
+   "subtitle": "Cinnet",
+   "title_lang": "tr",
+   "popularity": 80,
+   "tags": [
+    "Ülke: ABD"
+   ],
+   "source_url": "https://en.wikipedia.org/wiki/Stanley_Kubrick",
+   "birth_date": "1928-07-26"
+  },
+  {
+   "external_key": "enwiki:Ridley Scott",
+   "subject_key": "ridley-scott",
+   "deck": "directors-world-1",
+   "title": "Ridley Scott",
+   "subtitle": "Gladyatör",
+   "title_lang": "tr",
+   "popularity": 70,
+   "tags": [
+    "Ülke: Birleşik Krallık"
+   ],
+   "source_url": "https://en.wikipedia.org/wiki/Ridley_Scott",
+   "birth_date": "1937-11-30"
+  },
+  {
+   "external_key": "enwiki:Francis Ford Coppola",
+   "subject_key": "francis-ford-coppola",
+   "deck": "directors-world-1",
+   "title": "Francis Ford Coppola",
+   "subtitle": "Baba",
+   "title_lang": "tr",
+   "popularity": 75,
+   "tags": [
+    "Ülke: ABD"
+   ],
+   "source_url": "https://en.wikipedia.org/wiki/Francis_Ford_Coppola",
+   "birth_date": "1939-04-07"
+  },
+  {
+   "external_key": "enwiki:Martin Scorsese",
+   "subject_key": "martin-scorsese",
+   "deck": "directors-world-1",
+   "title": "Martin Scorsese",
+   "subtitle": "Taksi Şoförü",
+   "title_lang": "tr",
+   "popularity": 80,
+   "tags": [
+    "Ülke: ABD"
+   ],
+   "source_url": "https://en.wikipedia.org/wiki/Martin_Scorsese",
+   "birth_date": "1942-11-17"
+  },
+  {
+   "external_key": "enwiki:George Lucas",
+   "subject_key": "george-lucas",
+   "deck": "directors-world-1",
+   "title": "George Lucas",
+   "subtitle": "Yıldız Savaşları",
+   "title_lang": "tr",
+   "popularity": 75,
+   "tags": [
+    "Ülke: ABD"
+   ],
+   "source_url": "https://en.wikipedia.org/wiki/George_Lucas",
+   "birth_date": "1944-05-14"
+  },
+  {
+   "external_key": "enwiki:Steven Spielberg",
+   "subject_key": "steven-spielberg",
+   "deck": "directors-world-1",
+   "title": "Steven Spielberg",
+   "subtitle": "Jurassic Park",
+   "title_lang": "tr",
+   "popularity": 90,
+   "tags": [
+    "Ülke: ABD"
+   ],
+   "source_url": "https://en.wikipedia.org/wiki/Steven_Spielberg",
+   "birth_date": "1946-12-18"
+  },
+  {
+   "external_key": "enwiki:James Cameron",
+   "subject_key": "james-cameron",
+   "deck": "directors-world-1",
+   "title": "James Cameron",
+   "subtitle": "Titanik",
+   "title_lang": "tr",
+   "popularity": 85,
+   "tags": [
+    "Ülke: Kanada"
+   ],
+   "source_url": "https://en.wikipedia.org/wiki/James_Cameron",
+   "birth_date": "1954-08-16"
+  },
+  {
+   "external_key": "enwiki:Tim Burton",
+   "subject_key": "tim-burton",
+   "deck": "directors-world-1",
+   "title": "Tim Burton",
+   "subtitle": "Makas Eller",
+   "title_lang": "tr",
+   "popularity": 70,
+   "tags": [
+    "Ülke: ABD"
+   ],
+   "source_url": "https://en.wikipedia.org/wiki/Tim_Burton",
+   "birth_date": "1958-08-25"
+  },
+  {
+   "external_key": "enwiki:Peter Jackson",
+   "subject_key": "peter-jackson",
+   "deck": "directors-world-1",
+   "title": "Peter Jackson",
+   "subtitle": "Yüzüklerin Efendisi",
+   "title_lang": "tr",
+   "popularity": 75,
+   "tags": [
+    "Ülke: Yeni Zelanda"
+   ],
+   "source_url": "https://en.wikipedia.org/wiki/Peter_Jackson",
+   "birth_date": "1961-10-31"
+  },
+  {
+   "external_key": "enwiki:Quentin Tarantino",
+   "subject_key": "quentin-tarantino",
+   "deck": "directors-world-1",
+   "title": "Quentin Tarantino",
+   "subtitle": "Ucuz Roman",
+   "title_lang": "tr",
+   "popularity": 85,
+   "tags": [
+    "Ülke: ABD"
+   ],
+   "source_url": "https://en.wikipedia.org/wiki/Quentin_Tarantino",
+   "birth_date": "1963-03-27"
+  },
+  {
+   "external_key": "enwiki:Christopher Nolan",
+   "subject_key": "christopher-nolan",
+   "deck": "directors-world-1",
+   "title": "Christopher Nolan",
+   "subtitle": "Başlangıç",
+   "title_lang": "tr",
+   "popularity": 85,
+   "tags": [
+    "Ülke: Birleşik Krallık"
+   ],
+   "source_url": "https://en.wikipedia.org/wiki/Christopher_Nolan",
+   "birth_date": "1970-07-30"
+  },
+  {
+   "external_key": "enwiki:Akira Kurosawa",
+   "subject_key": "akira-kurosawa",
+   "deck": "directors-world-2",
+   "title": "Akira Kurosawa",
+   "subtitle": "Yedi Samuray",
+   "title_lang": "tr",
+   "popularity": 60,
+   "tags": [
+    "Ülke: Japonya"
+   ],
+   "source_url": "https://en.wikipedia.org/wiki/Akira_Kurosawa",
+   "birth_date": "1910-03-23"
+  },
+  {
+   "external_key": "enwiki:Ingmar Bergman",
+   "subject_key": "ingmar-bergman",
+   "deck": "directors-world-2",
+   "title": "Ingmar Bergman",
+   "subtitle": "Yedinci Mühür",
+   "title_lang": "tr",
+   "popularity": 50,
+   "tags": [
+    "Ülke: İsveç"
+   ],
+   "source_url": "https://en.wikipedia.org/wiki/Ingmar_Bergman",
+   "birth_date": "1918-07-14"
+  },
+  {
+   "external_key": "enwiki:Federico Fellini",
+   "subject_key": "federico-fellini",
+   "deck": "directors-world-2",
+   "title": "Federico Fellini",
+   "subtitle": "Tatlı Hayat",
+   "title_lang": "tr",
+   "popularity": 55,
+   "tags": [
+    "Ülke: İtalya"
+   ],
+   "source_url": "https://en.wikipedia.org/wiki/Federico_Fellini",
+   "birth_date": "1920-01-20"
+  },
+  {
+   "external_key": "enwiki:Sergio Leone",
+   "subject_key": "sergio-leone",
+   "deck": "directors-world-2",
+   "title": "Sergio Leone",
+   "subtitle": "İyi, Kötü ve Çirkin",
+   "title_lang": "tr",
+   "popularity": 65,
+   "tags": [
+    "Ülke: İtalya"
+   ],
+   "source_url": "https://en.wikipedia.org/wiki/Sergio_Leone",
+   "birth_date": "1929-01-03"
+  },
+  {
+   "external_key": "enwiki:Andrei Tarkovsky",
+   "subject_key": "andrei-tarkovsky",
+   "deck": "directors-world-2",
+   "title": "Andrey Tarkovski",
+   "subtitle": "Solaris",
+   "title_lang": "tr",
+   "popularity": 55,
+   "tags": [
+    "Ülke: Rusya"
+   ],
+   "source_url": "https://en.wikipedia.org/wiki/Andrei_Tarkovsky",
+   "birth_date": "1932-04-04"
+  },
+  {
+   "external_key": "enwiki:Hayao Miyazaki",
+   "subject_key": "hayao-miyazaki",
+   "deck": "directors-world-2",
+   "title": "Hayao Miyazaki",
+   "subtitle": "Ruhların Kaçışı",
+   "title_lang": "tr",
+   "popularity": 60,
+   "tags": [
+    "Ülke: Japonya"
+   ],
+   "source_url": "https://en.wikipedia.org/wiki/Hayao_Miyazaki",
+   "birth_date": "1941-01-05"
+  },
+  {
+   "external_key": "enwiki:Pedro Almodóvar",
+   "subject_key": "pedro-almodovar",
+   "deck": "directors-world-2",
+   "title": "Pedro Almodóvar",
+   "subtitle": "Annem Hakkında Her Şey",
+   "title_lang": "tr",
+   "popularity": 55,
+   "tags": [
+    "Ülke: İspanya"
+   ],
+   "source_url": "https://en.wikipedia.org/wiki/Pedro_Almod%C3%B3var",
+   "birth_date": "1949-09-25"
+  },
+  {
+   "external_key": "enwiki:Emir Kusturica",
+   "subject_key": "emir-kusturica",
+   "deck": "directors-world-2",
+   "title": "Emir Kusturica",
+   "subtitle": "Çingeneler Zamanı",
+   "title_lang": "tr",
+   "popularity": 60,
+   "tags": [
+    "Ülke: Sırbistan"
+   ],
+   "source_url": "https://en.wikipedia.org/wiki/Emir_Kusturica",
+   "birth_date": "1954-11-24"
+  },
+  {
+   "external_key": "enwiki:David Fincher",
+   "subject_key": "david-fincher",
+   "deck": "directors-world-2",
+   "title": "David Fincher",
+   "subtitle": "Dövüş Kulübü",
+   "title_lang": "tr",
+   "popularity": 65,
+   "tags": [
+    "Ülke: ABD"
+   ],
+   "source_url": "https://en.wikipedia.org/wiki/David_Fincher",
+   "birth_date": "1962-08-28"
+  },
+  {
+   "external_key": "enwiki:Guillermo del Toro",
+   "subject_key": "guillermo-del-toro",
+   "deck": "directors-world-2",
+   "title": "Guillermo del Toro",
+   "subtitle": "Pan'ın Labirenti",
+   "title_lang": "tr",
+   "popularity": 60,
+   "tags": [
+    "Ülke: Meksika"
+   ],
+   "source_url": "https://en.wikipedia.org/wiki/Guillermo_del_Toro",
+   "birth_date": "1964-10-09"
+  },
+  {
+   "external_key": "enwiki:Denis Villeneuve",
+   "subject_key": "denis-villeneuve",
+   "deck": "directors-world-2",
+   "title": "Denis Villeneuve",
+   "subtitle": "Dune: Çöl Gezegeni",
+   "title_lang": "tr",
+   "popularity": 55,
+   "tags": [
+    "Ülke: Kanada"
+   ],
+   "source_url": "https://en.wikipedia.org/wiki/Denis_Villeneuve",
+   "birth_date": "1967-10-03"
+  },
+  {
+   "external_key": "enwiki:Bong Joon Ho",
+   "subject_key": "bong-joon-ho",
+   "deck": "directors-world-2",
+   "title": "Bong Joon-ho",
+   "subtitle": "Parazit",
+   "title_lang": "tr",
+   "popularity": 55,
+   "tags": [
+    "Ülke: Güney Kore"
+   ],
+   "source_url": "https://en.wikipedia.org/wiki/Bong_Joon_Ho",
+   "birth_date": "1969-09-14"
+  }
+ ]
+}
