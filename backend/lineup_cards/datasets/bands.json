@@ -4,11 +4,11 @@
   "key": "bands",
   "name": "Müzik grubu",
   "emoji": "🎸",
-  "description": "Türk ve dünya müzik grupları. Kuruluş yılı Vikipedi bilgi kutusundaki etkinlik başlangıcıdır (Türk grupları trwiki, dünya grupları enwiki).",
+  "description": "Türk ve dünya müzik grupları. Yıl, grubun ilk resmî single / EP / albüm yayınının yılıdır (Vikipedi diskografisi; demo ve kaçak kayıtlar sayılmaz).",
   "attributes": [
    {
-    "key": "founding_year",
-    "name": "Kuruluş yılı",
+    "key": "debut_year",
+    "name": "İlk şarkı / albüm yılı",
     "value_type": "date",
     "unit": "",
     "decimal_places": 0,
@@ -30,7 +30,7 @@
     "Türk grupları"
    ],
    "attributes": [
-    "founding_year"
+    "debut_year"
    ],
    "price": null
   },
@@ -44,7 +44,7 @@
     "Türk grupları"
    ],
    "attributes": [
-    "founding_year"
+    "debut_year"
    ],
    "price": null
   },
@@ -58,7 +58,7 @@
     "Dünya grupları"
    ],
    "attributes": [
-    "founding_year"
+    "debut_year"
    ],
    "price": null
   },
@@ -72,7 +72,7 @@
     "Dünya grupları"
    ],
    "attributes": [
-    "founding_year"
+    "debut_year"
    ],
    "price": null
   }
@@ -91,7 +91,10 @@
     "Ülke: Türkiye"
    ],
    "source_url": "https://tr.wikipedia.org/wiki/Mo%C4%9Follar_(m%C3%BCzik_grubu)",
-   "founding_year": "1967"
+   "debut_year": "1968",
+   "sources": {
+    "debut_year": "https://tr.wikipedia.org/wiki/Mo%C4%9Follar_(m%C3%BCzik_grubu)#:~:text=Eastern%20Love%20%2F%20Art%C4%B1k%20%C3%87ok%20Ge%C3%A7"
+   }
   },
   {
    "external_key": "trwiki:Kurtalan Ekspres",
@@ -106,7 +109,10 @@
     "Ülke: Türkiye"
    ],
    "source_url": "https://tr.wikipedia.org/wiki/Kurtalan_Ekspres",
-   "founding_year": "1972"
+   "debut_year": "1972",
+   "sources": {
+    "debut_year": "https://tr.wikipedia.org/wiki/Kurtalan_Ekspres#:~:text=%C3%96l%C3%BCm%20Allah%27%C4%B1n%20Emri"
+   }
   },
   {
    "external_key": "trwiki:Yeni Türkü",
@@ -121,7 +127,10 @@
     "Ülke: Türkiye"
    ],
    "source_url": "https://tr.wikipedia.org/wiki/Yeni_T%C3%BCrk%C3%BC",
-   "founding_year": "1977"
+   "debut_year": "1979",
+   "sources": {
+    "debut_year": "https://tr.wikipedia.org/wiki/Yeni_T%C3%BCrk%C3%BC#:~:text=Bu%C4%9Fday%C4%B1n%20T%C3%BCrk%C3%BCs%C3%BC"
+   }
   },
   {
    "external_key": "trwiki:Bulutsuzluk Özlemi",
@@ -136,7 +145,10 @@
     "Ülke: Türkiye"
    ],
    "source_url": "https://tr.wikipedia.org/wiki/Bulutsuzluk_%C3%96zlemi",
-   "founding_year": "1984"
+   "debut_year": "1986",
+   "sources": {
+    "debut_year": "https://tr.wikipedia.org/wiki/Bulutsuzluk_%C3%96zlemi#:~:text=Bulutsuzluk%20%C3%96zlemi"
+   }
   },
   {
    "external_key": "trwiki:Athena (müzik grubu)",
@@ -151,7 +163,10 @@
     "Ülke: Türkiye"
    ],
    "source_url": "https://tr.wikipedia.org/wiki/Athena_(m%C3%BCzik_grubu)",
-   "founding_year": "1987"
+   "debut_year": "1993",
+   "sources": {
+    "debut_year": "https://tr.wikipedia.org/wiki/Athena_(m%C3%BCzik_grubu)#:~:text=One%20Last%20Breath"
+   }
   },
   {
    "external_key": "trwiki:Kargo (müzik grubu)",
@@ -166,7 +181,10 @@
     "Ülke: Türkiye"
    ],
    "source_url": "https://tr.wikipedia.org/wiki/Kargo_(m%C3%BCzik_grubu)",
-   "founding_year": "1993"
+   "debut_year": "1993",
+   "sources": {
+    "debut_year": "https://tr.wikipedia.org/wiki/Kargo_(m%C3%BCzik_grubu)#:~:text=Sil%20Ba%C5%9Ftan"
+   }
   },
   {
    "external_key": "trwiki:Mor ve ötesi",
@@ -181,7 +199,10 @@
     "Ülke: Türkiye"
    ],
    "source_url": "https://tr.wikipedia.org/wiki/Mor_ve_%C3%B6tesi",
-   "founding_year": "1995"
+   "debut_year": "1996",
+   "sources": {
+    "debut_year": "https://tr.wikipedia.org/wiki/Mor_ve_%C3%B6tesi#:~:text=%C5%9Eehir"
+   }
   },
   {
    "external_key": "trwiki:Badem (müzik grubu)",
@@ -196,7 +217,10 @@
     "Ülke: Türkiye"
    ],
    "source_url": "https://tr.wikipedia.org/wiki/Badem_(m%C3%BCzik_grubu)",
-   "founding_year": "1995"
+   "debut_year": "2005",
+   "sources": {
+    "debut_year": "https://tr.wikipedia.org/wiki/Badem_(m%C3%BCzik_grubu)#:~:text=Badem"
+   }
   },
   {
    "external_key": "trwiki:Duman (müzik grubu)",
@@ -211,7 +235,10 @@
     "Ülke: Türkiye"
    ],
    "source_url": "https://tr.wikipedia.org/wiki/Duman_(m%C3%BCzik_grubu)",
-   "founding_year": "1999"
+   "debut_year": "1999",
+   "sources": {
+    "debut_year": "https://tr.wikipedia.org/wiki/Duman_(m%C3%BCzik_grubu)#:~:text=Eski%20K%C3%B6pr%C3%BCn%C3%BCn%20Alt%C4%B1nda"
+   }
   },
   {
    "external_key": "trwiki:MaNga",
@@ -226,7 +253,10 @@
     "Ülke: Türkiye"
    ],
    "source_url": "https://tr.wikipedia.org/wiki/MaNga",
-   "founding_year": "2001"
+   "debut_year": "2004",
+   "sources": {
+    "debut_year": "https://tr.wikipedia.org/wiki/MaNga#:~:text=maNga"
+   }
   },
   {
    "external_key": "trwiki:Pinhâni",
@@ -241,7 +271,10 @@
     "Ülke: Türkiye"
    ],
    "source_url": "https://tr.wikipedia.org/wiki/Pinh%C3%A2ni",
-   "founding_year": "2004"
+   "debut_year": "2006",
+   "sources": {
+    "debut_year": "https://tr.wikipedia.org/wiki/Pinh%C3%A2ni#:~:text=%C4%B0nand%C4%B1%C4%9F%C4%B1n%20Masallar"
+   }
   },
   {
    "external_key": "trwiki:Model (müzik grubu)",
@@ -256,7 +289,10 @@
     "Ülke: Türkiye"
    ],
    "source_url": "https://tr.wikipedia.org/wiki/Model_(m%C3%BCzik_grubu)",
-   "founding_year": "2005"
+   "debut_year": "2009",
+   "sources": {
+    "debut_year": "https://tr.wikipedia.org/wiki/Model_(m%C3%BCzik_grubu)#:~:text=Perili%20Sirk"
+   }
   },
   {
    "external_key": "trwiki:Ezginin Günlüğü",
@@ -271,7 +307,10 @@
     "Ülke: Türkiye"
    ],
    "source_url": "https://tr.wikipedia.org/wiki/Ezginin_G%C3%BCnl%C3%BC%C4%9F%C3%BC",
-   "founding_year": "1982"
+   "debut_year": "1985",
+   "sources": {
+    "debut_year": "https://tr.wikipedia.org/wiki/Ezginin_G%C3%BCnl%C3%BC%C4%9F%C3%BC#:~:text=Seni%20D%C3%BC%C5%9F%C3%BCnmek"
+   }
   },
   {
    "external_key": "trwiki:Grup Gündoğarken",
@@ -286,14 +325,17 @@
     "Ülke: Türkiye"
    ],
    "source_url": "https://tr.wikipedia.org/wiki/Grup_G%C3%BCndo%C4%9Farken",
-   "founding_year": "1982"
+   "debut_year": "1986",
+   "sources": {
+    "debut_year": "https://tr.wikipedia.org/wiki/Grup_G%C3%BCndo%C4%9Farken#:~:text=Bir%20Yaz%20Daha%20Bitiyor"
+   }
   },
   {
    "external_key": "trwiki:Grup Vitamin",
    "subject_key": "grup-grup-vitamin",
    "deck": "bands-turkish-2",
    "title": "Grup Vitamin",
-   "subtitle": "Üşüttük",
+   "subtitle": "Bol Vitamin",
    "title_lang": "tr",
    "popularity": 55,
    "tags": [
@@ -301,7 +343,10 @@
     "Ülke: Türkiye"
    ],
    "source_url": "https://tr.wikipedia.org/wiki/Grup_Vitamin",
-   "founding_year": "1990"
+   "debut_year": "1991",
+   "sources": {
+    "debut_year": "https://tr.wikipedia.org/wiki/Grup_Vitamin#:~:text=Bol%20Vitamin"
+   }
   },
   {
    "external_key": "trwiki:Kardeş Türküler",
@@ -316,7 +361,10 @@
     "Ülke: Türkiye"
    ],
    "source_url": "https://tr.wikipedia.org/wiki/Karde%C5%9F_T%C3%BCrk%C3%BCler",
-   "founding_year": "1993"
+   "debut_year": "1997",
+   "sources": {
+    "debut_year": "https://tr.wikipedia.org/wiki/Karde%C5%9F_T%C3%BCrk%C3%BCler#:~:text=%C4%B0lk%20st%C3%BCdyo%20alb%C3%BCm"
+   }
   },
   {
    "external_key": "trwiki:Ayna (müzik grubu)",
@@ -331,14 +379,17 @@
     "Ülke: Türkiye"
    ],
    "source_url": "https://tr.wikipedia.org/wiki/Ayna_(m%C3%BCzik_grubu)",
-   "founding_year": "1996"
+   "debut_year": "1996",
+   "sources": {
+    "debut_year": "https://tr.wikipedia.org/wiki/Ayna_(m%C3%BCzik_grubu)#:~:text=Gitti%C4%9Fin%20Ya%C4%9Fmurla%20Gel"
+   }
   },
   {
    "external_key": "trwiki:Redd",
    "subject_key": "grup-redd",
    "deck": "bands-turkish-2",
    "title": "Redd",
-   "subtitle": "Kirli Suyunda Parıltılar",
+   "subtitle": "Mutlu Olmak İçin",
    "title_lang": "tr",
    "popularity": 55,
    "tags": [
@@ -346,7 +397,10 @@
     "Ülke: Türkiye"
    ],
    "source_url": "https://tr.wikipedia.org/wiki/Redd",
-   "founding_year": "1996"
+   "debut_year": "2005",
+   "sources": {
+    "debut_year": "https://tr.wikipedia.org/wiki/Redd#:~:text=Mutlu%20Olmak%20%C4%B0%C3%A7in"
+   }
   },
   {
    "external_key": "trwiki:Gripin (müzik grubu)",
@@ -361,7 +415,10 @@
     "Ülke: Türkiye"
    ],
    "source_url": "https://tr.wikipedia.org/wiki/Gripin_(m%C3%BCzik_grubu)",
-   "founding_year": "1999"
+   "debut_year": "2004",
+   "sources": {
+    "debut_year": "https://tr.wikipedia.org/wiki/Gripin_(m%C3%BCzik_grubu)#:~:text=Hikayeler%20Anlat%C4%B1ld%C4%B1"
+   }
   },
   {
    "external_key": "trwiki:Kolpa",
@@ -376,7 +433,10 @@
     "Ülke: Türkiye"
    ],
    "source_url": "https://tr.wikipedia.org/wiki/Kolpa",
-   "founding_year": "2005"
+   "debut_year": "2009",
+   "sources": {
+    "debut_year": "https://tr.wikipedia.org/wiki/Kolpa#:~:text=Hayat%20Senin"
+   }
   },
   {
    "external_key": "trwiki:Madrigal (müzik grubu)",
@@ -391,7 +451,10 @@
     "Ülke: Türkiye"
    ],
    "source_url": "https://tr.wikipedia.org/wiki/Madrigal_(m%C3%BCzik_grubu)",
-   "founding_year": "2007"
+   "debut_year": "2015",
+   "sources": {
+    "debut_year": "https://tr.wikipedia.org/wiki/Madrigal_(m%C3%BCzik_grubu)#:~:text=Neden%20Diye%20Sorma"
+   }
   },
   {
    "external_key": "trwiki:Büyük Ev Ablukada",
@@ -406,7 +469,10 @@
     "Ülke: Türkiye"
    ],
    "source_url": "https://tr.wikipedia.org/wiki/B%C3%BCy%C3%BCk_Ev_Ablukada",
-   "founding_year": "2008"
+   "debut_year": "2012",
+   "sources": {
+    "debut_year": "https://tr.wikipedia.org/wiki/B%C3%BCy%C3%BCk_Ev_Ablukada#:~:text=Full%20Fa%C3%A7a"
+   }
   },
   {
    "external_key": "trwiki:Yüzyüzeyken Konuşuruz",
@@ -421,7 +487,10 @@
     "Ülke: Türkiye"
    ],
    "source_url": "https://tr.wikipedia.org/wiki/Y%C3%BCzy%C3%BCzeyken_Konu%C5%9Furuz",
-   "founding_year": "2011"
+   "debut_year": "2012",
+   "sources": {
+    "debut_year": "https://tr.wikipedia.org/wiki/Y%C3%BCzy%C3%BCzeyken_Konu%C5%9Furuz#:~:text=Birka%C3%A7%20y%C4%B1l%20sonra%20utan%C4%B1lacak%20%C5%9Fark%C4%B1lar"
+   }
   },
   {
    "external_key": "trwiki:Dolu Kadehi Ters Tut",
@@ -436,14 +505,17 @@
     "Ülke: Türkiye"
    ],
    "source_url": "https://tr.wikipedia.org/wiki/Dolu_Kadehi_Ters_Tut",
-   "founding_year": "2014"
+   "debut_year": "2015",
+   "sources": {
+    "debut_year": "https://tr.wikipedia.org/wiki/Dolu_Kadehi_Ters_Tut#:~:text=Polonya"
+   }
   },
   {
    "external_key": "enwiki:The Beatles",
    "subject_key": "grup-the-beatles",
    "deck": "bands-world-1",
    "title": "The Beatles",
-   "subtitle": "Hey Jude",
+   "subtitle": "Love Me Do",
    "title_lang": "tr",
    "popularity": 95,
    "tags": [
@@ -451,7 +523,10 @@
     "Ülke: Birleşik Krallık"
    ],
    "source_url": "https://en.wikipedia.org/wiki/The_Beatles",
-   "founding_year": "1960"
+   "debut_year": "1962",
+   "sources": {
+    "debut_year": "https://en.wikipedia.org/wiki/The_Beatles#:~:text=Love%20Me%20Do"
+   }
   },
   {
    "external_key": "enwiki:The Rolling Stones",
@@ -466,7 +541,10 @@
     "Ülke: Birleşik Krallık"
    ],
    "source_url": "https://en.wikipedia.org/wiki/The_Rolling_Stones",
-   "founding_year": "1962"
+   "debut_year": "1963",
+   "sources": {
+    "debut_year": "https://en.wikipedia.org/wiki/The_Rolling_Stones_discography#:~:text=Come%20On"
+   }
   },
   {
    "external_key": "enwiki:Pink Floyd",
@@ -481,7 +559,10 @@
     "Ülke: Birleşik Krallık"
    ],
    "source_url": "https://en.wikipedia.org/wiki/Pink_Floyd",
-   "founding_year": "1965"
+   "debut_year": "1967",
+   "sources": {
+    "debut_year": "https://en.wikipedia.org/wiki/Pink_Floyd_discography#:~:text=Arnold%20Layne"
+   }
   },
   {
    "external_key": "enwiki:Led Zeppelin",
@@ -496,7 +577,10 @@
     "Ülke: Birleşik Krallık"
    ],
    "source_url": "https://en.wikipedia.org/wiki/Led_Zeppelin",
-   "founding_year": "1968"
+   "debut_year": "1969",
+   "sources": {
+    "debut_year": "https://en.wikipedia.org/wiki/Led_Zeppelin_discography#:~:text=20%20January%201969"
+   }
   },
   {
    "external_key": "enwiki:Queen (band)",
@@ -511,7 +595,10 @@
     "Ülke: Birleşik Krallık"
    ],
    "source_url": "https://en.wikipedia.org/wiki/Queen_(band)",
-   "founding_year": "1970"
+   "debut_year": "1973",
+   "sources": {
+    "debut_year": "https://en.wikipedia.org/wiki/Queen_discography#:~:text=Keep%20Yourself%20Alive"
+   }
   },
   {
    "external_key": "enwiki:ABBA",
@@ -526,7 +613,10 @@
     "Ülke: İsveç"
    ],
    "source_url": "https://en.wikipedia.org/wiki/ABBA",
-   "founding_year": "1972"
+   "debut_year": "1972",
+   "sources": {
+    "debut_year": "https://en.wikipedia.org/wiki/ABBA_discography#:~:text=People%20Need%20Love"
+   }
   },
   {
    "external_key": "enwiki:AC/DC",
@@ -541,7 +631,10 @@
     "Ülke: Avustralya"
    ],
    "source_url": "https://en.wikipedia.org/wiki/AC/DC",
-   "founding_year": "1973"
+   "debut_year": "1974",
+   "sources": {
+    "debut_year": "https://en.wikipedia.org/wiki/AC/DC_discography#:~:text=Can%20I%20Sit%20Next%20to%20You%2C%20Girl"
+   }
   },
   {
    "external_key": "enwiki:U2",
@@ -556,14 +649,17 @@
     "Ülke: İrlanda"
    ],
    "source_url": "https://en.wikipedia.org/wiki/U2",
-   "founding_year": "1976"
+   "debut_year": "1979",
+   "sources": {
+    "debut_year": "https://en.wikipedia.org/wiki/U2_discography#:~:text=Three"
+   }
   },
   {
    "external_key": "enwiki:Metallica",
    "subject_key": "grup-metallica",
    "deck": "bands-world-1",
    "title": "Metallica",
-   "subtitle": "Nothing Else Matters",
+   "subtitle": "Kill 'Em All",
    "title_lang": "tr",
    "popularity": 85,
    "tags": [
@@ -571,7 +667,10 @@
     "Ülke: ABD"
    ],
    "source_url": "https://en.wikipedia.org/wiki/Metallica",
-   "founding_year": "1981"
+   "debut_year": "1983",
+   "sources": {
+    "debut_year": "https://en.wikipedia.org/wiki/Metallica_discography#:~:text=Kill%20%27Em%20All"
+   }
   },
   {
    "external_key": "enwiki:Nirvana (band)",
@@ -586,7 +685,10 @@
     "Ülke: ABD"
    ],
    "source_url": "https://en.wikipedia.org/wiki/Nirvana_(band)",
-   "founding_year": "1987"
+   "debut_year": "1988",
+   "sources": {
+    "debut_year": "https://en.wikipedia.org/wiki/Nirvana_discography#:~:text=Love%20Buzz"
+   }
   },
   {
    "external_key": "enwiki:Coldplay",
@@ -601,7 +703,10 @@
     "Ülke: Birleşik Krallık"
    ],
    "source_url": "https://en.wikipedia.org/wiki/Coldplay",
-   "founding_year": "1997"
+   "debut_year": "1998",
+   "sources": {
+    "debut_year": "https://en.wikipedia.org/wiki/Coldplay_discography#:~:text=Safety"
+   }
   },
   {
    "external_key": "enwiki:BTS",
@@ -616,7 +721,10 @@
     "Ülke: Güney Kore"
    ],
    "source_url": "https://en.wikipedia.org/wiki/BTS",
-   "founding_year": "2013"
+   "debut_year": "2013",
+   "sources": {
+    "debut_year": "https://en.wikipedia.org/wiki/BTS#:~:text=2%20Cool%204%20Skool"
+   }
   },
   {
    "external_key": "enwiki:The Doors",
@@ -631,7 +739,10 @@
     "Ülke: ABD"
    ],
    "source_url": "https://en.wikipedia.org/wiki/The_Doors",
-   "founding_year": "1965"
+   "debut_year": "1967",
+   "sources": {
+    "debut_year": "https://en.wikipedia.org/wiki/The_Doors_discography#:~:text=Break%20On%20Through"
+   }
   },
   {
    "external_key": "enwiki:Scorpions (band)",
@@ -646,14 +757,17 @@
     "Ülke: Almanya"
    ],
    "source_url": "https://en.wikipedia.org/wiki/Scorpions_(band)",
-   "founding_year": "1965"
+   "debut_year": "1972",
+   "sources": {
+    "debut_year": "https://en.wikipedia.org/wiki/Scorpions_discography#:~:text=Lonesome%20Crow"
+   }
   },
   {
    "external_key": "enwiki:Deep Purple",
    "subject_key": "grup-deep-purple",
    "deck": "bands-world-2",
    "title": "Deep Purple",
-   "subtitle": "Smoke on the Water",
+   "subtitle": "Hush",
    "title_lang": "tr",
    "popularity": 65,
    "tags": [
@@ -661,7 +775,10 @@
     "Ülke: Birleşik Krallık"
    ],
    "source_url": "https://en.wikipedia.org/wiki/Deep_Purple",
-   "founding_year": "1968"
+   "debut_year": "1968",
+   "sources": {
+    "debut_year": "https://en.wikipedia.org/wiki/Deep_Purple_discography#:~:text=Hush"
+   }
   },
   {
    "external_key": "enwiki:Eagles (band)",
@@ -676,7 +793,10 @@
     "Ülke: ABD"
    ],
    "source_url": "https://en.wikipedia.org/wiki/Eagles_(band)",
-   "founding_year": "1971"
+   "debut_year": "1972",
+   "sources": {
+    "debut_year": "https://en.wikipedia.org/wiki/Eagles_discography#:~:text=Take%20It%20Easy"
+   }
   },
   {
    "external_key": "enwiki:Iron Maiden",
@@ -691,7 +811,10 @@
     "Ülke: Birleşik Krallık"
    ],
    "source_url": "https://en.wikipedia.org/wiki/Iron_Maiden",
-   "founding_year": "1975"
+   "debut_year": "1979",
+   "sources": {
+    "debut_year": "https://en.wikipedia.org/wiki/Iron_Maiden_discography#:~:text=The%20Soundhouse%20Tapes"
+   }
   },
   {
    "external_key": "enwiki:Bon Jovi",
@@ -706,7 +829,10 @@
     "Ülke: ABD"
    ],
    "source_url": "https://en.wikipedia.org/wiki/Bon_Jovi",
-   "founding_year": "1983"
+   "debut_year": "1984",
+   "sources": {
+    "debut_year": "https://en.wikipedia.org/wiki/Bon_Jovi_discography#:~:text=Runaway"
+   }
   },
   {
    "external_key": "enwiki:Guns N' Roses",
@@ -721,7 +847,10 @@
     "Ülke: ABD"
    ],
    "source_url": "https://en.wikipedia.org/wiki/Guns_N'_Roses",
-   "founding_year": "1985"
+   "debut_year": "1986",
+   "sources": {
+    "debut_year": "https://en.wikipedia.org/wiki/Guns_N'_Roses_discography#:~:text=Like%20a%20Suicide"
+   }
   },
   {
    "external_key": "enwiki:Backstreet Boys",
@@ -736,7 +865,10 @@
     "Ülke: ABD"
    ],
    "source_url": "https://en.wikipedia.org/wiki/Backstreet_Boys",
-   "founding_year": "1993"
+   "debut_year": "1995",
+   "sources": {
+    "debut_year": "https://en.wikipedia.org/wiki/Backstreet_Boys_discography#:~:text=We%27ve%20Got%20It%20Goin%27%20On"
+   }
   },
   {
    "external_key": "enwiki:Linkin Park",
@@ -751,14 +883,17 @@
     "Ülke: ABD"
    ],
    "source_url": "https://en.wikipedia.org/wiki/Linkin_Park",
-   "founding_year": "1996"
+   "debut_year": "1999",
+   "sources": {
+    "debut_year": "https://en.wikipedia.org/wiki/Linkin_Park#:~:text=self-titled%20extended%20play"
+   }
   },
   {
    "external_key": "enwiki:Arctic Monkeys",
    "subject_key": "grup-arctic-monkeys",
    "deck": "bands-world-2",
    "title": "Arctic Monkeys",
-   "subtitle": "Do I Wanna Know?",
+   "subtitle": "I Bet You Look Good on the Dancefloor",
    "title_lang": "tr",
    "popularity": 70,
    "tags": [
@@ -766,7 +901,10 @@
     "Ülke: Birleşik Krallık"
    ],
    "source_url": "https://en.wikipedia.org/wiki/Arctic_Monkeys",
-   "founding_year": "2002"
+   "debut_year": "2005",
+   "sources": {
+    "debut_year": "https://en.wikipedia.org/wiki/Arctic_Monkeys_discography#:~:text=Five%20Minutes%20with%20Arctic%20Monkeys"
+   }
   },
   {
    "external_key": "enwiki:Imagine Dragons",
@@ -781,7 +919,10 @@
     "Ülke: ABD"
    ],
    "source_url": "https://en.wikipedia.org/wiki/Imagine_Dragons",
-   "founding_year": "2008"
+   "debut_year": "2009",
+   "sources": {
+    "debut_year": "https://en.wikipedia.org/wiki/Imagine_Dragons_discography#:~:text=Imagine%20Dragons"
+   }
   },
   {
    "external_key": "enwiki:One Direction",
@@ -796,7 +937,10 @@
     "Ülke: Birleşik Krallık"
    ],
    "source_url": "https://en.wikipedia.org/wiki/One_Direction",
-   "founding_year": "2010"
+   "debut_year": "2011",
+   "sources": {
+    "debut_year": "https://en.wikipedia.org/wiki/One_Direction_discography#:~:text=What%20Makes%20You%20Beautiful"
+   }
   }
  ]
 }

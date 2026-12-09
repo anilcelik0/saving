@@ -167,10 +167,10 @@ Durum: bekliyor · toplanıyor · yüklendi (deste / kart). Sıra = HIERARCHY s�
 | 10.1 | songs | Şarkılar | yüklendi (14 / 168) |
 | 10.2 | albums | Albümler | toplanıyor |
 | 10.3 | singers | Şarkıcılar | toplanıyor |
-| 10.4 | bands | Gruplar | toplanıyor (ilk çıkış yılına geçiliyor) |
+| 10.4 | bands | Gruplar | yüklendi (4 / 48) |
 | 10.5 | composers | Besteciler | yüklendi (2 / 24) |
-| 11.1 | animals | Hayvanlar | bekliyor |
-| 11.2 | dinosaurs | Dinozorlar | bekliyor |
+| 11.1 | animals | Hayvanlar | toplanıyor |
+| 11.2 | dinosaurs | Dinozorlar | toplanıyor |
 | 12.1 | inventions | İcatlar | bekliyor |
 | 12.2 | video_games | Video oyunları | bekliyor |
 | 12.3 | consoles / apps / phones | Oyun konsolları, Uygulamalar ve sosyal medya, Cep telefonları (3 dosya) | bekliyor |
