@@ -1,0 +1,697 @@
+{
+ "card_type": "languages",
+ "definition": {
+  "key": "languages",
+  "name": "Dil",
+  "emoji": "🗣️",
+  "description": "Dünya dilleri ve Türk dilleri: konuşan sayısı. Dünya dilleri desteleri toplam konuşan (ana dil + ikinci dil, Ethnologue 2026); Türk dilleri destesi ana dili olarak konuşan (Ethnologue, yuvarlanmış).",
+  "attributes": [
+   {
+    "key": "speakers",
+    "name": "Konuşan sayısı",
+    "value_type": "number",
+    "unit": "kişi",
+    "decimal_places": 0,
+    "lower_label": "daha az",
+    "higher_label": "daha çok",
+    "required": true
+   }
+  ],
+  "fields": []
+ },
+ "meta": {
+  "sources": {
+   "speakers": "Dünya dilleri (languages-world-1/2): Wikipedia, List of languages by total number of speakers, tablo 'Most spoken languages, Ethnologue, 2026', Total (L1+L2) sütunu, milyon (fetched 2026-12-09; https://en.wikipedia.org/wiki/List_of_languages_by_total_number_of_speakers). Türk dilleri (languages-turkic-1): Wikipedia, List of Turkic languages, tablo 'Turkic languages by the number of speakers', Native Speakers (L1) sütunu, Ethnologue/Glottolog, yuvarlanmış (fetched 2026-12-09; https://en.wikipedia.org/wiki/List_of_Turkic_languages)."
+  }
+ },
+ "decks": [
+  {
+   "key": "languages-world-1",
+   "name": "Dünya dilleri",
+   "category": [
+    "Kültür",
+    "Diller",
+    "Dünya dilleri",
+    "Dünya dilleri"
+   ],
+   "attributes": [
+    "speakers"
+   ],
+   "price": null
+  },
+  {
+   "key": "languages-world-2",
+   "name": "Dünya dilleri 2",
+   "category": [
+    "Kültür",
+    "Diller",
+    "Dünya dilleri",
+    "Dünya dilleri"
+   ],
+   "attributes": [
+    "speakers"
+   ],
+   "price": null
+  },
+  {
+   "key": "languages-turkic-1",
+   "name": "Türk dilleri",
+   "category": [
+    "Kültür",
+    "Diller",
+    "Dünya dilleri",
+    "Türk dilleri"
+   ],
+   "attributes": [
+    "speakers"
+   ],
+   "price": null
+  }
+ ],
+ "cards": [
+  {
+   "external_key": "iso639:eng",
+   "subject_key": "ingilizce",
+   "deck": "languages-world-1",
+   "title": "İngilizce",
+   "subtitle": "Birleşik Krallık, ABD ve dünya geneli",
+   "title_lang": "tr",
+   "popularity": 98,
+   "tags": [
+    "Dil ailesi: Hint-Avrupa"
+   ],
+   "source_url": "https://en.wikipedia.org/wiki/List_of_languages_by_total_number_of_speakers",
+   "speakers": 1493000000,
+   "sources": {
+    "speakers": "https://en.wikipedia.org/wiki/List_of_languages_by_total_number_of_speakers"
+   }
+  },
+  {
+   "external_key": "iso639:hin",
+   "subject_key": "hintce",
+   "deck": "languages-world-1",
+   "title": "Hintçe",
+   "subtitle": "Hindistan",
+   "title_lang": "tr",
+   "popularity": 75,
+   "tags": [
+    "Dil ailesi: Hint-Avrupa"
+   ],
+   "source_url": "https://en.wikipedia.org/wiki/List_of_languages_by_total_number_of_speakers",
+   "speakers": 611000000,
+   "sources": {
+    "speakers": "https://en.wikipedia.org/wiki/List_of_languages_by_total_number_of_speakers"
+   }
+  },
+  {
+   "external_key": "iso639:fra",
+   "subject_key": "fransizca",
+   "deck": "languages-world-1",
+   "title": "Fransızca",
+   "subtitle": "Fransa, Kanada, Batı ve Orta Afrika",
+   "title_lang": "tr",
+   "popularity": 92,
+   "tags": [
+    "Dil ailesi: Hint-Avrupa"
+   ],
+   "source_url": "https://en.wikipedia.org/wiki/List_of_languages_by_total_number_of_speakers",
+   "speakers": 334000000,
+   "sources": {
+    "speakers": "https://en.wikipedia.org/wiki/List_of_languages_by_total_number_of_speakers"
+   }
+  },
+  {
+   "external_key": "iso639:por",
+   "subject_key": "portekizce",
+   "deck": "languages-world-1",
+   "title": "Portekizce",
+   "subtitle": "Brezilya, Portekiz",
+   "title_lang": "tr",
+   "popularity": 85,
+   "tags": [
+    "Dil ailesi: Hint-Avrupa"
+   ],
+   "source_url": "https://en.wikipedia.org/wiki/List_of_languages_by_total_number_of_speakers",
+   "speakers": 269000000,
+   "sources": {
+    "speakers": "https://en.wikipedia.org/wiki/List_of_languages_by_total_number_of_speakers"
+   }
+  },
+  {
+   "external_key": "iso639:urd",
+   "subject_key": "urduca",
+   "deck": "languages-world-1",
+   "title": "Urduca",
+   "subtitle": "Pakistan, Hindistan",
+   "title_lang": "tr",
+   "popularity": 55,
+   "tags": [
+    "Dil ailesi: Hint-Avrupa"
+   ],
+   "source_url": "https://en.wikipedia.org/wiki/List_of_languages_by_total_number_of_speakers",
+   "speakers": 246000000,
+   "sources": {
+    "speakers": "https://en.wikipedia.org/wiki/List_of_languages_by_total_number_of_speakers"
+   }
+  },
+  {
+   "external_key": "iso639:rus",
+   "subject_key": "rusca",
+   "deck": "languages-world-1",
+   "title": "Rusça",
+   "subtitle": "Rusya ve eski Sovyet ülkeleri",
+   "title_lang": "tr",
+   "popularity": 92,
+   "tags": [
+    "Dil ailesi: Hint-Avrupa"
+   ],
+   "source_url": "https://en.wikipedia.org/wiki/List_of_languages_by_total_number_of_speakers",
+   "speakers": 210000000,
+   "sources": {
+    "speakers": "https://en.wikipedia.org/wiki/List_of_languages_by_total_number_of_speakers"
+   }
+  },
+  {
+   "external_key": "iso639:deu",
+   "subject_key": "almanca",
+   "deck": "languages-world-1",
+   "title": "Almanca",
+   "subtitle": "Almanya, Avusturya, İsviçre",
+   "title_lang": "tr",
+   "popularity": 95,
+   "tags": [
+    "Dil ailesi: Hint-Avrupa"
+   ],
+   "source_url": "https://en.wikipedia.org/wiki/List_of_languages_by_total_number_of_speakers",
+   "speakers": 133000000,
+   "sources": {
+    "speakers": "https://en.wikipedia.org/wiki/List_of_languages_by_total_number_of_speakers"
+   }
+  },
+  {
+   "external_key": "iso639:vie",
+   "subject_key": "vietnamca",
+   "deck": "languages-world-1",
+   "title": "Vietnamca",
+   "subtitle": "Vietnam",
+   "title_lang": "tr",
+   "popularity": 60,
+   "tags": [
+    "Dil ailesi: Avustroasya"
+   ],
+   "source_url": "https://en.wikipedia.org/wiki/List_of_languages_by_total_number_of_speakers",
+   "speakers": 97000000,
+   "sources": {
+    "speakers": "https://en.wikipedia.org/wiki/List_of_languages_by_total_number_of_speakers"
+   }
+  },
+  {
+   "external_key": "iso639:kor",
+   "subject_key": "korece",
+   "deck": "languages-world-1",
+   "title": "Korece",
+   "subtitle": "Güney Kore, Kuzey Kore",
+   "title_lang": "tr",
+   "popularity": 85,
+   "tags": [
+    "Dil ailesi: Kore"
+   ],
+   "source_url": "https://en.wikipedia.org/wiki/List_of_languages_by_total_number_of_speakers",
+   "speakers": 82000000,
+   "sources": {
+    "speakers": "https://en.wikipedia.org/wiki/List_of_languages_by_total_number_of_speakers"
+   }
+  },
+  {
+   "external_key": "iso639:tha",
+   "subject_key": "tayca",
+   "deck": "languages-world-1",
+   "title": "Tayca",
+   "subtitle": "Tayland",
+   "title_lang": "tr",
+   "popularity": 55,
+   "tags": [
+    "Dil ailesi: Tay-Kadai"
+   ],
+   "source_url": "https://en.wikipedia.org/wiki/List_of_languages_by_total_number_of_speakers",
+   "speakers": 71000000,
+   "sources": {
+    "speakers": "https://en.wikipedia.org/wiki/List_of_languages_by_total_number_of_speakers"
+   }
+  },
+  {
+   "external_key": "iso639:guj",
+   "subject_key": "guceratca",
+   "deck": "languages-world-1",
+   "title": "Güceratça",
+   "subtitle": "Hindistan (Gucerat eyaleti)",
+   "title_lang": "tr",
+   "popularity": 20,
+   "tags": [
+    "Dil ailesi: Hint-Avrupa"
+   ],
+   "source_url": "https://en.wikipedia.org/wiki/List_of_languages_by_total_number_of_speakers",
+   "speakers": 62000000,
+   "sources": {
+    "speakers": "https://en.wikipedia.org/wiki/List_of_languages_by_total_number_of_speakers"
+   }
+  },
+  {
+   "external_key": "iso639:yor",
+   "subject_key": "yorubaca",
+   "deck": "languages-world-1",
+   "title": "Yorubaca",
+   "subtitle": "Nijerya, Benin",
+   "title_lang": "tr",
+   "popularity": 20,
+   "tags": [
+    "Dil ailesi: Nijer-Kongo"
+   ],
+   "source_url": "https://en.wikipedia.org/wiki/List_of_languages_by_total_number_of_speakers",
+   "speakers": 53000000,
+   "sources": {
+    "speakers": "https://en.wikipedia.org/wiki/List_of_languages_by_total_number_of_speakers"
+   }
+  },
+  {
+   "external_key": "iso639:cmn",
+   "subject_key": "mandarin-cincesi",
+   "deck": "languages-world-2",
+   "title": "Mandarin Çincesi",
+   "subtitle": "Çin, Tayvan, Singapur",
+   "title_lang": "tr",
+   "popularity": 90,
+   "tags": [
+    "Dil ailesi: Çin-Tibet"
+   ],
+   "source_url": "https://en.wikipedia.org/wiki/List_of_languages_by_total_number_of_speakers",
+   "speakers": 1183000000,
+   "sources": {
+    "speakers": "https://en.wikipedia.org/wiki/List_of_languages_by_total_number_of_speakers"
+   }
+  },
+  {
+   "external_key": "iso639:spa",
+   "subject_key": "ispanyolca",
+   "deck": "languages-world-2",
+   "title": "İspanyolca",
+   "subtitle": "İspanya ve Latin Amerika",
+   "title_lang": "tr",
+   "popularity": 95,
+   "tags": [
+    "Dil ailesi: Hint-Avrupa"
+   ],
+   "source_url": "https://en.wikipedia.org/wiki/List_of_languages_by_total_number_of_speakers",
+   "speakers": 561000000,
+   "sources": {
+    "speakers": "https://en.wikipedia.org/wiki/List_of_languages_by_total_number_of_speakers"
+   }
+  },
+  {
+   "external_key": "iso639:arb",
+   "subject_key": "arapca",
+   "deck": "languages-world-2",
+   "title": "Arapça (Modern Standart)",
+   "subtitle": "Arap ülkeleri; yazı ve resmî dil",
+   "title_lang": "tr",
+   "popularity": 92,
+   "tags": [
+    "Dil ailesi: Afro-Asya"
+   ],
+   "source_url": "https://en.wikipedia.org/wiki/List_of_languages_by_total_number_of_speakers",
+   "speakers": 335000000,
+   "sources": {
+    "speakers": "https://en.wikipedia.org/wiki/List_of_languages_by_total_number_of_speakers"
+   }
+  },
+  {
+   "external_key": "iso639:ben",
+   "subject_key": "bengalce",
+   "deck": "languages-world-2",
+   "title": "Bengalce",
+   "subtitle": "Bangladeş, Hindistan (Batı Bengal)",
+   "title_lang": "tr",
+   "popularity": 40,
+   "tags": [
+    "Dil ailesi: Hint-Avrupa"
+   ],
+   "source_url": "https://en.wikipedia.org/wiki/List_of_languages_by_total_number_of_speakers",
+   "speakers": 274000000,
+   "sources": {
+    "speakers": "https://en.wikipedia.org/wiki/List_of_languages_by_total_number_of_speakers"
+   }
+  },
+  {
+   "external_key": "iso639:ind",
+   "subject_key": "endonezce",
+   "deck": "languages-world-2",
+   "title": "Endonezce",
+   "subtitle": "Endonezya",
+   "title_lang": "tr",
+   "popularity": 55,
+   "tags": [
+    "Dil ailesi: Austronezya"
+   ],
+   "source_url": "https://en.wikipedia.org/wiki/List_of_languages_by_total_number_of_speakers",
+   "speakers": 255000000,
+   "sources": {
+    "speakers": "https://en.wikipedia.org/wiki/List_of_languages_by_total_number_of_speakers"
+   }
+  },
+  {
+   "external_key": "iso639:jpn",
+   "subject_key": "japonca",
+   "deck": "languages-world-2",
+   "title": "Japonca",
+   "subtitle": "Japonya",
+   "title_lang": "tr",
+   "popularity": 92,
+   "tags": [
+    "Dil ailesi: Japon"
+   ],
+   "source_url": "https://en.wikipedia.org/wiki/List_of_languages_by_total_number_of_speakers",
+   "speakers": 126000000,
+   "sources": {
+    "speakers": "https://en.wikipedia.org/wiki/List_of_languages_by_total_number_of_speakers"
+   }
+  },
+  {
+   "external_key": "iso639:swh",
+   "subject_key": "svahili",
+   "deck": "languages-world-2",
+   "title": "Svahili",
+   "subtitle": "Doğu Afrika (Tanzanya, Kenya)",
+   "title_lang": "tr",
+   "popularity": 50,
+   "tags": [
+    "Dil ailesi: Nijer-Kongo"
+   ],
+   "source_url": "https://en.wikipedia.org/wiki/List_of_languages_by_total_number_of_speakers",
+   "speakers": 95000000,
+   "sources": {
+    "speakers": "https://en.wikipedia.org/wiki/List_of_languages_by_total_number_of_speakers"
+   }
+  },
+  {
+   "external_key": "iso639:yue",
+   "subject_key": "kantonca",
+   "deck": "languages-world-2",
+   "title": "Kantonca (Yue Çincesi)",
+   "subtitle": "Güney Çin, Hong Kong, Makao",
+   "title_lang": "tr",
+   "popularity": 45,
+   "tags": [
+    "Dil ailesi: Çin-Tibet"
+   ],
+   "source_url": "https://en.wikipedia.org/wiki/List_of_languages_by_total_number_of_speakers",
+   "speakers": 86000000,
+   "sources": {
+    "speakers": "https://en.wikipedia.org/wiki/List_of_languages_by_total_number_of_speakers"
+   }
+  },
+  {
+   "external_key": "iso639:amh",
+   "subject_key": "amharca",
+   "deck": "languages-world-2",
+   "title": "Amharca",
+   "subtitle": "Etiyopya",
+   "title_lang": "tr",
+   "popularity": 25,
+   "tags": [
+    "Dil ailesi: Afro-Asya"
+   ],
+   "source_url": "https://en.wikipedia.org/wiki/List_of_languages_by_total_number_of_speakers",
+   "speakers": 78000000,
+   "sources": {
+    "speakers": "https://en.wikipedia.org/wiki/List_of_languages_by_total_number_of_speakers"
+   }
+  },
+  {
+   "external_key": "iso639:ita",
+   "subject_key": "italyanca",
+   "deck": "languages-world-2",
+   "title": "İtalyanca",
+   "subtitle": "İtalya, İsviçre, San Marino",
+   "title_lang": "tr",
+   "popularity": 95,
+   "tags": [
+    "Dil ailesi: Hint-Avrupa"
+   ],
+   "source_url": "https://en.wikipedia.org/wiki/List_of_languages_by_total_number_of_speakers",
+   "speakers": 66000000,
+   "sources": {
+    "speakers": "https://en.wikipedia.org/wiki/List_of_languages_by_total_number_of_speakers"
+   }
+  },
+  {
+   "external_key": "iso639:kan",
+   "subject_key": "kannada-dili",
+   "deck": "languages-world-2",
+   "title": "Kannada dili",
+   "subtitle": "Hindistan (Karnataka eyaleti)",
+   "title_lang": "tr",
+   "popularity": 15,
+   "tags": [
+    "Dil ailesi: Dravid"
+   ],
+   "source_url": "https://en.wikipedia.org/wiki/List_of_languages_by_total_number_of_speakers",
+   "speakers": 59000000,
+   "sources": {
+    "speakers": "https://en.wikipedia.org/wiki/List_of_languages_by_total_number_of_speakers"
+   }
+  },
+  {
+   "external_key": "iso639:bho",
+   "subject_key": "bhojpuri",
+   "deck": "languages-world-2",
+   "title": "Bhojpuri",
+   "subtitle": "Hindistan (Bihar), Nepal",
+   "title_lang": "tr",
+   "popularity": 12,
+   "tags": [
+    "Dil ailesi: Hint-Avrupa"
+   ],
+   "source_url": "https://en.wikipedia.org/wiki/List_of_languages_by_total_number_of_speakers",
+   "speakers": 53000000,
+   "sources": {
+    "speakers": "https://en.wikipedia.org/wiki/List_of_languages_by_total_number_of_speakers"
+   }
+  },
+  {
+   "external_key": "iso639:tur",
+   "subject_key": "turkce",
+   "deck": "languages-turkic-1",
+   "title": "Türkçe",
+   "subtitle": "Türkiye, Kıbrıs, Balkanlar",
+   "title_lang": "tr",
+   "popularity": 100,
+   "tags": [
+    "Dil ailesi: Türk",
+    "Kol: Oğuz"
+   ],
+   "source_url": "https://en.wikipedia.org/wiki/List_of_Turkic_languages",
+   "speakers": 83000000,
+   "sources": {
+    "speakers": "https://en.wikipedia.org/wiki/List_of_Turkic_languages"
+   }
+  },
+  {
+   "external_key": "iso639:uzb",
+   "subject_key": "ozbekce",
+   "deck": "languages-turkic-1",
+   "title": "Özbekçe",
+   "subtitle": "Özbekistan, Afganistan",
+   "title_lang": "tr",
+   "popularity": 85,
+   "tags": [
+    "Dil ailesi: Türk",
+    "Kol: Karluk"
+   ],
+   "source_url": "https://en.wikipedia.org/wiki/List_of_Turkic_languages",
+   "speakers": 32000000,
+   "sources": {
+    "speakers": "https://en.wikipedia.org/wiki/List_of_Turkic_languages"
+   }
+  },
+  {
+   "external_key": "iso639:aze",
+   "subject_key": "azerbaycan-turkcesi",
+   "deck": "languages-turkic-1",
+   "title": "Azerbaycan Türkçesi",
+   "subtitle": "Azerbaycan, İran",
+   "title_lang": "tr",
+   "popularity": 95,
+   "tags": [
+    "Dil ailesi: Türk",
+    "Kol: Oğuz"
+   ],
+   "source_url": "https://en.wikipedia.org/wiki/List_of_Turkic_languages",
+   "speakers": 30000000,
+   "sources": {
+    "speakers": "https://en.wikipedia.org/wiki/List_of_Turkic_languages"
+   }
+  },
+  {
+   "external_key": "iso639:kaz",
+   "subject_key": "kazakca",
+   "deck": "languages-turkic-1",
+   "title": "Kazakça",
+   "subtitle": "Kazakistan",
+   "title_lang": "tr",
+   "popularity": 85,
+   "tags": [
+    "Dil ailesi: Türk",
+    "Kol: Kıpçak"
+   ],
+   "source_url": "https://en.wikipedia.org/wiki/List_of_Turkic_languages",
+   "speakers": 19000000,
+   "sources": {
+    "speakers": "https://en.wikipedia.org/wiki/List_of_Turkic_languages"
+   }
+  },
+  {
+   "external_key": "iso639:uig",
+   "subject_key": "uygurca",
+   "deck": "languages-turkic-1",
+   "title": "Uygurca",
+   "subtitle": "Doğu Türkistan (Çin)",
+   "title_lang": "tr",
+   "popularity": 75,
+   "tags": [
+    "Dil ailesi: Türk",
+    "Kol: Karluk"
+   ],
+   "source_url": "https://en.wikipedia.org/wiki/List_of_Turkic_languages",
+   "speakers": 13000000,
+   "sources": {
+    "speakers": "https://en.wikipedia.org/wiki/List_of_Turkic_languages"
+   }
+  },
+  {
+   "external_key": "iso639:tuk",
+   "subject_key": "turkmence",
+   "deck": "languages-turkic-1",
+   "title": "Türkmence",
+   "subtitle": "Türkmenistan",
+   "title_lang": "tr",
+   "popularity": 85,
+   "tags": [
+    "Dil ailesi: Türk",
+    "Kol: Oğuz"
+   ],
+   "source_url": "https://en.wikipedia.org/wiki/List_of_Turkic_languages",
+   "speakers": 7000000,
+   "sources": {
+    "speakers": "https://en.wikipedia.org/wiki/List_of_Turkic_languages"
+   }
+  },
+  {
+   "external_key": "iso639:tat",
+   "subject_key": "tatarca",
+   "deck": "languages-turkic-1",
+   "title": "Tatarca",
+   "subtitle": "Tataristan (Rusya)",
+   "title_lang": "tr",
+   "popularity": 70,
+   "tags": [
+    "Dil ailesi: Türk",
+    "Kol: Kıpçak"
+   ],
+   "source_url": "https://en.wikipedia.org/wiki/List_of_Turkic_languages",
+   "speakers": 5500000,
+   "sources": {
+    "speakers": "https://en.wikipedia.org/wiki/List_of_Turkic_languages"
+   }
+  },
+  {
+   "external_key": "iso639:kir",
+   "subject_key": "kirgizca",
+   "deck": "languages-turkic-1",
+   "title": "Kırgızca",
+   "subtitle": "Kırgızistan",
+   "title_lang": "tr",
+   "popularity": 80,
+   "tags": [
+    "Dil ailesi: Türk",
+    "Kol: Kıpçak"
+   ],
+   "source_url": "https://en.wikipedia.org/wiki/List_of_Turkic_languages",
+   "speakers": 5000000,
+   "sources": {
+    "speakers": "https://en.wikipedia.org/wiki/List_of_Turkic_languages"
+   }
+  },
+  {
+   "external_key": "iso639:bak",
+   "subject_key": "baskurtca",
+   "deck": "languages-turkic-1",
+   "title": "Başkurtça",
+   "subtitle": "Başkurdistan (Rusya)",
+   "title_lang": "tr",
+   "popularity": 55,
+   "tags": [
+    "Dil ailesi: Türk",
+    "Kol: Kıpçak"
+   ],
+   "source_url": "https://en.wikipedia.org/wiki/List_of_Turkic_languages",
+   "speakers": 1500000,
+   "sources": {
+    "speakers": "https://en.wikipedia.org/wiki/List_of_Turkic_languages"
+   }
+  },
+  {
+   "external_key": "iso639:crh",
+   "subject_key": "kirim-tatarcasi",
+   "deck": "languages-turkic-1",
+   "title": "Kırım Tatarcası",
+   "subtitle": "Kırım (Ukrayna)",
+   "title_lang": "tr",
+   "popularity": 65,
+   "tags": [
+    "Dil ailesi: Türk",
+    "Kol: Kıpçak"
+   ],
+   "source_url": "https://en.wikipedia.org/wiki/List_of_Turkic_languages",
+   "speakers": 600000,
+   "sources": {
+    "speakers": "https://en.wikipedia.org/wiki/List_of_Turkic_languages"
+   }
+  },
+  {
+   "external_key": "iso639:sah",
+   "subject_key": "yakutca",
+   "deck": "languages-turkic-1",
+   "title": "Yakutça (Saha)",
+   "subtitle": "Yakutistan (Rusya)",
+   "title_lang": "tr",
+   "popularity": 50,
+   "tags": [
+    "Dil ailesi: Türk",
+    "Kol: Sibirya"
+   ],
+   "source_url": "https://en.wikipedia.org/wiki/List_of_Turkic_languages",
+   "speakers": 400000,
+   "sources": {
+    "speakers": "https://en.wikipedia.org/wiki/List_of_Turkic_languages"
+   }
+  },
+  {
+   "external_key": "iso639:gag",
+   "subject_key": "gagavuzca",
+   "deck": "languages-turkic-1",
+   "title": "Gagavuzca",
+   "subtitle": "Gagavuzya (Moldova)",
+   "title_lang": "tr",
+   "popularity": 60,
+   "tags": [
+    "Dil ailesi: Türk",
+    "Kol: Oğuz"
+   ],
+   "source_url": "https://en.wikipedia.org/wiki/List_of_Turkic_languages",
+   "speakers": 150000,
+   "sources": {
+    "speakers": "https://en.wikipedia.org/wiki/List_of_Turkic_languages"
+   }
+  }
+ ]
+}

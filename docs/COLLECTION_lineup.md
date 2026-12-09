@@ -141,11 +141,11 @@ Durum: bekliyor · toplanıyor · yüklendi (deste / kart). Sıra = HIERARCHY s�
 | 4.4 | world_buildings | Dünyanın yapıları | yüklendi (5 / 60) |
 | 5.1 | cuisine | Türk mutfağı + Dünya mutfağı (2 dosya: tr_cuisine, world_cuisine) | yüklendi (2 / 24) |
 | 5.2 | unesco | UNESCO Dünya Mirası | yüklendi (3 / 36) |
-| 5.3 | languages | Dünya dilleri | toplanıyor |
+| 5.3 | languages | Dünya dilleri | yüklendi (3 / 36; Türk dilleri ana dil, dünya L1+L2) |
 | 5.4 | characters | Çizgi roman ve animasyon karakterleri | toplanıyor |
 | 5.5 | toys / festivals / emojis | Oyuncaklar ve kutu oyunları, Festivaller, Emojiler (3 dosya) | toplanıyor |
 | 6.1 | brands | Markalar | toplanıyor |
-| 6.2 | viral_videos | Viral videolar | bekliyor |
+| 6.2 | viral_videos | Viral videolar | toplanıyor |
 | 6.3 | living | Ülkelerde yaşam | bekliyor |
 | 7.1 | math_expr | İşlem sıralama (betikle üretilir, `build_math.py`) | yüklendi (6 / 72) |
 | 7.2 | mathematicians | Matematikçiler | bekliyor |
