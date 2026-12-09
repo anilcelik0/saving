@@ -164,7 +164,7 @@ Durum: bekliyor · toplanıyor · yüklendi (deste / kart). Sıra = HIERARCHY s�
 | 9.3 | directors | Yönetmenler | yüklendi (4 / 48) |
 | 9.4 | series | Diziler | yüklendi (4 / 48) |
 | 9.5 | actors | Oyuncular | yüklendi (4 / 48) |
-| 10.1 | songs | Şarkılar | toplanıyor |
+| 10.1 | songs | Şarkılar | yüklendi (14 / 168) |
 | 10.2 | albums | Albümler | toplanıyor |
 | 10.3 | singers | Şarkıcılar | toplanıyor |
 | 10.4 | bands | Gruplar | toplanıyor (ilk çıkış yılına geçiliyor) |

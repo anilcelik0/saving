@@ -1,0 +1,3440 @@
+{
+ "card_type": "songs",
+ "definition": {
+  "key": "songs",
+  "name": "Şarkılar",
+  "emoji": "🎵",
+  "description": "Şarkılar; çıkış yılı = şarkının ilk yayımlandığı yıl (albüm ya da single, hangisi önceyse). Eurovision destelerinde çıkış yılı = yarışma yılı, Eurovision sırası = finaldeki sıra.",
+  "attributes": [
+   {
+    "key": "release_year",
+    "name": "Çıkış yılı",
+    "value_type": "date",
+    "unit": "",
+    "decimal_places": 0,
+    "lower_label": "daha eski",
+    "higher_label": "daha yeni",
+    "required": true
+   },
+   {
+    "key": "eurovision_place",
+    "name": "Eurovision sırası",
+    "value_type": "number",
+    "unit": "",
+    "decimal_places": 0,
+    "lower_label": "daha üst sıra",
+    "higher_label": "daha alt sıra",
+    "required": false
+   }
+  ],
+  "fields": []
+ },
+ "decks": [
+  {
+   "key": "songs-tr-pop-90s-1",
+   "name": "90'lar Türk pop",
+   "category": [
+    "Müzik",
+    "Şarkılar",
+    "Şarkılar",
+    "90'lar Türk pop"
+   ],
+   "attributes": [
+    "release_year"
+   ],
+   "price": null
+  },
+  {
+   "key": "songs-tr-pop-90s-2",
+   "name": "90'lar Türk pop 2",
+   "category": [
+    "Müzik",
+    "Şarkılar",
+    "Şarkılar",
+    "90'lar Türk pop"
+   ],
+   "attributes": [
+    "release_year"
+   ],
+   "price": null
+  },
+  {
+   "key": "songs-tr-pop-2000s-1",
+   "name": "2000 sonrası Türk pop",
+   "category": [
+    "Müzik",
+    "Şarkılar",
+    "Şarkılar",
+    "2000 sonrası Türk pop"
+   ],
+   "attributes": [
+    "release_year"
+   ],
+   "price": null
+  },
+  {
+   "key": "songs-tr-pop-2000s-2",
+   "name": "2000 sonrası Türk pop 2",
+   "category": [
+    "Müzik",
+    "Şarkılar",
+    "Şarkılar",
+    "2000 sonrası Türk pop"
+   ],
+   "attributes": [
+    "release_year"
+   ],
+   "price": null
+  },
+  {
+   "key": "songs-arabesk-1",
+   "name": "Arabesk ve fantezi",
+   "category": [
+    "Müzik",
+    "Şarkılar",
+    "Şarkılar",
+    "Arabesk ve fantezi"
+   ],
+   "attributes": [
+    "release_year"
+   ],
+   "price": null
+  },
+  {
+   "key": "songs-arabesk-2",
+   "name": "Arabesk ve fantezi 2",
+   "category": [
+    "Müzik",
+    "Şarkılar",
+    "Şarkılar",
+    "Arabesk ve fantezi"
+   ],
+   "attributes": [
+    "release_year"
+   ],
+   "price": null
+  },
+  {
+   "key": "songs-tr-rock-1",
+   "name": "Anadolu rock ve Türk rock",
+   "category": [
+    "Müzik",
+    "Şarkılar",
+    "Şarkılar",
+    "Anadolu rock ve Türk rock"
+   ],
+   "attributes": [
+    "release_year"
+   ],
+   "price": null
+  },
+  {
+   "key": "songs-tr-rock-2",
+   "name": "Anadolu rock ve Türk rock 2",
+   "category": [
+    "Müzik",
+    "Şarkılar",
+    "Şarkılar",
+    "Anadolu rock ve Türk rock"
+   ],
+   "attributes": [
+    "release_year"
+   ],
+   "price": null
+  },
+  {
+   "key": "songs-world-pop-1",
+   "name": "Yabancı pop",
+   "category": [
+    "Müzik",
+    "Şarkılar",
+    "Şarkılar",
+    "Yabancı pop"
+   ],
+   "attributes": [
+    "release_year"
+   ],
+   "price": null
+  },
+  {
+   "key": "songs-world-pop-2",
+   "name": "Yabancı pop 2",
+   "category": [
+    "Müzik",
+    "Şarkılar",
+    "Şarkılar",
+    "Yabancı pop"
+   ],
+   "attributes": [
+    "release_year"
+   ],
+   "price": null
+  },
+  {
+   "key": "songs-world-rock-1",
+   "name": "Yabancı rock",
+   "category": [
+    "Müzik",
+    "Şarkılar",
+    "Şarkılar",
+    "Yabancı rock"
+   ],
+   "attributes": [
+    "release_year"
+   ],
+   "price": null
+  },
+  {
+   "key": "songs-world-rock-2",
+   "name": "Yabancı rock 2",
+   "category": [
+    "Müzik",
+    "Şarkılar",
+    "Şarkılar",
+    "Yabancı rock"
+   ],
+   "attributes": [
+    "release_year"
+   ],
+   "price": null
+  },
+  {
+   "key": "songs-eurovision-1",
+   "name": "Türkiye'nin Eurovision şarkıları",
+   "category": [
+    "Müzik",
+    "Şarkılar",
+    "Şarkılar",
+    "Türkiye'nin Eurovision şarkıları 1975–2012"
+   ],
+   "attributes": [
+    "release_year",
+    "eurovision_place"
+   ],
+   "price": null
+  },
+  {
+   "key": "songs-eurovision-2",
+   "name": "Türkiye'nin Eurovision şarkıları 2",
+   "category": [
+    "Müzik",
+    "Şarkılar",
+    "Şarkılar",
+    "Türkiye'nin Eurovision şarkıları 1975–2012"
+   ],
+   "attributes": [
+    "release_year",
+    "eurovision_place"
+   ],
+   "price": null
+  }
+ ],
+ "cards": [
+  {
+   "external_key": "trwiki:Hadi Bakalım (şarkı)",
+   "subject_key": "song-sezen-aksu-hadi-bakalim",
+   "deck": "songs-tr-pop-90s-1",
+   "title": "Hadi Bakalım",
+   "subtitle": "Sezen Aksu",
+   "title_lang": "tr",
+   "popularity": 80,
+   "tags": [
+    "Tür: Pop",
+    "Dil: Türkçe",
+    "Ülke: Türkiye"
+   ],
+   "source_url": "https://tr.wikipedia.org/wiki/Hadi_Bakalım_(şarkı)",
+   "release_year": "1991",
+   "sources": {
+    "release_year": "https://tr.wikipedia.org/wiki/Hadi_Bakalım_(şarkı)"
+   }
+  },
+  {
+   "external_key": "trwiki:Beni Affet (albüm)#Gir Kanıma",
+   "subject_key": "song-harun-kolcak-gir-kanima",
+   "deck": "songs-tr-pop-90s-1",
+   "title": "Gir Kanıma",
+   "subtitle": "Harun Kolçak",
+   "title_lang": "tr",
+   "popularity": 70,
+   "tags": [
+    "Tür: Pop",
+    "Dil: Türkçe",
+    "Ülke: Türkiye"
+   ],
+   "source_url": "https://tr.wikipedia.org/wiki/Beni_Affet_(albüm)",
+   "release_year": "1991",
+   "sources": {
+    "release_year": "https://tr.wikipedia.org/wiki/Beni_Affet_(albüm)"
+   }
+  },
+  {
+   "external_key": "trwiki:Odalarda Işıksızım#Odalarda Işıksızım",
+   "subject_key": "song-kayahan-odalarda-isiksizim",
+   "deck": "songs-tr-pop-90s-1",
+   "title": "Odalarda Işıksızım",
+   "subtitle": "Kayahan",
+   "title_lang": "tr",
+   "popularity": 70,
+   "tags": [
+    "Tür: Pop",
+    "Dil: Türkçe",
+    "Ülke: Türkiye"
+   ],
+   "source_url": "https://tr.wikipedia.org/wiki/Odalarda_Işıksızım",
+   "release_year": "1992",
+   "sources": {
+    "release_year": "https://tr.wikipedia.org/wiki/Odalarda_Işıksızım"
+   }
+  },
+  {
+   "external_key": "trwiki:Yaparım Bilirsin#Yaparım Bilirsin",
+   "subject_key": "song-kenan-dogulu-yaparim-bilirsin",
+   "deck": "songs-tr-pop-90s-1",
+   "title": "Yaparım Bilirsin",
+   "subtitle": "Kenan Doğulu",
+   "title_lang": "tr",
+   "popularity": 65,
+   "tags": [
+    "Tür: Pop",
+    "Dil: Türkçe",
+    "Ülke: Türkiye"
+   ],
+   "source_url": "https://tr.wikipedia.org/wiki/Yaparım_Bilirsin",
+   "release_year": "1993",
+   "sources": {
+    "release_year": "https://tr.wikipedia.org/wiki/Yaparım_Bilirsin"
+   }
+  },
+  {
+   "external_key": "trwiki:Hepsi Senin mi? (şarkı)",
+   "subject_key": "song-tarkan-hepsi-senin-mi",
+   "deck": "songs-tr-pop-90s-1",
+   "title": "Hepsi Senin mi?",
+   "subtitle": "Tarkan",
+   "title_lang": "tr",
+   "popularity": 80,
+   "tags": [
+    "Tür: Pop",
+    "Dil: Türkçe",
+    "Ülke: Türkiye"
+   ],
+   "source_url": "https://tr.wikipedia.org/wiki/Hepsi_Senin_mi?_(şarkı)",
+   "release_year": "1994",
+   "sources": {
+    "release_year": "https://tr.wikipedia.org/wiki/Hepsi_Senin_mi?_(şarkı)"
+   }
+  },
+  {
+   "external_key": "trwiki:Ben Böyle Aşk Görmedim#Aşk Beklemez",
+   "subject_key": "song-nazan-oncel-ask-beklemez",
+   "deck": "songs-tr-pop-90s-1",
+   "title": "Aşk Beklemez",
+   "subtitle": "Nazan Öncel",
+   "title_lang": "tr",
+   "popularity": 60,
+   "tags": [
+    "Tür: Pop",
+    "Dil: Türkçe",
+    "Ülke: Türkiye"
+   ],
+   "source_url": "https://tr.wikipedia.org/wiki/Ben_Böyle_Aşk_Görmedim",
+   "release_year": "1994",
+   "sources": {
+    "release_year": "https://tr.wikipedia.org/wiki/Ben_Böyle_Aşk_Görmedim"
+   }
+  },
+  {
+   "external_key": "trwiki:Mirkelam#Her Gece",
+   "subject_key": "song-mirkelam-her-gece",
+   "deck": "songs-tr-pop-90s-1",
+   "title": "Her Gece",
+   "subtitle": "Mirkelam",
+   "title_lang": "tr",
+   "popularity": 75,
+   "tags": [
+    "Tür: Pop",
+    "Dil: Türkçe",
+    "Ülke: Türkiye"
+   ],
+   "source_url": "https://tr.wikipedia.org/wiki/Mirkelam",
+   "release_year": "1995",
+   "sources": {
+    "release_year": "https://tr.wikipedia.org/wiki/Mirkelam"
+   }
+  },
+  {
+   "external_key": "trwiki:Hazırım#Hazırım",
+   "subject_key": "song-candan-ercetin-hazirim",
+   "deck": "songs-tr-pop-90s-1",
+   "title": "Hazırım",
+   "subtitle": "Candan Erçetin",
+   "title_lang": "tr",
+   "popularity": 70,
+   "tags": [
+    "Tür: Pop",
+    "Dil: Türkçe",
+    "Ülke: Türkiye"
+   ],
+   "source_url": "https://tr.wikipedia.org/wiki/Hazırım",
+   "release_year": "1995",
+   "sources": {
+    "release_year": "https://tr.wikipedia.org/wiki/Hazırım"
+   }
+  },
+  {
+   "external_key": "trwiki:Gölgede Aynı#Araba",
+   "subject_key": "song-mustafa-sandal-araba",
+   "deck": "songs-tr-pop-90s-1",
+   "title": "Araba",
+   "subtitle": "Mustafa Sandal",
+   "title_lang": "tr",
+   "popularity": 75,
+   "tags": [
+    "Tür: Pop",
+    "Dil: Türkçe",
+    "Ülke: Türkiye"
+   ],
+   "source_url": "https://tr.wikipedia.org/wiki/Gölgede_Aynı",
+   "release_year": "1996",
+   "sources": {
+    "release_year": "https://tr.wikipedia.org/wiki/Gölgede_Aynı"
+   }
+  },
+  {
+   "external_key": "trwiki:Şımarık (şarkı)",
+   "subject_key": "song-tarkan-simarik",
+   "deck": "songs-tr-pop-90s-1",
+   "title": "Şımarık",
+   "subtitle": "Tarkan",
+   "title_lang": "tr",
+   "popularity": 95,
+   "tags": [
+    "Tür: Pop",
+    "Dil: Türkçe",
+    "Ülke: Türkiye"
+   ],
+   "source_url": "https://tr.wikipedia.org/wiki/Şımarık_(şarkı)",
+   "release_year": "1997",
+   "sources": {
+    "release_year": "https://tr.wikipedia.org/wiki/Şımarık_(şarkı)"
+   }
+  },
+  {
+   "external_key": "trwiki:Erkekler (şarkı)",
+   "subject_key": "song-sezen-aksu-erkekler",
+   "deck": "songs-tr-pop-90s-1",
+   "title": "Erkekler",
+   "subtitle": "Sezen Aksu",
+   "title_lang": "tr",
+   "popularity": 70,
+   "tags": [
+    "Tür: Pop",
+    "Dil: Türkçe",
+    "Ülke: Türkiye"
+   ],
+   "source_url": "https://tr.wikipedia.org/wiki/Erkekler_(şarkı)",
+   "release_year": "1998",
+   "sources": {
+    "release_year": "https://tr.wikipedia.org/wiki/Erkekler_(şarkı)"
+   }
+  },
+  {
+   "external_key": "trwiki:Zor Kadın",
+   "subject_key": "song-sertab-erener-zor-kadin",
+   "deck": "songs-tr-pop-90s-1",
+   "title": "Zor Kadın",
+   "subtitle": "Sertab Erener",
+   "title_lang": "tr",
+   "popularity": 65,
+   "tags": [
+    "Tür: Pop",
+    "Dil: Türkçe",
+    "Ülke: Türkiye"
+   ],
+   "source_url": "https://tr.wikipedia.org/wiki/Zor_Kadın",
+   "release_year": "1999",
+   "sources": {
+    "release_year": "https://tr.wikipedia.org/wiki/Zor_Kadın"
+   }
+  },
+  {
+   "external_key": "trwiki:Sarı Saçlarından Sen Suçlusun",
+   "subject_key": "song-kayahan-sari-saclarindan-sen-suclusun",
+   "deck": "songs-tr-pop-90s-2",
+   "title": "Sarı Saçlarından Sen Suçlusun",
+   "subtitle": "Kayahan",
+   "title_lang": "tr",
+   "popularity": 75,
+   "tags": [
+    "Tür: Pop",
+    "Dil: Türkçe",
+    "Ülke: Türkiye"
+   ],
+   "source_url": "https://tr.wikipedia.org/wiki/Sarı_Saçlarından_Sen_Suçlusun",
+   "release_year": "1991",
+   "sources": {
+    "release_year": "https://tr.wikipedia.org/wiki/Sarı_Saçlarından_Sen_Suçlusun"
+   }
+  },
+  {
+   "external_key": "trwiki:Abone (albüm)#Abone",
+   "subject_key": "song-yonca-evcimik-abone",
+   "deck": "songs-tr-pop-90s-2",
+   "title": "Abone",
+   "subtitle": "Yonca Evcimik",
+   "title_lang": "tr",
+   "popularity": 70,
+   "tags": [
+    "Tür: Pop",
+    "Dil: Türkçe",
+    "Ülke: Türkiye"
+   ],
+   "source_url": "https://tr.wikipedia.org/wiki/Abone_(albüm)",
+   "release_year": "1991",
+   "sources": {
+    "release_year": "https://tr.wikipedia.org/wiki/Abone_(albüm)"
+   }
+  },
+  {
+   "external_key": "trwiki:Kıl Oldum",
+   "subject_key": "song-tarkan-kil-oldum",
+   "deck": "songs-tr-pop-90s-2",
+   "title": "Kıl Oldum",
+   "subtitle": "Tarkan",
+   "title_lang": "tr",
+   "popularity": 60,
+   "tags": [
+    "Tür: Pop",
+    "Dil: Türkçe",
+    "Ülke: Türkiye"
+   ],
+   "source_url": "https://tr.wikipedia.org/wiki/Kıl_Oldum",
+   "release_year": "1992",
+   "sources": {
+    "release_year": "https://tr.wikipedia.org/wiki/Kıl_Oldum"
+   }
+  },
+  {
+   "external_key": "trwiki:Deli Kızın Türküsü#Küçüğüm",
+   "subject_key": "song-sezen-aksu-kucugum",
+   "deck": "songs-tr-pop-90s-2",
+   "title": "Küçüğüm",
+   "subtitle": "Sezen Aksu",
+   "title_lang": "tr",
+   "popularity": 80,
+   "tags": [
+    "Tür: Pop",
+    "Dil: Türkçe",
+    "Ülke: Türkiye"
+   ],
+   "source_url": "https://tr.wikipedia.org/wiki/Deli_Kızın_Türküsü",
+   "release_year": "1993",
+   "sources": {
+    "release_year": "https://tr.wikipedia.org/wiki/Deli_Kızın_Türküsü"
+   }
+  },
+  {
+   "external_key": "trwiki:Med Cezir (Levent Yüksel albümü)#Med Cezir",
+   "subject_key": "song-levent-yuksel-med-cezir",
+   "deck": "songs-tr-pop-90s-2",
+   "title": "Med Cezir",
+   "subtitle": "Levent Yüksel",
+   "title_lang": "tr",
+   "popularity": 60,
+   "tags": [
+    "Tür: Pop",
+    "Dil: Türkçe",
+    "Ülke: Türkiye"
+   ],
+   "source_url": "https://tr.wikipedia.org/wiki/Med_Cezir_(Levent_Yüksel_albümü)",
+   "release_year": "1993",
+   "sources": {
+    "release_year": "https://tr.wikipedia.org/wiki/Med_Cezir_(Levent_Yüksel_albümü)"
+   }
+  },
+  {
+   "external_key": "trwiki:Burak Kut#Benimle Oynama",
+   "subject_key": "song-burak-kut-benimle-oynama",
+   "deck": "songs-tr-pop-90s-2",
+   "title": "Benimle Oynama",
+   "subtitle": "Burak Kut",
+   "title_lang": "tr",
+   "popularity": 65,
+   "tags": [
+    "Tür: Pop",
+    "Dil: Türkçe",
+    "Ülke: Türkiye"
+   ],
+   "source_url": "https://tr.wikipedia.org/wiki/Burak_Kut",
+   "release_year": "1994",
+   "sources": {
+    "release_year": "https://tr.wikipedia.org/wiki/Burak_Kut"
+   }
+  },
+  {
+   "external_key": "trwiki:Aşk İçin#Karabiberim",
+   "subject_key": "song-serdar-ortac-karabiberim",
+   "deck": "songs-tr-pop-90s-2",
+   "title": "Karabiberim",
+   "subtitle": "Serdar Ortaç",
+   "title_lang": "tr",
+   "popularity": 70,
+   "tags": [
+    "Tür: Pop",
+    "Dil: Türkçe",
+    "Ülke: Türkiye"
+   ],
+   "source_url": "https://tr.wikipedia.org/wiki/Aşk_İçin",
+   "release_year": "1994",
+   "sources": {
+    "release_year": "https://tr.wikipedia.org/wiki/Aşk_İçin"
+   }
+  },
+  {
+   "external_key": "trwiki:Sonuna Kadar#Sonuna Kadar",
+   "subject_key": "song-ferda-anil-yarkin-sonuna-kadar",
+   "deck": "songs-tr-pop-90s-2",
+   "title": "Sonuna Kadar",
+   "subtitle": "Ferda Anıl Yarkın",
+   "title_lang": "tr",
+   "popularity": 65,
+   "tags": [
+    "Tür: Pop",
+    "Dil: Türkçe",
+    "Ülke: Türkiye"
+   ],
+   "source_url": "https://tr.wikipedia.org/wiki/Sonuna_Kadar",
+   "release_year": "1995",
+   "sources": {
+    "release_year": "https://tr.wikipedia.org/wiki/Sonuna_Kadar"
+   }
+  },
+  {
+   "external_key": "trwiki:Be Adam (şarkı)",
+   "subject_key": "song-gulsen-be-adam",
+   "deck": "songs-tr-pop-90s-2",
+   "title": "Be Adam",
+   "subtitle": "Gülşen",
+   "title_lang": "tr",
+   "popularity": 65,
+   "tags": [
+    "Tür: Pop",
+    "Dil: Türkçe",
+    "Ülke: Türkiye"
+   ],
+   "source_url": "https://tr.wikipedia.org/wiki/Be_Adam_(şarkı)",
+   "release_year": "1996",
+   "sources": {
+    "release_year": "https://tr.wikipedia.org/wiki/Be_Adam_(şarkı)"
+   }
+  },
+  {
+   "external_key": "trwiki:İkimizin Yerine (şarkı)",
+   "subject_key": "song-tarkan-ikimizin-yerine",
+   "deck": "songs-tr-pop-90s-2",
+   "title": "İkimizin Yerine",
+   "subtitle": "Tarkan",
+   "title_lang": "tr",
+   "popularity": 65,
+   "tags": [
+    "Tür: Pop",
+    "Dil: Türkçe",
+    "Ülke: Türkiye"
+   ],
+   "source_url": "https://tr.wikipedia.org/wiki/İkimizin_Yerine_(şarkı)",
+   "release_year": "1997",
+   "sources": {
+    "release_year": "https://tr.wikipedia.org/wiki/İkimizin_Yerine_(şarkı)"
+   }
+  },
+  {
+   "external_key": "trwiki:Detay (albüm)#Aya Benzer",
+   "subject_key": "song-mustafa-sandal-aya-benzer",
+   "deck": "songs-tr-pop-90s-2",
+   "title": "Aya Benzer",
+   "subtitle": "Mustafa Sandal",
+   "title_lang": "tr",
+   "popularity": 70,
+   "tags": [
+    "Tür: Pop",
+    "Dil: Türkçe",
+    "Ülke: Türkiye"
+   ],
+   "source_url": "https://tr.wikipedia.org/wiki/Detay_(albüm)",
+   "release_year": "1998",
+   "sources": {
+    "release_year": "https://tr.wikipedia.org/wiki/Detay_(albüm)"
+   }
+  },
+  {
+   "external_key": "trwiki:Sarı Odalar",
+   "subject_key": "song-sezen-aksu-sari-odalar",
+   "deck": "songs-tr-pop-90s-2",
+   "title": "Sarı Odalar",
+   "subtitle": "Sezen Aksu",
+   "title_lang": "tr",
+   "popularity": 65,
+   "tags": [
+    "Tür: Pop",
+    "Dil: Türkçe",
+    "Ülke: Türkiye"
+   ],
+   "source_url": "https://tr.wikipedia.org/wiki/Sarı_Odalar",
+   "release_year": "1999",
+   "sources": {
+    "release_year": "https://tr.wikipedia.org/wiki/Sarı_Odalar"
+   }
+  },
+  {
+   "external_key": "trwiki:Senden İbaret#Yalanın Batsın",
+   "subject_key": "song-hande-yener-yalanin-batsin",
+   "deck": "songs-tr-pop-2000s-1",
+   "title": "Yalanın Batsın",
+   "subtitle": "Hande Yener",
+   "title_lang": "tr",
+   "popularity": 70,
+   "tags": [
+    "Tür: Pop",
+    "Dil: Türkçe",
+    "Ülke: Türkiye"
+   ],
+   "source_url": "https://tr.wikipedia.org/wiki/Senden_İbaret",
+   "release_year": "2000",
+   "sources": {
+    "release_year": "https://tr.wikipedia.org/wiki/Senden_İbaret"
+   }
+  },
+  {
+   "external_key": "trwiki:Şarkı Söylemek Lazım (albüm)#Şarkı Söylemek Lazım",
+   "subject_key": "song-sezen-aksu-sarki-soylemek-lazim",
+   "deck": "songs-tr-pop-2000s-1",
+   "title": "Şarkı Söylemek Lazım",
+   "subtitle": "Sezen Aksu",
+   "title_lang": "tr",
+   "popularity": 70,
+   "tags": [
+    "Tür: Pop",
+    "Dil: Türkçe",
+    "Ülke: Türkiye"
+   ],
+   "source_url": "https://tr.wikipedia.org/wiki/Şarkı_Söylemek_Lazım_(albüm)",
+   "release_year": "2002",
+   "sources": {
+    "release_year": "https://tr.wikipedia.org/wiki/Şarkı_Söylemek_Lazım_(albüm)"
+   }
+  },
+  {
+   "external_key": "trwiki:Dudu (şarkı)",
+   "subject_key": "song-tarkan-dudu",
+   "deck": "songs-tr-pop-2000s-1",
+   "title": "Dudu",
+   "subtitle": "Tarkan",
+   "title_lang": "tr",
+   "popularity": 85,
+   "tags": [
+    "Tür: Pop",
+    "Dil: Türkçe",
+    "Ülke: Türkiye"
+   ],
+   "source_url": "https://tr.wikipedia.org/wiki/Dudu_(şarkı)",
+   "release_year": "2003",
+   "sources": {
+    "release_year": "https://tr.wikipedia.org/wiki/Dudu_(şarkı)"
+   }
+  },
+  {
+   "external_key": "trwiki:Afedersin",
+   "subject_key": "song-demet-akalin-afedersin",
+   "deck": "songs-tr-pop-2000s-1",
+   "title": "Afedersin",
+   "subtitle": "Demet Akalın",
+   "title_lang": "tr",
+   "popularity": 70,
+   "tags": [
+    "Tür: Pop",
+    "Dil: Türkçe",
+    "Ülke: Türkiye"
+   ],
+   "source_url": "https://tr.wikipedia.org/wiki/Afedersin",
+   "release_year": "2006",
+   "sources": {
+    "release_year": "https://tr.wikipedia.org/wiki/Afedersin"
+   }
+  },
+  {
+   "external_key": "trwiki:Mustafa Ceceli (albüm)#Limon Çiçekleri",
+   "subject_key": "song-mustafa-ceceli-limon-cicekleri",
+   "deck": "songs-tr-pop-2000s-1",
+   "title": "Limon Çiçekleri",
+   "subtitle": "Mustafa Ceceli",
+   "title_lang": "tr",
+   "popularity": 70,
+   "tags": [
+    "Tür: Pop",
+    "Dil: Türkçe",
+    "Ülke: Türkiye"
+   ],
+   "source_url": "https://tr.wikipedia.org/wiki/Mustafa_Ceceli_(albüm)",
+   "release_year": "2009",
+   "sources": {
+    "release_year": "https://tr.wikipedia.org/wiki/Mustafa_Ceceli_(albüm)"
+   }
+  },
+  {
+   "external_key": "trwiki:Yakar Geçerim",
+   "subject_key": "song-ajda-pekkan-yakar-gecerim",
+   "deck": "songs-tr-pop-2000s-1",
+   "title": "Yakar Geçerim",
+   "subtitle": "Ajda Pekkan",
+   "title_lang": "tr",
+   "popularity": 70,
+   "tags": [
+    "Tür: Pop",
+    "Dil: Türkçe",
+    "Ülke: Türkiye"
+   ],
+   "source_url": "https://tr.wikipedia.org/wiki/Yakar_Geçerim",
+   "release_year": "2011",
+   "sources": {
+    "release_year": "https://tr.wikipedia.org/wiki/Yakar_Geçerim"
+   }
+  },
+  {
+   "external_key": "trwiki:Merve Özbey#Duman",
+   "subject_key": "song-merve-ozbey-duman",
+   "deck": "songs-tr-pop-2000s-1",
+   "title": "Duman",
+   "subtitle": "Merve Özbey",
+   "title_lang": "tr",
+   "popularity": 65,
+   "tags": [
+    "Tür: Pop",
+    "Dil: Türkçe",
+    "Ülke: Türkiye"
+   ],
+   "source_url": "https://tr.wikipedia.org/wiki/Merve_Özbey",
+   "release_year": "2012",
+   "sources": {
+    "release_year": "https://tr.wikipedia.org/wiki/Merve_Özbey"
+   }
+  },
+  {
+   "external_key": "trwiki:Yeni Ay (albüm)#Vaziyetler",
+   "subject_key": "song-sila-vaziyetler",
+   "deck": "songs-tr-pop-2000s-1",
+   "title": "Vaziyetler",
+   "subtitle": "Sıla",
+   "title_lang": "tr",
+   "popularity": 70,
+   "tags": [
+    "Tür: Pop",
+    "Dil: Türkçe",
+    "Ülke: Türkiye"
+   ],
+   "source_url": "https://tr.wikipedia.org/wiki/Yeni_Ay_(albüm)",
+   "release_year": "2014",
+   "sources": {
+    "release_year": "https://tr.wikipedia.org/wiki/Yeni_Ay_(albüm)"
+   }
+  },
+  {
+   "external_key": "trwiki:Bangır Bangır (şarkı)",
+   "subject_key": "song-gulsen-bangir-bangir",
+   "deck": "songs-tr-pop-2000s-1",
+   "title": "Bangır Bangır",
+   "subtitle": "Gülşen",
+   "title_lang": "tr",
+   "popularity": 80,
+   "tags": [
+    "Tür: Pop",
+    "Dil: Türkçe",
+    "Ülke: Türkiye"
+   ],
+   "source_url": "https://tr.wikipedia.org/wiki/Bangır_Bangır_(şarkı)",
+   "release_year": "2015",
+   "sources": {
+    "release_year": "https://tr.wikipedia.org/wiki/Bangır_Bangır_(şarkı)"
+   }
+  },
+  {
+   "external_key": "trwiki:Cevapsız Çınlama",
+   "subject_key": "song-aleyna-tilki-cevapsiz-cinlama",
+   "deck": "songs-tr-pop-2000s-1",
+   "title": "Cevapsız Çınlama",
+   "subtitle": "Aleyna Tilki ve Emrah Karaduman",
+   "title_lang": "tr",
+   "popularity": 75,
+   "tags": [
+    "Tür: Pop",
+    "Dil: Türkçe",
+    "Ülke: Türkiye"
+   ],
+   "source_url": "https://tr.wikipedia.org/wiki/Cevapsız_Çınlama",
+   "release_year": "2016",
+   "sources": {
+    "release_year": "https://tr.wikipedia.org/wiki/Cevapsız_Çınlama"
+   }
+  },
+  {
+   "external_key": "trwiki:Öyle Kolaysa",
+   "subject_key": "song-mabel-matiz-oyle-kolaysa",
+   "deck": "songs-tr-pop-2000s-1",
+   "title": "Öyle Kolaysa",
+   "subtitle": "Mabel Matiz",
+   "title_lang": "tr",
+   "popularity": 70,
+   "tags": [
+    "Tür: Pop",
+    "Dil: Türkçe",
+    "Ülke: Türkiye"
+   ],
+   "source_url": "https://tr.wikipedia.org/wiki/Öyle_Kolaysa",
+   "release_year": "2018",
+   "sources": {
+    "release_year": "https://tr.wikipedia.org/wiki/Öyle_Kolaysa"
+   }
+  },
+  {
+   "external_key": "trwiki:Geççek",
+   "subject_key": "song-tarkan-geccek",
+   "deck": "songs-tr-pop-2000s-1",
+   "title": "Geççek",
+   "subtitle": "Tarkan",
+   "title_lang": "tr",
+   "popularity": 70,
+   "tags": [
+    "Tür: Pop",
+    "Dil: Türkçe",
+    "Ülke: Türkiye"
+   ],
+   "source_url": "https://tr.wikipedia.org/wiki/Geççek",
+   "release_year": "2022",
+   "sources": {
+    "release_year": "https://tr.wikipedia.org/wiki/Geççek"
+   }
+  },
+  {
+   "external_key": "trwiki:Kuzu Kuzu",
+   "subject_key": "song-tarkan-kuzu-kuzu",
+   "deck": "songs-tr-pop-2000s-2",
+   "title": "Kuzu Kuzu",
+   "subtitle": "Tarkan",
+   "title_lang": "tr",
+   "popularity": 85,
+   "tags": [
+    "Tür: Pop",
+    "Dil: Türkçe",
+    "Ülke: Türkiye"
+   ],
+   "source_url": "https://tr.wikipedia.org/wiki/Kuzu_Kuzu",
+   "release_year": "2001",
+   "sources": {
+    "release_year": "https://tr.wikipedia.org/wiki/Kuzu_Kuzu"
+   }
+  },
+  {
+   "external_key": "trwiki:Kırmızı (şarkı)",
+   "subject_key": "song-hande-yener-kirmizi",
+   "deck": "songs-tr-pop-2000s-2",
+   "title": "Kırmızı",
+   "subtitle": "Hande Yener",
+   "title_lang": "tr",
+   "popularity": 65,
+   "tags": [
+    "Tür: Pop",
+    "Dil: Türkçe",
+    "Ülke: Türkiye"
+   ],
+   "source_url": "https://tr.wikipedia.org/wiki/Kırmızı_(şarkı)",
+   "release_year": "2004",
+   "sources": {
+    "release_year": "https://tr.wikipedia.org/wiki/Kırmızı_(şarkı)"
+   }
+  },
+  {
+   "external_key": "trwiki:Çakkıdı",
+   "subject_key": "song-kenan-dogulu-cakkidi",
+   "deck": "songs-tr-pop-2000s-2",
+   "title": "Çakkıdı",
+   "subtitle": "Kenan Doğulu",
+   "title_lang": "tr",
+   "popularity": 75,
+   "tags": [
+    "Tür: Pop",
+    "Dil: Türkçe",
+    "Ülke: Türkiye"
+   ],
+   "source_url": "https://tr.wikipedia.org/wiki/Çakkıdı",
+   "release_year": "2006",
+   "sources": {
+    "release_year": "https://tr.wikipedia.org/wiki/Çakkıdı"
+   }
+  },
+  {
+   "external_key": "trwiki:Öp (şarkı)",
+   "subject_key": "song-tarkan-op",
+   "deck": "songs-tr-pop-2000s-2",
+   "title": "Öp",
+   "subtitle": "Tarkan",
+   "title_lang": "tr",
+   "popularity": 70,
+   "tags": [
+    "Tür: Pop",
+    "Dil: Türkçe",
+    "Ülke: Türkiye"
+   ],
+   "source_url": "https://tr.wikipedia.org/wiki/Öp_(şarkı)",
+   "release_year": "2010",
+   "sources": {
+    "release_year": "https://tr.wikipedia.org/wiki/Öp_(şarkı)"
+   }
+  },
+  {
+   "external_key": "trwiki:Bir Güzellik Yap (şarkı)",
+   "subject_key": "song-murat-dalkilic-bir-guzellik-yap",
+   "deck": "songs-tr-pop-2000s-2",
+   "title": "Bir Güzellik Yap",
+   "subtitle": "Murat Dalkılıç",
+   "title_lang": "tr",
+   "popularity": 65,
+   "tags": [
+    "Tür: Pop",
+    "Dil: Türkçe",
+    "Ülke: Türkiye"
+   ],
+   "source_url": "https://tr.wikipedia.org/wiki/Bir_Güzellik_Yap_(şarkı)",
+   "release_year": "2012",
+   "sources": {
+    "release_year": "https://tr.wikipedia.org/wiki/Bir_Güzellik_Yap_(şarkı)"
+   }
+  },
+  {
+   "external_key": "trwiki:Prenses (şarkı)",
+   "subject_key": "song-hadise-prenses",
+   "deck": "songs-tr-pop-2000s-2",
+   "title": "Prenses",
+   "subtitle": "Hadise",
+   "title_lang": "tr",
+   "popularity": 65,
+   "tags": [
+    "Tür: Pop",
+    "Dil: Türkçe"
+   ],
+   "source_url": "https://tr.wikipedia.org/wiki/Prenses_(şarkı)",
+   "release_year": "2014",
+   "sources": {
+    "release_year": "https://tr.wikipedia.org/wiki/Prenses_(şarkı)"
+   }
+  },
+  {
+   "external_key": "trwiki:Sen Sevda Mısın",
+   "subject_key": "song-buray-sen-sevda-misin",
+   "deck": "songs-tr-pop-2000s-2",
+   "title": "Sen Sevda Mısın",
+   "subtitle": "Buray",
+   "title_lang": "tr",
+   "popularity": 65,
+   "tags": [
+    "Tür: Pop",
+    "Dil: Türkçe",
+    "Ülke: Türkiye"
+   ],
+   "source_url": "https://tr.wikipedia.org/wiki/Sen_Sevda_Mısın",
+   "release_year": "2015",
+   "sources": {
+    "release_year": "https://tr.wikipedia.org/wiki/Sen_Sevda_Mısın"
+   }
+  },
+  {
+   "external_key": "trwiki:Yan Benimle",
+   "subject_key": "song-sila-yan-benimle",
+   "deck": "songs-tr-pop-2000s-2",
+   "title": "Yan Benimle",
+   "subtitle": "Sıla",
+   "title_lang": "tr",
+   "popularity": 60,
+   "tags": [
+    "Tür: Pop",
+    "Dil: Türkçe",
+    "Ülke: Türkiye"
+   ],
+   "source_url": "https://tr.wikipedia.org/wiki/Yan_Benimle",
+   "release_year": "2016",
+   "sources": {
+    "release_year": "https://tr.wikipedia.org/wiki/Yan_Benimle"
+   }
+  },
+  {
+   "external_key": "trwiki:Janti (şarkı)",
+   "subject_key": "song-murat-boz-janti",
+   "deck": "songs-tr-pop-2000s-2",
+   "title": "Janti",
+   "subtitle": "Murat Boz",
+   "title_lang": "tr",
+   "popularity": 65,
+   "tags": [
+    "Tür: Pop",
+    "Dil: Türkçe",
+    "Ülke: Türkiye"
+   ],
+   "source_url": "https://tr.wikipedia.org/wiki/Janti_(şarkı)",
+   "release_year": "2016",
+   "sources": {
+    "release_year": "https://tr.wikipedia.org/wiki/Janti_(şarkı)"
+   }
+  },
+  {
+   "external_key": "trwiki:Çok Çok",
+   "subject_key": "song-edis-cok-cok",
+   "deck": "songs-tr-pop-2000s-2",
+   "title": "Çok Çok",
+   "subtitle": "Edis",
+   "title_lang": "tr",
+   "popularity": 70,
+   "tags": [
+    "Tür: Pop",
+    "Dil: Türkçe",
+    "Ülke: Türkiye"
+   ],
+   "source_url": "https://tr.wikipedia.org/wiki/Çok_Çok",
+   "release_year": "2017",
+   "sources": {
+    "release_year": "https://tr.wikipedia.org/wiki/Çok_Çok"
+   }
+  },
+  {
+   "external_key": "trwiki:Aşkın Olayım",
+   "subject_key": "song-simge-askin-olayim",
+   "deck": "songs-tr-pop-2000s-2",
+   "title": "Aşkın Olayım",
+   "subtitle": "Simge",
+   "title_lang": "tr",
+   "popularity": 70,
+   "tags": [
+    "Tür: Pop",
+    "Dil: Türkçe",
+    "Ülke: Türkiye"
+   ],
+   "source_url": "https://tr.wikipedia.org/wiki/Aşkın_Olayım",
+   "release_year": "2018",
+   "sources": {
+    "release_year": "https://tr.wikipedia.org/wiki/Aşkın_Olayım"
+   }
+  },
+  {
+   "external_key": "trwiki:Semicenk#Pişman Değilim",
+   "subject_key": "song-semicenk-pisman-degilim",
+   "deck": "songs-tr-pop-2000s-2",
+   "title": "Pişman Değilim",
+   "subtitle": "Semicenk ve Doğu Swag",
+   "title_lang": "tr",
+   "popularity": 70,
+   "tags": [
+    "Tür: Pop",
+    "Dil: Türkçe",
+    "Ülke: Türkiye"
+   ],
+   "source_url": "https://tr.wikipedia.org/wiki/Semicenk",
+   "release_year": "2023",
+   "sources": {
+    "release_year": "https://tr.wikipedia.org/wiki/Semicenk"
+   }
+  },
+  {
+   "external_key": "trwiki:Orhan Gencebay diskografisi#Bir Teselli Ver",
+   "subject_key": "song-orhan-gencebay-bir-teselli-ver",
+   "deck": "songs-arabesk-1",
+   "title": "Bir Teselli Ver",
+   "subtitle": "Orhan Gencebay",
+   "title_lang": "tr",
+   "popularity": 75,
+   "tags": [
+    "Tür: Arabesk",
+    "Dil: Türkçe",
+    "Ülke: Türkiye"
+   ],
+   "source_url": "https://tr.wikipedia.org/wiki/Orhan_Gencebay_diskografisi",
+   "release_year": "1971",
+   "sources": {
+    "release_year": "https://tr.wikipedia.org/wiki/Orhan_Gencebay_diskografisi"
+   }
+  },
+  {
+   "external_key": "trwiki:Orhan Gencebay diskografisi#Batsın Bu Dünya",
+   "subject_key": "song-orhan-gencebay-batsin-bu-dunya",
+   "deck": "songs-arabesk-1",
+   "title": "Batsın Bu Dünya",
+   "subtitle": "Orhan Gencebay",
+   "title_lang": "tr",
+   "popularity": 85,
+   "tags": [
+    "Tür: Arabesk",
+    "Dil: Türkçe",
+    "Ülke: Türkiye"
+   ],
+   "source_url": "https://tr.wikipedia.org/wiki/Orhan_Gencebay_diskografisi",
+   "release_year": "1975",
+   "sources": {
+    "release_year": "https://tr.wikipedia.org/wiki/Orhan_Gencebay_diskografisi"
+   }
+  },
+  {
+   "external_key": "trwiki:Huzurum Kalmadı (albüm)#Huzurum Kalmadı",
+   "subject_key": "song-ferdi-tayfur-huzurum-kalmadi",
+   "deck": "songs-arabesk-1",
+   "title": "Huzurum Kalmadı",
+   "subtitle": "Ferdi Tayfur",
+   "title_lang": "tr",
+   "popularity": 70,
+   "tags": [
+    "Tür: Arabesk",
+    "Dil: Türkçe",
+    "Ülke: Türkiye"
+   ],
+   "source_url": "https://tr.wikipedia.org/wiki/Huzurum_Kalmadı_(albüm)",
+   "release_year": "1976",
+   "sources": {
+    "release_year": "https://tr.wikipedia.org/wiki/Huzurum_Kalmadı_(albüm)"
+   }
+  },
+  {
+   "external_key": "trwiki:Tanrı İstemezse (albüm)#Tanrı İstemezse",
+   "subject_key": "song-muslum-gurses-tanri-istemezse",
+   "deck": "songs-arabesk-1",
+   "title": "Tanrı İstemezse",
+   "subtitle": "Müslüm Gürses",
+   "title_lang": "tr",
+   "popularity": 70,
+   "tags": [
+    "Tür: Arabesk",
+    "Dil: Türkçe",
+    "Ülke: Türkiye"
+   ],
+   "source_url": "https://tr.wikipedia.org/wiki/Tanrı_İstemezse_(albüm)",
+   "release_year": "1982",
+   "sources": {
+    "release_year": "https://tr.wikipedia.org/wiki/Tanrı_İstemezse_(albüm)"
+   }
+  },
+  {
+   "external_key": "trwiki:Mavi Mavi#Mavi Mavi",
+   "subject_key": "song-ibrahim-tatlises-mavi-mavi",
+   "deck": "songs-arabesk-1",
+   "title": "Mavi Mavi",
+   "subtitle": "İbrahim Tatlıses",
+   "title_lang": "tr",
+   "popularity": 80,
+   "tags": [
+    "Tür: Fantezi",
+    "Dil: Türkçe",
+    "Ülke: Türkiye"
+   ],
+   "source_url": "https://tr.wikipedia.org/wiki/Mavi_Mavi",
+   "release_year": "1985",
+   "sources": {
+    "release_year": "https://tr.wikipedia.org/wiki/Mavi_Mavi"
+   }
+  },
+  {
+   "external_key": "trwiki:Acıların Kadını#Acıların Kadını",
+   "subject_key": "song-bergen-acilarin-kadini",
+   "deck": "songs-arabesk-1",
+   "title": "Acıların Kadını",
+   "subtitle": "Bergen",
+   "title_lang": "tr",
+   "popularity": 75,
+   "tags": [
+    "Tür: Arabesk",
+    "Dil: Türkçe",
+    "Ülke: Türkiye"
+   ],
+   "source_url": "https://tr.wikipedia.org/wiki/Acıların_Kadını",
+   "release_year": "1986",
+   "sources": {
+    "release_year": "https://tr.wikipedia.org/wiki/Acıların_Kadını"
+   }
+  },
+  {
+   "external_key": "trwiki:Haram Oldu (albüm)#Haram Oldu",
+   "subject_key": "song-ferdi-tayfur-haram-oldu",
+   "deck": "songs-arabesk-1",
+   "title": "Haram Oldu",
+   "subtitle": "Ferdi Tayfur",
+   "title_lang": "tr",
+   "popularity": 60,
+   "tags": [
+    "Tür: Arabesk",
+    "Dil: Türkçe",
+    "Ülke: Türkiye"
+   ],
+   "source_url": "https://tr.wikipedia.org/wiki/Haram_Oldu_(albüm)",
+   "release_year": "1986",
+   "sources": {
+    "release_year": "https://tr.wikipedia.org/wiki/Haram_Oldu_(albüm)"
+   }
+  },
+  {
+   "external_key": "trwiki:'89 Ağlamak İstiyorum / Anılar#Ağlamak İstiyorum",
+   "subject_key": "song-coskun-sabah-aglamak-istiyorum",
+   "deck": "songs-arabesk-1",
+   "title": "Ağlamak İstiyorum",
+   "subtitle": "Coşkun Sabah",
+   "title_lang": "tr",
+   "popularity": 60,
+   "tags": [
+    "Tür: Arabesk",
+    "Dil: Türkçe",
+    "Ülke: Türkiye"
+   ],
+   "source_url": "https://tr.wikipedia.org/wiki/'89_Ağlamak_İstiyorum_/_Anılar",
+   "release_year": "1989",
+   "sources": {
+    "release_year": "https://tr.wikipedia.org/wiki/'89_Ağlamak_İstiyorum_/_Anılar"
+   }
+  },
+  {
+   "external_key": "trwiki:Haydi Söyle (albüm)#Haydi Söyle",
+   "subject_key": "song-ibrahim-tatlises-haydi-soyle",
+   "deck": "songs-arabesk-1",
+   "title": "Haydi Söyle",
+   "subtitle": "İbrahim Tatlıses",
+   "title_lang": "tr",
+   "popularity": 80,
+   "tags": [
+    "Tür: Fantezi",
+    "Dil: Türkçe",
+    "Ülke: Türkiye"
+   ],
+   "source_url": "https://tr.wikipedia.org/wiki/Haydi_Söyle_(albüm)",
+   "release_year": "1994",
+   "sources": {
+    "release_year": "https://tr.wikipedia.org/wiki/Haydi_Söyle_(albüm)"
+   }
+  },
+  {
+   "external_key": "trwiki:Ben Daha Büyümedim#Fırtınalar",
+   "subject_key": "song-ebru-gundes-firtinalar",
+   "deck": "songs-arabesk-1",
+   "title": "Fırtınalar",
+   "subtitle": "Ebru Gündeş",
+   "title_lang": "tr",
+   "popularity": 70,
+   "tags": [
+    "Tür: Fantezi",
+    "Dil: Türkçe",
+    "Ülke: Türkiye"
+   ],
+   "source_url": "https://tr.wikipedia.org/wiki/Ben_Daha_Büyümedim",
+   "release_year": "1995",
+   "sources": {
+    "release_year": "https://tr.wikipedia.org/wiki/Ben_Daha_Büyümedim"
+   }
+  },
+  {
+   "external_key": "trwiki:Usta / Ne Yazar#Usta",
+   "subject_key": "song-muslum-gurses-usta",
+   "deck": "songs-arabesk-1",
+   "title": "Usta",
+   "subtitle": "Müslüm Gürses",
+   "title_lang": "tr",
+   "popularity": 65,
+   "tags": [
+    "Tür: Arabesk",
+    "Dil: Türkçe",
+    "Ülke: Türkiye"
+   ],
+   "source_url": "https://tr.wikipedia.org/wiki/Usta_/_Ne_Yazar",
+   "release_year": "1997",
+   "sources": {
+    "release_year": "https://tr.wikipedia.org/wiki/Usta_/_Ne_Yazar"
+   }
+  },
+  {
+   "external_key": "trwiki:Mahsun Kırmızıgül#Sarı Sarı",
+   "subject_key": "song-mahsun-kirmizigul-sari-sari",
+   "deck": "songs-arabesk-1",
+   "title": "Sarı Sarı",
+   "subtitle": "Mahsun Kırmızıgül",
+   "title_lang": "tr",
+   "popularity": 65,
+   "tags": [
+    "Tür: Fantezi",
+    "Dil: Türkçe",
+    "Ülke: Türkiye"
+   ],
+   "source_url": "https://tr.wikipedia.org/wiki/Mahsun_Kırmızıgül",
+   "release_year": "2004",
+   "sources": {
+    "release_year": "https://tr.wikipedia.org/wiki/Mahsun_Kırmızıgül"
+   }
+  },
+  {
+   "external_key": "trwiki:Orhan Gencebay diskografisi#Hor Görme Garibi",
+   "subject_key": "song-orhan-gencebay-hor-gorme-garibi",
+   "deck": "songs-arabesk-2",
+   "title": "Hor Görme Garibi",
+   "subtitle": "Orhan Gencebay",
+   "title_lang": "tr",
+   "popularity": 65,
+   "tags": [
+    "Tür: Arabesk",
+    "Dil: Türkçe",
+    "Ülke: Türkiye"
+   ],
+   "source_url": "https://tr.wikipedia.org/wiki/Orhan_Gencebay_diskografisi",
+   "release_year": "1971",
+   "sources": {
+    "release_year": "https://tr.wikipedia.org/wiki/Orhan_Gencebay_diskografisi"
+   }
+  },
+  {
+   "external_key": "trwiki:Orhan Gencebay diskografisi#Hatasız Kul Olmaz",
+   "subject_key": "song-orhan-gencebay-hatasiz-kul-olmaz",
+   "deck": "songs-arabesk-2",
+   "title": "Hatasız Kul Olmaz",
+   "subtitle": "Orhan Gencebay",
+   "title_lang": "tr",
+   "popularity": 80,
+   "tags": [
+    "Tür: Arabesk",
+    "Dil: Türkçe",
+    "Ülke: Türkiye"
+   ],
+   "source_url": "https://tr.wikipedia.org/wiki/Orhan_Gencebay_diskografisi",
+   "release_year": "1976",
+   "sources": {
+    "release_year": "https://tr.wikipedia.org/wiki/Orhan_Gencebay_diskografisi"
+   }
+  },
+  {
+   "external_key": "trwiki:Islak Mendil (Ümit Besen albümü)#Islak Mendil",
+   "subject_key": "song-umit-besen-islak-mendil",
+   "deck": "songs-arabesk-2",
+   "title": "Islak Mendil",
+   "subtitle": "Ümit Besen",
+   "title_lang": "tr",
+   "popularity": 60,
+   "tags": [
+    "Tür: Arabesk",
+    "Dil: Türkçe",
+    "Ülke: Türkiye"
+   ],
+   "source_url": "https://tr.wikipedia.org/wiki/Islak_Mendil_(Ümit_Besen_albümü)",
+   "release_year": "1981",
+   "sources": {
+    "release_year": "https://tr.wikipedia.org/wiki/Islak_Mendil_(Ümit_Besen_albümü)"
+   }
+  },
+  {
+   "external_key": "trwiki:Dil Yarası#Dil Yarası",
+   "subject_key": "song-orhan-gencebay-dil-yarasi",
+   "deck": "songs-arabesk-2",
+   "title": "Dil Yarası",
+   "subtitle": "Orhan Gencebay",
+   "title_lang": "tr",
+   "popularity": 65,
+   "tags": [
+    "Tür: Arabesk",
+    "Dil: Türkçe",
+    "Ülke: Türkiye"
+   ],
+   "source_url": "https://tr.wikipedia.org/wiki/Dil_Yarası",
+   "release_year": "1984",
+   "sources": {
+    "release_year": "https://tr.wikipedia.org/wiki/Dil_Yarası"
+   }
+  },
+  {
+   "external_key": "trwiki:Güldür Yüzümü (albüm)#Güldür Yüzümü",
+   "subject_key": "song-muslum-gurses-guldur-yuzumu",
+   "deck": "songs-arabesk-2",
+   "title": "Güldür Yüzümü",
+   "subtitle": "Müslüm Gürses",
+   "title_lang": "tr",
+   "popularity": 65,
+   "tags": [
+    "Tür: Arabesk",
+    "Dil: Türkçe",
+    "Ülke: Türkiye"
+   ],
+   "source_url": "https://tr.wikipedia.org/wiki/Güldür_Yüzümü_(albüm)",
+   "release_year": "1985",
+   "sources": {
+    "release_year": "https://tr.wikipedia.org/wiki/Güldür_Yüzümü_(albüm)"
+   }
+  },
+  {
+   "external_key": "trwiki:Küskünüm (albüm)#Küskünüm",
+   "subject_key": "song-muslum-gurses-kuskunum",
+   "deck": "songs-arabesk-2",
+   "title": "Küskünüm",
+   "subtitle": "Müslüm Gürses",
+   "title_lang": "tr",
+   "popularity": 70,
+   "tags": [
+    "Tür: Arabesk",
+    "Dil: Türkçe",
+    "Ülke: Türkiye"
+   ],
+   "source_url": "https://tr.wikipedia.org/wiki/Küskünüm_(albüm)",
+   "release_year": "1986",
+   "sources": {
+    "release_year": "https://tr.wikipedia.org/wiki/Küskünüm_(albüm)"
+   }
+  },
+  {
+   "external_key": "trwiki:Fosforlu Cevriyem (albüm)#Fosforlu Cevriyem",
+   "subject_key": "song-ibrahim-tatlises-fosforlu-cevriyem",
+   "deck": "songs-arabesk-2",
+   "title": "Fosforlu Cevriyem",
+   "subtitle": "İbrahim Tatlıses",
+   "title_lang": "tr",
+   "popularity": 70,
+   "tags": [
+    "Tür: Fantezi",
+    "Dil: Türkçe",
+    "Ülke: Türkiye"
+   ],
+   "source_url": "https://tr.wikipedia.org/wiki/Fosforlu_Cevriyem_(albüm)",
+   "release_year": "1988",
+   "sources": {
+    "release_year": "https://tr.wikipedia.org/wiki/Fosforlu_Cevriyem_(albüm)"
+   }
+  },
+  {
+   "external_key": "trwiki:Ferdi Tayfur#Bana da Söyle",
+   "subject_key": "song-ferdi-tayfur-bana-da-soyle",
+   "deck": "songs-arabesk-2",
+   "title": "Bana da Söyle",
+   "subtitle": "Ferdi Tayfur",
+   "title_lang": "tr",
+   "popularity": 65,
+   "tags": [
+    "Tür: Arabesk",
+    "Dil: Türkçe",
+    "Ülke: Türkiye"
+   ],
+   "source_url": "https://tr.wikipedia.org/wiki/Ferdi_Tayfur",
+   "release_year": "1991",
+   "sources": {
+    "release_year": "https://tr.wikipedia.org/wiki/Ferdi_Tayfur"
+   }
+  },
+  {
+   "external_key": "trwiki:Ben Babayım / Dokunmayın Çok Fenayım#Ben Babayım",
+   "subject_key": "song-azer-bulbul-ben-babayim",
+   "deck": "songs-arabesk-2",
+   "title": "Ben Babayım",
+   "subtitle": "Azer Bülbül",
+   "title_lang": "tr",
+   "popularity": 60,
+   "tags": [
+    "Tür: Fantezi",
+    "Dil: Türkçe",
+    "Ülke: Türkiye"
+   ],
+   "source_url": "https://tr.wikipedia.org/wiki/Ben_Babayım_/_Dokunmayın_Çok_Fenayım",
+   "release_year": "1995",
+   "sources": {
+    "release_year": "https://tr.wikipedia.org/wiki/Ben_Babayım_/_Dokunmayın_Çok_Fenayım"
+   }
+  },
+  {
+   "external_key": "trwiki:Dön Ne Olur#Dön Ne Olur",
+   "subject_key": "song-ebru-gundes-don-ne-olur",
+   "deck": "songs-arabesk-2",
+   "title": "Dön Ne Olur",
+   "subtitle": "Ebru Gündeş",
+   "title_lang": "tr",
+   "popularity": 60,
+   "tags": [
+    "Tür: Fantezi",
+    "Dil: Türkçe",
+    "Ülke: Türkiye"
+   ],
+   "source_url": "https://tr.wikipedia.org/wiki/Dön_Ne_Olur",
+   "release_year": "1999",
+   "sources": {
+    "release_year": "https://tr.wikipedia.org/wiki/Dön_Ne_Olur"
+   }
+  },
+  {
+   "external_key": "trwiki:Ağlamak Yok Yüreğim#Ağlamak Yok Yüreğim",
+   "subject_key": "song-hakan-altun-aglamak-yok-yuregim",
+   "deck": "songs-arabesk-2",
+   "title": "Ağlamak Yok Yüreğim",
+   "subtitle": "Hakan Altun",
+   "title_lang": "tr",
+   "popularity": 60,
+   "tags": [
+    "Tür: Fantezi",
+    "Dil: Türkçe",
+    "Ülke: Türkiye"
+   ],
+   "source_url": "https://tr.wikipedia.org/wiki/Ağlamak_Yok_Yüreğim",
+   "release_year": "2000",
+   "sources": {
+    "release_year": "https://tr.wikipedia.org/wiki/Ağlamak_Yok_Yüreğim"
+   }
+  },
+  {
+   "external_key": "trwiki:Aramam#Aramam",
+   "subject_key": "song-ibrahim-tatlises-aramam",
+   "deck": "songs-arabesk-2",
+   "title": "Aramam",
+   "subtitle": "İbrahim Tatlıses",
+   "title_lang": "tr",
+   "popularity": 75,
+   "tags": [
+    "Tür: Fantezi",
+    "Dil: Türkçe",
+    "Ülke: Türkiye"
+   ],
+   "source_url": "https://tr.wikipedia.org/wiki/Aramam",
+   "release_year": "2004",
+   "sources": {
+    "release_year": "https://tr.wikipedia.org/wiki/Aramam"
+   }
+  },
+  {
+   "external_key": "trwiki:Barış Manço diskografisi#Kol Düğmeleri",
+   "subject_key": "song-baris-manco-kol-dugmeleri",
+   "deck": "songs-tr-rock-1",
+   "title": "Kol Düğmeleri",
+   "subtitle": "Barış Manço",
+   "title_lang": "tr",
+   "popularity": 70,
+   "tags": [
+    "Tür: Anadolu rock",
+    "Dil: Türkçe",
+    "Ülke: Türkiye"
+   ],
+   "source_url": "https://tr.wikipedia.org/wiki/Barış_Manço_diskografisi",
+   "release_year": "1967",
+   "sources": {
+    "release_year": "https://tr.wikipedia.org/wiki/Barış_Manço_diskografisi"
+   }
+  },
+  {
+   "external_key": "trwiki:Cem Karaca diskografisi#Namus Belası",
+   "subject_key": "song-cem-karaca-namus-belasi",
+   "deck": "songs-tr-rock-1",
+   "title": "Namus Belası",
+   "subtitle": "Cem Karaca ve Moğollar",
+   "title_lang": "tr",
+   "popularity": 60,
+   "tags": [
+    "Tür: Anadolu rock",
+    "Dil: Türkçe",
+    "Ülke: Türkiye"
+   ],
+   "source_url": "https://tr.wikipedia.org/wiki/Cem_Karaca_diskografisi",
+   "release_year": "1974",
+   "sources": {
+    "release_year": "https://tr.wikipedia.org/wiki/Cem_Karaca_diskografisi"
+   }
+  },
+  {
+   "external_key": "trwiki:İnce İnce Bir Kar Yağar",
+   "subject_key": "song-edip-akbayram-ince-ince-bir-kar-yagar",
+   "deck": "songs-tr-rock-1",
+   "title": "İnce İnce Bir Kar Yağar",
+   "subtitle": "Edip Akbayram ve Dostlar",
+   "title_lang": "tr",
+   "popularity": 60,
+   "tags": [
+    "Tür: Anadolu rock",
+    "Dil: Türkçe",
+    "Ülke: Türkiye"
+   ],
+   "source_url": "https://tr.wikipedia.org/wiki/İnce_İnce_Bir_Kar_Yağar",
+   "release_year": "1974",
+   "sources": {
+    "release_year": "https://tr.wikipedia.org/wiki/İnce_İnce_Bir_Kar_Yağar"
+   }
+  },
+  {
+   "external_key": "trwiki:Erkin Koray diskografisi#Estarabim",
+   "subject_key": "song-erkin-koray-estarabim",
+   "deck": "songs-tr-rock-1",
+   "title": "Estarabim",
+   "subtitle": "Erkin Koray",
+   "title_lang": "tr",
+   "popularity": 55,
+   "tags": [
+    "Tür: Anadolu rock",
+    "Dil: Türkçe",
+    "Ülke: Türkiye"
+   ],
+   "source_url": "https://tr.wikipedia.org/wiki/Erkin_Koray_diskografisi",
+   "release_year": "1975",
+   "sources": {
+    "release_year": "https://tr.wikipedia.org/wiki/Erkin_Koray_diskografisi"
+   }
+  },
+  {
+   "external_key": "trwiki:Gülpembe",
+   "subject_key": "song-baris-manco-gulpembe",
+   "deck": "songs-tr-rock-1",
+   "title": "Gülpembe",
+   "subtitle": "Barış Manço",
+   "title_lang": "tr",
+   "popularity": 85,
+   "tags": [
+    "Tür: Anadolu rock",
+    "Dil: Türkçe",
+    "Ülke: Türkiye"
+   ],
+   "source_url": "https://tr.wikipedia.org/wiki/Gülpembe",
+   "release_year": "1981",
+   "sources": {
+    "release_year": "https://tr.wikipedia.org/wiki/Gülpembe"
+   }
+  },
+  {
+   "external_key": "trwiki:Merhaba Gençler ve Her Zaman Genç Kalanlar#Ceviz Ağacı",
+   "subject_key": "song-cem-karaca-ceviz-agaci",
+   "deck": "songs-tr-rock-1",
+   "title": "Ceviz Ağacı",
+   "subtitle": "Cem Karaca",
+   "title_lang": "tr",
+   "popularity": 65,
+   "tags": [
+    "Tür: Anadolu rock",
+    "Dil: Türkçe",
+    "Ülke: Türkiye"
+   ],
+   "source_url": "https://tr.wikipedia.org/wiki/Merhaba_Gençler_ve_Her_Zaman_Genç_Kalanlar",
+   "release_year": "1987",
+   "sources": {
+    "release_year": "https://tr.wikipedia.org/wiki/Merhaba_Gençler_ve_Her_Zaman_Genç_Kalanlar"
+   }
+  },
+  {
+   "external_key": "trwiki:Kadın (albüm)#Vazgeçtim Dünyadan",
+   "subject_key": "song-sebnem-ferah-vazgectim-dunyadan",
+   "deck": "songs-tr-rock-1",
+   "title": "Vazgeçtim Dünyadan",
+   "subtitle": "Şebnem Ferah",
+   "title_lang": "tr",
+   "popularity": 65,
+   "tags": [
+    "Tür: Rock",
+    "Dil: Türkçe",
+    "Ülke: Türkiye"
+   ],
+   "source_url": "https://tr.wikipedia.org/wiki/Kadın_(albüm)",
+   "release_year": "1996",
+   "sources": {
+    "release_year": "https://tr.wikipedia.org/wiki/Kadın_(albüm)"
+   }
+  },
+  {
+   "external_key": "trwiki:Onyedi#Paramparça",
+   "subject_key": "song-teoman-paramparca",
+   "deck": "songs-tr-rock-1",
+   "title": "Paramparça",
+   "subtitle": "Teoman",
+   "title_lang": "tr",
+   "popularity": 75,
+   "tags": [
+    "Tür: Rock",
+    "Dil: Türkçe",
+    "Ülke: Türkiye"
+   ],
+   "source_url": "https://tr.wikipedia.org/wiki/Onyedi",
+   "release_year": "2000",
+   "sources": {
+    "release_year": "https://tr.wikipedia.org/wiki/Onyedi"
+   }
+  },
+  {
+   "external_key": "trwiki:Bir Derdim Var",
+   "subject_key": "song-mor-bir-derdim-var",
+   "deck": "songs-tr-rock-1",
+   "title": "Bir Derdim Var",
+   "subtitle": "mor ve ötesi",
+   "title_lang": "tr",
+   "popularity": 75,
+   "tags": [
+    "Tür: Rock",
+    "Dil: Türkçe",
+    "Ülke: Türkiye"
+   ],
+   "source_url": "https://tr.wikipedia.org/wiki/Bir_Derdim_Var",
+   "release_year": "2004",
+   "sources": {
+    "release_year": "https://tr.wikipedia.org/wiki/Bir_Derdim_Var"
+   }
+  },
+  {
+   "external_key": "trwiki:Sakin Olmam Lazım#Fırtınam",
+   "subject_key": "song-hayko-cepkin-firtinam",
+   "deck": "songs-tr-rock-1",
+   "title": "Fırtınam",
+   "subtitle": "Hayko Cepkin",
+   "title_lang": "tr",
+   "popularity": 60,
+   "tags": [
+    "Tür: Rock",
+    "Dil: Türkçe",
+    "Ülke: Türkiye"
+   ],
+   "source_url": "https://tr.wikipedia.org/wiki/Sakin_Olmam_Lazım",
+   "release_year": "2005",
+   "sources": {
+    "release_year": "https://tr.wikipedia.org/wiki/Sakin_Olmam_Lazım"
+   }
+  },
+  {
+   "external_key": "trwiki:Pinhâni#Ne Güzel Güldün",
+   "subject_key": "song-pinhani-ne-guzel-guldun",
+   "deck": "songs-tr-rock-1",
+   "title": "Ne Güzel Güldün",
+   "subtitle": "Pinhâni",
+   "title_lang": "tr",
+   "popularity": 60,
+   "tags": [
+    "Tür: Rock",
+    "Dil: Türkçe",
+    "Ülke: Türkiye"
+   ],
+   "source_url": "https://tr.wikipedia.org/wiki/Pinhâni",
+   "release_year": "2008",
+   "sources": {
+    "release_year": "https://tr.wikipedia.org/wiki/Pinhâni"
+   }
+  },
+  {
+   "external_key": "trwiki:Senden Daha Güzel",
+   "subject_key": "song-duman-senden-daha-guzel",
+   "deck": "songs-tr-rock-1",
+   "title": "Senden Daha Güzel",
+   "subtitle": "Duman",
+   "title_lang": "tr",
+   "popularity": 75,
+   "tags": [
+    "Tür: Rock",
+    "Dil: Türkçe",
+    "Ülke: Türkiye"
+   ],
+   "source_url": "https://tr.wikipedia.org/wiki/Senden_Daha_Güzel",
+   "release_year": "2009",
+   "sources": {
+    "release_year": "https://tr.wikipedia.org/wiki/Senden_Daha_Güzel"
+   }
+  },
+  {
+   "external_key": "trwiki:Cem Karaca diskografisi#Resimdeki Gözyaşları",
+   "subject_key": "song-cem-karaca-resimdeki-gozyaslari",
+   "deck": "songs-tr-rock-2",
+   "title": "Resimdeki Gözyaşları",
+   "subtitle": "Cem Karaca ve Apaşlar",
+   "title_lang": "tr",
+   "popularity": 75,
+   "tags": [
+    "Tür: Anadolu rock",
+    "Dil: Türkçe",
+    "Ülke: Türkiye"
+   ],
+   "source_url": "https://tr.wikipedia.org/wiki/Cem_Karaca_diskografisi",
+   "release_year": "1968",
+   "sources": {
+    "release_year": "https://tr.wikipedia.org/wiki/Cem_Karaca_diskografisi"
+   }
+  },
+  {
+   "external_key": "trwiki:Dağlar Dağlar",
+   "subject_key": "song-baris-manco-daglar-daglar",
+   "deck": "songs-tr-rock-2",
+   "title": "Dağlar Dağlar",
+   "subtitle": "Barış Manço",
+   "title_lang": "tr",
+   "popularity": 80,
+   "tags": [
+    "Tür: Anadolu rock",
+    "Dil: Türkçe",
+    "Ülke: Türkiye"
+   ],
+   "source_url": "https://tr.wikipedia.org/wiki/Dağlar_Dağlar",
+   "release_year": "1970",
+   "sources": {
+    "release_year": "https://tr.wikipedia.org/wiki/Dağlar_Dağlar"
+   }
+  },
+  {
+   "external_key": "trwiki:Erkin Koray diskografisi#Şaşkın",
+   "subject_key": "song-erkin-koray-saskin",
+   "deck": "songs-tr-rock-2",
+   "title": "Şaşkın",
+   "subtitle": "Erkin Koray",
+   "title_lang": "tr",
+   "popularity": 60,
+   "tags": [
+    "Tür: Anadolu rock",
+    "Dil: Türkçe",
+    "Ülke: Türkiye"
+   ],
+   "source_url": "https://tr.wikipedia.org/wiki/Erkin_Koray_diskografisi",
+   "release_year": "1974",
+   "sources": {
+    "release_year": "https://tr.wikipedia.org/wiki/Erkin_Koray_diskografisi"
+   }
+  },
+  {
+   "external_key": "trwiki:Cem Karaca diskografisi#Tamirci Çırağı",
+   "subject_key": "song-cem-karaca-tamirci-ciragi",
+   "deck": "songs-tr-rock-2",
+   "title": "Tamirci Çırağı",
+   "subtitle": "Cem Karaca ve Dervişan",
+   "title_lang": "tr",
+   "popularity": 70,
+   "tags": [
+    "Tür: Anadolu rock",
+    "Dil: Türkçe",
+    "Ülke: Türkiye"
+   ],
+   "source_url": "https://tr.wikipedia.org/wiki/Cem_Karaca_diskografisi",
+   "release_year": "1975",
+   "sources": {
+    "release_year": "https://tr.wikipedia.org/wiki/Cem_Karaca_diskografisi"
+   }
+  },
+  {
+   "external_key": "trwiki:Yeni Bir Gün#Sarı Çizmeli Mehmet Ağa",
+   "subject_key": "song-baris-manco-sari-cizmeli-mehmet-aga",
+   "deck": "songs-tr-rock-2",
+   "title": "Sarı Çizmeli Mehmet Ağa",
+   "subtitle": "Barış Manço ve Kurtalan Ekspres",
+   "title_lang": "tr",
+   "popularity": 75,
+   "tags": [
+    "Tür: Anadolu rock",
+    "Dil: Türkçe",
+    "Ülke: Türkiye"
+   ],
+   "source_url": "https://tr.wikipedia.org/wiki/Yeni_Bir_Gün",
+   "release_year": "1979",
+   "sources": {
+    "release_year": "https://tr.wikipedia.org/wiki/Yeni_Bir_Gün"
+   }
+  },
+  {
+   "external_key": "trwiki:Zaman Zaman#Sevda Çiçeği",
+   "subject_key": "song-fikret-kizilok-sevda-cicegi",
+   "deck": "songs-tr-rock-2",
+   "title": "Sevda Çiçeği",
+   "subtitle": "Fikret Kızılok",
+   "title_lang": "tr",
+   "popularity": 55,
+   "tags": [
+    "Tür: Anadolu rock",
+    "Dil: Türkçe",
+    "Ülke: Türkiye"
+   ],
+   "source_url": "https://tr.wikipedia.org/wiki/Zaman_Zaman",
+   "release_year": "1983",
+   "sources": {
+    "release_year": "https://tr.wikipedia.org/wiki/Zaman_Zaman"
+   }
+  },
+  {
+   "external_key": "trwiki:O (albüm)#Gemiler",
+   "subject_key": "song-teoman-gemiler",
+   "deck": "songs-tr-rock-2",
+   "title": "Gemiler",
+   "subtitle": "Teoman",
+   "title_lang": "tr",
+   "popularity": 55,
+   "tags": [
+    "Tür: Rock",
+    "Dil: Türkçe",
+    "Ülke: Türkiye"
+   ],
+   "source_url": "https://tr.wikipedia.org/wiki/O_(albüm)",
+   "release_year": "1998",
+   "sources": {
+    "release_year": "https://tr.wikipedia.org/wiki/O_(albüm)"
+   }
+  },
+  {
+   "external_key": "trwiki:Duman (müzik grubu)#Köprüaltı",
+   "subject_key": "song-duman-koprualti",
+   "deck": "songs-tr-rock-2",
+   "title": "Köprüaltı",
+   "subtitle": "Duman",
+   "title_lang": "tr",
+   "popularity": 60,
+   "tags": [
+    "Tür: Rock",
+    "Dil: Türkçe",
+    "Ülke: Türkiye"
+   ],
+   "source_url": "https://tr.wikipedia.org/wiki/Duman_(müzik_grubu)",
+   "release_year": "1999",
+   "sources": {
+    "release_year": "https://tr.wikipedia.org/wiki/Duman_(müzik_grubu)"
+   }
+  },
+  {
+   "external_key": "trwiki:Belki Alışman Lazım#Bu Akşam",
+   "subject_key": "song-duman-bu-aksam",
+   "deck": "songs-tr-rock-2",
+   "title": "Bu Akşam",
+   "subtitle": "Duman",
+   "title_lang": "tr",
+   "popularity": 75,
+   "tags": [
+    "Tür: Rock",
+    "Dil: Türkçe",
+    "Ülke: Türkiye"
+   ],
+   "source_url": "https://tr.wikipedia.org/wiki/Belki_Alışman_Lazım",
+   "release_year": "2002",
+   "sources": {
+    "release_year": "https://tr.wikipedia.org/wiki/Belki_Alışman_Lazım"
+   }
+  },
+  {
+   "external_key": "trwiki:MaNga (albüm)#Bir Kadın Çizeceksin",
+   "subject_key": "song-manga-bir-kadin-cizeceksin",
+   "deck": "songs-tr-rock-2",
+   "title": "Bir Kadın Çizeceksin",
+   "subtitle": "maNga",
+   "title_lang": "tr",
+   "popularity": 70,
+   "tags": [
+    "Tür: Rock",
+    "Dil: Türkçe",
+    "Ülke: Türkiye"
+   ],
+   "source_url": "https://tr.wikipedia.org/wiki/MaNga_(albüm)",
+   "release_year": "2004",
+   "sources": {
+    "release_year": "https://tr.wikipedia.org/wiki/MaNga_(albüm)"
+   }
+  },
+  {
+   "external_key": "trwiki:Gripin (albüm)#Böyle Kahpedir Dünya",
+   "subject_key": "song-gripin-boyle-kahpedir-dunya",
+   "deck": "songs-tr-rock-2",
+   "title": "Böyle Kahpedir Dünya",
+   "subtitle": "Gripin",
+   "title_lang": "tr",
+   "popularity": 60,
+   "tags": [
+    "Tür: Rock",
+    "Dil: Türkçe",
+    "Ülke: Türkiye"
+   ],
+   "source_url": "https://tr.wikipedia.org/wiki/Gripin_(albüm)",
+   "release_year": "2007",
+   "sources": {
+    "release_year": "https://tr.wikipedia.org/wiki/Gripin_(albüm)"
+   }
+  },
+  {
+   "external_key": "trwiki:Model (müzik grubu)#Değmesin Ellerimiz",
+   "subject_key": "song-model-degmesin-ellerimiz",
+   "deck": "songs-tr-rock-2",
+   "title": "Değmesin Ellerimiz",
+   "subtitle": "Model",
+   "title_lang": "tr",
+   "popularity": 60,
+   "tags": [
+    "Tür: Rock",
+    "Dil: Türkçe",
+    "Ülke: Türkiye"
+   ],
+   "source_url": "https://tr.wikipedia.org/wiki/Model_(müzik_grubu)",
+   "release_year": "2011",
+   "sources": {
+    "release_year": "https://tr.wikipedia.org/wiki/Model_(müzik_grubu)"
+   }
+  },
+  {
+   "external_key": "enwiki:Can't Help Falling in Love",
+   "subject_key": "song-elvis-presley-can-t-help-falling-in-love",
+   "deck": "songs-world-pop-1",
+   "title": "Can't Help Falling in Love",
+   "subtitle": "Elvis Presley",
+   "title_lang": "tr",
+   "popularity": 70,
+   "tags": [
+    "Tür: Pop",
+    "Dil: İngilizce",
+    "Ülke: ABD"
+   ],
+   "source_url": "https://en.wikipedia.org/wiki/Can't_Help_Falling_in_Love",
+   "release_year": "1961",
+   "sources": {
+    "release_year": "https://en.wikipedia.org/wiki/Can't_Help_Falling_in_Love"
+   }
+  },
+  {
+   "external_key": "enwiki:Dancing Queen",
+   "subject_key": "song-abba-dancing-queen",
+   "deck": "songs-world-pop-1",
+   "title": "Dancing Queen",
+   "subtitle": "ABBA",
+   "title_lang": "tr",
+   "popularity": 80,
+   "tags": [
+    "Tür: Pop",
+    "Dil: İngilizce",
+    "Ülke: İsveç"
+   ],
+   "source_url": "https://en.wikipedia.org/wiki/Dancing_Queen",
+   "release_year": "1976",
+   "sources": {
+    "release_year": "https://en.wikipedia.org/wiki/Dancing_Queen"
+   }
+  },
+  {
+   "external_key": "enwiki:Stayin' Alive",
+   "subject_key": "song-bee-gees-stayin-alive",
+   "deck": "songs-world-pop-1",
+   "title": "Stayin' Alive",
+   "subtitle": "Bee Gees",
+   "title_lang": "tr",
+   "popularity": 75,
+   "tags": [
+    "Tür: Disko",
+    "Dil: İngilizce"
+   ],
+   "source_url": "https://en.wikipedia.org/wiki/Stayin'_Alive",
+   "release_year": "1977",
+   "sources": {
+    "release_year": "https://en.wikipedia.org/wiki/Stayin'_Alive"
+   }
+  },
+  {
+   "external_key": "enwiki:Girls Just Want to Have Fun",
+   "subject_key": "song-cyndi-lauper-girls-just-want-to-have-fun",
+   "deck": "songs-world-pop-1",
+   "title": "Girls Just Want to Have Fun",
+   "subtitle": "Cyndi Lauper",
+   "title_lang": "tr",
+   "popularity": 65,
+   "tags": [
+    "Tür: Pop",
+    "Dil: İngilizce",
+    "Ülke: ABD"
+   ],
+   "source_url": "https://en.wikipedia.org/wiki/Girls_Just_Want_to_Have_Fun",
+   "release_year": "1983",
+   "sources": {
+    "release_year": "https://en.wikipedia.org/wiki/Girls_Just_Want_to_Have_Fun"
+   }
+  },
+  {
+   "external_key": "enwiki:Like a Virgin (song)",
+   "subject_key": "song-madonna-like-a-virgin",
+   "deck": "songs-world-pop-1",
+   "title": "Like a Virgin",
+   "subtitle": "Madonna",
+   "title_lang": "tr",
+   "popularity": 70,
+   "tags": [
+    "Tür: Pop",
+    "Dil: İngilizce",
+    "Ülke: ABD"
+   ],
+   "source_url": "https://en.wikipedia.org/wiki/Like_a_Virgin_(song)",
+   "release_year": "1984",
+   "sources": {
+    "release_year": "https://en.wikipedia.org/wiki/Like_a_Virgin_(song)"
+   }
+  },
+  {
+   "external_key": "enwiki:Vogue (Madonna song)",
+   "subject_key": "song-madonna-vogue",
+   "deck": "songs-world-pop-1",
+   "title": "Vogue",
+   "subtitle": "Madonna",
+   "title_lang": "tr",
+   "popularity": 65,
+   "tags": [
+    "Tür: Pop",
+    "Dil: İngilizce",
+    "Ülke: ABD"
+   ],
+   "source_url": "https://en.wikipedia.org/wiki/Vogue_(Madonna_song)",
+   "release_year": "1990",
+   "sources": {
+    "release_year": "https://en.wikipedia.org/wiki/Vogue_(Madonna_song)"
+   }
+  },
+  {
+   "external_key": "enwiki:Wannabe (song)",
+   "subject_key": "song-spice-girls-wannabe",
+   "deck": "songs-world-pop-1",
+   "title": "Wannabe",
+   "subtitle": "Spice Girls",
+   "title_lang": "tr",
+   "popularity": 70,
+   "tags": [
+    "Tür: Pop",
+    "Dil: İngilizce",
+    "Ülke: Birleşik Krallık"
+   ],
+   "source_url": "https://en.wikipedia.org/wiki/Wannabe_(song)",
+   "release_year": "1996",
+   "sources": {
+    "release_year": "https://en.wikipedia.org/wiki/Wannabe_(song)"
+   }
+  },
+  {
+   "external_key": "enwiki:...Baby One More Time (song)",
+   "subject_key": "song-britney-spears-baby-one-more-time",
+   "deck": "songs-world-pop-1",
+   "title": "...Baby One More Time",
+   "subtitle": "Britney Spears",
+   "title_lang": "tr",
+   "popularity": 80,
+   "tags": [
+    "Tür: Pop",
+    "Dil: İngilizce",
+    "Ülke: ABD"
+   ],
+   "source_url": "https://en.wikipedia.org/wiki/...Baby_One_More_Time_(song)",
+   "release_year": "1998",
+   "sources": {
+    "release_year": "https://en.wikipedia.org/wiki/...Baby_One_More_Time_(song)"
+   }
+  },
+  {
+   "external_key": "enwiki:Whenever, Wherever",
+   "subject_key": "song-shakira-whenever-wherever",
+   "deck": "songs-world-pop-1",
+   "title": "Whenever, Wherever",
+   "subtitle": "Shakira",
+   "title_lang": "tr",
+   "popularity": 75,
+   "tags": [
+    "Tür: Pop",
+    "Dil: İngilizce",
+    "Ülke: Kolombiya"
+   ],
+   "source_url": "https://en.wikipedia.org/wiki/Whenever,_Wherever",
+   "release_year": "2001",
+   "sources": {
+    "release_year": "https://en.wikipedia.org/wiki/Whenever,_Wherever"
+   }
+  },
+  {
+   "external_key": "enwiki:Umbrella (song)",
+   "subject_key": "song-rihanna-umbrella",
+   "deck": "songs-world-pop-1",
+   "title": "Umbrella",
+   "subtitle": "Rihanna",
+   "title_lang": "tr",
+   "popularity": 75,
+   "tags": [
+    "Tür: Pop",
+    "Dil: İngilizce",
+    "Ülke: Barbados"
+   ],
+   "source_url": "https://en.wikipedia.org/wiki/Umbrella_(song)",
+   "release_year": "2007",
+   "sources": {
+    "release_year": "https://en.wikipedia.org/wiki/Umbrella_(song)"
+   }
+  },
+  {
+   "external_key": "enwiki:Gangnam Style",
+   "subject_key": "song-psy-gangnam-style",
+   "deck": "songs-world-pop-1",
+   "title": "Gangnam Style",
+   "subtitle": "PSY",
+   "title_lang": "tr",
+   "popularity": 90,
+   "tags": [
+    "Tür: Pop",
+    "Dil: Korece",
+    "Ülke: Güney Kore"
+   ],
+   "source_url": "https://en.wikipedia.org/wiki/Gangnam_Style",
+   "release_year": "2012",
+   "sources": {
+    "release_year": "https://en.wikipedia.org/wiki/Gangnam_Style"
+   }
+  },
+  {
+   "external_key": "enwiki:Shape of You",
+   "subject_key": "song-ed-sheeran-shape-of-you",
+   "deck": "songs-world-pop-1",
+   "title": "Shape of You",
+   "subtitle": "Ed Sheeran",
+   "title_lang": "tr",
+   "popularity": 85,
+   "tags": [
+    "Tür: Pop",
+    "Dil: İngilizce",
+    "Ülke: Birleşik Krallık"
+   ],
+   "source_url": "https://en.wikipedia.org/wiki/Shape_of_You",
+   "release_year": "2017",
+   "sources": {
+    "release_year": "https://en.wikipedia.org/wiki/Shape_of_You"
+   }
+  },
+  {
+   "external_key": "enwiki:Daddy Cool (Boney M. song)",
+   "subject_key": "song-boney-m-daddy-cool",
+   "deck": "songs-world-pop-2",
+   "title": "Daddy Cool",
+   "subtitle": "Boney M.",
+   "title_lang": "tr",
+   "popularity": 70,
+   "tags": [
+    "Tür: Disko",
+    "Dil: İngilizce"
+   ],
+   "source_url": "https://en.wikipedia.org/wiki/Daddy_Cool_(Boney_M._song)",
+   "release_year": "1976",
+   "sources": {
+    "release_year": "https://en.wikipedia.org/wiki/Daddy_Cool_(Boney_M._song)"
+   }
+  },
+  {
+   "external_key": "enwiki:Last Christmas",
+   "subject_key": "song-wham-last-christmas",
+   "deck": "songs-world-pop-2",
+   "title": "Last Christmas",
+   "subtitle": "Wham!",
+   "title_lang": "tr",
+   "popularity": 75,
+   "tags": [
+    "Tür: Pop",
+    "Dil: İngilizce",
+    "Ülke: Birleşik Krallık"
+   ],
+   "source_url": "https://en.wikipedia.org/wiki/Last_Christmas",
+   "release_year": "1984",
+   "sources": {
+    "release_year": "https://en.wikipedia.org/wiki/Last_Christmas"
+   }
+  },
+  {
+   "external_key": "enwiki:Bad (Michael Jackson song)",
+   "subject_key": "song-michael-jackson-bad",
+   "deck": "songs-world-pop-2",
+   "title": "Bad",
+   "subtitle": "Michael Jackson",
+   "title_lang": "tr",
+   "popularity": 75,
+   "tags": [
+    "Tür: Pop",
+    "Dil: İngilizce",
+    "Ülke: ABD"
+   ],
+   "source_url": "https://en.wikipedia.org/wiki/Bad_(Michael_Jackson_song)",
+   "release_year": "1987",
+   "sources": {
+    "release_year": "https://en.wikipedia.org/wiki/Bad_(Michael_Jackson_song)"
+   }
+  },
+  {
+   "external_key": "enwiki:Black or White",
+   "subject_key": "song-michael-jackson-black-or-white",
+   "deck": "songs-world-pop-2",
+   "title": "Black or White",
+   "subtitle": "Michael Jackson",
+   "title_lang": "tr",
+   "popularity": 75,
+   "tags": [
+    "Tür: Pop",
+    "Dil: İngilizce",
+    "Ülke: ABD"
+   ],
+   "source_url": "https://en.wikipedia.org/wiki/Black_or_White",
+   "release_year": "1991",
+   "sources": {
+    "release_year": "https://en.wikipedia.org/wiki/Black_or_White"
+   }
+  },
+  {
+   "external_key": "enwiki:My Heart Will Go On",
+   "subject_key": "song-celine-dion-my-heart-will-go-on",
+   "deck": "songs-world-pop-2",
+   "title": "My Heart Will Go On",
+   "subtitle": "Celine Dion",
+   "title_lang": "tr",
+   "popularity": 90,
+   "tags": [
+    "Tür: Pop",
+    "Dil: İngilizce",
+    "Ülke: Kanada"
+   ],
+   "source_url": "https://en.wikipedia.org/wiki/My_Heart_Will_Go_On",
+   "release_year": "1997",
+   "sources": {
+    "release_year": "https://en.wikipedia.org/wiki/My_Heart_Will_Go_On"
+   }
+  },
+  {
+   "external_key": "enwiki:I Want It That Way",
+   "subject_key": "song-backstreet-boys-i-want-it-that-way",
+   "deck": "songs-world-pop-2",
+   "title": "I Want It That Way",
+   "subtitle": "Backstreet Boys",
+   "title_lang": "tr",
+   "popularity": 70,
+   "tags": [
+    "Tür: Pop",
+    "Dil: İngilizce",
+    "Ülke: ABD"
+   ],
+   "source_url": "https://en.wikipedia.org/wiki/I_Want_It_That_Way",
+   "release_year": "1999",
+   "sources": {
+    "release_year": "https://en.wikipedia.org/wiki/I_Want_It_That_Way"
+   }
+  },
+  {
+   "external_key": "enwiki:Crazy in Love",
+   "subject_key": "song-beyonce-crazy-in-love",
+   "deck": "songs-world-pop-2",
+   "title": "Crazy in Love",
+   "subtitle": "Beyoncé",
+   "title_lang": "tr",
+   "popularity": 70,
+   "tags": [
+    "Tür: Pop",
+    "Dil: İngilizce",
+    "Ülke: ABD"
+   ],
+   "source_url": "https://en.wikipedia.org/wiki/Crazy_in_Love",
+   "release_year": "2003",
+   "sources": {
+    "release_year": "https://en.wikipedia.org/wiki/Crazy_in_Love"
+   }
+  },
+  {
+   "external_key": "enwiki:Hips Don't Lie",
+   "subject_key": "song-shakira-hips-don-t-lie",
+   "deck": "songs-world-pop-2",
+   "title": "Hips Don't Lie",
+   "subtitle": "Shakira",
+   "title_lang": "tr",
+   "popularity": 80,
+   "tags": [
+    "Tür: Pop",
+    "Dil: İngilizce",
+    "Ülke: Kolombiya"
+   ],
+   "source_url": "https://en.wikipedia.org/wiki/Hips_Don't_Lie",
+   "release_year": "2006",
+   "sources": {
+    "release_year": "https://en.wikipedia.org/wiki/Hips_Don't_Lie"
+   }
+  },
+  {
+   "external_key": "enwiki:Bad Romance",
+   "subject_key": "song-lady-gaga-bad-romance",
+   "deck": "songs-world-pop-2",
+   "title": "Bad Romance",
+   "subtitle": "Lady Gaga",
+   "title_lang": "tr",
+   "popularity": 75,
+   "tags": [
+    "Tür: Pop",
+    "Dil: İngilizce",
+    "Ülke: ABD"
+   ],
+   "source_url": "https://en.wikipedia.org/wiki/Bad_Romance",
+   "release_year": "2009",
+   "sources": {
+    "release_year": "https://en.wikipedia.org/wiki/Bad_Romance"
+   }
+  },
+  {
+   "external_key": "enwiki:Rolling in the Deep",
+   "subject_key": "song-adele-rolling-in-the-deep",
+   "deck": "songs-world-pop-2",
+   "title": "Rolling in the Deep",
+   "subtitle": "Adele",
+   "title_lang": "tr",
+   "popularity": 75,
+   "tags": [
+    "Tür: Pop",
+    "Dil: İngilizce",
+    "Ülke: Birleşik Krallık"
+   ],
+   "source_url": "https://en.wikipedia.org/wiki/Rolling_in_the_Deep",
+   "release_year": "2010",
+   "sources": {
+    "release_year": "https://en.wikipedia.org/wiki/Rolling_in_the_Deep"
+   }
+  },
+  {
+   "external_key": "enwiki:Uptown Funk",
+   "subject_key": "song-mark-ronson-uptown-funk",
+   "deck": "songs-world-pop-2",
+   "title": "Uptown Funk",
+   "subtitle": "Mark Ronson ve Bruno Mars",
+   "title_lang": "tr",
+   "popularity": 75,
+   "tags": [
+    "Tür: Pop",
+    "Dil: İngilizce"
+   ],
+   "source_url": "https://en.wikipedia.org/wiki/Uptown_Funk",
+   "release_year": "2014",
+   "sources": {
+    "release_year": "https://en.wikipedia.org/wiki/Uptown_Funk"
+   }
+  },
+  {
+   "external_key": "enwiki:Blinding Lights",
+   "subject_key": "song-the-weeknd-blinding-lights",
+   "deck": "songs-world-pop-2",
+   "title": "Blinding Lights",
+   "subtitle": "The Weeknd",
+   "title_lang": "tr",
+   "popularity": 80,
+   "tags": [
+    "Tür: Pop",
+    "Dil: İngilizce",
+    "Ülke: Kanada"
+   ],
+   "source_url": "https://en.wikipedia.org/wiki/Blinding_Lights",
+   "release_year": "2019",
+   "sources": {
+    "release_year": "https://en.wikipedia.org/wiki/Blinding_Lights"
+   }
+  },
+  {
+   "external_key": "enwiki:Jailhouse Rock (song)",
+   "subject_key": "song-elvis-presley-jailhouse-rock",
+   "deck": "songs-world-rock-1",
+   "title": "Jailhouse Rock",
+   "subtitle": "Elvis Presley",
+   "title_lang": "tr",
+   "popularity": 65,
+   "tags": [
+    "Tür: Rock and roll",
+    "Dil: İngilizce",
+    "Ülke: ABD"
+   ],
+   "source_url": "https://en.wikipedia.org/wiki/Jailhouse_Rock_(song)",
+   "release_year": "1957",
+   "sources": {
+    "release_year": "https://en.wikipedia.org/wiki/Jailhouse_Rock_(song)"
+   }
+  },
+  {
+   "external_key": "enwiki:Yesterday (Beatles song)",
+   "subject_key": "song-the-beatles-yesterday",
+   "deck": "songs-world-rock-1",
+   "title": "Yesterday",
+   "subtitle": "The Beatles",
+   "title_lang": "tr",
+   "popularity": 80,
+   "tags": [
+    "Tür: Rock",
+    "Dil: İngilizce",
+    "Ülke: Birleşik Krallık"
+   ],
+   "source_url": "https://en.wikipedia.org/wiki/Yesterday_(Beatles_song)",
+   "release_year": "1965",
+   "sources": {
+    "release_year": "https://en.wikipedia.org/wiki/Yesterday_(Beatles_song)"
+   }
+  },
+  {
+   "external_key": "enwiki:Light My Fire",
+   "subject_key": "song-the-doors-light-my-fire",
+   "deck": "songs-world-rock-1",
+   "title": "Light My Fire",
+   "subtitle": "The Doors",
+   "title_lang": "tr",
+   "popularity": 60,
+   "tags": [
+    "Tür: Rock",
+    "Dil: İngilizce",
+    "Ülke: ABD"
+   ],
+   "source_url": "https://en.wikipedia.org/wiki/Light_My_Fire",
+   "release_year": "1967",
+   "sources": {
+    "release_year": "https://en.wikipedia.org/wiki/Light_My_Fire"
+   }
+  },
+  {
+   "external_key": "enwiki:Stairway to Heaven",
+   "subject_key": "song-led-zeppelin-stairway-to-heaven",
+   "deck": "songs-world-rock-1",
+   "title": "Stairway to Heaven",
+   "subtitle": "Led Zeppelin",
+   "title_lang": "tr",
+   "popularity": 65,
+   "tags": [
+    "Tür: Rock",
+    "Dil: İngilizce",
+    "Ülke: Birleşik Krallık"
+   ],
+   "source_url": "https://en.wikipedia.org/wiki/Stairway_to_Heaven",
+   "release_year": "1971",
+   "sources": {
+    "release_year": "https://en.wikipedia.org/wiki/Stairway_to_Heaven"
+   }
+  },
+  {
+   "external_key": "enwiki:Bohemian Rhapsody",
+   "subject_key": "song-queen-bohemian-rhapsody",
+   "deck": "songs-world-rock-1",
+   "title": "Bohemian Rhapsody",
+   "subtitle": "Queen",
+   "title_lang": "tr",
+   "popularity": 90,
+   "tags": [
+    "Tür: Rock",
+    "Dil: İngilizce",
+    "Ülke: Birleşik Krallık"
+   ],
+   "source_url": "https://en.wikipedia.org/wiki/Bohemian_Rhapsody",
+   "release_year": "1975",
+   "sources": {
+    "release_year": "https://en.wikipedia.org/wiki/Bohemian_Rhapsody"
+   }
+  },
+  {
+   "external_key": "enwiki:Highway to Hell (song)",
+   "subject_key": "song-ac-dc-highway-to-hell",
+   "deck": "songs-world-rock-1",
+   "title": "Highway to Hell",
+   "subtitle": "AC/DC",
+   "title_lang": "tr",
+   "popularity": 70,
+   "tags": [
+    "Tür: Rock",
+    "Dil: İngilizce",
+    "Ülke: Avustralya"
+   ],
+   "source_url": "https://en.wikipedia.org/wiki/Highway_to_Hell_(song)",
+   "release_year": "1979",
+   "sources": {
+    "release_year": "https://en.wikipedia.org/wiki/Highway_to_Hell_(song)"
+   }
+  },
+  {
+   "external_key": "enwiki:Eye of the Tiger",
+   "subject_key": "song-survivor-eye-of-the-tiger",
+   "deck": "songs-world-rock-1",
+   "title": "Eye of the Tiger",
+   "subtitle": "Survivor",
+   "title_lang": "tr",
+   "popularity": 75,
+   "tags": [
+    "Tür: Rock",
+    "Dil: İngilizce",
+    "Ülke: ABD"
+   ],
+   "source_url": "https://en.wikipedia.org/wiki/Eye_of_the_Tiger",
+   "release_year": "1982",
+   "sources": {
+    "release_year": "https://en.wikipedia.org/wiki/Eye_of_the_Tiger"
+   }
+  },
+  {
+   "external_key": "enwiki:The Final Countdown (song)",
+   "subject_key": "song-europe-the-final-countdown",
+   "deck": "songs-world-rock-1",
+   "title": "The Final Countdown",
+   "subtitle": "Europe",
+   "title_lang": "tr",
+   "popularity": 85,
+   "tags": [
+    "Tür: Rock",
+    "Dil: İngilizce",
+    "Ülke: İsveç"
+   ],
+   "source_url": "https://en.wikipedia.org/wiki/The_Final_Countdown_(song)",
+   "release_year": "1986",
+   "sources": {
+    "release_year": "https://en.wikipedia.org/wiki/The_Final_Countdown_(song)"
+   }
+  },
+  {
+   "external_key": "enwiki:Smells Like Teen Spirit",
+   "subject_key": "song-nirvana-smells-like-teen-spirit",
+   "deck": "songs-world-rock-1",
+   "title": "Smells Like Teen Spirit",
+   "subtitle": "Nirvana",
+   "title_lang": "tr",
+   "popularity": 75,
+   "tags": [
+    "Tür: Rock",
+    "Dil: İngilizce",
+    "Ülke: ABD"
+   ],
+   "source_url": "https://en.wikipedia.org/wiki/Smells_Like_Teen_Spirit",
+   "release_year": "1991",
+   "sources": {
+    "release_year": "https://en.wikipedia.org/wiki/Smells_Like_Teen_Spirit"
+   }
+  },
+  {
+   "external_key": "enwiki:Wonderwall (song)",
+   "subject_key": "song-oasis-wonderwall",
+   "deck": "songs-world-rock-1",
+   "title": "Wonderwall",
+   "subtitle": "Oasis",
+   "title_lang": "tr",
+   "popularity": 70,
+   "tags": [
+    "Tür: Rock",
+    "Dil: İngilizce",
+    "Ülke: Birleşik Krallık"
+   ],
+   "source_url": "https://en.wikipedia.org/wiki/Wonderwall_(song)",
+   "release_year": "1995",
+   "sources": {
+    "release_year": "https://en.wikipedia.org/wiki/Wonderwall_(song)"
+   }
+  },
+  {
+   "external_key": "enwiki:Mr. Brightside",
+   "subject_key": "song-the-killers-mr-brightside",
+   "deck": "songs-world-rock-1",
+   "title": "Mr. Brightside",
+   "subtitle": "The Killers",
+   "title_lang": "tr",
+   "popularity": 60,
+   "tags": [
+    "Tür: Rock",
+    "Dil: İngilizce",
+    "Ülke: ABD"
+   ],
+   "source_url": "https://en.wikipedia.org/wiki/Mr._Brightside",
+   "release_year": "2003",
+   "sources": {
+    "release_year": "https://en.wikipedia.org/wiki/Mr._Brightside"
+   }
+  },
+  {
+   "external_key": "enwiki:Viva la Vida",
+   "subject_key": "song-coldplay-viva-la-vida",
+   "deck": "songs-world-rock-1",
+   "title": "Viva la Vida",
+   "subtitle": "Coldplay",
+   "title_lang": "tr",
+   "popularity": 70,
+   "tags": [
+    "Tür: Rock",
+    "Dil: İngilizce",
+    "Ülke: Birleşik Krallık"
+   ],
+   "source_url": "https://en.wikipedia.org/wiki/Viva_la_Vida",
+   "release_year": "2008",
+   "sources": {
+    "release_year": "https://en.wikipedia.org/wiki/Viva_la_Vida"
+   }
+  },
+  {
+   "external_key": "enwiki:Johnny B. Goode",
+   "subject_key": "song-chuck-berry-johnny-b-goode",
+   "deck": "songs-world-rock-2",
+   "title": "Johnny B. Goode",
+   "subtitle": "Chuck Berry",
+   "title_lang": "tr",
+   "popularity": 60,
+   "tags": [
+    "Tür: Rock and roll",
+    "Dil: İngilizce",
+    "Ülke: ABD"
+   ],
+   "source_url": "https://en.wikipedia.org/wiki/Johnny_B._Goode",
+   "release_year": "1958",
+   "sources": {
+    "release_year": "https://en.wikipedia.org/wiki/Johnny_B._Goode"
+   }
+  },
+  {
+   "external_key": "enwiki:(I Can't Get No) Satisfaction",
+   "subject_key": "song-the-rolling-stones-i-can-t-get-no-satisfaction",
+   "deck": "songs-world-rock-2",
+   "title": "(I Can't Get No) Satisfaction",
+   "subtitle": "The Rolling Stones",
+   "title_lang": "tr",
+   "popularity": 70,
+   "tags": [
+    "Tür: Rock",
+    "Dil: İngilizce",
+    "Ülke: Birleşik Krallık"
+   ],
+   "source_url": "https://en.wikipedia.org/wiki/(I_Can't_Get_No)_Satisfaction",
+   "release_year": "1965",
+   "sources": {
+    "release_year": "https://en.wikipedia.org/wiki/(I_Can't_Get_No)_Satisfaction"
+   }
+  },
+  {
+   "external_key": "enwiki:Hey Jude",
+   "subject_key": "song-the-beatles-hey-jude",
+   "deck": "songs-world-rock-2",
+   "title": "Hey Jude",
+   "subtitle": "The Beatles",
+   "title_lang": "tr",
+   "popularity": 75,
+   "tags": [
+    "Tür: Rock",
+    "Dil: İngilizce",
+    "Ülke: Birleşik Krallık"
+   ],
+   "source_url": "https://en.wikipedia.org/wiki/Hey_Jude",
+   "release_year": "1968",
+   "sources": {
+    "release_year": "https://en.wikipedia.org/wiki/Hey_Jude"
+   }
+  },
+  {
+   "external_key": "enwiki:We Will Rock You",
+   "subject_key": "song-queen-we-will-rock-you",
+   "deck": "songs-world-rock-2",
+   "title": "We Will Rock You",
+   "subtitle": "Queen",
+   "title_lang": "tr",
+   "popularity": 90,
+   "tags": [
+    "Tür: Rock",
+    "Dil: İngilizce",
+    "Ülke: Birleşik Krallık"
+   ],
+   "source_url": "https://en.wikipedia.org/wiki/We_Will_Rock_You",
+   "release_year": "1977",
+   "sources": {
+    "release_year": "https://en.wikipedia.org/wiki/We_Will_Rock_You"
+   }
+  },
+  {
+   "external_key": "enwiki:Another Brick in the Wall",
+   "subject_key": "song-pink-floyd-another-brick-in-the-wall",
+   "deck": "songs-world-rock-2",
+   "title": "Another Brick in the Wall",
+   "subtitle": "Pink Floyd",
+   "title_lang": "tr",
+   "popularity": 75,
+   "tags": [
+    "Tür: Rock",
+    "Dil: İngilizce",
+    "Ülke: Birleşik Krallık"
+   ],
+   "source_url": "https://en.wikipedia.org/wiki/Another_Brick_in_the_Wall",
+   "release_year": "1979",
+   "sources": {
+    "release_year": "https://en.wikipedia.org/wiki/Another_Brick_in_the_Wall"
+   }
+  },
+  {
+   "external_key": "enwiki:Back in Black (song)",
+   "subject_key": "song-ac-dc-back-in-black",
+   "deck": "songs-world-rock-2",
+   "title": "Back in Black",
+   "subtitle": "AC/DC",
+   "title_lang": "tr",
+   "popularity": 65,
+   "tags": [
+    "Tür: Rock",
+    "Dil: İngilizce",
+    "Ülke: Avustralya"
+   ],
+   "source_url": "https://en.wikipedia.org/wiki/Back_in_Black_(song)",
+   "release_year": "1980",
+   "sources": {
+    "release_year": "https://en.wikipedia.org/wiki/Back_in_Black_(song)"
+   }
+  },
+  {
+   "external_key": "enwiki:Livin' on a Prayer",
+   "subject_key": "song-bon-jovi-livin-on-a-prayer",
+   "deck": "songs-world-rock-2",
+   "title": "Livin' on a Prayer",
+   "subtitle": "Bon Jovi",
+   "title_lang": "tr",
+   "popularity": 70,
+   "tags": [
+    "Tür: Rock",
+    "Dil: İngilizce",
+    "Ülke: ABD"
+   ],
+   "source_url": "https://en.wikipedia.org/wiki/Livin'_on_a_Prayer",
+   "release_year": "1986",
+   "sources": {
+    "release_year": "https://en.wikipedia.org/wiki/Livin'_on_a_Prayer"
+   }
+  },
+  {
+   "external_key": "enwiki:With or Without You",
+   "subject_key": "song-u2-with-or-without-you",
+   "deck": "songs-world-rock-2",
+   "title": "With or Without You",
+   "subtitle": "U2",
+   "title_lang": "tr",
+   "popularity": 65,
+   "tags": [
+    "Tür: Rock",
+    "Dil: İngilizce",
+    "Ülke: İrlanda"
+   ],
+   "source_url": "https://en.wikipedia.org/wiki/With_or_Without_You",
+   "release_year": "1987",
+   "sources": {
+    "release_year": "https://en.wikipedia.org/wiki/With_or_Without_You"
+   }
+  },
+  {
+   "external_key": "enwiki:Losing My Religion",
+   "subject_key": "song-r-e-m-losing-my-religion",
+   "deck": "songs-world-rock-2",
+   "title": "Losing My Religion",
+   "subtitle": "R.E.M.",
+   "title_lang": "tr",
+   "popularity": 65,
+   "tags": [
+    "Tür: Rock",
+    "Dil: İngilizce",
+    "Ülke: ABD"
+   ],
+   "source_url": "https://en.wikipedia.org/wiki/Losing_My_Religion",
+   "release_year": "1991",
+   "sources": {
+    "release_year": "https://en.wikipedia.org/wiki/Losing_My_Religion"
+   }
+  },
+  {
+   "external_key": "enwiki:Zombie (The Cranberries song)",
+   "subject_key": "song-the-cranberries-zombie",
+   "deck": "songs-world-rock-2",
+   "title": "Zombie",
+   "subtitle": "The Cranberries",
+   "title_lang": "tr",
+   "popularity": 75,
+   "tags": [
+    "Tür: Rock",
+    "Dil: İngilizce",
+    "Ülke: İrlanda"
+   ],
+   "source_url": "https://en.wikipedia.org/wiki/Zombie_(The_Cranberries_song)",
+   "release_year": "1994",
+   "sources": {
+    "release_year": "https://en.wikipedia.org/wiki/Zombie_(The_Cranberries_song)"
+   }
+  },
+  {
+   "external_key": "enwiki:Seven Nation Army",
+   "subject_key": "song-the-white-stripes-seven-nation-army",
+   "deck": "songs-world-rock-2",
+   "title": "Seven Nation Army",
+   "subtitle": "The White Stripes",
+   "title_lang": "tr",
+   "popularity": 70,
+   "tags": [
+    "Tür: Rock",
+    "Dil: İngilizce",
+    "Ülke: ABD"
+   ],
+   "source_url": "https://en.wikipedia.org/wiki/Seven_Nation_Army",
+   "release_year": "2003",
+   "sources": {
+    "release_year": "https://en.wikipedia.org/wiki/Seven_Nation_Army"
+   }
+  },
+  {
+   "external_key": "enwiki:Believer (Imagine Dragons song)",
+   "subject_key": "song-imagine-dragons-believer",
+   "deck": "songs-world-rock-2",
+   "title": "Believer",
+   "subtitle": "Imagine Dragons",
+   "title_lang": "tr",
+   "popularity": 75,
+   "tags": [
+    "Tür: Rock",
+    "Dil: İngilizce",
+    "Ülke: ABD"
+   ],
+   "source_url": "https://en.wikipedia.org/wiki/Believer_(Imagine_Dragons_song)",
+   "release_year": "2017",
+   "sources": {
+    "release_year": "https://en.wikipedia.org/wiki/Believer_(Imagine_Dragons_song)"
+   }
+  },
+  {
+   "external_key": "esc:1975/turkey",
+   "subject_key": "song-semiha-yanki-seninle-bir-dakika",
+   "deck": "songs-eurovision-1",
+   "title": "Seninle Bir Dakika",
+   "subtitle": "Semiha Yankı",
+   "title_lang": "tr",
+   "popularity": 55,
+   "tags": [
+    "Dil: Türkçe",
+    "Ülke: Türkiye"
+   ],
+   "source_url": "https://en.wikipedia.org/wiki/Turkey_in_the_Eurovision_Song_Contest",
+   "release_year": "1975",
+   "sources": {
+    "release_year": "https://en.wikipedia.org/wiki/Turkey_in_the_Eurovision_Song_Contest",
+    "eurovision_place": "https://en.wikipedia.org/wiki/Turkey_in_the_Eurovision_Song_Contest"
+   },
+   "eurovision_place": 19
+  },
+  {
+   "external_key": "esc:1984/turkey",
+   "subject_key": "song-bes-yil-once-on-yil-sonra-halay",
+   "deck": "songs-eurovision-1",
+   "title": "Halay",
+   "subtitle": "Beş Yıl Önce, On Yıl Sonra",
+   "title_lang": "tr",
+   "popularity": 40,
+   "tags": [
+    "Dil: Türkçe",
+    "Ülke: Türkiye"
+   ],
+   "source_url": "https://en.wikipedia.org/wiki/Turkey_in_the_Eurovision_Song_Contest",
+   "release_year": "1984",
+   "sources": {
+    "release_year": "https://en.wikipedia.org/wiki/Turkey_in_the_Eurovision_Song_Contest",
+    "eurovision_place": "https://en.wikipedia.org/wiki/Turkey_in_the_Eurovision_Song_Contest"
+   },
+   "eurovision_place": 12
+  },
+  {
+   "external_key": "esc:1986/turkey",
+   "subject_key": "song-klips-halley",
+   "deck": "songs-eurovision-1",
+   "title": "Halley",
+   "subtitle": "Klips ve Onlar",
+   "title_lang": "tr",
+   "popularity": 45,
+   "tags": [
+    "Dil: Türkçe",
+    "Ülke: Türkiye"
+   ],
+   "source_url": "https://en.wikipedia.org/wiki/Turkey_in_the_Eurovision_Song_Contest",
+   "release_year": "1986",
+   "sources": {
+    "release_year": "https://en.wikipedia.org/wiki/Turkey_in_the_Eurovision_Song_Contest",
+    "eurovision_place": "https://en.wikipedia.org/wiki/Turkey_in_the_Eurovision_Song_Contest"
+   },
+   "eurovision_place": 9
+  },
+  {
+   "external_key": "esc:1988/turkey",
+   "subject_key": "song-mfo-sufi",
+   "deck": "songs-eurovision-1",
+   "title": "Sufi",
+   "subtitle": "MFÖ",
+   "title_lang": "tr",
+   "popularity": 50,
+   "tags": [
+    "Dil: Türkçe",
+    "Ülke: Türkiye"
+   ],
+   "source_url": "https://en.wikipedia.org/wiki/Turkey_in_the_Eurovision_Song_Contest",
+   "release_year": "1988",
+   "sources": {
+    "release_year": "https://en.wikipedia.org/wiki/Turkey_in_the_Eurovision_Song_Contest",
+    "eurovision_place": "https://en.wikipedia.org/wiki/Turkey_in_the_Eurovision_Song_Contest"
+   },
+   "eurovision_place": 15
+  },
+  {
+   "external_key": "esc:1996/turkey",
+   "subject_key": "song-sebnem-paker-besinci-mevsim",
+   "deck": "songs-eurovision-1",
+   "title": "Beşinci Mevsim",
+   "subtitle": "Şebnem Paker",
+   "title_lang": "tr",
+   "popularity": 45,
+   "tags": [
+    "Dil: Türkçe",
+    "Ülke: Türkiye"
+   ],
+   "source_url": "https://en.wikipedia.org/wiki/Turkey_in_the_Eurovision_Song_Contest",
+   "release_year": "1996",
+   "sources": {
+    "release_year": "https://en.wikipedia.org/wiki/Turkey_in_the_Eurovision_Song_Contest",
+    "eurovision_place": "https://en.wikipedia.org/wiki/Turkey_in_the_Eurovision_Song_Contest"
+   },
+   "eurovision_place": 12
+  },
+  {
+   "external_key": "esc:1998/turkey",
+   "subject_key": "song-tuzmen-unutamazsin",
+   "deck": "songs-eurovision-1",
+   "title": "Unutamazsın",
+   "subtitle": "Tüzmen",
+   "title_lang": "tr",
+   "popularity": 40,
+   "tags": [
+    "Dil: Türkçe",
+    "Ülke: Türkiye"
+   ],
+   "source_url": "https://en.wikipedia.org/wiki/Turkey_in_the_Eurovision_Song_Contest",
+   "release_year": "1998",
+   "sources": {
+    "release_year": "https://en.wikipedia.org/wiki/Turkey_in_the_Eurovision_Song_Contest",
+    "eurovision_place": "https://en.wikipedia.org/wiki/Turkey_in_the_Eurovision_Song_Contest"
+   },
+   "eurovision_place": 14
+  },
+  {
+   "external_key": "esc:2001/turkey",
+   "subject_key": "song-sedat-yuce-sevgiliye-son",
+   "deck": "songs-eurovision-1",
+   "title": "Sevgiliye Son",
+   "subtitle": "Sedat Yüce",
+   "title_lang": "tr",
+   "popularity": 40,
+   "tags": [
+    "Ülke: Türkiye"
+   ],
+   "source_url": "https://en.wikipedia.org/wiki/Turkey_in_the_Eurovision_Song_Contest",
+   "release_year": "2001",
+   "sources": {
+    "release_year": "https://en.wikipedia.org/wiki/Turkey_in_the_Eurovision_Song_Contest",
+    "eurovision_place": "https://en.wikipedia.org/wiki/Turkey_in_the_Eurovision_Song_Contest"
+   },
+   "eurovision_place": 11
+  },
+  {
+   "external_key": "esc:2003/turkey",
+   "subject_key": "song-sertab-erener-everyway-that-i-can",
+   "deck": "songs-eurovision-1",
+   "title": "Everyway That I Can",
+   "subtitle": "Sertab Erener",
+   "title_lang": "tr",
+   "popularity": 90,
+   "tags": [
+    "Dil: İngilizce",
+    "Ülke: Türkiye"
+   ],
+   "source_url": "https://en.wikipedia.org/wiki/Turkey_in_the_Eurovision_Song_Contest",
+   "release_year": "2003",
+   "sources": {
+    "release_year": "https://en.wikipedia.org/wiki/Turkey_in_the_Eurovision_Song_Contest",
+    "eurovision_place": "https://en.wikipedia.org/wiki/Turkey_in_the_Eurovision_Song_Contest"
+   },
+   "eurovision_place": 1
+  },
+  {
+   "external_key": "esc:2004/turkey",
+   "subject_key": "song-athena-for-real",
+   "deck": "songs-eurovision-1",
+   "title": "For Real",
+   "subtitle": "Athena",
+   "title_lang": "tr",
+   "popularity": 65,
+   "tags": [
+    "Dil: İngilizce",
+    "Ülke: Türkiye"
+   ],
+   "source_url": "https://en.wikipedia.org/wiki/Turkey_in_the_Eurovision_Song_Contest",
+   "release_year": "2004",
+   "sources": {
+    "release_year": "https://en.wikipedia.org/wiki/Turkey_in_the_Eurovision_Song_Contest",
+    "eurovision_place": "https://en.wikipedia.org/wiki/Turkey_in_the_Eurovision_Song_Contest"
+   },
+   "eurovision_place": 4
+  },
+  {
+   "external_key": "esc:2006/turkey",
+   "subject_key": "song-sibel-tuzun-super-star",
+   "deck": "songs-eurovision-1",
+   "title": "Süper Star",
+   "subtitle": "Sibel Tüzün",
+   "title_lang": "tr",
+   "popularity": 60,
+   "tags": [
+    "Ülke: Türkiye"
+   ],
+   "source_url": "https://en.wikipedia.org/wiki/Turkey_in_the_Eurovision_Song_Contest",
+   "release_year": "2006",
+   "sources": {
+    "release_year": "https://en.wikipedia.org/wiki/Turkey_in_the_Eurovision_Song_Contest",
+    "eurovision_place": "https://en.wikipedia.org/wiki/Turkey_in_the_Eurovision_Song_Contest"
+   },
+   "eurovision_place": 11
+  },
+  {
+   "external_key": "esc:2008/turkey",
+   "subject_key": "song-mor-deli",
+   "deck": "songs-eurovision-1",
+   "title": "Deli",
+   "subtitle": "mor ve ötesi",
+   "title_lang": "tr",
+   "popularity": 65,
+   "tags": [
+    "Tür: Rock",
+    "Ülke: Türkiye"
+   ],
+   "source_url": "https://en.wikipedia.org/wiki/Turkey_in_the_Eurovision_Song_Contest",
+   "release_year": "2008",
+   "sources": {
+    "release_year": "https://en.wikipedia.org/wiki/Turkey_in_the_Eurovision_Song_Contest",
+    "eurovision_place": "https://en.wikipedia.org/wiki/Turkey_in_the_Eurovision_Song_Contest"
+   },
+   "eurovision_place": 7
+  },
+  {
+   "external_key": "esc:2010/turkey",
+   "subject_key": "song-manga-we-could-be-the-same",
+   "deck": "songs-eurovision-1",
+   "title": "We Could Be the Same",
+   "subtitle": "maNga",
+   "title_lang": "tr",
+   "popularity": 70,
+   "tags": [
+    "Tür: Rock",
+    "Dil: İngilizce",
+    "Ülke: Türkiye"
+   ],
+   "source_url": "https://en.wikipedia.org/wiki/Turkey_in_the_Eurovision_Song_Contest",
+   "release_year": "2010",
+   "sources": {
+    "release_year": "https://en.wikipedia.org/wiki/Turkey_in_the_Eurovision_Song_Contest",
+    "eurovision_place": "https://en.wikipedia.org/wiki/Turkey_in_the_Eurovision_Song_Contest"
+   },
+   "eurovision_place": 2
+  },
+  {
+   "external_key": "esc:1980/turkey",
+   "subject_key": "song-ajda-pekkan-pet-r-oil",
+   "deck": "songs-eurovision-2",
+   "title": "Pet'r Oil",
+   "subtitle": "Ajda Pekkan",
+   "title_lang": "tr",
+   "popularity": 55,
+   "tags": [
+    "Dil: Türkçe",
+    "Ülke: Türkiye"
+   ],
+   "source_url": "https://en.wikipedia.org/wiki/Turkey_in_the_Eurovision_Song_Contest",
+   "release_year": "1980",
+   "sources": {
+    "release_year": "https://en.wikipedia.org/wiki/Turkey_in_the_Eurovision_Song_Contest",
+    "eurovision_place": "https://en.wikipedia.org/wiki/Turkey_in_the_Eurovision_Song_Contest"
+   },
+   "eurovision_place": 15
+  },
+  {
+   "external_key": "esc:1983/turkey",
+   "subject_key": "song-cetin-alp-opera",
+   "deck": "songs-eurovision-2",
+   "title": "Opera",
+   "subtitle": "Çetin Alp",
+   "title_lang": "tr",
+   "popularity": 50,
+   "tags": [
+    "Dil: Türkçe",
+    "Ülke: Türkiye"
+   ],
+   "source_url": "https://en.wikipedia.org/wiki/Turkey_in_the_Eurovision_Song_Contest",
+   "release_year": "1983",
+   "sources": {
+    "release_year": "https://en.wikipedia.org/wiki/Turkey_in_the_Eurovision_Song_Contest",
+    "eurovision_place": "https://en.wikipedia.org/wiki/Turkey_in_the_Eurovision_Song_Contest"
+   },
+   "eurovision_place": 19
+  },
+  {
+   "external_key": "esc:1985/turkey",
+   "subject_key": "song-mfo-didai-didai-dai",
+   "deck": "songs-eurovision-2",
+   "title": "Didai Didai Dai",
+   "subtitle": "MFÖ",
+   "title_lang": "tr",
+   "popularity": 55,
+   "tags": [
+    "Dil: Türkçe",
+    "Ülke: Türkiye"
+   ],
+   "source_url": "https://en.wikipedia.org/wiki/Turkey_in_the_Eurovision_Song_Contest",
+   "release_year": "1985",
+   "sources": {
+    "release_year": "https://en.wikipedia.org/wiki/Turkey_in_the_Eurovision_Song_Contest",
+    "eurovision_place": "https://en.wikipedia.org/wiki/Turkey_in_the_Eurovision_Song_Contest"
+   },
+   "eurovision_place": 14
+  },
+  {
+   "external_key": "esc:1987/turkey",
+   "subject_key": "song-seyyal-taner-sarkim-sevgi-ustune",
+   "deck": "songs-eurovision-2",
+   "title": "Şarkım Sevgi Üstüne",
+   "subtitle": "Seyyal Taner ve Grup Lokomotif",
+   "title_lang": "tr",
+   "popularity": 45,
+   "tags": [
+    "Dil: Türkçe",
+    "Ülke: Türkiye"
+   ],
+   "source_url": "https://en.wikipedia.org/wiki/Turkey_in_the_Eurovision_Song_Contest",
+   "release_year": "1987",
+   "sources": {
+    "release_year": "https://en.wikipedia.org/wiki/Turkey_in_the_Eurovision_Song_Contest",
+    "eurovision_place": "https://en.wikipedia.org/wiki/Turkey_in_the_Eurovision_Song_Contest"
+   },
+   "eurovision_place": 22
+  },
+  {
+   "external_key": "esc:1990/turkey",
+   "subject_key": "song-kayahan-gozlerinin-hapsindeyim",
+   "deck": "songs-eurovision-2",
+   "title": "Gözlerinin Hapsindeyim",
+   "subtitle": "Kayahan",
+   "title_lang": "tr",
+   "popularity": 55,
+   "tags": [
+    "Dil: Türkçe",
+    "Ülke: Türkiye"
+   ],
+   "source_url": "https://en.wikipedia.org/wiki/Turkey_in_the_Eurovision_Song_Contest",
+   "release_year": "1990",
+   "sources": {
+    "release_year": "https://en.wikipedia.org/wiki/Turkey_in_the_Eurovision_Song_Contest",
+    "eurovision_place": "https://en.wikipedia.org/wiki/Turkey_in_the_Eurovision_Song_Contest"
+   },
+   "eurovision_place": 17
+  },
+  {
+   "external_key": "esc:1997/turkey",
+   "subject_key": "song-sebnem-paker-dinle",
+   "deck": "songs-eurovision-2",
+   "title": "Dinle",
+   "subtitle": "Şebnem Paker ve Grup Etnik",
+   "title_lang": "tr",
+   "popularity": 55,
+   "tags": [
+    "Dil: Türkçe",
+    "Ülke: Türkiye"
+   ],
+   "source_url": "https://en.wikipedia.org/wiki/Turkey_in_the_Eurovision_Song_Contest",
+   "release_year": "1997",
+   "sources": {
+    "release_year": "https://en.wikipedia.org/wiki/Turkey_in_the_Eurovision_Song_Contest",
+    "eurovision_place": "https://en.wikipedia.org/wiki/Turkey_in_the_Eurovision_Song_Contest"
+   },
+   "eurovision_place": 3
+  },
+  {
+   "external_key": "esc:2000/turkey",
+   "subject_key": "song-pinar-ayhan-yorgunum-anla",
+   "deck": "songs-eurovision-2",
+   "title": "Yorgunum Anla",
+   "subtitle": "Pınar Ayhan ve SOS",
+   "title_lang": "tr",
+   "popularity": 40,
+   "tags": [
+    "Ülke: Türkiye"
+   ],
+   "source_url": "https://en.wikipedia.org/wiki/Turkey_in_the_Eurovision_Song_Contest",
+   "release_year": "2000",
+   "sources": {
+    "release_year": "https://en.wikipedia.org/wiki/Turkey_in_the_Eurovision_Song_Contest",
+    "eurovision_place": "https://en.wikipedia.org/wiki/Turkey_in_the_Eurovision_Song_Contest"
+   },
+   "eurovision_place": 10
+  },
+  {
+   "external_key": "esc:2002/turkey",
+   "subject_key": "song-buket-bengisu-leylaklar-soldu-kalbinde",
+   "deck": "songs-eurovision-2",
+   "title": "Leylaklar Soldu Kalbinde",
+   "subtitle": "Buket Bengisu ve Grup Safir",
+   "title_lang": "tr",
+   "popularity": 40,
+   "tags": [
+    "Ülke: Türkiye"
+   ],
+   "source_url": "https://en.wikipedia.org/wiki/Turkey_in_the_Eurovision_Song_Contest",
+   "release_year": "2002",
+   "sources": {
+    "release_year": "https://en.wikipedia.org/wiki/Turkey_in_the_Eurovision_Song_Contest",
+    "eurovision_place": "https://en.wikipedia.org/wiki/Turkey_in_the_Eurovision_Song_Contest"
+   },
+   "eurovision_place": 16
+  },
+  {
+   "external_key": "esc:2005/turkey",
+   "subject_key": "song-gulseren-rimi-rimi-ley",
+   "deck": "songs-eurovision-2",
+   "title": "Rimi Rimi Ley",
+   "subtitle": "Gülseren",
+   "title_lang": "tr",
+   "popularity": 45,
+   "tags": [
+    "Ülke: Türkiye"
+   ],
+   "source_url": "https://en.wikipedia.org/wiki/Turkey_in_the_Eurovision_Song_Contest",
+   "release_year": "2005",
+   "sources": {
+    "release_year": "https://en.wikipedia.org/wiki/Turkey_in_the_Eurovision_Song_Contest",
+    "eurovision_place": "https://en.wikipedia.org/wiki/Turkey_in_the_Eurovision_Song_Contest"
+   },
+   "eurovision_place": 13
+  },
+  {
+   "external_key": "esc:2007/turkey",
+   "subject_key": "song-kenan-dogulu-shake-it-up-sekerim",
+   "deck": "songs-eurovision-2",
+   "title": "Shake It Up Şekerim",
+   "subtitle": "Kenan Doğulu",
+   "title_lang": "tr",
+   "popularity": 65,
+   "tags": [
+    "Ülke: Türkiye"
+   ],
+   "source_url": "https://en.wikipedia.org/wiki/Turkey_in_the_Eurovision_Song_Contest",
+   "release_year": "2007",
+   "sources": {
+    "release_year": "https://en.wikipedia.org/wiki/Turkey_in_the_Eurovision_Song_Contest",
+    "eurovision_place": "https://en.wikipedia.org/wiki/Turkey_in_the_Eurovision_Song_Contest"
+   },
+   "eurovision_place": 4
+  },
+  {
+   "external_key": "esc:2009/turkey",
+   "subject_key": "song-hadise-dum-tek-tek",
+   "deck": "songs-eurovision-2",
+   "title": "Düm Tek Tek",
+   "subtitle": "Hadise",
+   "title_lang": "tr",
+   "popularity": 75,
+   "tags": [
+    "Ülke: Türkiye"
+   ],
+   "source_url": "https://en.wikipedia.org/wiki/Turkey_in_the_Eurovision_Song_Contest",
+   "release_year": "2009",
+   "sources": {
+    "release_year": "https://en.wikipedia.org/wiki/Turkey_in_the_Eurovision_Song_Contest",
+    "eurovision_place": "https://en.wikipedia.org/wiki/Turkey_in_the_Eurovision_Song_Contest"
+   },
+   "eurovision_place": 4
+  },
+  {
+   "external_key": "esc:2012/turkey",
+   "subject_key": "song-can-bonomo-love-me-back",
+   "deck": "songs-eurovision-2",
+   "title": "Love Me Back",
+   "subtitle": "Can Bonomo",
+   "title_lang": "tr",
+   "popularity": 55,
+   "tags": [
+    "Dil: İngilizce",
+    "Ülke: Türkiye"
+   ],
+   "source_url": "https://en.wikipedia.org/wiki/Turkey_in_the_Eurovision_Song_Contest",
+   "release_year": "2012",
+   "sources": {
+    "release_year": "https://en.wikipedia.org/wiki/Turkey_in_the_Eurovision_Song_Contest",
+    "eurovision_place": "https://en.wikipedia.org/wiki/Turkey_in_the_Eurovision_Song_Contest"
+   },
+   "eurovision_place": 7
+  }
+ ]
+}
