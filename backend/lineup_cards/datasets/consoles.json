@@ -1,0 +1,254 @@
+{
+ "card_type": "consoles",
+ "definition": {
+  "key": "consoles",
+  "name": "Oyun konsolu",
+  "emoji": "🕹️",
+  "description": "Üretimi bitmiş tanınmış oyun konsolları. Çıkış yılı: dünyadaki ilk çıkış; satış adedi: dünya geneli toplam satış / sevkiyat (milyon). İkisi de İngilizce Vikipedi bilgi kutusundan (2026-12-09).",
+  "attributes": [
+   {
+    "key": "release_year",
+    "name": "Çıkış yılı",
+    "value_type": "date",
+    "unit": "",
+    "decimal_places": 0,
+    "lower_label": "daha eski",
+    "higher_label": "daha yeni",
+    "required": true
+   },
+   {
+    "key": "units_sold_m",
+    "name": "Satış adedi",
+    "value_type": "number",
+    "unit": "milyon",
+    "decimal_places": 1,
+    "lower_label": "daha az",
+    "higher_label": "daha çok",
+    "required": false
+   }
+  ],
+  "fields": []
+ },
+ "decks": [
+  {
+   "key": "consoles-1",
+   "name": "Oyun konsolları",
+   "category": [
+    "Teknoloji ve İcatlar",
+    "Dijital dünya",
+    "Oyun konsolları"
+   ],
+   "attributes": [
+    "release_year",
+    "units_sold_m"
+   ],
+   "price": null
+  }
+ ],
+ "cards": [
+  {
+   "external_key": "enwiki:Atari 2600",
+   "subject_key": "console-atari-2600",
+   "deck": "consoles-1",
+   "title": "Atari 2600",
+   "subtitle": "Atari",
+   "title_lang": "tr",
+   "popularity": 55,
+   "tags": [
+    "Tür: Ev konsolu",
+    "Üretici: Atari",
+    "Ülke: ABD"
+   ],
+   "source_url": "https://en.wikipedia.org/wiki/Atari_2600",
+   "release_year": "1977",
+   "units_sold_m": 30.0
+  },
+  {
+   "external_key": "enwiki:Nintendo Entertainment System",
+   "subject_key": "console-nes",
+   "deck": "consoles-1",
+   "title": "Nintendo Entertainment System (NES)",
+   "subtitle": "Nintendo",
+   "title_lang": "tr",
+   "popularity": 65,
+   "tags": [
+    "Tür: Ev konsolu",
+    "Üretici: Nintendo",
+    "Ülke: Japonya"
+   ],
+   "source_url": "https://en.wikipedia.org/wiki/Nintendo_Entertainment_System",
+   "release_year": "1983",
+   "units_sold_m": 61.9
+  },
+  {
+   "external_key": "enwiki:Super Nintendo Entertainment System",
+   "subject_key": "console-snes",
+   "deck": "consoles-1",
+   "title": "Super Nintendo (SNES)",
+   "subtitle": "Nintendo",
+   "title_lang": "tr",
+   "popularity": 60,
+   "tags": [
+    "Tür: Ev konsolu",
+    "Üretici: Nintendo",
+    "Ülke: Japonya"
+   ],
+   "source_url": "https://en.wikipedia.org/wiki/Super_Nintendo_Entertainment_System",
+   "release_year": "1990",
+   "units_sold_m": 49.1
+  },
+  {
+   "external_key": "enwiki:PlayStation (console)",
+   "subject_key": "console-playstation",
+   "deck": "consoles-1",
+   "title": "PlayStation",
+   "subtitle": "Sony",
+   "title_lang": "tr",
+   "popularity": 85,
+   "tags": [
+    "Tür: Ev konsolu",
+    "Üretici: Sony",
+    "Ülke: Japonya"
+   ],
+   "source_url": "https://en.wikipedia.org/wiki/PlayStation_(console)",
+   "release_year": "1994",
+   "units_sold_m": 102.5
+  },
+  {
+   "external_key": "enwiki:Virtual Boy",
+   "subject_key": "console-virtual-boy",
+   "deck": "consoles-1",
+   "title": "Virtual Boy",
+   "subtitle": "Nintendo",
+   "title_lang": "tr",
+   "popularity": 20,
+   "tags": [
+    "Tür: Ev konsolu",
+    "Üretici: Nintendo",
+    "Ülke: Japonya"
+   ],
+   "source_url": "https://en.wikipedia.org/wiki/Virtual_Boy",
+   "release_year": "1995",
+   "units_sold_m": 0.8
+  },
+  {
+   "external_key": "enwiki:Dreamcast",
+   "subject_key": "console-dreamcast",
+   "deck": "consoles-1",
+   "title": "Dreamcast",
+   "subtitle": "Sega",
+   "title_lang": "tr",
+   "popularity": 40,
+   "tags": [
+    "Tür: Ev konsolu",
+    "Üretici: Sega",
+    "Ülke: Japonya"
+   ],
+   "source_url": "https://en.wikipedia.org/wiki/Dreamcast",
+   "release_year": "1998",
+   "units_sold_m": 9.1
+  },
+  {
+   "external_key": "enwiki:PlayStation 2",
+   "subject_key": "console-playstation-2",
+   "deck": "consoles-1",
+   "title": "PlayStation 2",
+   "subtitle": "Sony",
+   "title_lang": "tr",
+   "popularity": 90,
+   "tags": [
+    "Tür: Ev konsolu",
+    "Üretici: Sony",
+    "Ülke: Japonya"
+   ],
+   "source_url": "https://en.wikipedia.org/wiki/PlayStation_2",
+   "release_year": "2000",
+   "units_sold_m": 160.0
+  },
+  {
+   "external_key": "enwiki:GameCube",
+   "subject_key": "console-gamecube",
+   "deck": "consoles-1",
+   "title": "GameCube",
+   "subtitle": "Nintendo",
+   "title_lang": "tr",
+   "popularity": 50,
+   "tags": [
+    "Tür: Ev konsolu",
+    "Üretici: Nintendo",
+    "Ülke: Japonya"
+   ],
+   "source_url": "https://en.wikipedia.org/wiki/GameCube",
+   "release_year": "2001",
+   "units_sold_m": 21.7
+  },
+  {
+   "external_key": "enwiki:Xbox (console)",
+   "subject_key": "console-xbox",
+   "deck": "consoles-1",
+   "title": "Xbox (ilk model)",
+   "subtitle": "Microsoft",
+   "title_lang": "tr",
+   "popularity": 65,
+   "tags": [
+    "Tür: Ev konsolu",
+    "Üretici: Microsoft",
+    "Ülke: ABD"
+   ],
+   "source_url": "https://en.wikipedia.org/wiki/Xbox_(console)",
+   "release_year": "2001",
+   "units_sold_m": 24.0
+  },
+  {
+   "external_key": "enwiki:PlayStation 3",
+   "subject_key": "console-playstation-3",
+   "deck": "consoles-1",
+   "title": "PlayStation 3",
+   "subtitle": "Sony",
+   "title_lang": "tr",
+   "popularity": 85,
+   "tags": [
+    "Tür: Ev konsolu",
+    "Üretici: Sony",
+    "Ülke: Japonya"
+   ],
+   "source_url": "https://en.wikipedia.org/wiki/PlayStation_3",
+   "release_year": "2006",
+   "units_sold_m": 87.4
+  },
+  {
+   "external_key": "enwiki:Nintendo 3DS",
+   "subject_key": "console-nintendo-3ds",
+   "deck": "consoles-1",
+   "title": "Nintendo 3DS",
+   "subtitle": "Nintendo",
+   "title_lang": "tr",
+   "popularity": 55,
+   "tags": [
+    "Tür: El konsolu",
+    "Üretici: Nintendo",
+    "Ülke: Japonya"
+   ],
+   "source_url": "https://en.wikipedia.org/wiki/Nintendo_3DS",
+   "release_year": "2011",
+   "units_sold_m": 75.9
+  },
+  {
+   "external_key": "enwiki:Wii U",
+   "subject_key": "console-wii-u",
+   "deck": "consoles-1",
+   "title": "Wii U",
+   "subtitle": "Nintendo",
+   "title_lang": "tr",
+   "popularity": 50,
+   "tags": [
+    "Tür: Ev konsolu",
+    "Üretici: Nintendo",
+    "Ülke: Japonya"
+   ],
+   "source_url": "https://en.wikipedia.org/wiki/Wii_U",
+   "release_year": "2012",
+   "units_sold_m": 13.6
+  }
+ ]
+}
