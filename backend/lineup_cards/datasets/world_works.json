@@ -1,0 +1,1686 @@
+{
+  "card_type": "world_works",
+  "definition": {
+    "key": "world_works",
+    "name": "Dünya edebiyatından eser",
+    "emoji": "📚",
+    "description": "Dünya edebiyatının iyi bilinen eserleri. Yayın yılı = ilk yayın (tefrika dahil); İngilizce Vikipedi eser sayfasının bilgi kutusu (publication date), okunma 2026-12-08. Yazarın yaşı (yalnızca Klasikler) = ilk yayın tarihindeki tam yaş; doğum tarihi yazarın İngilizce Vikipedi bilgi kutusundan.",
+    "attributes": [
+      {
+        "key": "publication_year",
+        "name": "Yayın yılı",
+        "value_type": "date",
+        "unit": "",
+        "decimal_places": 0,
+        "lower_label": "daha eski",
+        "higher_label": "daha yeni",
+        "required": true
+      },
+      {
+        "key": "author_age",
+        "name": "Yazarın yaşı (yayımlandığında)",
+        "value_type": "number",
+        "unit": "yaş",
+        "decimal_places": 0,
+        "lower_label": "daha genç",
+        "higher_label": "daha yaşlı",
+        "required": false
+      }
+    ],
+    "fields": []
+  },
+  "decks": [
+    {
+      "key": "world-works-classics-1",
+      "name": "Klasikler",
+      "category": [
+        "Edebiyat",
+        "Dünya edebiyatı",
+        "Dünya edebiyatından eserler",
+        "Klasikler"
+      ],
+      "attributes": [
+        "publication_year",
+        "author_age"
+      ],
+      "price": null
+    },
+    {
+      "key": "world-works-classics-2",
+      "name": "Klasikler 2",
+      "category": [
+        "Edebiyat",
+        "Dünya edebiyatı",
+        "Dünya edebiyatından eserler",
+        "Klasikler"
+      ],
+      "attributes": [
+        "publication_year",
+        "author_age"
+      ],
+      "price": null
+    },
+    {
+      "key": "world-works-modern-1",
+      "name": "Modern klasikler",
+      "category": [
+        "Edebiyat",
+        "Dünya edebiyatı",
+        "Dünya edebiyatından eserler",
+        "Modern klasikler"
+      ],
+      "attributes": [
+        "publication_year"
+      ],
+      "price": null
+    },
+    {
+      "key": "world-works-modern-2",
+      "name": "Modern klasikler 2",
+      "category": [
+        "Edebiyat",
+        "Dünya edebiyatı",
+        "Dünya edebiyatından eserler",
+        "Modern klasikler"
+      ],
+      "attributes": [
+        "publication_year"
+      ],
+      "price": null
+    },
+    {
+      "key": "world-works-fantasy-1",
+      "name": "Fantastik ve bilimkurgu",
+      "category": [
+        "Edebiyat",
+        "Dünya edebiyatı",
+        "Dünya edebiyatından eserler",
+        "Fantastik ve bilimkurgu"
+      ],
+      "attributes": [
+        "publication_year"
+      ],
+      "price": null
+    },
+    {
+      "key": "world-works-fantasy-2",
+      "name": "Fantastik ve bilimkurgu 2",
+      "category": [
+        "Edebiyat",
+        "Dünya edebiyatı",
+        "Dünya edebiyatından eserler",
+        "Fantastik ve bilimkurgu"
+      ],
+      "attributes": [
+        "publication_year"
+      ],
+      "price": null
+    },
+    {
+      "key": "world-works-contemporary-1",
+      "name": "Çağdaş romanlar",
+      "category": [
+        "Edebiyat",
+        "Dünya edebiyatı",
+        "Dünya edebiyatından eserler",
+        "Çağdaş romanlar"
+      ],
+      "attributes": [
+        "publication_year"
+      ],
+      "price": null
+    },
+    {
+      "key": "world-works-contemporary-2",
+      "name": "Çağdaş romanlar 2",
+      "category": [
+        "Edebiyat",
+        "Dünya edebiyatı",
+        "Dünya edebiyatından eserler",
+        "Çağdaş romanlar"
+      ],
+      "attributes": [
+        "publication_year"
+      ],
+      "price": null
+    }
+  ],
+  "cards": [
+    {
+      "external_key": "enwiki:Don Quixote",
+      "subject_key": "don-kisot",
+      "deck": "world-works-classics-1",
+      "title": "Don Kişot",
+      "subtitle": "Miguel de Cervantes",
+      "title_lang": "tr",
+      "popularity": 92,
+      "tags": [
+        "Dil: İspanyolca",
+        "Tür: Roman"
+      ],
+      "source_url": "https://en.wikipedia.org/wiki/Don_Quixote",
+      "publication_year": "1605",
+      "author_age": 57,
+      "sources": {
+        "author_age": "https://en.wikipedia.org/wiki/Miguel_de_Cervantes"
+      }
+    },
+    {
+      "external_key": "enwiki:Gulliver's Travels",
+      "subject_key": "gulliver-in-gezileri",
+      "deck": "world-works-classics-1",
+      "title": "Gulliver'in Gezileri",
+      "subtitle": "Jonathan Swift",
+      "title_lang": "tr",
+      "popularity": 85,
+      "tags": [
+        "Dil: İngilizce",
+        "Tür: Roman"
+      ],
+      "source_url": "https://en.wikipedia.org/wiki/Gulliver's_Travels",
+      "publication_year": "1726",
+      "author_age": 58,
+      "sources": {
+        "author_age": "https://en.wikipedia.org/wiki/Jonathan_Swift"
+      }
+    },
+    {
+      "external_key": "enwiki:The Sorrows of Young Werther",
+      "subject_key": "genc-werther-in-acilari",
+      "deck": "world-works-classics-1",
+      "title": "Genç Werther'in Acıları",
+      "subtitle": "Goethe",
+      "title_lang": "tr",
+      "popularity": 80,
+      "tags": [
+        "Dil: Almanca",
+        "Tür: Roman"
+      ],
+      "source_url": "https://en.wikipedia.org/wiki/The_Sorrows_of_Young_Werther",
+      "publication_year": "1774",
+      "author_age": 25,
+      "sources": {
+        "author_age": "https://en.wikipedia.org/wiki/Johann_Wolfgang_von_Goethe"
+      }
+    },
+    {
+      "external_key": "enwiki:Pride and Prejudice",
+      "subject_key": "ask-ve-gurur",
+      "deck": "world-works-classics-1",
+      "title": "Aşk ve Gurur",
+      "subtitle": "Jane Austen",
+      "title_lang": "tr",
+      "popularity": 75,
+      "tags": [
+        "Dil: İngilizce",
+        "Tür: Roman"
+      ],
+      "source_url": "https://en.wikipedia.org/wiki/Pride_and_Prejudice",
+      "publication_year": "1813",
+      "author_age": 37,
+      "sources": {
+        "author_age": "https://en.wikipedia.org/wiki/Jane_Austen"
+      }
+    },
+    {
+      "external_key": "enwiki:The Last of the Mohicans",
+      "subject_key": "son-mohikan",
+      "deck": "world-works-classics-1",
+      "title": "Son Mohikan",
+      "subtitle": "James Fenimore Cooper",
+      "title_lang": "tr",
+      "popularity": 70,
+      "tags": [
+        "Dil: İngilizce",
+        "Tür: Roman"
+      ],
+      "source_url": "https://en.wikipedia.org/wiki/The_Last_of_the_Mohicans",
+      "publication_year": "1826",
+      "author_age": 36,
+      "sources": {
+        "author_age": "https://en.wikipedia.org/wiki/James_Fenimore_Cooper"
+      }
+    },
+    {
+      "external_key": "enwiki:The Hunchback of Notre-Dame",
+      "subject_key": "notre-dame-in-kamburu",
+      "deck": "world-works-classics-1",
+      "title": "Notre-Dame'ın Kamburu",
+      "subtitle": "Victor Hugo",
+      "title_lang": "tr",
+      "popularity": 82,
+      "tags": [
+        "Dil: Fransızca",
+        "Tür: Roman"
+      ],
+      "source_url": "https://en.wikipedia.org/wiki/The_Hunchback_of_Notre-Dame",
+      "publication_year": "1831",
+      "author_age": 29,
+      "sources": {
+        "author_age": "https://en.wikipedia.org/wiki/Victor_Hugo"
+      }
+    },
+    {
+      "external_key": "enwiki:The Three Musketeers",
+      "subject_key": "uc-silahsorler",
+      "deck": "world-works-classics-1",
+      "title": "Üç Silahşörler",
+      "subtitle": "Alexandre Dumas",
+      "title_lang": "tr",
+      "popularity": 85,
+      "tags": [
+        "Dil: Fransızca",
+        "Tür: Roman"
+      ],
+      "source_url": "https://en.wikipedia.org/wiki/The_Three_Musketeers",
+      "publication_year": "1844",
+      "author_age": 41,
+      "sources": {
+        "author_age": "https://en.wikipedia.org/wiki/Alexandre_Dumas"
+      }
+    },
+    {
+      "external_key": "enwiki:Wuthering Heights",
+      "subject_key": "ugultulu-tepeler",
+      "deck": "world-works-classics-1",
+      "title": "Uğultulu Tepeler",
+      "subtitle": "Emily Brontë",
+      "title_lang": "tr",
+      "popularity": 72,
+      "tags": [
+        "Dil: İngilizce",
+        "Tür: Roman"
+      ],
+      "source_url": "https://en.wikipedia.org/wiki/Wuthering_Heights",
+      "publication_year": "1847",
+      "author_age": 29,
+      "sources": {
+        "author_age": "https://en.wikipedia.org/wiki/Emily_Brontë"
+      }
+    },
+    {
+      "external_key": "enwiki:Fathers and Sons (novel)",
+      "subject_key": "babalar-ve-ogullar",
+      "deck": "world-works-classics-1",
+      "title": "Babalar ve Oğullar",
+      "subtitle": "İvan Turgenyev",
+      "title_lang": "tr",
+      "popularity": 68,
+      "tags": [
+        "Dil: Rusça",
+        "Tür: Roman"
+      ],
+      "source_url": "https://en.wikipedia.org/wiki/Fathers_and_Sons_(novel)",
+      "publication_year": "1862",
+      "author_age": 43,
+      "sources": {
+        "author_age": "https://en.wikipedia.org/wiki/Ivan_Turgenev"
+      }
+    },
+    {
+      "external_key": "enwiki:Crime and Punishment",
+      "subject_key": "suc-ve-ceza",
+      "deck": "world-works-classics-1",
+      "title": "Suç ve Ceza",
+      "subtitle": "Fyodor Dostoyevski",
+      "title_lang": "tr",
+      "popularity": 95,
+      "tags": [
+        "Dil: Rusça",
+        "Tür: Roman"
+      ],
+      "source_url": "https://en.wikipedia.org/wiki/Crime_and_Punishment",
+      "publication_year": "1866",
+      "author_age": 44,
+      "sources": {
+        "author_age": "https://en.wikipedia.org/wiki/Fyodor_Dostoevsky"
+      }
+    },
+    {
+      "external_key": "enwiki:Treasure Island",
+      "subject_key": "define-adasi",
+      "deck": "world-works-classics-1",
+      "title": "Define Adası",
+      "subtitle": "Robert Louis Stevenson",
+      "title_lang": "tr",
+      "popularity": 78,
+      "tags": [
+        "Dil: İngilizce",
+        "Tür: Roman"
+      ],
+      "source_url": "https://en.wikipedia.org/wiki/Treasure_Island",
+      "publication_year": "1883",
+      "author_age": 33,
+      "sources": {
+        "author_age": "https://en.wikipedia.org/wiki/Robert_Louis_Stevenson"
+      }
+    },
+    {
+      "external_key": "enwiki:The Picture of Dorian Gray",
+      "subject_key": "dorian-gray-in-portresi",
+      "deck": "world-works-classics-1",
+      "title": "Dorian Gray'in Portresi",
+      "subtitle": "Oscar Wilde",
+      "title_lang": "tr",
+      "popularity": 80,
+      "tags": [
+        "Dil: İngilizce",
+        "Tür: Roman"
+      ],
+      "source_url": "https://en.wikipedia.org/wiki/The_Picture_of_Dorian_Gray",
+      "publication_year": "1890",
+      "author_age": 35,
+      "sources": {
+        "author_age": "https://en.wikipedia.org/wiki/Oscar_Wilde"
+      }
+    },
+    {
+      "external_key": "enwiki:Candide",
+      "subject_key": "candide",
+      "deck": "world-works-classics-2",
+      "title": "Candide",
+      "subtitle": "Voltaire",
+      "title_lang": "tr",
+      "popularity": 65,
+      "tags": [
+        "Dil: Fransızca",
+        "Tür: Uzun öykü"
+      ],
+      "source_url": "https://en.wikipedia.org/wiki/Candide",
+      "publication_year": "1759",
+      "author_age": 64,
+      "sources": {
+        "author_age": "https://en.wikipedia.org/wiki/Voltaire"
+      }
+    },
+    {
+      "external_key": "enwiki:Sense and Sensibility",
+      "subject_key": "akil-ve-tutku",
+      "deck": "world-works-classics-2",
+      "title": "Akıl ve Tutku",
+      "subtitle": "Jane Austen",
+      "title_lang": "tr",
+      "popularity": 55,
+      "tags": [
+        "Dil: İngilizce",
+        "Tür: Roman"
+      ],
+      "source_url": "https://en.wikipedia.org/wiki/Sense_and_Sensibility",
+      "publication_year": "1811",
+      "author_age": 35,
+      "sources": {
+        "author_age": "https://en.wikipedia.org/wiki/Jane_Austen"
+      }
+    },
+    {
+      "external_key": "enwiki:The Red and the Black",
+      "subject_key": "kirmizi-ve-siyah",
+      "deck": "world-works-classics-2",
+      "title": "Kırmızı ve Siyah",
+      "subtitle": "Stendhal",
+      "title_lang": "tr",
+      "popularity": 65,
+      "tags": [
+        "Dil: Fransızca",
+        "Tür: Roman"
+      ],
+      "source_url": "https://en.wikipedia.org/wiki/The_Red_and_the_Black",
+      "publication_year": "1830",
+      "author_age": 47,
+      "sources": {
+        "author_age": "https://en.wikipedia.org/wiki/Stendhal"
+      }
+    },
+    {
+      "external_key": "enwiki:A Christmas Carol",
+      "subject_key": "bir-noel-sarkisi",
+      "deck": "world-works-classics-2",
+      "title": "Bir Noel Şarkısı",
+      "subtitle": "Charles Dickens",
+      "title_lang": "tr",
+      "popularity": 62,
+      "tags": [
+        "Dil: İngilizce",
+        "Tür: Uzun öykü"
+      ],
+      "source_url": "https://en.wikipedia.org/wiki/A_Christmas_Carol",
+      "publication_year": "1843",
+      "author_age": 31,
+      "sources": {
+        "author_age": "https://en.wikipedia.org/wiki/Charles_Dickens"
+      }
+    },
+    {
+      "external_key": "enwiki:Jane Eyre",
+      "subject_key": "jane-eyre",
+      "deck": "world-works-classics-2",
+      "title": "Jane Eyre",
+      "subtitle": "Charlotte Brontë",
+      "title_lang": "tr",
+      "popularity": 65,
+      "tags": [
+        "Dil: İngilizce",
+        "Tür: Roman"
+      ],
+      "source_url": "https://en.wikipedia.org/wiki/Jane_Eyre",
+      "publication_year": "1847",
+      "author_age": 31,
+      "sources": {
+        "author_age": "https://en.wikipedia.org/wiki/Charlotte_Brontë"
+      }
+    },
+    {
+      "external_key": "enwiki:The Scarlet Letter",
+      "subject_key": "kizil-damga",
+      "deck": "world-works-classics-2",
+      "title": "Kızıl Damga",
+      "subtitle": "Nathaniel Hawthorne",
+      "title_lang": "tr",
+      "popularity": 55,
+      "tags": [
+        "Dil: İngilizce",
+        "Tür: Roman"
+      ],
+      "source_url": "https://en.wikipedia.org/wiki/The_Scarlet_Letter",
+      "publication_year": "1850",
+      "author_age": 45,
+      "sources": {
+        "author_age": "https://en.wikipedia.org/wiki/Nathaniel_Hawthorne"
+      }
+    },
+    {
+      "external_key": "enwiki:Moby-Dick",
+      "subject_key": "moby-dick",
+      "deck": "world-works-classics-2",
+      "title": "Moby Dick",
+      "subtitle": "Herman Melville",
+      "title_lang": "tr",
+      "popularity": 80,
+      "tags": [
+        "Dil: İngilizce",
+        "Tür: Roman"
+      ],
+      "source_url": "https://en.wikipedia.org/wiki/Moby-Dick",
+      "publication_year": "1851",
+      "author_age": 32,
+      "sources": {
+        "author_age": "https://en.wikipedia.org/wiki/Herman_Melville"
+      }
+    },
+    {
+      "external_key": "enwiki:Uncle Tom's Cabin",
+      "subject_key": "tom-amca-nin-kulubesi",
+      "deck": "world-works-classics-2",
+      "title": "Tom Amca'nın Kulübesi",
+      "subtitle": "Harriet Beecher Stowe",
+      "title_lang": "tr",
+      "popularity": 72,
+      "tags": [
+        "Dil: İngilizce",
+        "Tür: Roman"
+      ],
+      "source_url": "https://en.wikipedia.org/wiki/Uncle_Tom's_Cabin",
+      "publication_year": "1852",
+      "author_age": 40,
+      "sources": {
+        "author_age": "https://en.wikipedia.org/wiki/Harriet_Beecher_Stowe"
+      }
+    },
+    {
+      "external_key": "enwiki:Les Misérables",
+      "subject_key": "sefiller",
+      "deck": "world-works-classics-2",
+      "title": "Sefiller",
+      "subtitle": "Victor Hugo",
+      "title_lang": "tr",
+      "popularity": 92,
+      "tags": [
+        "Dil: Fransızca",
+        "Tür: Roman"
+      ],
+      "source_url": "https://en.wikipedia.org/wiki/Les_Misérables",
+      "publication_year": "1862",
+      "author_age": 60,
+      "sources": {
+        "author_age": "https://en.wikipedia.org/wiki/Victor_Hugo"
+      }
+    },
+    {
+      "external_key": "enwiki:Little Women",
+      "subject_key": "kucuk-kadinlar",
+      "deck": "world-works-classics-2",
+      "title": "Küçük Kadınlar",
+      "subtitle": "Louisa May Alcott",
+      "title_lang": "tr",
+      "popularity": 70,
+      "tags": [
+        "Dil: İngilizce",
+        "Tür: Roman"
+      ],
+      "source_url": "https://en.wikipedia.org/wiki/Little_Women",
+      "publication_year": "1868",
+      "author_age": 35,
+      "sources": {
+        "author_age": "https://en.wikipedia.org/wiki/Louisa_May_Alcott"
+      }
+    },
+    {
+      "external_key": "enwiki:Around the World in Eighty Days",
+      "subject_key": "seksen-gunde-devrialem",
+      "deck": "world-works-classics-2",
+      "title": "Seksen Günde Devrialem",
+      "subtitle": "Jules Verne",
+      "title_lang": "tr",
+      "popularity": 85,
+      "tags": [
+        "Dil: Fransızca",
+        "Tür: Roman"
+      ],
+      "source_url": "https://en.wikipedia.org/wiki/Around_the_World_in_Eighty_Days",
+      "publication_year": "1872",
+      "author_age": 44,
+      "sources": {
+        "author_age": "https://en.wikipedia.org/wiki/Jules_Verne"
+      }
+    },
+    {
+      "external_key": "enwiki:The Adventures of Tom Sawyer",
+      "subject_key": "tom-sawyer-in-maceralari",
+      "deck": "world-works-classics-2",
+      "title": "Tom Sawyer'ın Maceraları",
+      "subtitle": "Mark Twain",
+      "title_lang": "tr",
+      "popularity": 80,
+      "tags": [
+        "Dil: İngilizce",
+        "Tür: Roman"
+      ],
+      "source_url": "https://en.wikipedia.org/wiki/The_Adventures_of_Tom_Sawyer",
+      "publication_year": "1876",
+      "author_age": 40,
+      "sources": {
+        "author_age": "https://en.wikipedia.org/wiki/Mark_Twain"
+      }
+    },
+    {
+      "external_key": "enwiki:The Metamorphosis",
+      "subject_key": "donusum",
+      "deck": "world-works-modern-1",
+      "title": "Dönüşüm",
+      "subtitle": "Franz Kafka",
+      "title_lang": "tr",
+      "popularity": 92,
+      "tags": [
+        "Dil: Almanca",
+        "Tür: Uzun öykü"
+      ],
+      "source_url": "https://en.wikipedia.org/wiki/The_Metamorphosis",
+      "publication_year": "1915"
+    },
+    {
+      "external_key": "enwiki:Siddhartha (novel)",
+      "subject_key": "siddhartha",
+      "deck": "world-works-modern-1",
+      "title": "Siddhartha",
+      "subtitle": "Hermann Hesse",
+      "title_lang": "tr",
+      "popularity": 72,
+      "tags": [
+        "Dil: Almanca",
+        "Tür: Roman"
+      ],
+      "source_url": "https://en.wikipedia.org/wiki/Siddhartha_(novel)",
+      "publication_year": "1922"
+    },
+    {
+      "external_key": "enwiki:The Great Gatsby",
+      "subject_key": "muhtesem-gatsby",
+      "deck": "world-works-modern-1",
+      "title": "Muhteşem Gatsby",
+      "subtitle": "F. Scott Fitzgerald",
+      "title_lang": "tr",
+      "popularity": 78,
+      "tags": [
+        "Dil: İngilizce",
+        "Tür: Roman"
+      ],
+      "source_url": "https://en.wikipedia.org/wiki/The_Great_Gatsby",
+      "publication_year": "1925"
+    },
+    {
+      "external_key": "enwiki:All Quiet on the Western Front",
+      "subject_key": "bati-cephesinde-yeni-bir-sey-yok",
+      "deck": "world-works-modern-1",
+      "title": "Batı Cephesinde Yeni Bir Şey Yok",
+      "subtitle": "Erich Maria Remarque",
+      "title_lang": "tr",
+      "popularity": 72,
+      "tags": [
+        "Dil: Almanca",
+        "Tür: Roman"
+      ],
+      "source_url": "https://en.wikipedia.org/wiki/All_Quiet_on_the_Western_Front",
+      "publication_year": "1928"
+    },
+    {
+      "external_key": "enwiki:Gone with the Wind (novel)",
+      "subject_key": "ruzgar-gibi-gecti",
+      "deck": "world-works-modern-1",
+      "title": "Rüzgâr Gibi Geçti",
+      "subtitle": "Margaret Mitchell",
+      "title_lang": "tr",
+      "popularity": 75,
+      "tags": [
+        "Dil: İngilizce",
+        "Tür: Roman"
+      ],
+      "source_url": "https://en.wikipedia.org/wiki/Gone_with_the_Wind_(novel)",
+      "publication_year": "1936"
+    },
+    {
+      "external_key": "enwiki:The Stranger (Camus novel)",
+      "subject_key": "yabanci",
+      "deck": "world-works-modern-1",
+      "title": "Yabancı",
+      "subtitle": "Albert Camus",
+      "title_lang": "tr",
+      "popularity": 85,
+      "tags": [
+        "Dil: Fransızca",
+        "Tür: Uzun öykü"
+      ],
+      "source_url": "https://en.wikipedia.org/wiki/The_Stranger_(Camus_novel)",
+      "publication_year": "1942"
+    },
+    {
+      "external_key": "enwiki:Animal Farm",
+      "subject_key": "hayvan-ciftligi",
+      "deck": "world-works-modern-1",
+      "title": "Hayvan Çiftliği",
+      "subtitle": "George Orwell",
+      "title_lang": "tr",
+      "popularity": 90,
+      "tags": [
+        "Dil: İngilizce",
+        "Tür: Uzun öykü"
+      ],
+      "source_url": "https://en.wikipedia.org/wiki/Animal_Farm",
+      "publication_year": "1945"
+    },
+    {
+      "external_key": "enwiki:The Catcher in the Rye",
+      "subject_key": "cavdar-tarlasinda-cocuklar",
+      "deck": "world-works-modern-1",
+      "title": "Çavdar Tarlasında Çocuklar",
+      "subtitle": "J. D. Salinger",
+      "title_lang": "tr",
+      "popularity": 78,
+      "tags": [
+        "Dil: İngilizce",
+        "Tür: Roman"
+      ],
+      "source_url": "https://en.wikipedia.org/wiki/The_Catcher_in_the_Rye",
+      "publication_year": "1951"
+    },
+    {
+      "external_key": "enwiki:The Old Man and the Sea",
+      "subject_key": "yasli-adam-ve-deniz",
+      "deck": "world-works-modern-1",
+      "title": "Yaşlı Adam ve Deniz",
+      "subtitle": "Ernest Hemingway",
+      "title_lang": "tr",
+      "popularity": 82,
+      "tags": [
+        "Dil: İngilizce",
+        "Tür: Uzun öykü"
+      ],
+      "source_url": "https://en.wikipedia.org/wiki/The_Old_Man_and_the_Sea",
+      "publication_year": "1952"
+    },
+    {
+      "external_key": "enwiki:Lolita",
+      "subject_key": "lolita",
+      "deck": "world-works-modern-1",
+      "title": "Lolita",
+      "subtitle": "Vladimir Nabokov",
+      "title_lang": "tr",
+      "popularity": 68,
+      "tags": [
+        "Dil: İngilizce",
+        "Tür: Roman"
+      ],
+      "source_url": "https://en.wikipedia.org/wiki/Lolita",
+      "publication_year": "1955"
+    },
+    {
+      "external_key": "enwiki:To Kill a Mockingbird",
+      "subject_key": "bulbulu-oldurmek",
+      "deck": "world-works-modern-1",
+      "title": "Bülbülü Öldürmek",
+      "subtitle": "Harper Lee",
+      "title_lang": "tr",
+      "popularity": 72,
+      "tags": [
+        "Dil: İngilizce",
+        "Tür: Roman"
+      ],
+      "source_url": "https://en.wikipedia.org/wiki/To_Kill_a_Mockingbird",
+      "publication_year": "1960"
+    },
+    {
+      "external_key": "enwiki:One Hundred Years of Solitude",
+      "subject_key": "yuzyillik-yalnizlik",
+      "deck": "world-works-modern-1",
+      "title": "Yüzyıllık Yalnızlık",
+      "subtitle": "Gabriel García Márquez",
+      "title_lang": "tr",
+      "popularity": 82,
+      "tags": [
+        "Dil: İspanyolca",
+        "Tür: Roman"
+      ],
+      "source_url": "https://en.wikipedia.org/wiki/One_Hundred_Years_of_Solitude",
+      "publication_year": "1967"
+    },
+    {
+      "external_key": "enwiki:Martin Eden",
+      "subject_key": "martin-eden",
+      "deck": "world-works-modern-2",
+      "title": "Martin Eden",
+      "subtitle": "Jack London",
+      "title_lang": "tr",
+      "popularity": 80,
+      "tags": [
+        "Dil: İngilizce",
+        "Tür: Roman"
+      ],
+      "source_url": "https://en.wikipedia.org/wiki/Martin_Eden",
+      "publication_year": "1909"
+    },
+    {
+      "external_key": "enwiki:The Trial",
+      "subject_key": "dava",
+      "deck": "world-works-modern-2",
+      "title": "Dava",
+      "subtitle": "Franz Kafka",
+      "title_lang": "tr",
+      "popularity": 75,
+      "tags": [
+        "Dil: Almanca",
+        "Tür: Roman"
+      ],
+      "source_url": "https://en.wikipedia.org/wiki/The_Trial",
+      "publication_year": "1925"
+    },
+    {
+      "external_key": "enwiki:Steppenwolf (novel)",
+      "subject_key": "bozkirkurdu",
+      "deck": "world-works-modern-2",
+      "title": "Bozkırkurdu",
+      "subtitle": "Hermann Hesse",
+      "title_lang": "tr",
+      "popularity": 65,
+      "tags": [
+        "Dil: Almanca",
+        "Tür: Roman"
+      ],
+      "source_url": "https://en.wikipedia.org/wiki/Steppenwolf_(novel)",
+      "publication_year": "1927"
+    },
+    {
+      "external_key": "enwiki:A Farewell to Arms",
+      "subject_key": "silahlara-veda",
+      "deck": "world-works-modern-2",
+      "title": "Silahlara Veda",
+      "subtitle": "Ernest Hemingway",
+      "title_lang": "tr",
+      "popularity": 68,
+      "tags": [
+        "Dil: İngilizce",
+        "Tür: Roman"
+      ],
+      "source_url": "https://en.wikipedia.org/wiki/A_Farewell_to_Arms",
+      "publication_year": "1929"
+    },
+    {
+      "external_key": "enwiki:Of Mice and Men",
+      "subject_key": "fareler-ve-insanlar",
+      "deck": "world-works-modern-2",
+      "title": "Fareler ve İnsanlar",
+      "subtitle": "John Steinbeck",
+      "title_lang": "tr",
+      "popularity": 82,
+      "tags": [
+        "Dil: İngilizce",
+        "Tür: Uzun öykü"
+      ],
+      "source_url": "https://en.wikipedia.org/wiki/Of_Mice_and_Men",
+      "publication_year": "1937"
+    },
+    {
+      "external_key": "enwiki:Nausea (novel)",
+      "subject_key": "bulanti",
+      "deck": "world-works-modern-2",
+      "title": "Bulantı",
+      "subtitle": "Jean-Paul Sartre",
+      "title_lang": "tr",
+      "popularity": 65,
+      "tags": [
+        "Dil: Fransızca",
+        "Tür: Roman"
+      ],
+      "source_url": "https://en.wikipedia.org/wiki/Nausea_(novel)",
+      "publication_year": "1938"
+    },
+    {
+      "external_key": "enwiki:The Royal Game",
+      "subject_key": "satranc",
+      "deck": "world-works-modern-2",
+      "title": "Satranç",
+      "subtitle": "Stefan Zweig",
+      "title_lang": "tr",
+      "popularity": 85,
+      "tags": [
+        "Dil: Almanca",
+        "Tür: Uzun öykü"
+      ],
+      "source_url": "https://en.wikipedia.org/wiki/The_Royal_Game",
+      "publication_year": "1942"
+    },
+    {
+      "external_key": "enwiki:Zorba the Greek",
+      "subject_key": "zorba",
+      "deck": "world-works-modern-2",
+      "title": "Zorba",
+      "subtitle": "Nikos Kazancakis",
+      "title_lang": "tr",
+      "popularity": 65,
+      "tags": [
+        "Dil: Yunanca",
+        "Tür: Roman"
+      ],
+      "source_url": "https://en.wikipedia.org/wiki/Zorba_the_Greek",
+      "publication_year": "1946"
+    },
+    {
+      "external_key": "enwiki:The Plague (novel)",
+      "subject_key": "veba",
+      "deck": "world-works-modern-2",
+      "title": "Veba",
+      "subtitle": "Albert Camus",
+      "title_lang": "tr",
+      "popularity": 72,
+      "tags": [
+        "Dil: Fransızca",
+        "Tür: Roman"
+      ],
+      "source_url": "https://en.wikipedia.org/wiki/The_Plague_(novel)",
+      "publication_year": "1947"
+    },
+    {
+      "external_key": "enwiki:Lord of the Flies",
+      "subject_key": "sineklerin-tanrisi",
+      "deck": "world-works-modern-2",
+      "title": "Sineklerin Tanrısı",
+      "subtitle": "William Golding",
+      "title_lang": "tr",
+      "popularity": 68,
+      "tags": [
+        "Dil: İngilizce",
+        "Tür: Roman"
+      ],
+      "source_url": "https://en.wikipedia.org/wiki/Lord_of_the_Flies",
+      "publication_year": "1954"
+    },
+    {
+      "external_key": "enwiki:Doctor Zhivago (novel)",
+      "subject_key": "doktor-jivago",
+      "deck": "world-works-modern-2",
+      "title": "Doktor Jivago",
+      "subtitle": "Boris Pasternak",
+      "title_lang": "tr",
+      "popularity": 65,
+      "tags": [
+        "Dil: Rusça",
+        "Tür: Roman"
+      ],
+      "source_url": "https://en.wikipedia.org/wiki/Doctor_Zhivago_(novel)",
+      "publication_year": "1957"
+    },
+    {
+      "external_key": "enwiki:One Day in the Life of Ivan Denisovich",
+      "subject_key": "ivan-denisovic-in-yasaminda-bir-gun",
+      "deck": "world-works-modern-2",
+      "title": "İvan Denisoviç'in Yaşamında Bir Gün",
+      "subtitle": "Aleksandr Soljenitsin",
+      "title_lang": "tr",
+      "popularity": 55,
+      "tags": [
+        "Dil: Rusça",
+        "Tür: Uzun öykü"
+      ],
+      "source_url": "https://en.wikipedia.org/wiki/One_Day_in_the_Life_of_Ivan_Denisovich",
+      "publication_year": "1962"
+    },
+    {
+      "external_key": "enwiki:Alice's Adventures in Wonderland",
+      "subject_key": "alice-harikalar-diyarinda",
+      "deck": "world-works-fantasy-1",
+      "title": "Alice Harikalar Diyarında",
+      "subtitle": "Lewis Carroll",
+      "title_lang": "tr",
+      "popularity": 90,
+      "tags": [
+        "Dil: İngilizce",
+        "Tür: Roman"
+      ],
+      "source_url": "https://en.wikipedia.org/wiki/Alice's_Adventures_in_Wonderland",
+      "publication_year": "1865"
+    },
+    {
+      "external_key": "enwiki:Dracula",
+      "subject_key": "drakula",
+      "deck": "world-works-fantasy-1",
+      "title": "Drakula",
+      "subtitle": "Bram Stoker",
+      "title_lang": "tr",
+      "popularity": 82,
+      "tags": [
+        "Dil: İngilizce",
+        "Tür: Roman"
+      ],
+      "source_url": "https://en.wikipedia.org/wiki/Dracula",
+      "publication_year": "1897"
+    },
+    {
+      "external_key": "enwiki:The Wonderful Wizard of Oz",
+      "subject_key": "oz-buyucusu",
+      "deck": "world-works-fantasy-1",
+      "title": "Oz Büyücüsü",
+      "subtitle": "L. Frank Baum",
+      "title_lang": "tr",
+      "popularity": 80,
+      "tags": [
+        "Dil: İngilizce",
+        "Tür: Roman"
+      ],
+      "source_url": "https://en.wikipedia.org/wiki/The_Wonderful_Wizard_of_Oz",
+      "publication_year": "1900"
+    },
+    {
+      "external_key": "enwiki:The Hobbit",
+      "subject_key": "hobbit",
+      "deck": "world-works-fantasy-1",
+      "title": "Hobbit",
+      "subtitle": "J. R. R. Tolkien",
+      "title_lang": "tr",
+      "popularity": 82,
+      "tags": [
+        "Dil: İngilizce",
+        "Tür: Roman"
+      ],
+      "source_url": "https://en.wikipedia.org/wiki/The_Hobbit",
+      "publication_year": "1937"
+    },
+    {
+      "external_key": "enwiki:The Little Prince",
+      "subject_key": "kucuk-prens",
+      "deck": "world-works-fantasy-1",
+      "title": "Küçük Prens",
+      "subtitle": "Antoine de Saint-Exupéry",
+      "title_lang": "tr",
+      "popularity": 95,
+      "tags": [
+        "Dil: Fransızca",
+        "Tür: Uzun öykü"
+      ],
+      "source_url": "https://en.wikipedia.org/wiki/The_Little_Prince",
+      "publication_year": "1943"
+    },
+    {
+      "external_key": "enwiki:The Lion, the Witch and the Wardrobe",
+      "subject_key": "aslan-cadi-ve-dolap",
+      "deck": "world-works-fantasy-1",
+      "title": "Aslan, Cadı ve Dolap",
+      "subtitle": "C. S. Lewis",
+      "title_lang": "tr",
+      "popularity": 75,
+      "tags": [
+        "Dil: İngilizce",
+        "Tür: Roman"
+      ],
+      "source_url": "https://en.wikipedia.org/wiki/The_Lion,_the_Witch_and_the_Wardrobe",
+      "publication_year": "1950"
+    },
+    {
+      "external_key": "enwiki:The Fellowship of the Ring",
+      "subject_key": "yuzuklerin-efendisi-yuzuk-kardesligi",
+      "deck": "world-works-fantasy-1",
+      "title": "Yüzüklerin Efendisi: Yüzük Kardeşliği",
+      "subtitle": "J. R. R. Tolkien",
+      "title_lang": "tr",
+      "popularity": 88,
+      "tags": [
+        "Dil: İngilizce",
+        "Tür: Roman"
+      ],
+      "source_url": "https://en.wikipedia.org/wiki/The_Fellowship_of_the_Ring",
+      "publication_year": "1954"
+    },
+    {
+      "external_key": "enwiki:Charlie and the Chocolate Factory",
+      "subject_key": "charlie-nin-cikolata-fabrikasi",
+      "deck": "world-works-fantasy-1",
+      "title": "Charlie'nin Çikolata Fabrikası",
+      "subtitle": "Roald Dahl",
+      "title_lang": "tr",
+      "popularity": 78,
+      "tags": [
+        "Dil: İngilizce",
+        "Tür: Roman"
+      ],
+      "source_url": "https://en.wikipedia.org/wiki/Charlie_and_the_Chocolate_Factory",
+      "publication_year": "1964"
+    },
+    {
+      "external_key": "enwiki:Momo (novel)",
+      "subject_key": "momo",
+      "deck": "world-works-fantasy-1",
+      "title": "Momo",
+      "subtitle": "Michael Ende",
+      "title_lang": "tr",
+      "popularity": 65,
+      "tags": [
+        "Dil: Almanca",
+        "Tür: Roman"
+      ],
+      "source_url": "https://en.wikipedia.org/wiki/Momo_(novel)",
+      "publication_year": "1973"
+    },
+    {
+      "external_key": "enwiki:The Neverending Story",
+      "subject_key": "bitmeyen-oyku",
+      "deck": "world-works-fantasy-1",
+      "title": "Bitmeyen Öykü",
+      "subtitle": "Michael Ende",
+      "title_lang": "tr",
+      "popularity": 65,
+      "tags": [
+        "Dil: Almanca",
+        "Tür: Roman"
+      ],
+      "source_url": "https://en.wikipedia.org/wiki/The_Neverending_Story",
+      "publication_year": "1979"
+    },
+    {
+      "external_key": "enwiki:A Game of Thrones",
+      "subject_key": "taht-oyunlari",
+      "deck": "world-works-fantasy-1",
+      "title": "Taht Oyunları",
+      "subtitle": "George R. R. Martin",
+      "title_lang": "tr",
+      "popularity": 80,
+      "tags": [
+        "Dil: İngilizce",
+        "Tür: Roman"
+      ],
+      "source_url": "https://en.wikipedia.org/wiki/A_Game_of_Thrones",
+      "publication_year": "1996"
+    },
+    {
+      "external_key": "enwiki:Harry Potter and the Philosopher's Stone",
+      "subject_key": "harry-potter-ve-felsefe-tasi",
+      "deck": "world-works-fantasy-1",
+      "title": "Harry Potter ve Felsefe Taşı",
+      "subtitle": "J. K. Rowling",
+      "title_lang": "tr",
+      "popularity": 92,
+      "tags": [
+        "Dil: İngilizce",
+        "Tür: Roman"
+      ],
+      "source_url": "https://en.wikipedia.org/wiki/Harry_Potter_and_the_Philosopher's_Stone",
+      "publication_year": "1997"
+    },
+    {
+      "external_key": "enwiki:Frankenstein",
+      "subject_key": "frankenstein",
+      "deck": "world-works-fantasy-2",
+      "title": "Frankenstein",
+      "subtitle": "Mary Shelley",
+      "title_lang": "tr",
+      "popularity": 85,
+      "tags": [
+        "Dil: İngilizce",
+        "Tür: Roman"
+      ],
+      "source_url": "https://en.wikipedia.org/wiki/Frankenstein",
+      "publication_year": "1818"
+    },
+    {
+      "external_key": "enwiki:Journey to the Center of the Earth",
+      "subject_key": "dunyanin-merkezine-yolculuk",
+      "deck": "world-works-fantasy-2",
+      "title": "Dünyanın Merkezine Yolculuk",
+      "subtitle": "Jules Verne",
+      "title_lang": "tr",
+      "popularity": 78,
+      "tags": [
+        "Dil: Fransızca",
+        "Tür: Roman"
+      ],
+      "source_url": "https://en.wikipedia.org/wiki/Journey_to_the_Center_of_the_Earth",
+      "publication_year": "1864"
+    },
+    {
+      "external_key": "enwiki:The Time Machine",
+      "subject_key": "zaman-makinesi",
+      "deck": "world-works-fantasy-2",
+      "title": "Zaman Makinesi",
+      "subtitle": "H. G. Wells",
+      "title_lang": "tr",
+      "popularity": 72,
+      "tags": [
+        "Dil: İngilizce",
+        "Tür: Uzun öykü"
+      ],
+      "source_url": "https://en.wikipedia.org/wiki/The_Time_Machine",
+      "publication_year": "1895"
+    },
+    {
+      "external_key": "enwiki:The War of the Worlds",
+      "subject_key": "dunyalar-savasi",
+      "deck": "world-works-fantasy-2",
+      "title": "Dünyalar Savaşı",
+      "subtitle": "H. G. Wells",
+      "title_lang": "tr",
+      "popularity": 68,
+      "tags": [
+        "Dil: İngilizce",
+        "Tür: Roman"
+      ],
+      "source_url": "https://en.wikipedia.org/wiki/The_War_of_the_Worlds",
+      "publication_year": "1898"
+    },
+    {
+      "external_key": "enwiki:Brave New World",
+      "subject_key": "cesur-yeni-dunya",
+      "deck": "world-works-fantasy-2",
+      "title": "Cesur Yeni Dünya",
+      "subtitle": "Aldous Huxley",
+      "title_lang": "tr",
+      "popularity": 80,
+      "tags": [
+        "Dil: İngilizce",
+        "Tür: Roman"
+      ],
+      "source_url": "https://en.wikipedia.org/wiki/Brave_New_World",
+      "publication_year": "1932"
+    },
+    {
+      "external_key": "enwiki:Nineteen Eighty-Four",
+      "subject_key": "1984",
+      "deck": "world-works-fantasy-2",
+      "title": "1984",
+      "subtitle": "George Orwell",
+      "title_lang": "tr",
+      "popularity": 92,
+      "tags": [
+        "Dil: İngilizce",
+        "Tür: Roman"
+      ],
+      "source_url": "https://en.wikipedia.org/wiki/Nineteen_Eighty-Four",
+      "publication_year": "1949"
+    },
+    {
+      "external_key": "enwiki:Foundation (Asimov novel)",
+      "subject_key": "vakif",
+      "deck": "world-works-fantasy-2",
+      "title": "Vakıf",
+      "subtitle": "Isaac Asimov",
+      "title_lang": "tr",
+      "popularity": 65,
+      "tags": [
+        "Dil: İngilizce",
+        "Tür: Roman"
+      ],
+      "source_url": "https://en.wikipedia.org/wiki/Foundation_(Asimov_novel)",
+      "publication_year": "1951"
+    },
+    {
+      "external_key": "enwiki:Fahrenheit 451",
+      "subject_key": "fahrenheit-451",
+      "deck": "world-works-fantasy-2",
+      "title": "Fahrenheit 451",
+      "subtitle": "Ray Bradbury",
+      "title_lang": "tr",
+      "popularity": 75,
+      "tags": [
+        "Dil: İngilizce",
+        "Tür: Roman"
+      ],
+      "source_url": "https://en.wikipedia.org/wiki/Fahrenheit_451",
+      "publication_year": "1953"
+    },
+    {
+      "external_key": "enwiki:A Clockwork Orange (novel)",
+      "subject_key": "otomatik-portakal",
+      "deck": "world-works-fantasy-2",
+      "title": "Otomatik Portakal",
+      "subtitle": "Anthony Burgess",
+      "title_lang": "tr",
+      "popularity": 72,
+      "tags": [
+        "Dil: İngilizce",
+        "Tür: Roman"
+      ],
+      "source_url": "https://en.wikipedia.org/wiki/A_Clockwork_Orange_(novel)",
+      "publication_year": "1962"
+    },
+    {
+      "external_key": "enwiki:Dune (novel)",
+      "subject_key": "dune",
+      "deck": "world-works-fantasy-2",
+      "title": "Dune",
+      "subtitle": "Frank Herbert",
+      "title_lang": "tr",
+      "popularity": 75,
+      "tags": [
+        "Dil: İngilizce",
+        "Tür: Roman"
+      ],
+      "source_url": "https://en.wikipedia.org/wiki/Dune_(novel)",
+      "publication_year": "1965"
+    },
+    {
+      "external_key": "enwiki:Jurassic Park (novel)",
+      "subject_key": "jurassic-park",
+      "deck": "world-works-fantasy-2",
+      "title": "Jurassic Park",
+      "subtitle": "Michael Crichton",
+      "title_lang": "tr",
+      "popularity": 70,
+      "tags": [
+        "Dil: İngilizce",
+        "Tür: Roman"
+      ],
+      "source_url": "https://en.wikipedia.org/wiki/Jurassic_Park_(novel)",
+      "publication_year": "1990"
+    },
+    {
+      "external_key": "enwiki:The Hunger Games (novel)",
+      "subject_key": "aclik-oyunlari",
+      "deck": "world-works-fantasy-2",
+      "title": "Açlık Oyunları",
+      "subtitle": "Suzanne Collins",
+      "title_lang": "tr",
+      "popularity": 72,
+      "tags": [
+        "Dil: İngilizce",
+        "Tür: Roman"
+      ],
+      "source_url": "https://en.wikipedia.org/wiki/The_Hunger_Games_(novel)",
+      "publication_year": "2008"
+    },
+    {
+      "external_key": "enwiki:Perfume (novel)",
+      "subject_key": "koku",
+      "deck": "world-works-contemporary-1",
+      "title": "Koku",
+      "subtitle": "Patrick Süskind",
+      "title_lang": "tr",
+      "popularity": 82,
+      "tags": [
+        "Dil: Almanca",
+        "Tür: Roman"
+      ],
+      "source_url": "https://en.wikipedia.org/wiki/Perfume_(novel)",
+      "publication_year": "1985"
+    },
+    {
+      "external_key": "enwiki:Norwegian Wood (novel)",
+      "subject_key": "norvec-ormani",
+      "deck": "world-works-contemporary-1",
+      "title": "Norveç Ormanı",
+      "subtitle": "Haruki Murakami",
+      "title_lang": "tr",
+      "popularity": 70,
+      "tags": [
+        "Dil: Japonca",
+        "Tür: Roman"
+      ],
+      "source_url": "https://en.wikipedia.org/wiki/Norwegian_Wood_(novel)",
+      "publication_year": "1987"
+    },
+    {
+      "external_key": "enwiki:The Alchemist (novel)",
+      "subject_key": "simyaci",
+      "deck": "world-works-contemporary-1",
+      "title": "Simyacı",
+      "subtitle": "Paulo Coelho",
+      "title_lang": "tr",
+      "popularity": 92,
+      "tags": [
+        "Dil: Portekizce",
+        "Tür: Roman"
+      ],
+      "source_url": "https://en.wikipedia.org/wiki/The_Alchemist_(novel)",
+      "publication_year": "1988"
+    },
+    {
+      "external_key": "enwiki:Sophie's World",
+      "subject_key": "sofie-nin-dunyasi",
+      "deck": "world-works-contemporary-1",
+      "title": "Sofie'nin Dünyası",
+      "subtitle": "Jostein Gaarder",
+      "title_lang": "tr",
+      "popularity": 75,
+      "tags": [
+        "Dil: Norveççe",
+        "Tür: Roman"
+      ],
+      "source_url": "https://en.wikipedia.org/wiki/Sophie's_World",
+      "publication_year": "1991"
+    },
+    {
+      "external_key": "enwiki:Blindness (novel)",
+      "subject_key": "korluk",
+      "deck": "world-works-contemporary-1",
+      "title": "Körlük",
+      "subtitle": "José Saramago",
+      "title_lang": "tr",
+      "popularity": 78,
+      "tags": [
+        "Dil: Portekizce",
+        "Tür: Roman"
+      ],
+      "source_url": "https://en.wikipedia.org/wiki/Blindness_(novel)",
+      "publication_year": "1995"
+    },
+    {
+      "external_key": "enwiki:Fight Club (novel)",
+      "subject_key": "dovus-kulubu",
+      "deck": "world-works-contemporary-1",
+      "title": "Dövüş Kulübü",
+      "subtitle": "Chuck Palahniuk",
+      "title_lang": "tr",
+      "popularity": 72,
+      "tags": [
+        "Dil: İngilizce",
+        "Tür: Roman"
+      ],
+      "source_url": "https://en.wikipedia.org/wiki/Fight_Club_(novel)",
+      "publication_year": "1996"
+    },
+    {
+      "external_key": "enwiki:The Shadow of the Wind",
+      "subject_key": "ruzgarin-golgesi",
+      "deck": "world-works-contemporary-1",
+      "title": "Rüzgârın Gölgesi",
+      "subtitle": "Carlos Ruiz Zafón",
+      "title_lang": "tr",
+      "popularity": 70,
+      "tags": [
+        "Dil: İspanyolca",
+        "Tür: Roman"
+      ],
+      "source_url": "https://en.wikipedia.org/wiki/The_Shadow_of_the_Wind",
+      "publication_year": "2001"
+    },
+    {
+      "external_key": "enwiki:The Da Vinci Code",
+      "subject_key": "da-vinci-sifresi",
+      "deck": "world-works-contemporary-1",
+      "title": "Da Vinci Şifresi",
+      "subtitle": "Dan Brown",
+      "title_lang": "tr",
+      "popularity": 85,
+      "tags": [
+        "Dil: İngilizce",
+        "Tür: Roman"
+      ],
+      "source_url": "https://en.wikipedia.org/wiki/The_Da_Vinci_Code",
+      "publication_year": "2003"
+    },
+    {
+      "external_key": "enwiki:The Book Thief",
+      "subject_key": "kitap-hirsizi",
+      "deck": "world-works-contemporary-1",
+      "title": "Kitap Hırsızı",
+      "subtitle": "Markus Zusak",
+      "title_lang": "tr",
+      "popularity": 72,
+      "tags": [
+        "Dil: İngilizce",
+        "Tür: Roman"
+      ],
+      "source_url": "https://en.wikipedia.org/wiki/The_Book_Thief",
+      "publication_year": "2005"
+    },
+    {
+      "external_key": "enwiki:A Thousand Splendid Suns",
+      "subject_key": "bin-muhtesem-gunes",
+      "deck": "world-works-contemporary-1",
+      "title": "Bin Muhteşem Güneş",
+      "subtitle": "Khaled Hosseini",
+      "title_lang": "tr",
+      "popularity": 72,
+      "tags": [
+        "Dil: İngilizce",
+        "Tür: Roman"
+      ],
+      "source_url": "https://en.wikipedia.org/wiki/A_Thousand_Splendid_Suns",
+      "publication_year": "2007"
+    },
+    {
+      "external_key": "enwiki:The Fault in Our Stars",
+      "subject_key": "ayni-yildizin-altinda",
+      "deck": "world-works-contemporary-1",
+      "title": "Aynı Yıldızın Altında",
+      "subtitle": "John Green",
+      "title_lang": "tr",
+      "popularity": 72,
+      "tags": [
+        "Dil: İngilizce",
+        "Tür: Roman"
+      ],
+      "source_url": "https://en.wikipedia.org/wiki/The_Fault_in_Our_Stars",
+      "publication_year": "2012"
+    },
+    {
+      "external_key": "enwiki:Where the Crawdads Sing",
+      "subject_key": "kerevitlerin-sarki-soyledigi-yer",
+      "deck": "world-works-contemporary-1",
+      "title": "Kerevitlerin Şarkı Söylediği Yer",
+      "subtitle": "Delia Owens",
+      "title_lang": "tr",
+      "popularity": 60,
+      "tags": [
+        "Dil: İngilizce",
+        "Tür: Roman"
+      ],
+      "source_url": "https://en.wikipedia.org/wiki/Where_the_Crawdads_Sing",
+      "publication_year": "2018"
+    },
+    {
+      "external_key": "enwiki:The House of the Spirits",
+      "subject_key": "ruhlarin-evi",
+      "deck": "world-works-contemporary-2",
+      "title": "Ruhların Evi",
+      "subtitle": "Isabel Allende",
+      "title_lang": "tr",
+      "popularity": 62,
+      "tags": [
+        "Dil: İspanyolca",
+        "Tür: Roman"
+      ],
+      "source_url": "https://en.wikipedia.org/wiki/The_House_of_the_Spirits",
+      "publication_year": "1982"
+    },
+    {
+      "external_key": "enwiki:Love in the Time of Cholera",
+      "subject_key": "kolera-gunlerinde-ask",
+      "deck": "world-works-contemporary-2",
+      "title": "Kolera Günlerinde Aşk",
+      "subtitle": "Gabriel García Márquez",
+      "title_lang": "tr",
+      "popularity": 75,
+      "tags": [
+        "Dil: İspanyolca",
+        "Tür: Roman"
+      ],
+      "source_url": "https://en.wikipedia.org/wiki/Love_in_the_Time_of_Cholera",
+      "publication_year": "1985"
+    },
+    {
+      "external_key": "enwiki:Beloved (novel)",
+      "subject_key": "sevilen",
+      "deck": "world-works-contemporary-2",
+      "title": "Sevilen",
+      "subtitle": "Toni Morrison",
+      "title_lang": "tr",
+      "popularity": 50,
+      "tags": [
+        "Dil: İngilizce",
+        "Tür: Roman"
+      ],
+      "source_url": "https://en.wikipedia.org/wiki/Beloved_(novel)",
+      "publication_year": "1987"
+    },
+    {
+      "external_key": "enwiki:Foucault's Pendulum",
+      "subject_key": "foucault-sarkaci",
+      "deck": "world-works-contemporary-2",
+      "title": "Foucault Sarkacı",
+      "subtitle": "Umberto Eco",
+      "title_lang": "tr",
+      "popularity": 60,
+      "tags": [
+        "Dil: İtalyanca",
+        "Tür: Roman"
+      ],
+      "source_url": "https://en.wikipedia.org/wiki/Foucault's_Pendulum",
+      "publication_year": "1988"
+    },
+    {
+      "external_key": "enwiki:The Remains of the Day",
+      "subject_key": "gunden-kalanlar",
+      "deck": "world-works-contemporary-2",
+      "title": "Günden Kalanlar",
+      "subtitle": "Kazuo Ishiguro",
+      "title_lang": "tr",
+      "popularity": 55,
+      "tags": [
+        "Dil: İngilizce",
+        "Tür: Roman"
+      ],
+      "source_url": "https://en.wikipedia.org/wiki/The_Remains_of_the_Day",
+      "publication_year": "1989"
+    },
+    {
+      "external_key": "enwiki:The God of Small Things",
+      "subject_key": "kucuk-seylerin-tanrisi",
+      "deck": "world-works-contemporary-2",
+      "title": "Küçük Şeylerin Tanrısı",
+      "subtitle": "Arundhati Roy",
+      "title_lang": "tr",
+      "popularity": 55,
+      "tags": [
+        "Dil: İngilizce",
+        "Tür: Roman"
+      ],
+      "source_url": "https://en.wikipedia.org/wiki/The_God_of_Small_Things",
+      "publication_year": "1997"
+    },
+    {
+      "external_key": "enwiki:Veronika Decides to Die",
+      "subject_key": "veronika-olmek-istiyor",
+      "deck": "world-works-contemporary-2",
+      "title": "Veronika Ölmek İstiyor",
+      "subtitle": "Paulo Coelho",
+      "title_lang": "tr",
+      "popularity": 75,
+      "tags": [
+        "Dil: Portekizce",
+        "Tür: Roman"
+      ],
+      "source_url": "https://en.wikipedia.org/wiki/Veronika_Decides_to_Die",
+      "publication_year": "1998"
+    },
+    {
+      "external_key": "enwiki:Life of Pi",
+      "subject_key": "pi-nin-yasami",
+      "deck": "world-works-contemporary-2",
+      "title": "Pi'nin Yaşamı",
+      "subtitle": "Yann Martel",
+      "title_lang": "tr",
+      "popularity": 68,
+      "tags": [
+        "Dil: İngilizce",
+        "Tür: Roman"
+      ],
+      "source_url": "https://en.wikipedia.org/wiki/Life_of_Pi",
+      "publication_year": "2001"
+    },
+    {
+      "external_key": "enwiki:The Kite Runner",
+      "subject_key": "ucurtma-avcisi",
+      "deck": "world-works-contemporary-2",
+      "title": "Uçurtma Avcısı",
+      "subtitle": "Khaled Hosseini",
+      "title_lang": "tr",
+      "popularity": 80,
+      "tags": [
+        "Dil: İngilizce",
+        "Tür: Roman"
+      ],
+      "source_url": "https://en.wikipedia.org/wiki/The_Kite_Runner",
+      "publication_year": "2003"
+    },
+    {
+      "external_key": "enwiki:Never Let Me Go (novel)",
+      "subject_key": "beni-asla-birakma",
+      "deck": "world-works-contemporary-2",
+      "title": "Beni Asla Bırakma",
+      "subtitle": "Kazuo Ishiguro",
+      "title_lang": "tr",
+      "popularity": 58,
+      "tags": [
+        "Dil: İngilizce",
+        "Tür: Roman"
+      ],
+      "source_url": "https://en.wikipedia.org/wiki/Never_Let_Me_Go_(novel)",
+      "publication_year": "2005"
+    },
+    {
+      "external_key": "enwiki:The Road",
+      "subject_key": "yol",
+      "deck": "world-works-contemporary-2",
+      "title": "Yol",
+      "subtitle": "Cormac McCarthy",
+      "title_lang": "tr",
+      "popularity": 55,
+      "tags": [
+        "Dil: İngilizce",
+        "Tür: Roman"
+      ],
+      "source_url": "https://en.wikipedia.org/wiki/The_Road",
+      "publication_year": "2006"
+    },
+    {
+      "external_key": "enwiki:The Truth About the Harry Quebert Affair",
+      "subject_key": "harry-quebert-vakasi-hakkindaki-gercek",
+      "deck": "world-works-contemporary-2",
+      "title": "Harry Quebert Vakası Hakkındaki Gerçek",
+      "subtitle": "Joël Dicker",
+      "title_lang": "tr",
+      "popularity": 62,
+      "tags": [
+        "Dil: Fransızca",
+        "Tür: Roman"
+      ],
+      "source_url": "https://en.wikipedia.org/wiki/The_Truth_About_the_Harry_Quebert_Affair",
+      "publication_year": "2012"
+    }
+  ]
+}

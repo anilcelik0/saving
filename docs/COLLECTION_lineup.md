@@ -132,7 +132,7 @@ Durum: bekliyor · toplanıyor · yüklendi (deste / kart). Sıra = HIERARCHY s�
 | 2.4 | world_nature | Dağlar / Nehirler / Göller / Adalar / Çöller (5 dosya: world_mountains, world_rivers, world_lakes, islands, deserts) | yüklendi (5 / 60) |
 | 3.1 | tr_works | Türk edebiyatından eserler | yüklendi (7 / 84) |
 | 3.2 | tr_writers | Türk şair ve yazarları | yüklendi (5 / 60) |
-| 3.3 | world_works | Dünya edebiyatından eserler | toplanıyor |
+| 3.3 | world_works | Dünya edebiyatından eserler | yüklendi (8 / 96) |
 | 3.4 | world_writers | Dünya şair ve yazarları | yüklendi (4 / 48) |
 | 3.5 | nobel_lit | Nobel Edebiyat Ödülü | yüklendi (1 / 12) |
 | 4.1 | artworks | Ünlü eserler | toplanıyor |
