@@ -138,9 +138,9 @@ Durum: bekliyor · toplanıyor · yüklendi (deste / kart). Sıra = HIERARCHY s�
 | 4.1 | artworks | Ünlü eserler | toplanıyor |
 | 4.2 | artists | Ressam ve heykeltıraşlar | yüklendi (4 / 48) |
 | 4.3 | tr_buildings | Türkiye'nin yapıları | toplanıyor |
-| 4.4 | world_buildings | Dünyanın yapıları | toplanıyor |
+| 4.4 | world_buildings | Dünyanın yapıları | yüklendi (5 / 60) |
 | 5.1 | cuisine | Türk mutfağı + Dünya mutfağı (2 dosya: tr_cuisine, world_cuisine) | toplanıyor |
-| 5.2 | unesco | UNESCO Dünya Mirası | bekliyor |
+| 5.2 | unesco | UNESCO Dünya Mirası | toplanıyor |
 | 5.3 | languages | Dünya dilleri | bekliyor |
 | 5.4 | characters | Çizgi roman ve animasyon karakterleri | bekliyor |
 | 5.5 | toys / festivals / emojis | Oyuncaklar ve kutu oyunları, Festivaller, Emojiler (3 dosya) | bekliyor |

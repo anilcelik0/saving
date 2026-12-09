@@ -1,0 +1,972 @@
+{
+ "card_type": "world_buildings",
+ "definition": {
+  "key": "world_buildings",
+  "name": "Dünya yapısı",
+  "emoji": "🏛️",
+  "description": "Türkiye dışındaki ünlü yapılar: antik yapılar, Orta Çağ ve sonrası, gökdelenler. Yapım yılı = bitiş yılı.",
+  "attributes": [
+   {
+    "key": "completion_year",
+    "name": "Yapım yılı",
+    "value_type": "date",
+    "unit": "",
+    "decimal_places": 0,
+    "lower_label": "daha eski",
+    "higher_label": "daha yeni",
+    "required": true
+   },
+   {
+    "key": "height_m",
+    "name": "Yükseklik",
+    "value_type": "number",
+    "unit": "m",
+    "decimal_places": 0,
+    "lower_label": "daha alçak",
+    "higher_label": "daha yüksek",
+    "required": false
+   }
+  ],
+  "fields": []
+ },
+ "decks": [
+  {
+   "key": "world-buildings-ancient-1",
+   "name": "Antik yapılar",
+   "category": [
+    "Sanat",
+    "Mimari",
+    "Dünyanın yapıları",
+    "Antik yapılar"
+   ],
+   "attributes": [
+    "completion_year"
+   ],
+   "price": null
+  },
+  {
+   "key": "world-buildings-medieval-1",
+   "name": "Orta Çağ ve sonrası",
+   "category": [
+    "Sanat",
+    "Mimari",
+    "Dünyanın yapıları",
+    "Orta Çağ ve sonrası"
+   ],
+   "attributes": [
+    "completion_year"
+   ],
+   "price": null
+  },
+  {
+   "key": "world-buildings-medieval-2",
+   "name": "Orta Çağ ve sonrası 2",
+   "category": [
+    "Sanat",
+    "Mimari",
+    "Dünyanın yapıları",
+    "Orta Çağ ve sonrası"
+   ],
+   "attributes": [
+    "completion_year"
+   ],
+   "price": null
+  },
+  {
+   "key": "world-buildings-skyscrapers-1",
+   "name": "Gökdelenler",
+   "category": [
+    "Sanat",
+    "Mimari",
+    "Dünyanın yapıları",
+    "Gökdelenler"
+   ],
+   "attributes": [
+    "completion_year",
+    "height_m"
+   ],
+   "price": null
+  },
+  {
+   "key": "world-buildings-skyscrapers-2",
+   "name": "Gökdelenler 2",
+   "category": [
+    "Sanat",
+    "Mimari",
+    "Dünyanın yapıları",
+    "Gökdelenler"
+   ],
+   "attributes": [
+    "completion_year",
+    "height_m"
+   ],
+   "price": null
+  }
+ ],
+ "cards": [
+  {
+   "external_key": "enwiki:Parthenon",
+   "subject_key": "parthenon",
+   "deck": "world-buildings-ancient-1",
+   "title": "Parthenon",
+   "subtitle": "Atina, Yunanistan",
+   "title_lang": "tr",
+   "popularity": 85,
+   "tags": [
+    "Kıta: Avrupa"
+   ],
+   "source_url": "https://en.wikipedia.org/wiki/Parthenon",
+   "completion_year": "-432"
+  },
+  {
+   "external_key": "enwiki:Temple of Hephaestus",
+   "subject_key": "temple-of-hephaestus",
+   "deck": "world-buildings-ancient-1",
+   "title": "Hephaistos Tapınağı",
+   "subtitle": "Atina, Yunanistan",
+   "title_lang": "tr",
+   "popularity": 30,
+   "tags": [
+    "Kıta: Avrupa"
+   ],
+   "source_url": "https://en.wikipedia.org/wiki/Temple_of_Hephaestus",
+   "completion_year": "-415"
+  },
+  {
+   "external_key": "enwiki:Erechtheion",
+   "subject_key": "erechtheion",
+   "deck": "world-buildings-ancient-1",
+   "title": "Erekhtheion",
+   "subtitle": "Atina, Yunanistan",
+   "title_lang": "tr",
+   "popularity": 30,
+   "tags": [
+    "Kıta: Avrupa"
+   ],
+   "source_url": "https://en.wikipedia.org/wiki/Erechtheion",
+   "completion_year": "-406"
+  },
+  {
+   "external_key": "enwiki:Mausoleum of Augustus",
+   "subject_key": "mausoleum-of-augustus",
+   "deck": "world-buildings-ancient-1",
+   "title": "Augustus Mozolesi",
+   "subtitle": "Roma, İtalya",
+   "title_lang": "tr",
+   "popularity": 30,
+   "tags": [
+    "Kıta: Avrupa"
+   ],
+   "source_url": "https://en.wikipedia.org/wiki/Mausoleum_of_Augustus",
+   "completion_year": "-28"
+  },
+  {
+   "external_key": "enwiki:Verona Arena",
+   "subject_key": "verona-arena",
+   "deck": "world-buildings-ancient-1",
+   "title": "Verona Arenası",
+   "subtitle": "Verona, İtalya",
+   "title_lang": "tr",
+   "popularity": 35,
+   "tags": [
+    "Kıta: Avrupa"
+   ],
+   "source_url": "https://en.wikipedia.org/wiki/Verona_Arena",
+   "completion_year": "30"
+  },
+  {
+   "external_key": "enwiki:Colosseum",
+   "subject_key": "colosseum",
+   "deck": "world-buildings-ancient-1",
+   "title": "Kolezyum",
+   "subtitle": "Roma, İtalya",
+   "title_lang": "tr",
+   "popularity": 95,
+   "tags": [
+    "Kıta: Avrupa"
+   ],
+   "source_url": "https://en.wikipedia.org/wiki/Colosseum",
+   "completion_year": "80"
+  },
+  {
+   "external_key": "enwiki:Trajan's Column",
+   "subject_key": "trajan-s-column",
+   "deck": "world-buildings-ancient-1",
+   "title": "Traianus Sütunu",
+   "subtitle": "Roma, İtalya",
+   "title_lang": "tr",
+   "popularity": 35,
+   "tags": [
+    "Kıta: Avrupa"
+   ],
+   "source_url": "https://en.wikipedia.org/wiki/Trajan's_Column",
+   "completion_year": "113"
+  },
+  {
+   "external_key": "enwiki:Pantheon, Rome",
+   "subject_key": "pantheon-rome",
+   "deck": "world-buildings-ancient-1",
+   "title": "Pantheon",
+   "subtitle": "Roma, İtalya",
+   "title_lang": "tr",
+   "popularity": 70,
+   "tags": [
+    "Kıta: Avrupa"
+   ],
+   "source_url": "https://en.wikipedia.org/wiki/Pantheon,_Rome",
+   "completion_year": "126"
+  },
+  {
+   "external_key": "enwiki:Temple of Olympian Zeus, Athens",
+   "subject_key": "temple-of-olympian-zeus-athens",
+   "deck": "world-buildings-ancient-1",
+   "title": "Olympos Zeus Tapınağı",
+   "subtitle": "Atina, Yunanistan",
+   "title_lang": "tr",
+   "popularity": 45,
+   "tags": [
+    "Kıta: Avrupa"
+   ],
+   "source_url": "https://en.wikipedia.org/wiki/Temple_of_Olympian_Zeus,_Athens",
+   "completion_year": "131"
+  },
+  {
+   "external_key": "enwiki:Castel Sant'Angelo",
+   "subject_key": "castel-sant-angelo",
+   "deck": "world-buildings-ancient-1",
+   "title": "Sant'Angelo Kalesi",
+   "subtitle": "Roma, İtalya · Hadrianus Türbesi",
+   "title_lang": "tr",
+   "popularity": 40,
+   "tags": [
+    "Kıta: Avrupa"
+   ],
+   "source_url": "https://en.wikipedia.org/wiki/Castel_Sant'Angelo",
+   "completion_year": "139"
+  },
+  {
+   "external_key": "enwiki:Odeon of Herodes Atticus",
+   "subject_key": "odeon-of-herodes-atticus",
+   "deck": "world-buildings-ancient-1",
+   "title": "Herodes Atticus Odeonu",
+   "subtitle": "Atina, Yunanistan",
+   "title_lang": "tr",
+   "popularity": 30,
+   "tags": [
+    "Kıta: Avrupa"
+   ],
+   "source_url": "https://en.wikipedia.org/wiki/Odeon_of_Herodes_Atticus",
+   "completion_year": "161"
+  },
+  {
+   "external_key": "enwiki:Arch of Constantine",
+   "subject_key": "arch-of-constantine",
+   "deck": "world-buildings-ancient-1",
+   "title": "Konstantin Takı",
+   "subtitle": "Roma, İtalya",
+   "title_lang": "tr",
+   "popularity": 40,
+   "tags": [
+    "Kıta: Avrupa"
+   ],
+   "source_url": "https://en.wikipedia.org/wiki/Arch_of_Constantine",
+   "completion_year": "315"
+  },
+  {
+   "external_key": "enwiki:Eiffel Tower",
+   "subject_key": "eiffel-tower",
+   "deck": "world-buildings-medieval-1",
+   "title": "Eyfel Kulesi",
+   "subtitle": "Paris, Fransa",
+   "title_lang": "tr",
+   "popularity": 99,
+   "tags": [
+    "Kıta: Avrupa"
+   ],
+   "source_url": "https://en.wikipedia.org/wiki/Eiffel_Tower",
+   "completion_year": "1889"
+  },
+  {
+   "external_key": "enwiki:Big Ben",
+   "subject_key": "big-ben",
+   "deck": "world-buildings-medieval-1",
+   "title": "Big Ben",
+   "subtitle": "Londra, İngiltere",
+   "title_lang": "tr",
+   "popularity": 90,
+   "tags": [
+    "Kıta: Avrupa"
+   ],
+   "source_url": "https://en.wikipedia.org/wiki/Big_Ben",
+   "completion_year": "1859"
+  },
+  {
+   "external_key": "enwiki:Leaning Tower of Pisa",
+   "subject_key": "leaning-tower-of-pisa",
+   "deck": "world-buildings-medieval-1",
+   "title": "Pisa Kulesi",
+   "subtitle": "Pisa, İtalya",
+   "title_lang": "tr",
+   "popularity": 90,
+   "tags": [
+    "Kıta: Avrupa"
+   ],
+   "source_url": "https://en.wikipedia.org/wiki/Leaning_Tower_of_Pisa",
+   "completion_year": "1372"
+  },
+  {
+   "external_key": "enwiki:St. Peter's Basilica",
+   "subject_key": "st-peter-s-basilica",
+   "deck": "world-buildings-medieval-1",
+   "title": "Aziz Petrus Bazilikası",
+   "subtitle": "Vatikan",
+   "title_lang": "tr",
+   "popularity": 75,
+   "tags": [
+    "Kıta: Avrupa"
+   ],
+   "source_url": "https://en.wikipedia.org/wiki/St._Peter's_Basilica",
+   "completion_year": "1626"
+  },
+  {
+   "external_key": "enwiki:Sydney Opera House",
+   "subject_key": "sydney-opera-house",
+   "deck": "world-buildings-medieval-1",
+   "title": "Sidney Opera Binası",
+   "subtitle": "Sidney, Avustralya",
+   "title_lang": "tr",
+   "popularity": 80,
+   "tags": [
+    "Kıta: Okyanusya"
+   ],
+   "source_url": "https://en.wikipedia.org/wiki/Sydney_Opera_House",
+   "completion_year": "1973"
+  },
+  {
+   "external_key": "enwiki:Tower Bridge",
+   "subject_key": "tower-bridge",
+   "deck": "world-buildings-medieval-1",
+   "title": "Tower Bridge",
+   "subtitle": "Londra, İngiltere",
+   "title_lang": "tr",
+   "popularity": 80,
+   "tags": [
+    "Kıta: Avrupa"
+   ],
+   "source_url": "https://en.wikipedia.org/wiki/Tower_Bridge",
+   "completion_year": "1894"
+  },
+  {
+   "external_key": "enwiki:Golden Gate Bridge",
+   "subject_key": "golden-gate-bridge",
+   "deck": "world-buildings-medieval-1",
+   "title": "Golden Gate Köprüsü",
+   "subtitle": "San Francisco, ABD",
+   "title_lang": "tr",
+   "popularity": 80,
+   "tags": [
+    "Kıta: Amerika"
+   ],
+   "source_url": "https://en.wikipedia.org/wiki/Golden_Gate_Bridge",
+   "completion_year": "1937"
+  },
+  {
+   "external_key": "enwiki:White House",
+   "subject_key": "white-house",
+   "deck": "world-buildings-medieval-1",
+   "title": "Beyaz Saray",
+   "subtitle": "Washington, ABD",
+   "title_lang": "tr",
+   "popularity": 90,
+   "tags": [
+    "Kıta: Amerika"
+   ],
+   "source_url": "https://en.wikipedia.org/wiki/White_House",
+   "completion_year": "1800"
+  },
+  {
+   "external_key": "enwiki:Louvre Pyramid",
+   "subject_key": "louvre-pyramid",
+   "deck": "world-buildings-medieval-1",
+   "title": "Louvre Piramidi",
+   "subtitle": "Paris, Fransa",
+   "title_lang": "tr",
+   "popularity": 75,
+   "tags": [
+    "Kıta: Avrupa"
+   ],
+   "source_url": "https://en.wikipedia.org/wiki/Louvre_Pyramid",
+   "completion_year": "1989"
+  },
+  {
+   "external_key": "enwiki:Brandenburg Gate",
+   "subject_key": "brandenburg-gate",
+   "deck": "world-buildings-medieval-1",
+   "title": "Brandenburg Kapısı",
+   "subtitle": "Berlin, Almanya",
+   "title_lang": "tr",
+   "popularity": 70,
+   "tags": [
+    "Kıta: Avrupa"
+   ],
+   "source_url": "https://en.wikipedia.org/wiki/Brandenburg_Gate",
+   "completion_year": "1791"
+  },
+  {
+   "external_key": "enwiki:Arc de Triomphe",
+   "subject_key": "arc-de-triomphe",
+   "deck": "world-buildings-medieval-1",
+   "title": "Zafer Takı",
+   "subtitle": "Paris, Fransa",
+   "title_lang": "tr",
+   "popularity": 75,
+   "tags": [
+    "Kıta: Avrupa"
+   ],
+   "source_url": "https://en.wikipedia.org/wiki/Arc_de_Triomphe",
+   "completion_year": "1836"
+  },
+  {
+   "external_key": "enwiki:Forbidden City",
+   "subject_key": "forbidden-city",
+   "deck": "world-buildings-medieval-1",
+   "title": "Yasak Şehir",
+   "subtitle": "Pekin, Çin",
+   "title_lang": "tr",
+   "popularity": 65,
+   "tags": [
+    "Kıta: Asya"
+   ],
+   "source_url": "https://en.wikipedia.org/wiki/Forbidden_City",
+   "completion_year": "1420"
+  },
+  {
+   "external_key": "enwiki:Westminster Abbey",
+   "subject_key": "westminster-abbey",
+   "deck": "world-buildings-medieval-2",
+   "title": "Westminster Manastırı",
+   "subtitle": "Londra, İngiltere",
+   "title_lang": "tr",
+   "popularity": 50,
+   "tags": [
+    "Kıta: Avrupa"
+   ],
+   "source_url": "https://en.wikipedia.org/wiki/Westminster_Abbey",
+   "completion_year": "1269"
+  },
+  {
+   "external_key": "enwiki:Charles Bridge",
+   "subject_key": "charles-bridge",
+   "deck": "world-buildings-medieval-2",
+   "title": "Karl Köprüsü",
+   "subtitle": "Prag, Çekya",
+   "title_lang": "tr",
+   "popularity": 45,
+   "tags": [
+    "Kıta: Avrupa"
+   ],
+   "source_url": "https://en.wikipedia.org/wiki/Charles_Bridge",
+   "completion_year": "1402"
+  },
+  {
+   "external_key": "enwiki:Florence Cathedral",
+   "subject_key": "florence-cathedral",
+   "deck": "world-buildings-medieval-2",
+   "title": "Floransa Katedrali",
+   "subtitle": "Floransa, İtalya",
+   "title_lang": "tr",
+   "popularity": 50,
+   "tags": [
+    "Kıta: Avrupa"
+   ],
+   "source_url": "https://en.wikipedia.org/wiki/Florence_Cathedral",
+   "completion_year": "1436"
+  },
+  {
+   "external_key": "enwiki:Mont-Saint-Michel Abbey",
+   "subject_key": "mont-saint-michel-abbey",
+   "deck": "world-buildings-medieval-2",
+   "title": "Mont-Saint-Michel Manastırı",
+   "subtitle": "Normandiya, Fransa",
+   "title_lang": "tr",
+   "popularity": 50,
+   "tags": [
+    "Kıta: Avrupa"
+   ],
+   "source_url": "https://en.wikipedia.org/wiki/Mont-Saint-Michel_Abbey",
+   "completion_year": "1523"
+  },
+  {
+   "external_key": "enwiki:Rialto Bridge",
+   "subject_key": "rialto-bridge",
+   "deck": "world-buildings-medieval-2",
+   "title": "Rialto Köprüsü",
+   "subtitle": "Venedik, İtalya",
+   "title_lang": "tr",
+   "popularity": 50,
+   "tags": [
+    "Kıta: Avrupa"
+   ],
+   "source_url": "https://en.wikipedia.org/wiki/Rialto_Bridge",
+   "completion_year": "1591"
+  },
+  {
+   "external_key": "enwiki:Grand Kremlin Palace",
+   "subject_key": "grand-kremlin-palace",
+   "deck": "world-buildings-medieval-2",
+   "title": "Büyük Kremlin Sarayı",
+   "subtitle": "Moskova, Rusya",
+   "title_lang": "tr",
+   "popularity": 55,
+   "tags": [
+    "Kıta: Avrupa"
+   ],
+   "source_url": "https://en.wikipedia.org/wiki/Grand_Kremlin_Palace",
+   "completion_year": "1849"
+  },
+  {
+   "external_key": "enwiki:Cologne Cathedral",
+   "subject_key": "cologne-cathedral",
+   "deck": "world-buildings-medieval-2",
+   "title": "Köln Katedrali",
+   "subtitle": "Köln, Almanya",
+   "title_lang": "tr",
+   "popularity": 55,
+   "tags": [
+    "Kıta: Avrupa"
+   ],
+   "source_url": "https://en.wikipedia.org/wiki/Cologne_Cathedral",
+   "completion_year": "1880"
+  },
+  {
+   "external_key": "enwiki:Brooklyn Bridge",
+   "subject_key": "brooklyn-bridge",
+   "deck": "world-buildings-medieval-2",
+   "title": "Brooklyn Köprüsü",
+   "subtitle": "New York, ABD",
+   "title_lang": "tr",
+   "popularity": 65,
+   "tags": [
+    "Kıta: Amerika"
+   ],
+   "source_url": "https://en.wikipedia.org/wiki/Brooklyn_Bridge",
+   "completion_year": "1883"
+  },
+  {
+   "external_key": "enwiki:Sacré-Cœur, Paris",
+   "subject_key": "sacre-coeur-paris",
+   "deck": "world-buildings-medieval-2",
+   "title": "Sacré-Cœur Bazilikası",
+   "subtitle": "Paris, Fransa",
+   "title_lang": "tr",
+   "popularity": 50,
+   "tags": [
+    "Kıta: Avrupa"
+   ],
+   "source_url": "https://en.wikipedia.org/wiki/Sacré-Cœur,_Paris",
+   "completion_year": "1914"
+  },
+  {
+   "external_key": "enwiki:Milan Cathedral",
+   "subject_key": "milan-cathedral",
+   "deck": "world-buildings-medieval-2",
+   "title": "Milano Katedrali",
+   "subtitle": "Milano, İtalya",
+   "title_lang": "tr",
+   "popularity": 55,
+   "tags": [
+    "Kıta: Avrupa"
+   ],
+   "source_url": "https://en.wikipedia.org/wiki/Milan_Cathedral",
+   "completion_year": "1965"
+  },
+  {
+   "external_key": "enwiki:CN Tower",
+   "subject_key": "cn-tower",
+   "deck": "world-buildings-medieval-2",
+   "title": "CN Kulesi",
+   "subtitle": "Toronto, Kanada",
+   "title_lang": "tr",
+   "popularity": 50,
+   "tags": [
+    "Kıta: Amerika"
+   ],
+   "source_url": "https://en.wikipedia.org/wiki/CN_Tower",
+   "completion_year": "1976"
+  },
+  {
+   "external_key": "enwiki:Burj Al Arab",
+   "subject_key": "burj-al-arab",
+   "deck": "world-buildings-medieval-2",
+   "title": "Burj Al Arab",
+   "subtitle": "Dubai, BAE",
+   "title_lang": "tr",
+   "popularity": 70,
+   "tags": [
+    "Kıta: Asya"
+   ],
+   "source_url": "https://en.wikipedia.org/wiki/Burj_Al_Arab",
+   "completion_year": "1999"
+  },
+  {
+   "external_key": "enwiki:Burj Khalifa",
+   "subject_key": "burj-khalifa",
+   "deck": "world-buildings-skyscrapers-1",
+   "title": "Burj Khalifa",
+   "subtitle": "Dubai, BAE",
+   "title_lang": "tr",
+   "popularity": 95,
+   "tags": [
+    "Kıta: Asya"
+   ],
+   "source_url": "https://en.wikipedia.org/wiki/List_of_tallest_buildings",
+   "completion_year": "2010",
+   "height_m": 828
+  },
+  {
+   "external_key": "enwiki:Merdeka Maybank Tower",
+   "subject_key": "merdeka-118",
+   "deck": "world-buildings-skyscrapers-1",
+   "title": "Merdeka 118",
+   "subtitle": "Kuala Lumpur, Malezya",
+   "title_lang": "tr",
+   "popularity": 35,
+   "tags": [
+    "Kıta: Asya"
+   ],
+   "source_url": "https://en.wikipedia.org/wiki/List_of_tallest_buildings",
+   "completion_year": "2024",
+   "height_m": 679
+  },
+  {
+   "external_key": "enwiki:Shanghai Tower",
+   "subject_key": "shanghai-tower",
+   "deck": "world-buildings-skyscrapers-1",
+   "title": "Şanghay Kulesi",
+   "subtitle": "Şanghay, Çin",
+   "title_lang": "tr",
+   "popularity": 50,
+   "tags": [
+    "Kıta: Asya"
+   ],
+   "source_url": "https://en.wikipedia.org/wiki/List_of_tallest_buildings",
+   "completion_year": "2015",
+   "height_m": 632
+  },
+  {
+   "external_key": "enwiki:The Clock Towers",
+   "subject_key": "abraj-al-bait",
+   "deck": "world-buildings-skyscrapers-1",
+   "title": "Mekke Saat Kulesi",
+   "subtitle": "Mekke, Suudi Arabistan",
+   "title_lang": "tr",
+   "popularity": 75,
+   "tags": [
+    "Kıta: Asya"
+   ],
+   "source_url": "https://en.wikipedia.org/wiki/List_of_tallest_buildings",
+   "completion_year": "2012",
+   "height_m": 601
+  },
+  {
+   "external_key": "enwiki:Lotte World Tower",
+   "subject_key": "lotte-world-tower",
+   "deck": "world-buildings-skyscrapers-1",
+   "title": "Lotte World Tower",
+   "subtitle": "Seul, Güney Kore",
+   "title_lang": "tr",
+   "popularity": 40,
+   "tags": [
+    "Kıta: Asya"
+   ],
+   "source_url": "https://en.wikipedia.org/wiki/List_of_tallest_buildings",
+   "completion_year": "2017",
+   "height_m": 555
+  },
+  {
+   "external_key": "enwiki:One World Trade Center",
+   "subject_key": "one-world-trade-center",
+   "deck": "world-buildings-skyscrapers-1",
+   "title": "One World Trade Center",
+   "subtitle": "New York, ABD",
+   "title_lang": "tr",
+   "popularity": 65,
+   "tags": [
+    "Kıta: Amerika"
+   ],
+   "source_url": "https://en.wikipedia.org/wiki/List_of_tallest_buildings",
+   "completion_year": "2014",
+   "height_m": 541
+  },
+  {
+   "external_key": "enwiki:Taipei 101",
+   "subject_key": "taipei-101",
+   "deck": "world-buildings-skyscrapers-1",
+   "title": "Taipei 101",
+   "subtitle": "Taipei, Tayvan",
+   "title_lang": "tr",
+   "popularity": 60,
+   "tags": [
+    "Kıta: Asya"
+   ],
+   "source_url": "https://en.wikipedia.org/wiki/List_of_tallest_buildings",
+   "completion_year": "2004",
+   "height_m": 508
+  },
+  {
+   "external_key": "enwiki:Shanghai World Financial Center",
+   "subject_key": "shanghai-world-financial-center",
+   "deck": "world-buildings-skyscrapers-1",
+   "title": "Şanghay Dünya Finans Merkezi",
+   "subtitle": "Şanghay, Çin",
+   "title_lang": "tr",
+   "popularity": 40,
+   "tags": [
+    "Kıta: Asya"
+   ],
+   "source_url": "https://en.wikipedia.org/wiki/List_of_tallest_buildings",
+   "completion_year": "2008",
+   "height_m": 492
+  },
+  {
+   "external_key": "enwiki:Lakhta Center",
+   "subject_key": "lakhta-center",
+   "deck": "world-buildings-skyscrapers-1",
+   "title": "Lakhta Merkezi",
+   "subtitle": "St. Petersburg, Rusya",
+   "title_lang": "tr",
+   "popularity": 35,
+   "tags": [
+    "Kıta: Avrupa"
+   ],
+   "source_url": "https://en.wikipedia.org/wiki/List_of_tallest_buildings",
+   "completion_year": "2019",
+   "height_m": 462
+  },
+  {
+   "external_key": "enwiki:Petronas Towers",
+   "subject_key": "petronas-towers",
+   "deck": "world-buildings-skyscrapers-1",
+   "title": "Petronas İkiz Kuleleri",
+   "subtitle": "Kuala Lumpur, Malezya",
+   "title_lang": "tr",
+   "popularity": 75,
+   "tags": [
+    "Kıta: Asya"
+   ],
+   "source_url": "https://en.wikipedia.org/wiki/List_of_tallest_buildings",
+   "completion_year": "1998",
+   "height_m": 452
+  },
+  {
+   "external_key": "enwiki:Willis Tower",
+   "subject_key": "willis-tower",
+   "deck": "world-buildings-skyscrapers-1",
+   "title": "Willis Tower (Sears Tower)",
+   "subtitle": "Chicago, ABD",
+   "title_lang": "tr",
+   "popularity": 45,
+   "tags": [
+    "Kıta: Amerika"
+   ],
+   "source_url": "https://en.wikipedia.org/wiki/List_of_tallest_buildings",
+   "completion_year": "1974",
+   "height_m": 442
+  },
+  {
+   "external_key": "enwiki:Empire State Building",
+   "subject_key": "empire-state-building",
+   "deck": "world-buildings-skyscrapers-1",
+   "title": "Empire State Binası",
+   "subtitle": "New York, ABD",
+   "title_lang": "tr",
+   "popularity": 85,
+   "tags": [
+    "Kıta: Amerika"
+   ],
+   "source_url": "https://en.wikipedia.org/wiki/List_of_tallest_buildings",
+   "completion_year": "1931",
+   "height_m": 381
+  },
+  {
+   "external_key": "enwiki:Ping An Finance Centre",
+   "subject_key": "ping-an-finance-centre",
+   "deck": "world-buildings-skyscrapers-2",
+   "title": "Ping An Finans Merkezi",
+   "subtitle": "Shenzhen, Çin",
+   "title_lang": "tr",
+   "popularity": 25,
+   "tags": [
+    "Kıta: Asya"
+   ],
+   "source_url": "https://en.wikipedia.org/wiki/List_of_tallest_buildings",
+   "completion_year": "2017",
+   "height_m": 599
+  },
+  {
+   "external_key": "enwiki:Guangzhou CTF Finance Centre",
+   "subject_key": "guangzhou-ctf-finance-centre",
+   "deck": "world-buildings-skyscrapers-2",
+   "title": "Guangzhou CTF Finans Merkezi",
+   "subtitle": "Guangzhou, Çin",
+   "title_lang": "tr",
+   "popularity": 20,
+   "tags": [
+    "Kıta: Asya"
+   ],
+   "source_url": "https://en.wikipedia.org/wiki/List_of_tallest_buildings",
+   "completion_year": "2016",
+   "height_m": 530
+  },
+  {
+   "external_key": "enwiki:China Zun",
+   "subject_key": "citic-tower-beijing",
+   "deck": "world-buildings-skyscrapers-2",
+   "title": "CITIC Kulesi",
+   "subtitle": "Pekin, Çin",
+   "title_lang": "tr",
+   "popularity": 20,
+   "tags": [
+    "Kıta: Asya"
+   ],
+   "source_url": "https://en.wikipedia.org/wiki/List_of_tallest_buildings",
+   "completion_year": "2018",
+   "height_m": 528
+  },
+  {
+   "external_key": "enwiki:International Commerce Centre",
+   "subject_key": "international-commerce-centre",
+   "deck": "world-buildings-skyscrapers-2",
+   "title": "Uluslararası Ticaret Merkezi (ICC)",
+   "subtitle": "Hong Kong",
+   "title_lang": "tr",
+   "popularity": 25,
+   "tags": [
+    "Kıta: Asya"
+   ],
+   "source_url": "https://en.wikipedia.org/wiki/List_of_tallest_buildings",
+   "completion_year": "2010",
+   "height_m": 484
+  },
+  {
+   "external_key": "enwiki:Central Park Tower",
+   "subject_key": "central-park-tower",
+   "deck": "world-buildings-skyscrapers-2",
+   "title": "Central Park Tower",
+   "subtitle": "New York, ABD",
+   "title_lang": "tr",
+   "popularity": 30,
+   "tags": [
+    "Kıta: Amerika"
+   ],
+   "source_url": "https://en.wikipedia.org/wiki/List_of_tallest_buildings",
+   "completion_year": "2021",
+   "height_m": 472
+  },
+  {
+   "external_key": "enwiki:Landmark 81",
+   "subject_key": "landmark-81",
+   "deck": "world-buildings-skyscrapers-2",
+   "title": "Landmark 81",
+   "subtitle": "Ho Chi Minh Kenti, Vietnam",
+   "title_lang": "tr",
+   "popularity": 20,
+   "tags": [
+    "Kıta: Asya"
+   ],
+   "source_url": "https://en.wikipedia.org/wiki/List_of_tallest_buildings",
+   "completion_year": "2018",
+   "height_m": 461
+  },
+  {
+   "external_key": "enwiki:432 Park Avenue",
+   "subject_key": "432-park-avenue",
+   "deck": "world-buildings-skyscrapers-2",
+   "title": "432 Park Avenue",
+   "subtitle": "New York, ABD",
+   "title_lang": "tr",
+   "popularity": 25,
+   "tags": [
+    "Kıta: Amerika"
+   ],
+   "source_url": "https://en.wikipedia.org/wiki/List_of_tallest_buildings",
+   "completion_year": "2015",
+   "height_m": 426
+  },
+  {
+   "external_key": "enwiki:Trump International Hotel and Tower (Chicago)",
+   "subject_key": "trump-international-hotel-and-tower-chicago",
+   "deck": "world-buildings-skyscrapers-2",
+   "title": "Trump International Hotel and Tower",
+   "subtitle": "Chicago, ABD",
+   "title_lang": "tr",
+   "popularity": 30,
+   "tags": [
+    "Kıta: Amerika"
+   ],
+   "source_url": "https://en.wikipedia.org/wiki/List_of_tallest_buildings",
+   "completion_year": "2009",
+   "height_m": 423
+  },
+  {
+   "external_key": "enwiki:Jin Mao Tower",
+   "subject_key": "jin-mao-tower",
+   "deck": "world-buildings-skyscrapers-2",
+   "title": "Jin Mao Kulesi",
+   "subtitle": "Şanghay, Çin",
+   "title_lang": "tr",
+   "popularity": 20,
+   "tags": [
+    "Kıta: Asya"
+   ],
+   "source_url": "https://en.wikipedia.org/wiki/List_of_tallest_buildings",
+   "completion_year": "1999",
+   "height_m": 421
+  },
+  {
+   "external_key": "enwiki:Princess Tower",
+   "subject_key": "princess-tower",
+   "deck": "world-buildings-skyscrapers-2",
+   "title": "Princess Tower",
+   "subtitle": "Dubai, BAE",
+   "title_lang": "tr",
+   "popularity": 20,
+   "tags": [
+    "Kıta: Asya"
+   ],
+   "source_url": "https://en.wikipedia.org/wiki/List_of_tallest_buildings",
+   "completion_year": "2012",
+   "height_m": 413
+  },
+  {
+   "external_key": "enwiki:International Finance Centre (Hong Kong)",
+   "subject_key": "international-finance-centre-hong-kong",
+   "deck": "world-buildings-skyscrapers-2",
+   "title": "Uluslararası Finans Merkezi (IFC)",
+   "subtitle": "Hong Kong",
+   "title_lang": "tr",
+   "popularity": 25,
+   "tags": [
+    "Kıta: Asya"
+   ],
+   "source_url": "https://en.wikipedia.org/wiki/List_of_tallest_buildings",
+   "completion_year": "2003",
+   "height_m": 412
+  },
+  {
+   "external_key": "enwiki:Bank of China Tower (Hong Kong)",
+   "subject_key": "bank-of-china-tower-hong-kong",
+   "deck": "world-buildings-skyscrapers-2",
+   "title": "Bank of China Kulesi",
+   "subtitle": "Hong Kong",
+   "title_lang": "tr",
+   "popularity": 25,
+   "tags": [
+    "Kıta: Asya"
+   ],
+   "source_url": "https://en.wikipedia.org/wiki/List_of_tallest_buildings",
+   "completion_year": "1990",
+   "height_m": 367
+  }
+ ]
+}
