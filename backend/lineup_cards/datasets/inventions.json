@@ -1,0 +1,1429 @@
+{
+  "card_type": "inventions",
+  "definition": {
+    "key": "inventions",
+    "name": "İcat",
+    "emoji": "💡",
+    "description": "İnsan yapımı araç, makine, malzeme ve yöntemler. Yıl (invention_year): her icadın İngilizce Vikipedi maddesinde ilk çalışan örnek / patent / tanıtım için verilen yıl (okunma 2026-12-09). Türkiye'de ilkler destesinde ek olarak Türkiye'ye giriş yılı (tr_intro_year): Türkiye'de (Osmanlı dahil) ilk kullanım / yayın / üretim yılı, Türk resmî ve ansiklopedik kaynaklardan. Doğada bulunan şeylerin keşfi Bilim > Bilimsel keşifler'de.",
+    "attributes": [
+      {
+        "key": "invention_year",
+        "name": "Yıl",
+        "value_type": "date",
+        "unit": "",
+        "decimal_places": 0,
+        "lower_label": "daha eski",
+        "higher_label": "daha yeni",
+        "required": true
+      },
+      {
+        "key": "tr_intro_year",
+        "name": "Türkiye'ye giriş yılı",
+        "value_type": "date",
+        "unit": "",
+        "decimal_places": 0,
+        "lower_label": "daha önce",
+        "higher_label": "daha sonra",
+        "required": false
+      }
+    ],
+    "fields": []
+  },
+  "decks": [
+    {
+      "key": "inventions-ancient-1",
+      "name": "Antik ve Orta Çağ",
+      "category": [
+        "Teknoloji ve İcatlar",
+        "İcatlar",
+        "İcatlar",
+        "Antik ve Orta Çağ"
+      ],
+      "attributes": [
+        "invention_year"
+      ],
+      "price": null
+    },
+    {
+      "key": "inventions-industrial-1",
+      "name": "Sanayi devrimi",
+      "category": [
+        "Teknoloji ve İcatlar",
+        "İcatlar",
+        "İcatlar",
+        "Sanayi devrimi (1750–1900)"
+      ],
+      "attributes": [
+        "invention_year"
+      ],
+      "price": null
+    },
+    {
+      "key": "inventions-industrial-2",
+      "name": "Sanayi devrimi 2",
+      "category": [
+        "Teknoloji ve İcatlar",
+        "İcatlar",
+        "İcatlar",
+        "Sanayi devrimi (1750–1900)"
+      ],
+      "attributes": [
+        "invention_year"
+      ],
+      "price": null
+    },
+    {
+      "key": "inventions-20th-1",
+      "name": "20. yüzyıl",
+      "category": [
+        "Teknoloji ve İcatlar",
+        "İcatlar",
+        "İcatlar",
+        "20. yüzyıl"
+      ],
+      "attributes": [
+        "invention_year"
+      ],
+      "price": null
+    },
+    {
+      "key": "inventions-20th-2",
+      "name": "20. yüzyıl 2",
+      "category": [
+        "Teknoloji ve İcatlar",
+        "İcatlar",
+        "İcatlar",
+        "20. yüzyıl"
+      ],
+      "attributes": [
+        "invention_year"
+      ],
+      "price": null
+    },
+    {
+      "key": "inventions-tr-firsts-1",
+      "name": "Türkiye'de ilkler",
+      "category": [
+        "Teknoloji ve İcatlar",
+        "İcatlar",
+        "İcatlar",
+        "Türkiye'de ilkler"
+      ],
+      "attributes": [
+        "invention_year",
+        "tr_intro_year"
+      ],
+      "price": null
+    }
+  ],
+  "cards": [
+    {
+      "external_key": "enwiki:Julian calendar",
+      "subject_key": "julyen-takvimi",
+      "deck": "inventions-ancient-1",
+      "title": "Jülyen takvimi",
+      "subtitle": "Julius Caesar",
+      "title_lang": "tr",
+      "popularity": 55,
+      "tags": [
+        "Tür: Takvim",
+        "Ülke: İtalya"
+      ],
+      "source_url": "https://en.wikipedia.org/wiki/Julian_calendar",
+      "invention_year": "-46",
+      "sources": {
+        "invention_year": "https://en.wikipedia.org/wiki/Julian_calendar"
+      }
+    },
+    {
+      "external_key": "enwiki:Cai Lun",
+      "subject_key": "kagit",
+      "deck": "inventions-ancient-1",
+      "title": "Kâğıt",
+      "subtitle": "Cai Lun",
+      "title_lang": "tr",
+      "popularity": 80,
+      "tags": [
+        "Tür: Yazı ve basım",
+        "Ülke: Çin"
+      ],
+      "source_url": "https://en.wikipedia.org/wiki/Cai_Lun",
+      "invention_year": "105",
+      "sources": {
+        "invention_year": "https://en.wikipedia.org/wiki/Cai_Lun"
+      }
+    },
+    {
+      "external_key": "enwiki:Zhang Heng",
+      "subject_key": "sismoskop",
+      "deck": "inventions-ancient-1",
+      "title": "Deprem algılayıcı (sismoskop)",
+      "subtitle": "Zhang Heng",
+      "title_lang": "tr",
+      "popularity": 45,
+      "tags": [
+        "Tür: Ölçüm",
+        "Ülke: Çin"
+      ],
+      "source_url": "https://en.wikipedia.org/wiki/Zhang_Heng",
+      "invention_year": "132",
+      "sources": {
+        "invention_year": "https://en.wikipedia.org/wiki/Zhang_Heng"
+      }
+    },
+    {
+      "external_key": "enwiki:Yi Xing",
+      "subject_key": "esapmanli-su-saati",
+      "deck": "inventions-ancient-1",
+      "title": "Eşapmanlı astronomik saat",
+      "subtitle": "Yi Xing",
+      "title_lang": "tr",
+      "popularity": 25,
+      "tags": [
+        "Tür: Saat",
+        "Ülke: Çin"
+      ],
+      "source_url": "https://en.wikipedia.org/wiki/Yi_Xing",
+      "invention_year": "725",
+      "sources": {
+        "invention_year": "https://en.wikipedia.org/wiki/Yi_Xing"
+      }
+    },
+    {
+      "external_key": "enwiki:Book of Ingenious Devices",
+      "subject_key": "beni-musa-otomatlari",
+      "deck": "inventions-ancient-1",
+      "title": "Hiyel kitabının otomatları",
+      "subtitle": "Benî Mûsâ kardeşler, Bağdat",
+      "title_lang": "tr",
+      "popularity": 30,
+      "tags": [
+        "Tür: Makine",
+        "Ülke: Irak"
+      ],
+      "source_url": "https://en.wikipedia.org/wiki/Book_of_Ingenious_Devices",
+      "invention_year": "850",
+      "sources": {
+        "invention_year": "https://en.wikipedia.org/wiki/Book_of_Ingenious_Devices"
+      }
+    },
+    {
+      "external_key": "enwiki:Diamond Sutra",
+      "subject_key": "elmas-sutra",
+      "deck": "inventions-ancient-1",
+      "title": "Tarihli en eski basılı kitap",
+      "subtitle": "Elmas Sutra, Dunhuang",
+      "title_lang": "tr",
+      "popularity": 35,
+      "tags": [
+        "Tür: Yazı ve basım",
+        "Ülke: Çin"
+      ],
+      "source_url": "https://en.wikipedia.org/wiki/Diamond_Sutra",
+      "invention_year": "868",
+      "sources": {
+        "invention_year": "https://en.wikipedia.org/wiki/Diamond_Sutra"
+      }
+    },
+    {
+      "external_key": "enwiki:Jiaozi (currency)",
+      "subject_key": "kagit-para",
+      "deck": "inventions-ancient-1",
+      "title": "Devlet basımı kâğıt para",
+      "subtitle": "Jiaozi, Song Hanedanı",
+      "title_lang": "tr",
+      "popularity": 55,
+      "tags": [
+        "Tür: Para",
+        "Ülke: Çin"
+      ],
+      "source_url": "https://en.wikipedia.org/wiki/Jiaozi_(currency)",
+      "invention_year": "1024",
+      "sources": {
+        "invention_year": "https://en.wikipedia.org/wiki/Jiaozi_(currency)"
+      }
+    },
+    {
+      "external_key": "enwiki:Jalali calendar",
+      "subject_key": "celali-takvimi",
+      "deck": "inventions-ancient-1",
+      "title": "Celâlî takvimi",
+      "subtitle": "Ömer Hayyam ve heyeti",
+      "title_lang": "tr",
+      "popularity": 55,
+      "tags": [
+        "Tür: Takvim",
+        "Ülke: İran"
+      ],
+      "source_url": "https://en.wikipedia.org/wiki/Jalali_calendar",
+      "invention_year": "1079",
+      "sources": {
+        "invention_year": "https://en.wikipedia.org/wiki/Jalali_calendar"
+      }
+    },
+    {
+      "external_key": "enwiki:Compass",
+      "subject_key": "pusula",
+      "deck": "inventions-ancient-1",
+      "title": "Seyir pusulası",
+      "subtitle": "Song Çini",
+      "title_lang": "tr",
+      "popularity": 75,
+      "tags": [
+        "Tür: Ölçüm",
+        "Ülke: Çin"
+      ],
+      "source_url": "https://en.wikipedia.org/wiki/Compass",
+      "invention_year": "1088",
+      "sources": {
+        "invention_year": "https://en.wikipedia.org/wiki/Compass"
+      }
+    },
+    {
+      "external_key": "enwiki:Elephant clock",
+      "subject_key": "fil-saati",
+      "deck": "inventions-ancient-1",
+      "title": "Fil saati",
+      "subtitle": "el-Cezerî",
+      "title_lang": "tr",
+      "popularity": 60,
+      "tags": [
+        "Tür: Saat",
+        "Ülke: Türkiye"
+      ],
+      "source_url": "https://en.wikipedia.org/wiki/Elephant_clock",
+      "invention_year": "1206",
+      "sources": {
+        "invention_year": "https://en.wikipedia.org/wiki/Elephant_clock"
+      }
+    },
+    {
+      "external_key": "enwiki:Xanadu Gun",
+      "subject_key": "xanadu-topu",
+      "deck": "inventions-ancient-1",
+      "title": "Tarihli en eski top",
+      "subtitle": "Xanadu topu, Yuan Çini",
+      "title_lang": "tr",
+      "popularity": 35,
+      "tags": [
+        "Tür: Silah",
+        "Ülke: Çin"
+      ],
+      "source_url": "https://en.wikipedia.org/wiki/Xanadu_Gun",
+      "invention_year": "1298",
+      "sources": {
+        "invention_year": "https://en.wikipedia.org/wiki/Xanadu_Gun"
+      }
+    },
+    {
+      "external_key": "enwiki:Printing press",
+      "subject_key": "matbaa",
+      "deck": "inventions-ancient-1",
+      "title": "Matbaa",
+      "subtitle": "Johannes Gutenberg",
+      "title_lang": "tr",
+      "popularity": 85,
+      "tags": [
+        "Tür: Yazı ve basım",
+        "Ülke: Almanya"
+      ],
+      "source_url": "https://en.wikipedia.org/wiki/Printing_press",
+      "invention_year": "1440",
+      "sources": {
+        "invention_year": "https://en.wikipedia.org/wiki/Printing_press"
+      }
+    },
+    {
+      "external_key": "enwiki:Watt steam engine",
+      "subject_key": "watt-buhar-makinesi",
+      "deck": "inventions-industrial-1",
+      "title": "Ayrı yoğuşturuculu buhar makinesi",
+      "subtitle": "James Watt",
+      "title_lang": "tr",
+      "popularity": 80,
+      "tags": [
+        "Tür: Enerji",
+        "Ülke: Birleşik Krallık"
+      ],
+      "source_url": "https://en.wikipedia.org/wiki/Watt_steam_engine",
+      "invention_year": "1769",
+      "sources": {
+        "invention_year": "https://en.wikipedia.org/wiki/Watt_steam_engine"
+      }
+    },
+    {
+      "external_key": "enwiki:Montgolfier brothers",
+      "subject_key": "sicak-hava-balonu",
+      "deck": "inventions-industrial-1",
+      "title": "Sıcak hava balonu",
+      "subtitle": "Montgolfier kardeşler",
+      "title_lang": "tr",
+      "popularity": 70,
+      "tags": [
+        "Tür: Ulaşım",
+        "Ülke: Fransa"
+      ],
+      "source_url": "https://en.wikipedia.org/wiki/Montgolfier_brothers",
+      "invention_year": "1783",
+      "sources": {
+        "invention_year": "https://en.wikipedia.org/wiki/Montgolfier_brothers"
+      }
+    },
+    {
+      "external_key": "enwiki:Cotton gin",
+      "subject_key": "circir",
+      "deck": "inventions-industrial-1",
+      "title": "Çırçır makinesi",
+      "subtitle": "Eli Whitney",
+      "title_lang": "tr",
+      "popularity": 45,
+      "tags": [
+        "Tür: Tekstil",
+        "Ülke: ABD"
+      ],
+      "source_url": "https://en.wikipedia.org/wiki/Cotton_gin",
+      "invention_year": "1793",
+      "sources": {
+        "invention_year": "https://en.wikipedia.org/wiki/Cotton_gin"
+      }
+    },
+    {
+      "external_key": "enwiki:Jacquard machine",
+      "subject_key": "jakar-tezgahi",
+      "deck": "inventions-industrial-1",
+      "title": "Jakarlı dokuma tezgâhı",
+      "subtitle": "Joseph Marie Jacquard",
+      "title_lang": "tr",
+      "popularity": 35,
+      "tags": [
+        "Tür: Tekstil",
+        "Ülke: Fransa"
+      ],
+      "source_url": "https://en.wikipedia.org/wiki/Jacquard_machine",
+      "invention_year": "1804",
+      "sources": {
+        "invention_year": "https://en.wikipedia.org/wiki/Jacquard_machine"
+      }
+    },
+    {
+      "external_key": "enwiki:Dandy horse",
+      "subject_key": "drezin",
+      "deck": "inventions-industrial-1",
+      "title": "Pedalsız bisiklet (drezin)",
+      "subtitle": "Karl Drais",
+      "title_lang": "tr",
+      "popularity": 60,
+      "tags": [
+        "Tür: Ulaşım",
+        "Ülke: Almanya"
+      ],
+      "source_url": "https://en.wikipedia.org/wiki/Dandy_horse",
+      "invention_year": "1817",
+      "sources": {
+        "invention_year": "https://en.wikipedia.org/wiki/Dandy_horse"
+      }
+    },
+    {
+      "external_key": "enwiki:Colt Paterson",
+      "subject_key": "toplu-tabanca",
+      "deck": "inventions-industrial-1",
+      "title": "Toplu tabanca",
+      "subtitle": "Samuel Colt",
+      "title_lang": "tr",
+      "popularity": 60,
+      "tags": [
+        "Tür: Silah",
+        "Ülke: ABD"
+      ],
+      "source_url": "https://en.wikipedia.org/wiki/Colt_Paterson",
+      "invention_year": "1836",
+      "sources": {
+        "invention_year": "https://en.wikipedia.org/wiki/Colt_Paterson"
+      }
+    },
+    {
+      "external_key": "enwiki:Saxophone",
+      "subject_key": "saksafon",
+      "deck": "inventions-industrial-1",
+      "title": "Saksafon",
+      "subtitle": "Adolphe Sax",
+      "title_lang": "tr",
+      "popularity": 65,
+      "tags": [
+        "Tür: Müzik aleti",
+        "Ülke: Belçika"
+      ],
+      "source_url": "https://en.wikipedia.org/wiki/Saxophone",
+      "invention_year": "1846",
+      "sources": {
+        "invention_year": "https://en.wikipedia.org/wiki/Saxophone"
+      }
+    },
+    {
+      "external_key": "enwiki:Bessemer process",
+      "subject_key": "bessemer",
+      "deck": "inventions-industrial-1",
+      "title": "Bessemer çelik yöntemi",
+      "subtitle": "Henry Bessemer",
+      "title_lang": "tr",
+      "popularity": 35,
+      "tags": [
+        "Tür: Malzeme",
+        "Ülke: Birleşik Krallık"
+      ],
+      "source_url": "https://en.wikipedia.org/wiki/Bessemer_process",
+      "invention_year": "1856",
+      "sources": {
+        "invention_year": "https://en.wikipedia.org/wiki/Bessemer_process"
+      }
+    },
+    {
+      "external_key": "enwiki:Sholes and Glidden typewriter",
+      "subject_key": "daktilo",
+      "deck": "inventions-industrial-1",
+      "title": "Daktilo",
+      "subtitle": "Christopher Latham Sholes",
+      "title_lang": "tr",
+      "popularity": 75,
+      "tags": [
+        "Tür: Yazı ve basım",
+        "Ülke: ABD"
+      ],
+      "source_url": "https://en.wikipedia.org/wiki/Sholes_and_Glidden_typewriter",
+      "invention_year": "1868",
+      "sources": {
+        "invention_year": "https://en.wikipedia.org/wiki/Sholes_and_Glidden_typewriter"
+      }
+    },
+    {
+      "external_key": "enwiki:Telephone",
+      "subject_key": "telefon",
+      "deck": "inventions-industrial-1",
+      "title": "Telefon",
+      "subtitle": "Alexander Graham Bell",
+      "title_lang": "tr",
+      "popularity": 95,
+      "tags": [
+        "Tür: İletişim",
+        "Ülke: ABD"
+      ],
+      "source_url": "https://en.wikipedia.org/wiki/Telephone",
+      "invention_year": "1876",
+      "sources": {
+        "invention_year": "https://en.wikipedia.org/wiki/Telephone"
+      }
+    },
+    {
+      "external_key": "enwiki:Incandescent light bulb",
+      "subject_key": "ampul",
+      "deck": "inventions-industrial-1",
+      "title": "Ampul",
+      "subtitle": "Thomas Edison",
+      "title_lang": "tr",
+      "popularity": 95,
+      "tags": [
+        "Tür: Elektrik",
+        "Ülke: ABD"
+      ],
+      "source_url": "https://en.wikipedia.org/wiki/Incandescent_light_bulb",
+      "invention_year": "1879",
+      "sources": {
+        "invention_year": "https://en.wikipedia.org/wiki/Incandescent_light_bulb"
+      }
+    },
+    {
+      "external_key": "enwiki:Cinématographe",
+      "subject_key": "sinematograf",
+      "deck": "inventions-industrial-1",
+      "title": "Sinematograf",
+      "subtitle": "Lumière kardeşler",
+      "title_lang": "tr",
+      "popularity": 70,
+      "tags": [
+        "Tür: Görüntü ve ses",
+        "Ülke: Fransa"
+      ],
+      "source_url": "https://en.wikipedia.org/wiki/Cinématographe",
+      "invention_year": "1895",
+      "sources": {
+        "invention_year": "https://en.wikipedia.org/wiki/Cinématographe"
+      }
+    },
+    {
+      "external_key": "enwiki:Spinning mule",
+      "subject_key": "mule-egirme",
+      "deck": "inventions-industrial-2",
+      "title": "Mule iplik eğirme makinesi",
+      "subtitle": "Samuel Crompton",
+      "title_lang": "tr",
+      "popularity": 30,
+      "tags": [
+        "Tür: Tekstil",
+        "Ülke: Birleşik Krallık"
+      ],
+      "source_url": "https://en.wikipedia.org/wiki/Spinning_mule",
+      "invention_year": "1779",
+      "sources": {
+        "invention_year": "https://en.wikipedia.org/wiki/Spinning_mule"
+      }
+    },
+    {
+      "external_key": "enwiki:Power loom",
+      "subject_key": "mekanik-dokuma",
+      "deck": "inventions-industrial-2",
+      "title": "Mekanik dokuma tezgâhı",
+      "subtitle": "Edmund Cartwright",
+      "title_lang": "tr",
+      "popularity": 40,
+      "tags": [
+        "Tür: Tekstil",
+        "Ülke: Birleşik Krallık"
+      ],
+      "source_url": "https://en.wikipedia.org/wiki/Power_loom",
+      "invention_year": "1785",
+      "sources": {
+        "invention_year": "https://en.wikipedia.org/wiki/Power_loom"
+      }
+    },
+    {
+      "external_key": "enwiki:Smallpox vaccine",
+      "subject_key": "cicek-asisi",
+      "deck": "inventions-industrial-2",
+      "title": "Çiçek aşısı",
+      "subtitle": "Edward Jenner",
+      "title_lang": "tr",
+      "popularity": 75,
+      "tags": [
+        "Tür: Tıp",
+        "Ülke: Birleşik Krallık"
+      ],
+      "source_url": "https://en.wikipedia.org/wiki/Smallpox_vaccine",
+      "invention_year": "1796",
+      "sources": {
+        "invention_year": "https://en.wikipedia.org/wiki/Smallpox_vaccine"
+      }
+    },
+    {
+      "external_key": "enwiki:Stethoscope",
+      "subject_key": "steteskop",
+      "deck": "inventions-industrial-2",
+      "title": "Steteskop",
+      "subtitle": "René Laennec",
+      "title_lang": "tr",
+      "popularity": 70,
+      "tags": [
+        "Tür: Tıp",
+        "Ülke: Fransa"
+      ],
+      "source_url": "https://en.wikipedia.org/wiki/Stethoscope",
+      "invention_year": "1816",
+      "sources": {
+        "invention_year": "https://en.wikipedia.org/wiki/Stethoscope"
+      }
+    },
+    {
+      "external_key": "enwiki:Braille",
+      "subject_key": "braille",
+      "deck": "inventions-industrial-2",
+      "title": "Braille alfabesi",
+      "subtitle": "Louis Braille",
+      "title_lang": "tr",
+      "popularity": 70,
+      "tags": [
+        "Tür: Yazı ve basım",
+        "Ülke: Fransa"
+      ],
+      "source_url": "https://en.wikipedia.org/wiki/Braille",
+      "invention_year": "1824",
+      "sources": {
+        "invention_year": "https://en.wikipedia.org/wiki/Braille"
+      }
+    },
+    {
+      "external_key": "enwiki:Daguerreotype",
+      "subject_key": "dagerreotip",
+      "deck": "inventions-industrial-2",
+      "title": "Dagerreotip fotoğraf",
+      "subtitle": "Louis Daguerre",
+      "title_lang": "tr",
+      "popularity": 50,
+      "tags": [
+        "Tür: Görüntü ve ses",
+        "Ülke: Fransa"
+      ],
+      "source_url": "https://en.wikipedia.org/wiki/Daguerreotype",
+      "invention_year": "1839",
+      "sources": {
+        "invention_year": "https://en.wikipedia.org/wiki/Daguerreotype"
+      }
+    },
+    {
+      "external_key": "enwiki:Safety pin",
+      "subject_key": "cengelli-igne",
+      "deck": "inventions-industrial-2",
+      "title": "Çengelli iğne",
+      "subtitle": "Walter Hunt",
+      "title_lang": "tr",
+      "popularity": 60,
+      "tags": [
+        "Tür: Gündelik eşya",
+        "Ülke: ABD"
+      ],
+      "source_url": "https://en.wikipedia.org/wiki/Safety_pin",
+      "invention_year": "1849",
+      "sources": {
+        "invention_year": "https://en.wikipedia.org/wiki/Safety_pin"
+      }
+    },
+    {
+      "external_key": "enwiki:Dynamite",
+      "subject_key": "dinamit",
+      "deck": "inventions-industrial-2",
+      "title": "Dinamit",
+      "subtitle": "Alfred Nobel",
+      "title_lang": "tr",
+      "popularity": 85,
+      "tags": [
+        "Tür: Kimya",
+        "Ülke: İsveç"
+      ],
+      "source_url": "https://en.wikipedia.org/wiki/Dynamite",
+      "invention_year": "1866",
+      "sources": {
+        "invention_year": "https://en.wikipedia.org/wiki/Dynamite"
+      }
+    },
+    {
+      "external_key": "enwiki:Barbed wire",
+      "subject_key": "dikenli-tel",
+      "deck": "inventions-industrial-2",
+      "title": "Dikenli tel",
+      "subtitle": "Joseph Glidden",
+      "title_lang": "tr",
+      "popularity": 50,
+      "tags": [
+        "Tür: Malzeme",
+        "Ülke: ABD"
+      ],
+      "source_url": "https://en.wikipedia.org/wiki/Barbed_wire",
+      "invention_year": "1874",
+      "sources": {
+        "invention_year": "https://en.wikipedia.org/wiki/Barbed_wire"
+      }
+    },
+    {
+      "external_key": "enwiki:Phonograph",
+      "subject_key": "fonograf",
+      "deck": "inventions-industrial-2",
+      "title": "Fonograf",
+      "subtitle": "Thomas Edison",
+      "title_lang": "tr",
+      "popularity": 60,
+      "tags": [
+        "Tür: Görüntü ve ses",
+        "Ülke: ABD"
+      ],
+      "source_url": "https://en.wikipedia.org/wiki/Phonograph",
+      "invention_year": "1877",
+      "sources": {
+        "invention_year": "https://en.wikipedia.org/wiki/Phonograph"
+      }
+    },
+    {
+      "external_key": "enwiki:Daimler Reitwagen",
+      "subject_key": "motosiklet",
+      "deck": "inventions-industrial-2",
+      "title": "Motosiklet",
+      "subtitle": "Gottlieb Daimler",
+      "title_lang": "tr",
+      "popularity": 75,
+      "tags": [
+        "Tür: Ulaşım",
+        "Ülke: Almanya"
+      ],
+      "source_url": "https://en.wikipedia.org/wiki/Daimler_Reitwagen",
+      "invention_year": "1885",
+      "sources": {
+        "invention_year": "https://en.wikipedia.org/wiki/Daimler_Reitwagen"
+      }
+    },
+    {
+      "external_key": "enwiki:Aspirin",
+      "subject_key": "aspirin",
+      "deck": "inventions-industrial-2",
+      "title": "Aspirin",
+      "subtitle": "Felix Hoffmann, Bayer",
+      "title_lang": "tr",
+      "popularity": 85,
+      "tags": [
+        "Tür: Tıp",
+        "Ülke: Almanya"
+      ],
+      "source_url": "https://en.wikipedia.org/wiki/Aspirin",
+      "invention_year": "1897",
+      "sources": {
+        "invention_year": "https://en.wikipedia.org/wiki/Aspirin"
+      }
+    },
+    {
+      "external_key": "enwiki:Vacuum cleaner",
+      "subject_key": "elektrikli-supurge",
+      "deck": "inventions-20th-1",
+      "title": "Elektrikli süpürge",
+      "subtitle": "Hubert Cecil Booth",
+      "title_lang": "tr",
+      "popularity": 80,
+      "tags": [
+        "Tür: Ev aleti",
+        "Ülke: Birleşik Krallık"
+      ],
+      "source_url": "https://en.wikipedia.org/wiki/Vacuum_cleaner",
+      "invention_year": "1901",
+      "sources": {
+        "invention_year": "https://en.wikipedia.org/wiki/Vacuum_cleaner"
+      }
+    },
+    {
+      "external_key": "enwiki:Bakelite",
+      "subject_key": "bakalit",
+      "deck": "inventions-20th-1",
+      "title": "Bakalit (ilk sentetik plastik)",
+      "subtitle": "Leo Baekeland",
+      "title_lang": "tr",
+      "popularity": 45,
+      "tags": [
+        "Tür: Malzeme",
+        "Ülke: ABD"
+      ],
+      "source_url": "https://en.wikipedia.org/wiki/Bakelite",
+      "invention_year": "1907",
+      "sources": {
+        "invention_year": "https://en.wikipedia.org/wiki/Bakelite"
+      }
+    },
+    {
+      "external_key": "enwiki:Zipper",
+      "subject_key": "fermuar",
+      "deck": "inventions-20th-1",
+      "title": "Fermuar",
+      "subtitle": "Gideon Sundback",
+      "title_lang": "tr",
+      "popularity": 75,
+      "tags": [
+        "Tür: Gündelik eşya",
+        "Ülke: ABD"
+      ],
+      "source_url": "https://en.wikipedia.org/wiki/Zipper",
+      "invention_year": "1913",
+      "sources": {
+        "invention_year": "https://en.wikipedia.org/wiki/Zipper"
+      }
+    },
+    {
+      "external_key": "enwiki:Nylon",
+      "subject_key": "naylon",
+      "deck": "inventions-20th-1",
+      "title": "Naylon",
+      "subtitle": "Wallace Carothers, DuPont",
+      "title_lang": "tr",
+      "popularity": 70,
+      "tags": [
+        "Tür: Malzeme",
+        "Ülke: ABD"
+      ],
+      "source_url": "https://en.wikipedia.org/wiki/Nylon",
+      "invention_year": "1935",
+      "sources": {
+        "invention_year": "https://en.wikipedia.org/wiki/Nylon"
+      }
+    },
+    {
+      "external_key": "enwiki:Microwave oven",
+      "subject_key": "mikrodalga-firin",
+      "deck": "inventions-20th-1",
+      "title": "Mikrodalga fırın",
+      "subtitle": "Percy Spencer",
+      "title_lang": "tr",
+      "popularity": 85,
+      "tags": [
+        "Tür: Ev aleti",
+        "Ülke: ABD"
+      ],
+      "source_url": "https://en.wikipedia.org/wiki/Microwave_oven",
+      "invention_year": "1945",
+      "sources": {
+        "invention_year": "https://en.wikipedia.org/wiki/Microwave_oven"
+      }
+    },
+    {
+      "external_key": "enwiki:Polio vaccine",
+      "subject_key": "cocuk-felci-asisi",
+      "deck": "inventions-20th-1",
+      "title": "Çocuk felci aşısı",
+      "subtitle": "Jonas Salk",
+      "title_lang": "tr",
+      "popularity": 65,
+      "tags": [
+        "Tür: Tıp",
+        "Ülke: ABD"
+      ],
+      "source_url": "https://en.wikipedia.org/wiki/Polio_vaccine",
+      "invention_year": "1952",
+      "sources": {
+        "invention_year": "https://en.wikipedia.org/wiki/Polio_vaccine"
+      }
+    },
+    {
+      "external_key": "enwiki:Artificial cardiac pacemaker",
+      "subject_key": "kalp-pili",
+      "deck": "inventions-20th-1",
+      "title": "Vücuda takılan kalp pili",
+      "subtitle": "Rune Elmqvist, Åke Senning",
+      "title_lang": "tr",
+      "popularity": 65,
+      "tags": [
+        "Tür: Tıp",
+        "Ülke: İsveç"
+      ],
+      "source_url": "https://en.wikipedia.org/wiki/Artificial_cardiac_pacemaker",
+      "invention_year": "1958",
+      "sources": {
+        "invention_year": "https://en.wikipedia.org/wiki/Artificial_cardiac_pacemaker"
+      }
+    },
+    {
+      "external_key": "enwiki:Compact Cassette",
+      "subject_key": "kaset",
+      "deck": "inventions-20th-1",
+      "title": "Kaset",
+      "subtitle": "Philips",
+      "title_lang": "tr",
+      "popularity": 80,
+      "tags": [
+        "Tür: Görüntü ve ses",
+        "Ülke: Hollanda"
+      ],
+      "source_url": "https://en.wikipedia.org/wiki/Compact_Cassette",
+      "invention_year": "1963",
+      "sources": {
+        "invention_year": "https://en.wikipedia.org/wiki/Compact_Cassette"
+      }
+    },
+    {
+      "external_key": "enwiki:Email",
+      "subject_key": "e-posta",
+      "deck": "inventions-20th-1",
+      "title": "E-posta",
+      "subtitle": "Ray Tomlinson, ARPANET",
+      "title_lang": "tr",
+      "popularity": 85,
+      "tags": [
+        "Tür: Bilişim",
+        "Ülke: ABD"
+      ],
+      "source_url": "https://en.wikipedia.org/wiki/Email",
+      "invention_year": "1971",
+      "sources": {
+        "invention_year": "https://en.wikipedia.org/wiki/Email"
+      }
+    },
+    {
+      "external_key": "enwiki:Digital camera",
+      "subject_key": "dijital-fotograf-makinesi",
+      "deck": "inventions-20th-1",
+      "title": "Dijital fotoğraf makinesi",
+      "subtitle": "Steven Sasson, Kodak",
+      "title_lang": "tr",
+      "popularity": 75,
+      "tags": [
+        "Tür: Görüntü ve ses",
+        "Ülke: ABD"
+      ],
+      "source_url": "https://en.wikipedia.org/wiki/Digital_camera",
+      "invention_year": "1975",
+      "sources": {
+        "invention_year": "https://en.wikipedia.org/wiki/Digital_camera"
+      }
+    },
+    {
+      "external_key": "enwiki:World Wide Web",
+      "subject_key": "world-wide-web",
+      "deck": "inventions-20th-1",
+      "title": "World Wide Web",
+      "subtitle": "Tim Berners-Lee, CERN",
+      "title_lang": "tr",
+      "popularity": 80,
+      "tags": [
+        "Tür: Bilişim",
+        "Ülke: İsviçre"
+      ],
+      "source_url": "https://en.wikipedia.org/wiki/World_Wide_Web",
+      "invention_year": "1989",
+      "sources": {
+        "invention_year": "https://en.wikipedia.org/wiki/World_Wide_Web"
+      }
+    },
+    {
+      "external_key": "enwiki:Wi-Fi",
+      "subject_key": "wi-fi",
+      "deck": "inventions-20th-1",
+      "title": "Wi-Fi",
+      "subtitle": "IEEE 802.11",
+      "title_lang": "tr",
+      "popularity": 80,
+      "tags": [
+        "Tür: Bilişim",
+        "Ülke: ABD"
+      ],
+      "source_url": "https://en.wikipedia.org/wiki/Wi-Fi",
+      "invention_year": "1997",
+      "sources": {
+        "invention_year": "https://en.wikipedia.org/wiki/Wi-Fi"
+      }
+    },
+    {
+      "external_key": "enwiki:Air conditioning",
+      "subject_key": "klima",
+      "deck": "inventions-20th-2",
+      "title": "Klima",
+      "subtitle": "Willis Carrier",
+      "title_lang": "tr",
+      "popularity": 80,
+      "tags": [
+        "Tür: Ev aleti",
+        "Ülke: ABD"
+      ],
+      "source_url": "https://en.wikipedia.org/wiki/Air_conditioning",
+      "invention_year": "1902",
+      "sources": {
+        "invention_year": "https://en.wikipedia.org/wiki/Air_conditioning"
+      }
+    },
+    {
+      "external_key": "enwiki:Gleb Kotelnikov",
+      "subject_key": "sirt-parasutu",
+      "deck": "inventions-20th-2",
+      "title": "Sırt paraşütü",
+      "subtitle": "Gleb Kotelnikov",
+      "title_lang": "tr",
+      "popularity": 60,
+      "tags": [
+        "Tür: Ulaşım",
+        "Ülke: Rusya"
+      ],
+      "source_url": "https://en.wikipedia.org/wiki/Gleb_Kotelnikov",
+      "invention_year": "1911",
+      "sources": {
+        "invention_year": "https://en.wikipedia.org/wiki/Gleb_Kotelnikov"
+      }
+    },
+    {
+      "external_key": "enwiki:Robert H. Goddard",
+      "subject_key": "sivi-yakitli-roket",
+      "deck": "inventions-20th-2",
+      "title": "Sıvı yakıtlı roket",
+      "subtitle": "Robert Goddard",
+      "title_lang": "tr",
+      "popularity": 50,
+      "tags": [
+        "Tür: Ulaşım",
+        "Ülke: ABD"
+      ],
+      "source_url": "https://en.wikipedia.org/wiki/Robert_H._Goddard",
+      "invention_year": "1926",
+      "sources": {
+        "invention_year": "https://en.wikipedia.org/wiki/Robert_H._Goddard"
+      }
+    },
+    {
+      "external_key": "enwiki:Ballpoint pen",
+      "subject_key": "tukenmez-kalem",
+      "deck": "inventions-20th-2",
+      "title": "Tükenmez kalem",
+      "subtitle": "László Bíró",
+      "title_lang": "tr",
+      "popularity": 85,
+      "tags": [
+        "Tür: Gündelik eşya",
+        "Ülke: Macaristan"
+      ],
+      "source_url": "https://en.wikipedia.org/wiki/Ballpoint_pen",
+      "invention_year": "1938",
+      "sources": {
+        "invention_year": "https://en.wikipedia.org/wiki/Ballpoint_pen"
+      }
+    },
+    {
+      "external_key": "enwiki:Transistor",
+      "subject_key": "transistor",
+      "deck": "inventions-20th-2",
+      "title": "Transistör",
+      "subtitle": "Bell Laboratuvarları",
+      "title_lang": "tr",
+      "popularity": 55,
+      "tags": [
+        "Tür: Elektronik",
+        "Ülke: ABD"
+      ],
+      "source_url": "https://en.wikipedia.org/wiki/Transistor",
+      "invention_year": "1947",
+      "sources": {
+        "invention_year": "https://en.wikipedia.org/wiki/Transistor"
+      }
+    },
+    {
+      "external_key": "enwiki:Instant camera",
+      "subject_key": "polaroid",
+      "deck": "inventions-20th-2",
+      "title": "Anında baskı fotoğraf makinesi",
+      "subtitle": "Edwin Land, Polaroid",
+      "title_lang": "tr",
+      "popularity": 60,
+      "tags": [
+        "Tür: Görüntü ve ses",
+        "Ülke: ABD"
+      ],
+      "source_url": "https://en.wikipedia.org/wiki/Instant_camera",
+      "invention_year": "1948",
+      "sources": {
+        "invention_year": "https://en.wikipedia.org/wiki/Instant_camera"
+      }
+    },
+    {
+      "external_key": "enwiki:Integrated circuit",
+      "subject_key": "entegre-devre",
+      "deck": "inventions-20th-2",
+      "title": "Entegre devre (mikroçip)",
+      "subtitle": "Jack Kilby",
+      "title_lang": "tr",
+      "popularity": 50,
+      "tags": [
+        "Tür: Elektronik",
+        "Ülke: ABD"
+      ],
+      "source_url": "https://en.wikipedia.org/wiki/Integrated_circuit",
+      "invention_year": "1958",
+      "sources": {
+        "invention_year": "https://en.wikipedia.org/wiki/Integrated_circuit"
+      }
+    },
+    {
+      "external_key": "enwiki:Laser",
+      "subject_key": "lazer",
+      "deck": "inventions-20th-2",
+      "title": "Lazer",
+      "subtitle": "Theodore Maiman",
+      "title_lang": "tr",
+      "popularity": 75,
+      "tags": [
+        "Tür: Elektronik",
+        "Ülke: ABD"
+      ],
+      "source_url": "https://en.wikipedia.org/wiki/Laser",
+      "invention_year": "1960",
+      "sources": {
+        "invention_year": "https://en.wikipedia.org/wiki/Laser"
+      }
+    },
+    {
+      "external_key": "enwiki:Kevlar",
+      "subject_key": "kevlar",
+      "deck": "inventions-20th-2",
+      "title": "Kevlar",
+      "subtitle": "Stephanie Kwolek, DuPont",
+      "title_lang": "tr",
+      "popularity": 40,
+      "tags": [
+        "Tür: Malzeme",
+        "Ülke: ABD"
+      ],
+      "source_url": "https://en.wikipedia.org/wiki/Kevlar",
+      "invention_year": "1965",
+      "sources": {
+        "invention_year": "https://en.wikipedia.org/wiki/Kevlar"
+      }
+    },
+    {
+      "external_key": "enwiki:Intel 4004",
+      "subject_key": "mikroislemci",
+      "deck": "inventions-20th-2",
+      "title": "Mikroişlemci",
+      "subtitle": "Intel 4004",
+      "title_lang": "tr",
+      "popularity": 55,
+      "tags": [
+        "Tür: Bilişim",
+        "Ülke: ABD"
+      ],
+      "source_url": "https://en.wikipedia.org/wiki/Intel_4004",
+      "invention_year": "1971",
+      "sources": {
+        "invention_year": "https://en.wikipedia.org/wiki/Intel_4004"
+      }
+    },
+    {
+      "external_key": "enwiki:VHS",
+      "subject_key": "vhs",
+      "deck": "inventions-20th-2",
+      "title": "VHS video kaset",
+      "subtitle": "JVC",
+      "title_lang": "tr",
+      "popularity": 70,
+      "tags": [
+        "Tür: Görüntü ve ses",
+        "Ülke: Japonya"
+      ],
+      "source_url": "https://en.wikipedia.org/wiki/VHS",
+      "invention_year": "1976",
+      "sources": {
+        "invention_year": "https://en.wikipedia.org/wiki/VHS"
+      }
+    },
+    {
+      "external_key": "enwiki:DVD",
+      "subject_key": "dvd",
+      "deck": "inventions-20th-2",
+      "title": "DVD",
+      "subtitle": "Philips, Sony, Toshiba, Panasonic",
+      "title_lang": "tr",
+      "popularity": 75,
+      "tags": [
+        "Tür: Görüntü ve ses",
+        "Ülke: Japonya"
+      ],
+      "source_url": "https://en.wikipedia.org/wiki/DVD",
+      "invention_year": "1995",
+      "sources": {
+        "invention_year": "https://en.wikipedia.org/wiki/DVD"
+      }
+    },
+    {
+      "external_key": "trfirst:Telgraf",
+      "subject_key": "tr-ilk-telgraf",
+      "deck": "inventions-tr-firsts-1",
+      "title": "Telgraf",
+      "subtitle": "İstanbul–Edirne hattı",
+      "title_lang": "tr",
+      "popularity": 80,
+      "tags": [
+        "Tür: İletişim"
+      ],
+      "source_url": "https://www.haberturk.com/turkiyede-ilk-telgraf-haberlesmesi-988693",
+      "invention_year": "1837",
+      "tr_intro_year": "1855",
+      "sources": {
+        "invention_year": "https://en.wikipedia.org/wiki/Electrical_telegraph",
+        "tr_intro_year": "https://www.haberturk.com/turkiyede-ilk-telgraf-haberlesmesi-988693"
+      }
+    },
+    {
+      "external_key": "trfirst:Posta pulu",
+      "subject_key": "tr-ilk-posta-pulu",
+      "deck": "inventions-tr-firsts-1",
+      "title": "Posta pulu",
+      "subtitle": "Tuğralı pul",
+      "title_lang": "tr",
+      "popularity": 65,
+      "tags": [
+        "Tür: İletişim"
+      ],
+      "source_url": "https://en.wikipedia.org/wiki/Postage_stamps_and_postal_history_of_Turkey",
+      "invention_year": "1840",
+      "tr_intro_year": "1863",
+      "sources": {
+        "invention_year": "https://en.wikipedia.org/wiki/Penny_Black",
+        "tr_intro_year": "https://en.wikipedia.org/wiki/Postage_stamps_and_postal_history_of_Turkey"
+      }
+    },
+    {
+      "external_key": "trfirst:Yeraltı treni",
+      "subject_key": "tr-ilk-yeralti-treni",
+      "deck": "inventions-tr-firsts-1",
+      "title": "Yeraltı treni",
+      "subtitle": "Tünel, Karaköy–Beyoğlu",
+      "title_lang": "tr",
+      "popularity": 75,
+      "tags": [
+        "Tür: Ulaşım"
+      ],
+      "source_url": "https://en.wikipedia.org/wiki/T%C3%BCnel",
+      "invention_year": "1863",
+      "tr_intro_year": "1875",
+      "sources": {
+        "invention_year": "https://en.wikipedia.org/wiki/London_Underground",
+        "tr_intro_year": "https://en.wikipedia.org/wiki/T%C3%BCnel"
+      }
+    },
+    {
+      "external_key": "trfirst:Otomobil",
+      "subject_key": "tr-ilk-otomobil",
+      "deck": "inventions-tr-firsts-1",
+      "title": "Yerli otomobil",
+      "subtitle": "Devrim, Eskişehir",
+      "title_lang": "tr",
+      "popularity": 85,
+      "tags": [
+        "Tür: Ulaşım"
+      ],
+      "source_url": "https://en.wikipedia.org/wiki/Devrim_(automobile)",
+      "invention_year": "1886",
+      "tr_intro_year": "1961",
+      "sources": {
+        "invention_year": "https://en.wikipedia.org/wiki/Benz_Patent-Motorwagen",
+        "tr_intro_year": "https://en.wikipedia.org/wiki/Devrim_(automobile)"
+      }
+    },
+    {
+      "external_key": "trfirst:Radyo",
+      "subject_key": "tr-ilk-radyo",
+      "deck": "inventions-tr-firsts-1",
+      "title": "Radyo yayını",
+      "subtitle": "Sirkeci Büyük Postane",
+      "title_lang": "tr",
+      "popularity": 80,
+      "tags": [
+        "Tür: İletişim"
+      ],
+      "source_url": "https://www.trthaber.com/haber/kultur-sanat/trt-99-yillik-radyo-yayinciligi-tecrubesi-ile-dunyada-oncu-ulkelerden-944158.html",
+      "invention_year": "1895",
+      "tr_intro_year": "1927",
+      "sources": {
+        "invention_year": "https://en.wikipedia.org/wiki/Invention_of_radio",
+        "tr_intro_year": "https://www.trthaber.com/haber/kultur-sanat/trt-99-yillik-radyo-yayinciligi-tecrubesi-ile-dunyada-oncu-ulkelerden-944158.html"
+      }
+    },
+    {
+      "external_key": "trfirst:Uçak",
+      "subject_key": "tr-ilk-ucak",
+      "deck": "inventions-tr-firsts-1",
+      "title": "Uçak uçuşu",
+      "subtitle": "Baron Pierre de Caters, İstanbul",
+      "title_lang": "tr",
+      "popularity": 75,
+      "tags": [
+        "Tür: Ulaşım"
+      ],
+      "source_url": "https://belleten.gov.tr/ozet/3482/eng",
+      "invention_year": "1903",
+      "tr_intro_year": "1909",
+      "sources": {
+        "invention_year": "https://en.wikipedia.org/wiki/Wright_Flyer",
+        "tr_intro_year": "https://belleten.gov.tr/ozet/3482/eng"
+      }
+    },
+    {
+      "external_key": "trfirst:Televizyon",
+      "subject_key": "tr-ilk-televizyon",
+      "deck": "inventions-tr-firsts-1",
+      "title": "Televizyon yayını",
+      "subtitle": "İTÜ TV",
+      "title_lang": "tr",
+      "popularity": 85,
+      "tags": [
+        "Tür: İletişim"
+      ],
+      "source_url": "https://www.trthaber.com/haber/yasam/turkiyede-televizyon-yayinciligi-66-yil-once-itu-tv-ile-basladi-374024.html",
+      "invention_year": "1926",
+      "tr_intro_year": "1952",
+      "sources": {
+        "invention_year": "https://en.wikipedia.org/wiki/John_Logie_Baird",
+        "tr_intro_year": "https://www.trthaber.com/haber/yasam/turkiyede-televizyon-yayinciligi-66-yil-once-itu-tv-ile-basladi-374024.html"
+      }
+    },
+    {
+      "external_key": "trfirst:Nükleer reaktör",
+      "subject_key": "tr-ilk-nukleer-reaktor",
+      "deck": "inventions-tr-firsts-1",
+      "title": "Nükleer reaktör",
+      "subtitle": "TR-1, Küçükçekmece",
+      "title_lang": "tr",
+      "popularity": 55,
+      "tags": [
+        "Tür: Enerji"
+      ],
+      "source_url": "https://www.ntv.com.tr/ekonomi/nukleer-enerjinin-turkiyedeki-tarihcesi,LI7qG7zm-0q6yZLV0rHy7g",
+      "invention_year": "1942",
+      "tr_intro_year": "1962",
+      "sources": {
+        "invention_year": "https://en.wikipedia.org/wiki/Chicago_Pile-1",
+        "tr_intro_year": "https://www.ntv.com.tr/ekonomi/nukleer-enerjinin-turkiyedeki-tarihcesi,LI7qG7zm-0q6yZLV0rHy7g"
+      }
+    },
+    {
+      "external_key": "trfirst:Kredi kartı",
+      "subject_key": "tr-ilk-kredi-karti",
+      "deck": "inventions-tr-firsts-1",
+      "title": "Kredi kartı",
+      "subtitle": "Diners Club",
+      "title_lang": "tr",
+      "popularity": 75,
+      "tags": [
+        "Tür: Para"
+      ],
+      "source_url": "https://dinersclub.com/about-us/history",
+      "invention_year": "1950",
+      "tr_intro_year": "1968",
+      "sources": {
+        "invention_year": "https://en.wikipedia.org/wiki/Diners_Club_International",
+        "tr_intro_year": "https://dinersclub.com/about-us/history"
+      }
+    },
+    {
+      "external_key": "trfirst:ATM",
+      "subject_key": "tr-ilk-atm",
+      "deck": "inventions-tr-firsts-1",
+      "title": "ATM (bankamatik)",
+      "subtitle": "İş Bankası",
+      "title_lang": "tr",
+      "popularity": 80,
+      "tags": [
+        "Tür: Para"
+      ],
+      "source_url": "https://www.isbank.com.tr/EN/digital-banking/bankamatik/Pages/bankamatik.aspx",
+      "invention_year": "1967",
+      "tr_intro_year": "1982",
+      "sources": {
+        "invention_year": "https://en.wikipedia.org/wiki/Automated_teller_machine",
+        "tr_intro_year": "https://www.isbank.com.tr/EN/digital-banking/bankamatik/Pages/bankamatik.aspx"
+      }
+    },
+    {
+      "external_key": "trfirst:İnternet",
+      "subject_key": "tr-ilk-internet",
+      "deck": "inventions-tr-firsts-1",
+      "title": "İnternet bağlantısı",
+      "subtitle": "ODTÜ–NSFNet hattı",
+      "title_lang": "tr",
+      "popularity": 85,
+      "tags": [
+        "Tür: Bilişim"
+      ],
+      "source_url": "https://bilimgenc.tubitak.gov.tr/makale/turkiyede-internet-25-yasinda",
+      "invention_year": "1969",
+      "tr_intro_year": "1993",
+      "sources": {
+        "invention_year": "https://en.wikipedia.org/wiki/Internet",
+        "tr_intro_year": "https://bilimgenc.tubitak.gov.tr/makale/turkiyede-internet-25-yasinda"
+      }
+    },
+    {
+      "external_key": "trfirst:GSM",
+      "subject_key": "tr-ilk-gsm",
+      "deck": "inventions-tr-firsts-1",
+      "title": "GSM cep telefonu görüşmesi",
+      "subtitle": "İlk resmî GSM araması",
+      "title_lang": "tr",
+      "popularity": 85,
+      "tags": [
+        "Tür: İletişim"
+      ],
+      "source_url": "https://www.trthaber.com/haber/bilim-teknoloji/turkiyede-cepten-ilk-alonun-uzerinden-31-yil-gecti-898713.html",
+      "invention_year": "1991",
+      "tr_intro_year": "1994",
+      "sources": {
+        "invention_year": "https://en.wikipedia.org/wiki/GSM",
+        "tr_intro_year": "https://www.trthaber.com/haber/bilim-teknoloji/turkiyede-cepten-ilk-alonun-uzerinden-31-yil-gecti-898713.html"
+      }
+    }
+  ]
+}

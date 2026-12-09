@@ -107,6 +107,7 @@ CARDS §7 biçimi. Ek kurallar:
 | mya | Yaşadığı dönem | n | milyon yıl önce | 0 | daha yeni | daha eski |
 | length_m | Uzunluk | n | m | 1 | daha kısa | daha uzun |
 | invention_year | Yıl | d | | 0 | daha eski | daha yeni |
+| tr_intro_year | Türkiye'ye giriş yılı | d | | 0 | daha önce | daha sonra |
 | units_sold_m | Satış adedi | n | milyon | 1 | daha az | daha çok |
 
 Eski setlerden kalan anahtarlar (`date`, `imdb_rating`, `superlig_goals`) yeni destelerde kullanılmaz.
@@ -171,7 +172,7 @@ Durum: bekliyor · toplanıyor · yüklendi (deste / kart). Sıra = HIERARCHY s�
 | 10.5 | composers | Besteciler | yüklendi (2 / 24) |
 | 11.1 | animals | Hayvanlar | yüklendi (6 / 72) |
 | 11.2 | dinosaurs | Dinozorlar | toplanıyor |
-| 12.1 | inventions | İcatlar | toplanıyor |
+| 12.1 | inventions | İcatlar | yüklendi (6 / 72) |
 | 12.2 | video_games | Video oyunları | yüklendi (5 / 60) |
 | 12.3 | consoles / apps / phones | Oyun konsolları, Uygulamalar ve sosyal medya, Cep telefonları (3 dosya) | toplanıyor |
 
