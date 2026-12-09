@@ -1,0 +1,1615 @@
+{
+ "card_type": "artworks",
+ "definition": {
+  "key": "artworks",
+  "name": "Ünlü eser",
+  "emoji": "🖼️",
+  "description": "Ünlü resim ve heykeller; yapım yılı = eserin bitiş yılı.",
+  "attributes": [
+   {
+    "key": "completion_year",
+    "name": "Yapım yılı",
+    "value_type": "date",
+    "unit": "",
+    "decimal_places": 0,
+    "lower_label": "daha eski",
+    "higher_label": "daha yeni",
+    "required": true
+   }
+  ],
+  "fields": []
+ },
+ "decks": [
+  {
+   "key": "artworks-renaissance-1",
+   "name": "Rönesans ve Barok",
+   "category": [
+    "Sanat",
+    "Resim ve heykel",
+    "Ünlü eserler",
+    "Rönesans ve Barok"
+   ],
+   "attributes": [
+    "completion_year"
+   ],
+   "price": null
+  },
+  {
+   "key": "artworks-renaissance-2",
+   "name": "Rönesans ve Barok 2",
+   "category": [
+    "Sanat",
+    "Resim ve heykel",
+    "Ünlü eserler",
+    "Rönesans ve Barok"
+   ],
+   "attributes": [
+    "completion_year"
+   ],
+   "price": null
+  },
+  {
+   "key": "artworks-19c-1",
+   "name": "18–19. yüzyıl",
+   "category": [
+    "Sanat",
+    "Resim ve heykel",
+    "Ünlü eserler",
+    "18–19. yüzyıl"
+   ],
+   "attributes": [
+    "completion_year"
+   ],
+   "price": null
+  },
+  {
+   "key": "artworks-19c-2",
+   "name": "18–19. yüzyıl 2",
+   "category": [
+    "Sanat",
+    "Resim ve heykel",
+    "Ünlü eserler",
+    "18–19. yüzyıl"
+   ],
+   "attributes": [
+    "completion_year"
+   ],
+   "price": null
+  },
+  {
+   "key": "artworks-modern-1",
+   "name": "Modern sanat",
+   "category": [
+    "Sanat",
+    "Resim ve heykel",
+    "Ünlü eserler",
+    "Modern sanat (1900 sonrası)"
+   ],
+   "attributes": [
+    "completion_year"
+   ],
+   "price": null
+  },
+  {
+   "key": "artworks-modern-2",
+   "name": "Modern sanat 2",
+   "category": [
+    "Sanat",
+    "Resim ve heykel",
+    "Ünlü eserler",
+    "Modern sanat (1900 sonrası)"
+   ],
+   "attributes": [
+    "completion_year"
+   ],
+   "price": null
+  },
+  {
+   "key": "artworks-turkish-1",
+   "name": "Türk resmi",
+   "category": [
+    "Sanat",
+    "Resim ve heykel",
+    "Ünlü eserler",
+    "Türk resmi"
+   ],
+   "attributes": [
+    "completion_year"
+   ],
+   "price": null
+  }
+ ],
+ "cards": [
+  {
+   "external_key": "enwiki:Arnolfini Portrait",
+   "subject_key": "arnolfini-portrait",
+   "deck": "artworks-renaissance-1",
+   "title": "Arnolfini Portresi",
+   "subtitle": "Jan van Eyck",
+   "title_lang": "tr",
+   "popularity": 40,
+   "tags": [
+    "Tür: Resim",
+    "Akım: Rönesans"
+   ],
+   "source_url": "https://en.wikipedia.org/wiki/Arnolfini_Portrait",
+   "completion_year": "1434",
+   "sources": {
+    "completion_year": "https://en.wikipedia.org/wiki/Arnolfini_Portrait"
+   }
+  },
+  {
+   "external_key": "enwiki:Lady with an Ermine",
+   "subject_key": "lady-with-an-ermine",
+   "deck": "artworks-renaissance-1",
+   "title": "Kakımlı Kadın",
+   "subtitle": "Leonardo da Vinci",
+   "title_lang": "tr",
+   "popularity": 55,
+   "tags": [
+    "Tür: Resim",
+    "Akım: Rönesans"
+   ],
+   "source_url": "https://en.wikipedia.org/wiki/Lady_with_an_Ermine",
+   "completion_year": "1491",
+   "sources": {
+    "completion_year": "https://en.wikipedia.org/wiki/Lady_with_an_Ermine"
+   }
+  },
+  {
+   "external_key": "enwiki:David (Michelangelo)",
+   "subject_key": "david",
+   "deck": "artworks-renaissance-1",
+   "title": "Davut heykeli",
+   "subtitle": "Michelangelo",
+   "title_lang": "tr",
+   "popularity": 80,
+   "tags": [
+    "Tür: Heykel",
+    "Akım: Rönesans"
+   ],
+   "source_url": "https://en.wikipedia.org/wiki/David_(Michelangelo)",
+   "completion_year": "1504",
+   "sources": {
+    "completion_year": "https://en.wikipedia.org/wiki/David_(Michelangelo)"
+   }
+  },
+  {
+   "external_key": "enwiki:The School of Athens",
+   "subject_key": "the-school-of-athens",
+   "deck": "artworks-renaissance-1",
+   "title": "Atina Okulu",
+   "subtitle": "Raffaello",
+   "title_lang": "tr",
+   "popularity": 65,
+   "tags": [
+    "Tür: Resim",
+    "Akım: Rönesans"
+   ],
+   "source_url": "https://en.wikipedia.org/wiki/The_School_of_Athens",
+   "completion_year": "1511",
+   "sources": {
+    "completion_year": "https://en.wikipedia.org/wiki/The_School_of_Athens"
+   }
+  },
+  {
+   "external_key": "enwiki:The Ambassadors (Holbein)",
+   "subject_key": "the-ambassadors",
+   "deck": "artworks-renaissance-1",
+   "title": "Elçiler",
+   "subtitle": "Hans Holbein",
+   "title_lang": "tr",
+   "popularity": 35,
+   "tags": [
+    "Tür: Resim",
+    "Akım: Rönesans"
+   ],
+   "source_url": "https://en.wikipedia.org/wiki/The_Ambassadors_(Holbein)",
+   "completion_year": "1533",
+   "sources": {
+    "completion_year": "https://en.wikipedia.org/wiki/The_Ambassadors_(Holbein)"
+   }
+  },
+  {
+   "external_key": "enwiki:Venus of Urbino",
+   "subject_key": "venus-of-urbino",
+   "deck": "artworks-renaissance-1",
+   "title": "Urbino Venüsü",
+   "subtitle": "Tiziano",
+   "title_lang": "tr",
+   "popularity": 40,
+   "tags": [
+    "Tür: Resim",
+    "Akım: Rönesans"
+   ],
+   "source_url": "https://en.wikipedia.org/wiki/Venus_of_Urbino",
+   "completion_year": "1534",
+   "sources": {
+    "completion_year": "https://en.wikipedia.org/wiki/Venus_of_Urbino"
+   }
+  },
+  {
+   "external_key": "enwiki:The Hunters in the Snow",
+   "subject_key": "the-hunters-in-the-snow",
+   "deck": "artworks-renaissance-1",
+   "title": "Karda Avcılar",
+   "subtitle": "Pieter Bruegel",
+   "title_lang": "tr",
+   "popularity": 40,
+   "tags": [
+    "Tür: Resim",
+    "Akım: Rönesans"
+   ],
+   "source_url": "https://en.wikipedia.org/wiki/The_Hunters_in_the_Snow",
+   "completion_year": "1565",
+   "sources": {
+    "completion_year": "https://en.wikipedia.org/wiki/The_Hunters_in_the_Snow"
+   }
+  },
+  {
+   "external_key": "enwiki:The Burial of the Count of Orgaz",
+   "subject_key": "the-burial-of-the-count-of-orgaz",
+   "deck": "artworks-renaissance-1",
+   "title": "Kont Orgaz'ın Gömülmesi",
+   "subtitle": "El Greco",
+   "title_lang": "tr",
+   "popularity": 35,
+   "tags": [
+    "Tür: Resim",
+    "Akım: Maniyerizm"
+   ],
+   "source_url": "https://en.wikipedia.org/wiki/The_Burial_of_the_Count_of_Orgaz",
+   "completion_year": "1586",
+   "sources": {
+    "completion_year": "https://en.wikipedia.org/wiki/The_Burial_of_the_Count_of_Orgaz"
+   }
+  },
+  {
+   "external_key": "enwiki:Medusa (Caravaggio)",
+   "subject_key": "medusa",
+   "deck": "artworks-renaissance-1",
+   "title": "Medusa",
+   "subtitle": "Caravaggio",
+   "title_lang": "tr",
+   "popularity": 50,
+   "tags": [
+    "Tür: Resim",
+    "Akım: Barok"
+   ],
+   "source_url": "https://en.wikipedia.org/wiki/Medusa_(Caravaggio)",
+   "completion_year": "1597",
+   "sources": {
+    "completion_year": "https://en.wikipedia.org/wiki/Medusa_(Caravaggio)"
+   }
+  },
+  {
+   "external_key": "enwiki:The Night Watch",
+   "subject_key": "the-night-watch",
+   "deck": "artworks-renaissance-1",
+   "title": "Gece Devriyesi",
+   "subtitle": "Rembrandt",
+   "title_lang": "tr",
+   "popularity": 60,
+   "tags": [
+    "Tür: Resim",
+    "Akım: Barok"
+   ],
+   "source_url": "https://en.wikipedia.org/wiki/The_Night_Watch",
+   "completion_year": "1642",
+   "sources": {
+    "completion_year": "https://en.wikipedia.org/wiki/The_Night_Watch"
+   }
+  },
+  {
+   "external_key": "enwiki:Ecstasy of Saint Teresa",
+   "subject_key": "ecstasy-of-saint-teresa",
+   "deck": "artworks-renaissance-1",
+   "title": "Azize Teresa'nın Esrimesi",
+   "subtitle": "Gian Lorenzo Bernini",
+   "title_lang": "tr",
+   "popularity": 35,
+   "tags": [
+    "Tür: Heykel",
+    "Akım: Barok"
+   ],
+   "source_url": "https://en.wikipedia.org/wiki/Ecstasy_of_Saint_Teresa",
+   "completion_year": "1652",
+   "sources": {
+    "completion_year": "https://en.wikipedia.org/wiki/Ecstasy_of_Saint_Teresa"
+   }
+  },
+  {
+   "external_key": "enwiki:Las Meninas",
+   "subject_key": "las-meninas",
+   "deck": "artworks-renaissance-1",
+   "title": "Nedimeler (Las Meninas)",
+   "subtitle": "Diego Velázquez",
+   "title_lang": "tr",
+   "popularity": 50,
+   "tags": [
+    "Tür: Resim",
+    "Akım: Barok"
+   ],
+   "source_url": "https://en.wikipedia.org/wiki/Las_Meninas",
+   "completion_year": "1656",
+   "sources": {
+    "completion_year": "https://en.wikipedia.org/wiki/Las_Meninas"
+   }
+  },
+  {
+   "external_key": "enwiki:Ghent Altarpiece",
+   "subject_key": "ghent-altarpiece",
+   "deck": "artworks-renaissance-2",
+   "title": "Gent Sunağı",
+   "subtitle": "Jan ve Hubert van Eyck",
+   "title_lang": "tr",
+   "popularity": 30,
+   "tags": [
+    "Tür: Resim",
+    "Akım: Rönesans"
+   ],
+   "source_url": "https://en.wikipedia.org/wiki/Ghent_Altarpiece",
+   "completion_year": "1432",
+   "sources": {
+    "completion_year": "https://en.wikipedia.org/wiki/Ghent_Altarpiece"
+   }
+  },
+  {
+   "external_key": "enwiki:Pietà (Michelangelo)",
+   "subject_key": "pieta",
+   "deck": "artworks-renaissance-2",
+   "title": "Pietà",
+   "subtitle": "Michelangelo",
+   "title_lang": "tr",
+   "popularity": 65,
+   "tags": [
+    "Tür: Heykel",
+    "Akım: Rönesans"
+   ],
+   "source_url": "https://en.wikipedia.org/wiki/Pietà_(Michelangelo)",
+   "completion_year": "1499",
+   "sources": {
+    "completion_year": "https://en.wikipedia.org/wiki/Pietà_(Michelangelo)"
+   }
+  },
+  {
+   "external_key": "enwiki:Self-Portrait (Dürer, Munich)",
+   "subject_key": "self-portrait",
+   "deck": "artworks-renaissance-2",
+   "title": "Kürk Mantolu Otoportre",
+   "subtitle": "Albrecht Dürer",
+   "title_lang": "tr",
+   "popularity": 35,
+   "tags": [
+    "Tür: Resim",
+    "Akım: Rönesans"
+   ],
+   "source_url": "https://en.wikipedia.org/wiki/Self-Portrait_(Dürer,_Munich)",
+   "completion_year": "1500",
+   "sources": {
+    "completion_year": "https://en.wikipedia.org/wiki/Self-Portrait_(Dürer,_Munich)"
+   }
+  },
+  {
+   "external_key": "enwiki:Bacchus and Ariadne",
+   "subject_key": "bacchus-and-ariadne",
+   "deck": "artworks-renaissance-2",
+   "title": "Bakhus ve Ariadne",
+   "subtitle": "Tiziano",
+   "title_lang": "tr",
+   "popularity": 30,
+   "tags": [
+    "Tür: Resim",
+    "Akım: Rönesans"
+   ],
+   "source_url": "https://en.wikipedia.org/wiki/Bacchus_and_Ariadne",
+   "completion_year": "1523",
+   "sources": {
+    "completion_year": "https://en.wikipedia.org/wiki/Bacchus_and_Ariadne"
+   }
+  },
+  {
+   "external_key": "enwiki:Netherlandish Proverbs",
+   "subject_key": "netherlandish-proverbs",
+   "deck": "artworks-renaissance-2",
+   "title": "Flaman Atasözleri",
+   "subtitle": "Pieter Bruegel",
+   "title_lang": "tr",
+   "popularity": 30,
+   "tags": [
+    "Tür: Resim",
+    "Akım: Rönesans"
+   ],
+   "source_url": "https://en.wikipedia.org/wiki/Netherlandish_Proverbs",
+   "completion_year": "1559",
+   "sources": {
+    "completion_year": "https://en.wikipedia.org/wiki/Netherlandish_Proverbs"
+   }
+  },
+  {
+   "external_key": "enwiki:The Wedding at Cana (Veronese)",
+   "subject_key": "the-wedding-at-cana",
+   "deck": "artworks-renaissance-2",
+   "title": "Kana'daki Düğün",
+   "subtitle": "Paolo Veronese",
+   "title_lang": "tr",
+   "popularity": 30,
+   "tags": [
+    "Tür: Resim",
+    "Akım: Rönesans"
+   ],
+   "source_url": "https://en.wikipedia.org/wiki/The_Wedding_at_Cana_(Veronese)",
+   "completion_year": "1563",
+   "sources": {
+    "completion_year": "https://en.wikipedia.org/wiki/The_Wedding_at_Cana_(Veronese)"
+   }
+  },
+  {
+   "external_key": "enwiki:The Calling of Saint Matthew",
+   "subject_key": "the-calling-of-saint-matthew",
+   "deck": "artworks-renaissance-2",
+   "title": "Aziz Matta'nın Çağrılışı",
+   "subtitle": "Caravaggio",
+   "title_lang": "tr",
+   "popularity": 35,
+   "tags": [
+    "Tür: Resim",
+    "Akım: Barok"
+   ],
+   "source_url": "https://en.wikipedia.org/wiki/The_Calling_of_Saint_Matthew",
+   "completion_year": "1600",
+   "sources": {
+    "completion_year": "https://en.wikipedia.org/wiki/The_Calling_of_Saint_Matthew"
+   }
+  },
+  {
+   "external_key": "enwiki:Massacre of the Innocents (Rubens)",
+   "subject_key": "massacre-of-the-innocents",
+   "deck": "artworks-renaissance-2",
+   "title": "Masumların Katliamı",
+   "subtitle": "Peter Paul Rubens",
+   "title_lang": "tr",
+   "popularity": 30,
+   "tags": [
+    "Tür: Resim",
+    "Akım: Barok"
+   ],
+   "source_url": "https://en.wikipedia.org/wiki/Massacre_of_the_Innocents_(Rubens)",
+   "completion_year": "1610",
+   "sources": {
+    "completion_year": "https://en.wikipedia.org/wiki/Massacre_of_the_Innocents_(Rubens)"
+   }
+  },
+  {
+   "external_key": "enwiki:The Rape of Proserpina",
+   "subject_key": "the-rape-of-proserpina",
+   "deck": "artworks-renaissance-2",
+   "title": "Proserpina'nın Kaçırılışı",
+   "subtitle": "Gian Lorenzo Bernini",
+   "title_lang": "tr",
+   "popularity": 35,
+   "tags": [
+    "Tür: Heykel",
+    "Akım: Barok"
+   ],
+   "source_url": "https://en.wikipedia.org/wiki/The_Rape_of_Proserpina",
+   "completion_year": "1622",
+   "sources": {
+    "completion_year": "https://en.wikipedia.org/wiki/The_Rape_of_Proserpina"
+   }
+  },
+  {
+   "external_key": "enwiki:Laughing Cavalier",
+   "subject_key": "laughing-cavalier",
+   "deck": "artworks-renaissance-2",
+   "title": "Gülen Süvari",
+   "subtitle": "Frans Hals",
+   "title_lang": "tr",
+   "popularity": 30,
+   "tags": [
+    "Tür: Resim",
+    "Akım: Barok"
+   ],
+   "source_url": "https://en.wikipedia.org/wiki/Laughing_Cavalier",
+   "completion_year": "1624",
+   "sources": {
+    "completion_year": "https://en.wikipedia.org/wiki/Laughing_Cavalier"
+   }
+  },
+  {
+   "external_key": "enwiki:The Anatomy Lesson of Dr. Nicolaes Tulp",
+   "subject_key": "the-anatomy-lesson-of-dr-nicolaes-tulp",
+   "deck": "artworks-renaissance-2",
+   "title": "Dr. Tulp'un Anatomi Dersi",
+   "subtitle": "Rembrandt",
+   "title_lang": "tr",
+   "popularity": 40,
+   "tags": [
+    "Tür: Resim",
+    "Akım: Barok"
+   ],
+   "source_url": "https://en.wikipedia.org/wiki/The_Anatomy_Lesson_of_Dr._Nicolaes_Tulp",
+   "completion_year": "1632",
+   "sources": {
+    "completion_year": "https://en.wikipedia.org/wiki/The_Anatomy_Lesson_of_Dr._Nicolaes_Tulp"
+   }
+  },
+  {
+   "external_key": "enwiki:The Surrender of Breda",
+   "subject_key": "the-surrender-of-breda",
+   "deck": "artworks-renaissance-2",
+   "title": "Breda'nın Teslimi",
+   "subtitle": "Diego Velázquez",
+   "title_lang": "tr",
+   "popularity": 30,
+   "tags": [
+    "Tür: Resim",
+    "Akım: Barok"
+   ],
+   "source_url": "https://en.wikipedia.org/wiki/The_Surrender_of_Breda",
+   "completion_year": "1635",
+   "sources": {
+    "completion_year": "https://en.wikipedia.org/wiki/The_Surrender_of_Breda"
+   }
+  },
+  {
+   "external_key": "enwiki:The Death of Marat",
+   "subject_key": "the-death-of-marat",
+   "deck": "artworks-19c-1",
+   "title": "Marat'nın Ölümü",
+   "subtitle": "Jacques-Louis David",
+   "title_lang": "tr",
+   "popularity": 45,
+   "tags": [
+    "Tür: Resim",
+    "Akım: Neoklasisizm"
+   ],
+   "source_url": "https://en.wikipedia.org/wiki/The_Death_of_Marat",
+   "completion_year": "1793",
+   "sources": {
+    "completion_year": "https://en.wikipedia.org/wiki/The_Death_of_Marat"
+   }
+  },
+  {
+   "external_key": "enwiki:The Third of May 1808",
+   "subject_key": "the-third-of-may-1808",
+   "deck": "artworks-19c-1",
+   "title": "3 Mayıs 1808",
+   "subtitle": "Francisco Goya",
+   "title_lang": "tr",
+   "popularity": 40,
+   "tags": [
+    "Tür: Resim",
+    "Akım: Romantizm"
+   ],
+   "source_url": "https://en.wikipedia.org/wiki/The_Third_of_May_1808",
+   "completion_year": "1814",
+   "sources": {
+    "completion_year": "https://en.wikipedia.org/wiki/The_Third_of_May_1808"
+   }
+  },
+  {
+   "external_key": "enwiki:The Raft of the Medusa",
+   "subject_key": "the-raft-of-the-medusa",
+   "deck": "artworks-19c-1",
+   "title": "Medusa'nın Salı",
+   "subtitle": "Théodore Géricault",
+   "title_lang": "tr",
+   "popularity": 40,
+   "tags": [
+    "Tür: Resim",
+    "Akım: Romantizm"
+   ],
+   "source_url": "https://en.wikipedia.org/wiki/The_Raft_of_the_Medusa",
+   "completion_year": "1819",
+   "sources": {
+    "completion_year": "https://en.wikipedia.org/wiki/The_Raft_of_the_Medusa"
+   }
+  },
+  {
+   "external_key": "enwiki:Liberty Leading the People",
+   "subject_key": "liberty-leading-the-people",
+   "deck": "artworks-19c-1",
+   "title": "Halka Yol Gösteren Özgürlük",
+   "subtitle": "Eugène Delacroix",
+   "title_lang": "tr",
+   "popularity": 60,
+   "tags": [
+    "Tür: Resim",
+    "Akım: Romantizm"
+   ],
+   "source_url": "https://en.wikipedia.org/wiki/Liberty_Leading_the_People",
+   "completion_year": "1830",
+   "sources": {
+    "completion_year": "https://en.wikipedia.org/wiki/Liberty_Leading_the_People"
+   }
+  },
+  {
+   "external_key": "enwiki:The Great Wave off Kanagawa",
+   "subject_key": "the-great-wave-off-kanagawa",
+   "deck": "artworks-19c-1",
+   "title": "Kanagawa'da Büyük Dalga",
+   "subtitle": "Katsushika Hokusai",
+   "title_lang": "tr",
+   "popularity": 55,
+   "tags": [
+    "Tür: Resim",
+    "Akım: Ukiyo-e"
+   ],
+   "source_url": "https://en.wikipedia.org/wiki/The_Great_Wave_off_Kanagawa",
+   "completion_year": "1831",
+   "sources": {
+    "completion_year": "https://en.wikipedia.org/wiki/The_Great_Wave_off_Kanagawa"
+   }
+  },
+  {
+   "external_key": "enwiki:The Ninth Wave",
+   "subject_key": "the-ninth-wave",
+   "deck": "artworks-19c-1",
+   "title": "Dokuzuncu Dalga",
+   "subtitle": "İvan Ayvazovski",
+   "title_lang": "tr",
+   "popularity": 45,
+   "tags": [
+    "Tür: Resim",
+    "Akım: Romantizm"
+   ],
+   "source_url": "https://en.wikipedia.org/wiki/The_Ninth_Wave",
+   "completion_year": "1850",
+   "sources": {
+    "completion_year": "https://en.wikipedia.org/wiki/The_Ninth_Wave"
+   }
+  },
+  {
+   "external_key": "enwiki:Impression, Sunrise",
+   "subject_key": "impression-sunrise",
+   "deck": "artworks-19c-1",
+   "title": "İzlenim, Gün Doğumu",
+   "subtitle": "Claude Monet",
+   "title_lang": "tr",
+   "popularity": 55,
+   "tags": [
+    "Tür: Resim",
+    "Akım: Empresyonizm"
+   ],
+   "source_url": "https://en.wikipedia.org/wiki/Impression,_Sunrise",
+   "completion_year": "1872",
+   "sources": {
+    "completion_year": "https://en.wikipedia.org/wiki/Impression,_Sunrise"
+   }
+  },
+  {
+   "external_key": "enwiki:Bal du moulin de la Galette",
+   "subject_key": "bal-du-moulin-de-la-galette",
+   "deck": "artworks-19c-1",
+   "title": "Moulin de la Galette'te Balo",
+   "subtitle": "Pierre-Auguste Renoir",
+   "title_lang": "tr",
+   "popularity": 40,
+   "tags": [
+    "Tür: Resim",
+    "Akım: Empresyonizm"
+   ],
+   "source_url": "https://en.wikipedia.org/wiki/Bal_du_moulin_de_la_Galette",
+   "completion_year": "1876",
+   "sources": {
+    "completion_year": "https://en.wikipedia.org/wiki/Bal_du_moulin_de_la_Galette"
+   }
+  },
+  {
+   "external_key": "enwiki:A Sunday Afternoon on the Island of La Grande Jatte",
+   "subject_key": "a-sunday-afternoon-on-the-island-of-la-grande-jatte",
+   "deck": "artworks-19c-1",
+   "title": "Grande Jatte Adası'nda Bir Pazar Öğleden Sonrası",
+   "subtitle": "Georges Seurat",
+   "title_lang": "tr",
+   "popularity": 35,
+   "tags": [
+    "Tür: Resim",
+    "Akım: Puantilizm"
+   ],
+   "source_url": "https://en.wikipedia.org/wiki/A_Sunday_Afternoon_on_the_Island_of_La_Grande_Jatte",
+   "completion_year": "1886",
+   "sources": {
+    "completion_year": "https://en.wikipedia.org/wiki/A_Sunday_Afternoon_on_the_Island_of_La_Grande_Jatte"
+   }
+  },
+  {
+   "external_key": "enwiki:The Starry Night",
+   "subject_key": "the-starry-night",
+   "deck": "artworks-19c-1",
+   "title": "Yıldızlı Gece",
+   "subtitle": "Vincent van Gogh",
+   "title_lang": "tr",
+   "popularity": 85,
+   "tags": [
+    "Tür: Resim",
+    "Akım: Post-empresyonizm"
+   ],
+   "source_url": "https://en.wikipedia.org/wiki/The_Starry_Night",
+   "completion_year": "1889",
+   "sources": {
+    "completion_year": "https://en.wikipedia.org/wiki/The_Starry_Night"
+   }
+  },
+  {
+   "external_key": "enwiki:The Scream",
+   "subject_key": "the-scream",
+   "deck": "artworks-19c-1",
+   "title": "Çığlık",
+   "subtitle": "Edvard Munch",
+   "title_lang": "tr",
+   "popularity": 80,
+   "tags": [
+    "Tür: Resim",
+    "Akım: Ekspresyonizm"
+   ],
+   "source_url": "https://en.wikipedia.org/wiki/The_Scream",
+   "completion_year": "1893",
+   "sources": {
+    "completion_year": "https://en.wikipedia.org/wiki/The_Scream"
+   }
+  },
+  {
+   "external_key": "enwiki:The Thinker",
+   "subject_key": "the-thinker",
+   "deck": "artworks-19c-1",
+   "title": "Düşünen Adam",
+   "subtitle": "Auguste Rodin",
+   "title_lang": "tr",
+   "popularity": 75,
+   "tags": [
+    "Tür: Heykel"
+   ],
+   "source_url": "https://en.wikipedia.org/wiki/The_Thinker",
+   "completion_year": "1904",
+   "sources": {
+    "completion_year": "https://en.wikipedia.org/wiki/The_Thinker"
+   }
+  },
+  {
+   "external_key": "enwiki:Oath of the Horatii",
+   "subject_key": "oath-of-the-horatii",
+   "deck": "artworks-19c-2",
+   "title": "Horatiusların Yemini",
+   "subtitle": "Jacques-Louis David",
+   "title_lang": "tr",
+   "popularity": 30,
+   "tags": [
+    "Tür: Resim",
+    "Akım: Neoklasisizm"
+   ],
+   "source_url": "https://en.wikipedia.org/wiki/Oath_of_the_Horatii",
+   "completion_year": "1784",
+   "sources": {
+    "completion_year": "https://en.wikipedia.org/wiki/Oath_of_the_Horatii"
+   }
+  },
+  {
+   "external_key": "enwiki:Grande Odalisque",
+   "subject_key": "grande-odalisque",
+   "deck": "artworks-19c-2",
+   "title": "Büyük Odalık",
+   "subtitle": "Jean-Auguste-Dominique Ingres",
+   "title_lang": "tr",
+   "popularity": 35,
+   "tags": [
+    "Tür: Resim",
+    "Akım: Neoklasisizm"
+   ],
+   "source_url": "https://en.wikipedia.org/wiki/Grande_Odalisque",
+   "completion_year": "1814",
+   "sources": {
+    "completion_year": "https://en.wikipedia.org/wiki/Grande_Odalisque"
+   }
+  },
+  {
+   "external_key": "enwiki:The Fighting Temeraire",
+   "subject_key": "the-fighting-temeraire",
+   "deck": "artworks-19c-2",
+   "title": "Savaş Gemisi Temeraire",
+   "subtitle": "William Turner",
+   "title_lang": "tr",
+   "popularity": 30,
+   "tags": [
+    "Tür: Resim",
+    "Akım: Romantizm"
+   ],
+   "source_url": "https://en.wikipedia.org/wiki/The_Fighting_Temeraire",
+   "completion_year": "1839",
+   "sources": {
+    "completion_year": "https://en.wikipedia.org/wiki/The_Fighting_Temeraire"
+   }
+  },
+  {
+   "external_key": "enwiki:The Stone Breakers",
+   "subject_key": "the-stone-breakers",
+   "deck": "artworks-19c-2",
+   "title": "Taş Kırıcılar",
+   "subtitle": "Gustave Courbet",
+   "title_lang": "tr",
+   "popularity": 30,
+   "tags": [
+    "Tür: Resim",
+    "Akım: Realizm"
+   ],
+   "source_url": "https://en.wikipedia.org/wiki/The_Stone_Breakers",
+   "completion_year": "1849",
+   "sources": {
+    "completion_year": "https://en.wikipedia.org/wiki/The_Stone_Breakers"
+   }
+  },
+  {
+   "external_key": "enwiki:The Gleaners",
+   "subject_key": "the-gleaners",
+   "deck": "artworks-19c-2",
+   "title": "Başak Toplayanlar",
+   "subtitle": "Jean-François Millet",
+   "title_lang": "tr",
+   "popularity": 40,
+   "tags": [
+    "Tür: Resim",
+    "Akım: Realizm"
+   ],
+   "source_url": "https://en.wikipedia.org/wiki/The_Gleaners",
+   "completion_year": "1857",
+   "sources": {
+    "completion_year": "https://en.wikipedia.org/wiki/The_Gleaners"
+   }
+  },
+  {
+   "external_key": "enwiki:Le Déjeuner sur l'herbe",
+   "subject_key": "le-dejeuner-sur-l-herbe",
+   "deck": "artworks-19c-2",
+   "title": "Çimende Kahvaltı",
+   "subtitle": "Édouard Manet",
+   "title_lang": "tr",
+   "popularity": 45,
+   "tags": [
+    "Tür: Resim"
+   ],
+   "source_url": "https://en.wikipedia.org/wiki/Le_Déjeuner_sur_l'herbe",
+   "completion_year": "1863",
+   "sources": {
+    "completion_year": "https://en.wikipedia.org/wiki/Le_Déjeuner_sur_l'herbe"
+   }
+  },
+  {
+   "external_key": "enwiki:Whistler's Mother",
+   "subject_key": "whistler-s-mother",
+   "deck": "artworks-19c-2",
+   "title": "Whistler'ın Annesi",
+   "subtitle": "James McNeill Whistler",
+   "title_lang": "tr",
+   "popularity": 35,
+   "tags": [
+    "Tür: Resim"
+   ],
+   "source_url": "https://en.wikipedia.org/wiki/Whistler's_Mother",
+   "completion_year": "1871",
+   "sources": {
+    "completion_year": "https://en.wikipedia.org/wiki/Whistler's_Mother"
+   }
+  },
+  {
+   "external_key": "enwiki:Barge Haulers on the Volga",
+   "subject_key": "barge-haulers-on-the-volga",
+   "deck": "artworks-19c-2",
+   "title": "Volga'da Mavna Çekenler",
+   "subtitle": "İlya Repin",
+   "title_lang": "tr",
+   "popularity": 30,
+   "tags": [
+    "Tür: Resim",
+    "Akım: Realizm"
+   ],
+   "source_url": "https://en.wikipedia.org/wiki/Barge_Haulers_on_the_Volga",
+   "completion_year": "1873",
+   "sources": {
+    "completion_year": "https://en.wikipedia.org/wiki/Barge_Haulers_on_the_Volga"
+   }
+  },
+  {
+   "external_key": "enwiki:Paris Street; Rainy Day",
+   "subject_key": "paris-street-rainy-day",
+   "deck": "artworks-19c-2",
+   "title": "Paris Sokağı, Yağmurlu Gün",
+   "subtitle": "Gustave Caillebotte",
+   "title_lang": "tr",
+   "popularity": 30,
+   "tags": [
+    "Tür: Resim",
+    "Akım: Empresyonizm"
+   ],
+   "source_url": "https://en.wikipedia.org/wiki/Paris_Street;_Rainy_Day",
+   "completion_year": "1877",
+   "sources": {
+    "completion_year": "https://en.wikipedia.org/wiki/Paris_Street;_Rainy_Day"
+   }
+  },
+  {
+   "external_key": "enwiki:The Kiss (Rodin sculpture)",
+   "subject_key": "the-kiss-rodin",
+   "deck": "artworks-19c-2",
+   "title": "Öpücük heykeli",
+   "subtitle": "Auguste Rodin",
+   "title_lang": "tr",
+   "popularity": 45,
+   "tags": [
+    "Tür: Heykel"
+   ],
+   "source_url": "https://en.wikipedia.org/wiki/The_Kiss_(Rodin_sculpture)",
+   "completion_year": "1882",
+   "sources": {
+    "completion_year": "https://en.wikipedia.org/wiki/The_Kiss_(Rodin_sculpture)"
+   }
+  },
+  {
+   "external_key": "enwiki:The Potato Eaters",
+   "subject_key": "the-potato-eaters",
+   "deck": "artworks-19c-2",
+   "title": "Patates Yiyenler",
+   "subtitle": "Vincent van Gogh",
+   "title_lang": "tr",
+   "popularity": 45,
+   "tags": [
+    "Tür: Resim",
+    "Akım: Realizm"
+   ],
+   "source_url": "https://en.wikipedia.org/wiki/The_Potato_Eaters",
+   "completion_year": "1885",
+   "sources": {
+    "completion_year": "https://en.wikipedia.org/wiki/The_Potato_Eaters"
+   }
+  },
+  {
+   "external_key": "enwiki:The Sleeping Gypsy",
+   "subject_key": "the-sleeping-gypsy",
+   "deck": "artworks-19c-2",
+   "title": "Uyuyan Çingene",
+   "subtitle": "Henri Rousseau",
+   "title_lang": "tr",
+   "popularity": 30,
+   "tags": [
+    "Tür: Resim",
+    "Akım: Naif sanat"
+   ],
+   "source_url": "https://en.wikipedia.org/wiki/The_Sleeping_Gypsy",
+   "completion_year": "1897",
+   "sources": {
+    "completion_year": "https://en.wikipedia.org/wiki/The_Sleeping_Gypsy"
+   }
+  },
+  {
+   "external_key": "enwiki:The Kiss (Klimt)",
+   "subject_key": "the-kiss-klimt",
+   "deck": "artworks-modern-1",
+   "title": "Öpücük",
+   "subtitle": "Gustav Klimt",
+   "title_lang": "tr",
+   "popularity": 60,
+   "tags": [
+    "Tür: Resim",
+    "Akım: Art Nouveau"
+   ],
+   "source_url": "https://en.wikipedia.org/wiki/The_Kiss_(Klimt)",
+   "completion_year": "1908",
+   "sources": {
+    "completion_year": "https://en.wikipedia.org/wiki/The_Kiss_(Klimt)"
+   }
+  },
+  {
+   "external_key": "enwiki:Dance (Matisse)",
+   "subject_key": "dance",
+   "deck": "artworks-modern-1",
+   "title": "Dans",
+   "subtitle": "Henri Matisse",
+   "title_lang": "tr",
+   "popularity": 45,
+   "tags": [
+    "Tür: Resim"
+   ],
+   "source_url": "https://en.wikipedia.org/wiki/Dance_(Matisse)",
+   "completion_year": "1910",
+   "sources": {
+    "completion_year": "https://en.wikipedia.org/wiki/Dance_(Matisse)"
+   }
+  },
+  {
+   "external_key": "enwiki:Black Square",
+   "subject_key": "black-square",
+   "deck": "artworks-modern-1",
+   "title": "Siyah Kare",
+   "subtitle": "Kazimir Maleviç",
+   "title_lang": "tr",
+   "popularity": 45,
+   "tags": [
+    "Tür: Resim",
+    "Akım: Süprematizm"
+   ],
+   "source_url": "https://en.wikipedia.org/wiki/Black_Square",
+   "completion_year": "1915",
+   "sources": {
+    "completion_year": "https://en.wikipedia.org/wiki/Black_Square"
+   }
+  },
+  {
+   "external_key": "enwiki:The Treachery of Images",
+   "subject_key": "the-treachery-of-images",
+   "deck": "artworks-modern-1",
+   "title": "Bu Bir Pipo Değildir",
+   "subtitle": "René Magritte",
+   "title_lang": "tr",
+   "popularity": 55,
+   "tags": [
+    "Tür: Resim",
+    "Akım: Sürrealizm"
+   ],
+   "source_url": "https://en.wikipedia.org/wiki/The_Treachery_of_Images",
+   "completion_year": "1929",
+   "sources": {
+    "completion_year": "https://en.wikipedia.org/wiki/The_Treachery_of_Images"
+   }
+  },
+  {
+   "external_key": "enwiki:American Gothic",
+   "subject_key": "american-gothic",
+   "deck": "artworks-modern-1",
+   "title": "Amerikan Gotiği",
+   "subtitle": "Grant Wood",
+   "title_lang": "tr",
+   "popularity": 45,
+   "tags": [
+    "Tür: Resim"
+   ],
+   "source_url": "https://en.wikipedia.org/wiki/American_Gothic",
+   "completion_year": "1930",
+   "sources": {
+    "completion_year": "https://en.wikipedia.org/wiki/American_Gothic"
+   }
+  },
+  {
+   "external_key": "enwiki:The Persistence of Memory",
+   "subject_key": "the-persistence-of-memory",
+   "deck": "artworks-modern-1",
+   "title": "Belleğin Azmi",
+   "subtitle": "Salvador Dalí",
+   "title_lang": "tr",
+   "popularity": 75,
+   "tags": [
+    "Tür: Resim",
+    "Akım: Sürrealizm"
+   ],
+   "source_url": "https://en.wikipedia.org/wiki/The_Persistence_of_Memory",
+   "completion_year": "1931",
+   "sources": {
+    "completion_year": "https://en.wikipedia.org/wiki/The_Persistence_of_Memory"
+   }
+  },
+  {
+   "external_key": "enwiki:Guernica (Picasso)",
+   "subject_key": "guernica",
+   "deck": "artworks-modern-1",
+   "title": "Guernica",
+   "subtitle": "Pablo Picasso",
+   "title_lang": "tr",
+   "popularity": 80,
+   "tags": [
+    "Tür: Resim",
+    "Akım: Kübizm"
+   ],
+   "source_url": "https://en.wikipedia.org/wiki/Guernica_(Picasso)",
+   "completion_year": "1937",
+   "sources": {
+    "completion_year": "https://en.wikipedia.org/wiki/Guernica_(Picasso)"
+   }
+  },
+  {
+   "external_key": "enwiki:The Two Fridas",
+   "subject_key": "the-two-fridas",
+   "deck": "artworks-modern-1",
+   "title": "İki Frida",
+   "subtitle": "Frida Kahlo",
+   "title_lang": "tr",
+   "popularity": 55,
+   "tags": [
+    "Tür: Resim"
+   ],
+   "source_url": "https://en.wikipedia.org/wiki/The_Two_Fridas",
+   "completion_year": "1939",
+   "sources": {
+    "completion_year": "https://en.wikipedia.org/wiki/The_Two_Fridas"
+   }
+  },
+  {
+   "external_key": "enwiki:Nighthawks (Hopper)",
+   "subject_key": "nighthawks",
+   "deck": "artworks-modern-1",
+   "title": "Gece Kuşları",
+   "subtitle": "Edward Hopper",
+   "title_lang": "tr",
+   "popularity": 40,
+   "tags": [
+    "Tür: Resim"
+   ],
+   "source_url": "https://en.wikipedia.org/wiki/Nighthawks_(Hopper)",
+   "completion_year": "1942",
+   "sources": {
+    "completion_year": "https://en.wikipedia.org/wiki/Nighthawks_(Hopper)"
+   }
+  },
+  {
+   "external_key": "enwiki:No. 5, 1948",
+   "subject_key": "no-5-1948",
+   "deck": "artworks-modern-1",
+   "title": "No. 5, 1948",
+   "subtitle": "Jackson Pollock",
+   "title_lang": "tr",
+   "popularity": 40,
+   "tags": [
+    "Tür: Resim",
+    "Akım: Soyut dışavurumculuk"
+   ],
+   "source_url": "https://en.wikipedia.org/wiki/No._5,_1948",
+   "completion_year": "1948",
+   "sources": {
+    "completion_year": "https://en.wikipedia.org/wiki/No._5,_1948"
+   }
+  },
+  {
+   "external_key": "enwiki:Marilyn Diptych",
+   "subject_key": "marilyn-diptych",
+   "deck": "artworks-modern-1",
+   "title": "Marilyn Diptiği",
+   "subtitle": "Andy Warhol",
+   "title_lang": "tr",
+   "popularity": 60,
+   "tags": [
+    "Tür: Resim",
+    "Akım: Pop art"
+   ],
+   "source_url": "https://en.wikipedia.org/wiki/Marilyn_Diptych",
+   "completion_year": "1962",
+   "sources": {
+    "completion_year": "https://en.wikipedia.org/wiki/Marilyn_Diptych"
+   }
+  },
+  {
+   "external_key": "enwiki:Girl with Balloon",
+   "subject_key": "girl-with-balloon",
+   "deck": "artworks-modern-1",
+   "title": "Balonlu Kız",
+   "subtitle": "Banksy",
+   "title_lang": "tr",
+   "popularity": 65,
+   "tags": [
+    "Tür: Resim",
+    "Akım: Sokak sanatı"
+   ],
+   "source_url": "https://en.wikipedia.org/wiki/Girl_with_Balloon",
+   "completion_year": "2002",
+   "sources": {
+    "completion_year": "https://en.wikipedia.org/wiki/Girl_with_Balloon"
+   }
+  },
+  {
+   "external_key": "enwiki:Les Demoiselles d'Avignon",
+   "subject_key": "les-demoiselles-d-avignon",
+   "deck": "artworks-modern-2",
+   "title": "Avignonlu Kızlar",
+   "subtitle": "Pablo Picasso",
+   "title_lang": "tr",
+   "popularity": 45,
+   "tags": [
+    "Tür: Resim",
+    "Akım: Kübizm"
+   ],
+   "source_url": "https://en.wikipedia.org/wiki/Les_Demoiselles_d'Avignon",
+   "completion_year": "1907",
+   "sources": {
+    "completion_year": "https://en.wikipedia.org/wiki/Les_Demoiselles_d'Avignon"
+   }
+  },
+  {
+   "external_key": "enwiki:I and the Village",
+   "subject_key": "i-and-the-village",
+   "deck": "artworks-modern-2",
+   "title": "Ben ve Köy",
+   "subtitle": "Marc Chagall",
+   "title_lang": "tr",
+   "popularity": 30,
+   "tags": [
+    "Tür: Resim"
+   ],
+   "source_url": "https://en.wikipedia.org/wiki/I_and_the_Village",
+   "completion_year": "1911",
+   "sources": {
+    "completion_year": "https://en.wikipedia.org/wiki/I_and_the_Village"
+   }
+  },
+  {
+   "external_key": "enwiki:Nude Descending a Staircase, No. 2",
+   "subject_key": "nude-descending-a-staircase-no-2",
+   "deck": "artworks-modern-2",
+   "title": "Merdivenden İnen Çıplak No. 2",
+   "subtitle": "Marcel Duchamp",
+   "title_lang": "tr",
+   "popularity": 30,
+   "tags": [
+    "Tür: Resim"
+   ],
+   "source_url": "https://en.wikipedia.org/wiki/Nude_Descending_a_Staircase,_No._2",
+   "completion_year": "1912",
+   "sources": {
+    "completion_year": "https://en.wikipedia.org/wiki/Nude_Descending_a_Staircase,_No._2"
+   }
+  },
+  {
+   "external_key": "enwiki:Unique Forms of Continuity in Space",
+   "subject_key": "unique-forms-of-continuity-in-space",
+   "deck": "artworks-modern-2",
+   "title": "Mekânda Sürekliliğin Özgün Biçimleri",
+   "subtitle": "Umberto Boccioni",
+   "title_lang": "tr",
+   "popularity": 25,
+   "tags": [
+    "Tür: Heykel",
+    "Akım: Fütürizm"
+   ],
+   "source_url": "https://en.wikipedia.org/wiki/Unique_Forms_of_Continuity_in_Space",
+   "completion_year": "1913",
+   "sources": {
+    "completion_year": "https://en.wikipedia.org/wiki/Unique_Forms_of_Continuity_in_Space"
+   }
+  },
+  {
+   "external_key": "enwiki:Composition with Red, Blue and Yellow",
+   "subject_key": "composition-with-red-blue-and-yellow",
+   "deck": "artworks-modern-2",
+   "title": "Kırmızı, Mavi ve Sarılı Kompozisyon",
+   "subtitle": "Piet Mondrian",
+   "title_lang": "tr",
+   "popularity": 40,
+   "tags": [
+    "Tür: Resim",
+    "Akım: De Stijl"
+   ],
+   "source_url": "https://en.wikipedia.org/wiki/Composition_with_Red,_Blue_and_Yellow",
+   "completion_year": "1930",
+   "sources": {
+    "completion_year": "https://en.wikipedia.org/wiki/Composition_with_Red,_Blue_and_Yellow"
+   }
+  },
+  {
+   "external_key": "enwiki:The Burning Giraffe",
+   "subject_key": "the-burning-giraffe",
+   "deck": "artworks-modern-2",
+   "title": "Yanan Zürafa",
+   "subtitle": "Salvador Dalí",
+   "title_lang": "tr",
+   "popularity": 35,
+   "tags": [
+    "Tür: Resim",
+    "Akım: Sürrealizm"
+   ],
+   "source_url": "https://en.wikipedia.org/wiki/The_Burning_Giraffe",
+   "completion_year": "1937",
+   "sources": {
+    "completion_year": "https://en.wikipedia.org/wiki/The_Burning_Giraffe"
+   }
+  },
+  {
+   "external_key": "enwiki:Christina's World",
+   "subject_key": "christina-s-world",
+   "deck": "artworks-modern-2",
+   "title": "Christina'nın Dünyası",
+   "subtitle": "Andrew Wyeth",
+   "title_lang": "tr",
+   "popularity": 30,
+   "tags": [
+    "Tür: Resim"
+   ],
+   "source_url": "https://en.wikipedia.org/wiki/Christina's_World",
+   "completion_year": "1948",
+   "sources": {
+    "completion_year": "https://en.wikipedia.org/wiki/Christina's_World"
+   }
+  },
+  {
+   "external_key": "enwiki:Whaam!",
+   "subject_key": "whaam",
+   "deck": "artworks-modern-2",
+   "title": "Whaam!",
+   "subtitle": "Roy Lichtenstein",
+   "title_lang": "tr",
+   "popularity": 35,
+   "tags": [
+    "Tür: Resim",
+    "Akım: Pop art"
+   ],
+   "source_url": "https://en.wikipedia.org/wiki/Whaam!",
+   "completion_year": "1963",
+   "sources": {
+    "completion_year": "https://en.wikipedia.org/wiki/Whaam!"
+   }
+  },
+  {
+   "external_key": "enwiki:The Son of Man",
+   "subject_key": "the-son-of-man",
+   "deck": "artworks-modern-2",
+   "title": "İnsanoğlu",
+   "subtitle": "René Magritte",
+   "title_lang": "tr",
+   "popularity": 55,
+   "tags": [
+    "Tür: Resim",
+    "Akım: Sürrealizm"
+   ],
+   "source_url": "https://en.wikipedia.org/wiki/The_Son_of_Man",
+   "completion_year": "1964",
+   "sources": {
+    "completion_year": "https://en.wikipedia.org/wiki/The_Son_of_Man"
+   }
+  },
+  {
+   "external_key": "enwiki:Charging Bull",
+   "subject_key": "charging-bull",
+   "deck": "artworks-modern-2",
+   "title": "Saldıran Boğa (Wall Street Boğası)",
+   "subtitle": "Arturo Di Modica",
+   "title_lang": "tr",
+   "popularity": 55,
+   "tags": [
+    "Tür: Heykel"
+   ],
+   "source_url": "https://en.wikipedia.org/wiki/Charging_Bull",
+   "completion_year": "1989",
+   "sources": {
+    "completion_year": "https://en.wikipedia.org/wiki/Charging_Bull"
+   }
+  },
+  {
+   "external_key": "enwiki:Maman (sculpture)",
+   "subject_key": "maman",
+   "deck": "artworks-modern-2",
+   "title": "Maman (dev örümcek)",
+   "subtitle": "Louise Bourgeois",
+   "title_lang": "tr",
+   "popularity": 30,
+   "tags": [
+    "Tür: Heykel"
+   ],
+   "source_url": "https://en.wikipedia.org/wiki/Maman_(sculpture)",
+   "completion_year": "1999",
+   "sources": {
+    "completion_year": "https://en.wikipedia.org/wiki/Maman_(sculpture)"
+   }
+  },
+  {
+   "external_key": "enwiki:Cloud Gate",
+   "subject_key": "cloud-gate",
+   "deck": "artworks-modern-2",
+   "title": "Bulut Kapısı",
+   "subtitle": "Anish Kapoor",
+   "title_lang": "tr",
+   "popularity": 35,
+   "tags": [
+    "Tür: Heykel"
+   ],
+   "source_url": "https://en.wikipedia.org/wiki/Cloud_Gate",
+   "completion_year": "2006",
+   "sources": {
+    "completion_year": "https://en.wikipedia.org/wiki/Cloud_Gate"
+   }
+  },
+  {
+   "external_key": "trwiki:İki Müzisyen Kız",
+   "subject_key": "iki-muzisyen-kiz",
+   "deck": "artworks-turkish-1",
+   "title": "İki Müzisyen Kız",
+   "subtitle": "Osman Hamdi Bey",
+   "title_lang": "tr",
+   "popularity": 40,
+   "tags": [
+    "Tür: Resim",
+    "Akım: Oryantalizm"
+   ],
+   "source_url": "https://tr.wikipedia.org/wiki/İki_Müzisyen_Kız",
+   "completion_year": "1880",
+   "sources": {
+    "completion_year": "https://tr.wikipedia.org/wiki/İki_Müzisyen_Kız"
+   }
+  },
+  {
+   "external_key": "trwiki:Mihrap (tablo)",
+   "subject_key": "mihrap",
+   "deck": "artworks-turkish-1",
+   "title": "Mihrap",
+   "subtitle": "Osman Hamdi Bey",
+   "title_lang": "tr",
+   "popularity": 35,
+   "tags": [
+    "Tür: Resim",
+    "Akım: Oryantalizm"
+   ],
+   "source_url": "https://tr.wikipedia.org/wiki/Mihrap_(tablo)",
+   "completion_year": "1901",
+   "sources": {
+    "completion_year": "https://tr.wikipedia.org/wiki/Mihrap_(tablo)"
+   }
+  },
+  {
+   "external_key": "trwiki:Kaplumbağa Terbiyecisi",
+   "subject_key": "kaplumbaga-terbiyecisi",
+   "deck": "artworks-turkish-1",
+   "title": "Kaplumbağa Terbiyecisi",
+   "subtitle": "Osman Hamdi Bey",
+   "title_lang": "tr",
+   "popularity": 85,
+   "tags": [
+    "Tür: Resim",
+    "Akım: Oryantalizm"
+   ],
+   "source_url": "https://tr.wikipedia.org/wiki/Kaplumbağa_Terbiyecisi",
+   "completion_year": "1906",
+   "sources": {
+    "completion_year": "https://tr.wikipedia.org/wiki/Kaplumbağa_Terbiyecisi"
+   }
+  },
+  {
+   "external_key": "trwiki:Zeybekler Kurtuluş Savaşında",
+   "subject_key": "zeybekler-kurtulus-savasinda",
+   "deck": "artworks-turkish-1",
+   "title": "Zeybekler Kurtuluş Savaşında",
+   "subtitle": "İbrahim Çallı",
+   "title_lang": "tr",
+   "popularity": 40,
+   "tags": [
+    "Tür: Resim",
+    "Akım: Empresyonizm"
+   ],
+   "source_url": "https://tr.wikipedia.org/wiki/Zeybekler_Kurtuluş_Savaşında",
+   "completion_year": "1923",
+   "sources": {
+    "completion_year": "https://tr.wikipedia.org/wiki/Zeybekler_Kurtuluş_Savaşında"
+   }
+  },
+  {
+   "external_key": "trwiki:Göreve Koş",
+   "subject_key": "goreve-kos",
+   "deck": "artworks-turkish-1",
+   "title": "Göreve Koş",
+   "subtitle": "Ömer Adil",
+   "title_lang": "tr",
+   "popularity": 25,
+   "tags": [
+    "Tür: Resim"
+   ],
+   "source_url": "https://tr.wikipedia.org/wiki/Göreve_Koş",
+   "completion_year": "1924",
+   "sources": {
+    "completion_year": "https://tr.wikipedia.org/wiki/Göreve_Koş"
+   }
+  },
+  {
+   "external_key": "trwiki:Zafer Anıtı (Ankara)",
+   "subject_key": "zafer-aniti",
+   "deck": "artworks-turkish-1",
+   "title": "Zafer Anıtı (Ulus)",
+   "subtitle": "Heinrich Krippel",
+   "title_lang": "tr",
+   "popularity": 55,
+   "tags": [
+    "Tür: Heykel"
+   ],
+   "source_url": "https://tr.wikipedia.org/wiki/Zafer_Anıtı_(Ankara)",
+   "completion_year": "1927",
+   "sources": {
+    "completion_year": "https://tr.wikipedia.org/wiki/Zafer_Anıtı_(Ankara)"
+   }
+  },
+  {
+   "external_key": "trwiki:Taksim Cumhuriyet Anıtı",
+   "subject_key": "taksim-cumhuriyet-aniti",
+   "deck": "artworks-turkish-1",
+   "title": "Taksim Cumhuriyet Anıtı",
+   "subtitle": "Pietro Canonica",
+   "title_lang": "tr",
+   "popularity": 65,
+   "tags": [
+    "Tür: Heykel"
+   ],
+   "source_url": "https://tr.wikipedia.org/wiki/Taksim_Cumhuriyet_Anıtı",
+   "completion_year": "1928",
+   "sources": {
+    "completion_year": "https://tr.wikipedia.org/wiki/Taksim_Cumhuriyet_Anıtı"
+   }
+  },
+  {
+   "external_key": "trwiki:Harman (İbrahim Çallı)",
+   "subject_key": "harman",
+   "deck": "artworks-turkish-1",
+   "title": "Harman",
+   "subtitle": "İbrahim Çallı",
+   "title_lang": "tr",
+   "popularity": 25,
+   "tags": [
+    "Tür: Resim",
+    "Akım: Empresyonizm"
+   ],
+   "source_url": "https://tr.wikipedia.org/wiki/Harman_(İbrahim_Çallı)",
+   "completion_year": "1928",
+   "sources": {
+    "completion_year": "https://tr.wikipedia.org/wiki/Harman_(İbrahim_Çallı)"
+   }
+  },
+  {
+   "external_key": "trwiki:İnkılâp Yolunda",
+   "subject_key": "inkilap-yolunda",
+   "deck": "artworks-turkish-1",
+   "title": "İnkılâp Yolunda",
+   "subtitle": "Zeki Faik İzer",
+   "title_lang": "tr",
+   "popularity": 35,
+   "tags": [
+    "Tür: Resim"
+   ],
+   "source_url": "https://tr.wikipedia.org/wiki/İnkılâp_Yolunda",
+   "completion_year": "1933",
+   "sources": {
+    "completion_year": "https://tr.wikipedia.org/wiki/İnkılâp_Yolunda"
+   }
+  },
+  {
+   "external_key": "trwiki:Güvenlik Anıtı",
+   "subject_key": "guvenlik-aniti",
+   "deck": "artworks-turkish-1",
+   "title": "Güvenlik Anıtı (Güvenpark)",
+   "subtitle": "Anton Hanak · Josef Thorak",
+   "title_lang": "tr",
+   "popularity": 45,
+   "tags": [
+    "Tür: Heykel"
+   ],
+   "source_url": "https://tr.wikipedia.org/wiki/Güvenlik_Anıtı",
+   "completion_year": "1935",
+   "sources": {
+    "completion_year": "https://tr.wikipedia.org/wiki/Güvenlik_Anıtı"
+   }
+  },
+  {
+   "external_key": "trwiki:Ressam Kız ve Atölyesi",
+   "subject_key": "ressam-kiz-ve-atolyesi",
+   "deck": "artworks-turkish-1",
+   "title": "Ressam Kız ve Atölyesi",
+   "subtitle": "Halil Paşa",
+   "title_lang": "tr",
+   "popularity": 25,
+   "tags": [
+    "Tür: Resim"
+   ],
+   "source_url": "https://tr.wikipedia.org/wiki/Ressam_Kız_ve_Atölyesi",
+   "completion_year": "1939",
+   "sources": {
+    "completion_year": "https://tr.wikipedia.org/wiki/Ressam_Kız_ve_Atölyesi"
+   }
+  },
+  {
+   "external_key": "trwiki:Mavi Senfoni",
+   "subject_key": "mavi-senfoni",
+   "deck": "artworks-turkish-1",
+   "title": "Mavi Senfoni",
+   "subtitle": "Burhan Doğançay",
+   "title_lang": "tr",
+   "popularity": 25,
+   "tags": [
+    "Tür: Resim"
+   ],
+   "source_url": "https://tr.wikipedia.org/wiki/Mavi_Senfoni",
+   "completion_year": "1987",
+   "sources": {
+    "completion_year": "https://tr.wikipedia.org/wiki/Mavi_Senfoni"
+   }
+  }
+ ]
+}

@@ -135,7 +135,7 @@ Durum: bekliyor · toplanıyor · yüklendi (deste / kart). Sıra = HIERARCHY s�
 | 3.3 | world_works | Dünya edebiyatından eserler | yüklendi (8 / 96) |
 | 3.4 | world_writers | Dünya şair ve yazarları | yüklendi (4 / 48) |
 | 3.5 | nobel_lit | Nobel Edebiyat Ödülü | yüklendi (1 / 12) |
-| 4.1 | artworks | Ünlü eserler | toplanıyor |
+| 4.1 | artworks | Ünlü eserler | yüklendi (7 / 84) |
 | 4.2 | artists | Ressam ve heykeltıraşlar | yüklendi (4 / 48) |
 | 4.3 | tr_buildings | Türkiye'nin yapıları | toplanıyor |
 | 4.4 | world_buildings | Dünyanın yapıları | yüklendi (5 / 60) |
