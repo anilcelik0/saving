@@ -1,0 +1,946 @@
+{
+ "card_type": "singers",
+ "definition": {
+  "key": "singers",
+  "name": "Şarkıcı",
+  "emoji": "🎤",
+  "description": "Türk ve dünya solo şarkıcıları. Karşılaştırılan değer: kendi adıyla resmî olarak yayımlanan ilk single, EP ya da stüdyo albümünün yılı (grup üyeliği, derleme, demo sayılmaz). Kaynak: Türk şarkıcılar Türkçe Vikipedi, dünya şarkıcıları İngilizce Vikipedi (2026-12-09).",
+  "attributes": [
+   {
+    "key": "debut_year",
+    "name": "İlk şarkı / albüm yılı",
+    "value_type": "date",
+    "unit": "",
+    "decimal_places": 0,
+    "lower_label": "daha eski",
+    "higher_label": "daha yeni",
+    "required": true
+   }
+  ],
+  "fields": []
+ },
+ "decks": [
+  {
+   "key": "singers-tr-1",
+   "name": "Türk şarkıcılar",
+   "category": [
+    "Müzik",
+    "Sanatçılar",
+    "Şarkıcılar",
+    "Türk şarkıcılar"
+   ],
+   "attributes": [
+    "debut_year"
+   ],
+   "price": null
+  },
+  {
+   "key": "singers-tr-2",
+   "name": "Türk şarkıcılar 2",
+   "category": [
+    "Müzik",
+    "Sanatçılar",
+    "Şarkıcılar",
+    "Türk şarkıcılar"
+   ],
+   "attributes": [
+    "debut_year"
+   ],
+   "price": null
+  },
+  {
+   "key": "singers-world-1",
+   "name": "Dünya şarkıcıları",
+   "category": [
+    "Müzik",
+    "Sanatçılar",
+    "Şarkıcılar",
+    "Dünya şarkıcıları"
+   ],
+   "attributes": [
+    "debut_year"
+   ],
+   "price": null
+  },
+  {
+   "key": "singers-world-2",
+   "name": "Dünya şarkıcıları 2",
+   "category": [
+    "Müzik",
+    "Sanatçılar",
+    "Şarkıcılar",
+    "Dünya şarkıcıları"
+   ],
+   "attributes": [
+    "debut_year"
+   ],
+   "price": null
+  }
+ ],
+ "cards": [
+  {
+   "external_key": "trwiki:Müslüm Gürses",
+   "subject_key": "muslum-gurses",
+   "deck": "singers-tr-1",
+   "title": "Müslüm Gürses",
+   "subtitle": "Affet",
+   "title_lang": "tr",
+   "popularity": 90,
+   "tags": [
+    "Ülke: Türkiye",
+    "Tür: Arabesk"
+   ],
+   "source_url": "https://tr.wikipedia.org/wiki/Müslüm_Gürses",
+   "debut_year": "1968",
+   "sources": {
+    "debut_year": "https://tr.wikipedia.org/wiki/Müslüm_Gürses#:~:text=Emmio%C4%9Flu%20%2F%20Ovada%20Ta%C5%9Fa%20Basma"
+   }
+  },
+  {
+   "external_key": "trwiki:Nilüfer (şarkıcı)",
+   "subject_key": "nilufer",
+   "deck": "singers-tr-1",
+   "title": "Nilüfer",
+   "subtitle": "Dünya Dönüyor",
+   "title_lang": "tr",
+   "popularity": 80,
+   "tags": [
+    "Ülke: Türkiye",
+    "Tür: Pop"
+   ],
+   "source_url": "https://tr.wikipedia.org/wiki/Nilüfer_(şarkıcı)",
+   "debut_year": "1972",
+   "sources": {
+    "debut_year": "https://tr.wikipedia.org/wiki/Nilüfer_(şarkıcı)#:~:text=Kalbim%20Bir%20Pusula"
+   }
+  },
+  {
+   "external_key": "trwiki:Sezen Aksu",
+   "subject_key": "sezen-aksu",
+   "deck": "singers-tr-1",
+   "title": "Sezen Aksu",
+   "subtitle": "Firuze",
+   "title_lang": "tr",
+   "popularity": 95,
+   "tags": [
+    "Ülke: Türkiye",
+    "Tür: Pop"
+   ],
+   "source_url": "https://tr.wikipedia.org/wiki/Sezen_Aksu",
+   "debut_year": "1975",
+   "sources": {
+    "debut_year": "https://tr.wikipedia.org/wiki/Sezen_Aksu#:~:text=ilk%20teklisi"
+   }
+  },
+  {
+   "external_key": "trwiki:Sibel Can",
+   "subject_key": "sibel-can",
+   "deck": "singers-tr-1",
+   "title": "Sibel Can",
+   "subtitle": "Günah Bize",
+   "title_lang": "tr",
+   "popularity": 80,
+   "tags": [
+    "Ülke: Türkiye",
+    "Tür: Pop"
+   ],
+   "source_url": "https://tr.wikipedia.org/wiki/Sibel_Can",
+   "debut_year": "1987",
+   "sources": {
+    "debut_year": "https://tr.wikipedia.org/wiki/Sibel_Can#:~:text=G%C3%BCnah%20Bize"
+   }
+  },
+  {
+   "external_key": "trwiki:Tarkan",
+   "subject_key": "tarkan-sarkici",
+   "deck": "singers-tr-1",
+   "title": "Tarkan",
+   "subtitle": "Yine Sensiz",
+   "title_lang": "tr",
+   "popularity": 95,
+   "tags": [
+    "Ülke: Türkiye",
+    "Tür: Pop"
+   ],
+   "source_url": "https://tr.wikipedia.org/wiki/Tarkan",
+   "debut_year": "1992",
+   "sources": {
+    "debut_year": "https://tr.wikipedia.org/wiki/Tarkan#:~:text=ilk%20st%C3%BCdyo%20alb%C3%BCm%C3%BCn%C3%BC"
+   }
+  },
+  {
+   "external_key": "trwiki:Levent Yüksel",
+   "subject_key": "levent-yuksel",
+   "deck": "singers-tr-1",
+   "title": "Levent Yüksel",
+   "subtitle": "Med Cezir",
+   "title_lang": "tr",
+   "popularity": 75,
+   "tags": [
+    "Ülke: Türkiye",
+    "Tür: Pop"
+   ],
+   "source_url": "https://tr.wikipedia.org/wiki/Levent_Yüksel",
+   "debut_year": "1993",
+   "sources": {
+    "debut_year": "https://tr.wikipedia.org/wiki/Levent_Yüksel#:~:text=%C4%B0lk%20alb%C3%BCm%C3%BC"
+   }
+  },
+  {
+   "external_key": "trwiki:Mustafa Sandal",
+   "subject_key": "mustafa-sandal",
+   "deck": "singers-tr-1",
+   "title": "Mustafa Sandal",
+   "subtitle": "Suç Bende",
+   "title_lang": "tr",
+   "popularity": 85,
+   "tags": [
+    "Ülke: Türkiye",
+    "Tür: Pop"
+   ],
+   "source_url": "https://tr.wikipedia.org/wiki/Mustafa_Sandal",
+   "debut_year": "1994",
+   "sources": {
+    "debut_year": "https://tr.wikipedia.org/wiki/Mustafa_Sandal#:~:text=ilk%20alb%C3%BCm%C3%BC"
+   }
+  },
+  {
+   "external_key": "trwiki:Candan Erçetin",
+   "subject_key": "candan-ercetin",
+   "deck": "singers-tr-1",
+   "title": "Candan Erçetin",
+   "subtitle": "Hazırım",
+   "title_lang": "tr",
+   "popularity": 80,
+   "tags": [
+    "Ülke: Türkiye",
+    "Tür: Pop"
+   ],
+   "source_url": "https://tr.wikipedia.org/wiki/Candan_Erçetin",
+   "debut_year": "1995",
+   "sources": {
+    "debut_year": "https://tr.wikipedia.org/wiki/Candan_Erçetin#:~:text=ilk%20alb%C3%BCm%C3%BC"
+   }
+  },
+  {
+   "external_key": "trwiki:Teoman (şarkıcı)",
+   "subject_key": "teoman",
+   "deck": "singers-tr-1",
+   "title": "Teoman",
+   "subtitle": "Paramparça",
+   "title_lang": "tr",
+   "popularity": 85,
+   "tags": [
+    "Ülke: Türkiye",
+    "Tür: Rock"
+   ],
+   "source_url": "https://tr.wikipedia.org/wiki/Teoman_(şarkıcı)",
+   "debut_year": "1997",
+   "sources": {
+    "debut_year": "https://tr.wikipedia.org/wiki/Teoman_(şarkıcı)#:~:text=%C4%B0lk%20alb%C3%BCm%C3%BC"
+   }
+  },
+  {
+   "external_key": "trwiki:Hande Yener",
+   "subject_key": "hande-yener",
+   "deck": "singers-tr-1",
+   "title": "Hande Yener",
+   "subtitle": "Senden İbaret",
+   "title_lang": "tr",
+   "popularity": 85,
+   "tags": [
+    "Ülke: Türkiye",
+    "Tür: Pop"
+   ],
+   "source_url": "https://tr.wikipedia.org/wiki/Hande_Yener",
+   "debut_year": "2000",
+   "sources": {
+    "debut_year": "https://tr.wikipedia.org/wiki/Hande_Yener#:~:text=ilk%20st%C3%BCdyo%20alb%C3%BCm%C3%BC"
+   }
+  },
+  {
+   "external_key": "trwiki:Murat Boz",
+   "subject_key": "murat-boz",
+   "deck": "singers-tr-1",
+   "title": "Murat Boz",
+   "subtitle": "Aşkı Bulamam Ben",
+   "title_lang": "tr",
+   "popularity": 85,
+   "tags": [
+    "Ülke: Türkiye",
+    "Tür: Pop"
+   ],
+   "source_url": "https://tr.wikipedia.org/wiki/Murat_Boz",
+   "debut_year": "2006",
+   "sources": {
+    "debut_year": "https://tr.wikipedia.org/wiki/Murat_Boz#:~:text=solo%20kariyerine%202006"
+   }
+  },
+  {
+   "external_key": "trwiki:Edis",
+   "subject_key": "edis",
+   "deck": "singers-tr-1",
+   "title": "Edis",
+   "subtitle": "Benim Ol",
+   "title_lang": "tr",
+   "popularity": 80,
+   "tags": [
+    "Ülke: Türkiye",
+    "Tür: Pop"
+   ],
+   "source_url": "https://tr.wikipedia.org/wiki/Edis",
+   "debut_year": "2014",
+   "sources": {
+    "debut_year": "https://tr.wikipedia.org/wiki/Edis#:~:text=Benim%20Ol"
+   }
+  },
+  {
+   "external_key": "trwiki:Kayahan",
+   "subject_key": "kayahan",
+   "deck": "singers-tr-2",
+   "title": "Kayahan",
+   "subtitle": "Odalarda Işıksızım",
+   "title_lang": "tr",
+   "popularity": 85,
+   "tags": [
+    "Ülke: Türkiye",
+    "Tür: Pop"
+   ],
+   "source_url": "https://tr.wikipedia.org/wiki/Kayahan",
+   "debut_year": "1971",
+   "sources": {
+    "debut_year": "https://tr.wikipedia.org/wiki/Kayahan#:~:text=ilk%2045%27li%C4%9Fi"
+   }
+  },
+  {
+   "external_key": "trwiki:Zerrin Özer",
+   "subject_key": "zerrin-ozer",
+   "deck": "singers-tr-2",
+   "title": "Zerrin Özer",
+   "subtitle": "Dünya Tatlısı",
+   "title_lang": "tr",
+   "popularity": 70,
+   "tags": [
+    "Ülke: Türkiye",
+    "Tür: Pop"
+   ],
+   "source_url": "https://tr.wikipedia.org/wiki/Zerrin_Özer",
+   "debut_year": "1976",
+   "sources": {
+    "debut_year": "https://tr.wikipedia.org/wiki/Zerrin_Özer#:~:text=ilk%20pla%C4%9F%C4%B1"
+   }
+  },
+  {
+   "external_key": "trwiki:Nazan Öncel",
+   "subject_key": "nazan-oncel",
+   "deck": "singers-tr-2",
+   "title": "Nazan Öncel",
+   "subtitle": "Sokak Kızı",
+   "title_lang": "tr",
+   "popularity": 75,
+   "tags": [
+    "Ülke: Türkiye",
+    "Tür: Pop"
+   ],
+   "source_url": "https://tr.wikipedia.org/wiki/Nazan_Öncel",
+   "debut_year": "1978",
+   "sources": {
+    "debut_year": "https://tr.wikipedia.org/wiki/Nazan_Öncel#:~:text=ilk%2045%27li%C4%9Fini"
+   }
+  },
+  {
+   "external_key": "trwiki:Sertab Erener",
+   "subject_key": "sertab-erener",
+   "deck": "singers-tr-2",
+   "title": "Sertab Erener",
+   "subtitle": "Everyway That I Can",
+   "title_lang": "tr",
+   "popularity": 85,
+   "tags": [
+    "Ülke: Türkiye",
+    "Tür: Pop"
+   ],
+   "source_url": "https://tr.wikipedia.org/wiki/Sertab_Erener",
+   "debut_year": "1992",
+   "sources": {
+    "debut_year": "https://tr.wikipedia.org/wiki/Sertab_Erener#:~:text=Sakin%20Ol"
+   }
+  },
+  {
+   "external_key": "trwiki:Kenan Doğulu",
+   "subject_key": "kenan-dogulu",
+   "deck": "singers-tr-2",
+   "title": "Kenan Doğulu",
+   "subtitle": "Yaparım Bilirsin",
+   "title_lang": "tr",
+   "popularity": 80,
+   "tags": [
+    "Ülke: Türkiye",
+    "Tür: Pop"
+   ],
+   "source_url": "https://tr.wikipedia.org/wiki/Kenan_Doğulu",
+   "debut_year": "1993",
+   "sources": {
+    "debut_year": "https://tr.wikipedia.org/wiki/Kenan_Doğulu#:~:text=ilk%20alb%C3%BCm%C3%BC"
+   }
+  },
+  {
+   "external_key": "trwiki:Yıldız Tilbe",
+   "subject_key": "yildiz-tilbe",
+   "deck": "singers-tr-2",
+   "title": "Yıldız Tilbe",
+   "subtitle": "Delikanlım",
+   "title_lang": "tr",
+   "popularity": 80,
+   "tags": [
+    "Ülke: Türkiye",
+    "Tür: Pop"
+   ],
+   "source_url": "https://tr.wikipedia.org/wiki/Yıldız_Tilbe",
+   "debut_year": "1994",
+   "sources": {
+    "debut_year": "https://tr.wikipedia.org/wiki/Yıldız_Tilbe#:~:text=ilk%20alb%C3%BCm%C3%BCn%C3%BC"
+   }
+  },
+  {
+   "external_key": "trwiki:Demet Akalın",
+   "subject_key": "demet-akalin",
+   "deck": "singers-tr-2",
+   "title": "Demet Akalın",
+   "subtitle": "Afedersin",
+   "title_lang": "tr",
+   "popularity": 80,
+   "tags": [
+    "Ülke: Türkiye",
+    "Tür: Pop"
+   ],
+   "source_url": "https://tr.wikipedia.org/wiki/Demet_Akalın",
+   "debut_year": "1996",
+   "sources": {
+    "debut_year": "https://tr.wikipedia.org/wiki/Demet_Akalın#:~:text=ilk%20st%C3%BCdyo%20alb%C3%BCm%C3%BC"
+   }
+  },
+  {
+   "external_key": "trwiki:Kıraç (şarkıcı)",
+   "subject_key": "kirac",
+   "deck": "singers-tr-2",
+   "title": "Kıraç",
+   "subtitle": "Deli Düş",
+   "title_lang": "tr",
+   "popularity": 70,
+   "tags": [
+    "Ülke: Türkiye",
+    "Tür: Rock"
+   ],
+   "source_url": "https://tr.wikipedia.org/wiki/Kıraç_(şarkıcı)",
+   "debut_year": "1998",
+   "sources": {
+    "debut_year": "https://tr.wikipedia.org/wiki/Kıraç_(şarkıcı)#:~:text=ilk%20alb%C3%BCm%C3%BC"
+   }
+  },
+  {
+   "external_key": "trwiki:Bengü",
+   "subject_key": "bengu",
+   "deck": "singers-tr-2",
+   "title": "Bengü",
+   "subtitle": "Hoş Geldin",
+   "title_lang": "tr",
+   "popularity": 75,
+   "tags": [
+    "Ülke: Türkiye",
+    "Tür: Pop"
+   ],
+   "source_url": "https://tr.wikipedia.org/wiki/Bengü",
+   "debut_year": "2000",
+   "sources": {
+    "debut_year": "https://tr.wikipedia.org/wiki/Bengü#:~:text=%C4%B0lk%20alb%C3%BCm%C3%BC"
+   }
+  },
+  {
+   "external_key": "trwiki:Yalın",
+   "subject_key": "yalin",
+   "deck": "singers-tr-2",
+   "title": "Yalın",
+   "subtitle": "Ellerine Sağlık",
+   "title_lang": "tr",
+   "popularity": 80,
+   "tags": [
+    "Ülke: Türkiye",
+    "Tür: Pop"
+   ],
+   "source_url": "https://tr.wikipedia.org/wiki/Yalın",
+   "debut_year": "2004",
+   "sources": {
+    "debut_year": "https://tr.wikipedia.org/wiki/Yalın#:~:text=Ellerine%20Sa%C4%9Fl%C4%B1k"
+   }
+  },
+  {
+   "external_key": "trwiki:Sıla Gençoğlu",
+   "subject_key": "sila",
+   "deck": "singers-tr-2",
+   "title": "Sıla",
+   "subtitle": "Yan Benimle",
+   "title_lang": "tr",
+   "popularity": 85,
+   "tags": [
+    "Ülke: Türkiye",
+    "Tür: Pop"
+   ],
+   "source_url": "https://tr.wikipedia.org/wiki/Sıla_Gençoğlu",
+   "debut_year": "2007",
+   "sources": {
+    "debut_year": "https://tr.wikipedia.org/wiki/Sıla_Gençoğlu#:~:text=ilk%20alb%C3%BCm%C3%BCn%C3%BC"
+   }
+  },
+  {
+   "external_key": "trwiki:Mabel Matiz",
+   "subject_key": "mabel-matiz",
+   "deck": "singers-tr-2",
+   "title": "Mabel Matiz",
+   "subtitle": "Öyle Kolaysa",
+   "title_lang": "tr",
+   "popularity": 75,
+   "tags": [
+    "Ülke: Türkiye",
+    "Tür: Pop"
+   ],
+   "source_url": "https://tr.wikipedia.org/wiki/Mabel_Matiz",
+   "debut_year": "2011",
+   "sources": {
+    "debut_year": "https://tr.wikipedia.org/wiki/Mabel_Matiz#:~:text=ilk%20alb%C3%BCm%C3%BC"
+   }
+  },
+  {
+   "external_key": "enwiki:Elvis Presley",
+   "subject_key": "elvis-presley",
+   "deck": "singers-world-1",
+   "title": "Elvis Presley",
+   "subtitle": "That's All Right",
+   "title_lang": "tr",
+   "popularity": 90,
+   "tags": [
+    "Ülke: ABD",
+    "Tür: Rock and roll"
+   ],
+   "source_url": "https://en.wikipedia.org/wiki/Elvis_Presley",
+   "debut_year": "1954",
+   "sources": {
+    "debut_year": "https://en.wikipedia.org/wiki/That's_All_Right#:~:text=Elvis%20Presley"
+   }
+  },
+  {
+   "external_key": "enwiki:Aretha Franklin",
+   "subject_key": "aretha-franklin",
+   "deck": "singers-world-1",
+   "title": "Aretha Franklin",
+   "subtitle": "Respect",
+   "title_lang": "tr",
+   "popularity": 60,
+   "tags": [
+    "Ülke: ABD",
+    "Tür: Soul"
+   ],
+   "source_url": "https://en.wikipedia.org/wiki/Aretha_Franklin",
+   "debut_year": "1956",
+   "sources": {
+    "debut_year": "https://en.wikipedia.org/wiki/Aretha_Franklin#:~:text=first%20single"
+   }
+  },
+  {
+   "external_key": "enwiki:Stevie Wonder",
+   "subject_key": "stevie-wonder",
+   "deck": "singers-world-1",
+   "title": "Stevie Wonder",
+   "subtitle": "Superstition",
+   "title_lang": "tr",
+   "popularity": 70,
+   "tags": [
+    "Ülke: ABD",
+    "Tür: Soul"
+   ],
+   "source_url": "https://en.wikipedia.org/wiki/Stevie_Wonder",
+   "debut_year": "1962",
+   "sources": {
+    "debut_year": "https://en.wikipedia.org/wiki/Stevie_Wonder#:~:text=d%C3%A9but%20single"
+   }
+  },
+  {
+   "external_key": "enwiki:Michael Jackson",
+   "subject_key": "michael-jackson",
+   "deck": "singers-world-1",
+   "title": "Michael Jackson",
+   "subtitle": "Thriller",
+   "title_lang": "tr",
+   "popularity": 98,
+   "tags": [
+    "Ülke: ABD",
+    "Tür: Pop"
+   ],
+   "source_url": "https://en.wikipedia.org/wiki/Michael_Jackson",
+   "debut_year": "1971",
+   "sources": {
+    "debut_year": "https://en.wikipedia.org/wiki/Got_to_Be_There_(song)#:~:text=Got%20to%20Be%20There"
+   }
+  },
+  {
+   "external_key": "enwiki:Madonna",
+   "subject_key": "madonna-sarkici",
+   "deck": "singers-world-1",
+   "title": "Madonna",
+   "subtitle": "Like a Virgin",
+   "title_lang": "tr",
+   "popularity": 90,
+   "tags": [
+    "Ülke: ABD",
+    "Tür: Pop"
+   ],
+   "source_url": "https://en.wikipedia.org/wiki/Madonna",
+   "debut_year": "1982",
+   "sources": {
+    "debut_year": "https://en.wikipedia.org/wiki/Madonna#:~:text=debut%20single"
+   }
+  },
+  {
+   "external_key": "enwiki:Kylie Minogue",
+   "subject_key": "kylie-minogue",
+   "deck": "singers-world-1",
+   "title": "Kylie Minogue",
+   "subtitle": "Can't Get You Out of My Head",
+   "title_lang": "tr",
+   "popularity": 65,
+   "tags": [
+    "Ülke: Avustralya",
+    "Tür: Pop"
+   ],
+   "source_url": "https://en.wikipedia.org/wiki/Kylie_Minogue",
+   "debut_year": "1987",
+   "sources": {
+    "debut_year": "https://en.wikipedia.org/wiki/Kylie_Minogue#:~:text=debut%20single"
+   }
+  },
+  {
+   "external_key": "enwiki:Mariah Carey",
+   "subject_key": "mariah-carey",
+   "deck": "singers-world-1",
+   "title": "Mariah Carey",
+   "subtitle": "Vision of Love",
+   "title_lang": "tr",
+   "popularity": 80,
+   "tags": [
+    "Ülke: ABD",
+    "Tür: Pop"
+   ],
+   "source_url": "https://en.wikipedia.org/wiki/Mariah_Carey",
+   "debut_year": "1990",
+   "sources": {
+    "debut_year": "https://en.wikipedia.org/wiki/Mariah_Carey#:~:text=self-titled%20debut%20album"
+   }
+  },
+  {
+   "external_key": "enwiki:Britney Spears",
+   "subject_key": "britney-spears",
+   "deck": "singers-world-1",
+   "title": "Britney Spears",
+   "subtitle": "...Baby One More Time",
+   "title_lang": "tr",
+   "popularity": 88,
+   "tags": [
+    "Ülke: ABD",
+    "Tür: Pop"
+   ],
+   "source_url": "https://en.wikipedia.org/wiki/Britney_Spears",
+   "debut_year": "1998",
+   "sources": {
+    "debut_year": "https://en.wikipedia.org/wiki/Britney_Spears#:~:text=September%201998"
+   }
+  },
+  {
+   "external_key": "enwiki:Beyoncé",
+   "subject_key": "beyonce",
+   "deck": "singers-world-1",
+   "title": "Beyoncé",
+   "subtitle": "Crazy in Love",
+   "title_lang": "tr",
+   "popularity": 88,
+   "tags": [
+    "Ülke: ABD",
+    "Tür: R&B"
+   ],
+   "source_url": "https://en.wikipedia.org/wiki/Beyoncé",
+   "debut_year": "2002",
+   "sources": {
+    "debut_year": "https://en.wikipedia.org/wiki/Beyoncé#:~:text=Work%20It%20Out"
+   }
+  },
+  {
+   "external_key": "enwiki:Rihanna",
+   "subject_key": "rihanna",
+   "deck": "singers-world-1",
+   "title": "Rihanna",
+   "subtitle": "Pon de Replay",
+   "title_lang": "tr",
+   "popularity": 88,
+   "tags": [
+    "Ülke: Barbados",
+    "Tür: Pop"
+   ],
+   "source_url": "https://en.wikipedia.org/wiki/Rihanna",
+   "debut_year": "2005",
+   "sources": {
+    "debut_year": "https://en.wikipedia.org/wiki/Pon_de_Replay#:~:text=Pon%20de%20Replay"
+   }
+  },
+  {
+   "external_key": "enwiki:Lady Gaga",
+   "subject_key": "lady-gaga",
+   "deck": "singers-world-1",
+   "title": "Lady Gaga",
+   "subtitle": "Just Dance",
+   "title_lang": "tr",
+   "popularity": 88,
+   "tags": [
+    "Ülke: ABD",
+    "Tür: Pop"
+   ],
+   "source_url": "https://en.wikipedia.org/wiki/Lady_Gaga",
+   "debut_year": "2008",
+   "sources": {
+    "debut_year": "https://en.wikipedia.org/wiki/Just_Dance_(song)#:~:text=Just%20Dance"
+   }
+  },
+  {
+   "external_key": "enwiki:Dua Lipa",
+   "subject_key": "dua-lipa",
+   "deck": "singers-world-1",
+   "title": "Dua Lipa",
+   "subtitle": "Levitating",
+   "title_lang": "tr",
+   "popularity": 75,
+   "tags": [
+    "Ülke: İngiltere",
+    "Tür: Pop"
+   ],
+   "source_url": "https://en.wikipedia.org/wiki/Dua_Lipa",
+   "debut_year": "2015",
+   "sources": {
+    "debut_year": "https://en.wikipedia.org/wiki/Dua_Lipa#:~:text=first%20single"
+   }
+  },
+  {
+   "external_key": "enwiki:Dalida",
+   "subject_key": "dalida",
+   "deck": "singers-world-2",
+   "title": "Dalida",
+   "subtitle": "Paroles, paroles",
+   "title_lang": "tr",
+   "popularity": 65,
+   "tags": [
+    "Ülke: Fransa",
+    "Tür: Pop"
+   ],
+   "source_url": "https://en.wikipedia.org/wiki/Dalida",
+   "debut_year": "1956",
+   "sources": {
+    "debut_year": "https://en.wikipedia.org/wiki/Dalida#:~:text=first%20released%20in%20August"
+   }
+  },
+  {
+   "external_key": "enwiki:Bob Marley",
+   "subject_key": "bob-marley",
+   "deck": "singers-world-2",
+   "title": "Bob Marley",
+   "subtitle": "No Woman, No Cry",
+   "title_lang": "tr",
+   "popularity": 85,
+   "tags": [
+    "Ülke: Jamaika",
+    "Tür: Reggae"
+   ],
+   "source_url": "https://en.wikipedia.org/wiki/Bob_Marley",
+   "debut_year": "1962",
+   "sources": {
+    "debut_year": "https://en.wikipedia.org/wiki/Judge_Not_(song)#:~:text=Judge%20Not"
+   }
+  },
+  {
+   "external_key": "enwiki:Elton John",
+   "subject_key": "elton-john",
+   "deck": "singers-world-2",
+   "title": "Elton John",
+   "subtitle": "Your Song",
+   "title_lang": "tr",
+   "popularity": 80,
+   "tags": [
+    "Ülke: İngiltere",
+    "Tür: Pop"
+   ],
+   "source_url": "https://en.wikipedia.org/wiki/Elton_John",
+   "debut_year": "1968",
+   "sources": {
+    "debut_year": "https://en.wikipedia.org/wiki/Elton_John#:~:text=I%27ve%20Been%20Loving%20You"
+   }
+  },
+  {
+   "external_key": "enwiki:Celine Dion",
+   "subject_key": "celine-dion",
+   "deck": "singers-world-2",
+   "title": "Celine Dion",
+   "subtitle": "My Heart Will Go On",
+   "title_lang": "tr",
+   "popularity": 88,
+   "tags": [
+    "Ülke: Kanada",
+    "Tür: Pop"
+   ],
+   "source_url": "https://en.wikipedia.org/wiki/Celine_Dion",
+   "debut_year": "1981",
+   "sources": {
+    "debut_year": "https://en.wikipedia.org/wiki/Celine_Dion#:~:text=her%20first%20record"
+   }
+  },
+  {
+   "external_key": "enwiki:Eros Ramazzotti",
+   "subject_key": "eros-ramazzotti",
+   "deck": "singers-world-2",
+   "title": "Eros Ramazzotti",
+   "subtitle": "Più bella cosa",
+   "title_lang": "tr",
+   "popularity": 70,
+   "tags": [
+    "Ülke: İtalya",
+    "Tür: Pop"
+   ],
+   "source_url": "https://en.wikipedia.org/wiki/Eros_Ramazzotti",
+   "debut_year": "1982",
+   "sources": {
+    "debut_year": "https://en.wikipedia.org/wiki/Eros_Ramazzotti#:~:text=first%20single"
+   }
+  },
+  {
+   "external_key": "enwiki:Enrique Iglesias",
+   "subject_key": "enrique-iglesias",
+   "deck": "singers-world-2",
+   "title": "Enrique Iglesias",
+   "subtitle": "Hero",
+   "title_lang": "tr",
+   "popularity": 80,
+   "tags": [
+    "Ülke: İspanya",
+    "Tür: Pop"
+   ],
+   "source_url": "https://en.wikipedia.org/wiki/Enrique_Iglesias",
+   "debut_year": "1995",
+   "sources": {
+    "debut_year": "https://en.wikipedia.org/wiki/Enrique_Iglesias#:~:text=On%2021%20November%201995"
+   }
+  },
+  {
+   "external_key": "enwiki:Katy Perry",
+   "subject_key": "katy-perry",
+   "deck": "singers-world-2",
+   "title": "Katy Perry",
+   "subtitle": "Roar",
+   "title_lang": "tr",
+   "popularity": 80,
+   "tags": [
+    "Ülke: ABD",
+    "Tür: Pop"
+   ],
+   "source_url": "https://en.wikipedia.org/wiki/Katy_Perry",
+   "debut_year": "2001",
+   "sources": {
+    "debut_year": "https://en.wikipedia.org/wiki/Katy_Perry#:~:text=Katy%20Hudson"
+   }
+  },
+  {
+   "external_key": "enwiki:Amy Winehouse",
+   "subject_key": "amy-winehouse",
+   "deck": "singers-world-2",
+   "title": "Amy Winehouse",
+   "subtitle": "Back to Black",
+   "title_lang": "tr",
+   "popularity": 80,
+   "tags": [
+    "Ülke: İngiltere",
+    "Tür: Soul"
+   ],
+   "source_url": "https://en.wikipedia.org/wiki/Amy_Winehouse",
+   "debut_year": "2003",
+   "sources": {
+    "debut_year": "https://en.wikipedia.org/wiki/Amy_Winehouse#:~:text=debut%20album"
+   }
+  },
+  {
+   "external_key": "enwiki:Taylor Swift",
+   "subject_key": "taylor-swift",
+   "deck": "singers-world-2",
+   "title": "Taylor Swift",
+   "subtitle": "Shake It Off",
+   "title_lang": "tr",
+   "popularity": 88,
+   "tags": [
+    "Ülke: ABD",
+    "Tür: Pop"
+   ],
+   "source_url": "https://en.wikipedia.org/wiki/Taylor_Swift",
+   "debut_year": "2006",
+   "sources": {
+    "debut_year": "https://en.wikipedia.org/wiki/Taylor_Swift#:~:text=debut%20single"
+   }
+  },
+  {
+   "external_key": "enwiki:Adele",
+   "subject_key": "adele",
+   "deck": "singers-world-2",
+   "title": "Adele",
+   "subtitle": "Hello",
+   "title_lang": "tr",
+   "popularity": 88,
+   "tags": [
+    "Ülke: İngiltere",
+    "Tür: Pop"
+   ],
+   "source_url": "https://en.wikipedia.org/wiki/Adele",
+   "debut_year": "2007",
+   "sources": {
+    "debut_year": "https://en.wikipedia.org/wiki/Adele#:~:text=solo%20debut"
+   }
+  },
+  {
+   "external_key": "enwiki:Selena Gomez",
+   "subject_key": "selena-gomez",
+   "deck": "singers-world-2",
+   "title": "Selena Gomez",
+   "subtitle": "Lose You to Love Me",
+   "title_lang": "tr",
+   "popularity": 80,
+   "tags": [
+    "Ülke: ABD",
+    "Tür: Pop"
+   ],
+   "source_url": "https://en.wikipedia.org/wiki/Selena_Gomez",
+   "debut_year": "2008",
+   "sources": {
+    "debut_year": "https://en.wikipedia.org/wiki/Tell_Me_Something_I_Don't_Know_(Selena_Gomez_song)#:~:text=Tell%20Me%20Something%20I%20Don%27t%20Know"
+   }
+  },
+  {
+   "external_key": "enwiki:Justin Bieber",
+   "subject_key": "justin-bieber",
+   "deck": "singers-world-2",
+   "title": "Justin Bieber",
+   "subtitle": "Baby",
+   "title_lang": "tr",
+   "popularity": 88,
+   "tags": [
+    "Ülke: Kanada",
+    "Tür: Pop"
+   ],
+   "source_url": "https://en.wikipedia.org/wiki/Justin_Bieber",
+   "debut_year": "2009",
+   "sources": {
+    "debut_year": "https://en.wikipedia.org/wiki/Justin_Bieber#:~:text=first%20single"
+   }
+  }
+ ]
+}
