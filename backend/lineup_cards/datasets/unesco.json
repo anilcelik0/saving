@@ -1,0 +1,607 @@
+{
+ "card_type": "unesco",
+ "definition": {
+  "key": "unesco",
+  "name": "UNESCO Dünya Mirası",
+  "emoji": "🏛️",
+  "description": "UNESCO Dünya Mirası Listesi'ndeki alanlar; değer: listeye ilk giriş yılı (genişletmeler değil).",
+  "attributes": [
+   {
+    "key": "inscription_year",
+    "name": "Listeye giriş yılı",
+    "value_type": "date",
+    "unit": "",
+    "decimal_places": 0,
+    "lower_label": "daha önce",
+    "higher_label": "daha sonra",
+    "required": true
+   }
+  ],
+  "fields": []
+ },
+ "decks": [
+  {
+   "key": "unesco-turkiye-1",
+   "name": "Türkiye'den",
+   "category": [
+    "Kültür",
+    "Kültürel miras",
+    "UNESCO Dünya Mirası",
+    "Türkiye'den"
+   ],
+   "attributes": [
+    "inscription_year"
+   ],
+   "price": null
+  },
+  {
+   "key": "unesco-dunya-1",
+   "name": "Dünyadan",
+   "category": [
+    "Kültür",
+    "Kültürel miras",
+    "UNESCO Dünya Mirası",
+    "Dünyadan"
+   ],
+   "attributes": [
+    "inscription_year"
+   ],
+   "price": null
+  },
+  {
+   "key": "unesco-dunya-2",
+   "name": "Dünyadan 2",
+   "category": [
+    "Kültür",
+    "Kültürel miras",
+    "UNESCO Dünya Mirası",
+    "Dünyadan"
+   ],
+   "attributes": [
+    "inscription_year"
+   ],
+   "price": null
+  }
+ ],
+ "cards": [
+  {
+   "external_key": "whc:356",
+   "subject_key": "ayasofya",
+   "deck": "unesco-turkiye-1",
+   "title": "İstanbul'un Tarihi Alanları",
+   "subtitle": "Ayasofya, Sultanahmet, Süleymaniye",
+   "title_lang": "tr",
+   "popularity": 90,
+   "tags": [
+    "Bölge: Marmara",
+    "Tür: Kültürel"
+   ],
+   "source_url": "https://whc.unesco.org/en/list/356/",
+   "inscription_year": "1985"
+  },
+  {
+   "external_key": "whc:357",
+   "subject_key": "goreme-kapadokya",
+   "deck": "unesco-turkiye-1",
+   "title": "Göreme ve Kapadokya",
+   "subtitle": "Peri bacaları · Nevşehir",
+   "title_lang": "tr",
+   "popularity": 90,
+   "tags": [
+    "Bölge: İç Anadolu",
+    "Tür: Karma"
+   ],
+   "source_url": "https://whc.unesco.org/en/list/357/",
+   "inscription_year": "1985"
+  },
+  {
+   "external_key": "whc:377",
+   "subject_key": "hattusa",
+   "deck": "unesco-turkiye-1",
+   "title": "Hattuşa",
+   "subtitle": "Hitit başkenti · Çorum",
+   "title_lang": "tr",
+   "popularity": 70,
+   "tags": [
+    "Bölge: Karadeniz",
+    "Tür: Kültürel"
+   ],
+   "source_url": "https://whc.unesco.org/en/list/377/",
+   "inscription_year": "1986"
+  },
+  {
+   "external_key": "whc:448",
+   "subject_key": "nemrut-dagi",
+   "deck": "unesco-turkiye-1",
+   "title": "Nemrut Dağı",
+   "subtitle": "Kommagene heykelleri · Adıyaman",
+   "title_lang": "tr",
+   "popularity": 80,
+   "tags": [
+    "Bölge: Güneydoğu Anadolu",
+    "Tür: Kültürel"
+   ],
+   "source_url": "https://whc.unesco.org/en/list/448/",
+   "inscription_year": "1987"
+  },
+  {
+   "external_key": "whc:485",
+   "subject_key": "pamukkale",
+   "deck": "unesco-turkiye-1",
+   "title": "Hierapolis-Pamukkale",
+   "subtitle": "Traverten teraslar · Denizli",
+   "title_lang": "tr",
+   "popularity": 90,
+   "tags": [
+    "Bölge: Ege",
+    "Tür: Karma"
+   ],
+   "source_url": "https://whc.unesco.org/en/list/485/",
+   "inscription_year": "1988"
+  },
+  {
+   "external_key": "whc:614",
+   "subject_key": "safranbolu",
+   "deck": "unesco-turkiye-1",
+   "title": "Safranbolu",
+   "subtitle": "Osmanlı konakları · Karabük",
+   "title_lang": "tr",
+   "popularity": 80,
+   "tags": [
+    "Bölge: Karadeniz",
+    "Tür: Kültürel"
+   ],
+   "source_url": "https://whc.unesco.org/en/list/614/",
+   "inscription_year": "1994"
+  },
+  {
+   "external_key": "whc:849",
+   "subject_key": "truva",
+   "deck": "unesco-turkiye-1",
+   "title": "Truva Antik Kenti",
+   "subtitle": "Çanakkale",
+   "title_lang": "tr",
+   "popularity": 85,
+   "tags": [
+    "Bölge: Marmara",
+    "Tür: Kültürel"
+   ],
+   "source_url": "https://whc.unesco.org/en/list/849/",
+   "inscription_year": "1998"
+  },
+  {
+   "external_key": "whc:1366",
+   "subject_key": "selimiye-camii",
+   "deck": "unesco-turkiye-1",
+   "title": "Selimiye Camii ve Külliyesi",
+   "subtitle": "Mimar Sinan · Edirne",
+   "title_lang": "tr",
+   "popularity": 85,
+   "tags": [
+    "Bölge: Marmara",
+    "Tür: Kültürel"
+   ],
+   "source_url": "https://whc.unesco.org/en/list/1366/",
+   "inscription_year": "2011"
+  },
+  {
+   "external_key": "whc:1405",
+   "subject_key": "catalhoyuk",
+   "deck": "unesco-turkiye-1",
+   "title": "Çatalhöyük",
+   "subtitle": "Neolitik yerleşim · Konya",
+   "title_lang": "tr",
+   "popularity": 75,
+   "tags": [
+    "Bölge: İç Anadolu",
+    "Tür: Kültürel"
+   ],
+   "source_url": "https://whc.unesco.org/en/list/1405/",
+   "inscription_year": "2012"
+  },
+  {
+   "external_key": "whc:1452",
+   "subject_key": "bursa-cumalikizik",
+   "deck": "unesco-turkiye-1",
+   "title": "Bursa ve Cumalıkızık",
+   "subtitle": "Osmanlı'nın doğuşu",
+   "title_lang": "tr",
+   "popularity": 75,
+   "tags": [
+    "Bölge: Marmara",
+    "Tür: Kültürel"
+   ],
+   "source_url": "https://whc.unesco.org/en/list/1452/",
+   "inscription_year": "2014"
+  },
+  {
+   "external_key": "whc:1018",
+   "subject_key": "efes",
+   "deck": "unesco-turkiye-1",
+   "title": "Efes",
+   "subtitle": "Antik kent · İzmir",
+   "title_lang": "tr",
+   "popularity": 90,
+   "tags": [
+    "Bölge: Ege",
+    "Tür: Kültürel"
+   ],
+   "source_url": "https://whc.unesco.org/en/list/1018/",
+   "inscription_year": "2015"
+  },
+  {
+   "external_key": "whc:1572",
+   "subject_key": "gobeklitepe",
+   "deck": "unesco-turkiye-1",
+   "title": "Göbeklitepe",
+   "subtitle": "Şanlıurfa",
+   "title_lang": "tr",
+   "popularity": 85,
+   "tags": [
+    "Bölge: Güneydoğu Anadolu",
+    "Tür: Kültürel"
+   ],
+   "source_url": "https://whc.unesco.org/en/list/1572/",
+   "inscription_year": "2018"
+  },
+  {
+   "external_key": "whc:86",
+   "subject_key": "giza-buyuk-piramidi",
+   "deck": "unesco-dunya-1",
+   "title": "Gize Piramitleri ve Memfis",
+   "subtitle": "Mısır",
+   "title_lang": "tr",
+   "popularity": 90,
+   "tags": [
+    "Kıta: Afrika",
+    "Tür: Kültürel"
+   ],
+   "source_url": "https://whc.unesco.org/en/list/86/",
+   "inscription_year": "1979"
+  },
+  {
+   "external_key": "whc:83",
+   "subject_key": "versay-sarayi",
+   "deck": "unesco-dunya-1",
+   "title": "Versay Sarayı ve Bahçeleri",
+   "subtitle": "Fransa",
+   "title_lang": "tr",
+   "popularity": 75,
+   "tags": [
+    "Kıta: Avrupa",
+    "Tür: Kültürel"
+   ],
+   "source_url": "https://whc.unesco.org/en/list/83/",
+   "inscription_year": "1979"
+  },
+  {
+   "external_key": "whc:154",
+   "subject_key": "buyuk-set-resifi",
+   "deck": "unesco-dunya-1",
+   "title": "Büyük Set Resifi",
+   "subtitle": "Avustralya",
+   "title_lang": "tr",
+   "popularity": 70,
+   "tags": [
+    "Kıta: Okyanusya",
+    "Tür: Doğal"
+   ],
+   "source_url": "https://whc.unesco.org/en/list/154/",
+   "inscription_year": "1981"
+  },
+  {
+   "external_key": "whc:252",
+   "subject_key": "tac-mahal",
+   "deck": "unesco-dunya-1",
+   "title": "Tac Mahal",
+   "subtitle": "Agra · Hindistan",
+   "title_lang": "tr",
+   "popularity": 90,
+   "tags": [
+    "Kıta: Asya",
+    "Tür: Kültürel"
+   ],
+   "source_url": "https://whc.unesco.org/en/list/252/",
+   "inscription_year": "1983"
+  },
+  {
+   "external_key": "whc:274",
+   "subject_key": "machu-picchu",
+   "deck": "unesco-dunya-1",
+   "title": "Machu Picchu",
+   "subtitle": "İnka kenti · Peru",
+   "title_lang": "tr",
+   "popularity": 85,
+   "tags": [
+    "Kıta: Amerika",
+    "Tür: Karma"
+   ],
+   "source_url": "https://whc.unesco.org/en/list/274/",
+   "inscription_year": "1983"
+  },
+  {
+   "external_key": "whc:307",
+   "subject_key": "ozgurluk-heykeli",
+   "deck": "unesco-dunya-1",
+   "title": "Özgürlük Heykeli",
+   "subtitle": "New York · ABD",
+   "title_lang": "tr",
+   "popularity": 90,
+   "tags": [
+    "Kıta: Amerika",
+    "Tür: Kültürel"
+   ],
+   "source_url": "https://whc.unesco.org/en/list/307/",
+   "inscription_year": "1984"
+  },
+  {
+   "external_key": "whc:326",
+   "subject_key": "petra",
+   "deck": "unesco-dunya-1",
+   "title": "Petra",
+   "subtitle": "Kayaya oyulmuş kent · Ürdün",
+   "title_lang": "tr",
+   "popularity": 80,
+   "tags": [
+    "Kıta: Asya",
+    "Tür: Kültürel"
+   ],
+   "source_url": "https://whc.unesco.org/en/list/326/",
+   "inscription_year": "1985"
+  },
+  {
+   "external_key": "whc:438",
+   "subject_key": "cin-seddi",
+   "deck": "unesco-dunya-1",
+   "title": "Çin Seddi",
+   "subtitle": "Çin",
+   "title_lang": "tr",
+   "popularity": 95,
+   "tags": [
+    "Kıta: Asya",
+    "Tür: Kültürel"
+   ],
+   "source_url": "https://whc.unesco.org/en/list/438/",
+   "inscription_year": "1987"
+  },
+  {
+   "external_key": "whc:483",
+   "subject_key": "chichen-itza",
+   "deck": "unesco-dunya-1",
+   "title": "Chichen Itza",
+   "subtitle": "Maya kenti · Meksika",
+   "title_lang": "tr",
+   "popularity": 70,
+   "tags": [
+    "Kıta: Amerika",
+    "Tür: Kültürel"
+   ],
+   "source_url": "https://whc.unesco.org/en/list/483/",
+   "inscription_year": "1988"
+  },
+  {
+   "external_key": "whc:668",
+   "subject_key": "angkor",
+   "deck": "unesco-dunya-1",
+   "title": "Angkor",
+   "subtitle": "Khmer tapınakları · Kamboçya",
+   "title_lang": "tr",
+   "popularity": 65,
+   "tags": [
+    "Kıta: Asya",
+    "Tür: Kültürel"
+   ],
+   "source_url": "https://whc.unesco.org/en/list/668/",
+   "inscription_year": "1992"
+  },
+  {
+   "external_key": "whc:829",
+   "subject_key": "pompeii",
+   "deck": "unesco-dunya-1",
+   "title": "Pompeii ve Herculaneum",
+   "subtitle": "Vezüv eteği · İtalya",
+   "title_lang": "tr",
+   "popularity": 80,
+   "tags": [
+    "Kıta: Avrupa",
+    "Tür: Kültürel"
+   ],
+   "source_url": "https://whc.unesco.org/en/list/829/",
+   "inscription_year": "1997"
+  },
+  {
+   "external_key": "whc:166",
+   "subject_key": "sydney-opera-house",
+   "deck": "unesco-dunya-1",
+   "title": "Sidney Opera Binası",
+   "subtitle": "Avustralya",
+   "title_lang": "tr",
+   "popularity": 80,
+   "tags": [
+    "Kıta: Okyanusya",
+    "Tür: Kültürel"
+   ],
+   "source_url": "https://whc.unesco.org/en/list/166/",
+   "inscription_year": "2007"
+  },
+  {
+   "external_key": "whc:1",
+   "subject_key": "galapagos-adalari",
+   "deck": "unesco-dunya-2",
+   "title": "Galápagos Adaları",
+   "subtitle": "Ekvador",
+   "title_lang": "tr",
+   "popularity": 70,
+   "tags": [
+    "Kıta: Amerika",
+    "Tür: Doğal"
+   ],
+   "source_url": "https://whc.unesco.org/en/list/1/",
+   "inscription_year": "1978"
+  },
+  {
+   "external_key": "whc:91",
+   "subject_key": "roma-tarihi-merkezi",
+   "deck": "unesco-dunya-2",
+   "title": "Roma'nın Tarihi Merkezi",
+   "subtitle": "Kolezyum, Pantheon · İtalya",
+   "title_lang": "tr",
+   "popularity": 85,
+   "tags": [
+    "Kıta: Avrupa",
+    "Tür: Kültürel"
+   ],
+   "source_url": "https://whc.unesco.org/en/list/91/",
+   "inscription_year": "1980"
+  },
+  {
+   "external_key": "whc:174",
+   "subject_key": "floransa-tarihi-merkezi",
+   "deck": "unesco-dunya-2",
+   "title": "Floransa'nın Tarihi Merkezi",
+   "subtitle": "İtalya",
+   "title_lang": "tr",
+   "popularity": 70,
+   "tags": [
+    "Kıta: Avrupa",
+    "Tür: Kültürel"
+   ],
+   "source_url": "https://whc.unesco.org/en/list/174/",
+   "inscription_year": "1982"
+  },
+  {
+   "external_key": "whc:314",
+   "subject_key": "elhamra",
+   "deck": "unesco-dunya-2",
+   "title": "Elhamra Sarayı",
+   "subtitle": "Gırnata · İspanya",
+   "title_lang": "tr",
+   "popularity": 75,
+   "tags": [
+    "Kıta: Avrupa",
+    "Tür: Kültürel"
+   ],
+   "source_url": "https://whc.unesco.org/en/list/314/",
+   "inscription_year": "1984"
+  },
+  {
+   "external_key": "whc:373",
+   "subject_key": "stonehenge",
+   "deck": "unesco-dunya-2",
+   "title": "Stonehenge",
+   "subtitle": "Avebury ile · İngiltere",
+   "title_lang": "tr",
+   "popularity": 75,
+   "tags": [
+    "Kıta: Avrupa",
+    "Tür: Kültürel"
+   ],
+   "source_url": "https://whc.unesco.org/en/list/373/",
+   "inscription_year": "1986"
+  },
+  {
+   "external_key": "whc:404",
+   "subject_key": "atina-akropolu",
+   "deck": "unesco-dunya-2",
+   "title": "Atina Akropolü",
+   "subtitle": "Yunanistan",
+   "title_lang": "tr",
+   "popularity": 85,
+   "tags": [
+    "Kıta: Avrupa",
+    "Tür: Kültürel"
+   ],
+   "source_url": "https://whc.unesco.org/en/list/404/",
+   "inscription_year": "1987"
+  },
+  {
+   "external_key": "whc:394",
+   "subject_key": "venedik",
+   "deck": "unesco-dunya-2",
+   "title": "Venedik ve Lagünü",
+   "subtitle": "İtalya",
+   "title_lang": "tr",
+   "popularity": 85,
+   "tags": [
+    "Kıta: Avrupa",
+    "Tür: Kültürel"
+   ],
+   "source_url": "https://whc.unesco.org/en/list/394/",
+   "inscription_year": "1987"
+  },
+  {
+   "external_key": "whc:545",
+   "subject_key": "kremlin-kizil-meydan",
+   "deck": "unesco-dunya-2",
+   "title": "Kremlin ve Kızıl Meydan",
+   "subtitle": "Moskova · Rusya",
+   "title_lang": "tr",
+   "popularity": 80,
+   "tags": [
+    "Kıta: Avrupa",
+    "Tür: Kültürel"
+   ],
+   "source_url": "https://whc.unesco.org/en/list/545/",
+   "inscription_year": "1990"
+  },
+  {
+   "external_key": "whc:600",
+   "subject_key": "notre-dame-de-paris",
+   "deck": "unesco-dunya-2",
+   "title": "Paris, Seine Kıyıları",
+   "subtitle": "Notre-Dame, Louvre, Eyfel · Fransa",
+   "title_lang": "tr",
+   "popularity": 80,
+   "tags": [
+    "Kıta: Avrupa",
+    "Tür: Kültürel"
+   ],
+   "source_url": "https://whc.unesco.org/en/list/600/",
+   "inscription_year": "1991"
+  },
+  {
+   "external_key": "whc:688",
+   "subject_key": "kyoto",
+   "deck": "unesco-dunya-2",
+   "title": "Eski Kyoto'nun Tarihi Anıtları",
+   "subtitle": "Japonya",
+   "title_lang": "tr",
+   "popularity": 65,
+   "tags": [
+    "Kıta: Asya",
+    "Tür: Kültürel"
+   ],
+   "source_url": "https://whc.unesco.org/en/list/688/",
+   "inscription_year": "1994"
+  },
+  {
+   "external_key": "whc:715",
+   "subject_key": "paskalya-adasi",
+   "deck": "unesco-dunya-2",
+   "title": "Rapa Nui (Paskalya Adası)",
+   "subtitle": "Moai heykelleri · Şili",
+   "title_lang": "tr",
+   "popularity": 70,
+   "tags": [
+    "Tür: Kültürel"
+   ],
+   "source_url": "https://whc.unesco.org/en/list/715/",
+   "inscription_year": "1995"
+  },
+  {
+   "external_key": "whc:1418",
+   "subject_key": "fuji-dagi",
+   "deck": "unesco-dunya-2",
+   "title": "Fuji Dağı",
+   "subtitle": "Japonya",
+   "title_lang": "tr",
+   "popularity": 75,
+   "tags": [
+    "Kıta: Asya",
+    "Tür: Kültürel"
+   ],
+   "source_url": "https://whc.unesco.org/en/list/1418/",
+   "inscription_year": "2013"
+  }
+ ]
+}
