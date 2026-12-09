@@ -1,0 +1,1008 @@
+{
+ "card_type": "stadiums",
+ "definition": {
+  "key": "stadiums",
+  "name": "Futbol stadyumu",
+  "emoji": "🏟️",
+  "description": "Türkiye ve dünyadan futbol stadyumları; kapasiteye (Vikipedi listeleri, Kasım–Aralık 2026) ve açılış yılına göre sıralanır.",
+  "attributes": [
+   {
+    "key": "capacity",
+    "name": "Kapasite",
+    "value_type": "number",
+    "unit": "kişi",
+    "decimal_places": 0,
+    "lower_label": "daha küçük",
+    "higher_label": "daha büyük",
+    "required": true
+   },
+   {
+    "key": "opening_year",
+    "name": "Açılış yılı",
+    "value_type": "date",
+    "unit": "",
+    "decimal_places": 0,
+    "lower_label": "daha eski",
+    "higher_label": "daha yeni",
+    "required": false
+   }
+  ],
+  "fields": []
+ },
+ "decks": [
+  {
+   "key": "stadiums-tr-1",
+   "name": "Türkiye",
+   "category": [
+    "Spor",
+    "Futbol",
+    "Stadyumlar",
+    "Türkiye"
+   ],
+   "attributes": [
+    "capacity",
+    "opening_year"
+   ],
+   "price": null
+  },
+  {
+   "key": "stadiums-tr-2",
+   "name": "Türkiye 2",
+   "category": [
+    "Spor",
+    "Futbol",
+    "Stadyumlar",
+    "Türkiye"
+   ],
+   "attributes": [
+    "capacity",
+    "opening_year"
+   ],
+   "price": null
+  },
+  {
+   "key": "stadiums-world-1",
+   "name": "Dünya",
+   "category": [
+    "Spor",
+    "Futbol",
+    "Stadyumlar",
+    "Dünya"
+   ],
+   "attributes": [
+    "capacity",
+    "opening_year"
+   ],
+   "price": null
+  },
+  {
+   "key": "stadiums-world-2",
+   "name": "Dünya 2",
+   "category": [
+    "Spor",
+    "Futbol",
+    "Stadyumlar",
+    "Dünya"
+   ],
+   "attributes": [
+    "capacity",
+    "opening_year"
+   ],
+   "price": null
+  }
+ ],
+ "cards": [
+  {
+   "external_key": "enwiki:İzmir Atatürk Stadium",
+   "subject_key": "izmir-ataturk-stadyumu",
+   "deck": "stadiums-tr-1",
+   "title": "İzmir Atatürk Stadyumu",
+   "subtitle": "İzmir",
+   "title_lang": "tr",
+   "popularity": 75,
+   "tags": [
+    "Ülke: Türkiye"
+   ],
+   "source_url": "https://en.wikipedia.org/wiki/%C4%B0zmir_Atat%C3%BCrk_Stadium",
+   "capacity": 51337,
+   "opening_year": "1971",
+   "sources": {
+    "capacity": "https://en.wikipedia.org/w/index.php?title=List_of_football_stadiums_in_Turkey&oldid=1386438668",
+    "opening_year": "https://en.wikipedia.org/wiki/%C4%B0zmir_Atat%C3%BCrk_Stadium"
+   }
+  },
+  {
+   "external_key": "enwiki:Şükrü Saracoğlu Stadium",
+   "subject_key": "sukru-saracoglu-stadyumu",
+   "deck": "stadiums-tr-1",
+   "title": "Şükrü Saracoğlu Stadyumu",
+   "subtitle": "İstanbul · Fenerbahçe",
+   "title_lang": "tr",
+   "popularity": 95,
+   "tags": [
+    "Ülke: Türkiye"
+   ],
+   "source_url": "https://en.wikipedia.org/wiki/%C5%9E%C3%BCkr%C3%BC_Saraco%C4%9Flu_Stadium",
+   "capacity": 47911,
+   "opening_year": "1908",
+   "sources": {
+    "capacity": "https://en.wikipedia.org/w/index.php?title=List_of_football_stadiums_in_Turkey&oldid=1386438668",
+    "opening_year": "https://en.wikipedia.org/wiki/%C5%9E%C3%BCkr%C3%BC_Saraco%C4%9Flu_Stadium"
+   }
+  },
+  {
+   "external_key": "enwiki:Beşiktaş Stadium",
+   "subject_key": "tupras-stadyumu",
+   "deck": "stadiums-tr-1",
+   "title": "Tüpraş Stadyumu",
+   "subtitle": "İstanbul · Beşiktaş",
+   "title_lang": "tr",
+   "popularity": 92,
+   "tags": [
+    "Ülke: Türkiye"
+   ],
+   "source_url": "https://en.wikipedia.org/wiki/Be%C5%9Fikta%C5%9F_Stadium",
+   "capacity": 42684,
+   "opening_year": "2016",
+   "sources": {
+    "capacity": "https://en.wikipedia.org/w/index.php?title=List_of_football_stadiums_in_Turkey&oldid=1386438668",
+    "opening_year": "https://en.wikipedia.org/wiki/Be%C5%9Fikta%C5%9F_Stadium"
+   }
+  },
+  {
+   "external_key": "enwiki:Şenol Güneş Sports Complex",
+   "subject_key": "senol-gunes-stadyumu",
+   "deck": "stadiums-tr-1",
+   "title": "Papara Park (Şenol Güneş)",
+   "subtitle": "Trabzon · Trabzonspor",
+   "title_lang": "tr",
+   "popularity": 85,
+   "tags": [
+    "Ülke: Türkiye"
+   ],
+   "source_url": "https://en.wikipedia.org/wiki/%C5%9Eenol_G%C3%BCne%C5%9F_Sports_Complex",
+   "capacity": 41000,
+   "opening_year": "2016",
+   "sources": {
+    "capacity": "https://en.wikipedia.org/w/index.php?title=List_of_football_stadiums_in_Turkey&oldid=1386438668",
+    "opening_year": "https://en.wikipedia.org/wiki/%C5%9Eenol_G%C3%BCne%C5%9F_Sports_Complex"
+   }
+  },
+  {
+   "external_key": "enwiki:Kocaeli Stadium",
+   "subject_key": "kocaeli-stadyumu",
+   "deck": "stadiums-tr-1",
+   "title": "Kocaeli Stadyumu",
+   "subtitle": "İzmit · Kocaelispor",
+   "title_lang": "tr",
+   "popularity": 65,
+   "tags": [
+    "Ülke: Türkiye"
+   ],
+   "source_url": "https://en.wikipedia.org/wiki/Kocaeli_Stadium",
+   "capacity": 34829,
+   "opening_year": "2018",
+   "sources": {
+    "capacity": "https://en.wikipedia.org/w/index.php?title=List_of_football_stadiums_in_Turkey&oldid=1386438668",
+    "opening_year": "https://en.wikipedia.org/wiki/Kocaeli_Stadium"
+   }
+  },
+  {
+   "external_key": "enwiki:Diyarbakır Stadium",
+   "subject_key": "diyarbakir-stadyumu",
+   "deck": "stadiums-tr-1",
+   "title": "Diyarbakır Stadyumu",
+   "subtitle": "Diyarbakır · Amedspor",
+   "title_lang": "tr",
+   "popularity": 60,
+   "tags": [
+    "Ülke: Türkiye"
+   ],
+   "source_url": "https://en.wikipedia.org/wiki/Diyarbak%C4%B1r_Stadium",
+   "capacity": 33000,
+   "opening_year": "2018",
+   "sources": {
+    "capacity": "https://en.wikipedia.org/w/index.php?title=List_of_football_stadiums_in_Turkey&oldid=1386438668",
+    "opening_year": "https://en.wikipedia.org/wiki/Diyarbak%C4%B1r_Stadium"
+   }
+  },
+  {
+   "external_key": "enwiki:New Sakarya Atatürk Stadium",
+   "subject_key": "yeni-sakarya-ataturk-stadyumu",
+   "deck": "stadiums-tr-1",
+   "title": "Yeni Sakarya Atatürk Stadyumu",
+   "subtitle": "Adapazarı · Sakaryaspor",
+   "title_lang": "tr",
+   "popularity": 55,
+   "tags": [
+    "Ülke: Türkiye"
+   ],
+   "source_url": "https://en.wikipedia.org/wiki/New_Sakarya_Atat%C3%BCrk_Stadium",
+   "capacity": 28154,
+   "opening_year": "2017",
+   "sources": {
+    "capacity": "https://en.wikipedia.org/w/index.php?title=List_of_football_stadiums_in_Turkey&oldid=1386438668",
+    "opening_year": "https://en.wikipedia.org/wiki/New_Sakarya_Atat%C3%BCrk_Stadium"
+   }
+  },
+  {
+   "external_key": "enwiki:New Malatya Stadium",
+   "subject_key": "yeni-malatya-stadyumu",
+   "deck": "stadiums-tr-1",
+   "title": "Yeni Malatya Stadyumu",
+   "subtitle": "Malatya · Yeni Malatyaspor",
+   "title_lang": "tr",
+   "popularity": 55,
+   "tags": [
+    "Ülke: Türkiye"
+   ],
+   "source_url": "https://en.wikipedia.org/wiki/New_Malatya_Stadium",
+   "capacity": 25745,
+   "opening_year": "2017",
+   "sources": {
+    "capacity": "https://en.wikipedia.org/w/index.php?title=List_of_football_stadiums_in_Turkey&oldid=1386438668",
+    "opening_year": "https://en.wikipedia.org/wiki/New_Malatya_Stadium"
+   }
+  },
+  {
+   "external_key": "enwiki:Gürsel Aksel Stadium",
+   "subject_key": "gursel-aksel-stadyumu",
+   "deck": "stadiums-tr-1",
+   "title": "Gürsel Aksel Stadyumu",
+   "subtitle": "İzmir · Göztepe",
+   "title_lang": "tr",
+   "popularity": 65,
+   "tags": [
+    "Ülke: Türkiye"
+   ],
+   "source_url": "https://en.wikipedia.org/wiki/G%C3%BCrsel_Aksel_Stadium",
+   "capacity": 23376,
+   "opening_year": "2020",
+   "sources": {
+    "capacity": "https://en.wikipedia.org/w/index.php?title=List_of_football_stadiums_in_Turkey&oldid=1386438668",
+    "opening_year": "https://en.wikipedia.org/wiki/G%C3%BCrsel_Aksel_Stadium"
+   }
+  },
+  {
+   "external_key": "enwiki:Eryaman Stadium",
+   "subject_key": "eryaman-stadyumu",
+   "deck": "stadiums-tr-1",
+   "title": "Eryaman Stadyumu",
+   "subtitle": "Ankara · Ankaragücü, Gençlerbirliği",
+   "title_lang": "tr",
+   "popularity": 65,
+   "tags": [
+    "Ülke: Türkiye"
+   ],
+   "source_url": "https://en.wikipedia.org/wiki/Eryaman_Stadium",
+   "capacity": 20560,
+   "opening_year": "2019",
+   "sources": {
+    "capacity": "https://en.wikipedia.org/w/index.php?title=List_of_football_stadiums_in_Turkey&oldid=1386438668",
+    "opening_year": "https://en.wikipedia.org/wiki/Eryaman_Stadium"
+   }
+  },
+  {
+   "external_key": "enwiki:Başakşehir Fatih Terim Stadium",
+   "subject_key": "basaksehir-fatih-terim-stadyumu",
+   "deck": "stadiums-tr-1",
+   "title": "Başakşehir Fatih Terim Stadyumu",
+   "subtitle": "İstanbul · Başakşehir",
+   "title_lang": "tr",
+   "popularity": 75,
+   "tags": [
+    "Ülke: Türkiye"
+   ],
+   "source_url": "https://en.wikipedia.org/wiki/Ba%C5%9Fak%C5%9Fehir_Fatih_Terim_Stadium",
+   "capacity": 17156,
+   "opening_year": "2014",
+   "sources": {
+    "capacity": "https://en.wikipedia.org/w/index.php?title=List_of_football_stadiums_in_Turkey&oldid=1386438668",
+    "opening_year": "https://en.wikipedia.org/wiki/Ba%C5%9Fak%C5%9Fehir_Fatih_Terim_Stadium"
+   }
+  },
+  {
+   "external_key": "enwiki:Rize City Stadium",
+   "subject_key": "rize-sehir-stadyumu",
+   "deck": "stadiums-tr-1",
+   "title": "Rize Şehir Stadyumu",
+   "subtitle": "Rize · Çaykur Rizespor",
+   "title_lang": "tr",
+   "popularity": 60,
+   "tags": [
+    "Ülke: Türkiye"
+   ],
+   "source_url": "https://en.wikipedia.org/wiki/Rize_City_Stadium",
+   "capacity": 15332,
+   "opening_year": "2009",
+   "sources": {
+    "capacity": "https://en.wikipedia.org/w/index.php?title=List_of_football_stadiums_in_Turkey&oldid=1386438668",
+    "opening_year": "https://en.wikipedia.org/wiki/Rize_City_Stadium"
+   }
+  },
+  {
+   "external_key": "enwiki:Centennial Atatürk Stadium",
+   "subject_key": "timsah-park",
+   "deck": "stadiums-tr-2",
+   "title": "Timsah Park",
+   "subtitle": "Bursa · Bursaspor",
+   "title_lang": "tr",
+   "popularity": 70,
+   "tags": [
+    "Ülke: Türkiye"
+   ],
+   "source_url": "https://en.wikipedia.org/wiki/Centennial_Atat%C3%BCrk_Stadium",
+   "capacity": 43361,
+   "opening_year": "2015",
+   "sources": {
+    "capacity": "https://en.wikipedia.org/w/index.php?title=List_of_football_stadiums_in_Turkey&oldid=1386438668",
+    "opening_year": "https://en.wikipedia.org/wiki/Centennial_Atat%C3%BCrk_Stadium"
+   }
+  },
+  {
+   "external_key": "enwiki:Konya Metropolitan Municipality Stadium",
+   "subject_key": "konya-buyuksehir-stadyumu",
+   "deck": "stadiums-tr-2",
+   "title": "Konya Büyükşehir Stadyumu",
+   "subtitle": "Konya · Konyaspor",
+   "title_lang": "tr",
+   "popularity": 65,
+   "tags": [
+    "Ülke: Türkiye"
+   ],
+   "source_url": "https://en.wikipedia.org/wiki/Konya_Metropolitan_Municipality_Stadium",
+   "capacity": 41600,
+   "opening_year": "2014",
+   "sources": {
+    "capacity": "https://en.wikipedia.org/w/index.php?title=List_of_football_stadiums_in_Turkey&oldid=1386438668",
+    "opening_year": "https://en.wikipedia.org/wiki/Konya_Metropolitan_Municipality_Stadium"
+   }
+  },
+  {
+   "external_key": "enwiki:Samsun 19 May Stadium",
+   "subject_key": "samsun-19-mayis-stadyumu",
+   "deck": "stadiums-tr-2",
+   "title": "Samsun 19 Mayıs Stadyumu",
+   "subtitle": "Samsun · Samsunspor",
+   "title_lang": "tr",
+   "popularity": 65,
+   "tags": [
+    "Ülke: Türkiye"
+   ],
+   "source_url": "https://en.wikipedia.org/wiki/Samsun_19_May_Stadium",
+   "capacity": 34303,
+   "opening_year": "2017",
+   "sources": {
+    "capacity": "https://en.wikipedia.org/w/index.php?title=List_of_football_stadiums_in_Turkey&oldid=1386438668",
+    "opening_year": "https://en.wikipedia.org/wiki/Samsun_19_May_Stadium"
+   }
+  },
+  {
+   "external_key": "enwiki:New Eskişehir Stadium",
+   "subject_key": "yeni-eskisehir-stadyumu",
+   "deck": "stadiums-tr-2",
+   "title": "Yeni Eskişehir Stadyumu",
+   "subtitle": "Eskişehir · Eskişehirspor",
+   "title_lang": "tr",
+   "popularity": 55,
+   "tags": [
+    "Ülke: Türkiye"
+   ],
+   "source_url": "https://en.wikipedia.org/wiki/New_Eski%C5%9Fehir_Stadium",
+   "capacity": 32500,
+   "opening_year": "2016",
+   "sources": {
+    "capacity": "https://en.wikipedia.org/w/index.php?title=List_of_football_stadiums_in_Turkey&oldid=1386438668",
+    "opening_year": "https://en.wikipedia.org/wiki/New_Eski%C5%9Fehir_Stadium"
+   }
+  },
+  {
+   "external_key": "enwiki:Gaziantep Stadium",
+   "subject_key": "gaziantep-stadyumu",
+   "deck": "stadiums-tr-2",
+   "title": "Gaziantep Stadyumu",
+   "subtitle": "Gaziantep · Gaziantep FK",
+   "title_lang": "tr",
+   "popularity": 55,
+   "tags": [
+    "Ülke: Türkiye"
+   ],
+   "source_url": "https://en.wikipedia.org/wiki/Gaziantep_Stadium",
+   "capacity": 30320,
+   "opening_year": "2017",
+   "sources": {
+    "capacity": "https://en.wikipedia.org/w/index.php?title=List_of_football_stadiums_in_Turkey&oldid=1386438668",
+    "opening_year": "https://en.wikipedia.org/wiki/Gaziantep_Stadium"
+   }
+  },
+  {
+   "external_key": "enwiki:New Sivas 4 September Stadium",
+   "subject_key": "yeni-4-eylul-stadyumu",
+   "deck": "stadiums-tr-2",
+   "title": "Yeni 4 Eylül Stadyumu",
+   "subtitle": "Sivas · Sivasspor",
+   "title_lang": "tr",
+   "popularity": 55,
+   "tags": [
+    "Ülke: Türkiye"
+   ],
+   "source_url": "https://en.wikipedia.org/wiki/New_Sivas_4_September_Stadium",
+   "capacity": 27817,
+   "opening_year": "2016",
+   "sources": {
+    "capacity": "https://en.wikipedia.org/w/index.php?title=List_of_football_stadiums_in_Turkey&oldid=1386438668",
+    "opening_year": "https://en.wikipedia.org/wiki/New_Sivas_4_September_Stadium"
+   }
+  },
+  {
+   "external_key": "enwiki:Mersin Stadium",
+   "subject_key": "mersin-stadyumu",
+   "deck": "stadiums-tr-2",
+   "title": "Mersin Stadyumu",
+   "subtitle": "Mersin · Mersin İdmanyurdu",
+   "title_lang": "tr",
+   "popularity": 50,
+   "tags": [
+    "Ülke: Türkiye"
+   ],
+   "source_url": "https://en.wikipedia.org/wiki/Mersin_Stadium",
+   "capacity": 25497,
+   "opening_year": "2013",
+   "sources": {
+    "capacity": "https://en.wikipedia.org/w/index.php?title=List_of_football_stadiums_in_Turkey&oldid=1386438668",
+    "opening_year": "https://en.wikipedia.org/wiki/Mersin_Stadium"
+   }
+  },
+  {
+   "external_key": "enwiki:Çotanak Sports Complex",
+   "subject_key": "cotanak-stadyumu",
+   "deck": "stadiums-tr-2",
+   "title": "Çotanak Stadyumu",
+   "subtitle": "Giresun · Giresunspor",
+   "title_lang": "tr",
+   "popularity": 50,
+   "tags": [
+    "Ülke: Türkiye"
+   ],
+   "source_url": "https://en.wikipedia.org/wiki/%C3%87otanak_Sports_Complex",
+   "capacity": 21166,
+   "opening_year": "2021",
+   "sources": {
+    "capacity": "https://en.wikipedia.org/w/index.php?title=List_of_football_stadiums_in_Turkey&oldid=1386438668",
+    "opening_year": "https://en.wikipedia.org/wiki/%C3%87otanak_Sports_Complex"
+   }
+  },
+  {
+   "external_key": "enwiki:Denizli Atatürk Stadium",
+   "subject_key": "denizli-ataturk-stadyumu",
+   "deck": "stadiums-tr-2",
+   "title": "Denizli Atatürk Stadyumu",
+   "subtitle": "Denizli · Denizlispor",
+   "title_lang": "tr",
+   "popularity": 50,
+   "tags": [
+    "Ülke: Türkiye"
+   ],
+   "source_url": "https://en.wikipedia.org/wiki/Denizli_Atat%C3%BCrk_Stadium",
+   "capacity": 18745,
+   "opening_year": "1950",
+   "sources": {
+    "capacity": "https://en.wikipedia.org/w/index.php?title=List_of_football_stadiums_in_Turkey&oldid=1386438668",
+    "opening_year": "https://en.wikipedia.org/wiki/Denizli_Atat%C3%BCrk_Stadium"
+   }
+  },
+  {
+   "external_key": "enwiki:Osmanlı Stadium",
+   "subject_key": "osmanli-stadyumu",
+   "deck": "stadiums-tr-2",
+   "title": "Osmanlı Stadyumu (Yenikent)",
+   "subtitle": "Ankara · Ankaraspor",
+   "title_lang": "tr",
+   "popularity": 45,
+   "tags": [
+    "Ülke: Türkiye"
+   ],
+   "source_url": "https://en.wikipedia.org/wiki/Osmanl%C4%B1_Stadium",
+   "capacity": 18029,
+   "opening_year": "1974",
+   "sources": {
+    "capacity": "https://en.wikipedia.org/w/index.php?title=List_of_football_stadiums_in_Turkey&oldid=1386438668",
+    "opening_year": "https://en.wikipedia.org/wiki/Osmanl%C4%B1_Stadium"
+   }
+  },
+  {
+   "external_key": "enwiki:Manisa 19 May Stadium",
+   "subject_key": "manisa-19-mayis-stadyumu",
+   "deck": "stadiums-tr-2",
+   "title": "Manisa 19 Mayıs Stadyumu",
+   "subtitle": "Manisa · Manisa FK",
+   "title_lang": "tr",
+   "popularity": 45,
+   "tags": [
+    "Ülke: Türkiye"
+   ],
+   "source_url": "https://en.wikipedia.org/wiki/Manisa_19_May_Stadium",
+   "capacity": 16066,
+   "opening_year": "1974",
+   "sources": {
+    "capacity": "https://en.wikipedia.org/w/index.php?title=List_of_football_stadiums_in_Turkey&oldid=1386438668",
+    "opening_year": "https://en.wikipedia.org/wiki/Manisa_19_May_Stadium"
+   }
+  },
+  {
+   "external_key": "enwiki:Spor Toto Akhisar Stadium",
+   "subject_key": "akhisar-stadyumu",
+   "deck": "stadiums-tr-2",
+   "title": "Akhisar Stadyumu",
+   "subtitle": "Akhisar · Akhisarspor",
+   "title_lang": "tr",
+   "popularity": 45,
+   "tags": [
+    "Ülke: Türkiye"
+   ],
+   "source_url": "https://en.wikipedia.org/wiki/Spor_Toto_Akhisar_Stadium",
+   "capacity": 12139,
+   "opening_year": "2018",
+   "sources": {
+    "capacity": "https://en.wikipedia.org/w/index.php?title=List_of_football_stadiums_in_Turkey&oldid=1386438668",
+    "opening_year": "https://en.wikipedia.org/wiki/Spor_Toto_Akhisar_Stadium"
+   }
+  },
+  {
+   "external_key": "enwiki:Wembley Stadium",
+   "subject_key": "wembley",
+   "deck": "stadiums-world-1",
+   "title": "Wembley",
+   "subtitle": "Londra · İngiltere milli takımı",
+   "title_lang": "tr",
+   "popularity": 90,
+   "tags": [
+    "Ülke: İngiltere"
+   ],
+   "source_url": "https://en.wikipedia.org/wiki/Wembley_Stadium",
+   "capacity": 90000,
+   "opening_year": "2007",
+   "sources": {
+    "capacity": "https://en.wikipedia.org/w/index.php?title=List_of_association_football_stadiums_by_capacity&oldid=1389775662",
+    "opening_year": "https://en.wikipedia.org/wiki/Wembley_Stadium"
+   }
+  },
+  {
+   "external_key": "enwiki:Estadio Azteca",
+   "subject_key": "estadio-azteca",
+   "deck": "stadiums-world-1",
+   "title": "Estadio Azteca",
+   "subtitle": "Mexico City · Club América",
+   "title_lang": "tr",
+   "popularity": 70,
+   "tags": [
+    "Ülke: Meksika"
+   ],
+   "source_url": "https://en.wikipedia.org/wiki/Estadio_Azteca",
+   "capacity": 87523,
+   "opening_year": "1966",
+   "sources": {
+    "capacity": "https://en.wikipedia.org/w/index.php?title=List_of_association_football_stadiums_by_capacity&oldid=1389775662",
+    "opening_year": "https://en.wikipedia.org/wiki/Estadio_Azteca"
+   }
+  },
+  {
+   "external_key": "enwiki:Bernabéu (stadium)",
+   "subject_key": "santiago-bernabeu",
+   "deck": "stadiums-world-1",
+   "title": "Santiago Bernabéu",
+   "subtitle": "Madrid · Real Madrid",
+   "title_lang": "tr",
+   "popularity": 95,
+   "tags": [
+    "Ülke: İspanya"
+   ],
+   "source_url": "https://en.wikipedia.org/wiki/Bernab%C3%A9u_(stadium)",
+   "capacity": 83186,
+   "opening_year": "1947",
+   "sources": {
+    "capacity": "https://en.wikipedia.org/w/index.php?title=List_of_association_football_stadiums_by_capacity&oldid=1389775662",
+    "opening_year": "https://en.wikipedia.org/wiki/Bernab%C3%A9u_(stadium)"
+   }
+  },
+  {
+   "external_key": "enwiki:San Siro",
+   "subject_key": "san-siro",
+   "deck": "stadiums-world-1",
+   "title": "San Siro",
+   "subtitle": "Milano · Milan, Inter",
+   "title_lang": "tr",
+   "popularity": 88,
+   "tags": [
+    "Ülke: İtalya"
+   ],
+   "source_url": "https://en.wikipedia.org/wiki/San_Siro",
+   "capacity": 80018,
+   "opening_year": "1926",
+   "sources": {
+    "capacity": "https://en.wikipedia.org/w/index.php?title=List_of_association_football_stadiums_by_capacity&oldid=1389775662",
+    "opening_year": "https://en.wikipedia.org/wiki/San_Siro"
+   }
+  },
+  {
+   "external_key": "enwiki:Old Trafford",
+   "subject_key": "old-trafford",
+   "deck": "stadiums-world-1",
+   "title": "Old Trafford",
+   "subtitle": "Manchester · Manchester United",
+   "title_lang": "tr",
+   "popularity": 90,
+   "tags": [
+    "Ülke: İngiltere"
+   ],
+   "source_url": "https://en.wikipedia.org/wiki/Old_Trafford",
+   "capacity": 76000,
+   "opening_year": "1910",
+   "sources": {
+    "capacity": "https://en.wikipedia.org/w/index.php?title=List_of_association_football_stadiums_by_capacity&oldid=1389775662",
+    "opening_year": "https://en.wikipedia.org/wiki/Old_Trafford"
+   }
+  },
+  {
+   "external_key": "enwiki:Stadio Olimpico",
+   "subject_key": "stadio-olimpico",
+   "deck": "stadiums-world-1",
+   "title": "Stadio Olimpico",
+   "subtitle": "Roma · Roma, Lazio",
+   "title_lang": "tr",
+   "popularity": 75,
+   "tags": [
+    "Ülke: İtalya"
+   ],
+   "source_url": "https://en.wikipedia.org/wiki/Stadio_Olimpico",
+   "capacity": 72698,
+   "opening_year": "1953",
+   "sources": {
+    "capacity": "https://en.wikipedia.org/w/index.php?title=List_of_association_football_stadiums_by_capacity&oldid=1389775662",
+    "opening_year": "https://en.wikipedia.org/wiki/Stadio_Olimpico"
+   }
+  },
+  {
+   "external_key": "enwiki:Estádio da Luz",
+   "subject_key": "estadio-da-luz",
+   "deck": "stadiums-world-1",
+   "title": "Estádio da Luz",
+   "subtitle": "Lizbon · Benfica",
+   "title_lang": "tr",
+   "popularity": 70,
+   "tags": [
+    "Ülke: Portekiz"
+   ],
+   "source_url": "https://en.wikipedia.org/wiki/Est%C3%A1dio_da_Luz",
+   "capacity": 68100,
+   "opening_year": "2003",
+   "sources": {
+    "capacity": "https://en.wikipedia.org/w/index.php?title=List_of_association_football_stadiums_by_capacity&oldid=1389775662",
+    "opening_year": "https://en.wikipedia.org/wiki/Est%C3%A1dio_da_Luz"
+   }
+  },
+  {
+   "external_key": "enwiki:Anfield",
+   "subject_key": "anfield",
+   "deck": "stadiums-world-1",
+   "title": "Anfield",
+   "subtitle": "Liverpool · Liverpool",
+   "title_lang": "tr",
+   "popularity": 90,
+   "tags": [
+    "Ülke: İngiltere"
+   ],
+   "source_url": "https://en.wikipedia.org/wiki/Anfield",
+   "capacity": 61276,
+   "opening_year": "1884",
+   "sources": {
+    "capacity": "https://en.wikipedia.org/w/index.php?title=List_of_association_football_stadiums_by_capacity&oldid=1389775662",
+    "opening_year": "https://en.wikipedia.org/wiki/Anfield"
+   }
+  },
+  {
+   "external_key": "enwiki:La Bombonera",
+   "subject_key": "la-bombonera",
+   "deck": "stadiums-world-1",
+   "title": "La Bombonera",
+   "subtitle": "Buenos Aires · Boca Juniors",
+   "title_lang": "tr",
+   "popularity": 70,
+   "tags": [
+    "Ülke: Arjantin"
+   ],
+   "source_url": "https://en.wikipedia.org/wiki/La_Bombonera",
+   "capacity": 57200,
+   "opening_year": "1940",
+   "sources": {
+    "capacity": "https://en.wikipedia.org/w/index.php?title=List_of_association_football_stadiums_by_capacity&oldid=1389775662",
+    "opening_year": "https://en.wikipedia.org/wiki/La_Bombonera"
+   }
+  },
+  {
+   "external_key": "enwiki:Johan Cruyff Arena",
+   "subject_key": "johan-cruijff-arena",
+   "deck": "stadiums-world-1",
+   "title": "Johan Cruijff Arena",
+   "subtitle": "Amsterdam · Ajax",
+   "title_lang": "tr",
+   "popularity": 72,
+   "tags": [
+    "Ülke: Hollanda"
+   ],
+   "source_url": "https://en.wikipedia.org/wiki/Johan_Cruyff_Arena",
+   "capacity": 54990,
+   "opening_year": "1996",
+   "sources": {
+    "capacity": "https://en.wikipedia.org/w/index.php?title=List_of_association_football_stadiums_by_capacity&oldid=1389775662",
+    "opening_year": "https://en.wikipedia.org/wiki/Johan_Cruyff_Arena"
+   }
+  },
+  {
+   "external_key": "enwiki:Parc des Princes",
+   "subject_key": "parc-des-princes",
+   "deck": "stadiums-world-1",
+   "title": "Parc des Princes",
+   "subtitle": "Paris · Paris Saint-Germain",
+   "title_lang": "tr",
+   "popularity": 80,
+   "tags": [
+    "Ülke: Fransa"
+   ],
+   "source_url": "https://en.wikipedia.org/wiki/Parc_des_Princes",
+   "capacity": 48712,
+   "opening_year": "1897",
+   "sources": {
+    "capacity": "https://en.wikipedia.org/w/index.php?title=List_of_association_football_stadiums_by_capacity&oldid=1389775662",
+    "opening_year": "https://en.wikipedia.org/wiki/Parc_des_Princes"
+   }
+  },
+  {
+   "external_key": "enwiki:Stamford Bridge (stadium)",
+   "subject_key": "stamford-bridge",
+   "deck": "stadiums-world-1",
+   "title": "Stamford Bridge",
+   "subtitle": "Londra · Chelsea",
+   "title_lang": "tr",
+   "popularity": 85,
+   "tags": [
+    "Ülke: İngiltere"
+   ],
+   "source_url": "https://en.wikipedia.org/wiki/Stamford_Bridge_(stadium)",
+   "capacity": 41663,
+   "opening_year": "1877",
+   "sources": {
+    "capacity": "https://en.wikipedia.org/w/index.php?title=List_of_association_football_stadiums_by_capacity&oldid=1389775662",
+    "opening_year": "https://en.wikipedia.org/wiki/Stamford_Bridge_(stadium)"
+   }
+  },
+  {
+   "external_key": "enwiki:Estadio Monumental (Buenos Aires)",
+   "subject_key": "estadio-monumental-buenos-aires",
+   "deck": "stadiums-world-2",
+   "title": "Estadio Monumental",
+   "subtitle": "Buenos Aires · River Plate",
+   "title_lang": "tr",
+   "popularity": 60,
+   "tags": [
+    "Ülke: Arjantin"
+   ],
+   "source_url": "https://en.wikipedia.org/wiki/Estadio_Monumental_(Buenos_Aires)",
+   "capacity": 85018,
+   "opening_year": "1938",
+   "sources": {
+    "capacity": "https://en.wikipedia.org/w/index.php?title=List_of_association_football_stadiums_by_capacity&oldid=1389775662",
+    "opening_year": "https://en.wikipedia.org/wiki/Estadio_Monumental_(Buenos_Aires)"
+   }
+  },
+  {
+   "external_key": "enwiki:Westfalenstadion",
+   "subject_key": "signal-iduna-park",
+   "deck": "stadiums-world-2",
+   "title": "Signal Iduna Park",
+   "subtitle": "Dortmund · Borussia Dortmund",
+   "title_lang": "tr",
+   "popularity": 85,
+   "tags": [
+    "Ülke: Almanya"
+   ],
+   "source_url": "https://en.wikipedia.org/wiki/Westfalenstadion",
+   "capacity": 81365,
+   "opening_year": "1974",
+   "sources": {
+    "capacity": "https://en.wikipedia.org/w/index.php?title=List_of_association_football_stadiums_by_capacity&oldid=1389775662",
+    "opening_year": "https://en.wikipedia.org/wiki/Westfalenstadion"
+   }
+  },
+  {
+   "external_key": "enwiki:Maracanã Stadium",
+   "subject_key": "maracana",
+   "deck": "stadiums-world-2",
+   "title": "Maracanã",
+   "subtitle": "Rio de Janeiro · Flamengo, Fluminense",
+   "title_lang": "tr",
+   "popularity": 80,
+   "tags": [
+    "Ülke: Brezilya"
+   ],
+   "source_url": "https://en.wikipedia.org/wiki/Maracan%C3%A3_Stadium",
+   "capacity": 78838,
+   "opening_year": "1950",
+   "sources": {
+    "capacity": "https://en.wikipedia.org/w/index.php?title=List_of_association_football_stadiums_by_capacity&oldid=1389775662",
+    "opening_year": "https://en.wikipedia.org/wiki/Maracan%C3%A3_Stadium"
+   }
+  },
+  {
+   "external_key": "enwiki:Allianz Arena",
+   "subject_key": "allianz-arena",
+   "deck": "stadiums-world-2",
+   "title": "Allianz Arena",
+   "subtitle": "Münih · Bayern Münih",
+   "title_lang": "tr",
+   "popularity": 88,
+   "tags": [
+    "Ülke: Almanya"
+   ],
+   "source_url": "https://en.wikipedia.org/wiki/Allianz_Arena",
+   "capacity": 75024,
+   "opening_year": "2005",
+   "sources": {
+    "capacity": "https://en.wikipedia.org/w/index.php?title=List_of_association_football_stadiums_by_capacity&oldid=1389775662",
+    "opening_year": "https://en.wikipedia.org/wiki/Allianz_Arena"
+   }
+  },
+  {
+   "external_key": "enwiki:Stade Vélodrome",
+   "subject_key": "stade-velodrome",
+   "deck": "stadiums-world-2",
+   "title": "Stade Vélodrome",
+   "subtitle": "Marsilya · Olympique de Marseille",
+   "title_lang": "tr",
+   "popularity": 65,
+   "tags": [
+    "Ülke: Fransa"
+   ],
+   "source_url": "https://en.wikipedia.org/wiki/Stade_V%C3%A9lodrome",
+   "capacity": 67394,
+   "opening_year": "1937",
+   "sources": {
+    "capacity": "https://en.wikipedia.org/w/index.php?title=List_of_association_football_stadiums_by_capacity&oldid=1389775662",
+    "opening_year": "https://en.wikipedia.org/wiki/Stade_V%C3%A9lodrome"
+   }
+  },
+  {
+   "external_key": "enwiki:Tottenham Hotspur Stadium",
+   "subject_key": "tottenham-hotspur-stadyumu",
+   "deck": "stadiums-world-2",
+   "title": "Tottenham Hotspur Stadyumu",
+   "subtitle": "Londra · Tottenham Hotspur",
+   "title_lang": "tr",
+   "popularity": 72,
+   "tags": [
+    "Ülke: İngiltere"
+   ],
+   "source_url": "https://en.wikipedia.org/wiki/Tottenham_Hotspur_Stadium",
+   "capacity": 62303,
+   "opening_year": "2019",
+   "sources": {
+    "capacity": "https://en.wikipedia.org/w/index.php?title=List_of_association_football_stadiums_by_capacity&oldid=1389775662",
+    "opening_year": "https://en.wikipedia.org/wiki/Tottenham_Hotspur_Stadium"
+   }
+  },
+  {
+   "external_key": "enwiki:Emirates Stadium",
+   "subject_key": "emirates-stadyumu",
+   "deck": "stadiums-world-2",
+   "title": "Emirates Stadyumu",
+   "subtitle": "Londra · Arsenal",
+   "title_lang": "tr",
+   "popularity": 82,
+   "tags": [
+    "Ülke: İngiltere"
+   ],
+   "source_url": "https://en.wikipedia.org/wiki/Emirates_Stadium",
+   "capacity": 60338,
+   "opening_year": "2006",
+   "sources": {
+    "capacity": "https://en.wikipedia.org/w/index.php?title=List_of_association_football_stadiums_by_capacity&oldid=1389775662",
+    "opening_year": "https://en.wikipedia.org/wiki/Emirates_Stadium"
+   }
+  },
+  {
+   "external_key": "enwiki:Volksparkstadion",
+   "subject_key": "volksparkstadion",
+   "deck": "stadiums-world-2",
+   "title": "Volksparkstadion",
+   "subtitle": "Hamburg · Hamburger SV",
+   "title_lang": "tr",
+   "popularity": 50,
+   "tags": [
+    "Ülke: Almanya"
+   ],
+   "source_url": "https://en.wikipedia.org/wiki/Volksparkstadion",
+   "capacity": 57030,
+   "opening_year": "1953",
+   "sources": {
+    "capacity": "https://en.wikipedia.org/w/index.php?title=List_of_association_football_stadiums_by_capacity&oldid=1389775662",
+    "opening_year": "https://en.wikipedia.org/wiki/Volksparkstadion"
+   }
+  },
+  {
+   "external_key": "enwiki:St James' Park",
+   "subject_key": "st-james-park",
+   "deck": "stadiums-world-2",
+   "title": "St James' Park",
+   "subtitle": "Newcastle · Newcastle United",
+   "title_lang": "tr",
+   "popularity": 65,
+   "tags": [
+    "Ülke: İngiltere"
+   ],
+   "source_url": "https://en.wikipedia.org/wiki/St_James'_Park",
+   "capacity": 52719,
+   "opening_year": "1892",
+   "sources": {
+    "capacity": "https://en.wikipedia.org/w/index.php?title=List_of_association_football_stadiums_by_capacity&oldid=1389775662",
+    "opening_year": "https://en.wikipedia.org/wiki/St_James'_Park"
+   }
+  },
+  {
+   "external_key": "enwiki:De Kuip",
+   "subject_key": "de-kuip",
+   "deck": "stadiums-world-2",
+   "title": "De Kuip",
+   "subtitle": "Rotterdam · Feyenoord",
+   "title_lang": "tr",
+   "popularity": 62,
+   "tags": [
+    "Ülke: Hollanda"
+   ],
+   "source_url": "https://en.wikipedia.org/wiki/De_Kuip",
+   "capacity": 51117,
+   "opening_year": "1937",
+   "sources": {
+    "capacity": "https://en.wikipedia.org/w/index.php?title=List_of_association_football_stadiums_by_capacity&oldid=1389775662",
+    "opening_year": "https://en.wikipedia.org/wiki/De_Kuip"
+   }
+  },
+  {
+   "external_key": "enwiki:Red Bull Arena (Leipzig)",
+   "subject_key": "red-bull-arena-leipzig",
+   "deck": "stadiums-world-2",
+   "title": "Red Bull Arena",
+   "subtitle": "Leipzig · RB Leipzig",
+   "title_lang": "tr",
+   "popularity": 60,
+   "tags": [
+    "Ülke: Almanya"
+   ],
+   "source_url": "https://en.wikipedia.org/wiki/Red_Bull_Arena_(Leipzig)",
+   "capacity": 44345,
+   "opening_year": "2004",
+   "sources": {
+    "capacity": "https://en.wikipedia.org/w/index.php?title=List_of_association_football_stadiums_by_capacity&oldid=1389775662",
+    "opening_year": "https://en.wikipedia.org/wiki/Red_Bull_Arena_(Leipzig)"
+   }
+  },
+  {
+   "external_key": "enwiki:Juventus Stadium",
+   "subject_key": "juventus-stadium",
+   "deck": "stadiums-world-2",
+   "title": "Allianz Stadium (Juventus)",
+   "subtitle": "Torino · Juventus",
+   "title_lang": "tr",
+   "popularity": 80,
+   "tags": [
+    "Ülke: İtalya"
+   ],
+   "source_url": "https://en.wikipedia.org/wiki/Juventus_Stadium",
+   "capacity": 41507,
+   "opening_year": "2011",
+   "sources": {
+    "capacity": "https://en.wikipedia.org/w/index.php?title=List_of_association_football_stadiums_by_capacity&oldid=1389775662",
+    "opening_year": "https://en.wikipedia.org/wiki/Juventus_Stadium"
+   }
+  }
+ ]
+}
