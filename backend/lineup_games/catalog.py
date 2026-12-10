@@ -206,6 +206,7 @@ def payload(user) -> dict:
         return {"slug": deck.slug, "name": deck.name, "cards": Deck.SIZE, "price": deck_price(deck, default),
                 "owned": deck.pk in owned, "attributes": attribute_rows(catalog.attributes[deck.pk]),
                 "topic": path[PLAY_LEVEL].name if len(path) > PLAY_LEVEL else "",
+                "added": deck.created_at.date().isoformat(),
                 "best": bests.get(deck.pk, {})}
 
     def category_row(category: Category, level: int) -> dict | None:
@@ -225,3 +226,20 @@ def payload(user) -> dict:
 
     roots = [category_row(c, 1) for c in catalog.categories.values() if c.parent_id is None]
     return {"deck_size": timeline.deck_size(), "play_level": PLAY_LEVEL, "categories": [c for c in roots if c]}
+
+
+def deck_preview(user, slug: str) -> dict | None:
+    """
+    A deck in the store: its path, attributes, price and the 12 card titles (alphabetical, never in value order;
+    values are revealed only by moves). None = not playable now.
+    """
+    catalog = load()
+    deck = next((d for d in catalog.decks if d.slug == slug), None)
+    if deck is None:
+        return None
+    titles = sorted(Card.objects.filter(deck=deck, status=Card.Status.APPROVED).values_list("title", flat=True))
+    return {"slug": deck.slug, "name": deck.name, "path": [c.name for c in catalog.path(deck)[:PLAY_LEVEL]],
+            "price": deck_price(deck), "owned": deck.pk in owned_ids(user, [deck]),
+            "attributes": [{"key": a.key, "name": a.name}
+                           for a in sorted(catalog.attributes[deck.pk].values(), key=lambda a: a.name)],
+            "cards": titles}

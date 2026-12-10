@@ -496,6 +496,13 @@ Rules: CLAUDE.md rule 8, `docs/CARDS_lineup.md`. Done in one go by request; push
   of a play category's deck list; restart icon on a running Timeline / Streak run. APK:
   `LineUp-test-2026-12-10b-rastgele.apk`. Then the "Oyna" button removed (Rastgele is the only start), records per played play category: `LineUp-test-2026-12-10c.apk`.
   Open: device test of the new catalog; a topic under several play categories; deck series display.
+- [x] **11.9b** Store redesign (2026-12-10 by request, design canvas 7RpUXBZZkpf1ADaVSPjbTD, option "C"): dark Plus
+  card first, "Yeni desteler" (4 decks, not owned first, newest), "Jeton al" (packs, ad, daily puzzle), footer price
+  line; "Tüm desteler" (`/home/store/decks`): search, main category chips, owned first, then for sale; a deck opens a
+  preview sheet (path, attributes, 12 card titles alphabetically, no values; buy) from `GET games/catalog/decks/<slug>/`;
+  catalog decks carry `added`. Home: Plus shown only as a "PLUS" badge on the energy bar. Jeton packs are not
+  defined in admin yet (`CoinProduct`). Not on the phone yet (no APK by request). `app_flow_test` still looks for
+  the old "Line Up Plus" title (obsolete with the demo data anyway).
 - [ ] **11.9** Play categories + topics (decided 2026-12-04, CLAUDE.md): backend (start run / catalog: an upper
   category picks a random play category, records per play category / topic / deck), admin publish check, mobile
   labels, engine tests. Model notes: play category = depth 3 (no flag; admin refuses decks above depth 3 and

@@ -79,6 +79,7 @@ class CatalogDeck {
     required this.attributes,
     required this.best,
     this.topic = '',
+    this.added = '',
   });
 
   factory CatalogDeck.fromJson(Map<String, dynamic> json) => CatalogDeck(
@@ -90,9 +91,13 @@ class CatalogDeck {
         attributes: _attributes(json),
         best: _best(json),
         topic: json['topic'] as String? ?? '',
+        added: json['added'] as String? ?? '',
       );
 
   final String slug;
+
+  /// ISO date the deck was added (store: "Yeni desteler").
+  final String added;
   final String name;
 
   /// The topic (4th level) the deck sits in, '' = right in the play category.

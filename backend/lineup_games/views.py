@@ -96,6 +96,18 @@ class CatalogView(APIView):
         return Response(catalog.payload(request.user))
 
 
+class CatalogDeckView(APIView):
+    """GET: one deck for the store preview: path, attributes, price, owned and its card titles (no values)."""
+
+    permission_classes = [IsLineupUser]
+
+    def get(self, request, slug):
+        data = catalog.deck_preview(request.user, slug)
+        if data is None:
+            raise NotFound("Deste bulunamadı.")
+        return Response(data)
+
+
 class GiftView(APIView):
     """POST: Plus daily jeton gift (409 plus_required / gift_claimed)."""
 
