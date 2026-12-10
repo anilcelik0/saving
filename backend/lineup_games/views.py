@@ -13,8 +13,12 @@ IsLineupUser = app_permission("lineup")
 
 class StartRunSerializer(serializers.Serializer):
     mode = serializers.ChoiceField(choices=Run.Mode.choices, default=Run.Mode.TIMELINE)
-    category = serializers.SlugField(required=False, default="", allow_blank=True, help_text="Catalog category")
-    deck = serializers.SlugField(required=False, default="", allow_blank=True, help_text="Catalog deck")
+    category = serializers.SlugField(required=False, default="", allow_blank=True,
+                                     help_text="Play category (3rd level); with random: the branch to pick from")
+    deck = serializers.SlugField(required=False, default="", allow_blank=True,
+                                 help_text="No longer playable alone (409 deck_play_removed)")
+    random = serializers.BooleanField(required=False, default=False,
+                                      help_text="A random play category (below category, or anywhere), paid decks too")
     attribute = serializers.SlugField(required=False, default="", allow_blank=True,
                                       help_text="With a category / deck: attribute key; empty = a random common one")
     custom_deck = serializers.UUIDField(required=False, allow_null=True, default=None, help_text="Own deck (Plus)")
@@ -52,8 +56,9 @@ class ProfileView(APIView):
 class RunListView(APIView):
     """
     GET ?mode=: the playing run of that mode (resume) + last finished runs.
-    POST {mode, category?, deck?, attribute?, custom_deck?}: new run for one energy point; without a scope = mixed
-    (409 no_energy, deck_locked, no_common_attribute, plus_required, not_enough_cards).
+    POST {mode, category?, random?, attribute?, custom_deck?}: new run for one energy point; without a category =
+    random (409 no_energy, deck_locked, not_play_category, deck_play_removed, no_common_attribute, plus_required,
+    not_enough_cards).
     """
 
     permission_classes = [IsLineupUser]
@@ -75,7 +80,8 @@ class RunListView(APIView):
         data = StartRunSerializer(data=request.data)
         data.is_valid(raise_exception=True)
         v = data.validated_data
-        run = services.start_run(request.user, v["mode"], v["category"], v["deck"], v["attribute"], v["custom_deck"])
+        run = services.start_run(request.user, v["mode"], v["category"], v["deck"], v["attribute"], v["custom_deck"],
+                                 v["random"])
         return Response(services.run_payload(run), status=status.HTTP_201_CREATED)
 
 

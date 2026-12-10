@@ -144,6 +144,8 @@ class Category(BaseModel):
                                verbose_name="üst kategori")
     emoji = models.CharField(max_length=8, blank=True)
     order = models.PositiveSmallIntegerField("sıra", default=0)
+    is_active = models.BooleanField("aktif", default=True, db_default=True,
+                                    help_text="Kapalıysa bu kategori ve altındaki her şey oyunda görünmez")
     is_demo = models.BooleanField("demo", default=False, help_text="Test verisi; yayından önce silinir")
 
     class Meta:
@@ -190,6 +192,8 @@ class Deck(BaseModel):
     price = models.PositiveIntegerField("fiyat (jeton)", null=True, blank=True,
                                         help_text="Boş = genel deste fiyatı (Jeton oranları), 0 = ücretsiz")
     is_published = models.BooleanField("yayında", default=False)
+    is_active = models.BooleanField("aktif", default=True, db_default=True,
+                                    help_text="Kapalıysa deste yayında olsa da oyunda görünmez")
     is_demo = models.BooleanField("demo", default=False, help_text="Test verisi; yayından önce silinir")
 
     class Meta:

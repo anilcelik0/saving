@@ -14,12 +14,12 @@ class MoveInline(admin.TabularInline):
 
 @admin.register(Run)
 class RunAdmin(admin.ModelAdmin):
-    list_display = ["created_at", "user", "mode", "attribute", "scope_category", "scope_deck", "custom_deck", "status",
+    list_display = ["created_at", "user", "mode", "attribute", "play_category", "scope_random", "scope_category", "scope_deck", "custom_deck", "status",
                     "score", "continues_used"]
     list_filter = ["mode", "status", "attribute"]
     search_fields = ["user__username", "seed"]
-    list_select_related = ["user", "attribute", "scope_category", "scope_deck", "custom_deck__owner"]
-    readonly_fields = ["user", "mode", "attribute", "scope_category", "scope_deck", "custom_deck", "sections", "seed", "deck", "line", "next_index",
+    list_select_related = ["user", "attribute", "play_category", "scope_category", "scope_deck", "custom_deck__owner"]
+    readonly_fields = ["user", "mode", "attribute", "play_category", "scope_random", "scope_category", "scope_deck", "custom_deck", "sections", "seed", "deck", "line", "next_index",
                        "target", "score", "continues_used", "status", "dealt_at", "finished_at", "created_at"]
     inlines = [MoveInline]
 

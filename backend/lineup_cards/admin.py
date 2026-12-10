@@ -160,8 +160,9 @@ class DeckInline(admin.TabularInline):
 
 @admin.register(Category)
 class CategoryAdmin(admin.ModelAdmin):
-    list_display = ["__str__", "slug", "order", "deck_count", "is_demo"]
-    list_editable = ["order"]
+    list_display = ["__str__", "slug", "order", "deck_count", "is_active", "is_demo"]
+    list_editable = ["order", "is_active"]
+    list_filter = ["is_active"]
     search_fields = ["name", "slug"]
     autocomplete_fields = ["parent"]
     prepopulated_fields = {"slug": ["name"]}
@@ -178,14 +179,17 @@ class CategoryAdmin(admin.ModelAdmin):
 
 @admin.register(Deck)
 class DeckAdmin(admin.ModelAdmin):
-    list_display = ["name", "category", "approved_count", "attribute_names", "price", "is_published", "is_demo"]
-    list_filter = ["is_published", "is_demo", "category"]
+    list_display = ["name", "category", "approved_count", "attribute_names", "price", "is_published", "is_active",
+                    "is_demo"]
+    list_editable = ["is_active"]
+    list_filter = ["is_active", "is_published", "is_demo", "category"]
     search_fields = ["name", "slug", "category__name"]
     autocomplete_fields = ["category", "attributes"]
     prepopulated_fields = {"slug": ["name"]}
     list_select_related = ["category__parent__parent"]
     readonly_fields = ["is_published", "review", "card_list"]
-    fields = ["category", "name", "slug", "order", "attributes", "price", "is_demo", "is_published", "review", "card_list"]
+    fields = ["category", "name", "slug", "order", "attributes", "price", "is_active", "is_demo", "is_published", "review",
+              "card_list"]
     actions = ["publish", "unpublish"]
 
     def get_queryset(self, request):

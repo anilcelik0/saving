@@ -136,11 +136,11 @@ def _spend_energy(user, now: datetime) -> None:
 
 
 # ---------------------------------------------------------------- runs
-def _new_run(user, mode: str, category: str, deck: str, attribute: str) -> Run:
+def _new_run(user, mode: str, category: str, deck: str, attribute: str, random: bool = False) -> Run:
     """Cards from the catalog scope, split evenly over its decks (Timeline) or all of them shuffled (Streak)."""
-    scope = catalog.resolve(user, category, deck, attribute)
-    run = Run(user=user, mode=mode, attribute=scope.attribute, scope_category=scope.category, scope_deck=scope.deck,
-              seed=secrets.token_hex(8))
+    scope = catalog.resolve(user, category, deck, attribute, random)
+    run = Run(user=user, mode=mode, attribute=scope.attribute, scope_category=scope.category,
+              play_category=scope.play_category, scope_random=scope.random, seed=secrets.token_hex(8))
     if mode == Run.Mode.TIMELINE:
         ids = allocate.allocate(run.seed, scope.root, timeline.deck_size())
     else:
@@ -173,14 +173,16 @@ def _dealt(run: Run, ids: list[str], sections: tuple[int, ...] | None = None) ->
 
 
 @transaction.atomic
-def start_run(user, mode: str, category: str = "", deck: str = "", attribute: str = "", custom_deck=None) -> Run:
+def start_run(user, mode: str, category: str = "", deck: str = "", attribute: str = "", custom_deck=None,
+              random: bool = False) -> Run:
     """
     New run for one energy point; a run of the same mode still being played is abandoned. Scope: an own deck (Plus),
-    a catalog deck or category the user owns decks of (with an optional attribute), else mixed (random).
+    a play category the user owns decks in (with an optional attribute), else random (below `category` if given).
     """
     if mode not in Run.Mode.values:
         raise GameConflict("Geçersiz mod.", code="unknown_mode")
-    run = _new_custom_run(user, mode, custom_deck) if custom_deck else _new_run(user, mode, category, deck, attribute)
+    run = (_new_custom_run(user, mode, custom_deck) if custom_deck
+           else _new_run(user, mode, category, deck, attribute, random))
     now = timezone.now()
     _spend_energy(user, now)
     Run.objects.filter(user=user, mode=mode, status=Run.Status.PLAYING, is_challenge=False).update(
@@ -190,7 +192,7 @@ def start_run(user, mode: str, category: str = "", deck: str = "", attribute: st
     return run
 
 
-RUN_RELATED = ("attribute", "scope_category", "scope_deck", "custom_deck")
+RUN_RELATED = ("attribute", "scope_category", "scope_deck", "custom_deck", "play_category")
 
 
 def locked_run(user, run_id) -> Run:
@@ -345,7 +347,14 @@ def _record_runs(user_id, mode: str):
 
 
 def _mixed(runs):
-    return runs.filter(scope_category__isnull=True, scope_deck__isnull=True)
+    """Random runs (anywhere or in a branch) and the mixed runs from before play categories."""
+    return runs.filter(Q(scope_random=True) | Q(scope_category__isnull=True, scope_deck__isnull=True))
+
+
+def _same_scope(runs, run: Run):
+    if run.scope_random:
+        return _mixed(runs)
+    return runs.filter(scope_random=False, scope_category_id=run.scope_category_id, scope_deck_id=run.scope_deck_id)
 
 
 def best_streak(user_id) -> int:
@@ -358,8 +367,7 @@ def best_of(run: Run) -> int:
     if run.custom_deck_id:
         runs = Run.objects.filter(user_id=run.user_id, mode=run.mode, custom_deck_id=run.custom_deck_id)
     else:
-        runs = _record_runs(run.user_id, run.mode).filter(scope_category_id=run.scope_category_id,
-                                                          scope_deck_id=run.scope_deck_id)
+        runs = _same_scope(_record_runs(run.user_id, run.mode), run)
     return runs.aggregate(best=Max("score"))["best"] or 0
 
 
@@ -367,8 +375,7 @@ def is_new_record(run: Run) -> bool:
     """Better than every other run of its scope (an equal score is not a record; challenges / own decks have none)."""
     if run.is_challenge or run.custom_deck_id or not run.score:
         return False
-    others = _record_runs(run.user_id, run.mode).filter(scope_category_id=run.scope_category_id,
-                                                        scope_deck_id=run.scope_deck_id).exclude(pk=run.pk)
+    others = _same_scope(_record_runs(run.user_id, run.mode), run).exclude(pk=run.pk)
     return not others.filter(score__gte=run.score).exists()
 
 
@@ -384,14 +391,26 @@ def _attribute_payload(run: Run) -> dict:
 
 
 def scope_payload(run: Run) -> dict | None:
-    """What the run was narrowed to ("Yeni tur" plays it again); None = mixed."""
+    """What the run was narrowed to ("Yeni tur" plays it again); None = mixed (before play categories)."""
     if run.custom_deck:
         return {"custom_deck": str(run.custom_deck_id), "name": run.custom_deck.name}
+    if run.scope_random:
+        return {"random": True, "category": run.scope_category.slug if run.scope_category else None,
+                "name": _play_name(run.play_category)}
     if run.scope_deck:
         return {"deck": run.scope_deck.slug, "attribute": run.attribute.key, "name": run.scope_deck.name}
     if run.scope_category:
-        return {"category": run.scope_category.slug, "attribute": run.attribute.key, "name": run.scope_category.name}
+        return {"category": run.scope_category.slug, "attribute": run.attribute.key,
+                "name": _play_name(run.scope_category)}
     return None
+
+
+def _play_name(category) -> str:
+    """Header of a play category run: "Tarih › Osmanlı" (main category › play category)."""
+    if category is None:
+        return ""
+    path = category.path()
+    return category.name if len(path) == 1 else f"{path[0].name} › {category.name}"
 
 
 def _played(run: Run) -> list[tuple[str, bool]]:

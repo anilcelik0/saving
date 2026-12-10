@@ -1,9 +1,11 @@
 """
-The catalog as the game sees it: which decks are playable, which ones a user owns, what a chosen scope (mixed /
-category / deck) plays, and the tree the client shows.
+The catalog as the game sees it: which decks are playable, which ones a user owns, what a chosen scope plays, and the
+tree the client shows.
 
-Owned = bought with jeton (DeckUnlock, for good) or free (price 0). Choosing a category or deck works on owned decks
-only; mixed play is random over every playable deck, paid ones too.
+Runs are played on a *play category* (the 3rd level of the tree, decided 2026-12-10): all the user's owned decks
+below it, mixed. Decks are bought one by one but never played alone. "Rastgele" picks a random play category (below
+the chosen branch, or anywhere) and plays all its decks, paid ones too. Owned = bought with jeton (DeckUnlock, for
+good) or free (price 0). Inactive categories (and everything below) and inactive decks are left out.
 """
 
 import secrets
@@ -21,6 +23,7 @@ from .errors import GameConflict
 from .models import DeckUnlock, Run
 
 SPEND_DECK = "lineup.deck"
+PLAY_LEVEL = 3  # main > group > play category > optional topic
 
 
 @dataclass
@@ -44,6 +47,18 @@ class Catalog:
     def below(self, category: Category) -> list[Deck]:
         return [d for d in self.decks if category in self.path(d)]
 
+    def play_category(self, deck: Deck) -> Category:
+        return self.path(deck)[PLAY_LEVEL - 1]
+
+    def play_categories(self, top: Category | None = None) -> list[Category]:
+        """Play categories with decks (below `top`, or all), in tree order."""
+        found = {}
+        for deck in self.decks:
+            if top is None or top in self.path(deck):
+                category = self.play_category(deck)
+                found[category.pk] = category
+        return list(found.values())
+
     def common_attributes(self, decks: list[Deck]) -> dict[str, Attribute]:
         """What every one of the decks can be played with."""
         if not decks:
@@ -62,6 +77,9 @@ def load() -> Catalog:
                  .values_list("card__deck_id", "attribute_id"))
     catalog = Catalog(categories={c.pk: c for c in Category.objects.all()})
     for deck in decks:
+        path = catalog.path(deck)
+        if not deck.is_active or len(path) < PLAY_LEVEL or not all(c.is_active for c in path):
+            continue
         attributes = {a.key: a for a in deck.attributes.all() if a.is_active and (deck.pk, a.pk) in valued}
         if attributes:
             catalog.decks.append(deck)
@@ -87,8 +105,9 @@ class Scope:
 
     attribute: Attribute
     root: Node
-    category: Category | None = None
-    deck: Deck | None = None
+    category: Category | None = None  # the chosen category (random: the branch it was chosen in, None = anywhere)
+    play_category: Category | None = None
+    random: bool = False
 
 
 def _tree(catalog: Catalog, decks: list[Deck], top: Category | None) -> Node:
@@ -108,52 +127,50 @@ def _tree(catalog: Catalog, decks: list[Deck], top: Category | None) -> Node:
     return build(top)
 
 
-def resolve(user, category_slug: str = "", deck_slug: str = "", attribute_key: str = "") -> Scope:
-    """The scope of a new run. Mixed: a random attribute over every deck that has it."""
-    catalog = load()
-    category = deck = None
+def resolve(user, category_slug: str = "", deck_slug: str = "", attribute_key: str = "",
+            random: bool = False) -> Scope:
+    """The scope of a new run: a play category with the user's decks, or a random one (no category = anywhere)."""
     if deck_slug:
-        deck = next((d for d in catalog.decks if d.slug == deck_slug), None)
-        if deck is None:
-            raise GameConflict("Böyle bir deste yok.", code="unknown_deck")
-        usable = [deck]
-    elif category_slug:
-        category = next((c for c in catalog.categories.values() if c.slug == category_slug), None)
-        if category is None:
+        raise GameConflict("Desteler tek başına oynanmaz; kategorisini seç.", code="deck_play_removed")
+    catalog = load()
+    category = None
+    if category_slug:
+        category = next((c for c in catalog.categories.values() if c.slug == category_slug and c.is_active), None)
+        if category is None or not catalog.below(category):
             raise GameConflict("Böyle bir kategori yok.", code="unknown_category")
-        usable = catalog.below(category)
-    else:
-        return _mixed(catalog)
-    owned = owned_ids(user, usable)
-    usable = [d for d in usable if d.pk in owned]
+    if random or category is None:
+        return _random(catalog, category)
+    if len(catalog.path(category)) != PLAY_LEVEL:
+        raise GameConflict("Buradan oynanmaz; alt kategorilerden birini seç.", code="not_play_category")
+    below = catalog.below(category)
+    owned = owned_ids(user, below)
+    usable = [d for d in below if d.pk in owned]
     if not usable:
-        raise GameConflict("Bu deste kilitli; jetonla açabilirsin." if deck else
-                           "Bu kategoride desten yok; jetonla açabilirsin.", code="deck_locked")
+        raise GameConflict("Bu kategoride desten yok; jetonla deste açabilir ya da rastgele oynayabilirsin.",
+                           code="deck_locked")
     attributes = catalog.common_attributes(usable)
     if attribute_key and attribute_key not in attributes:
         raise GameConflict("Bu seçimde böyle bir parametre yok.", code="unknown_attribute")
     if not attributes:
-        raise GameConflict("Bu kategorideki destelerin ortak parametresi yok; tek deste seç.", code="no_common_attribute")
+        raise GameConflict("Bu destelerin ortak parametresi yok.", code="no_common_attribute")
     attribute = attributes[attribute_key] if attribute_key else secrets.choice(list(attributes.values()))
-    top = catalog.categories[deck.category_id] if deck else category
-    return Scope(attribute, _tree(catalog, usable, top), category, deck)
+    return Scope(attribute, _tree(catalog, usable, category), category, category)
 
 
-def _mixed(catalog: Catalog) -> Scope:
-    by_key = defaultdict(list)
-    for deck in catalog.decks:
-        for key in catalog.attributes[deck.pk]:
-            by_key[key].append(deck)
-    if not by_key:
+def _random(catalog: Catalog, top: Category | None) -> Scope:
+    """A random play category below `top` (None = anywhere) with all its decks and a random common attribute."""
+    choices = [(c, catalog.below(c)) for c in catalog.play_categories(top)]
+    choices = [(c, decks) for c, decks in choices if catalog.common_attributes(decks)]
+    if not choices:
         raise GameConflict("Oynamak için yeterli kart yok.", code="not_enough_cards")
-    key = secrets.choice(sorted(by_key))
-    decks = by_key[key]
-    return Scope(catalog.attributes[decks[0].pk][key], _tree(catalog, decks, None))
+    category, decks = secrets.choice(choices)
+    attribute = secrets.choice(list(catalog.common_attributes(decks).values()))
+    return Scope(attribute, _tree(catalog, decks, category), top, category, random=True)
 
 
 def _bests(user) -> dict:
     """(category id or deck id) -> {mode: best score} of the user's own runs on that scope."""
-    rows = (Run.objects.filter(user=user, is_challenge=False, custom_deck__isnull=True)
+    rows = (Run.objects.filter(user=user, is_challenge=False, custom_deck__isnull=True, scope_random=False)
             .exclude(scope_category__isnull=True, scope_deck__isnull=True)
             .order_by().values_list("mode", "scope_category_id", "scope_deck_id").annotate(best=Max("score")))
     found = defaultdict(dict)
@@ -164,8 +181,8 @@ def _bests(user) -> dict:
 
 def payload(user) -> dict:
     """
-    The tree: categories (with their decks) and what can be played where. `attributes` of a category are common to the
-    owned decks below it; locked decks show their price.
+    The tree down to the play categories (3rd level). A play category lists every deck below it (topics flattened:
+    `topic`), owned ones first; its `attributes` are common to the owned ones. Locked decks show their price.
     """
     catalog = load()
     owned = owned_ids(user, catalog.decks)
@@ -176,22 +193,26 @@ def payload(user) -> dict:
         return [{"key": a.key, "name": a.name} for a in sorted(attributes.values(), key=lambda a: a.name)]
 
     def deck_row(deck: Deck) -> dict:
+        path = catalog.path(deck)
         return {"slug": deck.slug, "name": deck.name, "cards": Deck.SIZE, "price": deck_price(deck, default),
                 "owned": deck.pk in owned, "attributes": attribute_rows(catalog.attributes[deck.pk]),
+                "topic": path[PLAY_LEVEL].name if len(path) > PLAY_LEVEL else "",
                 "best": bests.get(deck.pk, {})}
 
-    def category_row(category: Category) -> dict | None:
+    def category_row(category: Category, level: int) -> dict | None:
         below = catalog.below(category)
         if not below:
             return None
         usable = [d for d in below if d.pk in owned]
-        children = [category_row(c) for c in catalog.categories.values() if c.parent_id == category.pk]
-        return {"slug": category.slug, "name": category.name, "emoji": category.emoji,
-                "decks_total": len(below), "decks_owned": len(usable),
-                "attributes": attribute_rows(catalog.common_attributes(usable)),
+        playable = level == PLAY_LEVEL
+        children = [] if playable else [category_row(c, level + 1) for c in catalog.categories.values()
+                                        if c.parent_id == category.pk]
+        return {"slug": category.slug, "name": category.name, "emoji": category.emoji, "level": level,
+                "playable": playable, "decks_total": len(below), "decks_owned": len(usable),
+                "attributes": attribute_rows(catalog.common_attributes(usable)) if playable else [],
                 "best": bests.get(category.pk, {}),
                 "children": [c for c in children if c],
-                "decks": [deck_row(d) for d in catalog.decks if d.category_id == category.pk]}
+                "decks": [deck_row(d) for d in sorted(below, key=lambda d: d.pk not in owned)] if playable else []}
 
-    roots = [category_row(c) for c in catalog.categories.values() if c.parent_id is None]
-    return {"deck_size": timeline.deck_size(), "categories": [c for c in roots if c]}
+    roots = [category_row(c, 1) for c in catalog.categories.values() if c.parent_id is None]
+    return {"deck_size": timeline.deck_size(), "play_level": PLAY_LEVEL, "categories": [c for c in roots if c]}
