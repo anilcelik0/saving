@@ -487,6 +487,12 @@ Rules: CLAUDE.md rule 8, `docs/CARDS_lineup.md`. Done in one go by request; push
   MIUI), purchases, Google sign-in (no client id in the build). Known: legal texts show raw markdown (5.5 / 9.3).
   Left on the server for 9.5: guests `guest-96c392ebaaf2` (97 jeton) and `guest-f1cfe07b36ad` (second player),
   `test_1796319639` (deletion pending until 2027-01-02); Plus of both players is off again.
+- [x] **11.9a** Play categories (2026-12-10 by request): runs only on a 3rd level category (owned decks) or
+  "Rastgele" (top of every category list, random play category below the branch, paid decks too); decks bought on
+  the play category page, never played alone; no free decks (the 12 price-0 decks reset); `Category.is_active` /
+  `Deck.is_active` switches in admin; `Run.scope_random` / `play_category`. Rolled-back live check: all 68 play
+  categories, random per branch, locks, inactive hiding. APK: `mobile_lineup/build/test-apk/LineUp-test-2026-12-10-kategoriler.apk`.
+  Open: device test of the new catalog; a topic under several play categories; deck series display.
 - [ ] **11.9** Play categories + topics (decided 2026-12-04, CLAUDE.md): backend (start run / catalog: an upper
   category picks a random play category, records per play category / topic / deck), admin publish check, mobile
   labels, engine tests. Model notes: play category = depth 3 (no flag; admin refuses decks above depth 3 and

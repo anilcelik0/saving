@@ -5,7 +5,7 @@ import '../home/home_data.dart';
 import 'catalog_data.dart';
 import 'catalog_page.dart';
 
-/// The start buttons of both modes: mixed play, or a chosen category / deck.
+/// The start buttons of both modes: random play, or a chosen play category.
 class StartButtons extends ConsumerWidget {
   const StartButtons({super.key, required this.mode, required this.busy, required this.onStart});
 
@@ -35,7 +35,7 @@ class StartButtons extends ConsumerWidget {
             if (scope != null) onStart(scope);
           },
           icon: const Icon(Icons.style_outlined),
-          label: const Text('Deste seçerek oyna'),
+          label: const Text('Kategori seçerek oyna'),
         ),
       ],
     );

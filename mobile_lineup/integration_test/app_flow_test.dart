@@ -254,12 +254,12 @@ void main() {
       await step('catalog: category, locked deck, deck run', () async {
         await backHome(t);
         await tapWait(t, find.text('Seri'), ms: 2500);
-        if (!has(find.text('Deste seçerek oyna'))) {
+        if (!has(find.text('Kategori seçerek oyna'))) {
           await finishStreak(t);
           await backHome(t);
           await tapWait(t, find.text('Seri'), ms: 2500);
         }
-        await tapWait(t, find.text('Deste seçerek oyna'), ms: 3000);
+        await tapWait(t, find.text('Kategori seçerek oyna'), ms: 3000);
         await waitFor(t, find.text('Deste seç'));
         await idle(t, 1500);
         await shot(t, '15_catalog');

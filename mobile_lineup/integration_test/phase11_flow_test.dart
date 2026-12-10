@@ -426,7 +426,7 @@ void main() {
       await step('own_streak', () async {
         await home(t);
         await tapWait(t, find.text('Seri'), ms: 2500);
-        await tapWait(t, find.text('Deste seçerek oyna'), ms: 2500);
+        await tapWait(t, find.text('Kategori seçerek oyna'), ms: 2500);
         await scrollTo(t, find.text('Uzun deste'));
         await shot(t, '30_catalog_own');
         await tapWait(t, find.text('Uzun deste'), ms: 3500);
@@ -503,7 +503,7 @@ void main() {
         await home(t);
         await tapWait(t, find.text('Zaman Çizgisi'), ms: 2500);
         if (has(find.text('Yeni tur'))) await go(t, '/home/timeline');
-        await tapWait(t, find.text('Deste seçerek oyna'), ms: 2500);
+        await tapWait(t, find.text('Kategori seçerek oyna'), ms: 2500);
         await shot(t, '60_catalog');
         await tapWait(t, find.text('Futbol'), ms: 900);
         await tapWait(t, find.text('Galatasaray'), ms: 900);
@@ -566,7 +566,7 @@ void main() {
         // streak: 3 hints and 3 swaps at most, 3 continues at most
         await home(t);
         await tapWait(t, find.text('Seri'), ms: 2500);
-        await tapWait(t, find.text('Deste seçerek oyna'), ms: 2500);
+        await tapWait(t, find.text('Kategori seçerek oyna'), ms: 2500);
         await tapWait(t, find.text('Futbol'), ms: 900);
         await shot(t, '80_category_all');
         await tapWait(t, find.byIcon(Icons.play_arrow).first, ms: 1500); // the whole category
@@ -611,8 +611,8 @@ void main() {
       await step('buy_deck', () async {
         await home(t);
         await tapWait(t, find.text('Zaman Çizgisi'), ms: 2500);
-        if (!has(find.text('Deste seçerek oyna'))) throw TestFailure('no start buttons: ${texts()}');
-        await tapWait(t, find.text('Deste seçerek oyna'), ms: 2500);
+        if (!has(find.text('Kategori seçerek oyna'))) throw TestFailure('no start buttons: ${texts()}');
+        await tapWait(t, find.text('Kategori seçerek oyna'), ms: 2500);
         await tapWait(t, find.text('Futbol'), ms: 900);
         await tapWait(t, find.text('Fenerbahçe'), ms: 900);
         await shot(t, '90_locked');

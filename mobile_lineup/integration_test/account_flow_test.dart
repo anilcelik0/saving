@@ -231,8 +231,8 @@ void main() {
           await go(t, '/home/daily');
           await shot(t, '284_daily');
           await go(t, '/home/timeline');
-          if (has(find.text('Deste seçerek oyna'))) {
-            await tapWait(t, find.text('Deste seçerek oyna'), ms: 2500);
+          if (has(find.text('Kategori seçerek oyna'))) {
+            await tapWait(t, find.text('Kategori seçerek oyna'), ms: 2500);
             await tapWait(t, find.text('Futbol'), ms: 900);
             await tapWait(t, find.text('Galatasaray'), ms: 900);
             await shot(t, '285_catalog');

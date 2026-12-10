@@ -10,8 +10,9 @@ import '../billing/coins_data.dart';
 import '../own_decks/own_decks_data.dart';
 import 'catalog_data.dart';
 
-/// Full-screen page: category → deck → attribute (or an own deck). Returns what to play, null when closed; the
-/// caller starts the run.
+/// Full-screen page: category → play category (3rd level) → attribute, "Rastgele" on top of every list, or an own
+/// deck. Decks are bought on the play category page but never played alone. Returns what to play, null when
+/// closed; the caller starts the run.
 Future<RunScope?> pickScope(BuildContext context, {required String mode}) => Navigator.of(context).push<RunScope>(
       MaterialPageRoute(fullscreenDialog: true, builder: (_) => CatalogPage(mode: mode)),
     );
@@ -134,7 +135,7 @@ class _CatalogPageState extends ConsumerState<CatalogPage> {
                     ),
                     const SizedBox(width: 12),
                     Expanded(
-                      child: Text(open == null ? 'Deste seç' : '${open.emoji.isEmpty ? '' : '${open.emoji} '}${open.name}',
+                      child: Text(open == null ? 'Kategori seç' : '${open.emoji.isEmpty ? '' : '${open.emoji} '}${open.name}',
                           style: display(20), maxLines: 1, overflow: TextOverflow.ellipsis),
                     ),
                   ],
@@ -161,17 +162,28 @@ class _CatalogPageState extends ConsumerState<CatalogPage> {
 
   List<Widget> _root(List<CatalogCategory> roots) => [
         const Text(
-          'Ücretsiz ve jetonla aldığın desteleri seçerek oynarsın. Karışık oyunda bütün desteler gelir.',
+          'Bir konu seç ya da rastgele oyna. Konuda aldığın desteler karışık gelir; rastgele oyunda bütün desteler gelir.',
           style: TextStyle(fontSize: 13, color: LU.muted, height: 1.4),
         ),
         const SizedBox(height: 12),
         if (roots.isEmpty)
           const Text('Şu an deste yok.')
         else
-          PanelGroup(children: [for (final c in roots) _categoryTile(c)]),
+          PanelGroup(children: [_randomTile(null), for (final c in roots) _categoryTile(c)]),
         const SectionTitle('Kendi destelerin'),
         const _OwnDecks(),
       ];
+
+  /// A random play category below [c] (null = anywhere), every deck in it, paid ones too.
+  Widget _randomTile(CatalogCategory? c) => ListTile(
+        leading: const Icon(Icons.shuffle, color: LU.accent),
+        title: const Text('Rastgele', style: TextStyle(fontWeight: FontWeight.w700)),
+        subtitle: Text(c == null ? 'Herhangi bir konu, bütün desteleriyle' : '${c.name} içinden bir konu'),
+        trailing: const Icon(Icons.play_arrow),
+        onTap: _busy
+            ? null
+            : () => Navigator.of(context).pop(RunScope(category: c?.slug, random: true, name: 'Rastgele')),
+      );
 
   Widget _categoryTile(CatalogCategory c) => ListTile(
         leading: c.emoji.isEmpty ? null : Text(c.emoji, style: const TextStyle(fontSize: 24)),
@@ -182,15 +194,15 @@ class _CatalogPageState extends ConsumerState<CatalogPage> {
       );
 
   List<Widget> _category(CatalogCategory c) {
+    if (!c.playable) {
+      return [PanelGroup(children: [_randomTile(c), for (final child in c.children) _categoryTile(child)])];
+    }
     final best = c.best[widget.mode];
     return [
-      // The whole category: its owned decks together.
+      // The play category: the owned decks in it together.
       if (c.decksOwned == 0)
-        const Text('Bu kategoride desten yok; bir deste alınca burayı seçerek oynayabilirsin.',
-            style: TextStyle(fontSize: 13, color: LU.muted))
-      else if (c.attributes.isEmpty)
-        const Text('Buradaki destelerin ortak parametresi yok; tek deste seç.',
-            style: TextStyle(fontSize: 13, color: LU.muted))
+        const Text('Bu konuda desten yok. Aşağıdan jetonla deste açabilir ya da rastgele oynayabilirsin.',
+            style: TextStyle(fontSize: 13, color: LU.muted, height: 1.4))
       else
         FilledButton.icon(
           onPressed: _busy
@@ -198,7 +210,7 @@ class _CatalogPageState extends ConsumerState<CatalogPage> {
               : () => _choose(c.attributes, (a) => RunScope(category: c.slug, attribute: a, name: c.name)),
           icon: const Icon(Icons.play_arrow),
           label: Text(
-            c.decksOwned == 1 ? '${c.name} · 1 destenden' : '${c.name} · ${c.decksOwned} destenden karışık',
+            c.decksOwned == 1 ? 'Oyna · 1 destenden' : 'Oyna · ${c.decksOwned} destenden karışık',
             maxLines: 1,
             overflow: TextOverflow.ellipsis,
           ),
@@ -208,29 +220,25 @@ class _CatalogPageState extends ConsumerState<CatalogPage> {
           padding: const EdgeInsets.only(top: 6),
           child: Text('Rekorun: $best', style: const TextStyle(fontSize: 13, color: LU.muted)),
         ),
-      if (c.children.isNotEmpty) ...[
-        const SizedBox(height: 14),
-        PanelGroup(children: [for (final child in c.children) _categoryTile(child)]),
-      ],
-      if (c.decks.isNotEmpty) ...[
-        const SectionTitle('Desteler'),
-        PanelGroup(children: [for (final d in c.decks) _deckTile(d)]),
-      ],
+      const SectionTitle('Desteler'),
+      PanelGroup(children: [for (final d in c.decks) _deckTile(d)]), // owned first (server order)
     ];
   }
 
+  /// Owned decks are listed; locked ones look passive, with their price to buy. A deck is never played alone.
   Widget _deckTile(CatalogDeck d) {
     final best = d.best[widget.mode];
-    return ListTile(
+    final info = ListTile(
       leading: Icon(d.owned ? Icons.style : Icons.lock_outline, color: d.owned ? LU.primary : LU.muted),
       title: Text(d.name, style: const TextStyle(fontWeight: FontWeight.w600)),
       subtitle: Text([
+        if (d.topic.isNotEmpty) d.topic,
         '${d.cards} kart',
         d.attributes.map((a) => a.name).join(', '),
         if (best != null) 'rekor $best',
       ].join(' · ')),
       trailing: d.owned
-          ? const Icon(Icons.play_arrow)
+          ? const Icon(Icons.check, color: LU.right)
           : MediaQuery.withClampedTextScaling(
               maxScaleFactor: 1,
               child: FilledButton.tonal(
@@ -240,12 +248,11 @@ class _CatalogPageState extends ConsumerState<CatalogPage> {
                 child: Text('${d.price} jeton'),
               ),
             ),
-      onTap: _busy
-          ? null
-          : d.owned
-              ? () => _choose(d.attributes, (a) => RunScope(deck: d.slug, attribute: a, name: d.name))
-              : () => _buy(d),
+      onTap: d.owned || _busy ? null : () => _buy(d),
     );
+    if (d.owned) return info;
+    // passive look for the text; the price stays tappable
+    return ListTileTheme.merge(textColor: LU.muted, child: info);
   }
 }
 
