@@ -355,8 +355,9 @@ def _mixed(runs):
 
 
 def _same_scope(runs, run: Run):
+    """Random runs: the record of the play category that was played (the overall one is best_streak)."""
     if run.scope_random:
-        return _mixed(runs)
+        return runs.filter(scope_random=True, play_category_id=run.play_category_id)
     return runs.filter(scope_random=False, scope_category_id=run.scope_category_id, scope_deck_id=run.scope_deck_id)
 
 

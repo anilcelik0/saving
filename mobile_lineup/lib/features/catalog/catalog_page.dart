@@ -34,35 +34,6 @@ class _CatalogPageState extends ConsumerState<CatalogPage> {
 
   void _back() => _path.isEmpty ? Navigator.of(context).pop() : setState(_path.removeLast);
 
-  /// Asks for the attribute when there are several, then returns the scope.
-  Future<void> _choose(List<CatalogAttribute> attributes, RunScope Function(String? attribute) scope) async {
-    if (attributes.length == 1) {
-      Navigator.of(context).pop(scope(attributes.first.key));
-      return;
-    }
-    final key = await showDialog<String>(
-      context: context,
-      builder: (context) => SimpleDialog(
-        title: const Text('Neye göre sıralansın?'),
-        children: [
-          for (final a in attributes)
-            SimpleDialogOption(
-              padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 14),
-              onPressed: () => Navigator.pop(context, a.key),
-              child: Text(a.name, style: const TextStyle(fontSize: 16, fontWeight: FontWeight.w600)),
-            ),
-          SimpleDialogOption(
-            padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 14),
-            onPressed: () => Navigator.pop(context, ''),
-            child: const Text('Rastgele', style: TextStyle(fontSize: 16, color: LU.muted)),
-          ),
-        ],
-      ),
-    );
-    if (key == null || !mounted) return;
-    Navigator.of(context).pop(scope(key.isEmpty ? null : key));
-  }
-
   Future<void> _buy(CatalogDeck deck) async {
     final balance = ref.read(coinsProvider).value?.balance;
     final ok = await showDialog<bool>(
@@ -229,22 +200,9 @@ class _CatalogPageState extends ConsumerState<CatalogPage> {
     }
     final best = c.best[widget.mode];
     return [
-      // The play category: the owned decks in it together.
       if (c.decksOwned == 0)
-        const Text('Bu konuda desten yok. Aşağıdan jetonla deste açabilir ya da rastgele oynayabilirsin.',
-            style: TextStyle(fontSize: 13, color: LU.muted, height: 1.4))
-      else
-        FilledButton.icon(
-          onPressed: _busy
-              ? null
-              : () => _choose(c.attributes, (a) => RunScope(category: c.slug, attribute: a, name: c.name)),
-          icon: const Icon(Icons.play_arrow),
-          label: Text(
-            c.decksOwned == 1 ? 'Oyna · 1 destenden' : 'Oyna · ${c.decksOwned} destenden karışık',
-            maxLines: 1,
-            overflow: TextOverflow.ellipsis,
-          ),
-        ),
+        const Text('Bu konuda henüz desten yok; jetonla deste açabilir ya da tüm destelerle rastgele oynayabilirsin.',
+            style: TextStyle(fontSize: 13, color: LU.muted, height: 1.4)),
       if (best != null)
         Padding(
           padding: const EdgeInsets.only(top: 6),

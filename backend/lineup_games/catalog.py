@@ -176,13 +176,15 @@ def _random(catalog: Catalog, top: Category | None, owned: set | None = None) ->
 
 
 def _bests(user) -> dict:
-    """(category id or deck id) -> {mode: best score} of the user's own runs on that scope."""
-    rows = (Run.objects.filter(user=user, is_challenge=False, custom_deck__isnull=True, scope_random=False)
-            .exclude(scope_category__isnull=True, scope_deck__isnull=True)
-            .order_by().values_list("mode", "scope_category_id", "scope_deck_id").annotate(best=Max("score")))
+    """(play category id or deck id) -> {mode: best score} of the user's own runs there (random ones included)."""
+    rows = (Run.objects.filter(user=user, is_challenge=False, custom_deck__isnull=True)
+            .exclude(scope_category__isnull=True, scope_deck__isnull=True, play_category__isnull=True)
+            .order_by().values_list("mode", "scope_random", "play_category_id", "scope_category_id", "scope_deck_id")
+            .annotate(best=Max("score")))
     found = defaultdict(dict)
-    for mode, category_id, deck_id, best in rows:
-        found[deck_id or category_id][mode] = best
+    for mode, random, play_id, category_id, deck_id, best in rows:
+        key = play_id if random else deck_id or category_id
+        found[key][mode] = max(best, found[key].get(mode, 0))
     return found
 
 

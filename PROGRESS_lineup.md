@@ -494,7 +494,7 @@ Rules: CLAUDE.md rule 8, `docs/CARDS_lineup.md`. Done in one go by request; push
   categories, random per branch, locks, inactive hiding. APK: `mobile_lineup/build/test-apk/LineUp-test-2026-12-10-kategoriler.apk`.
   Same day: "Rastgele" asks "Destelerim" / "Tüm desteler" (`owned_only`, `Run.random_owned`), sits as the first row
   of a play category's deck list; restart icon on a running Timeline / Streak run. APK:
-  `LineUp-test-2026-12-10b-rastgele.apk`.
+  `LineUp-test-2026-12-10b-rastgele.apk`. Then the "Oyna" button removed (Rastgele is the only start), records per played play category: `LineUp-test-2026-12-10c.apk`.
   Open: device test of the new catalog; a topic under several play categories; deck series display.
 - [ ] **11.9** Play categories + topics (decided 2026-12-04, CLAUDE.md): backend (start run / catalog: an upper
   category picks a random play category, records per play category / topic / deck), admin publish check, mobile
