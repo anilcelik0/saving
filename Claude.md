@@ -115,24 +115,21 @@ Planned later (decided in their phase): live race (Django Channels; see PROGRESS
      12 = 1 start + 8 to place + 3 spare for the swap joker. A run on a scope (mixed / category / deck) splits its 12
      cards evenly level by level over the tree (`engine/allocate.py`); the compared attribute is common to every
      usable deck of the scope. Streak shuffles all cards of the scope. No difficulty. Cards: `docs/CARDS_lineup.md`.
-   - **Play categories (decided 2026-12-04, not built yet):** the **3rd level** of the tree is always the *play
-     category* (main > group > play category > optional topic); a main category without a 3rd level is dropped. A play
-     category carries the common attribute(s); every deck below it has them (checked when a deck is published); no attribute is needed
-     across play categories. Below a play category optional *topics* (e.g. Savaşlar, Antlaşmalar) hold the decks; a
-     topic may add its own attributes on top and may sit under **several** play categories (shown in each, same decks;
-     its decks then carry the common attributes of every parent). A topic exists only with at least one full deck.
-     An upper category (or "Karışık oyna" from the root) picks a random play category with usable decks and plays all
-     its decks mixed on the common attribute (header "Tarih › Osmanlı"; a shared topic's decks counted once); a topic
-     or deck can also be chosen directly. Mixed from the root still includes paid decks. Records per play category,
-     topic and deck. A card is still in one deck only. This replaces the level-by-level split above.
-   - **Order of work (2026-12-04):** first finish card collection and the hierarchy (`docs/HIERARCHY_lineup.md`), then
-     update backend + mobile for play categories, then load the real decks into the DB.
+   - **Play categories (built 2026-12-10, `lineup_games/catalog.py`):** the **3rd level** of the tree is the *play
+     category* (main > group > play category > optional topic). Runs start only on a play category (the user's owned
+     decks in it, mixed, on a common attribute; header "Tarih › Osmanlı") or with **"Rastgele"**, which sits on top
+     of every category list and picks a random play category below that branch (root = anywhere) with all its decks,
+     paid ones too. Decks are bought one by one on the play category page (owned first, locked ones passive with
+     their price) but are **never played alone** (`deck_play_removed`). Records per play category; random runs share
+     the mixed record. Every deck below a play category has its common attribute(s). Not built yet: a topic under
+     several play categories. `Category.is_active` / `Deck.is_active` (admin list switches) hide a branch / deck.
    - **Deck series (decided 2026-12-04, not built yet):** a large set is stored as several 12-card decks under one name
      (e.g. İller = 6 × 12 + a last deck of 9); the player sees and buys one deck ("İller · 81 kart"); a run takes its
      cards evenly from all decks of the series. Only the last deck of a series may have fewer than 12 cards. Cards are
      spread over the decks at random (no neighbouring / similar cards in one deck).
-   - **Access:** decks are bought with jeton for good (price 0 = free). Choosing a category / deck / attribute works on owned
-     + free decks only; mixed play is random and includes paid decks. Plus opens no decks.
+   - **Access:** decks are bought with jeton for good. No free decks (2026-12-10: a player without decks plays
+     "Rastgele"). Choosing a play category / attribute works on owned decks only; random play includes paid decks.
+     Plus opens no decks.
    - **No lives:** a mistake stops the run; continue up to 3 times (`MAX_CONTINUES`; 1 jeton or a rewarded ad). Timeline puts
      the missed card in its place and it scores. **Jokers** (jeton, 3 each per run, both modes): show the place, swap
      the card.
