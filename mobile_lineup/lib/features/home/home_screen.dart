@@ -460,9 +460,9 @@ class _PlusTile extends StatelessWidget {
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    Text(active ? 'Line Up Plus açık' : 'Mağaza · Line Up Plus',
+                    Text(active ? 'Mağaza' : 'Mağaza · Line Up Plus',
                         style: const TextStyle(fontWeight: FontWeight.w700, fontSize: 15)),
-                    Text(active ? 'Jeton paketleri ve geçmiş' : 'Jeton paketleri · Plus: reklamsız, sınırsız',
+                    Text(active ? 'Desteler, jeton paketleri ve geçmiş' : 'Desteler, jeton · Plus: reklamsız, sınırsız',
                         style: const TextStyle(fontSize: 13, color: LU.muted)),
                   ],
                 ),

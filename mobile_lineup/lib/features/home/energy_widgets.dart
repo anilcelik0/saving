@@ -66,10 +66,10 @@ class _EnergyBadgeState extends ConsumerState<EnergyBadge> {
     final String title;
     final String subtitle;
     if (e.unlimited && e.plus) {
-      title = 'Sınırsız enerji · Plus';
+      title = 'Sınırsız enerji';
       subtitle = e.unlimitedSeconds == null
-          ? 'Line Up Plus açık'
-          : 'Plus: ${formatWait(e.left(e.unlimitedSeconds!, now))} kaldı';
+          ? 'Reklamsız · her gün jeton hediyesi'
+          : 'Dönem sonuna ${formatWait(e.left(e.unlimitedSeconds!, now))} kaldı';
     } else if (e.unlimited) {
       title = 'Sınırsız enerji';
       subtitle = 'Yeni oyunculara özel · ${formatWait(e.left(e.unlimitedSeconds ?? 0, now))} kaldı';
@@ -107,11 +107,33 @@ class _EnergyBadgeState extends ConsumerState<EnergyBadge> {
                 ],
               ),
             ),
+            if (e.plus) const PlusBadge(),
           ],
         ),
       ),
     );
   }
+}
+
+/// "PLUS" pill: the subscription is shown only here, at the end of the energy bar.
+class PlusBadge extends StatelessWidget {
+  const PlusBadge({super.key});
+
+  @override
+  Widget build(BuildContext context) => Container(
+        margin: const EdgeInsets.only(left: 8),
+        padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
+        decoration: BoxDecoration(color: LU.accent, borderRadius: BorderRadius.circular(12)),
+        child: const Row(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            Icon(Icons.workspace_premium, size: 15, color: Colors.white),
+            SizedBox(width: 4),
+            Text('PLUS',
+                style: TextStyle(color: Colors.white, fontSize: 12, fontWeight: FontWeight.w800, letterSpacing: 0.8)),
+          ],
+        ),
+      );
 }
 
 /// Shown when a start returns `no_energy`: +1 energy for a rewarded ad (granted by the server), a jeton refill or Plus.
