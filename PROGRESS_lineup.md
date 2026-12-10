@@ -492,6 +492,9 @@ Rules: CLAUDE.md rule 8, `docs/CARDS_lineup.md`. Done in one go by request; push
   the play category page, never played alone; no free decks (the 12 price-0 decks reset); `Category.is_active` /
   `Deck.is_active` switches in admin; `Run.scope_random` / `play_category`. Rolled-back live check: all 68 play
   categories, random per branch, locks, inactive hiding. APK: `mobile_lineup/build/test-apk/LineUp-test-2026-12-10-kategoriler.apk`.
+  Same day: "Rastgele" asks "Destelerim" / "Tüm desteler" (`owned_only`, `Run.random_owned`), sits as the first row
+  of a play category's deck list; restart icon on a running Timeline / Streak run. APK:
+  `LineUp-test-2026-12-10b-rastgele.apk`.
   Open: device test of the new catalog; a topic under several play categories; deck series display.
 - [ ] **11.9** Play categories + topics (decided 2026-12-04, CLAUDE.md): backend (start run / catalog: an upper
   category picks a random play category, records per play category / topic / deck), admin publish check, mobile

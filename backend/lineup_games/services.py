@@ -136,11 +136,13 @@ def _spend_energy(user, now: datetime) -> None:
 
 
 # ---------------------------------------------------------------- runs
-def _new_run(user, mode: str, category: str, deck: str, attribute: str, random: bool = False) -> Run:
+def _new_run(user, mode: str, category: str, deck: str, attribute: str, random: bool = False,
+             owned_only: bool = False) -> Run:
     """Cards from the catalog scope, split evenly over its decks (Timeline) or all of them shuffled (Streak)."""
-    scope = catalog.resolve(user, category, deck, attribute, random)
+    scope = catalog.resolve(user, category, deck, attribute, random, owned_only)
     run = Run(user=user, mode=mode, attribute=scope.attribute, scope_category=scope.category,
-              play_category=scope.play_category, scope_random=scope.random, seed=secrets.token_hex(8))
+              play_category=scope.play_category, scope_random=scope.random, random_owned=scope.owned_only,
+              seed=secrets.token_hex(8))
     if mode == Run.Mode.TIMELINE:
         ids = allocate.allocate(run.seed, scope.root, timeline.deck_size())
     else:
@@ -174,15 +176,16 @@ def _dealt(run: Run, ids: list[str], sections: tuple[int, ...] | None = None) ->
 
 @transaction.atomic
 def start_run(user, mode: str, category: str = "", deck: str = "", attribute: str = "", custom_deck=None,
-              random: bool = False) -> Run:
+              random: bool = False, owned_only: bool = False) -> Run:
     """
     New run for one energy point; a run of the same mode still being played is abandoned. Scope: an own deck (Plus),
-    a play category the user owns decks in (with an optional attribute), else random (below `category` if given).
+    a play category the user owns decks in (with an optional attribute), else random (below `category` if given;
+    `owned_only`: on the user's own decks).
     """
     if mode not in Run.Mode.values:
         raise GameConflict("Geçersiz mod.", code="unknown_mode")
     run = (_new_custom_run(user, mode, custom_deck) if custom_deck
-           else _new_run(user, mode, category, deck, attribute, random))
+           else _new_run(user, mode, category, deck, attribute, random, owned_only))
     now = timezone.now()
     _spend_energy(user, now)
     Run.objects.filter(user=user, mode=mode, status=Run.Status.PLAYING, is_challenge=False).update(
@@ -395,7 +398,8 @@ def scope_payload(run: Run) -> dict | None:
     if run.custom_deck:
         return {"custom_deck": str(run.custom_deck_id), "name": run.custom_deck.name}
     if run.scope_random:
-        return {"random": True, "category": run.scope_category.slug if run.scope_category else None,
+        return {"random": True, "owned_only": run.random_owned,
+                "category": run.scope_category.slug if run.scope_category else None,
                 "name": _play_name(run.play_category)}
     if run.scope_deck:
         return {"deck": run.scope_deck.slug, "attribute": run.attribute.key, "name": run.scope_deck.name}

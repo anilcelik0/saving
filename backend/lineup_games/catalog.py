@@ -4,7 +4,7 @@ tree the client shows.
 
 Runs are played on a *play category* (the 3rd level of the tree, decided 2026-12-10): all the user's owned decks
 below it, mixed. Decks are bought one by one but never played alone. "Rastgele" picks a random play category (below
-the chosen branch, or anywhere) and plays all its decks, paid ones too. Owned = bought with jeton (DeckUnlock, for
+the chosen branch, or anywhere) and plays all its decks, paid ones too, or only the user's own decks ("Destelerim"). Owned = bought with jeton (DeckUnlock, for
 good) or free (price 0). Inactive categories (and everything below) and inactive decks are left out.
 """
 
@@ -108,6 +108,7 @@ class Scope:
     category: Category | None = None  # the chosen category (random: the branch it was chosen in, None = anywhere)
     play_category: Category | None = None
     random: bool = False
+    owned_only: bool = False
 
 
 def _tree(catalog: Catalog, decks: list[Deck], top: Category | None) -> Node:
@@ -128,7 +129,7 @@ def _tree(catalog: Catalog, decks: list[Deck], top: Category | None) -> Node:
 
 
 def resolve(user, category_slug: str = "", deck_slug: str = "", attribute_key: str = "",
-            random: bool = False) -> Scope:
+            random: bool = False, owned_only: bool = False) -> Scope:
     """The scope of a new run: a play category with the user's decks, or a random one (no category = anywhere)."""
     if deck_slug:
         raise GameConflict("Desteler tek başına oynanmaz; kategorisini seç.", code="deck_play_removed")
@@ -139,7 +140,7 @@ def resolve(user, category_slug: str = "", deck_slug: str = "", attribute_key: s
         if category is None or not catalog.below(category):
             raise GameConflict("Böyle bir kategori yok.", code="unknown_category")
     if random or category is None:
-        return _random(catalog, category)
+        return _random(catalog, category, owned_ids(user, catalog.decks) if owned_only else None)
     if len(catalog.path(category)) != PLAY_LEVEL:
         raise GameConflict("Buradan oynanmaz; alt kategorilerden birini seç.", code="not_play_category")
     below = catalog.below(category)
@@ -157,15 +158,21 @@ def resolve(user, category_slug: str = "", deck_slug: str = "", attribute_key: s
     return Scope(attribute, _tree(catalog, usable, category), category, category)
 
 
-def _random(catalog: Catalog, top: Category | None) -> Scope:
-    """A random play category below `top` (None = anywhere) with all its decks and a random common attribute."""
-    choices = [(c, catalog.below(c)) for c in catalog.play_categories(top)]
-    choices = [(c, decks) for c, decks in choices if catalog.common_attributes(decks)]
+def _random(catalog: Catalog, top: Category | None, owned: set | None = None) -> Scope:
+    """
+    A random play category below `top` (None = anywhere; a play category itself = that one) with all its decks, or
+    only the owned ones (`owned` = their ids), and a random common attribute.
+    """
+    choices = [(c, [d for d in catalog.below(c) if owned is None or d.pk in owned])
+               for c in catalog.play_categories(top)]
+    choices = [(c, decks) for c, decks in choices if decks and catalog.common_attributes(decks)]
     if not choices:
+        if owned is not None:
+            raise GameConflict("Burada henüz desten yok; tüm destelerle oynayabilirsin.", code="no_owned_decks")
         raise GameConflict("Oynamak için yeterli kart yok.", code="not_enough_cards")
     category, decks = secrets.choice(choices)
     attribute = secrets.choice(list(catalog.common_attributes(decks).values()))
-    return Scope(attribute, _tree(catalog, decks, category), top, category, random=True)
+    return Scope(attribute, _tree(catalog, decks, category), top, category, random=True, owned_only=owned is not None)
 
 
 def _bests(user) -> dict:

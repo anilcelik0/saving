@@ -240,7 +240,19 @@ class _TimelineScreenState extends ConsumerState<TimelineScreen> with SingleTick
           children: [
             GameHeader(
               title: widget.challengeCode == null ? 'Zaman Çizgisi' : 'Meydan okuma',
-              trailing: run == null ? null : ContinueCoins(left: run.continuesLeft, max: run.maxContinues),
+              trailing: run == null
+                  ? null
+                  : Row(
+                      mainAxisSize: MainAxisSize.min,
+                      children: [
+                        ContinueCoins(left: run.continuesLeft, max: run.maxContinues),
+                        if (widget.runId == null && (run.isPlaying || run.canContinue)) ...[
+                          const SizedBox(width: 10),
+                          RestartRunButton(
+                              onRestart: () => ref.read(_provider.notifier).start(scope: run.scope)),
+                        ],
+                      ],
+                    ),
             ),
             Expanded(
               child: switch (async) {

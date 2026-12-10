@@ -143,6 +143,8 @@ class Run(BaseModel):
                                    verbose_name="deste")
     scope_random = models.BooleanField("rastgele", default=False, db_default=False,
                                        help_text="Random play category (below scope_category, or anywhere)")
+    random_owned = models.BooleanField("rastgele: destelerim", default=False, db_default=False,
+                                       help_text="Random run on the user's own decks only")
     play_category = models.ForeignKey(Category, on_delete=models.SET_NULL, null=True, blank=True, related_name="+",
                                       verbose_name="oyun kategorisi", help_text="The 3rd level category played")
     custom_deck = models.ForeignKey(CustomDeck, on_delete=models.CASCADE, null=True, blank=True, related_name="runs",

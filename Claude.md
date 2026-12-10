@@ -118,10 +118,11 @@ Planned later (decided in their phase): live race (Django Channels; see PROGRESS
    - **Play categories (built 2026-12-10, `lineup_games/catalog.py`):** the **3rd level** of the tree is the *play
      category* (main > group > play category > optional topic). Runs start only on a play category (the user's owned
      decks in it, mixed, on a common attribute; header "Tarih › Osmanlı") or with **"Rastgele"**, which sits on top
-     of every category list and picks a random play category below that branch (root = anywhere) with all its decks,
-     paid ones too. Decks are bought one by one on the play category page (owned first, locked ones passive with
+     of every category list (on a play category page: the first row of its deck list) and picks a random play
+     category below that branch (root = anywhere); the player then chooses "Destelerim" (own decks only, the ones
+     later playable offline) or "Tüm desteler" (paid ones too). Decks are bought one by one on the play category page (owned first, locked ones passive with
      their price) but are **never played alone** (`deck_play_removed`). Records per play category; random runs share
-     the mixed record. Every deck below a play category has its common attribute(s). Not built yet: a topic under
+     the mixed record. A run being played has a restart icon (same scope, new run). Every deck below a play category has its common attribute(s). Not built yet: a topic under
      several play categories. `Category.is_active` / `Deck.is_active` (admin list switches) hide a branch / deck.
    - **Deck series (decided 2026-12-04, not built yet):** a large set is stored as several 12-card decks under one name
      (e.g. İller = 6 × 12 + a last deck of 9); the player sees and buys one deck ("İller · 81 kart"); a run takes its

@@ -19,6 +19,8 @@ class StartRunSerializer(serializers.Serializer):
                                  help_text="No longer playable alone (409 deck_play_removed)")
     random = serializers.BooleanField(required=False, default=False,
                                       help_text="A random play category (below category, or anywhere), paid decks too")
+    owned_only = serializers.BooleanField(required=False, default=False,
+                                          help_text="With random: only the user's own decks (409 no_owned_decks)")
     attribute = serializers.SlugField(required=False, default="", allow_blank=True,
                                       help_text="With a category / deck: attribute key; empty = a random common one")
     custom_deck = serializers.UUIDField(required=False, allow_null=True, default=None, help_text="Own deck (Plus)")
@@ -56,8 +58,8 @@ class ProfileView(APIView):
 class RunListView(APIView):
     """
     GET ?mode=: the playing run of that mode (resume) + last finished runs.
-    POST {mode, category?, random?, attribute?, custom_deck?}: new run for one energy point; without a category =
-    random (409 no_energy, deck_locked, not_play_category, deck_play_removed, no_common_attribute, plus_required,
+    POST {mode, category?, random?, owned_only?, attribute?, custom_deck?}: new run for one energy point; without a category =
+    random (409 no_energy, deck_locked, not_play_category, deck_play_removed, no_owned_decks, no_common_attribute, plus_required,
     not_enough_cards).
     """
 
@@ -81,7 +83,7 @@ class RunListView(APIView):
         data.is_valid(raise_exception=True)
         v = data.validated_data
         run = services.start_run(request.user, v["mode"], v["category"], v["deck"], v["attribute"], v["custom_deck"],
-                                 v["random"])
+                                 v["random"], v["owned_only"])
         return Response(services.run_payload(run), status=status.HTTP_201_CREATED)
 
 

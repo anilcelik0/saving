@@ -6,7 +6,7 @@ import '../session/session_controller.dart';
 /// What a run is narrowed to (`POST runs/` category / random / attribute / custom_deck). Nothing = random from
 /// everywhere ("Karışık oyna").
 class RunScope {
-  const RunScope({this.category, this.deck, this.customDeck, this.attribute, this.random = false, this.name = ''});
+  const RunScope({this.category, this.deck, this.customDeck, this.attribute, this.random = false, this.ownedOnly = false, this.name = ''});
 
   /// The scope of a run payload, null for a mixed run ("Yeni tur" plays it again).
   static RunScope? ofRun(Map<String, dynamic> run) => switch (run['scope']) {
@@ -16,6 +16,7 @@ class RunScope {
             customDeck: s['custom_deck'] as String?,
             attribute: s['attribute'] as String?,
             random: s['random'] == true,
+            ownedOnly: s['owned_only'] == true,
             name: s['name'] as String? ?? '',
           ),
         _ => null,
@@ -29,6 +30,9 @@ class RunScope {
 
   /// A random play category (below [category], or anywhere); all its decks, paid ones too.
   final bool random;
+
+  /// With [random]: only the user's own decks ("Destelerim").
+  final bool ownedOnly;
 
   /// An own deck (Plus).
   final String? customDeck;
@@ -45,6 +49,7 @@ class RunScope {
         'custom_deck': ?customDeck,
         'attribute': ?attribute,
         if (random) 'random': true,
+        if (ownedOnly) 'owned_only': true,
       };
 }
 

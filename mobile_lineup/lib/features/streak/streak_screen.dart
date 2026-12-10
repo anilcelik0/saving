@@ -87,6 +87,10 @@ class StreakScreen extends ConsumerWidget {
                         ContinueCoins(left: run.continuesLeft, max: run.maxContinues),
                         const SizedBox(width: 12),
                         _Counter(score: run.score, best: run.hasRecord ? run.best : null),
+                        if (runId == null && (run.isPlaying || run.canContinue)) ...[
+                          const SizedBox(width: 10),
+                          RestartRunButton(onRestart: () => ref.read(provider.notifier).start(scope: run.scope)),
+                        ],
                       ],
                     ),
             ),

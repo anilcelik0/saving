@@ -169,21 +169,51 @@ class _CatalogPageState extends ConsumerState<CatalogPage> {
         if (roots.isEmpty)
           const Text('Şu an deste yok.')
         else
-          PanelGroup(children: [_randomTile(null), for (final c in roots) _categoryTile(c)]),
+          PanelGroup(children: [
+            _randomTile(null, roots.fold(0, (n, c) => n + c.decksOwned)),
+            for (final c in roots) _categoryTile(c),
+          ]),
         const SectionTitle('Kendi destelerin'),
         const _OwnDecks(),
       ];
 
-  /// A random play category below [c] (null = anywhere), every deck in it, paid ones too.
-  Widget _randomTile(CatalogCategory? c) => ListTile(
+  /// A random play category below [c] (null = anywhere; a play category = that one): the player picks own decks
+  /// ([owned] of them here) or every deck, paid ones too.
+  Widget _randomTile(CatalogCategory? c, int owned) => ListTile(
         leading: const Icon(Icons.shuffle, color: LU.accent),
         title: const Text('Rastgele', style: TextStyle(fontWeight: FontWeight.w700)),
-        subtitle: Text(c == null ? 'Herhangi bir konu, bütün desteleriyle' : '${c.name} içinden bir konu'),
+        subtitle: Text(c == null
+            ? 'Herhangi bir konudan'
+            : c.playable
+                ? 'Bu konunun destelerinden, rastgele parametreyle'
+                : '${c.name} içinden bir konu'),
         trailing: const Icon(Icons.play_arrow),
-        onTap: _busy
-            ? null
-            : () => Navigator.of(context).pop(RunScope(category: c?.slug, random: true, name: 'Rastgele')),
+        onTap: _busy ? null : () => _random(c, owned),
       );
+
+  Future<void> _random(CatalogCategory? c, int owned) async {
+    final ownedOnly = await showDialog<bool>(
+      context: context,
+      builder: (context) => SimpleDialog(
+        title: const Text('Hangi destelerle?'),
+        children: [
+          SimpleDialogOption(
+            padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 14),
+            onPressed: owned == 0 ? null : () => Navigator.pop(context, true),
+            child: Text(owned == 0 ? 'Destelerim · henüz desten yok' : 'Destelerim · $owned deste',
+                style: TextStyle(fontSize: 16, fontWeight: FontWeight.w600, color: owned == 0 ? LU.muted : null)),
+          ),
+          SimpleDialogOption(
+            padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 14),
+            onPressed: () => Navigator.pop(context, false),
+            child: const Text('Tüm desteler', style: TextStyle(fontSize: 16, fontWeight: FontWeight.w600)),
+          ),
+        ],
+      ),
+    );
+    if (ownedOnly == null || !mounted) return;
+    Navigator.of(context).pop(RunScope(category: c?.slug, random: true, ownedOnly: ownedOnly, name: 'Rastgele'));
+  }
 
   Widget _categoryTile(CatalogCategory c) => ListTile(
         leading: c.emoji.isEmpty ? null : Text(c.emoji, style: const TextStyle(fontSize: 24)),
@@ -195,7 +225,7 @@ class _CatalogPageState extends ConsumerState<CatalogPage> {
 
   List<Widget> _category(CatalogCategory c) {
     if (!c.playable) {
-      return [PanelGroup(children: [_randomTile(c), for (final child in c.children) _categoryTile(child)])];
+      return [PanelGroup(children: [_randomTile(c, c.decksOwned), for (final child in c.children) _categoryTile(child)])];
     }
     final best = c.best[widget.mode];
     return [
@@ -221,7 +251,8 @@ class _CatalogPageState extends ConsumerState<CatalogPage> {
           child: Text('Rekorun: $best', style: const TextStyle(fontSize: 13, color: LU.muted)),
         ),
       const SectionTitle('Desteler'),
-      PanelGroup(children: [for (final d in c.decks) _deckTile(d)]), // owned first (server order)
+      // "Rastgele" as the first row, then the decks, owned first (server order)
+      PanelGroup(children: [_randomTile(c, c.decksOwned), for (final d in c.decks) _deckTile(d)]),
     ];
   }
 
