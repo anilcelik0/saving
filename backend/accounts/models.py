@@ -126,6 +126,7 @@ class LegalDocument(TimeStampedModel):
     class Kind(models.TextChoices):
         PRIVACY = "privacy", "Gizlilik Politikası"
         KVKK = "kvkk", "KVKK Aydınlatma Metni"
+        TERMS = "terms", "Kullanım Koşulları"
 
     id = models.UUIDField(primary_key=True, default=uuid.uuid7, editable=False)
     app = models.ForeignKey(ClientApp, on_delete=models.PROTECT, related_name="legal_documents")
