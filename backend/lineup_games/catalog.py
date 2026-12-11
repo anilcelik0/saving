@@ -228,6 +228,15 @@ def payload(user) -> dict:
     return {"deck_size": timeline.deck_size(), "play_level": PLAY_LEVEL, "categories": [c for c in roots if c]}
 
 
+_TR_ORDER = str.maketrans({"ç": "c\x7f", "ğ": "g\x7f", "ı": "h\x7f", "i": "i", "ö": "o\x7f", "ş": "s\x7f",
+                           "ü": "u\x7f"})
+
+
+def _tr_key(text: str) -> str:
+    """Turkish alphabetical order (ç after c, ı before i, ...), case-insensitive."""
+    return text.replace("I", "ı").replace("İ", "i").lower().translate(_TR_ORDER)
+
+
 def deck_preview(user, slug: str) -> dict | None:
     """
     A deck in the store: its path, attributes, price and the 12 card titles (alphabetical, never in value order;
@@ -237,7 +246,8 @@ def deck_preview(user, slug: str) -> dict | None:
     deck = next((d for d in catalog.decks if d.slug == slug), None)
     if deck is None:
         return None
-    titles = sorted(Card.objects.filter(deck=deck, status=Card.Status.APPROVED).values_list("title", flat=True))
+    titles = sorted(Card.objects.filter(deck=deck, status=Card.Status.APPROVED).values_list("title", flat=True),
+                    key=_tr_key)
     return {"slug": deck.slug, "name": deck.name, "path": [c.name for c in catalog.path(deck)[:PLAY_LEVEL]],
             "price": deck_price(deck), "owned": deck.pk in owned_ids(user, [deck]),
             "attributes": [{"key": a.key, "name": a.name}

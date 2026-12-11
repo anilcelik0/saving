@@ -195,24 +195,34 @@ class _StoreScreenState extends ConsumerState<StoreScreen> {
                 ],
               ),
               const SizedBox(height: 14),
-              GridView.count(
-                crossAxisCount: 2,
-                shrinkWrap: true,
-                physics: const NeverScrollableScrollPhysics(),
-                mainAxisSpacing: 10,
-                crossAxisSpacing: 10,
-                childAspectRatio: 1.75,
-                children: [
+              // two rows of two; heights follow the text (large font settings)
+              for (final (i, row) in [
+                [
                   perk('∞ enerji', 'Turlar enerji harcamaz'),
                   perk('Reklamsız', 'Hiçbir yerde reklam yok'),
+                ],
+                [
                   perk('+${info?.earnings['lineup.plus_daily'] ?? 5} jeton', 'Her gün hediye, bulmaca 2 kat'),
                   perk('Kendi deste', 'Yap, Plus arkadaşınla paylaş'),
                 ],
-              ),
+              ].indexed) ...[
+                if (i > 0) const SizedBox(height: 10),
+                IntrinsicHeight(
+                  child: Row(
+                    crossAxisAlignment: CrossAxisAlignment.stretch,
+                    children: [Expanded(child: row[0]), const SizedBox(width: 10), Expanded(child: row[1])],
+                  ),
+                ),
+              ],
               const SizedBox(height: 14),
               if (!plus)
                 FilledButton(
-                  style: FilledButton.styleFrom(backgroundColor: LU.accent, minimumSize: const Size.fromHeight(50)),
+                  style: FilledButton.styleFrom(
+                    backgroundColor: LU.accent,
+                    disabledBackgroundColor: Colors.white24,
+                    disabledForegroundColor: Colors.white70,
+                    minimumSize: const Size.fromHeight(50),
+                  ),
                   onPressed: _busy || storePrices?.plus == null ? null : _buyPlus,
                   child: Text(storePrices?.plus == null ? "Plus'a geç" : "Plus'a geç · ${storePrices!.plus} / ay"),
                 )
@@ -304,8 +314,8 @@ class _StoreScreenState extends ConsumerState<StoreScreen> {
             padding: const EdgeInsets.only(top: 14),
             child: Text(
               '${[
-                for (final MapEntry(:key, :value) in info.prices.entries)
-                  if (_spendLabels[key] case final label?) '$label $value',
+                for (final MapEntry(:key, value: label) in _spendLabels.entries)
+                  if (info.prices[key] case final price?) '$label $price',
               ].join(' · ')} jeton',
               textAlign: TextAlign.center,
               style: theme.textTheme.bodySmall,
