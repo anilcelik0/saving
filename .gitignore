@@ -43,3 +43,6 @@ Thumbs.db
 
 # Claude Code personal settings
 .claude/settings.local.json
+
+# Line Up card exports (export_lineup_cards)
+backend/exports/
