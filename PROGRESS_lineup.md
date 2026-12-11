@@ -549,7 +549,12 @@ Rules: CLAUDE.md rule 8, `docs/CARDS_lineup.md`. Done in one go by request; push
   UGC terms acceptance before creating an own deck; Google sign-in usernames come from the email's local part and
   are public in challenges (random name or editable username). 9.5 inventory (2026-12-11, live): 8 Line Up users
   (5 guests, 3 registered, all test), 89 runs, 7 deck unlocks, 2 own decks, 6 challenges, 116 jeton entries,
-  4 entitlements, 11 daily puzzles; no demo cards.
+  4 entitlements, 11 daily puzzles; no demo cards. **Done 2026-12-11 by request:** all 8 Line Up users deleted with
+  their data (774 rows; card pool, daily puzzles and Saving untouched), unused `Run.difficulty` / `filter_*` columns
+  and `FilterUnlock` dropped (migration 0015). Also done: Google sign-in names are random (`oyuncu123456`), registered
+  users change their username in the profile (`POST auth/me/username/`, shared), own-deck content rules accepted
+  before the first deck (stored on the device). Logo directions: design canvas 35isimyQQ6ghN5CXcfs2HB (A Basamak,
+  B Zaman çizgisi, C Yelpaze, D L harfi), waiting for the user's pick.
 - [ ] **9.0** Server deploy (deferred from 0.7 by request; run when the user decides):
 
 ```powershell
