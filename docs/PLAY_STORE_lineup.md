@@ -9,6 +9,7 @@ karşılığı: `docs/PLAY_STORE.md`). Hesap tipi **kişisel**: üretimden önce
 | Paket adı | `tr.com.appmanager.lineup` (kesin, 2026-12-11; ilk yüklemeden sonra değiştirilemez) |
 | Kategori | Oyun > **Bilgi yarışması** (Trivia) |
 | Gizlilik politikası URL'si | https://appmanager.com.tr/legal/lineup/privacy/ |
+| Hizmet şartları URL'si | https://appmanager.com.tr/legal/lineup/terms/ (yayınlandıktan sonra açılır) |
 | KVKK aydınlatma metni | https://appmanager.com.tr/legal/lineup/kvkk/ |
 | Hesap silme URL'si | https://appmanager.com.tr/account/delete/lineup/ |
 

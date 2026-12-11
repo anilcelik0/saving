@@ -631,6 +631,8 @@ docker compose exec web python manage.py send_test_push lineup --title "Sunucuda
   release build with `--dart-define=ADMOB_REWARDED_UNIT=...` (+ the RevenueCat public key). Real SSV + webhook test
   on an internal-test build.
 - [x] **9.3** (done 2026-12-11 by request: privacy + kvkk v2 live) `publish_legal_documents lineup` on the server (ads / in-app purchase / Google sign-in texts, 5.5).
+  Terms of use (`terms`, new kind in shared `accounts`, migration 0007; Saving has no file, unaffected) written
+  2026-12-11 in `legal_texts/lineup/terms.md`, not published yet (publishing asks every user to accept it).
 - [ ] **9.4** App Links: Play Console > App signing SHA-256 → server `.env` `ANDROID_SHA256_LINEUP=...`; check
   `https://appmanager.com.tr/.well-known/assetlinks.json` and that an invite link opens the release app directly.
   Play Store link on the invite page.
