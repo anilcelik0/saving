@@ -554,7 +554,9 @@ Rules: CLAUDE.md rule 8, `docs/CARDS_lineup.md`. Done in one go by request; push
   and `FilterUnlock` dropped (migration 0015). Also done: Google sign-in names are random (`oyuncu123456`), registered
   users change their username in the profile (`POST auth/me/username/`, shared), own-deck content rules accepted
   before the first deck (stored on the device). Logo directions: design canvas 35isimyQQ6ghN5CXcfs2HB (A Basamak,
-  B Zaman çizgisi, C Yelpaze, D L harfi), waiting for the user's pick.
+  B Zaman çizgisi, C Yelpaze, D L harfi); **C chosen**: `mobile_lineup/tool/make_icons.py` makes the adaptive icon
+  (vector foreground on #E8701F), legacy mipmaps, splash (pre-12 layer list, Android 12+ `values-v31`), Play icon
+  and feature graphic (`docs/store/lineup/`). Payments profile created 2026-12-11; IBAN on Monday.
 - [ ] **9.0** Server deploy (deferred from 0.7 by request; run when the user decides):
 
 ```powershell

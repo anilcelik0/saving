@@ -6,8 +6,8 @@ Play Console > Büyüme > **Mağazadaki varlık > Ana mağaza girişi** alanlar�
 |---|---|
 | Uygulama adı (en fazla 30) | **karar bekliyor**; öneriler: `Line Up: Sırala Bil` · `Line Up: Bilgi Sıralama` · `Line Up` |
 | Kısa açıklama (en fazla 80) | Kartları doğru sıraya diz: tarih, nüfus, gol, yükseklik. Ne kadar biliyorsun? |
-| Uygulama simgesi | sonra (512×512) |
-| Öne çıkan grafik | sonra (1024×500) |
+| Uygulama simgesi | `play_icon_512.png` (512×512, `mobile_lineup/tool/make_icons.py`) |
+| Öne çıkan grafik | `feature_graphic_1024x500.png` (1024×500) |
 | Telefon ekran görüntüleri | en az 2, en fazla 8; dikey 9:16 (20:9 tam ekran görüntü reddedilir) |
 | Kategori | Oyun > Bilgi yarışması |
 | Etiketler | Bilgi yarışması, Tek oyunculu, Bulmaca |
