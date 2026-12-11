@@ -4,7 +4,7 @@ Play Console > Büyüme > **Mağazadaki varlık > Ana mağaza girişi** alanlar�
 
 | Alan | Değer |
 |---|---|
-| Uygulama adı (en fazla 30) | **karar bekliyor**; öneriler: `Line Up: Sırala Bil` · `Line Up: Bilgi Sıralama` · `Line Up` |
+| Uygulama adı (en fazla 30) | Line Up (karar 2026-12-11) |
 | Kısa açıklama (en fazla 80) | Kartları doğru sıraya diz: tarih, nüfus, gol, yükseklik. Ne kadar biliyorsun? |
 | Uygulama simgesi | `play_icon_512.png` (512×512, `mobile_lineup/tool/make_icons.py`) |
 | Öne çıkan grafik | `feature_graphic_1024x500.png` (1024×500) |

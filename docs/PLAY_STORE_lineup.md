@@ -5,8 +5,8 @@ karşılığı: `docs/PLAY_STORE.md`). Hesap tipi **kişisel**: üretimden önce
 
 | Alan | Değer |
 |---|---|
-| Uygulama adı | **karar bekliyor** (bkz. `docs/store/lineup/listing.md`) |
-| Paket adı | `tr.com.appmanager.lineup` (**karar bekliyor**; ilk yüklemeden sonra değiştirilemez) |
+| Uygulama adı | Line Up |
+| Paket adı | `tr.com.appmanager.lineup` (kesin, 2026-12-11; ilk yüklemeden sonra değiştirilemez) |
 | Kategori | Oyun > **Bilgi yarışması** (Trivia) |
 | Gizlilik politikası URL'si | https://appmanager.com.tr/legal/lineup/privacy/ |
 | KVKK aydınlatma metni | https://appmanager.com.tr/legal/lineup/kvkk/ |

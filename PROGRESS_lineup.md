@@ -59,7 +59,7 @@ Goal: `lineup` exists as a client, a guest can log in from a Flutter app on a re
   - [x] Emulator: `hello_test` runs and hot reload works (first install may time out on a slow first boot; re-run).
 - [x] **0.5** `mobile_lineup/` skeleton (M) · after 0.3, 0.4 — checked on the Honor phone over USB (`adb reverse`):
   consent → guest → home, "Sunucu: ok"
-  - Flutter 3.50 project, applicationId `tr.com.appmanager.lineup` (provisional, final in 5.0), label "Line Up".
+  - Flutter 3.50 project, applicationId `tr.com.appmanager.lineup` (final, 2026-12-11), label "Line Up".
     Packages: flutter_riverpod 3, go_router 18, dio 5, flutter_secure_storage 11, material_ui (Material moved out of
     the framework in Flutter 3.47: import `package:material_ui/material_ui.dart`, not `flutter/material.dart`).
   - `config.dart` (debug → `http://10.0.2.2`, release → production, `--dart-define=API_URL`); debug-only cleartext HTTP.
