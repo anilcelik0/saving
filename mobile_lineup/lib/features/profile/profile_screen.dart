@@ -133,6 +133,12 @@ class ProfileScreen extends ConsumerWidget {
               trailing: const Icon(Icons.chevron_right),
               onTap: () => showLegalDocument(context, ref, doc),
             ),
+          ListTile(
+            leading: const Icon(Icons.copyright_outlined),
+            title: const Text('Açık kaynak lisansları'),
+            trailing: const Icon(Icons.chevron_right),
+            onTap: () => showLicensePage(context: context, applicationName: 'Line Up'),
+          ),
         ]),
         const _AdPrivacyTile(), // only where Google's consent message applies
         const SectionTitle('Hesap'),
