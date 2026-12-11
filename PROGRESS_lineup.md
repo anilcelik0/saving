@@ -505,6 +505,12 @@ Rules: CLAUDE.md rule 8, `docs/CARDS_lineup.md`. Done in one go by request; push
   preview, Tüm desteler search / chips, Rastgele dialog, restart icon, play category page): all pass after fixes
   (Plus perks on large fonts, price chip width, Turkish order of preview cards). APK on the phone:
   `LineUp-test-2026-12-11-magaza.apk`. `app_flow_test` still looks for the old "Line Up Plus" title (obsolete).
+- [x] **11.9c** Card export / import round trip (2026-12-11 by request: change decks on live through Excel):
+  `export_lineup_cards` (xlsx: Desteler + one sheet per card type + "açıklama"; `kaynak:<attribute>` value sources;
+  json: datasets format) and `import_lineup_cards <file> [--apply] [--warnings]` (preview by default, one transaction:
+  decks by slug + missing categories, cards through the import pipeline, deck / status / sources authoritative, rows
+  never delete cards, touched decks re-checked and (un)published). Full export: 3321 cards, 68 types, 277 decks;
+  re-import of the unchanged file = no changes. Files in `backend/exports/` (git / docker ignored).
 - [ ] **11.9** Play categories + topics (decided 2026-12-04, CLAUDE.md): backend (start run / catalog: an upper
   category picks a random play category, records per play category / topic / deck), admin publish check, mobile
   labels, engine tests. Model notes: play category = depth 3 (no flag; admin refuses decks above depth 3 and

@@ -1,8 +1,9 @@
 """
 Exports Line Up cards with their values, decks and categories.
 
-- xlsx (default): one sheet per card type (the import columns: base keys + attribute keys + display field keys, plus
-  deck name, category path and status) and a "Desteler" sheet. Opens in Excel; re-uploadable in admin.
+- xlsx (default): a "Desteler" sheet and one sheet per card type (the import columns: base keys + attribute keys +
+  display field keys, a "kaynak:<attribute>" column per value source, plus deck name, category path and status).
+  Edit it in Excel and load it back with `import_lineup_cards` (round trip).
 - json: one file per card type in the dataset format of `lineup_cards/datasets/` (definition + decks + cards), so
   `load_lineup_sets` can load it back.
 
@@ -18,12 +19,15 @@ from pathlib import Path
 
 from django.core.management.base import BaseCommand, CommandError
 from openpyxl import Workbook
-from openpyxl.styles import Font
+from openpyxl.styles import Font, PatternFill
 from openpyxl.utils import get_column_letter
 
-from lineup_cards.models import Card, CardType, Category, Deck
+from lineup_cards.models import Attribute, Card, CardType, Category, Deck
 
 EXPORTS = Path(__file__).resolve().parents[3] / "exports"
+DECK_HEADERS = ["slug", "ad", "kategori", "parametreler", "fiyat", "sıra", "aktif", "kart", "yayında"]
+SOURCE_PREFIX = "kaynak:"  # per-value source column: kaynak:<attribute key>
+INFO_COLUMNS = ["deck_name", "category", "status"]  # status is read back; the other two are information only
 STATUSES = {"approved": [Card.Status.APPROVED], "staging": [Card.Status.STAGING],
             "rejected": [Card.Status.REJECTED], "all": list(Card.Status)}
 
@@ -97,7 +101,8 @@ class Command(BaseCommand):
         stamp = date.today().isoformat()
         if opts["format"] == "xlsx":
             path = Path(opts["output"]) if opts["output"] else EXPORTS / f"lineup_cards_{stamp}.xlsx"
-            self._xlsx(path, by_type, categories)
+            unfiltered = not (opts["types"] or opts["deck"] or opts["category"])
+            self._xlsx(path, by_type, categories, every_deck=unfiltered)
             written = [path]
         else:
             folder = Path(opts["output"]) if opts["output"] else EXPORTS / f"lineup_cards_{stamp}"
@@ -193,7 +198,7 @@ class Command(BaseCommand):
         return written
 
     # ------------------------------------------------------------ xlsx
-    def _xlsx(self, path: Path, by_type: dict, categories: dict) -> None:
+    def _xlsx(self, path: Path, by_type: dict, categories: dict, every_deck: bool) -> None:
         path.parent.mkdir(parents=True, exist_ok=True)
         book = Workbook()
         book.remove(book.active)
@@ -204,7 +209,10 @@ class Command(BaseCommand):
             extra = self._extra_attributes(cards, attributes)
             keys = ["external_key", "title", "subtitle", "title_lang", "popularity", "deck", "subject_key", "tags",
                     "source_url", *(a.key for a in [*attributes, *extra]), *(f.key for f in fields)]
-            headers = [*keys, "deck_name", "category", "status"]
+            source_keys = [f"{SOURCE_PREFIX}{a.key}" for a in [*attributes, *extra]]
+            headers = [*keys, *source_keys, *INFO_COLUMNS]
+            date_columns = [i for i, a in enumerate([*attributes, *extra], start=10)
+                            if a.value_type == Attribute.ValueType.DATE]
             sheet = book.create_sheet(card_type.key[:31])
             sheet.append(headers)
             for cell in sheet[1]:
@@ -215,17 +223,28 @@ class Command(BaseCommand):
                 deck = card.deck
                 if deck:
                     all_decks[deck.pk] = deck
-                sheet.append([*(row.get(k, "") for k in keys), deck.name if deck else "",
+                sources = row.get("sources", {})
+                sheet.append([*(row.get(k, "") for k in keys), *(sources.get(k[len(SOURCE_PREFIX):], "")
+                                                                  for k in source_keys),
+                              deck.name if deck else "",
                               " › ".join(_category_path(deck.category, categories)) if deck else "", card.status])
+            for column in date_columns:  # text, so Excel does not turn 1923-10 into a date
+                for cell in sheet[get_column_letter(column)][1:]:
+                    cell.number_format = "@"
             sheet.freeze_panes = "C2"
             for i, header in enumerate(headers, start=1):
                 width = max(len(str(header)), *(len(str(c.value or "")) for c in sheet[get_column_letter(i)][1:200]))
                 sheet.column_dimensions[get_column_letter(i)].width = min(max(width + 2, 8), 50)
 
+        if every_deck:
+            all_decks = {d.pk: d for d in Deck.objects.prefetch_related("attributes")}
         sheet = book.create_sheet("Desteler", 0)
-        sheet.append(["slug", "ad", "kategori", "parametreler", "fiyat", "kart", "yayında", "aktif"])
+        sheet.append(DECK_HEADERS)
+        grey = PatternFill("solid", fgColor="DDDDDD")
         for cell in sheet[1]:
             cell.font = bold
+            if cell.value in ("kart", "yayında"):
+                cell.fill = grey  # information only, not read back
         counts = defaultdict(int)
         for cards in by_type.values():
             for card in cards:
@@ -233,10 +252,33 @@ class Command(BaseCommand):
                     counts[card.deck_id] += 1
         for deck in sorted(all_decks.values(), key=lambda d: (_category_path(d.category, categories), d.order)):
             sheet.append([deck.slug, deck.name, " › ".join(_category_path(deck.category, categories)),
-                          ", ".join(sorted(a.name for a in deck.attributes.all())),
-                          deck.price if deck.price is not None else "varsayılan", counts[deck.pk],
-                          "evet" if deck.is_published else "hayır", "evet" if deck.is_active else "hayır"])
-        for column, width in zip("ABCDEFGH", [28, 30, 55, 40, 12, 6, 9, 7]):
+                          ", ".join(sorted(a.key for a in deck.attributes.all())),
+                          deck.price if deck.price is not None else "", deck.order,
+                          "evet" if deck.is_active else "hayır", counts[deck.pk],
+                          "evet" if deck.is_published else "hayır"])
+        for column, width in zip("ABCDEFGHI", [28, 30, 55, 40, 8, 6, 7, 6, 9]):
             sheet.column_dimensions[column].width = width
         sheet.freeze_panes = "A2"
+        self._help(book.create_sheet("açıklama"), bold)
         book.save(path)
+
+    @staticmethod
+    def _help(sheet, bold) -> None:
+        lines = [
+            ("Geri yükleme", "python manage.py import_lineup_cards <dosya>  (önce önizler; --apply ile kaydeder)"),
+            ("Desteler", "slug desteyi tanır (değiştirilirse yeni deste olur). kategori: Ana › Grup › Oyun kategorisi "
+                         "› Konu; yoksa oluşturulur. parametreler: nitelik anahtarları, virgülle. fiyat boş = genel "
+                         "fiyat, 0 = ücretsiz. aktif: evet / hayır. kart ve yayında yalnızca bilgi."),
+            ("Kart sayfaları", "Sayfa adı = kart türü anahtarı. external_key kartı tanır (boşsa başlık). deck: deste "
+                               "slug'ı; boş = kart desteden çıkar. status: approved / staging / rejected (boş = "
+                               "approved). Satır silmek kartı silmez."),
+            ("Değerler", "Tarih: 1453, 1453-05, 1453-05-29, MÖ için -1200. Sayı: 4479525 ya da 11891,5. "
+                         "kaynak:<nitelik> o değerin kaynağı (boş = kartın kaynağı)."),
+            ("Yayın", "İçe aktarmadan sonra her ilgili deste denetlenir: 12 onaylı kart ve her parametrede değer "
+                      "varsa yayına girer, yoksa yayından kalkar."),
+        ]
+        for title, text in lines:
+            sheet.append([title, text])
+            sheet.cell(sheet.max_row, 1).font = bold
+        sheet.column_dimensions["A"].width = 16
+        sheet.column_dimensions["B"].width = 120
