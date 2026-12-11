@@ -193,7 +193,7 @@ Future<void> dragTo(WidgetTester t, RunState run, int slot, {String? id}) async 
   final gap = line.length - slot;
   Rect card(int k) => t.getRect(find.byKey(ValueKey(line[k].id)).first);
   final double y = gap == 0
-      ? card(0).top - 6
+      ? card(0).top - 20 // well above the top card: the line moves while the card is dragged
       : gap == line.length
           ? card(line.length - 1).bottom + 4
           : (card(gap - 1).center.dy + card(gap).center.dy) / 2;

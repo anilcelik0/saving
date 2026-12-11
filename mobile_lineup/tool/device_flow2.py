@@ -130,6 +130,7 @@ print("ok")""")
 from lineup_games import catalog
 x = u({a[0]!r}); coins({a[0]!r}, 200); plus({a[0]!r}, True)
 CustomDeck.objects.filter(owner=x).delete()
+from lineup_games.models import JokerStock; JokerStock.objects.filter(user=x).delete()
 cat = catalog.load(); pcs = {{}}
 for d in cat.decks:
     pcs.setdefault(cat.play_category(d).slug, []).append(d)
@@ -139,13 +140,14 @@ for s in chosen:
         DeckUnlock.objects.get_or_create(user=x, deck=d)
 print(",".join(chosen))""").splitlines()[-1]
     if cmd == "offline_runs":
-        return server(HEAD + f"""
+        return " ".join(server(HEAD + f"""
 x = u({a[0]!r})
 r = Run.objects.filter(user=x).exclude(offline_id=None).order_by("-created_at")
 last = r.first()
 print(f"{{r.count()}} runs; last " + (f"{{last.mode}} {{last.status}} score={{last.score}} jokers={{last.jokers_used}} "
       f"swaps={{last.swaps_used}} continues={{last.continues_used}} moves={{last.moves.count()}}" if last else "none")
-      + f"; coins={{b.coin_balance(x)}}")""").splitlines()[-1]
+      + f"; coins={{b.coin_balance(x)}}")
+from lineup_games.services import joker_stock; j = joker_stock(x.pk); print(f"stock={{j['joker']}}/{{j['swap']}}")""").splitlines()[-2:])
     if cmd == "launcher":
         adb("shell", "am", "start", "-a", "android.intent.action.MAIN", "-c", "android.intent.category.HOME")
         time.sleep(3)

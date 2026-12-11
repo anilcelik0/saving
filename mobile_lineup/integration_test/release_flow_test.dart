@@ -1,14 +1,15 @@
 // Device walkthrough before the first release build (run by tool/device_flow2.py OUT --target
 // integration_test/release_flow_test.dart): Kum theme screens, the game rules of a Timeline run (12 cards, line of 9,
 // show-place joker places the card by itself, swap, continue puts the missed card in place) and of a Streak run, the
-// own deck rules dialog, username change, offline play with jeton jokers and the upload when back online, and the
-// launcher icon.
+// own deck rules dialog, username change, card preview, joker packs (held jokers used before jeton), offline play
+// with a held joker and jeton swap / continue and the upload when back online, and the launcher icon.
 
 import 'dart:math';
 
 import 'package:flutter_test/flutter_test.dart';
 import 'package:integration_test/integration_test.dart';
 import 'package:lineup/core/providers.dart';
+import 'package:lineup/features/billing/coins_data.dart';
 import 'package:lineup/features/catalog/catalog_data.dart';
 import 'package:lineup/features/home/home_data.dart';
 import 'package:lineup/features/offline/offline_sync.dart';
@@ -50,7 +51,7 @@ import 'phase11_flow_test.dart'
 /// Show-place joker: the place lights up, then the card goes there by itself and scores.
 Future<void> autoJoker(WidgetTester t, {String? id}) async {
   final before = trun(t, id);
-  await tapWait(t, find.text('Yerini göster'), ms: 300);
+  await tapWait(t, find.byTooltip('Yerini göster'), ms: 300);
   await waitTrue(t, () {
     final v = box(t).read(timelineProvider(id)).value;
     return v != null && !v.busy && v.run!.score == before.score + 1;
@@ -62,6 +63,16 @@ Future<void> autoJoker(WidgetTester t, {String? id}) async {
       'the joker card is not on the line');
 }
 
+/// Taps [card] text: the preview opens with the whole card; a tap anywhere closes it.
+Future<void> preview(WidgetTester t, Finder card, String name) async {
+  await tapWait(t, card, ms: 900);
+  check(has(find.text('Kapatmak için dokun')), 'card preview did not open ($name)');
+  await shot(t, name);
+  await t.tapAt(const Offset(40, 120));
+  await idle(t, 800);
+  check(!has(find.text('Kapatmak için dokun')), 'card preview did not close ($name)');
+}
+
 /// Swap, a right move, a mistake and a jeton continue, then right moves to the end: checks the Timeline rules.
 Future<void> playTimelineRules(WidgetTester t, String prefix, {String? id}) async {
   var run = trun(t, id);
@@ -69,7 +80,7 @@ Future<void> playTimelineRules(WidgetTester t, String prefix, {String? id}) asyn
   await autoJoker(t, id: id);
   await shot(t, '${prefix}_1_joker_placed');
   final swapFrom = trun(t, id).current!.id;
-  await tapWait(t, find.text('Kartı değiştir'), ms: 2000);
+  await tapWait(t, find.byTooltip('Kartı değiştir'), ms: 2000);
   run = trun(t, id);
   check(run.current!.id != swapFrom && run.swapsLeft == 2, 'swap: same card or not counted (${run.swapsLeft} left)');
   await right(t, id: id);
@@ -132,6 +143,8 @@ void main() {
         await idle(t, 3000);
         await intro(t);
         await shot(t, '10_timeline_start');
+        await preview(t, find.textContaining(trun(t).line.first.title), '10a_preview_line_card');
+        await preview(t, find.textContaining(trun(t).current!.title).last, '10b_preview_hand_card');
         await playTimelineRules(t, '11_timeline');
         check(has(find.textContaining('meydan oku')), 'no challenge button online');
         await closeSummary(t);
@@ -143,7 +156,8 @@ void main() {
         await box(t).read(streakProvider(null).notifier).start(scope: const RunScope(random: true, name: 'Rastgele'));
         await idle(t, 3000);
         await shot(t, '20_streak_start');
-        await tapWait(t, find.text('Cevabı göster'), ms: 2000);
+        await preview(t, find.textContaining(srun(t).current!.title).last, '20a_preview_streak_card');
+        await tapWait(t, find.byTooltip('Cevabı göster'), ms: 2000);
         check(srun(t).hintsLeft == 2, 'streak hint not counted');
         await shot(t, '21_streak_hint');
         await guess(t, correct: true);
@@ -210,6 +224,26 @@ void main() {
         name = me['username'] as String;
       });
 
+      await step('jokers', () async {
+        await home(t);
+        final before = await coins(t);
+        final price = (await box(t).read(coinsProvider.future)).price(jokerPackKey('joker', 5));
+        check(price != null, 'no joker pack price');
+        await go(t, '/home/store');
+        await scrollTo(t, find.text('Jokerler'));
+        await shot(t, '45_store_jokers');
+        await tapWait(t, find.text('× 5').first, ms: 3000);
+        box(t).invalidate(homeProvider);
+        final stock = (await box(t).read(homeProvider.future)).jokers;
+        check(stock.hint == 5 && stock.swap == 0, 'stock ${stock.hint}/${stock.swap} (want 5/0)');
+        check(await coins(t) == before - (price ?? 0), 'pack cost ${before - await coins(t)} (want $price)');
+        await shot(t, '46_store_jokers_bought');
+        await home(t);
+        await idle(t, 1500);
+        final device = box(t).read(offlinePlayProvider).games.jokers;
+        check(device.hint == 5, 'offline stock on the device ${device.hint} (want 5)');
+      });
+
       await step('offline', () async {
         await home(t);
         final online = await coins(t);
@@ -230,7 +264,8 @@ void main() {
         check(await coins(t) == online, 'offline balance ${await coins(t)} != online $online');
         await playTimelineRules(t, '54_offline', id: id);
         final spent = online - await coins(t);
-        check(spent == 3, 'offline jeton spent $spent (want 3: joker, swap, continue)');
+        check(spent == 2, 'offline jeton spent $spent (want 2: swap, continue; the joker was held)');
+        check(box(t).read(offlinePlayProvider).games.jokers.hint == 4, 'held joker not taken offline');
         check(!has(find.textContaining('meydan oku')), 'challenge offered for an offline run before upload');
         await host(t, 'online');
         await home(t);
@@ -240,7 +275,8 @@ void main() {
         final stored = await host(t, 'offline_runs $name');
         log('server: $stored');
         check(stored.contains('timeline won score=8 jokers=1 swaps=1 continues=1'), 'offline run on the server: $stored');
-        check(await coins(t) == online - 3, 'server balance ${await coins(t)} (want ${online - 3})');
+        check(stored.contains('stock=4/0'), 'server stock after upload: $stored');
+        check(await coins(t) == online - 2, 'server balance ${await coins(t)} (want ${online - 2})');
         await shot(t, '55_back_online_home');
       });
 
