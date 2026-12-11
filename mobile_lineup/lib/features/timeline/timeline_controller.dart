@@ -80,7 +80,8 @@ class TimelineController extends AsyncNotifier<TimelineView> {
     }
   }
 
-  /// Joker (jeton): the server marks the current card and returns the run with its hint.
+  /// Joker (jeton): the server marks the current card and returns the run with its hint; the card is then placed
+  /// there automatically.
   Future<void> joker() => _joker(spendJoker);
 
   /// Joker (jeton): another card instead of the current one.
@@ -93,7 +94,20 @@ class TimelineController extends AsyncNotifier<TimelineView> {
     state = AsyncData(current.copyWith(busy: true));
     try {
       final result = await ref.read(coinServiceProvider).spend(key, target: run.id);
-      state = AsyncData(TimelineView(run: RunState.fromJson(result['run'] as Map<String, dynamic>), last: current.last));
+      final next = RunState.fromJson(result['run'] as Map<String, dynamic>);
+      final slots = next.hintSlots;
+      if (key != spendJoker || slots == null || slots.isEmpty || !next.isPlaying) {
+        state = AsyncData(TimelineView(run: next, last: current.last));
+        return;
+      }
+      // "Yeri göster": the place lights up for a moment, then the card goes there by itself (a normal move).
+      state = AsyncData(TimelineView(run: next, last: current.last, busy: true));
+      await Future<void>.delayed(const Duration(milliseconds: 600));
+      if (!ref.mounted) return;
+      final now = state.value;
+      if (now == null || now.run?.current?.id != next.current?.id) return;
+      state = AsyncData(now.copyWith(busy: false));
+      await place(slots.first);
     } on ApiException catch (e) {
       final noCoins = e.code == 'not_enough_coins';
       state = AsyncData(current.copyWith(busy: false, error: noCoins ? null : e.message, noCoins: noCoins));
