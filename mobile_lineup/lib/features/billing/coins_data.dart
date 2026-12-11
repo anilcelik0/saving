@@ -1,7 +1,10 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../core/providers.dart';
+import '../../core/api_client.dart';
 import '../home/home_data.dart';
+import '../offline/offline_games.dart';
+import '../offline/offline_sync.dart';
 import '../session/session_controller.dart';
 
 /// Coin uses of the server (`billing.registry`, lineup_games/rewards.py). Prices / amounts come from the server.
@@ -63,8 +66,23 @@ class CoinHistoryEntry {
 
 final coinsProvider = FutureProvider.autoDispose<CoinsInfo>((ref) async {
   ref.watch(currentUserIdProvider);
-  final data = await ref.watch(apiClientProvider).get('billing/coins/');
-  return CoinsInfo.fromJson(data as Map<String, dynamic>);
+  try {
+    final data = await ref.watch(apiClientProvider).get('billing/coins/');
+    return CoinsInfo.fromJson(data as Map<String, dynamic>);
+  } on ApiException catch (e) {
+    // offline: the balance the device knows of and the prices of the offline jeton uses
+    final games = e.statusCode == null ? await ref.read(offlinePlayProvider).ready() : null;
+    final pack = games?.pack;
+    if (games == null || pack == null) rethrow;
+    return CoinsInfo(
+      balance: games.coins,
+      prices: {
+        for (final e in OfflineGames.spendNames.entries) e.key: ?pack.prices[e.value],
+      },
+      earnings: const {},
+      packs: const [],
+    );
+  }
 });
 
 final coinHistoryProvider = FutureProvider.autoDispose<List<CoinHistoryEntry>>((ref) async {
@@ -84,6 +102,11 @@ class CoinService {
   /// number / deck slug. Returns the use's result (e.g. the joker's hint). Errors: ApiException `not_enough_coins`,
   /// the use's own codes.
   Future<Map<String, dynamic>> spend(String key, {String target = ''}) async {
+    if (OfflineGames.isOffline(target)) {
+      final result = await _ref.read(offlinePlayProvider).spend(key, target);
+      refresh();
+      return result;
+    }
     final data = await _ref.read(apiClientProvider).post('billing/coins/spend/', data: {'key': key, 'ref': target});
     refresh();
     return (data['result'] as Map?)?.cast<String, dynamic>() ?? const {};

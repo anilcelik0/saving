@@ -1,6 +1,7 @@
 import '../../core/api_client.dart';
 import '../catalog/catalog_data.dart';
 import '../offline/offline_games.dart';
+import '../offline/offline_sync.dart';
 import 'timeline_models.dart';
 
 /// `lineup_games` endpoints (/api/v1/lineup/games/runs/...); offline runs (scope.offline, ids `off-`) go to the
@@ -9,7 +10,7 @@ class TimelineApi {
   TimelineApi(this._api, this._offline);
 
   final ApiClient _api;
-  final OfflineGames _offline;
+  final OfflinePlay _offline;
 
   /// The run being played, if any (to resume after leaving the screen).
   Future<RunState?> playing() async {
@@ -19,25 +20,25 @@ class TimelineApi {
   }
 
   Future<RunState> get(String runId) async => RunState.fromJson(OfflineGames.isOffline(runId)
-      ? _offline.get(runId)
+      ? await _offline.get(runId)
       : await _api.get('lineup/games/runs/$runId/') as Map<String, dynamic>);
 
   /// [scope] null = mixed.
   Future<RunState> start({RunScope? scope}) async {
-    if (scope != null && scope.offline) return RunState.fromJson(_offline.start('timeline', scope));
+    if (scope != null && scope.offline) return RunState.fromJson(await _offline.start('timeline', scope));
     final data = await _api.post('lineup/games/runs/', data: {'mode': 'timeline', ...?scope?.params});
     return RunState.fromJson(data as Map<String, dynamic>);
   }
 
   /// "Turu bitir": no more continues.
   Future<RunState> giveUp(String runId) async => RunState.fromJson(OfflineGames.isOffline(runId)
-      ? _offline.giveUp(runId)
+      ? await _offline.giveUp(runId)
       : await _api.post('lineup/games/runs/$runId/give-up/') as Map<String, dynamic>);
 
   /// [slot] = gap index (0 = above the first card).
   Future<(MoveResult, RunState)> move(String runId, int slot) async {
     final data = OfflineGames.isOffline(runId)
-        ? _offline.place(runId, slot)
+        ? await _offline.place(runId, slot)
         : await _api.post('lineup/games/runs/$runId/moves/', data: {'slot': slot});
     return (
       MoveResult.fromJson(data['result'] as Map<String, dynamic>),

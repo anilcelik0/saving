@@ -168,12 +168,15 @@ class Run(BaseModel):
     status = models.CharField("durum", max_length=10, choices=Status.choices, default=Status.PLAYING)
     dealt_at = models.DateTimeField(null=True, blank=True, help_text="When the current card was shown (for elapsed_ms)")
     finished_at = models.DateTimeField(null=True, blank=True)
+    offline_id = models.CharField("çevrimdışı no", max_length=40, null=True, blank=True,
+                                  help_text="Played offline on the phone and uploaded later (offline.py); the phone's run id")
 
     class Meta:
         ordering = ["-created_at"]
         verbose_name = "tur"
         verbose_name_plural = "turlar"
         indexes = [models.Index(fields=["user", "status"], name="lineup_run_user_status")]
+        constraints = [models.UniqueConstraint(fields=["user", "offline_id"], name="uniq_lineup_run_offline_id")]
 
     def __str__(self):
         return f"{self.get_mode_display()} · {self.user} · {self.get_status_display()}"

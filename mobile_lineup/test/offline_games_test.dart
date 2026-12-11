@@ -1,4 +1,8 @@
+import 'dart:convert';
+
 import 'package:flutter_test/flutter_test.dart';
+import 'package:lineup/core/api_client.dart';
+import 'package:lineup/features/billing/coins_data.dart';
 import 'package:lineup/features/catalog/catalog_data.dart';
 import 'package:lineup/features/offline/offline_games.dart';
 import 'package:lineup/features/offline/offline_pack.dart';
@@ -23,6 +27,9 @@ OfflinePack packOf(List<PackCard> cards, {int decks = 1}) {
             cards: cards.skip(i * per).take(per).toList()),
     ],
     playCategories: const [PackPlayCategory(slug: 'pc', name: 'Ana › Oyun', main: 'Ana')],
+    coins: 5,
+    prices: const {'joker': 1, 'swap': 1, 'continue': 2},
+    records: const {'pc': {'timeline': 4}},
     attributes: const {'x': PackAttribute(key: 'x', name: 'X', unit: '', lower: 'az', higher: 'çok')},
     ownDecks: [
       PackOwnDeck(
@@ -75,18 +82,82 @@ void main() {
     expect(run['can_continue'], isFalse);
   });
 
-  test('timeline: a wrong place stops the run without a continue', () {
+  test('timeline: a mistake stops the run; continue (jeton) puts the card in place and it scores', () {
     final cards = [for (var i = 0; i < 12; i++) card('c$i', i.toDouble())];
     final values = {for (final c in cards) c.id: c.values['x']!.number!};
     final games = OfflineGames()..pack = packOf(cards);
     final run = games.start('timeline', const RunScope(category: 'pc', offline: true));
+    final id = run['id'] as String;
     final right = rightSlot(run, values);
-    final out = games.place(run['id'] as String, right == 0 ? 1 : 0);
-    final after = out['run'] as Map<String, dynamic>;
-    expect((out['result'] as Map)['correct'], isFalse);
+    var after = games.place(id, right == 0 ? 1 : 0)['run'] as Map<String, dynamic>;
     expect(after['status'], 'lost');
+    expect(after['can_continue'], isTrue);
+    expect(games.isClosed(id), isFalse);
+    after = games.spend(spendContinue, id)['run'] as Map<String, dynamic>;
+    expect(after['status'], 'playing');
+    expect(after['score'], 1);
+    expect(after['continues_used'], 1);
+    expect(games.coins, 3);
+    // a second mistake, then "Turu bitir": over, ready for upload
+    final r2 = rightSlot(after, values);
+    games.place(id, r2 == 0 ? 1 : 0);
+    after = games.giveUp(id);
     expect(after['can_continue'], isFalse);
-    expect(after['missed_card'], isNotNull);
+    expect(games.isClosed(id), isTrue);
+    expect(games.pendingUploads().single['events'].map((e) => e['t']), ['place', 'continue', 'place', 'give_up']);
+  });
+
+  test('jokers: hint once per card, swap skips to a spare, not enough jeton refused', () {
+    final cards = [for (var i = 0; i < 12; i++) card('c$i', i.toDouble())];
+    final values = {for (final c in cards) c.id: c.values['x']!.number!};
+    final games = OfflineGames()..pack = packOf(cards);
+    var run = games.start('timeline', const RunScope(category: 'pc', offline: true));
+    final id = run['id'] as String;
+    run = games.spend(spendJoker, id)['run'] as Map<String, dynamic>;
+    expect((run['hint'] as Map)['slots'], [rightSlot(run, values)]);
+    expect(() => games.spend(spendJoker, id), throwsA(isA<ApiException>()));
+    final before = (run['current'] as Map)['id'];
+    run = games.spend(spendSwap, id)['run'] as Map<String, dynamic>;
+    expect((run['current'] as Map)['id'], isNot(before));
+    expect(run['hint'], isNull);
+    expect(run['swaps_left'], 2);
+    expect(games.coins, 3);
+    games.spend(spendSwap, id);
+    games.spend(spendSwap, id);
+    expect(games.coins, 1);
+    expect(() => games.spend(spendContinue, id), throwsA(isA<ApiException>()));
+  });
+
+  test('stored runs are rebuilt by replaying their events', () {
+    final cards = [for (var i = 0; i < 12; i++) card('c$i', i.toDouble())];
+    final values = {for (final c in cards) c.id: c.values['x']!.number!};
+    final pack = packOf(cards);
+    final games = OfflineGames()..pack = pack;
+    var run = games.start('timeline', const RunScope(category: 'pc', offline: true));
+    final id = run['id'] as String;
+    games.spend(spendSwap, id);
+    run = games.place(id, rightSlot(games.get(id), values))['run'] as Map<String, dynamic>;
+    final stored = jsonDecode(jsonEncode(games.toStore())) as List;
+    final again = OfflineGames()..pack = pack;
+    again.restore(stored.cast<Map<String, dynamic>>());
+    final copy = again.get(id);
+    expect(copy['score'], run['score']);
+    expect(copy['line'], run['line']);
+    expect(copy['current'], run['current']);
+    expect(again.coins, games.coins);
+  });
+
+  test('a new run abandons the one being played; records come from the pack', () {
+    final cards = [for (var i = 0; i < 12; i++) card('c$i', i.toDouble())];
+    final games = OfflineGames()..pack = packOf(cards);
+    final first = games.start('timeline', const RunScope(category: 'pc', offline: true))['id'] as String;
+    final second = games.start('timeline', const RunScope(category: 'pc', offline: true));
+    expect(games.isClosed(first), isTrue);
+    expect(games.pendingUploads().single['abandoned'], isTrue);
+    expect(second['best'], 4);
+    games.uploaded(first, coins: 9);
+    expect(games.pendingUploads(), isEmpty);
+    expect(games.coins, 9);
   });
 
   test('ties accept either side', () {
@@ -104,6 +175,16 @@ void main() {
     final run = games.start('timeline', const RunScope(category: 'pc', offline: true));
     // only 3 subjects: a 3-card run, line of 3
     expect(run['target'], 3);
+  });
+
+  test('own deck: swap moves the card to the end of its section', () {
+    final games = OfflineGames()..pack = packOf([for (var i = 0; i < 12; i++) card('c$i', i.toDouble())]);
+    var run = games.start('timeline', const RunScope(customDeck: 'own', offline: true));
+    final id = run['id'] as String;
+    final before = (run['current'] as Map)['id'];
+    run = games.spend(spendSwap, id)['run'] as Map<String, dynamic>;
+    expect((run['current'] as Map)['id'], isNot(before));
+    expect(run['goal'], 22);
   });
 
   test('own deck of 25 plays in sections 9, 8, 8', () {

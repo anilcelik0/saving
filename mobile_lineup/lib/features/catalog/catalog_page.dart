@@ -2,7 +2,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 
-import '../offline/offline_pack.dart';
+import '../offline/offline_sync.dart';
 import '../../core/api_client.dart';
 import '../../core/game_ui.dart';
 import '../../core/theme.dart';

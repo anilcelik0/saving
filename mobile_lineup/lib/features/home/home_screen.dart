@@ -9,7 +9,7 @@ import '../../core/providers.dart';
 import '../../core/theme.dart';
 import '../billing/coins_data.dart';
 import '../notifications/local_notices.dart';
-import '../offline/offline_pack.dart';
+import '../offline/offline_sync.dart';
 import '../session/session_controller.dart';
 import '../social/challenge_data.dart';
 import 'energy_widgets.dart';
@@ -33,7 +33,7 @@ class HomeScreen extends ConsumerWidget {
     final user = session.user;
     final health = ref.watch(_healthProvider);
     ref.watch(dailyReminderProvider);
-    ref.watch(offlineSyncProvider); // downloads the owned decks for offline play when they changed
+    ref.watch(offlineSyncProvider); // uploads offline runs, downloads the owned decks when they changed
     ref.listen(homeProvider, (_, next) {
       final e = next.value?.energy;
       if (e != null) ref.read(localNoticesProvider).energyFullIn(e.unlimited ? null : e.fullInSeconds);

@@ -371,7 +371,7 @@ class _TimelineScreenState extends ConsumerState<TimelineScreen> with SingleTick
         ? (last.correct ? last.card.id : null)
         : (_introDone == run.id && run.line.length == 1 ? run.line.first.id : null);
     final report =
-        run.ownDeck ? null : (GameCard card) => showCardReportDialog(context, ref, card, screen: 'timeline');
+        run.ownDeck || OfflineGames.isOffline(run.id) ? null : (GameCard card) => showCardReportDialog(context, ref, card, screen: 'timeline');
 
     const labelHeight = 20.0;
     final home = Rect.fromLTWH(0, size.height - _handHeight, size.width, _handHeight);
@@ -737,7 +737,7 @@ class _EndPanel extends ConsumerWidget {
                 icon: const Icon(Icons.timeline),
                 label: const Text('Kartların sıralaması'),
               ),
-            if (challengeCode == null && !run.ownDeck) ...[
+            if (challengeCode == null && !run.ownDeck && !offline) ...[
               const SizedBox(height: 8),
               ChallengeFromRunButton(runId: run.id),
             ],

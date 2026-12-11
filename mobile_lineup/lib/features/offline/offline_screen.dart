@@ -8,10 +8,11 @@ import '../../core/theme.dart';
 import '../catalog/catalog_data.dart';
 import '../streak/streak_controller.dart';
 import '../timeline/timeline_controller.dart';
-import 'offline_games.dart';
 import 'offline_pack.dart';
+import 'offline_sync.dart';
 
-/// Offline play: the user's own decks downloaded to the device (offline pack). Runs here count for nothing.
+/// Offline play: the user's own decks downloaded to the device (offline pack). Runs are uploaded when a connection is
+/// there and count then (offline_sync.dart).
 class OfflineScreen extends ConsumerWidget {
   const OfflineScreen({super.key});
 
@@ -23,8 +24,8 @@ class OfflineScreen extends ConsumerWidget {
       title: 'Çevrimdışı',
       children: [
         const Text(
-          'Sahip olduğun desteler cihazına indi; internet olmadan da oynayabilirsin. Bu turlar rekor, meydan okuma ve '
-          'jeton kazandırmaz; joker ve devam yoktur, enerji harcanmaz.',
+          'Sahip olduğun desteler cihazına indi; internet olmadan da oynayabilirsin. Enerji harcanmaz; joker ve devam '
+          'jetonunla kullanılır. Turların internet gelince kaydedilir: rekorun sayılır, meydan okuma açılır.',
           style: TextStyle(fontSize: 13, color: LU.muted, height: 1.4),
         ),
         const SizedBox(height: 12),
@@ -97,7 +98,6 @@ class OfflineScreen extends ConsumerWidget {
         attribute: attribute,
         offline: true,
         name: scope.name);
-    ref.read(offlineGamesProvider).pack = pack;
     try {
       final id = mode == 'timeline'
           ? (await ref.read(timelineApiProvider).start(scope: chosen)).id

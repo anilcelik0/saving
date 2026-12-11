@@ -2,7 +2,7 @@ import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
-import '../offline/offline_pack.dart';
+import '../offline/offline_sync.dart';
 import 'session_controller.dart';
 
 /// Shown while the session loads, or with a retry button when it failed (e.g. server unreachable).

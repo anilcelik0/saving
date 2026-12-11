@@ -4,6 +4,7 @@ from rest_framework.response import Response
 from rest_framework.views import APIView
 
 from accounts.permissions import app_permission
+from billing.services import coin_balance
 
 from . import catalog, custom_decks, offline, services
 from .models import CustomDeck, Run
@@ -97,15 +98,27 @@ class CatalogView(APIView):
 
 
 class OfflinePackView(APIView):
-    """GET: owned decks (and Plus own decks) with their values for offline play; ?version=<v> → {"version", "unchanged"}."""
+    """GET: owned decks (and Plus own decks) with their values for offline play; ?version=<v> → {"version", "unchanged"};
+    always with offline.state (jeton, prices, records)."""
 
     permission_classes = [IsLineupUser]
 
     def get(self, request):
         data = offline.pack(request.user)
         if request.query_params.get("version") == data["version"]:
-            return Response({"version": data["version"], "unchanged": True})
-        return Response(data)
+            data = {"version": data["version"], "unchanged": True}
+        return Response({**data, **offline.state(request.user)})
+
+
+class OfflineRunView(APIView):
+    """POST: a run played offline ({id, mode, deck, events, play_category, attribute, random | custom_deck}) →
+    {"run": the stored run, "coins": balance}. Idempotent on the phone's run id."""
+
+    permission_classes = [IsLineupUser]
+
+    def post(self, request):
+        run = offline.upload(request.user, request.data if isinstance(request.data, dict) else {})
+        return Response({"run": services.run_payload(run), "coins": coin_balance(request.user)})
 
 
 class CatalogDeckView(APIView):

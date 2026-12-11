@@ -1,11 +1,8 @@
 import 'dart:convert';
 
-import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:flutter_secure_storage/flutter_secure_storage.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
-import '../../core/api_client.dart';
-import '../../core/providers.dart';
-import '../session/session_controller.dart';
 
 /// One card value of the pack: display text, display order and what the rules compare.
 class PackValue {
@@ -135,12 +132,15 @@ class PackOwnDeck {
 
 /// Everything the user can play offline (`GET lineup/games/offline/`), kept on the device per user.
 class OfflinePack {
-  const OfflinePack({
+  OfflinePack({
     required this.version,
     required this.decks,
     required this.playCategories,
     required this.attributes,
     required this.ownDecks,
+    this.coins = 0,
+    this.prices = const {},
+    this.records = const {},
   });
 
   factory OfflinePack.fromJson(Map<String, dynamic> json) {
@@ -156,6 +156,12 @@ class OfflinePack {
         );
     return OfflinePack(
       version: json['version'] as String,
+      coins: json['coins'] as int? ?? 0,
+      prices: (json['prices'] as Map? ?? const {}).cast<String, int>(),
+      records: {
+        for (final e in (json['records'] as Map? ?? const {}).entries)
+          e.key as String: (e.value as Map).cast<String, int>(),
+      },
       decks: [
         for (final d in json['decks'] as List)
           PackDeck(
@@ -197,6 +203,15 @@ class OfflinePack {
   }
 
   final String version;
+
+  /// Jeton balance when the pack was fetched (offline spends are taken off it on the device).
+  int coins;
+
+  /// Offline jeton uses: joker / swap / continue -> price.
+  final Map<String, int> prices;
+
+  /// Play category slug -> {mode: best score} (records of runs played there, random ones included).
+  final Map<String, Map<String, int>> records;
   final List<PackDeck> decks;
   final List<PackPlayCategory> playCategories;
   final Map<String, PackAttribute> attributes;
@@ -215,58 +230,52 @@ class OfflinePack {
   }
 }
 
-/// The stored pack (per user), refreshed by [offlineSyncProvider] while online.
+/// The stored pack and the offline runs not uploaded yet, per user, in the encrypted store (Android keystore): the
+/// pack holds card values before the move, the runs hold jeton spends.
 class OfflineStore {
-  static const _prefix = 'offline_pack_';
+  static const _storage = FlutterSecureStorage();
+  static const _pack = 'offline_pack_';
+  static const _runs = 'offline_runs_';
   static const _lastUser = 'offline_pack_user';
 
-  static Future<String?> _raw(String userId) async => (await SharedPreferences.getInstance()).getString('$_prefix$userId');
-
-  static Future<OfflinePack?> load(String userId) async {
-    final raw = await _raw(userId);
+  static Future<Map<String, dynamic>?> loadJson(String userId) async {
+    final raw = await _storage.read(key: '$_pack$userId');
     if (raw == null) return null;
     try {
-      return OfflinePack.fromJson(jsonDecode(raw) as Map<String, dynamic>);
+      return jsonDecode(raw) as Map<String, dynamic>;
+    } on Object {
+      return null;
+    }
+  }
+
+  static Future<OfflinePack?> load(String userId) async {
+    final json = await loadJson(userId);
+    if (json == null) return null;
+    try {
+      return OfflinePack.fromJson(json);
     } on Object {
       return null; // an older shape: the next sync replaces it
     }
   }
 
-  /// Without a session (start screen offline): the pack of the last user who synced on this device.
-  static Future<OfflinePack?> loadLast() async {
-    final user = (await SharedPreferences.getInstance()).getString(_lastUser);
-    return user == null ? null : load(user);
-  }
+  static Future<String?> lastUser() => _storage.read(key: _lastUser);
 
   static Future<void> save(String userId, Map<String, dynamic> json) async {
-    final prefs = await SharedPreferences.getInstance();
-    await prefs.setString('$_prefix$userId', jsonEncode(json));
-    await prefs.setString(_lastUser, userId);
+    await _storage.write(key: '$_pack$userId', value: jsonEncode(json));
+    await _storage.write(key: _lastUser, value: userId);
+    (await SharedPreferences.getInstance()).remove('$_pack$userId'); // plain copy of the first version
   }
+
+  static Future<List<Map<String, dynamic>>> loadRuns(String userId) async {
+    final raw = await _storage.read(key: '$_runs$userId');
+    if (raw == null) return const [];
+    try {
+      return (jsonDecode(raw) as List).cast<Map<String, dynamic>>();
+    } on Object {
+      return const [];
+    }
+  }
+
+  static Future<void> saveRuns(String userId, List<Map<String, dynamic>> runs) =>
+      _storage.write(key: '$_runs$userId', value: jsonEncode(runs));
 }
-
-/// Downloads the pack when it changed (once per app session and user; invalidate after a purchase).
-final offlineSyncProvider = FutureProvider<OfflinePack?>((ref) async {
-  final userId = ref.watch(currentUserIdProvider);
-  if (userId == null) return null;
-  final stored = await OfflineStore.load(userId);
-  try {
-    final data = await ref.read(apiClientProvider).get('lineup/games/offline/',
-        query: {if (stored != null) 'version': stored.version}) as Map<String, dynamic>;
-    if (data['unchanged'] == true) return stored;
-    await OfflineStore.save(userId, data);
-    return OfflinePack.fromJson(data);
-  } on ApiException {
-    return stored;
-  }
-});
-
-/// The pack the offline screens play from: the signed-in user's, else the last one stored on this device.
-final offlinePackProvider = FutureProvider<OfflinePack?>((ref) async {
-  final userId = ref.watch(currentUserIdProvider);
-  if (userId != null) {
-    final synced = await ref.watch(offlineSyncProvider.future);
-    if (synced != null) return synced;
-  }
-  return OfflineStore.loadLast();
-});

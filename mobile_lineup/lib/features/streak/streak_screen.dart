@@ -190,7 +190,7 @@ class _Board extends ConsumerWidget {
     final a = run.attribute;
     final canGuess = run.isPlaying && run.current != null && !view.busy;
     void report(GameCard card) {
-      if (!run.ownDeck) showCardReportDialog(context, ref, card, screen: 'streak');
+      if (!run.ownDeck && !OfflineGames.isOffline(run.id)) showCardReportDialog(context, ref, card, screen: 'streak');
     }
 
     final last = view.last;
@@ -536,7 +536,7 @@ class _EndPanel extends ConsumerWidget {
               icon: const Icon(Icons.timeline),
               label: const Text('Kartların sıralaması'),
             ),
-            if (challengeCode == null && !run.ownDeck) ...[
+            if (challengeCode == null && !run.ownDeck && !offline) ...[
               const SizedBox(height: 4),
               ChallengeFromRunButton(runId: run.id),
             ],

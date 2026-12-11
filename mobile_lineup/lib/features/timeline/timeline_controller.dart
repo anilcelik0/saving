@@ -5,12 +5,12 @@ import '../../core/providers.dart';
 import '../billing/coins_data.dart';
 import '../catalog/catalog_data.dart';
 import '../home/home_data.dart';
-import '../offline/offline_games.dart';
+import '../offline/offline_sync.dart';
 import 'timeline_api.dart';
 import 'timeline_models.dart';
 
 final timelineApiProvider =
-    Provider<TimelineApi>((ref) => TimelineApi(ref.watch(apiClientProvider), ref.watch(offlineGamesProvider)));
+    Provider<TimelineApi>((ref) => TimelineApi(ref.watch(apiClientProvider), ref.watch(offlinePlayProvider)));
 
 /// Screen state: no run yet (the start buttons), or a run with the last move's result.
 class TimelineView {

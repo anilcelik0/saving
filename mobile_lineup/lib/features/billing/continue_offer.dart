@@ -1,3 +1,4 @@
+import '../offline/offline_games.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
 
@@ -78,6 +79,7 @@ class _ContinueOfferState extends ConsumerState<ContinueOffer> {
   Widget build(BuildContext context) {
     final home = ref.watch(homeProvider).value;
     final plus = home?.plus.active ?? false;
+    final noAds = plus || OfflineGames.isOffline(widget.runId); // no ads offline
     final adsLeft = home?.adsLeftToday;
     final ads = ref.read(rewardAdsProvider);
     final coins = ref.watch(coinsProvider).value;
@@ -113,7 +115,7 @@ class _ContinueOfferState extends ConsumerState<ContinueOffer> {
         // Ad and "end" share a row: the panel stays short, so the line above it keeps its room.
         Row(
           children: [
-            if (!plus) ...[
+            if (!noAds) ...[
               Expanded(
                 child: OutlinedButton.icon(
                   style: OutlinedButton.styleFrom(padding: const EdgeInsets.symmetric(horizontal: 8)),
@@ -130,7 +132,7 @@ class _ContinueOfferState extends ConsumerState<ContinueOffer> {
             ),
           ],
         ),
-        if (!plus && adsLeft == 0)
+        if (!noAds && adsLeft == 0)
           Text('Bugünlük reklam hakkın bitti.',
               textAlign: TextAlign.center, style: Theme.of(context).textTheme.bodySmall),
       ],

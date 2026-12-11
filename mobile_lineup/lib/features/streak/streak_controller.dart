@@ -5,12 +5,12 @@ import '../../core/providers.dart';
 import '../billing/coins_data.dart';
 import '../catalog/catalog_data.dart';
 import '../home/home_data.dart';
-import '../offline/offline_games.dart';
+import '../offline/offline_sync.dart';
 import 'streak_api.dart';
 import 'streak_models.dart';
 
 final streakApiProvider =
-    Provider<StreakApi>((ref) => StreakApi(ref.watch(apiClientProvider), ref.watch(offlineGamesProvider)));
+    Provider<StreakApi>((ref) => StreakApi(ref.watch(apiClientProvider), ref.watch(offlinePlayProvider)));
 
 class StreakView {
   const StreakView({this.run, this.last, this.busy = false, this.error, this.noEnergy = false, this.noCoins = false});
