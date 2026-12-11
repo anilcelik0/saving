@@ -103,6 +103,10 @@ class AuthService {
     await _tokens.clearTokens();
   }
 
+  /// Registered accounts only; the name is public (challenges, invites).
+  Future<AppUser> changeUsername(String username) async =>
+      AppUser.fromJson(await _api.post('auth/me/username/', data: {'username': username}));
+
   Future<AppUser> reactivate() async => AppUser.fromJson(await _api.post('auth/account/reactivate/'));
 
   /// Freeze (data kept, log in again to reopen). Every device is signed out.

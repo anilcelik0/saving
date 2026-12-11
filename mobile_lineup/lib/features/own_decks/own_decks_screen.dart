@@ -1,11 +1,45 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:shared_preferences/shared_preferences.dart';
 
 import '../../core/game_ui.dart';
 import '../../core/theme.dart';
 import '../home/home_data.dart';
 import 'own_decks_data.dart';
+
+const _rulesPref = 'own_deck_rules_accepted';
+
+/// Content rules for user-written cards (Play UGC policy): accepted once on this device before the first deck.
+Future<bool> acceptDeckRules(BuildContext context) async {
+  final prefs = await SharedPreferences.getInstance();
+  if (prefs.getBool(_rulesPref) ?? false) return true;
+  if (!context.mounted) return false;
+  final ok = await showDialog<bool>(
+    context: context,
+    builder: (context) => AlertDialog(
+      title: const Text('Deste kuralları'),
+      content: const SingleChildScrollView(
+        child: Text(
+          'Kendi destelerini yalnızca davet ettiğin Plus üyeleri görür. Kartlarında:\n\n'
+          '• başka kişilerin kişisel bilgileri (telefon, adres, özel hayat),\n'
+          '• hakaret, nefret söylemi, taciz, şiddet ya da cinsel içerik,\n'
+          '• yasa dışı içerik ya da başkasına ait telifli metin\n\n'
+          'bulunamaz. Şikâyet edilen desteler incelenir; kurallara aykırı desteler kaldırılır, hesap kısıtlanabilir. '
+          'İstemediğin kullanıcıları engelleyebilirsin.',
+          style: TextStyle(height: 1.4),
+        ),
+      ),
+      actions: [
+        TextButton(onPressed: () => Navigator.pop(context, false), child: const Text('Vazgeç')),
+        FilledButton(onPressed: () => Navigator.pop(context, true), child: const Text('Kabul ediyorum')),
+      ],
+    ),
+  );
+  if (ok != true) return false;
+  await prefs.setBool(_rulesPref, true);
+  return true;
+}
 
 /// Own decks (Plus), decks shared by accepted invites, and the way to the invites page.
 class OwnDecksScreen extends ConsumerWidget {
@@ -45,7 +79,9 @@ class OwnDecksScreen extends ConsumerWidget {
             const SizedBox(height: 12),
             if (value.plus)
               FilledButton.icon(
-                onPressed: () => open('/home/decks/new'),
+                onPressed: () async {
+                  if (await acceptDeckRules(context)) await open('/home/decks/new');
+                },
                 icon: const Icon(Icons.add),
                 label: const Text('Yeni deste'),
               )

@@ -158,6 +158,13 @@ class ProfileScreen extends ConsumerWidget {
             ),
           if (!user.isGuest) ...[
             ListTile(
+              leading: const Icon(Icons.badge_outlined),
+              title: const Text('Kullanıcı adı'),
+              subtitle: Text('${user.username} · meydan okumalarda görünür'),
+              trailing: const Icon(Icons.edit_outlined),
+              onTap: () => _changeUsername(context, ref, user),
+            ),
+            ListTile(
               leading: const Icon(Icons.logout),
               title: const Text('Çıkış yap'),
               onTap: () => _logout(context, ref),
@@ -192,6 +199,36 @@ class ProfileScreen extends ConsumerWidget {
 
   /// Freeze or delete, confirmed with the password (a guest's stored password is sent for it); an account without a
   /// password confirms by picking its Google account again.
+  Future<void> _changeUsername(BuildContext context, WidgetRef ref, AppUser user) async {
+    final controller = TextEditingController(text: user.username);
+    final name = await showDialog<String>(
+      context: context,
+      builder: (context) => AlertDialog(
+        title: const Text('Kullanıcı adı'),
+        content: TextField(
+          controller: controller,
+          autofocus: true,
+          maxLength: 30,
+          decoration: const InputDecoration(helperText: '3-30 karakter: küçük harf, rakam, _ . -'),
+          onSubmitted: (v) => Navigator.pop(context, v),
+        ),
+        actions: [
+          TextButton(onPressed: () => Navigator.pop(context), child: const Text('Vazgeç')),
+          FilledButton(onPressed: () => Navigator.pop(context, controller.text), child: const Text('Kaydet')),
+        ],
+      ),
+    );
+    controller.dispose();
+    final wanted = name?.trim().toLowerCase() ?? '';
+    if (wanted.isEmpty || wanted == user.username) return;
+    try {
+      final updated = await ref.read(authServiceProvider).changeUsername(wanted);
+      ref.read(sessionProvider.notifier).updateUser(updated);
+    } on ApiException catch (e) {
+      if (context.mounted) ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(e.message)));
+    }
+  }
+
   Future<void> _accountAction(BuildContext context, WidgetRef ref, AppUser user, {required bool delete}) async {
     final password = await showDialog<String>(
       context: context,
