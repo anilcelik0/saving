@@ -8,7 +8,7 @@ from django.db import models
 
 from core.base_models import BaseModel
 from lineup_cards import values
-from lineup_cards.models import Attribute, Card, Category, Deck, Tag
+from lineup_cards.models import Attribute, Card, Category, Deck
 
 from .engine import daily, energy, status, streak, timeline
 
@@ -134,7 +134,6 @@ class Run(BaseModel):
 
     user = models.ForeignKey(settings.AUTH_USER_MODEL, on_delete=models.CASCADE, related_name="lineup_runs")
     mode = models.CharField("mod", max_length=20, choices=Mode.choices)
-    difficulty = models.CharField("zorluk", max_length=10, default="", blank=True, help_text="Unused since 11.3")
     attribute = models.ForeignKey(Attribute, on_delete=models.PROTECT, related_name="runs", verbose_name="nitelik",
                                   null=True, blank=True, help_text="Empty = own deck (custom_deck)")
     scope_category = models.ForeignKey(Category, on_delete=models.SET_NULL, null=True, blank=True, related_name="+",
@@ -166,8 +165,6 @@ class Run(BaseModel):
     jokers_used = models.PositiveSmallIntegerField("joker", default=0, help_text="Jokers bought with jeton")
     joker_at = models.PositiveSmallIntegerField(null=True, blank=True,
                                                 help_text="next_index of the card the last joker was bought for")
-    filter_type = models.CharField(max_length=50, blank=True, help_text="Unused since 11.3")
-    filter_tag = models.CharField(max_length=100, blank=True, help_text="Unused since 11.3")
     status = models.CharField("durum", max_length=10, choices=Status.choices, default=Status.PLAYING)
     dealt_at = models.DateTimeField(null=True, blank=True, help_text="When the current card was shown (for elapsed_ms)")
     finished_at = models.DateTimeField(null=True, blank=True)
@@ -229,22 +226,6 @@ class Move(BaseModel):
         verbose_name = "hamle"
         verbose_name_plural = "hamleler"
         constraints = [models.UniqueConstraint(fields=["run", "number"], name="uniq_lineup_move_number")]
-
-
-class FilterUnlock(BaseModel):
-    """Old tag filter unlocks (unused since 11.3, dropped with the 9.5 reset)."""
-
-    user = models.ForeignKey(settings.AUTH_USER_MODEL, on_delete=models.CASCADE, related_name="lineup_filter_unlocks")
-    tag = models.ForeignKey(Tag, on_delete=models.CASCADE, related_name="+", verbose_name="etiket")
-
-    class Meta:
-        ordering = ["-created_at"]
-        verbose_name = "açılmış filtre"
-        verbose_name_plural = "açılmış filtreler"
-        constraints = [models.UniqueConstraint(fields=["user", "tag"], name="uniq_lineup_filter_unlock")]
-
-    def __str__(self):
-        return f"{self.tag} · {self.user}"
 
 
 class Energy(BaseModel):

@@ -346,7 +346,7 @@ def card_payload(card, value=None) -> dict:
 
 def _record_runs(user_id, mode: str):
     """Runs that count for records: not challenges, not own decks."""
-    return Run.objects.filter(user_id=user_id, mode=mode, is_challenge=False, custom_deck__isnull=True, filter_tag="")
+    return Run.objects.filter(user_id=user_id, mode=mode, is_challenge=False, custom_deck__isnull=True)
 
 
 def _mixed(runs):
@@ -685,7 +685,7 @@ def profile_payload(user) -> dict:
     runs = Run.objects.filter(user=user, status__in=done, is_challenge=False, custom_deck__isnull=True).aggregate(
         timeline_played=Count("id", filter=Q(mode=Run.Mode.TIMELINE)),
         timeline_wins=Count("id", filter=Q(mode=Run.Mode.TIMELINE, status=Run.Status.WON)),
-        timeline_best=Max("score", filter=Q(mode=Run.Mode.TIMELINE, filter_tag="", scope_category__isnull=True,
+        timeline_best=Max("score", filter=Q(mode=Run.Mode.TIMELINE, scope_category__isnull=True,
                                               scope_deck__isnull=True)),
         streak_played=Count("id", filter=Q(mode=Run.Mode.STREAK)),
     )
