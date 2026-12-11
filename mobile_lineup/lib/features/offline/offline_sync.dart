@@ -118,6 +118,16 @@ class OfflinePlay {
     if (coins) await _saveCoins(userId);
   }
 
+  /// A balance read online (home, jeton screens): offline spends count from it, so jeton spent online since the
+  /// last pack can't be spent again offline.
+  Future<void> onlineBalance(int coins) async {
+    final userId = _ref.read(currentUserIdProvider);
+    final pack = games.pack;
+    if (userId == null || userId != _userId || pack == null || pack.coins == coins) return;
+    pack.coins = coins;
+    await _saveCoins(userId);
+  }
+
   /// The stored pack keeps the balance the server reported, so a restart counts from it.
   Future<void> _saveCoins(String userId) async {
     final json = await OfflineStore.loadJson(userId);

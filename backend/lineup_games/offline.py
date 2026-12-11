@@ -159,10 +159,13 @@ def _ms(event: dict) -> int:
 
 
 def _charge(user, run: Run, name: str, number: int) -> None:
-    """The phone allowed the spend from the balance it knew; if the balance has gone since, the use is not charged."""
+    """
+    Always charged: the phone allowed the spend from the balance it knew; if that has gone since, the balance goes
+    below zero, which blocks spending until jeton is earned (no free jokers from a stale balance).
+    """
     key = SPENDS[name]
     price = billing.coin_rate(key)
-    if 0 < price <= billing.coin_balance(user):
+    if price > 0:
         billing.credit(user, -price, key, ref=str(run.pk), idem_key=f"offline:{run.pk}:{number}")
 
 

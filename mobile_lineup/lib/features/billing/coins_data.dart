@@ -68,7 +68,9 @@ final coinsProvider = FutureProvider.autoDispose<CoinsInfo>((ref) async {
   ref.watch(currentUserIdProvider);
   try {
     final data = await ref.watch(apiClientProvider).get('billing/coins/');
-    return CoinsInfo.fromJson(data as Map<String, dynamic>);
+    final info = CoinsInfo.fromJson(data as Map<String, dynamic>);
+    ref.read(offlinePlayProvider).onlineBalance(info.balance);
+    return info;
   } on ApiException catch (e) {
     // offline: the balance the device knows of and the prices of the offline jeton uses
     final games = e.statusCode == null ? await ref.read(offlinePlayProvider).ready() : null;

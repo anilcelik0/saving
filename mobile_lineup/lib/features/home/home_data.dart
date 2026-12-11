@@ -1,6 +1,7 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../core/providers.dart';
+import '../offline/offline_sync.dart';
 import '../session/session_controller.dart';
 
 /// Energy as the server computed it; the seconds count down locally from [fetchedAt].
@@ -178,5 +179,7 @@ class PlusStatus {
 final homeProvider = FutureProvider.autoDispose<HomeInfo>((ref) async {
   ref.watch(currentUserIdProvider);
   final data = await ref.watch(apiClientProvider).get('lineup/games/home/');
-  return HomeInfo.fromJson(data as Map<String, dynamic>);
+  final home = HomeInfo.fromJson(data as Map<String, dynamic>);
+  ref.read(offlinePlayProvider).onlineBalance(home.coins);
+  return home;
 });

@@ -554,7 +554,8 @@ exception to "values never before the move" (owned cards only).
   attribute + mode). Entry: home / start screen when the server can't be reached. Unit tests
   `test/offline_games_test.dart` (7, pass); `flutter analyze` clean.
 - [x] **13.3** Revised rules: `POST games/offline/runs/` (`offline.upload`: ownership check, engine replay of the
-  events, jeton taken once per event, idempotent; not charged if the balance has gone meanwhile; `Run.offline_id`,
+  events, jeton taken once per event, idempotent; always charged, the balance may go below zero (2026-12-11: closes free
+  jokers from a stale offline balance; the phone also takes every balance read online); `Run.offline_id`,
   migration 0016 applied); the pack answer carries jeton balance, offline prices and records. Mobile: `OfflinePlay`
   (`offline_sync.dart`) keeps pack + runs in flutter_secure_storage, uploads a run when it ends (then shows the
   server's run: record, challenge) or at the next home sync; jeton screens fall back to the offline balance. Checked:
