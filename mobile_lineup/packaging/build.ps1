@@ -14,7 +14,8 @@ New-Item -ItemType Directory -Force (Join-Path $app "dist") | Out-Null
 
 docker build -t lineup-build "$PSScriptRoot"
 if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
-docker run --rm -v "${app}:/src:ro" -v "${app}\dist:/out" -v "${keys}:/keys:ro" `
+# capped: the same Docker VM runs the live server
+docker run --rm --memory 5g --memory-swap 5g -v "${app}:/src:ro" -v "${app}\dist:/out" -v "${keys}:/keys:ro" `
     -v lineup-build-home:/root -v lineup-build-work:/work -v flet-build-home:/flet:ro `
     lineup-build $Target $BuildNumber
 exit $LASTEXITCODE

@@ -11,9 +11,14 @@ if [ ! -x "$H/flutter/$FLUTTER_VERSION/bin/flutter" ]; then
     git clone --depth 1 -b "$FLUTTER_VERSION" https://github.com/flutter/flutter.git "$H/flutter/$FLUTTER_VERSION"
 fi
 if [ ! -d "$H/Android/sdk" ]; then mkdir -p "$H/Android" && cp -a /flet/Android/sdk "$H/Android/sdk"; fi
-if [ ! -d "$H/java" ]; then cp -a /flet/java "$H/java"; fi
+# JDK 21: Android lint (release builds) calls Java 21 APIs and fails on 17.
+if [ ! -x "$H/jdk21/bin/java" ]; then
+    mkdir -p "$H/jdk21"
+    curl -fsSL "https://api.adoptium.net/v3/binary/latest/21/ga/linux/x64/jdk/hotspot/normal/eclipse" \
+        | tar -xz -C "$H/jdk21" --strip-components=1
+fi
 
-export JAVA_HOME="$(ls -d "$H"/java/*/ | head -1)"
+export JAVA_HOME="$H/jdk21"
 export ANDROID_HOME="$H/Android/sdk" ANDROID_SDK_ROOT="$H/Android/sdk"
 export PATH="$H/flutter/$FLUTTER_VERSION/bin:$JAVA_HOME/bin:$ANDROID_HOME/cmdline-tools/latest/bin:$PATH"
 export FLUTTER_SUPPRESS_ANALYTICS=true PUB_CACHE="$H/.pub-cache"
@@ -25,6 +30,11 @@ mkdir -p /work/app
 rsync -a --delete --exclude build/ --exclude .dart_tool/ --exclude android/local.properties \
     --exclude android/key.properties --exclude android/.gradle/ /src/ /work/app/
 cd /work/app
+# The Docker VM also runs the live server: keep Gradle and Kotlin small (the container is capped in build.ps1).
+sed -i 's/^org.gradle.jvmargs=.*/org.gradle.jvmargs=-Xmx3G -XX:MaxMetaspaceSize=1G -XX:ReservedCodeCacheSize=256m/' \
+    android/gradle.properties
+echo "kotlin.daemon.jvmargs=-Xmx1G" >> android/gradle.properties
+echo "org.gradle.workers.max=2" >> android/gradle.properties
 
 DEFINES=""
 if [ -f /keys/key.properties ]; then
