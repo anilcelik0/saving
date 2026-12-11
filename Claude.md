@@ -137,8 +137,9 @@ Planned later (decided in their phase): live race (Django Channels; see PROGRESS
      "Rastgele"). Choosing a play category / attribute works on owned decks only; random play includes paid decks.
      Plus opens no decks.
    - **No lives:** a mistake stops the run; continue up to 3 times (`MAX_CONTINUES`; 1 jeton or a rewarded ad). Timeline puts
-     the missed card in its place and it scores. **Jokers** (jeton, 3 each per run, both modes): show the place, swap
-     the card.
+     the missed card in its place and it scores. **Jokers** (3 each per run, both modes): show the place, swap the
+     card. Held jokers (`JokerStock`, bought with jeton in packs of 1 / 5 / 10, never turned back into jeton) are
+     used first; none held = the use costs jeton (decided 2026-12-11).
    - **No move timer** (removed 2026-11-22 by request): moves are never judged by time. `Move.elapsed_ms` is only recorded.
    - **Energy:** lazy, no cron: `energy = min(max, stored + (now - last) / refill)`. Daily puzzle and accepting a challenge never cost energy.
    - **Card values come from sources, never invented** (`source_url` is optional, not a review warning). Exception: demo
