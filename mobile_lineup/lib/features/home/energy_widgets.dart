@@ -93,7 +93,7 @@ class _EnergyBadgeState extends ConsumerState<EnergyBadge> {
               const Icon(Icons.all_inclusive, color: LU.accent, size: 26)
             else
               for (var i = 0; i < e.max; i++)
-                Icon(Icons.bolt, size: 22, color: i < e.current ? LU.accent : const Color(0xFFC3C9D6)),
+                Icon(Icons.bolt, size: 22, color: i < e.current ? LU.accent : LU.faint),
             const SizedBox(width: 12),
             Expanded(
               child: Column(

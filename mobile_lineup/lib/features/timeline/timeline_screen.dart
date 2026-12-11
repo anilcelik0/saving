@@ -591,7 +591,7 @@ class _LineCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final fg = dark ? Colors.white : LU.ink;
+    final fg = dark ? LU.onHand : LU.ink;
     final sub = [if (card.subtitle.isNotEmpty) card.subtitle, if (card.type.isNotEmpty) card.type].join(' · ');
     // the height is fixed: larger text would not fit
     return MediaQuery.withClampedTextScaling(maxScaleFactor: 1.1, child: _body(context, fg, sub));
@@ -602,7 +602,7 @@ class _LineCard extends StatelessWidget {
       duration: const Duration(milliseconds: 260),
       height: height,
       decoration: BoxDecoration(
-        color: dark ? LU.ink : (tint ?? LU.surface),
+        color: dark ? LU.hand : (tint ?? LU.surface),
         borderRadius: BorderRadius.circular(14),
         boxShadow: dark ? LU.liftShadow : LU.shadow,
       ),
@@ -621,7 +621,7 @@ class _LineCard extends StatelessWidget {
                     fit: BoxFit.scaleDown,
                     alignment: Alignment.centerLeft,
                     child: Text(hidden ? '?' : (card.value ?? ''),
-                        style: display(17, color: dark ? Colors.white : LU.primary)),
+                        style: display(17, color: dark ? LU.onHand : LU.primary)),
                   ),
                 ),
                 const SizedBox(width: 10),
@@ -638,11 +638,11 @@ class _LineCard extends StatelessWidget {
                         Text(sub,
                             maxLines: 1,
                             overflow: TextOverflow.ellipsis,
-                            style: TextStyle(fontSize: 11, color: dark ? Colors.white70 : LU.muted)),
+                            style: TextStyle(fontSize: 11, color: dark ? LU.onHand.withValues(alpha: 0.75) : LU.muted)),
                     ],
                   ),
                 ),
-                if (grip) const Icon(Icons.north, color: Colors.white54, size: 20),
+                if (grip) Icon(Icons.north, color: LU.onHand.withValues(alpha: 0.55), size: 20),
               ],
             ),
           ),

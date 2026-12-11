@@ -291,7 +291,7 @@ class _Board extends ConsumerWidget {
                           enabled: !view.busy,
                           child: const Padding(
                             padding: EdgeInsets.all(8),
-                            child: Icon(Icons.drag_indicator, color: Color(0xFFA0A8BC)),
+                            child: Icon(Icons.drag_indicator, color: LU.faint),
                           ),
                         ),
                       ),

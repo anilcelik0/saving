@@ -564,6 +564,9 @@ exception to "values never before the move" (owned cards only).
 - [ ] **13.4** Device test (airplane mode: start, timeline, streak, own deck sections, back online) — needs an APK, on request.
 
 ## Phase 9: Release
+- 2026-12-11 theme "Kum" chosen from 5 samples (design canvas "Line Up tema renkleri"): warm paper ground #F6F1E8,
+  deep blue primary #1F4FD1, the logo's orange #E8701F for the card in hand (`LU.hand` / `LU.onHand`, ink text),
+  warm greys (`LU.faint`). Not seen on a device yet.
 - 2026-12-11 release prep (by request; AAB and app icon later, IMDb rating stays): fonts bundled
   (`assets/google_fonts/`, no runtime fetch, OFL on the new "Açık kaynak lisansları" profile row); legal texts
   updated for Google sign-in, jeton / purchases, monthly Plus, push, challenges, own decks (committed, **not

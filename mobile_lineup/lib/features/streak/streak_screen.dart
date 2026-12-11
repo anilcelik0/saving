@@ -439,7 +439,7 @@ class _SwipeCardState extends State<_SwipeCard> {
     final border = _dy <= -_threshold
         ? LU.primary
         : _dy >= _threshold
-            ? LU.accent
+            ? LU.ink // the card itself is orange
             : Colors.transparent;
     return GestureDetector(
       onVerticalDragUpdate: widget.enabled ? (d) => setState(() => _dy = (_dy + d.delta.dy).clamp(-140.0, 140.0)) : null,
@@ -453,7 +453,7 @@ class _SwipeCardState extends State<_SwipeCard> {
           margin: const EdgeInsets.symmetric(vertical: 10),
           padding: const EdgeInsets.symmetric(horizontal: 18, vertical: 18),
           decoration: BoxDecoration(
-            color: LU.ink,
+            color: LU.hand,
             borderRadius: BorderRadius.circular(24),
             border: Border.all(color: border, width: 3),
             boxShadow: LU.liftShadow,
@@ -465,19 +465,19 @@ class _SwipeCardState extends State<_SwipeCard> {
                   textAlign: TextAlign.center,
                   maxLines: 3,
                   overflow: TextOverflow.ellipsis,
-                  style: const TextStyle(color: Colors.white, fontWeight: FontWeight.w700, fontSize: 26)),
+                  style: const TextStyle(color: LU.onHand, fontWeight: FontWeight.w700, fontSize: 26)),
               const SizedBox(height: 6),
               Text('????',
-                  style: display(42, color: Colors.white.withValues(alpha: 0.85)).copyWith(letterSpacing: 8)),
+                  style: display(42, color: LU.onHand.withValues(alpha: 0.8)).copyWith(letterSpacing: 8)),
               if (sub.isNotEmpty)
                 Text(sub,
                     textAlign: TextAlign.center,
                     maxLines: 1,
                     overflow: TextOverflow.ellipsis,
-                    style: const TextStyle(color: Colors.white70, fontSize: 13)),
+                    style: TextStyle(color: LU.onHand.withValues(alpha: 0.75), fontSize: 13)),
               const SizedBox(height: 4),
               Text(widget.busy ? 'Kontrol ediliyor...' : 'Yukarı ya da aşağı kaydır',
-                  style: const TextStyle(color: Colors.white60, fontSize: 12)),
+                  style: TextStyle(color: LU.onHand.withValues(alpha: 0.7), fontSize: 12)),
             ],
           ),
         ),

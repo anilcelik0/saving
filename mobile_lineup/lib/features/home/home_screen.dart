@@ -463,7 +463,7 @@ class _PlusTile extends StatelessWidget {
           padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 14),
           decoration: BoxDecoration(
             borderRadius: BorderRadius.circular(20),
-            border: Border.all(color: const Color(0xFFC3C9D6), width: 1.5),
+            border: Border.all(color: LU.faint, width: 1.5),
           ),
           child: Row(
             children: [
