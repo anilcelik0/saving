@@ -74,6 +74,9 @@ flutter:
   # the material Icons class.
   uses-material-design: true
 
+  assets:
+    - assets/google_fonts/  # Inter + Space Grotesk, bundled (google_fonts loads them from here)
+
   # To add assets to your application, add an assets section, like this:
   # assets:
   #   - images/a_dot_burr.jpeg
