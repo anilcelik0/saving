@@ -6,6 +6,7 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:integration_test/integration_test.dart';
+import 'package:shared_preferences/shared_preferences.dart';
 import 'package:lineup/main.dart' as app;
 
 final _issues = <String>[];
@@ -148,6 +149,7 @@ void main() {
       log('ISSUE flutter error: $text');
     };
     try {
+      await (await SharedPreferences.getInstance()).setBool('intro_seen', true); // intro: release_flow_test
       app.main();
       await idle(t, 3000);
 

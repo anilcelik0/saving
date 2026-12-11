@@ -232,10 +232,14 @@ class _StoreScreenState extends ConsumerState<StoreScreen> {
                   onPressed: _busy || storePrices?.plus == null ? null : _buyPlus,
                   child: Text(storePrices?.plus == null ? "Plus'a geç" : "Plus'a geç · ${storePrices!.plus} / ay"),
                 )
+              else if (home?.plus.test ?? false)
+                const Text('Kapalı test süresince Plus herkese açık ve jetonun bitmez. Teşekkürler!',
+                    textAlign: TextAlign.center, style: TextStyle(color: Colors.white, fontSize: 14))
               else if (home?.plus.expiresAt case final end?)
                 Text('Dönem sonu: ${end.day}.${end.month}.${end.year}',
                     textAlign: TextAlign.center, style: const TextStyle(color: Colors.white, fontSize: 14)),
               const SizedBox(height: 8),
+              if (!(home?.plus.test ?? false))
               const Text(
                 "İptal edilmezse her ay yenilenir; Google Play › Abonelikler'den istediğin an iptal edebilirsin. "
                 'Desteler jetonla alınır, Plus ile açılmaz.',

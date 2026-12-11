@@ -572,8 +572,15 @@ exception to "values never before the move" (owned cards only).
   Joker stock: `JokerStock` (migration 0017, applied), packs `lineup.joker_x1/x5/x10`, `lineup.swap_x1/x5/x10`
   (default 1 / 4 / 7 jeton, admin), a held joker is used before jeton (price 0, online and on offline upload); run /
   home / offline payloads carry `jokers`. Mobile: jokers are plain emoji with a held-count badge (a jeton when none),
-  store section "Jokerler"; Timeline direction labels and Streak guess buttons in the card's orange. Not seen on a
-  device yet.
+  store section "Jokerler"; Timeline direction labels and Streak guess buttons in the card's orange. Device flow
+  passes (card preview, packs, held joker used offline, server stock 4/0 after upload).
+- [x] **13.6** 2026-12-11 by request: first-launch intro (`features/home/intro_screen.dart`, 5 pages, once per device,
+  profile "Nasıl oynanır"). Closed test mode: `.env` `LINEUP_CLOSED_TEST=true` (**on in the live `.env` now**):
+  everyone has Plus, jeton is topped up to `LINEUP_TEST_COINS` (500) when below half ("Test jetonu"); store says so.
+  **Set it to false before production** (no app build needed).
+- Release build: `mobile_lineup\packaging\build.ps1 aab <n>` (Docker, like Saving: Smart App Control blocks
+  `gen_snapshot.exe` here). Upload key `~\keys\lineup\` (+ `android/key.properties`, git-ignored). First AAB has no
+  Google sign-in / ads / purchases (9.1 ids missing): `~\keys\lineup\defines.json` adds them later.
 
 ## Phase 9: Release
 - 2026-12-11 theme "Kum" chosen from 5 samples (design canvas "Line Up tema renkleri"): warm paper ground #F6F1E8,

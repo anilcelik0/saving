@@ -94,6 +94,8 @@ Formu doldururken Google'ın güncel AdMob rehberine bir kez bakılmalı: https:
   Google Play aboneliği ayrıca iptal edilmelidir.
 
 ## 10. Kapalı test
+- AAB: `mobile_lineup\packaging\build.ps1 aab <n>` (Docker; yükleme anahtarı `~\keys\lineup\`, depoda değil; her
+  yüklemede daha büyük `<n>`). Play App Signing açık kalır (Google'ın uygulama imzalama anahtarı).
 - Test > **Kapalı test** kanalı, AAB, test kullanıcıları (e-posta listesi ya da Google Grubu), katılım bağlantısı.
 - En az **12 test kullanıcısı**, **14 gün kesintisiz**. Sonra Kontrol paneli > **Üretim erişimi başvurusu**.
 - Ödeme profili test sırasında gelirse: ürünler + RevenueCat, sonra satın almalı yeni AAB (test süresini sıfırlamaz).
@@ -101,10 +103,9 @@ Formu doldururken Google'ın güncel AdMob rehberine bir kez bakılmalı: https:
 ---
 
 ### Açık noktalar (yayından önce)
-- **Kullanıcı içeriği (UGC) politikası:** Play, kullanıcı içeriği oluşturan uygulamalarda içerik kurallarının
-  kullanıcıya oluşturmadan önce kabul ettirilmesini ister. Kendi deste oluşturmadan önce kısa bir "içerik kuralları"
-  onayı eklenmeli (şikâyet ve engelleme zaten var).
-- **Kullanıcı adı:** Google ile girişte kullanıcı adı e-postanın @ öncesinden üretiliyor ve meydan okumalarda diğer
-  oyunculara görünüyor; değiştirilemiyor. Rastgele ad üretmek ya da profilden değiştirme eklemek önerilir.
+- **Kullanıcı içeriği (UGC) politikası:** tamam (2026-12-11): ilk kendi desteden önce içerik kuralları onaylatılıyor;
+  şikâyet ve engelleme var.
+- **Kullanıcı adı:** tamam (2026-12-11): Google ile girişte rastgele ad (`oyuncu123456`), kayıtlı kullanıcı profilden
+  değiştirebiliyor.
 - **IMDb puanı:** lisansı ticari olmayan kullanım içindir; karar (2026-12-11): kalıyor.
 - Yasal metinlerin bir hukukçuya gösterilmesi önerilir (KVKK md. 9 yurt dışı aktarım, VERBİS).

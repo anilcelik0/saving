@@ -21,6 +21,7 @@ import 'package:lineup/features/streak/streak_controller.dart';
 import 'package:lineup/features/streak/streak_models.dart';
 import 'package:lineup/features/timeline/timeline_controller.dart';
 import 'package:lineup/features/timeline/timeline_models.dart';
+import 'package:shared_preferences/shared_preferences.dart';
 import 'package:lineup/main.dart' as app;
 import 'package:lineup/router.dart';
 import 'package:material_ui/material_ui.dart';
@@ -298,6 +299,7 @@ void main() {
     var myCode = '';
     try {
       loadValues();
+      await (await SharedPreferences.getInstance()).setBool('intro_seen', true); // intro: release_flow_test
       app.main();
       await idle(t, 3000);
       await waitFor(t, find.byTooltip('Jeton'), seconds: 40);

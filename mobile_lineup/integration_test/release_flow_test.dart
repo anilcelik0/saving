@@ -114,8 +114,20 @@ void main() {
     };
     try {
       loadValues();
+      await (await SharedPreferences.getInstance()).remove('intro_seen'); // first launch: the intro opens by itself
       app.main();
       await idle(t, 3000);
+      await step('intro', () async {
+        await waitFor(t, find.text("Line Up'a hoş geldin"), seconds: 40);
+        await shot(t, '00_intro_1');
+        for (var i = 2; i <= 5; i++) {
+          await tapWait(t, find.widgetWithText(FilledButton, 'İleri'), ms: 700);
+          await shot(t, '00_intro_$i');
+        }
+        await tapWait(t, find.widgetWithText(FilledButton, 'Başla'), ms: 1500);
+        check(!has(find.text('Jokerler ve desteler')), 'intro did not close');
+        check((await SharedPreferences.getInstance()).getBool('intro_seen') == true, 'intro not remembered');
+      });
       await waitFor(t, find.byTooltip('Jeton'), seconds: 40);
       var me = await box(t).read(apiClientProvider).get('auth/me/') as Map<String, dynamic>;
       var name = me['username'] as String;

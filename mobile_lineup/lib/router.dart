@@ -15,6 +15,7 @@ import 'features/own_decks/deck_invites_screen.dart';
 import 'features/own_decks/own_decks_screen.dart';
 import 'features/profile/claim_screen.dart';
 import 'features/profile/profile_screen.dart';
+import 'features/home/intro_screen.dart';
 import 'features/session/consent_screen.dart';
 import 'features/session/inactive_screen.dart';
 import 'features/session/login_screen.dart';
@@ -85,6 +86,7 @@ final routerProvider = Provider<GoRouter>((ref) {
         builder: (context, state) => const HomeScreen(),
         routes: [
           GoRoute(path: 'dev', builder: (context, state) => const DevToolsScreen()),
+          GoRoute(path: 'intro', builder: (context, state) => const IntroScreen()),
           // ?run=<id>&challenge=<code>: a challenge run
           GoRoute(
             path: 'timeline',

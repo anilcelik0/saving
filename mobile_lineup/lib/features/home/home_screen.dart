@@ -14,12 +14,17 @@ import '../session/session_controller.dart';
 import '../social/challenge_data.dart';
 import 'energy_widgets.dart';
 import 'home_data.dart';
+import 'intro_screen.dart';
 
 /// Backend health (`/api/v1/health/`): a small footer line until release (deploy check, PROGRESS 9.0).
 final _healthProvider = FutureProvider.autoDispose<String>((ref) async {
   final data = await ref.watch(apiClientProvider).get('health/', auth: false);
   return '${data['status']}';
 });
+
+/// First launch on this device: the intro has not been shown yet.
+final _introNeededProvider = FutureProvider.autoDispose<bool>((ref) async => !await introSeen());
+var _introOpened = false;
 
 /// Main menu (Phase 8 "Gündüz" design): energy, today's puzzle as the big card, the two modes side by side,
 /// challenges and the store (Plus). A run being played is resumed from its tile.
@@ -34,6 +39,12 @@ class HomeScreen extends ConsumerWidget {
     final health = ref.watch(_healthProvider);
     ref.watch(dailyReminderProvider);
     ref.watch(offlineSyncProvider); // uploads offline runs, downloads the owned decks when they changed
+    ref.listen(_introNeededProvider, (_, next) {
+      if (next.value == true && !_introOpened) {
+        _introOpened = true;
+        context.push('/home/intro');
+      }
+    });
     ref.listen(homeProvider, (_, next) {
       final e = next.value?.energy;
       if (e != null) ref.read(localNoticesProvider).energyFullIn(e.unlimited ? null : e.fullInSeconds);

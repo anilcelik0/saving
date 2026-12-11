@@ -117,6 +117,12 @@ class ProfileScreen extends ConsumerWidget {
             trailing: const Icon(Icons.chevron_right),
             onTap: () => context.push('/home/store'),
           ),
+          ListTile(
+            leading: const Icon(Icons.help_outline, color: LU.onPrimarySoft),
+            title: const Text('Nasıl oynanır'),
+            trailing: const Icon(Icons.chevron_right),
+            onTap: () => context.push('/home/intro'),
+          ),
         ]),
         const SectionTitle('Bildirimler'),
         const PanelGroup(children: [

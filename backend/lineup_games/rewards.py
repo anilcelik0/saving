@@ -29,6 +29,7 @@ EARN_DAILY = "lineup.daily_solved"
 EARN_WELCOME = "lineup.welcome"
 EARN_PLUS_DAILY = "lineup.plus_daily"
 EARN_PLUS_DAILY_SOLVED = "lineup.plus_daily_solved"
+EARN_TEST = "lineup.test_coins"  # closed test top-up (amount from settings.LINEUP_TEST_COINS, not this rate)
 
 SPEND_JOKER = "lineup.joker"
 SPEND_SWAP = "lineup.swap"
@@ -212,6 +213,7 @@ def register() -> None:
     register_earning(EARN_WELCOME, 5, "Hoş geldin")
     register_earning(EARN_PLUS_DAILY, 5, "Plus günlük hediye")
     register_earning(EARN_PLUS_DAILY_SOLVED, 3, "Plus: günlük bulmaca 2 kat")
+    register_earning(EARN_TEST, 0, "Test jetonu")
     register_spend(SPEND_JOKER, 1, "Yer gösterme jokeri", check_joker, apply_joker, price_for=_held_price("joker"))
     register_spend(SPEND_SWAP, 1, "Kart değiştirme jokeri", check_swap, apply_swap, price_for=_held_price("swap"))
     names = {"joker": "Yer gösterme", "swap": "Kart değiştirme"}

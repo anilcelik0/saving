@@ -1,5 +1,6 @@
 import 'dart:math' as math;
 
+import 'package:flutter/gestures.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
@@ -490,6 +491,9 @@ class _TimelineScreenState extends ConsumerState<TimelineScreen> with SingleTick
         height: home.height,
         child: GestureDetector(
           onTap: () => showCardPreview(context, hand, hand: true),
+          // from the touch point: the card follows the finger exactly (the pan slop would leave it ~36 px behind,
+          // more than half a row on a long line)
+          dragStartBehavior: DragStartBehavior.down,
           onPanStart: canDrag ? (_) => _dragStart(run, intro) : null,
           onPanUpdate: _dragUpdate,
           onPanEnd: (_) => _dragEnd(),

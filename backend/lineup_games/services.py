@@ -88,8 +88,10 @@ PLUS_FOREVER = datetime.max.replace(tzinfo=UTC)  # an admin grant without an end
 def plus_until(user) -> datetime | None:
     """
     End of the user's Plus (no ads, unlimited energy, daily archive, daily jeton gift, own decks); None = no Plus.
-    A subscription ends when it is not renewed; an admin grant may have no end.
+    A subscription ends when it is not renewed; an admin grant may have no end. During the closed test everyone has it.
     """
+    if settings.LINEUP_CLOSED_TEST:
+        return PLUS_FOREVER
     ent = billing.entitlement(user, PLUS)
     return None if ent is None else ent.expires_at or PLUS_FOREVER
 
@@ -735,6 +737,16 @@ def welcome_coins(user) -> None:
     from .rewards import EARN_WELCOME
 
     billing.earn(user, EARN_WELCOME, idem_key=f"{EARN_WELCOME}:{user.pk}")
+    test_coins(user)
+
+
+def test_coins(user) -> None:
+    """Closed test: a balance below half of LINEUP_TEST_COINS is topped up to it (testers never run out)."""
+    from .rewards import EARN_TEST
+
+    full = settings.LINEUP_TEST_COINS
+    if settings.LINEUP_CLOSED_TEST and billing.coin_balance(user) < full // 2:
+        billing.credit(user, full - billing.coin_balance(user), EARN_TEST)
 
 
 # ---------------------------------------------------------------- Plus daily gift
@@ -790,5 +802,5 @@ def home_payload(user) -> dict:
 
 def plus_payload(user) -> dict:
     until = plus_until(user)
-    return {"active": until is not None,
+    return {"active": until is not None, "test": settings.LINEUP_CLOSED_TEST,
             "expires_at": None if until in (None, PLUS_FOREVER) else until.isoformat()}

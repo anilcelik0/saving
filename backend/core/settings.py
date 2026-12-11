@@ -75,6 +75,10 @@ LINEUP_ENERGY_GRACE_DAYS = env.int("LINEUP_ENERGY_GRACE_DAYS", default=3)
 LINEUP_DAILY_RESET = env.str("LINEUP_DAILY_RESET", default="07:30")  # Istanbul time a new daily puzzle starts
 LINEUP_DAILY_AD_CAP = env.int("LINEUP_DAILY_AD_CAP", default=10)  # rewarded ads per user and day
 LINEUP_CHALLENGE_DAYS = env.int("LINEUP_CHALLENGE_DAYS", default=7)  # a challenge can be accepted this long
+# Closed test (Play): every player has Plus and jeton is topped up to LINEUP_TEST_COINS when it runs low, so testers
+# never deal with ads or jeton. Turn off before production (no new app build needed).
+LINEUP_CLOSED_TEST = env.bool("LINEUP_CLOSED_TEST", default=False)
+LINEUP_TEST_COINS = env.int("LINEUP_TEST_COINS", default=500)
 LINEUP_PUBLIC_URL = env.str("LINEUP_PUBLIC_URL", default="https://appmanager.com.tr")  # invite links (App Links)
 
 # Android App Links (/.well-known/assetlinks.json): SHA-256 signing certificate fingerprints per client with an

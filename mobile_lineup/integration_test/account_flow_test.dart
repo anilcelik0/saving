@@ -10,6 +10,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:integration_test/integration_test.dart';
 import 'package:lineup/core/providers.dart';
 import 'package:lineup/features/session/session_controller.dart';
+import 'package:shared_preferences/shared_preferences.dart';
 import 'package:lineup/main.dart' as app;
 import 'package:material_ui/material_ui.dart';
 
@@ -70,6 +71,7 @@ void main() {
     final username = 'test_$stamp';
     const password = 'Deneme-Sifre-74';
     try {
+      await (await SharedPreferences.getInstance()).setBool('intro_seen', true); // intro: release_flow_test
       app.main();
       await idle(t, 3000);
       await waitFor(t, find.byTooltip('Jeton'), seconds: 40);

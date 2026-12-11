@@ -168,14 +168,18 @@ class HomeInfo {
 
 /// Plus (monthly subscription): no ads, unlimited energy, daily archive, daily jeton gift, own decks.
 class PlusStatus {
-  const PlusStatus({required this.active, required this.expiresAt});
+  const PlusStatus({required this.active, required this.expiresAt, this.test = false});
 
   factory PlusStatus.fromJson(Map<String, dynamic> json) => PlusStatus(
         active: json['active'] as bool? ?? false,
+        test: json['test'] as bool? ?? false,
         expiresAt: DateTime.tryParse(json['expires_at'] as String? ?? '')?.toLocal(),
       );
 
   final bool active;
+
+  /// Closed test: everyone has Plus and jeton is topped up by the server.
+  final bool test;
 
   /// End of the paid period (renewed by the store); null = no end date (an admin grant).
   final DateTime? expiresAt;

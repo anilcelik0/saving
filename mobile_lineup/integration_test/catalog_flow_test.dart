@@ -7,6 +7,7 @@ import 'package:integration_test/integration_test.dart';
 import 'package:lineup/features/catalog/catalog_data.dart';
 import 'package:lineup/features/catalog/catalog_page.dart';
 import 'package:lineup/features/streak/streak_controller.dart';
+import 'package:shared_preferences/shared_preferences.dart';
 import 'package:lineup/main.dart' as app;
 import 'package:material_ui/material_ui.dart';
 
@@ -109,6 +110,7 @@ void main() {
       log('ISSUE flutter error: $text');
     };
     try {
+      await (await SharedPreferences.getInstance()).setBool('intro_seen', true); // intro: release_flow_test
       app.main();
       await idle(t, 3000);
       await waitFor(t, find.byTooltip('Jeton'), seconds: 40);
