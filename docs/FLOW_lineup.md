@@ -21,7 +21,7 @@ flowchart LR
         ADS[Ödüllü reklam · mağaza<br/>jeton paketleri · aylık Plus]
         SOC[Meydan okumalar<br/>link · kod · kullanıcı adı]
         LOCAL[Yerel hatırlatmalar<br/>enerji doldu · bulmaca 07:30]
-        OFF[Çevrimdışı oyun<br/>sahip olunan desteler telefonda · rekorsuz]
+        OFF[Çevrimdışı oyun<br/>sahip olunan desteler şifreli · jetonla joker/devam<br/>bitince yüklenir → rekor, meydan okuma]
         LATER[Canlı yarış]
         API[ApiClient<br/>JWT + yenileme + misafir girişi]
         STORE[(Şifreli depo<br/>token + misafir şifresi)]
@@ -38,6 +38,7 @@ flowchart LR
         ADS --> API
         API --- STORE
         API -->|games/offline/ paketi| OFF
+        OFF -->|offline/runs/ yükleme| API
         OFF --> MODES
     end
 

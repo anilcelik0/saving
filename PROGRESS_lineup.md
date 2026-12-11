@@ -541,9 +541,11 @@ Rules: CLAUDE.md rule 8, `docs/CARDS_lineup.md`. Done in one go by request; push
 - 9.5 additions: drop the unused `Run.difficulty` / `filter_*` columns, `FilterUnlock`, the `lives` compat key.
 
 ## Phase 13: Offline play (started 2026-12-11, before the first AAB)
-Rules (approved 2026-12-11): only owned decks (bought or free) and, for Plus, own decks are downloaded; runs play on
-the phone; offline runs give no record, challenge or jeton, have no joker / continue and cost no energy; daily puzzle
-and store stay online. The pack is the one exception to "values never before the move" (owned cards only).
+Rules (approved 2026-12-11, revised the same day): only owned decks (bought or free) and, for Plus, own decks are
+downloaded (encrypted store); runs play on the phone and cost no energy; jokers / swaps / continue spend jeton (the
+balance the phone knows of; nothing earned offline, no ads); runs are uploaded when over and online, replayed by the
+server and then count like online runs (record, challenge). Daily puzzle and store stay online. The pack is the one
+exception to "values never before the move" (owned cards only).
 - [x] **13.1** Backend `GET games/offline/` (`lineup_games/offline.py`): owned decks with values, play categories,
   attributes, Plus own decks; `?version=` answers `unchanged`. Checked: 3 decks = 12 KB, 0.5 s.
 - [x] **13.2** Mobile `features/offline/`: pack sync on home (stored per user in SharedPreferences, refreshed after a
@@ -551,7 +553,14 @@ and store stay online. The pack is the one exception to "values never before the
   are reused; 9-card sections for long own decks), "Çevrimdışı oyna" screen (Rastgele, play categories, own decks,
   attribute + mode). Entry: home / start screen when the server can't be reached. Unit tests
   `test/offline_games_test.dart` (7, pass); `flutter analyze` clean.
-- [ ] **13.3** Device test (airplane mode: start, timeline, streak, own deck sections, back online) — needs an APK, on request.
+- [x] **13.3** Revised rules: `POST games/offline/runs/` (`offline.upload`: ownership check, engine replay of the
+  events, jeton taken once per event, idempotent; not charged if the balance has gone meanwhile; `Run.offline_id`,
+  migration 0016 applied); the pack answer carries jeton balance, offline prices and records. Mobile: `OfflinePlay`
+  (`offline_sync.dart`) keeps pack + runs in flutter_secure_storage, uploads a run when it ends (then shows the
+  server's run: record, challenge) or at the next home sync; jeton screens fall back to the offline balance. Checked:
+  11 Dart tests; 300 random Dart runs (jokers, swaps, continues, own deck sections) replayed on the server in a
+  rolled-back transaction: 0 differences in status / score / jeton; foreign cards and illegal events refused.
+- [ ] **13.4** Device test (airplane mode: start, timeline, streak, own deck sections, back online) — needs an APK, on request.
 
 ## Phase 9: Release
 - 2026-12-11 release prep (by request; AAB and app icon later, IMDb rating stays): fonts bundled
