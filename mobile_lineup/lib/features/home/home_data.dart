@@ -178,8 +178,9 @@ class PlusStatus {
 /// Refreshed by the game controllers after a start (energy spent) and when a run ends.
 final homeProvider = FutureProvider.autoDispose<HomeInfo>((ref) async {
   ref.watch(currentUserIdProvider);
+  final play = ref.read(offlinePlayProvider); // read before the await: the provider may be disposed meanwhile
   final data = await ref.watch(apiClientProvider).get('lineup/games/home/');
   final home = HomeInfo.fromJson(data as Map<String, dynamic>);
-  ref.read(offlinePlayProvider).onlineBalance(home.coins);
+  play.onlineBalance(home.coins);
   return home;
 });

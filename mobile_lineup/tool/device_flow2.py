@@ -2,8 +2,9 @@
 Host side of integration_test/phase11_flow_test.dart: builds and installs the test APK (device 127.0.0.1:8000 -> PC :80,
 the live server), takes the screenshots, plays the second player through the API and runs the host commands of the test.
 
-Usage: python tool/device_flow2.py OUT_DIR BUDDY_JSON [--only step,step] [--target integration_test/x.dart]
-BUDDY_JSON = {"username", "password"} of a test guest (created through POST auth/guest/); never committed.
+Usage: python tool/device_flow2.py OUT_DIR [BUDDY_JSON] [--only step,step] [--target integration_test/x.dart]
+BUDDY_JSON = {"username", "password"} of a test guest (created through POST auth/guest/); never committed. Only the
+flows that play a second player need it (phase11_flow_test.dart).
 Server-side help (Plus, jeton of the two test players) goes through `manage.py shell`; only those two users are touched.
 """
 import argparse
@@ -28,7 +29,7 @@ API = "http://localhost/api/v1/"
 
 ap = argparse.ArgumentParser()
 ap.add_argument("out")
-ap.add_argument("buddy")
+ap.add_argument("buddy", nargs="?")
 ap.add_argument("--only", default="")
 ap.add_argument("--target", default="integration_test/phase11_flow_test.dart")
 ap.add_argument("--timeout", type=int, default=2400)
@@ -37,7 +38,7 @@ OUT = Path(args.out)
 OUT.mkdir(parents=True, exist_ok=True)
 for f in list(OUT.glob("*.png")) + list(OUT.glob("*.log")):
     f.unlink()
-BUDDY = json.loads(Path(args.buddy).read_text())
+BUDDY = json.loads(Path(args.buddy).read_text()) if args.buddy else {"username": "", "password": ""}
 
 
 def adb(*a, **kw):
@@ -124,6 +125,34 @@ CustomDeck.objects.filter(owner__username__in=({a[0]!r}, {BUDDY['username']!r}),
 UserBlock.objects.filter(user__username__in=({a[0]!r}, {BUDDY['username']!r})).delete()
 DeckUnlock.objects.filter(user__username__in=({a[0]!r}, {BUDDY['username']!r})).delete()
 print("ok")""")
+    if cmd == "prepare_release":  # release_flow_test.dart: decks of two play categories, jeton, Plus
+        return server(HEAD + f"""
+from lineup_games import catalog
+x = u({a[0]!r}); coins({a[0]!r}, 200); plus({a[0]!r}, True)
+CustomDeck.objects.filter(owner=x).delete()
+cat = catalog.load(); pcs = {{}}
+for d in cat.decks:
+    pcs.setdefault(cat.play_category(d).slug, []).append(d)
+chosen = [s for s, ds in sorted(pcs.items()) if len(ds) >= 2][:2]
+for s in chosen:
+    for d in pcs[s]:
+        DeckUnlock.objects.get_or_create(user=x, deck=d)
+print(",".join(chosen))""").splitlines()[-1]
+    if cmd == "offline_runs":
+        return server(HEAD + f"""
+x = u({a[0]!r})
+r = Run.objects.filter(user=x).exclude(offline_id=None).order_by("-created_at")
+last = r.first()
+print(f"{{r.count()}} runs; last " + (f"{{last.mode}} {{last.status}} score={{last.score}} jokers={{last.jokers_used}} "
+      f"swaps={{last.swaps_used}} continues={{last.continues_used}} moves={{last.moves.count()}}" if last else "none")
+      + f"; coins={{b.coin_balance(x)}}")""").splitlines()[-1]
+    if cmd == "launcher":
+        adb("shell", "am", "start", "-a", "android.intent.action.MAIN", "-c", "android.intent.category.HOME")
+        time.sleep(3)
+        shot(a[0] if a else "launcher")
+        launch()
+        time.sleep(3)
+        return "ok"
     if cmd == "coins":
         return server(HEAD + f"coins({a[0]!r}, {int(a[1])}); print('ok')")
     if cmd == "plus":
@@ -230,7 +259,7 @@ VALUES = server("""
 import json
 from lineup_cards.models import CardValue
 o = {}
-for v in CardValue.objects.filter(card__deck__isnull=False, card__is_demo=True).select_related("card", "attribute"):
+for v in CardValue.objects.filter(card__deck__isnull=False).select_related("card", "attribute"):
     o.setdefault(v.card.title, {})[v.attribute.name] = (float(v.number) if v.number is not None
         else v.year * 10000 + (v.month or 0) * 100 + (v.day or 0))
 print(json.dumps(o))

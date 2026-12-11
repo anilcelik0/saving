@@ -561,7 +561,13 @@ exception to "values never before the move" (owned cards only).
   server's run: record, challenge) or at the next home sync; jeton screens fall back to the offline balance. Checked:
   11 Dart tests; 300 random Dart runs (jokers, swaps, continues, own deck sections) replayed on the server in a
   rolled-back transaction: 0 differences in status / score / jeton; foreign cards and illegal events refused.
-- [ ] **13.4** Device test (airplane mode: start, timeline, streak, own deck sections, back online) — needs an APK, on request.
+- [x] **13.4** Device test 2026-12-11 (Redmi, live server; `integration_test/release_flow_test.dart` with
+  `tool/device_flow2.py OUT --target ...`, no buddy needed; host commands `prepare_release`, `offline_runs`,
+  `launcher`): Kum theme screens, Timeline rules (goal 8 / line 9, show-place joker places the card by itself, swap,
+  continue places the missed card, won 8/8), Streak rules, own deck rules dialog, username change (after saving the
+  guest account), offline run with joker / swap / continue then upload (server: won 8, 1/1/1, jeton 200 -> 197),
+  launcher icon. All steps pass. Fixed on the way: username dialog disposed its controller while closing;
+  coins / home providers used `ref` after an await.
 
 ## Phase 9: Release
 - 2026-12-11 theme "Kum" chosen from 5 samples (design canvas "Line Up tema renkleri"): warm paper ground #F6F1E8,

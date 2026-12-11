@@ -66,14 +66,15 @@ class CoinHistoryEntry {
 
 final coinsProvider = FutureProvider.autoDispose<CoinsInfo>((ref) async {
   ref.watch(currentUserIdProvider);
+  final play = ref.read(offlinePlayProvider); // read before any await: the provider may be disposed meanwhile
   try {
     final data = await ref.watch(apiClientProvider).get('billing/coins/');
     final info = CoinsInfo.fromJson(data as Map<String, dynamic>);
-    ref.read(offlinePlayProvider).onlineBalance(info.balance);
+    play.onlineBalance(info.balance);
     return info;
   } on ApiException catch (e) {
     // offline: the balance the device knows of and the prices of the offline jeton uses
-    final games = e.statusCode == null ? await ref.read(offlinePlayProvider).ready() : null;
+    final games = e.statusCode == null ? await play.ready() : null;
     final pack = games?.pack;
     if (games == null || pack == null) rethrow;
     return CoinsInfo(

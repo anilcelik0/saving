@@ -28,6 +28,9 @@ import 'package:material_ui/material_ui.dart';
 const buddy = String.fromEnvironment('BUDDY');
 const _only = String.fromEnvironment('ONLY'); // comma separated step keys; empty = all
 late final Map<String, dynamic> _values;
+
+/// The card values the host put on the device (files/values.json); other flows call it before using [sortOf].
+void loadValues() => _values = jsonDecode(File('$_files/values.json').readAsStringSync()) as Map<String, dynamic>;
 const _files = '/data/data/tr.com.appmanager.lineup/files';
 final _issues = <String>[];
 List<String> get issues => _issues;
@@ -294,7 +297,7 @@ void main() {
     };
     var myCode = '';
     try {
-      _values = jsonDecode(File('$_files/values.json').readAsStringSync()) as Map<String, dynamic>;
+      loadValues();
       app.main();
       await idle(t, 3000);
       await waitFor(t, find.byTooltip('Jeton'), seconds: 40);

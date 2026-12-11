@@ -200,25 +200,7 @@ class ProfileScreen extends ConsumerWidget {
   /// Freeze or delete, confirmed with the password (a guest's stored password is sent for it); an account without a
   /// password confirms by picking its Google account again.
   Future<void> _changeUsername(BuildContext context, WidgetRef ref, AppUser user) async {
-    final controller = TextEditingController(text: user.username);
-    final name = await showDialog<String>(
-      context: context,
-      builder: (context) => AlertDialog(
-        title: const Text('Kullanıcı adı'),
-        content: TextField(
-          controller: controller,
-          autofocus: true,
-          maxLength: 30,
-          decoration: const InputDecoration(helperText: '3-30 karakter: küçük harf, rakam, _ . -'),
-          onSubmitted: (v) => Navigator.pop(context, v),
-        ),
-        actions: [
-          TextButton(onPressed: () => Navigator.pop(context), child: const Text('Vazgeç')),
-          FilledButton(onPressed: () => Navigator.pop(context, controller.text), child: const Text('Kaydet')),
-        ],
-      ),
-    );
-    controller.dispose();
+    final name = await showDialog<String>(context: context, builder: (context) => _UsernameDialog(user.username));
     final wanted = name?.trim().toLowerCase() ?? '';
     if (wanted.isEmpty || wanted == user.username) return;
     try {
@@ -450,4 +432,40 @@ class _Stats extends StatelessWidget {
       ],
     );
   }
+}
+
+/// Owns its text controller, so the field is not disposed while the dialog is still closing.
+class _UsernameDialog extends StatefulWidget {
+  const _UsernameDialog(this.current);
+
+  final String current;
+
+  @override
+  State<_UsernameDialog> createState() => _UsernameDialogState();
+}
+
+class _UsernameDialogState extends State<_UsernameDialog> {
+  late final _controller = TextEditingController(text: widget.current);
+
+  @override
+  void dispose() {
+    _controller.dispose();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) => AlertDialog(
+        title: const Text('Kullanıcı adı'),
+        content: TextField(
+          controller: _controller,
+          autofocus: true,
+          maxLength: 30,
+          decoration: const InputDecoration(helperText: '3-30 karakter: küçük harf, rakam, _ . -'),
+          onSubmitted: (v) => Navigator.pop(context, v),
+        ),
+        actions: [
+          TextButton(onPressed: () => Navigator.pop(context), child: const Text('Vazgeç')),
+          FilledButton(onPressed: () => Navigator.pop(context, _controller.text), child: const Text('Kaydet')),
+        ],
+      );
 }
