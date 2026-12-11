@@ -541,6 +541,15 @@ Rules: CLAUDE.md rule 8, `docs/CARDS_lineup.md`. Done in one go by request; push
 - 9.5 additions: drop the unused `Run.difficulty` / `filter_*` columns, `FilterUnlock`, the `lives` compat key.
 
 ## Phase 9: Release
+- 2026-12-11 release prep (by request; AAB and app icon later, IMDb rating stays): fonts bundled
+  (`assets/google_fonts/`, no runtime fetch, OFL on the new "Açık kaynak lisansları" profile row); legal texts
+  updated for Google sign-in, jeton / purchases, monthly Plus, push, challenges, own decks (committed, **not
+  published**: 9.3); `docs/PLAY_STORE_lineup.md` (Play forms) and `docs/store/lineup/listing.md` (listing draft).
+  Waiting: user's bank account + Play payments profile (GVK 20/B), package name, store title. Open before release:
+  UGC terms acceptance before creating an own deck; Google sign-in usernames come from the email's local part and
+  are public in challenges (random name or editable username). 9.5 inventory (2026-12-11, live): 8 Line Up users
+  (5 guests, 3 registered, all test), 89 runs, 7 deck unlocks, 2 own decks, 6 challenges, 116 jeton entries,
+  4 entitlements, 11 daily puzzles; no demo cards.
 - [ ] **9.0** Server deploy (deferred from 0.7 by request; run when the user decides):
 
 ```powershell
