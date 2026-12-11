@@ -277,17 +277,23 @@ class _PriceChip extends StatelessWidget {
   @override
   Widget build(BuildContext context) => Container(
         height: 34,
-        alignment: Alignment.center,
         padding: const EdgeInsets.symmetric(horizontal: 12),
         decoration: BoxDecoration(
           color: deck.owned ? const Color(0xFFE3F5EA) : LU.accentSoft,
           borderRadius: BorderRadius.circular(17),
         ),
-        child: Text(deck.owned ? 'Sende' : '${deck.price} jeton',
-            style: TextStyle(
-                fontWeight: FontWeight.w700,
-                fontSize: 13,
-                color: deck.owned ? const Color(0xFF17773F) : LU.onAccentSoft)),
+        // shrinks as a ListTile trailing, fills (centered) in the deck card
+        child: Row(
+          mainAxisSize: MainAxisSize.min,
+          mainAxisAlignment: MainAxisAlignment.center,
+          children: [
+            Text(deck.owned ? 'Sende' : '${deck.price} jeton',
+                style: TextStyle(
+                    fontWeight: FontWeight.w700,
+                    fontSize: 13,
+                    color: deck.owned ? const Color(0xFF17773F) : LU.onAccentSoft)),
+          ],
+        ),
       );
 }
 

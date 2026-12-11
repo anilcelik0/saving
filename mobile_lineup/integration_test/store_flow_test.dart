@@ -80,6 +80,8 @@ void main() {
         await tapWait(t, find.text('Tüm desteler'), ms: 3000);
         await shot(t, _name('all_decks'));
         await _down(t, 'all_decks', times: 2);
+        await t.fling(find.byType(Scrollable).hitTestable().first, const Offset(0, 6000), 6000);
+        await idle(t, 900);
         // search (Turkish letters folded)
         await t.enterText(find.byType(TextField), 'hukumdar');
         await idle(t, 1200);
