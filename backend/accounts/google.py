@@ -5,7 +5,6 @@ and logs in, links or creates the app-scoped account. Apps without a configured 
 its behavior until it adopts this).
 """
 
-import re
 import secrets
 
 from django.conf import settings
@@ -50,16 +49,12 @@ def verify(app: ClientApp, token: str) -> dict:
     return claims
 
 
-def _username(app: ClientApp, email: str) -> str:
-    """From the email's local part (a-z0-9_.-, 3-30); a short random suffix when taken."""
-    base = re.sub(r"[^a-z0-9_.-]", "", email.split("@", 1)[0].lower())[:22] or "oyuncu"
-    base = base if len(base) >= 3 else f"{base}-{secrets.token_hex(2)}"
-    if base.startswith("guest-"):
-        base = base.removeprefix("guest-") or "oyuncu"
-    name = base
-    while User.objects.filter(app=app, username=name).exists():
-        name = f"{base}-{secrets.token_hex(3)}"
-    return name
+def _username(app: ClientApp) -> str:
+    """A random player name (oyuncu123456): usernames are public (e.g. Line Up challenges), so never from the email."""
+    while True:
+        name = f"oyuncu{secrets.randbelow(10**6):06d}"
+        if not User.objects.filter(app=app, username=name).exists():
+            return name
 
 
 def _link(user, app: ClientApp, claims: dict) -> ExternalIdentity:
@@ -92,7 +87,7 @@ def sign_in(app: ClientApp, claims: dict, current_user=None, accepted_documents=
             user, outcome = owner, "linked"
         else:
             current.email, current.is_guest = email, False
-            current.username = _username(app, email)
+            current.username = _username(app)
             current.set_unusable_password()  # the device's guest password no longer logs in
             current.save(update_fields=["email", "is_guest", "username", "password"])
             _link(current, app, claims)
@@ -109,7 +104,7 @@ def sign_in(app: ClientApp, claims: dict, current_user=None, accepted_documents=
         else:
             if accepted_documents is None:
                 raise GoogleConflict("Hesap açmak için metinleri onayla.", code="consent_required")
-            user = User.objects.create_user(_username(app, email), email, None, app=app,
+            user = User.objects.create_user(_username(app), email, None, app=app,
                                             first_name=(claims.get("given_name") or "")[:150],
                                             last_name=(claims.get("family_name") or "")[:150])
             legal.record_acceptances(user, accepted_documents, request)

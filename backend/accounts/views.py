@@ -19,7 +19,7 @@ from .models import ClientApp, LegalAcceptance
 from .serializers import (
     ConsentSerializer, GoogleSignInSerializer, GuestClaimSerializer, GuestRegisterSerializer,
     LegalDocumentDetailSerializer, LegalDocumentSerializer, LoginSerializer, LogoutSerializer,
-    PasswordConfirmSerializer, RegisterSerializer, UserSerializer,
+    PasswordConfirmSerializer, RegisterSerializer, UsernameChangeSerializer, UserSerializer,
 )
 
 
@@ -142,6 +142,20 @@ class MeView(generics.RetrieveUpdateAPIView):
 
     def get_object(self):
         return self.request.user
+
+
+class UsernameView(APIView):
+    """POST {"username"}: a registered user changes the public username (guests save their account first)."""
+
+    throttle_classes = [ScopedRateThrottle]
+    throttle_scope = "auth"
+
+    def post(self, request):
+        serializer = UsernameChangeSerializer(data=request.data, context={"request": request})
+        serializer.is_valid(raise_exception=True)
+        request.user.username = serializer.validated_data["username"]
+        request.user.save(update_fields=["username"])
+        return Response(UserSerializer(request.user, context={"request": request}).data)
 
 
 # ---------------------------------------------------------------- account lifecycle

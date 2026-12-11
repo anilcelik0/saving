@@ -304,3 +304,24 @@ class GoogleSignInSerializer(serializers.Serializer):
             if missing:
                 raise serializers.ValidationError({"accepted_documents": [missing]})
         return attrs
+
+
+class UsernameChangeSerializer(serializers.Serializer):
+    """A registered (non-guest) user picks a new username: same rules as registration, unique per app."""
+
+    username = serializers.CharField(max_length=30)
+
+    def validate_username(self, value):
+        user = self.context["request"].user
+        value = value.strip().lower()
+        if user.is_guest:
+            raise serializers.ValidationError("Kullanıcı adını değiştirmek için önce hesabını kaydet.")
+        try:
+            username_validator(value)
+        except DjangoValidationError as e:
+            raise serializers.ValidationError(e.messages) from None
+        if value.startswith("guest-"):
+            raise serializers.ValidationError("Kullanıcı adı 'guest-' ile başlayamaz.")
+        if User.objects.filter(app=user.app, username=value).exclude(pk=user.pk).exists():
+            raise serializers.ValidationError("Bu kullanıcı adı zaten alınmış.")
+        return value

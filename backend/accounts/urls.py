@@ -3,7 +3,7 @@ from rest_framework_simplejwt.views import TokenRefreshView
 
 from .views import (
     AccountDeactivateView, AccountDeleteView, AccountReactivateView, ConsentView, GoogleSignInView, GuestClaimView,
-    GuestRegisterView, LoginView, LogoutView, MeView, RegisterView,
+    GuestRegisterView, LoginView, LogoutView, MeView, RegisterView, UsernameView,
 )
 
 app_name = "accounts"
@@ -17,6 +17,7 @@ urlpatterns = [
     path("refresh/", TokenRefreshView.as_view(), name="refresh"),
     path("logout/", LogoutView.as_view(), name="logout"),
     path("me/", MeView.as_view(), name="me"),
+    path("me/username/", UsernameView.as_view(), name="username"),
     path("consents/", ConsentView.as_view(), name="consents"),
     path("account/deactivate/", AccountDeactivateView.as_view(), name="account-deactivate"),
     path("account/delete/", AccountDeleteView.as_view(), name="account-delete"),
