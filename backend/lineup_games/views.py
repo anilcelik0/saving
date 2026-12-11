@@ -5,7 +5,7 @@ from rest_framework.views import APIView
 
 from accounts.permissions import app_permission
 
-from . import catalog, custom_decks, services
+from . import catalog, custom_decks, offline, services
 from .models import CustomDeck, Run
 
 IsLineupUser = app_permission("lineup")
@@ -94,6 +94,18 @@ class CatalogView(APIView):
 
     def get(self, request):
         return Response(catalog.payload(request.user))
+
+
+class OfflinePackView(APIView):
+    """GET: owned decks (and Plus own decks) with their values for offline play; ?version=<v> → {"version", "unchanged"}."""
+
+    permission_classes = [IsLineupUser]
+
+    def get(self, request):
+        data = offline.pack(request.user)
+        if request.query_params.get("version") == data["version"]:
+            return Response({"version": data["version"], "unchanged": True})
+        return Response(data)
 
 
 class CatalogDeckView(APIView):

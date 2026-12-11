@@ -1,7 +1,7 @@
 from django.urls import path
 
 from .views import (
-    BlockView, CatalogDeckView, CatalogView, CustomDeckDetailView, CustomDeckInviteView, CustomDeckListView, DailyArchiveView,
+    BlockView, CatalogDeckView, CatalogView, OfflinePackView, CustomDeckDetailView, CustomDeckInviteView, CustomDeckListView, DailyArchiveView,
     DailyAttemptView, DailyView, DeckInviteDetailView, DeckInviteListView, GiftView, HomeView, ProfileView,
     RunDetailView, RunGiveUpView, RunListView, RunMoveView,
 )
@@ -12,6 +12,7 @@ urlpatterns = [
     path("home/", HomeView.as_view(), name="home"),
     path("profile/", ProfileView.as_view(), name="profile"),
     path("catalog/", CatalogView.as_view(), name="catalog"),
+    path("offline/", OfflinePackView.as_view(), name="offline-pack"),
     path("catalog/decks/<slug:slug>/", CatalogDeckView.as_view(), name="catalog-deck"),
     path("gift/", GiftView.as_view(), name="gift"),
     path("daily/", DailyView.as_view(), name="daily"),
