@@ -2,6 +2,7 @@ import 'package:flutter/foundation.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
+import 'features/offline/offline_screen.dart';
 import 'features/billing/deck_shop.dart';
 import 'features/billing/store_screen.dart';
 import 'features/daily/archive_screen.dart';
@@ -55,6 +56,7 @@ final routerProvider = Provider<GoRouter>((ref) {
         return link;
       }
       if (target == '/home' && state.matchedLocation.startsWith('/home')) return null;
+      if (location.startsWith('/offline')) return null; // offline play needs no session
       if (value is SessionNeedsConsent && value.newGuest && state.matchedLocation == '/login') return null;
       return state.matchedLocation == target ? null : target;
     },
@@ -64,6 +66,20 @@ final routerProvider = Provider<GoRouter>((ref) {
       GoRoute(path: '/consent', builder: (context, state) => const ConsentScreen()),
       GoRoute(path: '/login', builder: (context, state) => const LoginScreen()),
       GoRoute(path: '/inactive', builder: (context, state) => const InactiveScreen()),
+      GoRoute(
+        path: '/offline',
+        builder: (context, state) => const OfflineScreen(),
+        routes: [
+          GoRoute(
+            path: 'timeline',
+            builder: (context, state) => TimelineScreen(runId: state.uri.queryParameters['run']),
+          ),
+          GoRoute(
+            path: 'streak',
+            builder: (context, state) => StreakScreen(runId: state.uri.queryParameters['run']),
+          ),
+        ],
+      ),
       GoRoute(
         path: '/home',
         builder: (context, state) => const HomeScreen(),

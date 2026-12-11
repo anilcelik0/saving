@@ -6,7 +6,15 @@ import '../session/session_controller.dart';
 /// What a run is narrowed to (`POST runs/` category / random / attribute / custom_deck). Nothing = random from
 /// everywhere ("Karışık oyna").
 class RunScope {
-  const RunScope({this.category, this.deck, this.customDeck, this.attribute, this.random = false, this.ownedOnly = false, this.name = ''});
+  const RunScope(
+      {this.category,
+      this.deck,
+      this.customDeck,
+      this.attribute,
+      this.random = false,
+      this.ownedOnly = false,
+      this.offline = false,
+      this.name = ''});
 
   /// The scope of a run payload, null for a mixed run ("Yeni tur" plays it again).
   static RunScope? ofRun(Map<String, dynamic> run) => switch (run['scope']) {
@@ -17,6 +25,7 @@ class RunScope {
             attribute: s['attribute'] as String?,
             random: s['random'] == true,
             ownedOnly: s['owned_only'] == true,
+            offline: s['offline'] == true,
             name: s['name'] as String? ?? '',
           ),
         _ => null,
@@ -39,6 +48,9 @@ class RunScope {
 
   /// Attribute key; null = the server picks one of the common ones.
   final String? attribute;
+
+  /// Played on the device from the offline pack (features/offline/); never sent to the server.
+  final bool offline;
 
   /// Display name.
   final String name;

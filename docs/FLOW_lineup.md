@@ -3,7 +3,7 @@
 Line Up istemcisinin uçtan uca akışı. Her faz tamamlandığında bu dosya güncellenir.
 Kesikli çizgili / gri kutular henüz yapılmamış (planlanan) kısımlardır.
 
-**Son güncelleme:** Faz 11 (12'lik desteler, iki joker, aylık Plus, kendi destelerin) — 2026-12-03
+**Son güncelleme:** Faz 13 (çevrimdışı oyun) — 2026-12-11
 
 ---
 
@@ -21,7 +21,8 @@ flowchart LR
         ADS[Ödüllü reklam · mağaza<br/>jeton paketleri · aylık Plus]
         SOC[Meydan okumalar<br/>link · kod · kullanıcı adı]
         LOCAL[Yerel hatırlatmalar<br/>enerji doldu · bulmaca 07:30]
-        LATER[Çevrimdışı paketler · canlı yarış]
+        OFF[Çevrimdışı oyun<br/>sahip olunan desteler telefonda · rekorsuz]
+        LATER[Canlı yarış]
         API[ApiClient<br/>JWT + yenileme + misafir girişi]
         STORE[(Şifreli depo<br/>token + misafir şifresi)]
         UI --> API
@@ -36,6 +37,8 @@ flowchart LR
         SOC --> API
         ADS --> API
         API --- STORE
+        API -->|games/offline/ paketi| OFF
+        OFF --> MODES
     end
 
     subgraph Sunucu["Docker Compose (Saving ile ortak sunucu)"]

@@ -469,7 +469,7 @@ Rules: CLAUDE.md rule 8, `docs/CARDS_lineup.md`. Done in one go by request; push
   in-app deck invites (preview / accept / decline / revoke), report (`lineup.custom_deck`) + block, admin "gizli".
 - [x] **11.7** Own decks mobile (`features/own_decks/`): list, editor, detail / preview, invites; shared summary page.
 - [x] **11.8** FLOW, APK `mobile_lineup/build/test-apk/LineUp-test-2026-12-03d.apk` (debug, production API).
-  Offline packs: own phase after the card sets.
+  Offline packs: Phase 13.
 - Checked 2026-12-03: engine tests 81 OK; throwaway test-DB check 116 OK (allocation, locked / bought decks, joker limits,
   4th continue refused, last-card continue wins, challenge same deck, gift once, expired Plus, invites, blocks, admin
   pages); `makemigrations --check`, `flutter analyze` clean.
@@ -539,6 +539,19 @@ Rules: CLAUDE.md rule 8, `docs/CARDS_lineup.md`. Done in one go by request; push
   mixed scope: all fine). 2026-12-10 by request: demo catalog purged on the live DB; one deck per main category made
   free (price 0, the most popular deck). Open: finish the device walk of the remaining main categories.
 - 9.5 additions: drop the unused `Run.difficulty` / `filter_*` columns, `FilterUnlock`, the `lives` compat key.
+
+## Phase 13: Offline play (started 2026-12-11, before the first AAB)
+Rules (approved 2026-12-11): only owned decks (bought or free) and, for Plus, own decks are downloaded; runs play on
+the phone; offline runs give no record, challenge or jeton, have no joker / continue and cost no energy; daily puzzle
+and store stay online. The pack is the one exception to "values never before the move" (owned cards only).
+- [x] **13.1** Backend `GET games/offline/` (`lineup_games/offline.py`): owned decks with values, play categories,
+  attributes, Plus own decks; `?version=` answers `unchanged`. Checked: 3 decks = 12 KB, 0.5 s.
+- [x] **13.2** Mobile `features/offline/`: pack sync on home (stored per user in SharedPreferences, refreshed after a
+  deck purchase), `OfflineGames` = the engine on the phone (same run JSON, ids `off-…`, so Timeline / Streak screens
+  are reused; 9-card sections for long own decks), "Çevrimdışı oyna" screen (Rastgele, play categories, own decks,
+  attribute + mode). Entry: home / start screen when the server can't be reached. Unit tests
+  `test/offline_games_test.dart` (7, pass); `flutter analyze` clean.
+- [ ] **13.3** Device test (airplane mode: start, timeline, streak, own deck sections, back online) — needs an APK, on request.
 
 ## Phase 9: Release
 - 2026-12-11 release prep (by request; AAB and app icon later, IMDb rating stays): fonts bundled

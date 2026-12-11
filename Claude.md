@@ -100,6 +100,9 @@ Planned later (decided in their phase): live race (Django Channels; see PROGRESS
 8. **Line Up game rules:**
    - **Server-authoritative:** Django makes every game decision. A card's values are never sent before the move; the move
      response reveals them. Mobile only displays.
+     Exception (2026-12-11): offline play. `GET games/offline/` sends the values of the user's owned decks (and Plus own
+     decks); the phone runs those runs itself (`features/offline/`), and they never count (no record, challenge, jeton,
+     joker, continue or energy).
    - **Seeded, frozen decks:** a seed always yields the same deck for the same pool; the resolved card ids are stored on
      the run / daily puzzle / challenge at creation, so later pool changes never alter them.
    - **Engine:** `lineup_games/engine/` is pure Python (no ORM/request), takes plain DTOs: one rules module per mode

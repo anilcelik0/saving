@@ -2,6 +2,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 
+import '../offline/offline_pack.dart';
 import '../../core/api_client.dart';
 import '../../core/game_ui.dart';
 import '../../core/theme.dart';
@@ -52,6 +53,7 @@ class _CatalogPageState extends ConsumerState<CatalogPage> {
     setState(() => _busy = true);
     try {
       await ref.read(coinServiceProvider).spend(spendDeck, target: deck.slug);
+      ref.invalidate(offlineSyncProvider); // the new deck goes to the device
       ref.invalidate(catalogProvider);
       await ref.read(catalogProvider.future);
       if (mounted) {

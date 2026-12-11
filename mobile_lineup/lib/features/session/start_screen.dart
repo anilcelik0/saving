@@ -1,6 +1,8 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:go_router/go_router.dart';
 
+import '../offline/offline_pack.dart';
 import 'session_controller.dart';
 
 /// Shown while the session loads, or with a retry button when it failed (e.g. server unreachable).
@@ -26,6 +28,14 @@ class StartScreen extends ConsumerWidget {
                   onPressed: () => ref.read(sessionProvider.notifier).retry(),
                   child: const Text('Tekrar dene'),
                 ),
+                if (ref.watch(offlinePackProvider).value case final pack? when !pack.isEmpty) ...[
+                  const SizedBox(height: 8),
+                  OutlinedButton.icon(
+                    onPressed: () => context.push('/offline'),
+                    icon: const Icon(Icons.cloud_off),
+                    label: const Text('Çevrimdışı oyna'),
+                  ),
+                ],
               ] else
                 const CircularProgressIndicator(),
             ],

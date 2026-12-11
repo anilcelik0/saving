@@ -3,6 +3,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 
+import '../offline/offline_games.dart';
 import '../../core/game_ui.dart';
 import '../../core/theme.dart';
 import '../billing/coin_ui.dart';
@@ -499,7 +500,8 @@ class _EndPanel extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final offer = run.canContinue;
     final record = run.newRecord;
-    final unlimited = ref.watch(homeProvider).value?.energy.unlimited ?? false;
+    final offline = OfflineGames.isOffline(run.id); // costs no energy, back to the offline list
+    final unlimited = offline || (ref.watch(homeProvider).value?.energy.unlimited ?? false);
     final title = switch (run.status) {
       'finished' => run.missed.isEmpty ? 'Bütün kartları bildin!' : 'Kartlar bitti',
       _ => offer ? 'Yanlış tahmin!' : 'Seri bitti',
@@ -554,7 +556,7 @@ class _EndPanel extends ConsumerWidget {
             const SizedBox(height: 8),
             SizedBox(
               width: double.infinity,
-              child: OutlinedButton(onPressed: () => context.go('/home'), child: const Text('Ana menü')),
+              child: OutlinedButton(onPressed: () => context.go(offline ? '/offline' : '/home'), child: const Text('Ana menü')),
             ),
           ],
         ],
