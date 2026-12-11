@@ -2,6 +2,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../core/api_client.dart';
 import '../../core/providers.dart';
+import '../billing/coins_data.dart';
 import '../catalog/catalog_data.dart';
 import '../session/session_controller.dart';
 import 'offline_games.dart';
@@ -106,7 +107,8 @@ class OfflinePlay {
       try {
         final data = await api.post('lineup/games/offline/runs/', data: body) as Map<String, dynamic>;
         _server[id] = data['run'] as Map<String, dynamic>;
-        games.uploaded(id, coins: data['coins'] as int?);
+        games.uploaded(id,
+            coins: data['coins'] as int?, jokers: data['jokers'] == null ? null : JokerStock.fromJson(data['jokers']));
         coins = true;
       } on ApiException catch (e) {
         final status = e.statusCode;
@@ -120,11 +122,14 @@ class OfflinePlay {
 
   /// A balance read online (home, jeton screens): offline spends count from it, so jeton spent online since the
   /// last pack can't be spent again offline.
-  Future<void> onlineBalance(int coins) async {
+  Future<void> onlineBalance(int coins, {JokerStock? jokers}) async {
     final userId = _ref.read(currentUserIdProvider);
     final pack = games.pack;
-    if (userId == null || userId != _userId || pack == null || pack.coins == coins) return;
+    if (userId == null || userId != _userId || pack == null) return;
+    final sameJokers = jokers == null || (jokers.hint == pack.jokers.hint && jokers.swap == pack.jokers.swap);
+    if (pack.coins == coins && sameJokers) return;
     pack.coins = coins;
+    if (jokers != null) pack.jokers = jokers;
     await _saveCoins(userId);
   }
 
@@ -133,7 +138,7 @@ class OfflinePlay {
     final json = await OfflineStore.loadJson(userId);
     final pack = games.pack;
     if (json == null || pack == null) return;
-    await OfflineStore.save(userId, {...json, 'coins': pack.coins});
+    await OfflineStore.save(userId, {...json, 'coins': pack.coins, 'jokers': pack.jokers.toJson()});
   }
 
   /// A new pack from the server (the device's runs keep their cards).

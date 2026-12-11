@@ -160,6 +160,22 @@ void main() {
     expect(games.coins, 9);
   });
 
+  test('held jokers are used before jeton; the stock follows the server after upload', () {
+    final cards = [for (var i = 0; i < 12; i++) card('c$i', i.toDouble())];
+    final games = OfflineGames()..pack = (packOf(cards)..jokers = const JokerStock(hint: 1, swap: 0));
+    final id = games.start('timeline', const RunScope(category: 'pc', offline: true))['id'] as String;
+    final run = games.spend(spendJoker, id)['run'] as Map<String, dynamic>;
+    expect(games.coins, 5); // held joker: no jeton
+    expect((run['jokers'] as Map)['joker'], 0);
+    games.spend(spendSwap, id); // none held: jeton
+    expect(games.coins, 4);
+    expect(games.jokers.hint, 0);
+    games.giveUp(id);
+    games.uploaded(id, coins: 4, jokers: const JokerStock(hint: 3, swap: 2));
+    expect(games.jokers.hint, 3);
+    expect(games.jokers.swap, 2);
+  });
+
   test('ties accept either side', () {
     final cards = [for (var i = 0; i < 12; i++) card('c$i', 5)];
     final games = OfflineGames()..pack = packOf(cards);

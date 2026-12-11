@@ -349,6 +349,7 @@ class _TimelineScreenState extends ConsumerState<TimelineScreen> with SingleTick
                     hintUsed: run.hintSlots != null,
                     swapsLeft: run.swapsLeft,
                     canSwap: run.canSwap,
+                    stock: run.jokers,
                     busy: view.busy || _pending != null,
                     onHint: ref.read(_provider.notifier).joker,
                     onSwap: ref.read(_provider.notifier).swap,
@@ -406,7 +407,8 @@ class _TimelineScreenState extends ConsumerState<TimelineScreen> with SingleTick
     _geo = geo;
     final open = _over ?? _pending;
 
-    const labelStyle = TextStyle(fontSize: 12, fontWeight: FontWeight.w600, color: LU.muted);
+    // the card's colour: the direction labels read with the card in hand
+    const labelStyle = TextStyle(fontSize: 12, fontWeight: FontWeight.w700, color: LU.hand);
     final children = <Widget>[
       Positioned(
         left: 0,

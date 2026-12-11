@@ -42,6 +42,16 @@ class OfflineGames {
     return max(0, (pack?.coins ?? 0) - spent);
   }
 
+  /// Held jokers the device may still use: the last known stock minus offline uses of it (events marked `s`).
+  JokerStock get jokers {
+    int used(String kind) => [
+          for (final r in _runs.values) ...r.events,
+          for (final r in _raw.values) ...(r['events'] as List).cast<Map<String, dynamic>>(),
+        ].where((e) => e['t'] == kind && e['s'] == 1).length;
+    final stock = pack?.jokers ?? JokerStock.none;
+    return JokerStock(hint: max(0, stock.hint - used('joker')), swap: max(0, stock.swap - used('swap')));
+  }
+
   /// The run being played in [mode], if any (newest).
   Map<String, dynamic>? playing(String mode) {
     final runs = _runs.values.where((r) => r.mode == mode && r.status == 'playing' && !r.abandoned).toList();
@@ -55,7 +65,8 @@ class OfflineGames {
 
   _Run _run(String id) => _runs[id] ?? (throw ApiException('Bu tur artık yok.', code: 'run_not_found'));
 
-  Map<String, dynamic> _json(_Run run) => run.toJson(pack?.records[run.playCategory]?[run.mode] ?? 0);
+  Map<String, dynamic> _json(_Run run) =>
+      {...run.toJson(pack?.records[run.playCategory]?[run.mode] ?? 0), 'jokers': jokers.toJson()};
 
   // ------------------------------------------------------------------ start
   /// [scope]: an offline scope (play category or own deck; `random` = any play category of the pack).
@@ -198,6 +209,11 @@ class OfflineGames {
       case 'continue':
         if (!run.canContinue) throw ApiException('Bu tur devam ettirilemez.', code: 'cannot_continue');
     }
+    // a held joker first (the server does the same on upload), else jeton
+    if (name != 'continue' && jokers.of(name) > 0) {
+      _apply(run, {'t': name, 'p': 0, 's': 1});
+      return {'run': _json(run)};
+    }
     if (coins < price) throw ApiException('Yeterli jetonun yok.', code: 'not_enough_coins');
     _apply(run, {'t': name, 'p': price});
     return {'run': _json(run)};
@@ -296,10 +312,11 @@ class OfflineGames {
       [for (final r in _runs.values) if (r.closed) r.toUpload(), ..._raw.values];
 
   /// The server stored the run: forget it here and take the balance the server reported.
-  void uploaded(String id, {int? coins}) {
+  void uploaded(String id, {int? coins, JokerStock? jokers}) {
     _runs.remove(id);
     _raw.remove(id);
     if (coins != null) pack?.coins = coins;
+    if (jokers != null) pack?.jokers = jokers;
   }
 
   /// Another user on the device.

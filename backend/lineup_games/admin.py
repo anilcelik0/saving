@@ -1,7 +1,8 @@
 from django.contrib import admin
 from django.db.models import Count
 
-from .models import CustomCard, CustomDeck, DailyPlay, DailyPuzzle, DeckInvite, DeckUnlock, Energy, Move, Run
+from .models import (CustomCard, CustomDeck, DailyPlay, DailyPuzzle, DeckInvite, DeckUnlock, Energy, JokerStock, Move,
+                     Run)
 
 
 class MoveInline(admin.TabularInline):
@@ -46,6 +47,13 @@ class DailyPlayInline(admin.TabularInline):
     can_delete = False
     fields = ["user", "status", "attempts", "finished_at"]
     readonly_fields = fields
+
+
+@admin.register(JokerStock)
+class JokerStockAdmin(admin.ModelAdmin):
+    list_display = ("user", "joker", "swap", "updated_at")
+    search_fields = ("user__username", "user__email")
+    raw_id_fields = ("user",)
 
 
 @admin.register(DailyPuzzle)

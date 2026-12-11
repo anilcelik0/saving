@@ -11,7 +11,7 @@ from zoneinfo import ZoneInfo
 
 from django.conf import settings
 from django.db import IntegrityError, transaction
-from django.db.models import Count, Max, Q
+from django.db.models import Count, F, Max, Q
 from django.utils import timezone
 from rest_framework.exceptions import NotFound
 
@@ -24,7 +24,7 @@ from .engine import allocate, daily, decks, energy, streak, timeline
 from .engine.decks import DeckCard
 from .engine.values import Value, sort_key
 from .errors import GameConflict
-from .models import CustomCard, CustomDeck, DailyPlay, DailyPuzzle, DeckInvite, Energy, Move, Run
+from .models import CustomCard, CustomDeck, DailyPlay, DailyPuzzle, DeckInvite, Energy, JokerStock, Move, Run
 from .signals import run_finished
 
 ENERGY_COST = 1  # per Timeline / Streak start; the daily puzzle and accepted challenges are free
@@ -386,6 +386,28 @@ def is_new_record(run: Run) -> bool:
 MAX_CONTINUES = {Run.Mode.TIMELINE: timeline.MAX_CONTINUES, Run.Mode.STREAK: streak.MAX_CONTINUES}
 MAX_JOKERS = {Run.Mode.TIMELINE: timeline.MAX_JOKERS, Run.Mode.STREAK: streak.MAX_JOKERS}
 MAX_SWAPS = {Run.Mode.TIMELINE: timeline.MAX_SWAPS, Run.Mode.STREAK: streak.MAX_SWAPS}
+JOKER_KINDS = ("joker", "swap")  # JokerStock fields: show the place / answer, swap the card
+
+
+def joker_stock(user_id) -> dict:
+    """Jokers the user holds (bought in packs; used before jeton)."""
+    row = JokerStock.objects.filter(user_id=user_id).values(*JOKER_KINDS).first()
+    return row or dict.fromkeys(JOKER_KINDS, 0)
+
+
+def take_joker(user, kind: str) -> bool:
+    """Uses one held joker of [kind] if there is one (row locked); False = none left, jeton pays."""
+    row = JokerStock.objects.select_for_update().filter(user=user).first()
+    if row is None or getattr(row, kind) <= 0:
+        return False
+    setattr(row, kind, getattr(row, kind) - 1)
+    row.save(update_fields=[kind, "updated_at"])
+    return True
+
+
+def add_jokers(user, kind: str, count: int) -> None:
+    JokerStock.objects.bulk_create([JokerStock(user=user)], ignore_conflicts=True)
+    JokerStock.objects.filter(user=user).update(**{kind: F(kind) + count}, updated_at=timezone.now())
 
 
 def _attribute_payload(run: Run) -> dict:
@@ -435,7 +457,7 @@ def run_payload(run: Run) -> dict:
         "is_challenge": run.is_challenge, "own_deck": run.custom_deck_id is not None,
         "jokers_used": run.jokers_used, "jokers_left": max(0, MAX_JOKERS[run.mode] - run.jokers_used),
         "swaps_used": run.swaps_used, "swaps_left": max(0, MAX_SWAPS[run.mode] - run.swaps_used),
-        "can_swap": can_swap(run), "hint": joker_hint(run),
+        "can_swap": can_swap(run), "hint": joker_hint(run), "jokers": joker_stock(run.user_id),
         "scope": scope_payload(run), "attribute": _attribute_payload(run),
         "missed": [c for c, ok in played if not ok] if over else [],
         "best": best_of(run), "new_record": over and is_new_record(run),
@@ -761,6 +783,7 @@ def home_payload(user) -> dict:
         "gift": gift_payload(user),
         "deck_invites": DeckInvite.objects.filter(user=user, status=DeckInvite.Status.PENDING).count(),
         "coins": billing.coin_balance(user),
+        "jokers": joker_stock(user.pk),
         "ads_left_today": billing.ads_left_today(user),
     }
 

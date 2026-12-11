@@ -568,6 +568,12 @@ exception to "values never before the move" (owned cards only).
   guest account), offline run with joker / swap / continue then upload (server: won 8, 1/1/1, jeton 200 -> 197),
   launcher icon. All steps pass. Fixed on the way: username dialog disposed its controller while closing;
   coins / home providers used `ref` after an await.
+- [x] **13.5** 2026-12-11 by request: tap a card to see it whole (title, subtitle, details; tap anywhere closes).
+  Joker stock: `JokerStock` (migration 0017, applied), packs `lineup.joker_x1/x5/x10`, `lineup.swap_x1/x5/x10`
+  (default 1 / 4 / 7 jeton, admin), a held joker is used before jeton (price 0, online and on offline upload); run /
+  home / offline payloads carry `jokers`. Mobile: jokers are plain emoji with a held-count badge (a jeton when none),
+  store section "Jokerler"; Timeline direction labels and Streak guess buttons in the card's orange. Not seen on a
+  device yet.
 
 ## Phase 9: Release
 - 2026-12-11 theme "Kum" chosen from 5 samples (design canvas "Line Up tema renkleri"): warm paper ground #F6F1E8,

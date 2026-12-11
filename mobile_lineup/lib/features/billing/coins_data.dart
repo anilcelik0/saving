@@ -16,6 +16,30 @@ const spendEnergyRefill = 'lineup.energy_refill';
 const spendDeck = 'lineup.deck';
 const earnAd = 'lineup.ad';
 
+/// Joker kinds (server JokerStock fields) -> their spend keys; packs of 1 / 5 / 10 are `<key>_x<size>`.
+const jokerSpends = {'joker': spendJoker, 'swap': spendSwap};
+const jokerPackSizes = [1, 5, 10];
+String jokerPackKey(String kind, int size) => '${jokerSpends[kind]}_x$size';
+
+/// Jokers the user holds, bought in packs with jeton; a use takes one before any jeton. Never turned back into jeton.
+class JokerStock {
+  const JokerStock({required this.hint, required this.swap});
+
+  factory JokerStock.fromJson(Object? json) => switch (json) {
+        {'joker': final int hint, 'swap': final int swap} => JokerStock(hint: hint, swap: swap),
+        _ => none,
+      };
+
+  static const none = JokerStock(hint: 0, swap: 0);
+
+  final int hint;
+  final int swap;
+
+  int of(String kind) => kind == 'swap' ? swap : hint;
+
+  Map<String, int> toJson() => {'joker': hint, 'swap': swap};
+}
+
 /// A store product that buys jeton (`CoinProduct` in admin; the id matches Play Console / RevenueCat).
 class CoinPack {
   const CoinPack({required this.productId, required this.coins});

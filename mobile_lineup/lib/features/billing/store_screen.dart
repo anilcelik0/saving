@@ -107,6 +107,12 @@ class _StoreScreenState extends ConsumerState<StoreScreen> {
         _say(done ? 'Plus aboneliğin geri yüklendi.' : 'Abonelik bulundu; Plus birkaç dakika içinde açılır.');
       });
 
+  /// A joker pack: jeton -> held jokers (the server adds them; they never turn back into jeton).
+  Future<void> _buyJokers(String kind, int size) => _guard(() async {
+        await ref.read(coinServiceProvider).spend(jokerPackKey(kind, size));
+        _say('$size joker eklendi.');
+      });
+
   Future<void> _watchAd() => _guard(() async {
         final granted = await ref.read(rewardAdsProvider).watch(rewardCoin);
         ref.read(coinServiceProvider).refresh();
@@ -266,6 +272,64 @@ class _StoreScreenState extends ConsumerState<StoreScreen> {
             mainAxisExtent: 200,
             children: [for (final d in fresh.take(4)) DeckCard(deck: d)],
           ),
+        section('Jokerler'),
+        PanelGroup(children: [
+          for (final (kind, emoji, name) in const [
+            ('joker', '💡', 'Yerini / cevabı göster'),
+            ('swap', '🔄', 'Kartı değiştir'),
+          ])
+            Padding(
+              padding: const EdgeInsets.fromLTRB(16, 12, 16, 12),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.stretch,
+                children: [
+                  Row(
+                    children: [
+                      Text(emoji, style: const TextStyle(fontSize: 26)),
+                      const SizedBox(width: 12),
+                      Expanded(child: Text(name, style: const TextStyle(fontWeight: FontWeight.w700))),
+                      Text('elinde ${home?.jokers.of(kind) ?? 0}', style: const TextStyle(color: LU.muted)),
+                    ],
+                  ),
+                  const SizedBox(height: 10),
+                  Row(
+                    children: [
+                      for (final (i, size) in jokerPackSizes.indexed) ...[
+                        if (i > 0) const SizedBox(width: 8),
+                        Expanded(
+                          child: OutlinedButton(
+                            onPressed: _busy || info?.price(jokerPackKey(kind, size)) == null
+                                ? null
+                                : () => _buyJokers(kind, size),
+                            style: OutlinedButton.styleFrom(padding: const EdgeInsets.symmetric(vertical: 8)),
+                            child: Column(
+                              mainAxisSize: MainAxisSize.min,
+                              children: [
+                                Text('× $size', style: const TextStyle(fontWeight: FontWeight.w700)),
+                                Row(
+                                  mainAxisSize: MainAxisSize.min,
+                                  children: [
+                                    const Icon(Icons.toll, size: 14, color: LU.accent),
+                                    const SizedBox(width: 3),
+                                    Text('${info?.price(jokerPackKey(kind, size)) ?? '—'}'),
+                                  ],
+                                ),
+                              ],
+                            ),
+                          ),
+                        ),
+                      ],
+                    ],
+                  ),
+                ],
+              ),
+            ),
+        ]),
+        Padding(
+          padding: const EdgeInsets.only(top: 6),
+          child: Text('Önce elindeki joker kullanılır, bitince jetonla alınır. Jokerler jetona geri çevrilmez.',
+              textAlign: TextAlign.center, style: theme.textTheme.bodySmall),
+        ),
         section('Jeton al'),
         PanelGroup(children: [
           if (info != null)

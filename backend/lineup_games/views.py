@@ -118,7 +118,8 @@ class OfflineRunView(APIView):
 
     def post(self, request):
         run = offline.upload(request.user, request.data if isinstance(request.data, dict) else {})
-        return Response({"run": services.run_payload(run), "coins": coin_balance(request.user)})
+        return Response({"run": services.run_payload(run), "coins": coin_balance(request.user),
+                         "jokers": services.joker_stock(request.user.pk)})
 
 
 class CatalogDeckView(APIView):

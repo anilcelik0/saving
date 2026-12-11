@@ -3,6 +3,8 @@ import 'dart:convert';
 import 'package:flutter_secure_storage/flutter_secure_storage.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
+import '../billing/coins_data.dart';
+
 
 /// One card value of the pack: display text, display order and what the rules compare.
 class PackValue {
@@ -139,6 +141,7 @@ class OfflinePack {
     required this.attributes,
     required this.ownDecks,
     this.coins = 0,
+    this.jokers = JokerStock.none,
     this.prices = const {},
     this.records = const {},
   });
@@ -157,6 +160,7 @@ class OfflinePack {
     return OfflinePack(
       version: json['version'] as String,
       coins: json['coins'] as int? ?? 0,
+      jokers: JokerStock.fromJson(json['jokers']),
       prices: (json['prices'] as Map? ?? const {}).cast<String, int>(),
       records: {
         for (final e in (json['records'] as Map? ?? const {}).entries)
@@ -206,6 +210,9 @@ class OfflinePack {
 
   /// Jeton balance when the pack was fetched (offline spends are taken off it on the device).
   int coins;
+
+  /// Jokers held when the pack was fetched (offline uses are taken off it on the device, before jeton).
+  JokerStock jokers;
 
   /// Offline jeton uses: joker / swap / continue -> price.
   final Map<String, int> prices;

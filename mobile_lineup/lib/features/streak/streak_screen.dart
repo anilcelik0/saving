@@ -233,6 +233,7 @@ class _Board extends ConsumerWidget {
               hintUsed: hint != null,
               swapsLeft: run.swapsLeft,
               canSwap: run.canSwap,
+              stock: run.jokers,
               busy: view.busy,
               onHint: controller.joker,
               onSwap: controller.swap,
@@ -271,8 +272,8 @@ class _Board extends ConsumerWidget {
                 _GuessButton(
                   label: _cap(a.higherLabel),
                   icon: Icons.arrow_upward,
-                  bg: LU.primarySoft,
-                  fg: LU.onPrimarySoft,
+                  bg: LU.hand,
+                  fg: LU.onHand,
                   marked: hint == _higher || hint == 'equal',
                   onPressed: canGuess ? () => controller.guess(_higher) : null,
                 ),
@@ -289,8 +290,8 @@ class _Board extends ConsumerWidget {
                 _GuessButton(
                   label: _cap(a.lowerLabel),
                   icon: Icons.arrow_downward,
-                  bg: LU.accentSoft,
-                  fg: LU.onAccentSoft,
+                  bg: LU.hand,
+                  fg: LU.onHand,
                   marked: hint == _lower || hint == 'equal',
                   onPressed: canGuess ? () => controller.guess(_lower) : null,
                 ),
@@ -337,7 +338,7 @@ class _GuessButton extends StatelessWidget {
             minimumSize: const Size.fromHeight(52),
             shape: RoundedRectangleBorder(
               borderRadius: BorderRadius.circular(18),
-              side: marked ? const BorderSide(color: LU.accent, width: 3) : BorderSide.none,
+              side: marked ? const BorderSide(color: LU.ink, width: 3) : BorderSide.none, // the button is orange
             ),
           ),
           onPressed: onPressed,

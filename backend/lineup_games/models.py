@@ -231,6 +231,21 @@ class Move(BaseModel):
         constraints = [models.UniqueConstraint(fields=["run", "number"], name="uniq_lineup_move_number")]
 
 
+class JokerStock(BaseModel):
+    """Jokers bought with jeton in packs: used before jeton, never turned back into jeton."""
+
+    user = models.OneToOneField(settings.AUTH_USER_MODEL, on_delete=models.CASCADE, related_name="lineup_jokers")
+    joker = models.PositiveIntegerField("yer gösterme", default=0)
+    swap = models.PositiveIntegerField("kart değiştirme", default=0)
+
+    class Meta:
+        verbose_name = "joker stoğu"
+        verbose_name_plural = "joker stokları"
+
+    def __str__(self):
+        return f"{self.user} · {self.joker} / {self.swap}"
+
+
 class Energy(BaseModel):
     """Lazy energy (engine/energy.py): stored points + start of the current refill period. Created full."""
 

@@ -1,3 +1,4 @@
+import '../billing/coins_data.dart';
 import '../catalog/catalog_data.dart';
 
 /// Shapes of the `/lineup/games/runs/` payloads. A card's [GameCard.value] is only present after it was played.
@@ -69,6 +70,7 @@ class RunState {
     this.sections = 1,
     this.hintsLeft = 0,
     this.swapsLeft = 0,
+    this.jokers = JokerStock.none,
     this.canSwap = false,
     this.hintSlots,
     this.scope,
@@ -94,6 +96,7 @@ class RunState {
         sections: (json['sections'] as List?)?.length ?? 1,
         hintsLeft: json['jokers_left'] as int? ?? 0,
         swapsLeft: json['swaps_left'] as int? ?? 0,
+        jokers: JokerStock.fromJson(json['jokers']),
         canSwap: json['can_swap'] as bool? ?? false,
         hintSlots: switch (json['hint']) {
           {'slots': final List slots} => [for (final s in slots) s as int],
@@ -139,6 +142,9 @@ class RunState {
   final int hintsLeft;
   final int swapsLeft;
   final bool canSwap;
+
+  /// Jokers the user holds (used before jeton).
+  final JokerStock jokers;
 
   /// Joker bought for the current card: the server slots (gaps counted from the lowest card) where it fits;
   /// several on a tie. null = no joker for this card.

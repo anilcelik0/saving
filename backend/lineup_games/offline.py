@@ -18,7 +18,7 @@ from django.utils import timezone
 from billing import services as billing
 from lineup_cards.models import Card
 
-from . import catalog, custom_decks, rewards
+from . import catalog, custom_decks, rewards, services
 from .engine import streak, timeline
 from .engine.values import sort_key
 from .errors import GameConflict
@@ -112,6 +112,7 @@ def state(user) -> dict:
     slugs = {c.pk: c.slug for c in catalog.load().categories.values()}
     return {
         "coins": billing.coin_balance(user),
+        "jokers": services.joker_stock(user.pk),
         "prices": {name: billing.coin_rate(key) for name, key in SPENDS.items()},
         "records": {slugs[pk]: modes for pk, modes in bests.items() if pk in slugs},
     }
@@ -160,9 +161,12 @@ def _ms(event: dict) -> int:
 
 def _charge(user, run: Run, name: str, number: int) -> None:
     """
-    Always charged: the phone allowed the spend from the balance it knew; if that has gone since, the balance goes
-    below zero, which blocks spending until jeton is earned (no free jokers from a stale balance).
+    Always charged: a held joker first, else jeton. The phone allowed the spend from the balance it knew; if that has
+    gone since, the balance goes below zero, which blocks spending until jeton is earned (no free jokers from a stale
+    balance).
     """
+    if name in services.JOKER_KINDS and services.take_joker(user, name):
+        return
     key = SPENDS[name]
     price = billing.coin_rate(key)
     if price > 0:

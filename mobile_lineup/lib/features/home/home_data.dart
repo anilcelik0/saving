@@ -1,6 +1,7 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../core/providers.dart';
+import '../billing/coins_data.dart';
 import '../offline/offline_sync.dart';
 import '../session/session_controller.dart';
 
@@ -110,6 +111,7 @@ class HomeInfo {
     required this.plus,
     required this.coins,
     required this.adsLeftToday,
+    this.jokers = JokerStock.none,
     this.gift,
     this.deckInvites = 0,
   });
@@ -128,6 +130,7 @@ class HomeInfo {
       plus: PlusStatus.fromJson(json['plus'] as Map<String, dynamic>? ?? const {}),
       coins: json['coins'] as int? ?? 0,
       adsLeftToday: json['ads_left_today'] as int?,
+      jokers: JokerStock.fromJson(json['jokers']),
       gift: switch (json['gift']) {
         {'amount': final int amount, 'available': true} => amount,
         _ => null,
@@ -149,6 +152,9 @@ class HomeInfo {
 
   /// Jeton balance.
   final int coins;
+
+  /// Jokers held (bought in packs).
+  final JokerStock jokers;
 
   /// Rewarded ads left today (null = no cap).
   final int? adsLeftToday;
@@ -181,6 +187,6 @@ final homeProvider = FutureProvider.autoDispose<HomeInfo>((ref) async {
   final play = ref.read(offlinePlayProvider); // read before the await: the provider may be disposed meanwhile
   final data = await ref.watch(apiClientProvider).get('lineup/games/home/');
   final home = HomeInfo.fromJson(data as Map<String, dynamic>);
-  play.onlineBalance(home.coins);
+  play.onlineBalance(home.coins, jokers: home.jokers);
   return home;
 });

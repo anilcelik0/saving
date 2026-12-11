@@ -1,3 +1,4 @@
+import '../billing/coins_data.dart';
 import '../catalog/catalog_data.dart';
 import '../timeline/timeline_models.dart';
 
@@ -18,6 +19,7 @@ class StreakRun {
     this.missed = const {},
     this.hintsLeft = 0,
     this.swapsLeft = 0,
+    this.jokers = JokerStock.none,
     this.canSwap = false,
     this.hintAnswer,
     this.scope,
@@ -41,6 +43,7 @@ class StreakRun {
         missed: {for (final id in json['missed'] as List? ?? const []) id as String},
         hintsLeft: json['jokers_left'] as int? ?? 0,
         swapsLeft: json['swaps_left'] as int? ?? 0,
+        jokers: JokerStock.fromJson(json['jokers']),
         canSwap: json['can_swap'] as bool? ?? false,
         hintAnswer: switch (json['hint']) {
           {'answer': final String answer} => answer,
@@ -79,6 +82,9 @@ class StreakRun {
   final int hintsLeft;
   final int swapsLeft;
   final bool canSwap;
+
+  /// Jokers the user holds (used before jeton).
+  final JokerStock jokers;
 
   /// Joker bought for the current card: higher | lower | equal (equal = either guess is right). null = none.
   final String? hintAnswer;

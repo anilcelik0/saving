@@ -3,8 +3,9 @@ Line Up rewards and coins ("jeton") for the shared billing app (registered in ap
 Rewarded ads: +1 energy, a continue for a run stopped by a mistake (3 per run, however paid), or jeton (lineup.coin). check() runs when the client asks and
 again when AdMob's verified callback arrives. Earnings (amounts editable in admin): ad, welcome, solved daily
 puzzle (+3; the puzzle itself has no ads and no paid help), Plus daily gift and Plus's second daily puzzle reward.
-Spends (prices editable in admin; ref = run id / puzzle number / deck slug): jokers (show the place, swap the card),
-continue, archive puzzle, energy refill, deck (for good, own price per deck). A spend's check runs under the wallet
+Spends (prices editable in admin; ref = run id / puzzle number / deck slug): jokers (show the place, swap the card;
+free when one is held), joker packs (1 / 5 / 10, held in JokerStock, never turned back into jeton), continue,
+archive puzzle, energy refill, deck (for good, own price per deck). A spend's check runs under the wallet
 lock, apply locks the run / row.
 """
 
@@ -35,6 +36,17 @@ SPEND_CONTINUE = "lineup.continue"  # same name as the ad reward: the jeton way 
 SPEND_ARCHIVE = "lineup.archive"
 SPEND_ENERGY = "lineup.energy_refill"
 SPEND_DECK = catalog.SPEND_DECK  # ref = deck slug; the user's for good
+JOKER_SPENDS = {"joker": SPEND_JOKER, "swap": SPEND_SWAP}
+JOKER_PACKS = {1: 1, 5: 4, 10: 7}  # size -> default price (admin: lineup.joker_x5 ...)
+
+
+def pack_key(kind: str, size: int) -> str:
+    return f"{JOKER_SPENDS[kind]}_x{size}"
+
+
+def _held_price(kind: str):
+    """A held joker costs nothing (its spend entry is 0); none held = the key's jeton price."""
+    return lambda user, ref: 0 if services.joker_stock(user.pk)[kind] > 0 else None
 
 
 def check_energy(user, ref: str) -> None:
@@ -100,6 +112,7 @@ def check_joker(user, ref: str, lock: bool = False) -> Run:
 
 def apply_joker(user, ref: str) -> dict:
     run = check_joker(user, ref, lock=True)
+    services.take_joker(user, "joker")  # same wallet lock as the price: held -> price was 0
     run.joker_at, run.jokers_used = run.next_index, run.jokers_used + 1
     run.save(update_fields=["joker_at", "jokers_used", "updated_at"])
     return {"run": services.run_payload(run)}
@@ -116,8 +129,20 @@ def check_swap(user, ref: str, lock: bool = False) -> Run:
 
 def apply_swap(user, ref: str) -> dict:
     run = check_swap(user, ref, lock=True)
+    services.take_joker(user, "swap")
     services.swap_card(run)
     return {"run": services.run_payload(run)}
+
+
+def _no_check(user, ref: str) -> None:
+    """Joker packs: nothing to refuse."""
+
+
+def _apply_pack(kind: str, size: int):
+    def apply(user, ref: str) -> dict:
+        services.add_jokers(user, kind, size)
+        return {"jokers": services.joker_stock(user.pk)}
+    return apply
 
 
 def apply_continue(user, ref: str) -> dict:
@@ -187,8 +212,13 @@ def register() -> None:
     register_earning(EARN_WELCOME, 5, "Hoş geldin")
     register_earning(EARN_PLUS_DAILY, 5, "Plus günlük hediye")
     register_earning(EARN_PLUS_DAILY_SOLVED, 3, "Plus: günlük bulmaca 2 kat")
-    register_spend(SPEND_JOKER, 1, "Yer gösterme jokeri", check_joker, apply_joker)
-    register_spend(SPEND_SWAP, 1, "Kart değiştirme jokeri", check_swap, apply_swap)
+    register_spend(SPEND_JOKER, 1, "Yer gösterme jokeri", check_joker, apply_joker, price_for=_held_price("joker"))
+    register_spend(SPEND_SWAP, 1, "Kart değiştirme jokeri", check_swap, apply_swap, price_for=_held_price("swap"))
+    names = {"joker": "Yer gösterme", "swap": "Kart değiştirme"}
+    for kind in JOKER_SPENDS:
+        for size, price in JOKER_PACKS.items():
+            register_spend(pack_key(kind, size), price, f"{names[kind]} jokeri × {size}", _no_check,
+                           _apply_pack(kind, size))
     register_spend(SPEND_CONTINUE, 1, "Devam", check_continue, apply_continue)
     register_spend(SPEND_ARCHIVE, 1, "Arşiv bulmacası", check_archive, apply_archive)
     register_spend(SPEND_ENERGY, 3, "Enerji doldurma", check_energy, apply_energy_refill)
