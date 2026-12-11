@@ -630,7 +630,7 @@ docker compose exec web python manage.py send_test_push lineup --title "Sunucuda
   (Plus only; jeton lives in our ledger);
   release build with `--dart-define=ADMOB_REWARDED_UNIT=...` (+ the RevenueCat public key). Real SSV + webhook test
   on an internal-test build.
-- [ ] **9.3** `publish_legal_documents lineup` on the server (ads / in-app purchase / Google sign-in texts, 5.5).
+- [x] **9.3** (done 2026-12-11 by request: privacy + kvkk v2 live) `publish_legal_documents lineup` on the server (ads / in-app purchase / Google sign-in texts, 5.5).
 - [ ] **9.4** App Links: Play Console > App signing SHA-256 → server `.env` `ANDROID_SHA256_LINEUP=...`; check
   `https://appmanager.com.tr/.well-known/assetlinks.json` and that an invite link opens the release app directly.
   Play Store link on the invite page.
