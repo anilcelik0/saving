@@ -1,6 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 
 import '../../core/theme.dart';
+import 'card_preview.dart';
 import 'timeline_models.dart';
 
 /// Every card of a finished run on a timeline (highest value on top, by `sort`), as a page of its own: Streak runs and
@@ -101,31 +102,34 @@ class _SummaryRow extends StatelessWidget {
   final bool missed;
 
   @override
-  Widget build(BuildContext context) => Container(
-        margin: const EdgeInsets.only(bottom: 8),
-        padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 10),
-        decoration: BoxDecoration(
-          color: missed ? const Color(0xFFFDE4E4) : LU.surface,
-          borderRadius: BorderRadius.circular(16),
-          boxShadow: LU.shadow,
-        ),
-        child: Row(
-          children: [
-            SizedBox(
-              width: 96,
-              child: FittedBox(
-                fit: BoxFit.scaleDown,
-                alignment: Alignment.centerLeft,
-                child: Text(card.value ?? '', style: display(18, color: missed ? LU.wrong : LU.primary)),
+  Widget build(BuildContext context) => GestureDetector(
+        onTap: () => showCardPreview(context, card),
+        child: Container(
+          margin: const EdgeInsets.only(bottom: 8),
+          padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 10),
+          decoration: BoxDecoration(
+            color: missed ? const Color(0xFFFDE4E4) : LU.surface,
+            borderRadius: BorderRadius.circular(16),
+            boxShadow: LU.shadow,
+          ),
+          child: Row(
+            children: [
+              SizedBox(
+                width: 96,
+                child: FittedBox(
+                  fit: BoxFit.scaleDown,
+                  alignment: Alignment.centerLeft,
+                  child: Text(card.value ?? '', style: display(18, color: missed ? LU.wrong : LU.primary)),
+                ),
               ),
-            ),
-            Expanded(
-              child: Text('${card.emoji.isEmpty ? '' : '${card.emoji} '}${card.title}',
-                  maxLines: 2, overflow: TextOverflow.ellipsis, style: const TextStyle(fontWeight: FontWeight.w600)),
-            ),
-            const SizedBox(width: 8),
-            Text(missed ? 'yanıldın' : '#$order', style: TextStyle(fontSize: 12, color: missed ? LU.wrong : LU.muted)),
-          ],
+              Expanded(
+                child: Text('${card.emoji.isEmpty ? '' : '${card.emoji} '}${card.title}',
+                    maxLines: 2, overflow: TextOverflow.ellipsis, style: const TextStyle(fontWeight: FontWeight.w600)),
+              ),
+              const SizedBox(width: 8),
+              Text(missed ? 'yanıldın' : '#$order', style: TextStyle(fontSize: 12, color: missed ? LU.wrong : LU.muted)),
+            ],
+          ),
         ),
       );
 }

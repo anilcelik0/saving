@@ -13,6 +13,7 @@ import '../home/energy_widgets.dart';
 import '../home/home_data.dart';
 import '../social/challenge_buttons.dart';
 import '../support/card_report_dialog.dart';
+import '../timeline/card_preview.dart';
 import '../timeline/run_summary_page.dart';
 import '../timeline/timeline_models.dart';
 import 'streak_controller.dart';
@@ -366,6 +367,7 @@ class _OpenCard extends StatelessWidget {
         type: MaterialType.transparency,
         child: InkWell(
           borderRadius: BorderRadius.circular(22),
+          onTap: () => showCardPreview(context, card),
           onLongPress: onReport,
           child: Padding(
             padding: const EdgeInsets.symmetric(horizontal: 18, vertical: 14),
@@ -442,6 +444,7 @@ class _SwipeCardState extends State<_SwipeCard> {
             ? LU.ink // the card itself is orange
             : Colors.transparent;
     return GestureDetector(
+      onTap: () => showCardPreview(context, card, hand: true),
       onVerticalDragUpdate: widget.enabled ? (d) => setState(() => _dy = (_dy + d.delta.dy).clamp(-140.0, 140.0)) : null,
       onVerticalDragEnd: widget.enabled ? _end : null,
       child: Transform.translate(

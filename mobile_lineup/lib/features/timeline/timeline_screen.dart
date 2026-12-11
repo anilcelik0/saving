@@ -15,6 +15,7 @@ import '../home/energy_widgets.dart';
 import '../home/home_data.dart';
 import '../social/challenge_buttons.dart';
 import '../support/card_report_dialog.dart';
+import 'card_preview.dart';
 import 'run_summary_page.dart';
 import 'timeline_controller.dart';
 import 'timeline_models.dart';
@@ -452,6 +453,7 @@ class _TimelineScreenState extends ConsumerState<TimelineScreen> with SingleTick
           card: card,
           height: row,
           tint: card.id == freshId ? _rightTint : null,
+          onTap: () => showCardPreview(context, card),
           onReport: report == null ? null : () => report(card),
         ),
       ));
@@ -485,6 +487,7 @@ class _TimelineScreenState extends ConsumerState<TimelineScreen> with SingleTick
         top: home.top,
         height: home.height,
         child: GestureDetector(
+          onTap: () => showCardPreview(context, hand, hand: true),
           onPanStart: canDrag ? (_) => _dragStart(run, intro) : null,
           onPanUpdate: _dragUpdate,
           onPanEnd: (_) => _dragEnd(),
@@ -568,6 +571,7 @@ class _LineCard extends StatelessWidget {
     super.key,
     required this.card,
     required this.height,
+    this.onTap,
     this.onReport,
     this.tint,
     this.dark = false,
@@ -577,6 +581,7 @@ class _LineCard extends StatelessWidget {
 
   final GameCard card;
   final double height;
+  final VoidCallback? onTap;
   final VoidCallback? onReport;
 
   /// Last move feedback ([_rightTint]).
@@ -609,6 +614,7 @@ class _LineCard extends StatelessWidget {
       child: Material(
         type: MaterialType.transparency,
         child: InkWell(
+          onTap: onTap,
           onLongPress: onReport,
           borderRadius: BorderRadius.circular(14),
           child: Padding(

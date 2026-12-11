@@ -10,6 +10,7 @@ import '../../core/theme.dart';
 import '../home/energy_widgets.dart';
 import '../home/home_data.dart';
 import '../support/card_report_dialog.dart';
+import '../timeline/card_preview.dart';
 import '../timeline/timeline_models.dart';
 import 'daily_controller.dart';
 import 'daily_models.dart';
@@ -379,52 +380,55 @@ class _CardTile extends StatelessWidget {
   Widget build(BuildContext context) {
     final fg = lifted ? Colors.white : LU.ink;
     final sub = [if (card.subtitle.isNotEmpty) card.subtitle, if (card.type.isNotEmpty) card.type].join(' · ');
-    return Padding(
-      padding: const EdgeInsets.only(bottom: 8),
-      child: Transform.translate(
-        offset: Offset(lifted ? 8 : 0, 0),
-        child: Container(
-          height: 64,
-          padding: EdgeInsets.only(left: 16, right: handle == null ? 16 : 4),
-          decoration: BoxDecoration(
-            color: lifted ? LU.primary : LU.surface,
-            borderRadius: BorderRadius.circular(18),
-            boxShadow: lifted ? LU.liftShadow : LU.shadow,
-          ),
-          child: Row(
-            children: [
-              if (card.emoji.isNotEmpty) ...[
-                Text(card.emoji, style: const TextStyle(fontSize: 22)),
-                const SizedBox(width: 12),
-              ],
-              Expanded(
-                child: Column(
-                  mainAxisAlignment: MainAxisAlignment.center,
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    Text(card.title,
-                        maxLines: 1,
-                        overflow: TextOverflow.ellipsis,
-                        style: TextStyle(fontWeight: FontWeight.w700, fontSize: 16, color: fg)),
-                    if (sub.isNotEmpty)
-                      Text(sub,
+    return GestureDetector(
+      onTap: lifted ? null : () => showCardPreview(context, card),
+      child: Padding(
+        padding: const EdgeInsets.only(bottom: 8),
+        child: Transform.translate(
+          offset: Offset(lifted ? 8 : 0, 0),
+          child: Container(
+            height: 64,
+            padding: EdgeInsets.only(left: 16, right: handle == null ? 16 : 4),
+            decoration: BoxDecoration(
+              color: lifted ? LU.primary : LU.surface,
+              borderRadius: BorderRadius.circular(18),
+              boxShadow: lifted ? LU.liftShadow : LU.shadow,
+            ),
+            child: Row(
+              children: [
+                if (card.emoji.isNotEmpty) ...[
+                  Text(card.emoji, style: const TextStyle(fontSize: 22)),
+                  const SizedBox(width: 12),
+                ],
+                Expanded(
+                  child: Column(
+                    mainAxisAlignment: MainAxisAlignment.center,
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Text(card.title,
                           maxLines: 1,
                           overflow: TextOverflow.ellipsis,
-                          style: TextStyle(fontSize: 12, color: lifted ? Colors.white70 : LU.muted)),
-                  ],
+                          style: TextStyle(fontWeight: FontWeight.w700, fontSize: 16, color: fg)),
+                      if (sub.isNotEmpty)
+                        Text(sub,
+                            maxLines: 1,
+                            overflow: TextOverflow.ellipsis,
+                            style: TextStyle(fontSize: 12, color: lifted ? Colors.white70 : LU.muted)),
+                    ],
+                  ),
                 ),
-              ),
-              if (mark != null)
-                Semantics(
-                  label: switch (mark) {
-                    markRight => 'önceki deneme: doğru yer',
-                    markNear => 'önceki deneme: bir yer kaymış',
-                    _ => 'önceki deneme: uzak',
-                  },
-                  child: MarkSquare(mark: mark, size: 22),
-                ),
-              ?handle,
-            ],
+                if (mark != null)
+                  Semantics(
+                    label: switch (mark) {
+                      markRight => 'önceki deneme: doğru yer',
+                      markNear => 'önceki deneme: bir yer kaymış',
+                      _ => 'önceki deneme: uzak',
+                    },
+                    child: MarkSquare(mark: mark, size: 22),
+                  ),
+                ?handle,
+              ],
+            ),
           ),
         ),
       ),
@@ -505,6 +509,7 @@ class _SolutionTile extends ConsumerWidget {
         borderRadius: BorderRadius.circular(14),
         child: InkWell(
           borderRadius: BorderRadius.circular(14),
+          onTap: () => showCardPreview(context, card),
           onLongPress: () => showCardReportDialog(context, ref, card, screen: 'daily'),
           child: Padding(
             padding: const EdgeInsets.only(left: 14),
