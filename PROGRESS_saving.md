@@ -108,8 +108,11 @@ audio leaves the phone through us, no extra provider).
       app user id = server user id), Plus page: yearly / monthly choice with store prices, buy -> waits for the
       webhook (plan polled ~40 s), restore, "Aboneliği Google Play'de yönet" for members.
       Privacy / KVKK: Plus + RevenueCat added (v3, not published yet). Play: DSA trader status -> Evet.
-      [ ] AAB build 2 uploaded (needed before products can be created) · [ ] Play products · [ ] RevenueCat project,
-      key + webhook secret in `.env` · [ ] test purchase (license tester) · [ ] publish legal texts v3
+      [x] AAB build 2 in the closed test (2026-12-14) · [x] Play subscription `plus` (monthly / yearly active)
+      · [x] RevenueCat project, key + webhook secret in `.env`, test event 200 (2026-12-14; credentials check
+      "validate subscription purchases" still red: Play permissions / propagation) · [ ] Android OAuth client
+      for the store package · [ ] Play: DSA trader = Evet, data safety · [ ] test purchase (license tester,
+      store build from Play) · [ ] publish legal texts v3
       `/api/v1/billing/revenuecat/saving/`; mobile: own extension around `purchases_flutter`; price decided then.
 
 ## 🔧 Recurring commands
