@@ -19,6 +19,19 @@ kişisel verilerinizin nasıl toplandığını, kullanıldığını, saklandığ
 **Ekstreler:** Ekstrelerden kart numarası, adres veya kimlik bilgisi okunmaz; yalnızca harcama satırları çıkarılır.
 Yüklenen dosya, işlendikten hemen sonra sunucudan silinir.
 
+**Ekstrenin ikinci okuması (yapay zekâ):** Ekstre okuyucumuz bir ekstreyi okuyamazsa veya okuduğu satırlar
+ekstrenin kendi toplamlarıyla tutmazsa, ekstrenin metni otomatik olarak ikinci bir okumaya gönderilir. Bu okuma
+**Anthropic, PBC** (ABD) tarafından sunulan **Claude** yapay zekâ hizmetiyle yapılır. Göndermeden önce metindeki
+ad-soyad, adres, kart, IBAN, hesap, müşteri ve T.C. kimlik numaraları, telefon ve e-posta adresleri maskelenir;
+dosyanın kendisi gönderilmez. Giden metinde işlem tarihleri, tutarlar ve işlem açıklamaları (ör. iş yeri adları)
+bulunur. İkinci okumanın sonucu yalnızca ekstrenin kendi toplamlarıyla doğrulanırsa kullanılır; doğrulanmazsa
+okuyucumuzun sonucu gösterilir.
+
+**Ekstre okuyucusunun geliştirilmesi:** İkinci okumaya giden ekstrelerin maskelenmiş metni, iki okumanın
+sonuçları ve okuyucumuzun nerede hata yaptığına dair yapay zekâ analizi, okuyucuyu geliştirmek için hesabınızla
+ilişkilendirilmeden en fazla **180 gün** saklanır ve sonra silinir. Ayrıca her ekstre okumasının anonim istatistiği
+(banka, ekstre türü, dosya türü, doğrulama sonucu, satır sayısı; ekstre içeriği yok) tutulur.
+
 **Sorun bildirimleri:** "Sorun bildir" ile yalnızca sizin yazdığınız mesaj ve yukarıdaki teknik bilgiler gönderilir.
 Bir ekstreyle ilgili sorun bildirirken, onay vermeniz hâlinde o ekstre dosyası da inceleme için gönderilir; aksi
 hâlde gönderilmez. Bildirime eklenen dosyalar sorun çözülünce, en geç **30 gün** içinde silinir. Bildirim mesajları
@@ -33,15 +46,20 @@ Uygulamada **reklam, reklam kimliği, konum, rehber, kamera veya analiz/izleme a
 - Hizmetin temel işlevlerini sunmak (kayıt tutma, özetler, raporlar, ekstre içe aktarma).
 - Hesabınızın ve Hizmetin güvenliğini sağlamak.
 - Bildirdiğiniz sorunları incelemek, hataları gidermek ve size yanıt vermek.
+- Ekstre okuyucusunun doğruluğunu ölçmek ve geliştirmek.
 - Yasal yükümlülükleri yerine getirmek ve haklarınızla ilgili başvurularınızı yanıtlamak.
 
-Verileriniz pazarlama amacıyla kullanılmaz, satılmaz ve üçüncü kişilerle paylaşılmaz.
+Verileriniz pazarlama amacıyla kullanılmaz ve satılmaz; yalnızca 3. bölümde sayılan hizmet sağlayıcılar
+aracılığıyla, bu amaçlarla işlenir.
 
 ## 3. Verilerin saklandığı yer ve aktarım
 - Verileriniz Türkiye'de bulunan sunucuda saklanır.
 - Uygulama ile sunucu arasındaki tüm trafik şifreli (HTTPS/TLS) iletilir. Bu bağlantı hizmeti Cloudflare, Inc.
   altyapısı üzerinden sağlanır; trafik bu altyapıdan geçerken IP adresiniz ve iletilen veriler Cloudflare
   sunucularında işlenebilir.
+- Okuyucumuzun doğrulayamadığı ekstrelerin maskelenmiş metni, ikinci okuma için Anthropic, PBC'nin (ABD)
+  Claude hizmetine gönderilir (yurt dışına aktarım; ayrıntılar 1. bölümde). Anthropic bu veriyi kendi gizlilik
+  koşulları çerçevesinde işler.
 - Altın, gümüş ve döviz fiyatları kamuya açık kaynaklardan (TCMB, Altınkaynak) alınır; bu kaynaklara sizinle
   ilgili hiçbir veri gönderilmez.
 - Yasal zorunluluk hâlinde, yalnızca yetkili kamu kurumlarının usulüne uygun talepleri üzerine paylaşım yapılabilir.
@@ -59,6 +77,7 @@ ihlali olması durumunda yasal süreler içinde bilgilendirme yapılır.
   bulunabilirsiniz. Talepten sonra hesabınız kilitlenir ve **30 gün** içinde giriş yaparak talebinizi iptal
   edebilirsiniz. 30 günün sonunda hesabınız ve ona bağlı tüm veriler (finansal kayıtlar, ekstre satırları, onay
   kayıtları dâhil) kalıcı olarak silinir. Yedek kopyalardaki veriler yedekleme döngüsü içinde silinir.
+- İkinci okumaya giden ekstrelerin maskelenmiş metni ve okuma sonuçları en fazla 180 gün saklanır.
 - Güvenlik amaçlı sunucu erişim kayıtları sınırlı süre tutulur ve düzenli olarak silinir.
 
 ## 6. Haklarınız

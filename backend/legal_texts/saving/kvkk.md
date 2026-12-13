@@ -12,7 +12,9 @@ kapsamında işlenen kişisel verileriniz hakkında sizi bilgilendirmek isteriz.
 - **Finansal:** hesap adları ve bakiyeleri, gelir/gider kayıtları, kategoriler, düzenli/taksitli ödemeler,
   yatırım ve vadeli mevduat kayıtları, yüklediğiniz ekstrelerden çıkarılan harcama satırları
 - **Müşteri işlem:** yüklenen ekstre dosyası (yalnızca işlenir, işlendikten sonra silinir; kart numarası okunmaz);
-  sorun bildirimleri (mesaj, uygulama sürümü, cihaz türü, ekran, hata mesajı ve onayınızla eklediğiniz dosyalar)
+  sorun bildirimleri (mesaj, uygulama sürümü, cihaz türü, ekran, hata mesajı ve onayınızla eklediğiniz dosyalar);
+  okuyucumuzun doğrulayamadığı ekstrelerin maskelenmiş metni (ad, adres, kart/IBAN/hesap/kimlik numaraları,
+  telefon ve e-posta çıkarılmış; işlem tarihleri, tutarlar ve açıklamalar) ve okuma sonuçları
 - **İşlem güvenliği:** şifre (tek yönlü şifrelenmiş), IP adresi, oturum bilgileri, onay kayıtları (tarih, cihaz)
 
 ## 3. İşleme amaçları
@@ -20,6 +22,8 @@ kapsamında işlenen kişisel verileriniz hakkında sizi bilgilendirmek isteriz.
 - Bütçe takibi, raporlama, ekstre içe aktarma ve yatırım takibi hizmetlerinin sunulması
 - Bilgi ve hesap güvenliğinin sağlanması, kötüye kullanımın önlenmesi
 - Bildirilen sorunların incelenmesi, hataların giderilmesi ve bildirime yanıt verilmesi
+- Okunamayan ekstrelerin ikinci bir okumayla (yapay zekâ) içe aktarılabilmesi, ekstre okuyucusunun doğruluğunun
+  ölçülmesi ve geliştirilmesi
 - Yasal yükümlülüklerin yerine getirilmesi, ilgili kişi başvurularının yanıtlanması
 
 ## 4. Hukuki sebepler ve toplama yöntemi
@@ -28,20 +32,25 @@ otomatik yollarla toplanır. Verileriniz KVKK'nın 5. maddesinin 2. fıkrasında
 işlenir:
 - **(c)** Hizmet sözleşmesinin kurulması ve ifası için gerekli olması
 - **(ç)** Veri sorumlusunun hukuki yükümlülüğünü yerine getirebilmesi
-- **(f)** İlgili kişinin temel hak ve özgürlüklerine zarar vermemek kaydıyla, hesap ve sistem güvenliği için veri
-  sorumlusunun meşru menfaati
+- **(f)** İlgili kişinin temel hak ve özgürlüklerine zarar vermemek kaydıyla, hesap ve sistem güvenliği ile ekstre
+  okuyucusunun geliştirilmesi için veri sorumlusunun meşru menfaati
 
 ## 5. Aktarım
 - Verileriniz Türkiye'de bulunan sunucuda saklanır; pazarlama amacıyla üçüncü kişilere aktarılmaz veya satılmaz.
 - Uygulama ile sunucu arasındaki trafik, bağlantı ve güvenlik hizmeti sağlayan Cloudflare, Inc. altyapısı
   üzerinden şifreli olarak iletilir; bu sırada IP adresi ve iletilen veriler Cloudflare sunucularında işlenebilir.
+- Okuyucumuzun okuyamadığı veya toplamlarla doğrulayamadığı ekstrelerin maskelenmiş metni, ikinci okuma için
+  yapay zekâ hizmeti sağlayıcısı Anthropic, PBC'ye (ABD) aktarılır. Bu yurt dışına aktarım KVKK'nın 9. maddesi
+  kapsamında yapılır; aktarılan metinde kimliğinizi doğrudan belirleyen bilgiler (ad, adres, kart/IBAN/hesap/kimlik
+  numaraları, telefon, e-posta) bulunmaz.
 - Kanunen yetkili kamu kurum ve kuruluşlarına, yalnızca hukuki yükümlülük kapsamında ve talep üzerine aktarım
   yapılabilir.
 
 ## 6. Saklama süresi
 Verileriniz hesabınız açık olduğu sürece saklanır. Hesap silme talebinizden 30 gün sonra hesabınız ve ona bağlı
 tüm veriler kalıcı olarak silinir; bu süre içinde giriş yaparak talebinizi iptal edebilirsiniz. Sorun bildirimlerine
-eklenen dosyalar sorun çözülünce, en geç 30 gün içinde silinir.
+eklenen dosyalar sorun çözülünce, en geç 30 gün içinde silinir. İkinci okumaya giden ekstrelerin maskelenmiş metni
+ve okuma sonuçları, hesabınızla ilişkilendirilmeden en fazla 180 gün saklanır.
 
 ## 7. KVKK 11. madde kapsamındaki haklarınız
 Veri sorumlusuna başvurarak;

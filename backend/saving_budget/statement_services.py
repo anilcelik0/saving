@@ -11,11 +11,13 @@ from django.db.models import F
 from django.utils import timezone
 from rest_framework.exceptions import ValidationError
 
+from . import ai_reads
 from .models import (
     Category, Kind, MerchantCategoryRule, StatementImport, StatementLine, StatementReadLog, Transaction,
 )
 from .services import FALLBACK_CATEGORY
-from .statements import StatementParseError, detect_and_parse
+from .statements import StatementParseError
+from .statements.registry import parse_input, read_input
 from .statements.engine import ENGINE_VERSION
 from .statements.registry import BANK_LABELS
 from .statements.classify import merchant_key, skip_reason, suggest_category_name
@@ -113,11 +115,16 @@ def parse_statement(statement_id) -> None:
     statement.status = StatementImport.Status.PARSING
     statement.save(update_fields=["status", "updated_at"])
     file_type = statement.file.name.rsplit(".", 1)[-1].lower()[:5] if statement.file else ""
+    ext = data = None
     try:
-        parsed = detect_and_parse(statement.file.path)
+        ext, data = read_input(statement.file.path)
+        parsed = parse_input(ext, data)
         _build_lines(statement, parsed, file_type)
+        if parsed.check_status != "ok":  # not verified: a second read by Claude when the worker runs
+            ai_reads.maybe_queue(statement, ext, data, parsed, parsed.check_status, file_type=file_type)
     except StatementParseError as exc:
-        _fail(statement, str(exc), file_type)
+        if data is None or not ai_reads.maybe_queue(statement, ext, data, None, "failed", str(exc), file_type):
+            _fail(statement, str(exc), file_type)
     except Exception:
         logger.exception("Statement %s parse failed", statement_id)
         _fail(statement, "Ekstre okunurken beklenmeyen bir hata oluştu.", file_type)
@@ -136,7 +143,7 @@ def _fail(statement, message, file_type=""):
 
 
 @db_transaction.atomic
-def _build_lines(statement, parsed, file_type=""):
+def _build_lines(statement, parsed, file_type="", engine_version=ENGINE_VERSION):
     categories = {
         (c.kind, c.name.casefold()): c
         for c in Category.objects.filter(user=statement.user, is_archived=False)
@@ -212,7 +219,7 @@ def _build_lines(statement, parsed, file_type=""):
     statement.check_status, statement.check_message = parsed.check_status, parsed.check_message
     statement.check_details = parsed.checks
     statement.read_log = StatementReadLog.objects.create(
-        bank=parsed.bank, statement_type=parsed.statement_type, file_type=file_type, engine_version=ENGINE_VERSION,
+        bank=parsed.bank, statement_type=parsed.statement_type, file_type=file_type, engine_version=engine_version,
         status="ready", is_generic=parsed.generic, check_status=parsed.check_status,
         checks=[f"{c['code']}:{'ok' if c['ok'] else 'fail'}" for c in parsed.checks],
         line_count=len(lines), flagged_count=sum(any(f["level"] == "warn" for f in p.flags) for p in parsed.lines),

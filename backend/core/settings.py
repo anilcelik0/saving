@@ -184,6 +184,10 @@ CELERY_BEAT_SCHEDULE = {
         "task": "accounts.tasks.delete_scheduled_accounts",
         "schedule": crontab(hour=2, minute=15),
     },
+    "saving-budget-purge-ai-reads": {
+        "task": "saving_budget.tasks.purge_ai_reads",
+        "schedule": crontab(hour=3, minute=45),
+    },
     "support-purge-issue-attachments": {
         "task": "support.tasks.purge_issue_attachments",
         "schedule": crontab(hour=3, minute=30),
@@ -254,6 +258,14 @@ STORAGES = {
     },
 }
 STATEMENT_MAX_UPLOAD_MB = 10
+# Statement worker (worker/ on the user's PC, Claude Code): reads statements the engine could not verify.
+# Off while the key is empty. Model / effort are sent with each job (Claude Code aliases: opus, sonnet, haiku).
+STATEMENT_WORKER_KEY = env("STATEMENT_WORKER_KEY", default="")
+STATEMENT_AI_WAIT_SECONDS = env.int("STATEMENT_AI_WAIT_SECONDS", default=300)  # then the engine's read stays
+STATEMENT_AI_MODEL = env("STATEMENT_AI_MODEL", default="opus")
+STATEMENT_AI_EFFORT = env("STATEMENT_AI_EFFORT", default="low")
+STATEMENT_AI_ANALYSIS_EFFORT = env("STATEMENT_AI_ANALYSIS_EFFORT", default="medium")
+STATEMENT_AI_RETENTION_DAYS = env.int("STATEMENT_AI_RETENTION_DAYS", default=180)  # masked learning data
 # Issue reports ("Sorun bildir"): attachment limits; files are deleted when the report is resolved/closed
 # or after the retention period (support.tasks.purge_issue_attachments). nginx body limit: 20 MB.
 ISSUE_ATTACHMENT_MAX_FILES = 3

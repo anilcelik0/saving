@@ -1,7 +1,7 @@
 from django.urls import path
 from rest_framework.routers import DefaultRouter
 
-from . import views
+from . import views, worker_views
 
 app_name = "saving_budget"
 
@@ -18,5 +18,7 @@ urlpatterns = [
     path("summary/", views.SummaryView.as_view(), name="summary"),
     path("activity/", views.ActivityView.as_view(), name="activity"),
     path("activity/upcoming/", views.ActivityUpcomingView.as_view(), name="activity-upcoming"),
+    path("worker/next/", worker_views.NextJobView.as_view(), name="worker-next"),
+    path("worker/<uuid:job_id>/result/", worker_views.JobResultView.as_view(), name="worker-result"),
     *router.urls,
 ]

@@ -25,3 +25,19 @@ def daily_budget_maintenance():
     stale = cleanup_stale_statement_files()
     logger.info("Budget maintenance: %s auto-paid, %s generated, %s stale statement file(s) removed.", paid, generated, stale)
     return {"auto_paid": paid, "generated": generated, "stale_files_removed": stale}
+
+
+@shared_task
+def expire_ai_read(job_id):
+    """No worker answer in time: the engine's read stays (statement leaves "parsing")."""
+    from .ai_reads import expire
+
+    expire(job_id)
+
+
+@shared_task
+def purge_ai_reads():
+    """Nightly: Claude read learning data older than STATEMENT_AI_RETENTION_DAYS."""
+    from .ai_reads import purge_old
+
+    return purge_old()

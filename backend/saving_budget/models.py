@@ -319,3 +319,60 @@ class MerchantCategoryRule(OwnedModel):
 
     def __str__(self):
         return f"{self.merchant_key} -> {self.category}"
+
+
+class StatementAIRead(BaseModel):
+    """
+    A statement the engine could not verify, read again by Claude on the statement worker (worker/, the user's
+    PC) and kept as learning data for the engine: masked input, what the engine read, what Claude read, both
+    checked against the statement's own totals, and Claude's analysis of where the engine went wrong.
+    No user and no file name; `statement` is cleared when the statement record goes. `unmask` (pseudonym ->
+    original name) is only needed until the read is applied and is emptied then.
+    """
+
+    class Status(models.TextChoices):
+        QUEUED = "queued", "Sırada"
+        WORKING = "working", "İşçide"
+        DONE = "done", "Bitti"
+        FAILED = "failed", "Hata"
+        EXPIRED = "expired", "Süresi doldu"
+
+    class Outcome(models.TextChoices):
+        NONE = "", "-"
+        ADOPTED = "adopted", "Claude okuması kullanıldı"
+        ENGINE_KEPT = "engine_kept", "Motorun okuması kaldı"
+        NOT_READ = "not_read", "Okunamadı"
+
+    statement = models.OneToOneField(StatementImport, on_delete=models.SET_NULL, null=True, blank=True,
+                                     related_name="ai_read")
+    status = models.CharField(max_length=10, choices=Status.choices, default=Status.QUEUED)
+    reason = models.CharField(max_length=10)  # engine check_status (mismatch | unknown) or "failed"
+    bank = models.CharField(max_length=30, blank=True)
+    statement_type = models.CharField(max_length=10, blank=True)
+    file_type = models.CharField(max_length=5)
+    engine_version = models.CharField(max_length=20, blank=True)
+    masked_input = models.JSONField()  # engine input with personal data masked: {"type", "data"} (sample fixture)
+    unmask = models.JSONField(default=dict, blank=True)
+    engine_result = models.JSONField(default=dict, blank=True)  # samples.summarize() or {"error": ...}
+    claude_output = models.JSONField(null=True, blank=True)  # raw structured answer
+    claude_result = models.JSONField(default=dict, blank=True)  # samples.summarize() of the checked read
+    claude_check_status = models.CharField(max_length=10, blank=True)
+    outcome = models.CharField(max_length=12, choices=Outcome.choices, blank=True)
+    error = models.CharField(max_length=255, blank=True)
+    attempts = models.PositiveSmallIntegerField(default=0)
+    lease_until = models.DateTimeField(null=True, blank=True)
+    worker = models.CharField(max_length=40, blank=True)
+    model = models.CharField(max_length=40, blank=True)
+    duration_ms = models.PositiveIntegerField(null=True, blank=True)
+    cost_usd = models.DecimalField(max_digits=8, decimal_places=4, null=True, blank=True)
+    # second job on the worker: why the engine read differently (report for improving the engine)
+    analysis_status = models.CharField(max_length=10, choices=Status.choices, blank=True)
+    analysis = models.JSONField(null=True, blank=True)
+    analysis_lease_until = models.DateTimeField(null=True, blank=True)
+
+    class Meta:
+        ordering = ["-created_at"]
+        indexes = [models.Index(fields=["status", "created_at"]), models.Index(fields=["analysis_status"])]
+
+    def __str__(self):
+        return f"{self.bank or '?'} {self.statement_type} {self.reason} -> {self.outcome or self.status}"

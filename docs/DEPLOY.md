@@ -90,6 +90,20 @@ docker compose exec web python manage.py bootstrap
 Migration yoksa "No migrations to apply" der, zararı yoktur. Gizlilik/KVKK metni değiştiyse `bootstrap` yeni
 sürümü yayınlar ve kullanıcılardan uygulamada yeniden onay istenir.
 
+## 5b. Ekstre işçisi (Claude ile ikinci okuma, bir kez)
+Motorun doğrulayamadığı ekstreleri bu bilgisayardaki Claude Code girişiyle okur (`worker/`). Kapalıyken her şey
+eskisi gibi çalışır (ekstre 5 dk beklemez; motorun sonucu kalır).
+1. Anahtar üret ve iki yere aynı değeri yaz: sunucu `.env` → `STATEMENT_WORKER_KEY=...`, `worker\.env` →
+   `STATEMENT_WORKER_KEY=...` (en az 32 karakter):
+   `python -c "import secrets; print(secrets.token_urlsafe(32))"`
+2. Sunucuyu yeni ayarla başlat: `docker compose up -d web celery_worker celery_beat`
+3. İşçi ortamı: `py -3.14 -m venv worker\.venv` ve `worker\.venv\Scripts\pip install -r worker\requirements.txt`
+4. Bu bilgisayarda Claude Code'a giriş yapılmış olmalı (VS Code eklentisi ya da `claude` ile bir kez).
+5. Başlat: `worker\start.cmd` (konsolsuz; log `worker\worker.log`). Otomatik başlatma: Görev Zamanlayıcı →
+   oturum açılınca `worker\start.cmd`.
+Rapor: `docker compose exec web python manage.py ai_read_report --out statement_samples/ai_report.md` (dosya `backend/statement_samples/`
+altında, git'e girmez).
+
 ## 6. Yedek (önerilir)
 Veritabanı yedeği (Görev Zamanlayıcı ile her gece çalıştırılabilir):
 ```powershell

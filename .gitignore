@@ -46,3 +46,7 @@ Thumbs.db
 
 # Line Up card exports (export_lineup_cards)
 backend/exports/
+
+# Statement worker (runs on the server PC)
+worker/empty_cwd/
+*.log.*

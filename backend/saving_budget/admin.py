@@ -7,7 +7,8 @@ from django.urls import path
 from django.utils import timezone
 
 from .models import (
-    Account, Category, MerchantCategoryRule, Series, StatementImport, StatementLine, StatementReadLog, Transaction,
+    Account, Category, MerchantCategoryRule, Series, StatementAIRead, StatementImport, StatementLine, StatementReadLog,
+    Transaction,
 )
 from .statements.registry import BANK_LABELS
 
@@ -146,3 +147,17 @@ class SeriesAdmin(admin.ModelAdmin):
     ]
     list_filter = ["series_type", "kind", "frequency", "is_active"]
     search_fields = ["description", "user__username"]
+
+
+@admin.register(StatementAIRead)
+class StatementAIReadAdmin(admin.ModelAdmin):
+    """Statements read again by Claude (masked learning data). Report: `manage.py ai_read_report`."""
+
+    list_display = ["created_at", "bank", "statement_type", "file_type", "reason", "status", "claude_check_status",
+                    "outcome", "analysis_status", "model", "duration_ms", "cost_usd"]
+    list_filter = ["status", "outcome", "reason", "claude_check_status", "analysis_status", "bank", "statement_type"]
+    exclude = ["masked_input", "unmask"]
+    readonly_fields = [f.name for f in StatementAIRead._meta.fields if f.name not in ("masked_input", "unmask")]
+
+    def has_add_permission(self, request):
+        return False

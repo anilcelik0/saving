@@ -5,53 +5,43 @@ Legend: `[x]` done · `[~]` in progress / waiting on user · `[ ]` todo
 
 ---
 
-## ⏳ Waiting on user (pending commands)
+## 📍 Current status (2026-12-13)
+- Google Play: build 1 (0.1.0) in the closed test track "Alpha" since 2026-12-02 (12+ testers × 14 days) ->
+  then apply for production access (help with Google's questions about the test). Review account `inceleme` exists
+  on production. Details: `docs/PLAY_STORE.md`, listing `docs/store/saving/listing.md`.
+- No open issue reports (DB check 2026-12-13: 7 reports, 6 resolved, 1 closed; none since the closed test began).
+- Next candidates: Google sign-in (mobile side), Pro (later).
 
+## [~] Statement second read by Claude (statement worker, 2026-12-13)
+A statement the engine can't verify (failed / mismatch) is masked and queued (`StatementAIRead`); the worker on this
+PC (`worker/`, Claude Agent SDK on the PC's Claude Code login, no tools) reads it; our own code checks the result
+(`statements/claude.py`: grounding + card/account checks) and adopts it only if the checks pass, otherwise the engine
+read stays. No worker seen within 90 s / no answer within `STATEMENT_AI_WAIT_SECONDS` → the engine result as before.
+Learning data: each read also gets an analysis job (causes, fixes, unknown labels) kept 180 days, not linked to the
+account; `ai_read_report [--export]` writes the report / fixtures for `check_statements --dir`. No mobile UI (decided).
+- [x] Server: model + migration 0012 (applied), queue / lease / retry / expire, worker API, admin, beat purge.
+- [x] Worker (`worker/`), report command, privacy + KVKK texts (v3, not published), FLOW, DEPLOY §5b.
+- [x] Tests in a throwaway DB: E2E 20/20, real worker 3/3 adopted, analysis OK, `check_statements` 10/10.
+- [ ] **User:** key in server `.env` + `worker\.env` (`STATEMENT_WORKER_KEY`), `docker compose up -d web celery_worker celery_beat`,
+  start `worker\start.cmd` (Task Scheduler at logon), `publish_legal_documents saving` (users re-accept).
+- [ ] Risks to decide: personal Claude subscription used for users' statements (consumer terms → API key before
+  production use); KVKK md. 9 transfer abroad may need explicit consent (no consent UI by decision); turn off
+  "help improve Claude" in the Claude account.
+- [ ] Later: engine diagnostics in the analysis prompt; mobile build for the header bug-icon removal (on request).
+
+## 🔧 Recurring commands
 ```powershell
-# Demo user with ~6 months of data for looking at the UI (re-run = rebuild); login: demo / Demo-12345
-docker compose exec web python manage.py seed_demo_data
-
-# Two compose files (after the commit is pushed). Dev PC: nothing to do.
-# Server (docs/DEPLOY.md section 0): FIRST edit the server .env:
-#   add    COMPOSE_FILE=docker-compose.prod.yml
-#   remove COMPOSE_PROFILES=tunnel (and --reload from GUNICORN_CMD_ARGS if present)
-git pull; docker compose up -d --build; docker compose ps   # then open https://appmanager.com.tr/admin/
-
-# Legal texts (done on dev PC; server after pull). The two values belong in .env (dev + server), not .env.example:
-#   LEGAL_CONTROLLER_NAME=<ad soyad>   LEGAL_CONTACT_EMAIL=<e-posta>
-# "Sorun bildir" (dev PC): new shared app `support` + texts v2 (bug reports section)
-docker compose exec web python manage.py makemigrations support
-docker compose exec web python manage.py migrate
-docker compose restart celery_worker celery_beat   # new task: support.tasks.purge_issue_attachments
-docker compose exec web python manage.py publish_legal_documents saving   # privacy/kvkk v2 -> users re-accept
-# Server, after git pull: docker compose up -d --build; migrate; publish_legal_documents saving
-
-# Account freeze / deletion (dev PC). Until migrate, the dev API fails on user queries (new User columns).
-docker compose exec web python manage.py makemigrations accounts
-docker compose exec web python manage.py migrate
-docker compose restart celery_worker celery_beat   # new task: accounts.tasks.delete_scheduled_accounts
-# permanent deletion right away (tests, or a KVKK request by e-mail):
-#   docker compose exec web python manage.py delete_account saving <username or e-mail> --now
-
-# Statement reader v2 (dev PC): new StatementImport fields check_status/check_message; worker runs the parser
-docker compose exec web python manage.py makemigrations saving_budget
-docker compose exec web python manage.py migrate
-docker compose restart celery_worker
-
-# Statement reader accuracy (2026-11-28). Dev PC: migration 0011 already applied; the worker runs the new engine
-docker compose restart celery_worker
-# Server, after git pull: docker compose up -d --build; docker compose exec web python manage.py migrate
 # After every change in saving_budget/statements (samples in backend/statement_samples/, git-ignored):
 docker compose exec web python manage.py check_statements            # --accept after checking the differences
 # New sample from a real statement (copy it into backend/statement_samples/raw/ first, delete it afterwards):
 docker compose exec web python manage.py make_statement_sample statement_samples/raw/<file> --review
-
-# APK (uses https://appmanager.com.tr automatically)
-cd mobile; New-Item -ItemType Directory -Force assets\fonts; Invoke-WebRequest "https://github.com/google/fonts/raw/main/ofl/inter/Inter%5Bopsz,wght%5D.ttf" -OutFile assets\fonts\Inter.ttf
-start ms-settings:developers               # Developer Mode ON (Flutter plugins need symlinks)
-.venv\Scripts\flet build apk
+# Celery code changed:
+docker compose restart celery_worker celery_beat
+# Signed AAB for Play (n = next build number; upload key in ~\keys\butce-defteri\, never in the repo):
+cd mobile; .\packaging\build.ps1 aab <n>
+# Demo user with ~6 months of data (re-run = rebuild that user only); login: demo / Demo-12345
+docker compose exec web python manage.py seed_demo_data
 ```
-- [ ] Try the mobile app on desktop: `cd mobile; .venv\Scripts\flet run` (backend must be up)
 
 ---
 
@@ -123,7 +113,7 @@ start ms-settings:developers               # Developer Mode ON (Flutter plugins 
       More (accounts, categories, profile, logout)
 - [x] Turkish money input: "300.000" = 300000, "1.234,50" = 1234.50
 - [x] Headless smoke test after migration (entry types, quick pay with changed amount, scope edit, summary per month)
-- [ ] Manual check in the real Flet window (date picker, dropdowns)
+- [x] Manual check on the device (release builds used by testers since 2026-11-17)
 - [ ] (Later) Payment reminder (push notification), "skip this period" action, transfer between accounts (bank ↔ cash)
 
 ### 2b: Statement parsing ✅
@@ -195,7 +185,6 @@ start ms-settings:developers               # Developer Mode ON (Flutter plugins 
 - [x] Migration for `cycle_end` + data reset (user) → final E2E 19/19 OK (Enpara cycle = statement: 25 / 13.647,32) → Phase 2 closed
 - **Adding a bank:** user drops samples into `docs/extre_example/` → add `parsers/<bank>.py` (`@register`, import it in
   `parsers/__init__.py` BEFORE `generic`), add label to `BANK_LABELS`, compare totals with the statement summary
-- [ ] (Later) Remember user's category choices per merchant; Garanti purchase rows sample; generic XLSX reader
 
 ## Phase 3: saving_invest ✅
 Decisions (2026-11-09): USD/EUR from TCMB `today.xml` (ForexBuying/ForexSelling); gold/silver from Altınkaynak
@@ -239,7 +228,7 @@ Decisions (2026-11-10): all four reports; period = end month + 1/3/6/12 months, 
       against live API with stub page
 - Known: net worth uses account opening balance at every month (no opening date), so long-range % change can be large
 
-## Phase 5: Mobile finalization 🔄
+## Phase 5: Mobile finalization ✅
 Design decisions (2026-11-10): direction A "calm & airy" (canvas: https://claude.ai/artifact/CjZ1b3xTJdqjCq6tpgVuA1),
 light/dark following the phone, Inter, teal accent; one central + button with all add actions; home shows balance +
 projection, spending ring, 6-month income/expense bars, net worth line, upcoming payments. Charts drawn with
@@ -285,8 +274,8 @@ projection, spending ring, 6-month income/expense bars, net worth line, upcoming
       development (unchanged services, no tunnel); `docker-compose.prod.yml` = same services + `cloudflared`
       (always on, token required), chosen on the server by `COMPOSE_FILE=docker-compose.prod.yml` in its `.env`.
       `COMPOSE_PROFILES` no longer used. Keep shared services identical in both files
-  - [ ] Apply on the server: `.env` edit + `git pull` + `docker compose up -d --build`
-- [~] Step 4: production + Android build
+  - [x] Applied on the server (`COMPOSE_FILE=docker-compose.prod.yml`)
+- [x] Step 4: production + Android build
   - [x] Decisions (2026-11-15): server = home PC (Windows 11) behind Cloudflare Tunnel, API on
         https://appmanager.com.tr/api/v1; code via GitHub private repo; development stays local
   - [x] Mobile server choice (`mobile/config.py`): built app (`FLET_PLATFORM` set) -> production HTTPS; `flet run`
@@ -307,11 +296,11 @@ projection, spending ring, 6-month income/expense bars, net worth line, upcoming
   - [x] Upload key: `~\keys\butce-defteri\upload-keystore.jks` + `signing.env` (outside the repo; alias `upload`,
         SHA-256 89:27:3A:62:...:55:37); user backs it up. `.\packaging\build.ps1 aab <n>` signs; n grows per upload
   - [x] Store listing texts: `docs/store/saving/listing.md`
-  - [ ] Play Console (user): create app, declarations (`docs/PLAY_STORE.md`), review account on the server
-        (`seed_demo_data` with a new password), closed test with the AAB (build 1), 12 testers × 14 days, then
-        production access
+  - [x] Play Console (2026-12-02): app created, declarations (`docs/PLAY_STORE.md`), store listing, review account
+        `inceleme` on the server, AAB build 1 (0.1.0) in the closed test "Alpha" (Türkiye, list `saving_test_group`)
+  - [ ] 12+ testers opted in for 14 days, then apply for production access
 
-## Phase 6: Google Play readiness 🔄
+## Phase 6: Google Play readiness 🔄 (waiting on the closed test)
 Decisions (2026-11-16): package `tr.com.appmanager.saving`; personal developer account (closed test: 12 testers ×
 14 days); data controller = the user's name + personal e-mail (from `.env`, approved for publishing); deletion =
 request -> 30 days locked (login offers cancel) -> Celery deletes everything; deactivation = user freezes, login
@@ -321,7 +310,7 @@ reopens.
       several apps use it; no Play app or trademark found under "Bütçe Defteri", descriptive so weak as a trademark).
       Shown in `product`, page title, login, onboarding; `CLIENT_APPS["saving"]["name"]` (shared settings, Line Up
       unchanged) → `ClientApp.name` → legal texts' `{{app}}` (filled when read, no new version). Slug, package and
-      internal names stay `saving`. Pending: `manage.py bootstrap` on dev and server to update the DB name
+      internal names stay `saving`. DB name updated (`bootstrap`)
 - [x] Play Console declarations: `docs/PLAY_STORE.md` (privacy URL, app access, ads, IARC, audience 18+, financial
       features, data safety table, closed test steps, legal notes: KVKK md. 9 Cloudflare, VERBİS)
 - [x] Legal texts + consents (shared `accounts` app); live check 30/30 (API: lists, Markdown body, web pages,
@@ -339,7 +328,7 @@ reopens.
   - [x] Mobile: register checkboxes ("Okudum, kabul ediyorum" / KVKK "Okudum, bilgilendirildim") with reader;
         gate before the app when `pending_legal` (new version); Diğer > Gizlilik ve KVKK (accepted version/date);
         legal links on login; built app never downloads the font (system font if not bundled)
-- [~] "Sorun bildir" (testing phase; waiting on the user's migration + restart, then live check)
+- [x] "Sorun bildir" (live: 7 real reports from release builds handled in admin; file attachments not yet used by a real report)
   - [x] Shared app `support`: `IssueReport` (category bug/statement/suggestion/other, message, context JSON,
         related_type/id + snapshot, status new/in_progress/resolved/closed, response shown to the user),
         `IssueAttachment` (private storage, source upload/statement, deleted_at; file removed on row delete)
@@ -356,7 +345,6 @@ reopens.
         file again; technical info shown before sending
   - [x] Texts v2: privacy/kvkk sections for bug reports (data, purpose, 30-day attachment retention);
         PLAY_STORE.md data safety rows (user-generated content, app performance data, files)
-  - [ ] Live check (`support_check.py` in scratchpad) after migration
 - [x] Account freeze + deletion
   - [x] `User.account_status` active/deactivated/deletion_pending + `status_changed_at`, `delete_after`; login
         still works (client shows reopen / cancel); `AppPermission` refuses client APIs for non-active accounts
@@ -374,7 +362,7 @@ reopens.
   - [x] `core.exceptions`: custom error codes reach the client (`{"detail", "code": "account_inactive"}`)
   - [x] Live check 27/27 (API, web page, mobile stub) + permanent deletion of a user with transactions, recurring
         series, trade and report attachment via `delete_account --now`: 3/3 (login gone, username free, no data)
-- [ ] App icon + splash, version/build number, signed AAB, target API 36 check, store listing, closed test (paused 2026-11-16: back to statement reading)
+- [x] App icon + splash, version/build number, signed AAB, store listing, closed test (see Phase 5 step 4)
 
 - [x] `manage.py bootstrap` (accounts, idempotent, run after every deploy): client apps from `settings.CLIENT_APPS`
       + `publish_legal_documents` per app. DEPLOY.md uses it
@@ -420,7 +408,7 @@ reopens.
   - Back button could not close "Ekstre yükle" opened from the + menu: the dialog opened while the sheet was still
     closing; the chosen tile's action now runs on the sheet's `on_dismiss` -> resolved (check on the device)
   - "Kategori dağılımında gelir listelenmiyor": closed (not planned for now)
-  - [ ] Check on the device (Android build), then set the same statuses on the production DB (admin)
+  - [x] Statuses set on the production DB (checked 2026-12-13); fixes shipped in build 1, no new reports since
 
 ## Statement reader v2: one general engine ✅
 Why (2026-11-16): VakıfBank switched its card statement from US to Turkish number format (+ points column,
@@ -505,4 +493,3 @@ Why: the Yapı Kredi statement read every row but failed the self-check (previou
 - Account types are only bank/cash. No credit card accounts: card spending (manual or from card statement import)
   is an expense on the related bank account; balance = money available to spend. Card installments = installment plan.
 - Accounts/categories referenced by transactions: account delete is PROTECTed (409, archive instead); category delete sets NULL.
-- A test account `smoketest` / `smoke@example.com` (app `saving`) exists from the smoke test; delete it from the admin if unwanted.

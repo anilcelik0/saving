@@ -3,7 +3,7 @@
 Sistemin uçtan uca akışı. Her faz tamamlandığında bu dosya güncellenir.
 Kesikli çizgili / gri kutular henüz yapılmamış (planlanan) kısımlardır.
 
-**Son güncelleme:** Ekstre okuyucu doğruluk çalışması (özet okuyucu, ek kontroller, olası yorumların denenmesi, satır notları, okuma kalitesi, örnek seti) — 2026-11-28
+**Son güncelleme:** Ekstrenin ikinci okuması: motor doğrulayamazsa Claude (ekstre işçisi) + öğrenme verisi ve rapor — 2026-12-13
 
 ---
 
@@ -149,6 +149,9 @@ flowchart TD
     subgraph G3["İstek üzerine"]
         C2[parse_statement_task<br/>ekstre yüklenince çalışır]
     end
+    subgraph G5["03:45 · purge_ai_reads"]
+        D1[180 günden eski ikinci okuma<br/>öğrenme verisini sil]
+    end
     subgraph G4["17:00 · fetch_daily_prices"]
         C1[Katalogdaki varlıkları senkronla] --> C3[TCMB: USD, EUR<br/>Altınkaynak: gram/çeyrek/yarım/tam altın, gram gümüş]
         C3 --> C4[Varlık başına günde 1 fiyat satırı<br/>alış + satış]
@@ -241,6 +244,16 @@ flowchart TD
     CHK -- Tutuyor --> GOOD[Önizlemede ✓ doğrulandı<br/>dönem borcu, harcamalar, ödemeler]
     CHK -- Tutmuyor --> WARN["Önizlemede ⚠ fark X TL + kontrol listesi<br/>farkı açıklayan satırlar işaretli<br/>(aynı tutar / iki katı = yön ters / tarihsiz tutar)<br/>PDF ise Excel önerisi + 'bu ekstreyi bize bildirin'"]
     CHK -- Toplam yok --> UNK[Önizlemede 'kontrol edin' + Excel önerisi]
+    OK -- Hayır --> AIQ
+    CHK -- Tutmuyor --> AIQ{"Ekstre işçisi çalışıyor mu?<br/>(son 90 sn içinde yokladı)"}
+    AIQ -- Hayır --> NOAI[Motorun sonucu kalır<br/>önceki gibi]
+    AIQ -- Evet --> AIJ["İş kuyruğa: maskeli metin<br/>(ad, adres, kart/IBAN/hesap/kimlik no, telefon, e-posta)<br/>ekstre 'Okunuyor' durumunda bekler"]
+    AIJ --> AIW["İşçi (sunucu PC, Claude Code girişi)<br/>araçsız, ayarsız, boş klasörde tek soru<br/>tarih + tutar basıldığı gibi, satır satır JSON"]
+    AIW --> AIC{"Sunucu kontrol eder:<br/>tutarlar metinde var mı +<br/>motorun kuralları (taksit, kesim tarihi, ödeme)<br/>+ aynı öz-denetim"}
+    AIC -- Tutuyor --> AIOK[Claude'un satırları kullanılır<br/>maskeli adlar geri konur]
+    AIC -- Tutmuyor / hata / 5 dk cevap yok --> NOAI
+    AIOK --> RULES
+    AIOK --> AIA[("Öğrenme verisi (180 gün, kullanıcısız)<br/>maskeli metin · motor ve Claude sonucu<br/>+ işçide analiz: neden, öneri, yeni etiket<br/>→ ai_read_report, --export örnek seti")]
     GOOD --> RULES
     WARN --> RULES
     UNK --> RULES
@@ -293,6 +306,10 @@ flowchart TD
   tarih korunur) ve orijinal gibi okunduğu doğrulanır; asıl dosya sonra silinebilir.
 - Her motor değişikliğinden sonra `check_statements`: tüm örnekleri okur, beklenen sonuçla farkları gösterir;
   farklar kontrol edilince `--accept`.
+- **İkinci okuma raporu:** `ai_read_report [--days 30] [--out rapor.md] [--export]`: Claude'a giden ekstreler,
+  motorun hata nedenleri, önerilen düzeltmeler (alana göre), motorun bilmediği etiketler. `--export` doğrulanmış
+  Claude okumalarını örnek olarak `statement_samples/ai/` altına yazar → `check_statements --dir statement_samples/ai`
+  motorun bu ekstrelerde ne kadar ilerlediğini gösterir. Admin › Claude ekstre okumaları: tek tek kayıtlar.
 - Admin › Ekstre okuma kayıtları › **Okuma kalitesi**: banka / tür / dosya türü / motor sürümü bazında doğrulanma
   oranı, tutmayan ve okunamayan okumalar, işaretli satır oranı, kullanıcının değiştirdiği satır ve kategori oranı.
 
