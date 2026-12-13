@@ -1,0 +1,15 @@
+name: flet_saving_inputs
+description: Speech-to-text and photo capture services for Bütçe Defteri (Flet extension)
+version: 0.1.0
+publish_to: none
+
+environment:
+  sdk: '>=3.3.0 <4.0.0'
+  flutter: ">=1.17.0"
+
+dependencies:
+  flutter:
+    sdk: flutter
+  flet: 1.1.2
+  speech_to_text: 7.5.0
+  image_picker: 1.2.4

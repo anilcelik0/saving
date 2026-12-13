@@ -7,7 +7,8 @@ from django.urls import path
 from django.utils import timezone
 
 from .models import (
-    Account, Category, MerchantCategoryRule, Series, StatementAIRead, StatementImport, StatementLine, StatementReadLog,
+    Account, CaptureRequest, Category, MerchantCategoryRule, Series, StatementAIRead, StatementImport, StatementLine,
+    StatementReadLog,
     Transaction,
 )
 from .statements.registry import BANK_LABELS
@@ -158,6 +159,20 @@ class StatementAIReadAdmin(admin.ModelAdmin):
     list_filter = ["status", "outcome", "reason", "claude_check_status", "analysis_status", "bank", "statement_type"]
     exclude = ["masked_input", "unmask"]
     readonly_fields = [f.name for f in StatementAIRead._meta.fields if f.name not in ("masked_input", "unmask")]
+
+    def has_add_permission(self, request):
+        return False
+
+
+@admin.register(CaptureRequest)
+class CaptureRequestAdmin(admin.ModelAdmin):
+    """Quick entry reads (photo / voice): status, cost. The photo itself is never kept."""
+
+    list_display = ["created_at", "source", "status", "model", "input_tokens", "output_tokens", "cost_usd"]
+    list_filter = ["source", "status"]
+    # user content (text, proposals) is not shown in admin
+    readonly_fields = [f.name for f in CaptureRequest._meta.fields if f.name not in ("text", "result", "image")]
+    exclude = ["text", "result", "image"]
 
     def has_add_permission(self, request):
         return False

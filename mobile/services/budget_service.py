@@ -94,9 +94,32 @@ class Statements(Resource):
         return await self.api.post(f"{self.path}{statement_id}/confirm/", {"delete_after": delete_after})
 
 
+class Capture:
+    """Quick entry by photo / voice: start() -> poll get() until done -> rows to review and save as transactions."""
+
+    def __init__(self, api: ApiClient):
+        self.api = api
+        self.path = BASE + "capture/"
+
+    async def status(self) -> dict:
+        return await self.api.get(self.path)
+
+    async def photo(self, content: bytes, filename="photo.jpg") -> dict:
+        ext = filename.rsplit(".", 1)[-1].lower()
+        mime = {"png": "image/png", "webp": "image/webp"}.get(ext, "image/jpeg")
+        return await self.api.upload(self.path, data={}, files={"image": (filename, content, mime)})
+
+    async def text(self, text: str, source: str = "voice") -> dict:
+        return await self.api.post(self.path, {"text": text, "source": source})
+
+    async def get(self, request_id) -> dict:
+        return await self.api.get(f"{self.path}{request_id}/")
+
+
 class BudgetService:
     def __init__(self, api: ApiClient):
         self.api = api
+        self.capture = Capture(api)
         self.categories = Resource(api, "categories/")  # not paginated
         self.accounts = Resource(api, "accounts/")  # not paginated
         self.transactions = Transactions(api, "transactions/")  # paginated

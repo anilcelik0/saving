@@ -119,6 +119,31 @@ class HomeScreen:
             from .invest import deposit_form
             state.router.push(deposit_form(state, None, done))
 
+        def manual():
+            from .invest import manual_form
+            state.router.push(manual_form(state, None, done))
+
+        def photo():
+            from .capture import start_photo
+
+            def pick(source):
+                def handler(e):
+                    page.pop_dialog()
+                    page.run_task(guarded(page, lambda: start_photo(state, source, done)))
+                return handler
+
+            page.show_dialog(ft.AlertDialog(
+                title=ft.Text("Fotoğrafla ekle"),
+                content=muted("Fiş, fatura ya da banka uygulamasının ekran görüntüsü. Tutarları yapay zekâ okur, "
+                              "kaydetmeden önce kontrol edersiniz."),
+                actions=[ft.TextButton("Galeriden seç", icon=ft.Icons.PHOTO_LIBRARY_OUTLINED, on_click=pick("gallery")),
+                         ft.FilledButton("Fotoğraf çek", icon=ft.Icons.PHOTO_CAMERA_OUTLINED, on_click=pick("camera"))],
+            ))
+
+        async def voice():
+            from .capture import start_voice
+            await start_voice(state, done)
+
         def account():
             from .more import account_form
 
@@ -142,6 +167,11 @@ class HomeScreen:
                 ft.Row([ft.Text("Ne eklemek istersiniz?", size=18, weight=ft.FontWeight.W_700, expand=True),
                         ft.IconButton(ft.Icons.CLOSE, tooltip="Kapat", on_click=lambda e: page.pop_dialog())]),
                 ft.Row([
+                    tile(ft.Icons.PHOTO_CAMERA, "#BE185D", "Fotoğrafla ekle", "Fiş, fatura, ekran görüntüsü", photo),
+                    tile(ft.Icons.MIC, "#0369A1", "Sesle ekle", "“Dün markette 450 lira”",
+                         lambda: page.run_task(guarded(page, voice))),
+                ], spacing=12),
+                ft.Row([
                     tile(ft.Icons.SWAP_VERT, "#0F766E", "Gelir / gider", "Tek seferlik, düzenli, taksitli", entry),
                     tile(ft.Icons.UPLOAD_FILE, "#1D4ED8", "Ekstre yükle", "PDF / Excel, önizleyip aktar", statement),
                 ], spacing=12),
@@ -149,6 +179,9 @@ class HomeScreen:
                     tile(ft.Icons.SAVINGS, "#B45309", "Altın / döviz", "Alış ekle", lambda: page.run_task(guarded(page, asset))),
                     tile(ft.Icons.ACCOUNT_BALANCE, "#6D28D9", "Vadeli mevduat", "Faiz, vade, vade sonu", deposit),
                 ], spacing=12),
+                ft.ListTile(leading=ft.Icon(ft.Icons.SHOW_CHART), title=ft.Text("Diğer yatırım"),
+                            subtitle=muted("Borsa, fon... tutarı ve değeri elle"),
+                            trailing=ft.Icon(ft.Icons.CHEVRON_RIGHT), on_click=run(manual)),
                 ft.ListTile(leading=ft.Icon(ft.Icons.ADD_CARD), title=ft.Text("Hesap ekle"),
                             trailing=ft.Icon(ft.Icons.CHEVRON_RIGHT), on_click=run(account)),
             ], spacing=12, tight=True, scroll=ft.ScrollMode.AUTO),

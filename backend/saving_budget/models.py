@@ -376,3 +376,43 @@ class StatementAIRead(BaseModel):
 
     def __str__(self):
         return f"{self.bank or '?'} {self.statement_type} {self.reason} -> {self.outcome or self.status}"
+
+
+def capture_upload_path(instance, filename):
+    return f"captures/{instance.user_id}/{instance.pk}.jpg"
+
+
+class CaptureRequest(OwnedModel):
+    """
+    Quick entry: a photo (receipt, invoice, a bank app screen) or a spoken / typed sentence that Claude turns into
+    proposed transactions. The user reviews them on the phone and saves the ones they keep through the normal
+    transaction API. The photo is deleted as soon as it has been read.
+    """
+
+    class Source(models.TextChoices):
+        PHOTO = "photo", "Fotoğraf"
+        VOICE = "voice", "Ses"
+        TEXT = "text", "Yazı"
+
+    class Status(models.TextChoices):
+        PENDING = "pending", "Bekliyor"
+        DONE = "done", "Tamam"
+        FAILED = "failed", "Hata"
+
+    source = models.CharField(max_length=10, choices=Source.choices)
+    status = models.CharField(max_length=10, choices=Status.choices, default=Status.PENDING)
+    text = models.TextField(blank=True)  # voice / text input
+    image = models.FileField(upload_to=capture_upload_path, storage=private_storage, blank=True)
+    result = models.JSONField(default=dict, blank=True)  # {"rows": [...], "note": ""}
+    error = models.CharField(max_length=255, blank=True)
+    model = models.CharField(max_length=40, blank=True)
+    input_tokens = models.PositiveIntegerField(default=0)
+    output_tokens = models.PositiveIntegerField(default=0)
+    cost_usd = models.DecimalField(max_digits=8, decimal_places=4, null=True, blank=True)
+
+    class Meta:
+        ordering = ["-created_at"]
+        indexes = [models.Index(fields=["user", "status", "created_at"])]
+
+    def __str__(self):
+        return f"{self.get_source_display()} {self.status}"

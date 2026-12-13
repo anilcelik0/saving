@@ -6,6 +6,7 @@ requires-python = ">=3.12"
 dependencies = [
     "flet==1.1.2",
     "flet-secure-storage==1.1.2",
+    "flet-saving-inputs==0.1.0",
     "httpx==0.28.1",
 ]
 
@@ -16,7 +17,14 @@ bundle_id = "tr.com.appmanager.saving"
 product = "Bütçe Defteri"
 company = "appmanager"
 
+# Own Flet extension (speech-to-text + camera photo), built from the repo
+[tool.flet.dev_packages]
+flet-saving-inputs = "extensions/flet-saving-inputs"
+
 [tool.flet.android]
+# Microphone for voice entry (the phone's speech recognition). Camera photos go through the camera app's intent:
+# no CAMERA permission (declaring it without asking would break the intent).
+permissions = ["microphone"]
 # assets/icon_android.png is a finished full-bleed composition on the 108 dp adaptive grid
 adaptive_icon_background = "#0F766E"
 
@@ -26,4 +34,8 @@ dark_color = "#0E1116"
 
 [tool.flet.app]
 # development-only server override must never ship (built apps use config.PRODUCTION_URL over HTTPS)
-exclude = ["local_config.py", "local_config.example.py", "packaging", "dist"]
+exclude = ["local_config.py", "local_config.example.py", "packaging", "dist", "extensions"]
+
+# Android 11+: the speech recognition service must be declared to be visible to the app
+[[tool.flet.android.queries.intent]]
+action = "android.speech.RecognitionService"

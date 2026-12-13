@@ -9,6 +9,9 @@ is checked like an engine read; verified -> it replaces the engine's lines, else
 No worker within STATEMENT_AI_WAIT_SECONDS -> `expire`: the engine's read stays (as before this feature).
 After a verified Claude read the worker gets a second, lower-priority job: explain where the engine went wrong.
 Nothing changes while STATEMENT_WORKER_KEY is unset.
+
+API mode (STATEMENT_AI_BACKEND="api", the default; needs ANTHROPIC_API_KEY): the same queue, but a Celery task
+(`read_statement_api`) takes the job at once and asks the Claude API; same checks, same analysis job afterwards.
 """
 
 import logging
@@ -36,7 +39,15 @@ QUEUE_REASONS = ("failed", "mismatch")  # "unknown": nothing to check a second r
 Status = StatementAIRead.Status
 
 
+def api_mode() -> bool:
+    return settings.STATEMENT_AI_BACKEND == "api"
+
+
 def enabled() -> bool:
+    if api_mode():
+        from . import ai
+
+        return ai.enabled()
     return bool(settings.STATEMENT_WORKER_KEY)
 
 
@@ -53,7 +64,7 @@ def maybe_queue(statement: StatementImport, ext: str, data, parsed, reason: str,
                 file_type: str = "") -> bool:
     """Queue a Claude read for a statement the engine did not verify. True: queued, the statement waits
     ("parsing") until the worker answers or the job expires. Never raises: the engine's read stays on failure."""
-    if reason not in QUEUE_REASONS or not enabled() or not worker_alive():
+    if reason not in QUEUE_REASONS or not enabled() or (not api_mode() and not worker_alive()):
         return False
     try:
         masked, unmask = claude.mask_input(ext, data, parsed)
@@ -68,9 +79,11 @@ def maybe_queue(statement: StatementImport, ext: str, data, parsed, reason: str,
         return False
     StatementImport.objects.filter(pk=statement.pk).update(status=StatementImport.Status.PARSING,
                                                            updated_at=timezone.now())
-    from .tasks import expire_ai_read
+    from .tasks import expire_ai_read, read_statement_api
 
     expire_ai_read.apply_async((str(job.pk),), countdown=settings.STATEMENT_AI_WAIT_SECONDS)
+    if api_mode():
+        db_transaction.on_commit(lambda: read_statement_api.delay(str(job.pk)))
     return True
 
 
@@ -260,3 +273,62 @@ def _submit_analysis(job_id, output, error) -> str:
         job.analysis = output if output else {"error": (error or "Boş cevap")[:255]}
         job.save(update_fields=["analysis_status", "analysis", "updated_at"])
         return job.analysis_status
+
+
+# ---------------------------------------------------------------- API mode (Celery instead of the PC worker)
+def _lease_for_api(job_id, kind: str) -> StatementAIRead | None:
+    with db_transaction.atomic():
+        job = StatementAIRead.objects.select_for_update().filter(pk=job_id).first()
+        if job is None:
+            return None
+        now = timezone.now()
+        if kind == "read":
+            if job.status != Status.QUEUED or job.attempts >= MAX_ATTEMPTS:
+                return None
+            job.status, job.worker, job.attempts = Status.WORKING, "api", job.attempts + 1
+            job.lease_until = now + timedelta(minutes=LEASE_MINUTES)
+            job.save(update_fields=["status", "worker", "attempts", "lease_until", "updated_at"])
+        else:
+            if job.analysis_status != Status.QUEUED:
+                return None
+            job.analysis_status = Status.WORKING
+            job.analysis_lease_until = now + timedelta(minutes=LEASE_MINUTES)
+            job.save(update_fields=["analysis_status", "analysis_lease_until", "updated_at"])
+        return job
+
+
+def run_api_job(job_id, kind: str = "read") -> str:
+    """Lease the job, ask the Claude API, hand the answer to submit() like a worker would."""
+    import time
+
+    from . import ai
+
+    job = _lease_for_api(job_id, kind)
+    if job is None:
+        return "ignored"
+    if kind == "read":
+        ext, data = claude.engine_input(job.masked_input)
+        system, prompt, schema = claude.SYSTEM, claude.prompt(ext, data), claude.SCHEMA
+        effort, max_tokens = settings.STATEMENT_AI_EFFORT, 16000
+    else:
+        system, prompt, schema = ANALYSIS_SYSTEM, analysis_prompt(job), ANALYSIS_SCHEMA
+        effort, max_tokens = settings.STATEMENT_AI_ANALYSIS_EFFORT, 8000
+    started = time.monotonic()
+    try:
+        output, usage = ai.call(system=system, messages=[{"role": "user", "content": prompt}],
+                                model=settings.STATEMENT_AI_API_MODEL, effort=effort, max_tokens=max_tokens,
+                                schema=schema, timeout=300.0)
+        error = ""
+    except Exception as exc:  # noqa: BLE001 - any API failure: retry / keep the engine's read
+        logger.warning("Statement AI job %s (%s) failed: %s", job_id, kind, exc)
+        output, usage, error = None, {}, (str(exc) or exc.__class__.__name__)[:255]
+    meta = {"model": usage.get("model", settings.STATEMENT_AI_API_MODEL), "cost_usd": usage.get("cost_usd"),
+            "duration_ms": int((time.monotonic() - started) * 1000)}
+    outcome = submit(job_id, kind, output, error, meta)
+    from .tasks import read_statement_api
+
+    if kind == "read" and outcome == "retry":
+        read_statement_api.apply_async((str(job_id),), countdown=10)
+    elif kind == "read" and outcome == StatementAIRead.Outcome.ADOPTED:
+        read_statement_api.apply_async((str(job_id), "analyze"), countdown=5)
+    return outcome

@@ -36,6 +36,25 @@ def expire_ai_read(job_id):
 
 
 @shared_task
+def read_statement_api(job_id, kind="read"):
+    """API mode: Claude API reads (or analyses) a queued statement job instead of the PC worker."""
+    from .ai_reads import run_api_job
+
+    return run_api_job(job_id, kind)
+
+
+@shared_task
+def process_capture(request_id):
+    """Quick entry: Claude turns a photo / sentence into proposed transactions."""
+    from .capture import process
+    from .models import CaptureRequest
+
+    req = CaptureRequest.objects.select_related("user").filter(pk=request_id).first()
+    if req:
+        process(req)
+
+
+@shared_task
 def purge_ai_reads():
     """Nightly: Claude read learning data older than STATEMENT_AI_RETENTION_DAYS."""
     from .ai_reads import purge_old
