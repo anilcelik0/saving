@@ -10,7 +10,7 @@ Legend: `[x]` done · `[~]` in progress / waiting on user · `[ ]` todo
   then apply for production access (help with Google's questions about the test). Review account `inceleme` exists
   on production. Details: `docs/PLAY_STORE.md`, listing `docs/store/saving/listing.md`.
 - No open issue reports (DB check 2026-12-13: 7 reports, 6 resolved, 1 closed; none since the closed test began).
-- Google sign-in built (2026-12-13); Google Cloud clients + `.env` done (2026-12-13), phone test next; privacy / KVKK v2 published. Plus rules + purchase built (2026-12-13); next: AAB build 2, Play products, RevenueCat setup.
+- Google sign-in built (2026-12-13); works on the test APK (2026-12-13); privacy / KVKK v2 published. Plus rules + purchase built (2026-12-13); next: AAB build 2, Play products, RevenueCat setup.
 
 ## [~] Statement second read by Claude (statement worker, 2026-12-13)
 A statement the engine can't verify (failed / mismatch) is masked and queued (`StatementAIRead`); the worker on this
@@ -170,7 +170,11 @@ docker compose exec web python manage.py seed_demo_data
     again (`id_token`); the web page `/account/delete/<app>/` tells them to use the app (shared template note)
   - [x] Entry screens (2026-12-13, by request): login = "Google ile devam et" / "E-posta ile devam et" (e-mail
     form on its own screen) + "Kayıt ol" -> "Google ile kayıt ol" / "E-posta ile kayıt ol" (`screens/auth.py`)
-  - [ ] Test on the phone (new test APK)
+  - [x] Phone test (APK 8, 2026-12-13): sign in, link, new account with consent all work. Needs BOTH clients
+    in the same Google Cloud project: Web (its id = `GOOGLE_OAUTH_CLIENT_IDS`, server audience and the app's
+    `serverClientId`) and Android per package + SHA-1 (no id to copy anywhere). A missing Android client shows
+    as a silent close (`UNREGISTERED_ON_API_CONSOLE` in logcat). [ ] Android client for the store package
+    `tr.com.appmanager.saving` with the Play app signing SHA-1
   - SHA-1s (2026-12-13): test build `tr.com.appmanager.saving.test` = debug key in the `flet-build-home` volume
     `51:EE:2F:41:8A:36:52:5D:1E:D3:D8:71:AE:DC:1F:54:A0:C0:5E:F6`; upload key
     `0B:94:76:79:4E:63:C8:97:73:5F:06:47:96:12:98:6E:84:BD:B7:42`; Play app signing key: Play Console > App integrity
