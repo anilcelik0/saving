@@ -11,9 +11,11 @@ kişisel verilerinizin nasıl toplandığını, kullanıldığını, saklandığ
 | Veri | Örnek | Neden |
 |---|---|---|
 | Hesap bilgileri | Kullanıcı adı, e-posta, ad, soyad, şifre (yalnızca tek yönlü şifrelenmiş hâli) | Hesabınızı oluşturmak, giriş yapmanızı sağlamak |
-| Finansal kayıtlar | Hesap adları ve bakiyeleri, gelir/gider kayıtları, kategoriler, düzenli ve taksitli ödemeler, yatırım ve vadeli mevduat kayıtları | Bütçe, raporlama ve yatırım takibi özelliklerini sunmak |
+| Finansal kayıtlar | Hesap adları ve bakiyeleri, gelir/gider kayıtları, kategoriler, düzenli ve taksitli ödemeler, yatırım, vadeli mevduat, fon ve diğer yatırım kayıtları | Bütçe, raporlama ve yatırım takibi özelliklerini sunmak |
 | Banka/kart ekstreleri | Yüklediğiniz PDF/Excel dosyası; içinden çıkarılan tarih, açıklama ve tutar satırları | Hareketleri sizin yerinize içe aktarmak |
 | Güvenlik ve onay kayıtları | IP adresi, oturum bilgileri, metinleri onayladığınız tarih ve cihaz bilgisi | Hesap güvenliği, kötüye kullanımın önlenmesi, yasal yükümlülükler |
+| Fotoğraf ve sesle ekleme (isteğe bağlı) | Çektiğiniz/seçtiğiniz fotoğraf (fiş, fatura, ekran görüntüsü) veya söylediğiniz/yazdığınız cümlenin metni | Hareketleri sizin yerinize hazırlamak |
+| Asistan sohbetleri (isteğe bağlı) | Aylık özet asistanına yazdığınız sorular ve aldığınız yanıtlar | Ay özetinizi yorumlamak, eski sohbetlerinizi göstermek |
 | Sorun bildirimleri (isteğe bağlı) | Yazdığınız mesaj; uygulama sürümü, cihaz türü, açık olan ekran ve varsa hata mesajı; eklemeyi seçtiğiniz dosyalar (ekran görüntüsü, ekstre) | Bildirdiğiniz sorunu incelemek ve çözmek |
 
 **Ekstreler:** Ekstrelerden kart numarası, adres veya kimlik bilgisi okunmaz; yalnızca harcama satırları çıkarılır.
@@ -32,6 +34,27 @@ sonuçları ve okuyucumuzun nerede hata yaptığına dair yapay zekâ analizi, o
 ilişkilendirilmeden en fazla **180 gün** saklanır ve sonra silinir. Ayrıca her ekstre okumasının anonim istatistiği
 (banka, ekstre türü, dosya türü, doğrulama sonucu, satır sayısı; ekstre içeriği yok) tutulur.
 
+**Aylık özet asistanı (yapay zekâ):** Asistanı yalnızca siz bir soru yazdığınızda kullanırız. Sorunuz, o sohbetteki
+önceki mesajlar ve sorduğunuz ayın özeti (gelir, gider ve kategori toplamları, son aylarla kıyas, o ayın gider
+satırlarının tarih, tutar, kategori ve açıklamaları, fon ve yatırım toplamları) yanıt üretmesi için **Anthropic,
+PBC** (ABD) tarafından sunulan **Claude** hizmetine gönderilir. Göndermeden önce açıklamalardaki rakamlar (kart,
+hesap, telefon numarası gibi) maskelenir, kişiler arası transferlerin açıklaması gönderilmez; adınız, e-postanız ve
+hesap adlarınız gönderilmez. Sohbetler eski mesajlarınızı görebilmeniz için hesabınız açık olduğu sürece saklanır
+ve hesabınız silinince birlikte silinir. Asistanın yanıtları yapay zekâ ile üretilir, hata içerebilir ve yatırım
+ya da finansal danışmanlık değildir.
+
+**Fotoğraf ve sesle ekleme (yapay zekâ):** Bir fotoğraf çektiğinizde ya da seçtiğinizde fotoğraf, sesle
+eklemede ise söylediğiniz cümlenin metni; bugünün tarihi ve kategori adlarınızla birlikte, kaydedilecek hareketleri
+önermesi için **Anthropic, PBC**'nin (ABD) **Claude** hizmetine gönderilir. Fotoğraf okunduktan hemen sonra
+sunucudan silinir; önerilen hareketler siz onaylayıp kaydetmedikçe hesabınıza eklenmez. Hesap adlarınız, adınız
+ve e-postanız gönderilmez. Lütfen kart numarası veya kimlik bilgisi görünen fotoğraflar göndermeyin.
+**Ses:** Sesiniz telefonunuzun kendi ses tanıma hizmetiyle (Android'de genellikle Google) yazıya çevrilir; bu
+işlem telefonunuzun ve o hizmetin ayarlarına tabidir. Ses kaydı bize gönderilmez ve saklanmaz, yalnızca ortaya
+çıkan metin gönderilir. Uygulama mikrofon iznini yalnızca siz mikrofon düğmesine dokunduğunuzda kullanır.
+
+**PDF rapor:** Aylık özet PDF'i istediğiniz anda sunucuda üretilir, saklanmaz; indirme bağlantısı 10 dakika
+geçerlidir.
+
 **Sorun bildirimleri:** "Sorun bildir" ile yalnızca sizin yazdığınız mesaj ve yukarıdaki teknik bilgiler gönderilir.
 Bir ekstreyle ilgili sorun bildirirken, onay vermeniz hâlinde o ekstre dosyası da inceleme için gönderilir; aksi
 hâlde gönderilmez. Bildirime eklenen dosyalar sorun çözülünce, en geç **30 gün** içinde silinir. Bildirim mesajları
@@ -47,6 +70,8 @@ Uygulamada **reklam, reklam kimliği, konum, rehber, kamera veya analiz/izleme a
 - Hesabınızın ve Hizmetin güvenliğini sağlamak.
 - Bildirdiğiniz sorunları incelemek, hataları gidermek ve size yanıt vermek.
 - Ekstre okuyucusunun doğruluğunu ölçmek ve geliştirmek.
+- İstediğinizde aylık özetinizi asistanla yorumlamak.
+- İstediğinizde fotoğraftan veya sesten hareket önerileri hazırlamak.
 - Yasal yükümlülükleri yerine getirmek ve haklarınızla ilgili başvurularınızı yanıtlamak.
 
 Verileriniz pazarlama amacıyla kullanılmaz ve satılmaz; yalnızca 3. bölümde sayılan hizmet sağlayıcılar
@@ -60,6 +85,10 @@ aracılığıyla, bu amaçlarla işlenir.
 - Okuyucumuzun doğrulayamadığı ekstrelerin maskelenmiş metni, ikinci okuma için Anthropic, PBC'nin (ABD)
   Claude hizmetine gönderilir (yurt dışına aktarım; ayrıntılar 1. bölümde). Anthropic bu veriyi kendi gizlilik
   koşulları çerçevesinde işler.
+- Asistana sorduğunuz sorular ve ilgili ayın maskelenmiş özeti, yanıt üretilmesi için aynı hizmete gönderilir
+  (yurt dışına aktarım; ayrıntılar 1. bölümde).
+- Fotoğrafla / sesle eklemede gönderdiğiniz fotoğraf veya metin, hareket önerisi için aynı hizmete gönderilir
+  (yurt dışına aktarım; ayrıntılar 1. bölümde).
 - Altın, gümüş ve döviz fiyatları kamuya açık kaynaklardan (TCMB, Altınkaynak) alınır; bu kaynaklara sizinle
   ilgili hiçbir veri gönderilmez.
 - Yasal zorunluluk hâlinde, yalnızca yetkili kamu kurumlarının usulüne uygun talepleri üzerine paylaşım yapılabilir.

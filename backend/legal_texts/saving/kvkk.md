@@ -10,11 +10,13 @@ kapsamında işlenen kişisel verileriniz hakkında sizi bilgilendirmek isteriz.
 - **Kimlik:** ad, soyad, kullanıcı adı
 - **İletişim:** e-posta adresi
 - **Finansal:** hesap adları ve bakiyeleri, gelir/gider kayıtları, kategoriler, düzenli/taksitli ödemeler,
-  yatırım ve vadeli mevduat kayıtları, yüklediğiniz ekstrelerden çıkarılan harcama satırları
+  yatırım, vadeli mevduat, fon ve diğer yatırım kayıtları, yüklediğiniz ekstrelerden çıkarılan harcama satırları
 - **Müşteri işlem:** yüklenen ekstre dosyası (yalnızca işlenir, işlendikten sonra silinir; kart numarası okunmaz);
   sorun bildirimleri (mesaj, uygulama sürümü, cihaz türü, ekran, hata mesajı ve onayınızla eklediğiniz dosyalar);
   okuyucumuzun doğrulayamadığı ekstrelerin maskelenmiş metni (ad, adres, kart/IBAN/hesap/kimlik numaraları,
-  telefon ve e-posta çıkarılmış; işlem tarihleri, tutarlar ve açıklamalar) ve okuma sonuçları
+  telefon ve e-posta çıkarılmış; işlem tarihleri, tutarlar ve açıklamalar) ve okuma sonuçları; aylık özet
+  asistanına yazdığınız sorular ve aldığınız yanıtlar; fotoğrafla / sesle eklemede gönderdiğiniz fotoğraf (okunduktan
+  sonra silinir) ve söylediğiniz cümlenin metni
 - **İşlem güvenliği:** şifre (tek yönlü şifrelenmiş), IP adresi, oturum bilgileri, onay kayıtları (tarih, cihaz)
 
 ## 3. İşleme amaçları
@@ -24,6 +26,8 @@ kapsamında işlenen kişisel verileriniz hakkında sizi bilgilendirmek isteriz.
 - Bildirilen sorunların incelenmesi, hataların giderilmesi ve bildirime yanıt verilmesi
 - Okunamayan ekstrelerin ikinci bir okumayla (yapay zekâ) içe aktarılabilmesi, ekstre okuyucusunun doğruluğunun
   ölçülmesi ve geliştirilmesi
+- Talep etmeniz hâlinde aylık özetinizin yapay zekâ asistanıyla yorumlanması ve fotoğraftan / sesten hareket
+  önerisi hazırlanması
 - Yasal yükümlülüklerin yerine getirilmesi, ilgili kişi başvurularının yanıtlanması
 
 ## 4. Hukuki sebepler ve toplama yöntemi
@@ -43,6 +47,12 @@ işlenir:
   yapay zekâ hizmeti sağlayıcısı Anthropic, PBC'ye (ABD) aktarılır. Bu yurt dışına aktarım KVKK'nın 9. maddesi
   kapsamında yapılır; aktarılan metinde kimliğinizi doğrudan belirleyen bilgiler (ad, adres, kart/IBAN/hesap/kimlik
   numaraları, telefon, e-posta) bulunmaz.
+- Aylık özet asistanına soru sorduğunuzda soru, sohbet geçmişi ve ilgili ayın özeti (toplamlar, gider satırlarının
+  tarih, tutar, kategori ve rakamları maskelenmiş açıklamaları) yanıt üretilmesi için aynı sağlayıcıya (Anthropic,
+  PBC, ABD) KVKK'nın 9. maddesi kapsamında aktarılır; adınız, e-postanız ve hesap adlarınız aktarılmaz.
+- Fotoğrafla / sesle eklemede fotoğraf veya söylediğiniz cümlenin metni, kategori adlarınızla birlikte aynı
+  sağlayıcıya aynı kapsamda aktarılır. Sesin yazıya çevrilmesi telefonunuzun ses tanıma hizmetinde yapılır; ses
+  kaydı tarafımıza ulaşmaz.
 - Kanunen yetkili kamu kurum ve kuruluşlarına, yalnızca hukuki yükümlülük kapsamında ve talep üzerine aktarım
   yapılabilir.
 

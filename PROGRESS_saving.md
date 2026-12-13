@@ -27,7 +27,72 @@ account; `ai_read_report [--export]` writes the report / fixtures for `check_sta
 - [ ] Risks to decide: personal Claude subscription used for users' statements (consumer terms → API key before
   production use); KVKK md. 9 transfer abroad may need explicit consent (no consent UI by decision); turn off
   "help improve Claude" in the Claude account.
-- [ ] Later: engine diagnostics in the analysis prompt; mobile build for the header bug-icon removal (on request).
+- [ ] Later: engine diagnostics in the analysis prompt.
+
+## [~] Statement preview: chart view (2026-12-13)
+Design "B" (canvas: https://claude.ai/artifact/EJB6fw4QFgJjDmcz7pDHsu; the other chart trials stay there for later).
+- [x] Preview opens on a "Grafik | Satırlar" toggle: ring by category (top 6 + Diğer; a category tap opens its lines
+  filtered), spending per week (per ~month for long account statements), the largest five. Client-side from the
+  selected expense lines, no backend change. Opens on "Satırlar" when there is no expense line.
+- [ ] Try on the phone; next build (also carries the header bug-icon removal) on request.
+- [x] Reports: "Portföy değer geçmişi" removed (mobile only; the wealth endpoint still feeds "Net varlık").
+
+## [~] Manual investments, funds, summary assistant, summary PDF (requested 2026-12-13)
+Decisions: manual investments TRY only, never converted (the value is the user's estimate, shown as such); a fund
+keeps its own records (its gold is not taken from the portfolio) and counts as a separate "Fonlar" line in net worth;
+assistant = free text + suggestion chips (no button-only flow), Claude Sonnet 5.5, monthly limit, old chats visible.
+1. [x] **Manual investments** (`saving_invest`: `ManualInvestment` + `ManualEntry`, migration 0002): own types such as
+   "Borsa"; deposit / withdraw (optionally from / to an account, mirrored in the budget) and value updates on any
+   date. Value = last value update ± later movements; gain = value − net invested. In portfolio totals ("Diğer"),
+   net worth and the add menu. Mobile: Yatırım > "Diğer yatırımlarım", detail, forms.
+2. [x] Reports: portfolio value history removed.
+3. [x] **Funds** (`Fund` + `FundEntry`, migrations 0003-0004; "Acil durum fonu" for every user, new users by signal):
+   target amount / date, TRY and assets (gold grams etc., valued at the latest buy price as an estimate), progress,
+   remaining, monthly need; removal checked against what the fund holds; a TRY add / remove with an account is
+   mirrored (category "Fon"). Mobile: Yatırım > "Fonlarım" (3 cards + "Tümü"), fund page, forms.
+4. [x] **Summary assistant** (`saving_reports/assistant.py`, `AssistantMessage`, migration 0001): Özet > "Bu ayı
+   asistana yorumlat" opens a chat per month; Celery task calls the Claude API (`claude-sonnet-5-5`, effort low,
+   server-side refusal fallback, prompt caching) with the month's figures (digits in descriptions masked, transfer
+   descriptions left out, no account names / identity). Suggestions after each answer; `SUMMARY_AI_MONTHLY_LIMIT`
+   (30) answers per calendar month, failures not charged; history dialog for older months.
+5. [x] **Monthly summary PDF** (`saving_reports/pdf.py`, reportlab + DejaVu font in the image): one A4 page after the
+   canvas design (KPI, category ring, 6 months, this vs. last month per category, funds, assets / net worth, the
+   month's last assistant answer). Özet > "PDF rapor" asks `summary-pdf/link/` for a signed 10-minute link and opens
+   it in the browser (no auth header needed there).
+- [x] Tests: API in a throwaway DB (manual, funds, assistant with Claude mocked, PDF link / token / expiry), PDF
+  rendered for the demo user (full / empty month / with an answer), mobile smoke tests.
+- [x] Legal texts: assistant + PDF + funds in privacy / KVKK (not published).
+- [~] Phone test: test APK 3 (manual, funds, assistant, chart view) installed 2026-12-13; final APK with the PDF next.
+- [ ] **User:** `ANTHROPIC_API_KEY=` in the server `.env` (Console key; without it the assistant shows "kapalı"),
+  then `docker compose up -d web celery_worker`; `publish_legal_documents saving` (users re-accept).
+- [ ] Later: statement second read via the Claude API instead of the PC worker (requested).
+
+## [~] Claude API: statement second read + quick entry by photo / voice (2026-12-13)
+Decisions: the API is the main road for the statement second read, the PC worker stays switchable
+(`STATEMENT_AI_BACKEND=worker`); photo / voice entry is built for everyone now (`capture.allowed()` is the hook),
+what goes into Plus is decided later; voice = the phone's own speech recognition behind our own mic button (no
+audio leaves the phone through us, no extra provider).
+- [x] `saving_budget/ai.py`: one Claude client (structured outputs, server-side refusal fallback, prompt caching,
+  cost estimate); the summary assistant uses it too.
+- [x] Statement second read via the API (`read_statement_api` Celery task on the same `StatementAIRead` queue; same
+  checks, analysis job afterwards, 3 attempts then the engine's read). Tested in a throwaway DB with a masked sample.
+- [x] Quick entry (`CaptureRequest`, migration 0013; `capture.py`, `capture/` + `capture/<id>/`): photo (JPEG / PNG /
+  WEBP ≤ 8 MB, deleted after reading) or text → Claude proposes rows (amount, date, description, own category,
+  card / cash, installments) → validated server-side. Monthly limit `CAPTURE_AI_MONTHLY_LIMIT` (60), failures not
+  charged, one read at a time. Admin shows status / cost only (no user content).
+- [x] Mobile: own Flet extension `mobile/extensions/flet-saving-inputs` (Dart: speech_to_text 7.5.0, image_picker
+  1.2.4) = `SpeechInput` + `ImageCapture` services; microphone permission + RecognitionService query in
+  pyproject. "+" menu: "Fotoğrafla ekle" (camera / gallery) and "Sesle ekle" (mic button, editable text) → review
+  screen (tick, kind, amount, description, category, account / card, date; installments) → normal transactions.
+- [x] Privacy / KVKK: photo / voice entry (not published).
+- [x] Live test with the real API key (2026-12-13, test account "ance"): voice text -> 3 rows (date "dün",
+  card, categories) saved as transactions; receipt photo -> 1 row (TOPLAM, card); assistant answer + suggestions;
+  PDF with the answer (emoji now stripped in the PDF). Cost per read ≈ 0.003 $.
+- [ ] Phone test with test APK 5: mic permission + speech recognition, camera / gallery (device-only parts).
+- [x] `ANTHROPIC_API_KEY` in the server `.env`, containers recreated (2026-12-13).
+- [ ] **User:** `publish_legal_documents saving`. Play Console: Data safety (photos, audio permission: audio not collected by us),
+  microphone permission declaration if asked.
+- [ ] Later: decide what is Plus (photo / voice / assistant limits) and build the Saving subscription.
 
 ## 🔧 Recurring commands
 ```powershell
@@ -39,6 +104,8 @@ docker compose exec web python manage.py make_statement_sample statement_samples
 docker compose restart celery_worker celery_beat
 # Signed AAB for Play (n = next build number; upload key in ~\keys\butce-defteri\, never in the repo):
 cd mobile; .\packaging\build.ps1 aab <n>
+# Test APK beside the Play app ("Bütçe Defteri Test", tr.com.appmanager.saving.test, production server):
+cd mobile; .\packaging\build.ps1 apk <n> -Test
 # Demo user with ~6 months of data (re-run = rebuild that user only); login: demo / Demo-12345
 docker compose exec web python manage.py seed_demo_data
 ```

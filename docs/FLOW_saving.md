@@ -3,7 +3,7 @@
 Sistemin uçtan uca akışı. Her faz tamamlandığında bu dosya güncellenir.
 Kesikli çizgili / gri kutular henüz yapılmamış (planlanan) kısımlardır.
 
-**Son güncelleme:** Ekstrenin ikinci okuması: motor doğrulayamazsa Claude (ekstre işçisi) + öğrenme verisi ve rapor — 2026-12-13
+**Son güncelleme:** Claude API: ekstrenin ikinci okuması API ile, fotoğrafla / sesle ekleme; diğer yatırımlar, fonlar, asistan, PDF — 2026-12-13
 
 ---
 
@@ -212,7 +212,7 @@ flowchart TD
     D --> STM[Ekstreler<br/>yükle · önizle · aktar · sil]
     D --> CAT[Kategoriler]
     D --> RULE[Öğrenilen kategoriler]
-    D --> RPT[Raporlar<br/>kategori dağılımı → kayıtlar<br/>aylık trend · net varlık · portföy geçmişi]
+    D --> RPT[Raporlar<br/>kategori dağılımı → kayıtlar<br/>aylık trend · net varlık]
     D --> PRO[Profil]
     D --> OUT[Çıkış] --> LOGIN
 
@@ -220,6 +220,15 @@ flowchart TD
     INVS --> AST[Varlık detayı<br/>elimdeki · ort. maliyet · son 30 gün<br/>Alış ekle · Azalt · işlem düzenle]
     INVS --> DEP[Mevduat detayı<br/>Düzenle · Yenile · Kapat · Yeniden aç]
     INVS --> DH[Geçmiş mevduatlar]
+    INVS --> MAN[Diğer yatırım detayı<br/>para ekle / çek · değer güncelle]
+    INVS --> FND[Fonlarım<br/>hedef · ilerleme · TL ve varlık ekle / çıkar]
+    HOME --> ASI[Özet > Asistana yorumlat<br/>serbest soru + öneriler · aylık limit · eski sohbetler]
+    HOME --> PDF[Özet > PDF rapor<br/>10 dk imzalı bağlantı → tarayıcı]
+    HOME --> CAPP[+ > Fotoğrafla ekle<br/>kamera / galeri → telefonda küçültülür]
+    HOME --> CAPV[+ > Sesle ekle<br/>mikrofon: telefonun ses tanıması → düzenlenebilir metin]
+    CAPP --> CAPS[Sunucu: Claude öneri satırları<br/>tutar, tarih, açıklama, kategori, kart/nakit, taksit<br/>fotoğraf okununca silinir · aylık limit]
+    CAPV --> CAPS
+    CAPS --> CAPR[Kontrol ekranı: işaretle, düzelt, hesap/kart seç<br/>→ normal hareket olarak kaydedilir]
     classDef todo fill:#eee,stroke:#999,stroke-dasharray:4 3,color:#777
 ```
 
@@ -245,15 +254,15 @@ flowchart TD
     CHK -- Tutmuyor --> WARN["Önizlemede ⚠ fark X TL + kontrol listesi<br/>farkı açıklayan satırlar işaretli<br/>(aynı tutar / iki katı = yön ters / tarihsiz tutar)<br/>PDF ise Excel önerisi + 'bu ekstreyi bize bildirin'"]
     CHK -- Toplam yok --> UNK[Önizlemede 'kontrol edin' + Excel önerisi]
     OK -- Hayır --> AIQ
-    CHK -- Tutmuyor --> AIQ{"Ekstre işçisi çalışıyor mu?<br/>(son 90 sn içinde yokladı)"}
+    CHK -- Tutmuyor --> AIQ{"İkinci okuma açık mı?<br/>API: anahtar var · işçi modu: son 90 sn içinde yokladı"}
     AIQ -- Hayır --> NOAI[Motorun sonucu kalır<br/>önceki gibi]
     AIQ -- Evet --> AIJ["İş kuyruğa: maskeli metin<br/>(ad, adres, kart/IBAN/hesap/kimlik no, telefon, e-posta)<br/>ekstre 'Okunuyor' durumunda bekler"]
-    AIJ --> AIW["İşçi (sunucu PC, Claude Code girişi)<br/>araçsız, ayarsız, boş klasörde tek soru<br/>tarih + tutar basıldığı gibi, satır satır JSON"]
+    AIJ --> AIW["Claude API (Celery, Sonnet 5.5, JSON şeması)<br/>ya da işçi modu: sunucu PC, Claude Code girişi<br/>tarih + tutar basıldığı gibi, satır satır JSON · 3 deneme"]
     AIW --> AIC{"Sunucu kontrol eder:<br/>tutarlar metinde var mı +<br/>motorun kuralları (taksit, kesim tarihi, ödeme)<br/>+ aynı öz-denetim"}
     AIC -- Tutuyor --> AIOK[Claude'un satırları kullanılır<br/>maskeli adlar geri konur]
     AIC -- Tutmuyor / hata / 5 dk cevap yok --> NOAI
     AIOK --> RULES
-    AIOK --> AIA[("Öğrenme verisi (180 gün, kullanıcısız)<br/>maskeli metin · motor ve Claude sonucu<br/>+ işçide analiz: neden, öneri, yeni etiket<br/>→ ai_read_report, --export örnek seti")]
+    AIOK --> AIA[("Öğrenme verisi (180 gün, kullanıcısız)<br/>maskeli metin · motor ve Claude sonucu<br/>+ analiz (API / işçi): neden, öneri, yeni etiket<br/>→ ai_read_report, --export örnek seti")]
     GOOD --> RULES
     WARN --> RULES
     UNK --> RULES
@@ -338,6 +347,13 @@ flowchart TD
     subgraph Portfoy["Portföy"]
         V[Varlık değeri = miktar × güncel ALIŞ fiyatı<br/>maliyet = ortalama maliyet × miktar<br/>fark ve %] --> TOT[Toplam yatırım değeri]
         DV[Aktif mevduat bugünkü değeri<br/>faiz vade boyunca gün gün işler] --> TOT
+        MV[Diğer yatırımlar (yalnız TL)<br/>son değer güncellemesi ± sonraki hareketler<br/>tahmini · dönüştürme yok] --> TOT
+    end
+    subgraph Fon["Fonlar"]
+        FA["Acil durum fonu herkese hazır<br/>hedef tutar / tarih isteğe bağlı"] --> FE[TL veya varlık ekle / çıkar<br/>eldekinden fazla çıkarılamaz]
+        FE --> FH{TL + hesap?}
+        FH -- Evet --> FB[Bütçeye 'Fon' gideri / geliri]
+        FE --> FV[Değer = TL + varlık × son alış fiyatı<br/>ilerleme · kalan · aylık gereken]
     end
 ```
 
@@ -352,7 +368,12 @@ flowchart TD
     C --> CT[Kategoriye dokun → o dönemin kayıtları]
     P --> T["Aylık trend (6/12/24 ay)<br/>gelir, gider, net<br/>birikim = (gelir − yatırımdan gelen) − (gider − yatırıma giden)<br/>birikim oranı · ortalamalar (kaydı olan aylar)"]
     W["Ay sonu anlık görüntüleri (bu ay: bugün)"] --> N["Net varlık = hesap bakiyeleri<br/>(o güne kadar ödenmiş hareketler)<br/>+ yatırımlar"]
-    W --> PF["Portföy geçmişi<br/>altın/döviz: o günkü son alış fiyatı<br/>fiyat yoksa maliyet (*)<br/>mevduat: işleyen faiz · maliyete göre fark"]
+    N --> NF["+ diğer yatırımlar + fonlar (ayrı satır, çift sayım yok)"]
+    A([Asistana soru<br/>ay + ≤ 500 karakter]) --> AL{Anahtar var mı ·<br/>bekleyen yanıt yok · aylık limit?}
+    AL -- Hayır --> AX[400: kapalı / meşgul / limit]
+    AL -- Evet --> AQ[Celery: ayın özeti + rakamları maskelenmiş<br/>gider satırları → Claude Sonnet 5.5]
+    AQ --> AR[Yanıt + öneriler · hata = limitten düşmez]
+    R([PDF rapor]) --> RL[summary-pdf/link: imzalı bağlantı 10 dk] --> RP[reportlab A4: göstergeler, halka, 6 ay,<br/>kategori kıyası, fonlar, varlıklar, son asistan yorumu]
 ```
 
 ---
