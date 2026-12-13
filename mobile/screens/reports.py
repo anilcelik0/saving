@@ -1,4 +1,4 @@
-"""Reports: category breakdown (+ drill-down), monthly trend, net worth and portfolio value history."""
+"""Reports: category breakdown (+ drill-down), monthly trend and net worth."""
 
 from datetime import date
 from decimal import Decimal
@@ -56,10 +56,7 @@ class ReportsScreen:
                             on_click=lambda e: push(TrendReport(state).view)),
                 ft.ListTile(leading=icon_badge(ft.Icons.ACCOUNT_BALANCE_WALLET, "#1D4ED8", size=36), title=ft.Text("Net varlık"),
                             subtitle=ft.Text("Hesaplar + yatırımlar, ay sonları"),
-                            on_click=lambda e: push(WealthReport(state, "net").view)),
-                ft.ListTile(leading=icon_badge(ft.Icons.SAVINGS, "#7C3AED", size=36), title=ft.Text("Portföy değer geçmişi"),
-                            subtitle=ft.Text("Altın/döviz + mevduat değeri ve maliyete göre fark"),
-                            on_click=lambda e: push(WealthReport(state, "portfolio").view)),
+                            on_click=lambda e: push(WealthReport(state).view)),
             ]), expand=True, padding=16)],
             padding=0,
         )
@@ -250,14 +247,13 @@ class TrendReport(_Report):
         ], spacing=2), padding=ft.Padding.symmetric(vertical=6))
 
 
-# ---------------------------------------------------------------- net worth / portfolio history
+# ---------------------------------------------------------------- net worth
 class WealthReport(_Report):
-    """mode 'net': cash + investments; mode 'portfolio': holdings and deposits vs. cost."""
+    """Net worth (cash + investments) at month ends."""
 
-    def __init__(self, state, mode):
-        self.mode = mode
-        self.route = f"/report-{mode}"
-        self.title = "Net varlık" if mode == "net" else "Portföy değer geçmişi"
+    def __init__(self, state):
+        self.route = "/report-net"
+        self.title = "Net varlık"
         self.length = dropdown("Dönem", HISTORY_LENGTHS, "12")
         self.length.width = 160
         super().__init__(state, [self.length])
@@ -270,24 +266,15 @@ class WealthReport(_Report):
             self.page.update()
             return
         first, last = points[0], points[-1]
-        if self.mode == "net":
-            rows = [
-                _row("Net varlık", fmt_money(last["net_worth"]), bold=True),
-                _detail(f"{fmt_date(last['date'])} itibarıyla · dönem başından fark {fmt_money(r['net_worth_change'])} "
-                        f"({fmt_pct(r['net_worth_change_pct'])})", _color(r["net_worth_change"])),
-                _detail("Net varlık = hesap bakiyeleri + yatırımlar (altın/döviz güncel alış fiyatıyla, mevduat "
-                        "işleyen faiziyle)."),
-            ]
-        else:
-            change = Decimal(last["investments"]) - Decimal(first["investments"])
-            rows = [
-                _row("Yatırımlar", fmt_money(last["investments"]), bold=True),
-                _detail(f"Maliyete göre fark {fmt_money(last['investments_gain'])} · dönem başından değişim "
-                        f"{fmt_money(change)}", _color(last["investments_gain"])),
-            ]
-        key = "net_worth" if self.mode == "net" else "investments"
+        rows = [
+            _row("Net varlık", fmt_money(last["net_worth"]), bold=True),
+            _detail(f"{fmt_date(last['date'])} itibarıyla · dönem başından fark {fmt_money(r['net_worth_change'])} "
+                    f"({fmt_pct(r['net_worth_change_pct'])})", _color(r["net_worth_change"])),
+            _detail("Net varlık = hesap bakiyeleri + yatırımlar (altın/döviz güncel alış fiyatıyla, mevduat "
+                    "işleyen faiziyle)."),
+        ]
         if len(points) > 1:
-            rows += [LineChart([float(p[key]) for p in points], height=120),
+            rows += [LineChart([float(p["net_worth"]) for p in points], height=120),
                      ft.Row([_detail(month_name(first["month"])), ft.Container(expand=True),
                              _detail(month_name(last["month"]))])]
         if not all(p["priced"] for p in points):
@@ -300,12 +287,6 @@ class WealthReport(_Report):
 
     def _point(self, p):
         mark = "" if p["priced"] else " *"
-        if self.mode == "net":
-            lines = [_row(f"{month_name(p['month'])}{mark}", fmt_money(p["net_worth"]), bold=True),
-                     _detail(f"Hesaplar {fmt_money(p['cash'])} · Yatırımlar {fmt_money(p['investments'])}")]
-        else:
-            lines = [_row(f"{month_name(p['month'])}{mark}", fmt_money(p["investments"]), bold=True),
-                     _detail(f"Altın/döviz {fmt_money(p['assets_value'])} (maliyet {fmt_money(p['assets_cost'])}) · "
-                             f"Mevduat {fmt_money(p['deposits_value'])} (anapara {fmt_money(p['deposits_principal'])})"),
-                     _detail(f"Fark {fmt_money(p['investments_gain'])}", _color(p["investments_gain"]))]
+        lines = [_row(f"{month_name(p['month'])}{mark}", fmt_money(p["net_worth"]), bold=True),
+                 _detail(f"Hesaplar {fmt_money(p['cash'])} · Yatırımlar {fmt_money(p['investments'])}")]
         return ft.Container(ft.Column(lines, spacing=2), padding=ft.Padding.symmetric(vertical=4))

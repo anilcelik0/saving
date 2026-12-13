@@ -97,6 +97,7 @@ class SummaryTab:
         )
         self.body.controls = [
             self._hero(s),
+            self._tools(),
             ft.Row([
                 ft.Container(stat("Gelir", "+" + self.money(s["income"]), INCOME,
                                   f"bekleyen {self.money(s['income_pending'])}"), expand=True),
@@ -112,6 +113,34 @@ class SummaryTab:
         self.page.update()
 
     # ---------------------------------------------------------------- parts
+    def _tools(self):
+        """Ask the assistant about the shown month, or open its PDF report."""
+        def open_assistant(e):
+            from .assistant import AssistantScreen
+            self.state.router.push(AssistantScreen(self.state, self.month_key).view)
+
+        async def open_pdf():
+            url = await self.state.reports.summary_pdf_link(self.month_key)
+            await ft.UrlLauncher().launch_url(url, mode=ft.LaunchMode.EXTERNAL_APPLICATION)
+
+        def row(icon, title, subtitle, on_click):
+            return ft.Container(ft.Row([
+                ft.Icon(icon, color=ft.Colors.PRIMARY),
+                ft.Column([ft.Text(title, weight=ft.FontWeight.W_600),
+                           ft.Text(subtitle, size=12, color=ft.Colors.ON_SURFACE_VARIANT)], spacing=0, expand=True),
+                ft.Icon(ft.Icons.CHEVRON_RIGHT, color=ft.Colors.ON_SURFACE_VARIANT),
+            ], spacing=12), padding=14, on_click=on_click, ink=True)
+
+        tools = card(ft.Column([
+            row(ft.Icons.AUTO_AWESOME, "Bu ayı asistana yorumlat", "Öneriler, kategori yorumları, geçmişle kıyas",
+                open_assistant),
+            ft.Divider(height=1),
+            row(ft.Icons.PICTURE_AS_PDF_OUTLINED, "PDF rapor", "Ayın özeti grafiklerle, paylaşmaya hazır",
+                guarded(self.page, open_pdf)),
+        ], spacing=0), padding=0)
+        tools.clip_behavior = ft.ClipBehavior.ANTI_ALIAS  # keep the row ripples inside the rounded card
+        return tools
+
     def _hero(self, s):
         on = ft.Colors.ON_PRIMARY
         lines = [
@@ -172,7 +201,7 @@ class SummaryTab:
         return card(ft.Column([header, grouped_bars(groups, [INCOME_BAR, EXPENSE_BAR]), legend], spacing=10))
 
     def _wealth(self, w):
-        header = section("Net varlık", "Rapor", lambda e: self._open_report(lambda m: m.WealthReport(self.state, "net")))
+        header = section("Net varlık", "Rapor", lambda e: self._open_report(lambda m: m.WealthReport(self.state)))
         points = w["points"]
         if not points:
             return card(ft.Column([header, muted("Veri yok.")], spacing=8))

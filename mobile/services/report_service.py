@@ -23,3 +23,15 @@ class ReportService:
 
     async def wealth(self, month=None, months=12) -> dict:
         return await self.api.get(BASE + "wealth/", params=_clean({"month": month, "months": months}))
+
+    async def assistant(self, month: str) -> dict:
+        """The month's assistant chat: messages, suggestions, limit / remaining, months with chats."""
+        return await self.api.get(BASE + "assistant/", params={"month": month})
+
+    async def ask_assistant(self, month: str, text: str) -> dict:
+        """Ask a question; the answer comes back pending (poll assistant() until it is done)."""
+        return await self.api.post(BASE + "assistant/", {"month": month, "text": text})
+
+    async def summary_pdf_link(self, month: str) -> str:
+        """A signed 10-minute link to the month's summary PDF (opened in the browser, no auth header needed)."""
+        return (await self.api.get(BASE + "summary-pdf/link/", params={"month": month}))["url"]
