@@ -416,3 +416,17 @@ class CaptureRequest(OwnedModel):
 
     def __str__(self):
         return f"{self.get_source_display()} {self.status}"
+
+
+class StatementAIUsage(OwnedModel):
+    """Claude statement reads per user and month (the plan's quota). Kept apart from StatementAIRead, which has
+    no user by design, so deleting a statement does not give the read back."""
+
+    month = models.CharField(max_length=7)  # "YYYY-MM"
+    reads = models.PositiveIntegerField(default=0)
+
+    class Meta:
+        constraints = [models.UniqueConstraint(fields=["user", "month"], name="uniq_statement_ai_usage_month")]
+
+    def __str__(self):
+        return f"{self.month}: {self.reads}"

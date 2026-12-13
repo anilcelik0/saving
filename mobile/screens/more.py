@@ -4,6 +4,7 @@ from .account import close_account_form
 from .autopay import AutoPaymentsScreen
 from .choices import ACCOUNT_TYPES, KINDS, label
 from .legal import LegalSettingsScreen
+from .plus import plus_view
 from .reports import ReportsScreen
 from .settings import settings_view
 from .statements import StatementsScreen
@@ -42,6 +43,10 @@ class MoreTab:
                     ft.IconButton(ft.Icons.EDIT_OUTLINED, tooltip="Profili düzenle",
                                   on_click=lambda e: push(profile_form(state, on_saved=self.refresh))),
                 ], spacing=14)),
+                *grouped([
+                    item(ft.Icons.WORKSPACE_PREMIUM, "#D97706", "Plus", lambda e: push(plus_view(state)),
+                         "Fotoğraf / sesle ekleme, asistan, PDF rapor"),
+                ]),
                 section("Para"),
                 *grouped([
                     item(ft.Icons.ACCOUNT_BALANCE, "#0F766E", "Hesaplar", lambda e: push(AccountsScreen(state).view),

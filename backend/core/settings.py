@@ -275,6 +275,9 @@ STATEMENT_AI_RETENTION_DAYS = env.int("STATEMENT_AI_RETENTION_DAYS", default=180
 # Who reads: "api" = Claude API (ANTHROPIC_API_KEY; default) or "worker" = the PC worker (STATEMENT_WORKER_KEY).
 STATEMENT_AI_BACKEND = env("STATEMENT_AI_BACKEND", default="api")
 STATEMENT_AI_API_MODEL = env("STATEMENT_AI_API_MODEL", default="claude-sonnet-5-5")
+# Claude statement reads per user and month (saving_budget.plan): free plan / Plus
+STATEMENT_AI_FREE_MONTHLY_LIMIT = env.int("STATEMENT_AI_FREE_MONTHLY_LIMIT", default=1)
+STATEMENT_AI_PLUS_MONTHLY_LIMIT = env.int("STATEMENT_AI_PLUS_MONTHLY_LIMIT", default=30)
 # Quick entry by photo / voice (saving_budget.capture): Claude API, answered requests per user and month
 CAPTURE_AI_MODEL = env("CAPTURE_AI_MODEL", default="claude-sonnet-5-5")
 CAPTURE_AI_EFFORT = env("CAPTURE_AI_EFFORT", default="low")

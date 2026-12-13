@@ -66,6 +66,10 @@ def maybe_queue(statement: StatementImport, ext: str, data, parsed, reason: str,
     ("parsing") until the worker answers or the job expires. Never raises: the engine's read stays on failure."""
     if reason not in QUEUE_REASONS or not enabled() or (not api_mode() and not worker_alive()):
         return False
+    from . import plan
+
+    if not plan.take_statement_ai_read(statement.user):
+        return False  # month's quota used: the engine's read stays
     try:
         masked, unmask = claude.mask_input(ext, data, parsed)
         job = StatementAIRead.objects.create(

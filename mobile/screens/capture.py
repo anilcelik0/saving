@@ -41,7 +41,9 @@ async def _check(state) -> bool:
     if not status["enabled"]:
         toast(state.page, "Fotoğraf ve sesle ekleme şu an kapalı.", error=True)
     elif not status["allowed"]:
-        toast(state.page, "Bu özellik Plus üyelere açık.", error=True)
+        from .plus import offer_plus
+
+        offer_plus(state, "Fotoğrafla ve sesle ekleme")
     elif status["remaining"] <= 0:
         toast(state.page, "Bu ayki hakkınız doldu.", error=True)
     else:

@@ -68,8 +68,10 @@ DIGITS = re.compile(r"\d{6,}")  # card / account / phone numbers a photo may car
 
 
 def allowed(user) -> bool:
-    """Paid plan check goes here later (decided 2026-12-13: build the feature first)."""
-    return True
+    """Plus only (decided 2026-12-13)."""
+    from .plan import is_plus
+
+    return is_plus(user)
 
 
 def enabled() -> bool:

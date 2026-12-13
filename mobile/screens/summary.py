@@ -115,11 +115,16 @@ class SummaryTab:
     # ---------------------------------------------------------------- parts
     def _tools(self):
         """Ask the assistant about the shown month, or open its PDF report."""
-        def open_assistant(e):
+        from .plus import require_plus
+
+        async def open_assistant():
             from .assistant import AssistantScreen
-            self.state.router.push(AssistantScreen(self.state, self.month_key).view)
+            if await require_plus(self.state, "Aylık özet asistanı"):
+                self.state.router.push(AssistantScreen(self.state, self.month_key).view)
 
         async def open_pdf():
+            if not await require_plus(self.state, "PDF rapor"):
+                return
             url = await self.state.reports.summary_pdf_link(self.month_key)
             await ft.UrlLauncher().launch_url(url, mode=ft.LaunchMode.EXTERNAL_APPLICATION)
 
@@ -133,7 +138,7 @@ class SummaryTab:
 
         tools = card(ft.Column([
             row(ft.Icons.AUTO_AWESOME, "Bu ayı asistana yorumlat", "Öneriler, kategori yorumları, geçmişle kıyas",
-                open_assistant),
+                guarded(self.page, open_assistant)),
             ft.Divider(height=1),
             row(ft.Icons.PICTURE_AS_PDF_OUTLINED, "PDF rapor", "Ayın özeti grafiklerle, paylaşmaya hazır",
                 guarded(self.page, open_pdf)),

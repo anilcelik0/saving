@@ -16,6 +16,7 @@ router.register("series", views.SeriesViewSet)
 
 urlpatterns = [
     path("summary/", views.SummaryView.as_view(), name="summary"),
+    path("plan/", views.PlanView.as_view(), name="plan"),
     path("capture/", capture_views.CaptureView.as_view(), name="capture"),
     path("capture/<uuid:pk>/", capture_views.CaptureDetailView.as_view(), name="capture-detail"),
     path("activity/", views.ActivityView.as_view(), name="activity"),

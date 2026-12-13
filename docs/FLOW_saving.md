@@ -3,7 +3,7 @@
 Sistemin uçtan uca akışı. Her faz tamamlandığında bu dosya güncellenir.
 Kesikli çizgili / gri kutular henüz yapılmamış (planlanan) kısımlardır.
 
-**Son güncelleme:** Google ile giriş (mobil); Claude API: ekstrenin ikinci okuması API ile, fotoğrafla / sesle ekleme; diğer yatırımlar, fonlar, asistan, PDF — 2026-12-13
+**Son güncelleme:** Plus kuralları (fotoğraf/ses, asistan, PDF yalnız Plus; Claude ekstre kotası); Google ile giriş (mobil); Claude API: ekstrenin ikinci okuması API ile, fotoğrafla / sesle ekleme; diğer yatırımlar, fonlar, asistan, PDF — 2026-12-13
 
 ---
 
@@ -225,10 +225,11 @@ flowchart TD
     INVS --> DH[Geçmiş mevduatlar]
     INVS --> MAN[Diğer yatırım detayı<br/>para ekle / çek · değer güncelle]
     INVS --> FND[Fonlarım<br/>hedef · ilerleme · TL ve varlık ekle / çıkar]
-    HOME --> ASI[Özet > Asistana yorumlat<br/>serbest soru + öneriler · aylık limit · eski sohbetler]
-    HOME --> PDF[Özet > PDF rapor<br/>10 dk imzalı bağlantı → tarayıcı]
-    HOME --> CAPP[+ > Fotoğrafla ekle<br/>kamera / galeri → telefonda küçültülür]
-    HOME --> CAPV[+ > Sesle ekle<br/>mikrofon: telefonun ses tanıması → düzenlenebilir metin]
+    HOME --> PLS[Diğer > Plus<br/>plan, kalan haklar · satın alma: mağaza entegrasyonuyla]
+    HOME --> ASI[Plus · Özet > Asistana yorumlat<br/>serbest soru + öneriler · aylık limit · eski sohbetler]
+    HOME --> PDF[Plus · Özet > PDF rapor<br/>10 dk imzalı bağlantı → tarayıcı]
+    HOME --> CAPP[Plus · + > Fotoğrafla ekle<br/>kamera / galeri → telefonda küçültülür]
+    HOME --> CAPV[Plus · + > Sesle ekle<br/>mikrofon: telefonun ses tanıması → düzenlenebilir metin]
     CAPP --> CAPS[Sunucu: Claude öneri satırları<br/>tutar, tarih, açıklama, kategori, kart/nakit, taksit<br/>fotoğraf okununca silinir · aylık limit]
     CAPV --> CAPS
     CAPS --> CAPR[Kontrol ekranı: işaretle, düzelt, hesap/kart seç<br/>→ normal hareket olarak kaydedilir]
@@ -257,7 +258,7 @@ flowchart TD
     CHK -- Tutmuyor --> WARN["Önizlemede ⚠ fark X TL + kontrol listesi<br/>farkı açıklayan satırlar işaretli<br/>(aynı tutar / iki katı = yön ters / tarihsiz tutar)<br/>PDF ise Excel önerisi + 'bu ekstreyi bize bildirin'"]
     CHK -- Toplam yok --> UNK[Önizlemede 'kontrol edin' + Excel önerisi]
     OK -- Hayır --> AIQ
-    CHK -- Tutmuyor --> AIQ{"İkinci okuma açık mı?<br/>API: anahtar var · işçi modu: son 90 sn içinde yokladı"}
+    CHK -- Tutmuyor --> AIQ{"İkinci okuma açık mı?<br/>API: anahtar var · işçi modu: son 90 sn içinde yokladı<br/>aylık hak: ücretsiz 1 · Plus 30"}
     AIQ -- Hayır --> NOAI[Motorun sonucu kalır<br/>önceki gibi]
     AIQ -- Evet --> AIJ["İş kuyruğa: maskeli metin<br/>(ad, adres, kart/IBAN/hesap/kimlik no, telefon, e-posta)<br/>ekstre 'Okunuyor' durumunda bekler"]
     AIJ --> AIW["Claude API (Celery, Sonnet 5.5, JSON şeması)<br/>ya da işçi modu: sunucu PC, Claude Code girişi<br/>tarih + tutar basıldığı gibi, satır satır JSON · 3 deneme"]

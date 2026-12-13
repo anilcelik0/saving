@@ -4,6 +4,7 @@ from rest_framework.exceptions import ValidationError
 from rest_framework.response import Response
 from rest_framework.views import APIView
 
+from saving_budget import plan
 from saving_budget.models import Kind
 from saving_budget.permissions import IsSavingUser
 from saving_budget.serializers import TransactionSerializer
@@ -22,6 +23,14 @@ from django.utils import timezone
 
 from . import assistant
 from .models import AssistantMessage
+PLUS_ONLY = "Bu özellik Plus üyelere açık."
+
+
+def _require_plus(user):
+    if not plan.is_plus(user):
+        raise ValidationError({"detail": PLUS_ONLY, "code": "plus_required"})
+
+
 from .services import category_breakdown, category_transactions, monthly_trend, wealth_history
 from .tasks import answer_assistant
 
@@ -131,7 +140,7 @@ class AssistantView(APIView):
         suggestions = (answered[-1].suggestions if answered and answered[-1].suggestions else assistant.STARTERS)
         used = assistant.used_this_month(user)
         limit = settings.SUMMARY_AI_MONTHLY_LIMIT
-        return {"enabled": assistant.enabled(), "month": month_key, "limit": limit, "used": used,
+        return {"enabled": assistant.enabled(), "allowed": plan.is_plus(user), "month": month_key, "limit": limit, "used": used,
                 "remaining": max(limit - used, 0), "messages": [_message(m) for m in messages],
                 "suggestions": suggestions, "threads": assistant.threads(user)}
 
@@ -154,6 +163,7 @@ class AssistantView(APIView):
             raise ValidationError({"text": "Soru en fazla 500 karakter olabilir."})
         if not assistant.enabled():
             raise ValidationError({"detail": "Asistan şu an kullanılamıyor."}, code="assistant_disabled")
+        _require_plus(request.user)
         user, key = request.user, f"{year:04d}-{month:02d}"
         with db_transaction.atomic():
             type(user).objects.select_for_update().filter(pk=user.pk).exists()
@@ -181,6 +191,7 @@ class SummaryPdfLinkView(APIView):
     permission_classes = [IsSavingUser]
 
     def get(self, request):
+        _require_plus(request.user)
         year, month = _query_month(request)
         token = signing.TimestampSigner(salt=PDF_SALT).sign(f"{request.user.pk}:{year:04d}-{month:02d}")
         url = request.build_absolute_uri(reverse("report-summary-pdf")) + "?token=" + token

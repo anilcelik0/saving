@@ -10,7 +10,7 @@ Legend: `[x]` done · `[~]` in progress / waiting on user · `[ ]` todo
   then apply for production access (help with Google's questions about the test). Review account `inceleme` exists
   on production. Details: `docs/PLAY_STORE.md`, listing `docs/store/saving/listing.md`.
 - No open issue reports (DB check 2026-12-13: 7 reports, 6 resolved, 1 closed; none since the closed test began).
-- Google sign-in built (2026-12-13), waiting on the Google Cloud setup (user). Next: Plus decision, AAB build 2.
+- Google sign-in built (2026-12-13), waiting on the Google Cloud setup (user). Plus rules built (2026-12-13); next: Plus purchase (store + RevenueCat), AAB build 2.
 
 ## [~] Statement second read by Claude (statement worker, 2026-12-13)
 A statement the engine can't verify (failed / mismatch) is masked and queued (`StatementAIRead`); the worker on this
@@ -92,7 +92,15 @@ audio leaves the phone through us, no extra provider).
 - [x] `ANTHROPIC_API_KEY` in the server `.env`, containers recreated (2026-12-13).
 - [ ] **User:** `publish_legal_documents saving`. Play Console: Data safety (photos, audio permission: audio not collected by us),
   microphone permission declaration if asked.
-- [ ] Later: decide what is Plus (photo / voice / assistant limits) and build the Saving subscription.
+- [x] Plus rules (decided 2026-12-13): photo / voice entry, the summary assistant and the summary PDF are Plus only;
+      Claude reads unverified statements on both plans (learning data for the engine): free 1 / Plus 30 a month
+      (`STATEMENT_AI_FREE/PLUS_MONTHLY_LIMIT`), counted in `StatementAIUsage` (a deleted statement does not give the
+      read back; quota used -> the engine's read stays). `saving_budget/plan.py` (`plus` entitlement of shared
+      billing), `GET budget/plan/`; codes `capture_not_allowed`, `plus_required`. Mobile: Diğer > Plus page,
+      "Plus'a özel" dialog on photo / voice, assistant and PDF. The Özet screen itself stays free.
+      Test: `POST billing/dev/entitlements/ {key: plus, days}` (dev only).
+- [ ] Plus purchase: Play subscription (monthly / yearly) + RevenueCat project + webhook
+      `/api/v1/billing/revenuecat/saving/`; mobile: own extension around `purchases_flutter`; price decided then.
 
 ## 🔧 Recurring commands
 ```powershell

@@ -126,6 +126,10 @@ class BudgetService:
         self.statements = Statements(api, "statements/")  # paginated
         self.category_rules = Resource(api, "category-rules/")  # learned merchant -> category; list/delete
 
+    async def plan(self) -> dict:
+        """{"plus", "expires_at", "statement_ai": {limit, used, remaining}, "capture": {allowed, remaining}}"""
+        return await self.api.get(BASE + "plan/")
+
     async def series(self, active: bool = True) -> list:
         """Recurring/installment plans with their next pending occurrence."""
         return await self.api.get(BASE + "series/", params={"active": "true" if active else "false"})

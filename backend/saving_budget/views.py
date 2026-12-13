@@ -282,6 +282,17 @@ def _query_month(request):
     return year, month
 
 
+class PlanView(APIView):
+    """GET: the user's plan (Plus or free), its expiry and the monthly Claude quotas."""
+
+    permission_classes = [IsSavingUser]
+
+    def get(self, request):
+        from . import plan
+
+        return Response(plan.payload(request.user))
+
+
 class SummaryView(APIView):
     """GET ?month=YYYY-MM (default: current month)."""
 
