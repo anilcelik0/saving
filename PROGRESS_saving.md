@@ -10,7 +10,7 @@ Legend: `[x]` done · `[~]` in progress / waiting on user · `[ ]` todo
   then apply for production access (help with Google's questions about the test). Review account `inceleme` exists
   on production. Details: `docs/PLAY_STORE.md`, listing `docs/store/saving/listing.md`.
 - No open issue reports (DB check 2026-12-13: 7 reports, 6 resolved, 1 closed; none since the closed test began).
-- Google sign-in built (2026-12-13), waiting on the Google Cloud setup (user). Plus rules built (2026-12-13); next: Plus purchase (store + RevenueCat), AAB build 2.
+- Google sign-in built (2026-12-13); Google Cloud clients + `.env` done (2026-12-13), phone test next; legal texts not published yet. Plus rules built (2026-12-13); next: Plus purchase (store + RevenueCat), AAB build 2.
 
 ## [~] Statement second read by Claude (statement worker, 2026-12-13)
 A statement the engine can't verify (failed / mismatch) is masked and queued (`StatementAIRead`); the worker on this
@@ -150,16 +150,18 @@ docker compose exec web python manage.py seed_demo_data
 - [x] Long-lived sliding session: access 30 min, refresh 90 days rotated on every refresh;
       refresh checks user/app still active (`AppTokenRefreshSerializer`); daily `flushexpiredtokens` beat task (04:00)
 - [ ] (Later) Test a second ClientApp to verify the cross-app token rejection in practice
-- [~] Google sign-up / sign-in (built 2026-12-13; waits on the Google Cloud clients + `.env`, user):
+- [~] Google sign-up / sign-in (built 2026-12-13; Google Cloud clients + `GOOGLE_OAUTH_CLIENT_IDS` set 2026-12-13):
   - [x] mobile: native account picker through our own Flet extension (`flet-saving-inputs` `GoogleAuth`, Flutter
     `google_sign_in` 7.2.0; Flet's `page.login()` is a browser flow with a poor Android redirect).
-    `screens/google_auth.py`: "Google ile devam et" on the login screen only when the server has a client id
+    `screens/google_auth.py`: Google buttons only when the server has a client id
     (shared `GET auth/google/config/?app=`, added 2026-12-13, public, additive); new account -> consent screen ->
     same token again; logout / account closed -> Google sign-out; Profil shows the Google email or
     "Google hesabını bağla" (POST with bearer -> linked)
   - [x] freeze / delete for Google-only accounts (`has_password` false): confirmed by choosing the Google account
     again (`id_token`); the web page `/account/delete/<app>/` tells them to use the app (shared template note)
-  - [ ] Test APK 6 on the phone once the clients exist
+  - [x] Entry screens (2026-12-13, by request): login = "Google ile devam et" / "E-posta ile devam et" (e-mail
+    form on its own screen) + "Kayıt ol" -> "Google ile kayıt ol" / "E-posta ile kayıt ol" (`screens/auth.py`)
+  - [ ] Test on the phone (new test APK)
   - SHA-1s (2026-12-13): test build `tr.com.appmanager.saving.test` = debug key in the `flet-build-home` volume
     `51:EE:2F:41:8A:36:52:5D:1E:D3:D8:71:AE:DC:1F:54:A0:C0:5E:F6`; upload key
     `0B:94:76:79:4E:63:C8:97:73:5F:06:47:96:12:98:6E:84:BD:B7:42`; Play app signing key: Play Console > App integrity

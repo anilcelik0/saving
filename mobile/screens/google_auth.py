@@ -1,5 +1,5 @@
 """
-Google sign-in: the button on the login screen, the consent step for a new account, linking Google to a password
+Google sign-in: the buttons on the login / sign-up screens, the consent step for a new account, linking Google to a password
 account and the Google confirmation that replaces the password when freezing / deleting a Google-only account.
 The ID token comes from the phone's Credential Manager (own Flet extension); the server verifies it.
 """
@@ -97,18 +97,16 @@ async def _ask_consent(state, token: str):
     ))
 
 
-def login_button(state) -> ft.Control:
-    """Hidden until the server says Google sign-in is on."""
+def google_button(state, label: str = "Google ile devam et") -> ft.Control:
+    """Full-width Google button (sign in, or open an account after the consent step); hidden until the server
+    says Google sign-in is on."""
     page = state.page
     box = ft.Column([], horizontal_alignment=ft.CrossAxisAlignment.STRETCH)
 
     async def load():
         if await client_id(state):
-            box.controls = [
-                ft.Row([ft.Divider(expand=True), ft.Text("veya", size=12), ft.Divider(expand=True)]),
-                ft.OutlinedButton("Google ile devam et", icon=ft.Icons.ACCOUNT_CIRCLE,
-                                  on_click=guarded(page, lambda: sign_in(state))),
-            ]
+            box.controls = [ft.FilledButton(label, icon=ft.Icons.ACCOUNT_CIRCLE, height=52,
+                                            on_click=guarded(page, lambda: sign_in(state)))]
             page.update()
 
     page.run_task(load)

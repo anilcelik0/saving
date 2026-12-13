@@ -3,7 +3,7 @@
 Sistemin uçtan uca akışı. Her faz tamamlandığında bu dosya güncellenir.
 Kesikli çizgili / gri kutular henüz yapılmamış (planlanan) kısımlardır.
 
-**Son güncelleme:** İlk girişte hızlı kurulum, güncel tur; Plus kuralları (asistan, PDF yalnız Plus; fotoğraf/ses ücretsiz ayda 2; Claude ekstre kotası); Google ile giriş (mobil); Claude API: ekstrenin ikinci okuması API ile, fotoğrafla / sesle ekleme; diğer yatırımlar, fonlar, asistan, PDF — 2026-12-13
+**Son güncelleme:** Giriş ekranı: Google / e-posta ile devam et, kayıtta Google ile kayıt ol; İlk girişte hızlı kurulum, güncel tur; Plus kuralları (asistan, PDF yalnız Plus; fotoğraf/ses ücretsiz ayda 2; Claude ekstre kotası); Google ile giriş (mobil); Claude API: ekstrenin ikinci okuması API ile, fotoğrafla / sesle ekleme; diğer yatırımlar, fonlar, asistan, PDF — 2026-12-13
 
 ---
 
@@ -190,10 +190,12 @@ flowchart TD
     TOK -- Evet --> ME[auth/me] --> FIRST{Bu cihazda ilk giriş mi?}
     FIRST -- Hayır --> HOME
     FIRST -- Evet --> SETUP[Hızlı kurulum<br/>hesaplar → maaş (aylık gelir) → ilk kayıt<br/>fotoğraf / ses · ekstre · elle · her adım atlanabilir] --> HINT[+ butonunda tek seferlik ipucu] --> HOME
-    TOK -- Hayır --> LOGIN[Giriş]
-    LOGIN --> REG[Kayıt ol] --> HOME
-    LOGIN --> HOME
-    LOGIN --> GG[Google ile devam et<br/>hesap seçici · auth/google] --> GN{Yeni hesap mı?}
+    TOK -- Hayır --> LOGIN[Giriş<br/>Google ile devam et · E-posta ile devam et]
+    LOGIN --> EM[E-posta + şifre] --> HOME
+    LOGIN --> SU[Kayıt ol<br/>Google ile kayıt ol · E-posta ile kayıt ol]
+    SU --> REG[E-posta ile kayıt formu] --> HOME
+    SU --> GG
+    LOGIN --> GG[Google hesap seçici · auth/google] --> GN{Yeni hesap mı?}
     GN -- Hayır --> HOME
     GN -- Evet --> GC[Metinleri onayla] --> HOME
 
