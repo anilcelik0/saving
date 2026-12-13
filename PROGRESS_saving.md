@@ -100,7 +100,7 @@ audio leaves the phone through us, no extra provider).
       billing), `GET budget/plan/`; codes `capture_not_allowed`, `plus_required`. Mobile: Diğer > Plus page,
       "Plus'a özel" dialog on photo / voice, assistant and PDF. The Özet screen itself stays free.
       Test: `POST billing/dev/entitlements/ {key: plus, days}` (dev only).
-- [~] Plus purchase (built 2026-12-13): Play subscription `plus` (base plans `monthly` 49,99 TL / `yearly` 499 TL)
+- [~] Plus purchase (built 2026-12-13): Play subscription `plus` (base plans `monthly` 59,99 TL / `yearly` 599 TL, KDV dahil)
       through RevenueCat (offering `default`: Monthly + Annual packages, entitlement `plus`); setup steps in
       `docs/PLAY_STORE.md` §10. Server: `plan` payload `store_key` = `SAVING_REVENUECAT_API_KEY` (public SDK key,
       empty = buying off), webhook `billing/revenuecat/saving/` (shared, secret `saving=` in

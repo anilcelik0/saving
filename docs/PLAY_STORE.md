@@ -121,8 +121,8 @@ Play Console > Uygulama içeriği > **Veri güvenliği** formundaki silme sorula
 Play Console > Para kazanma > **Abonelikler** > Abonelik oluştur:
 - Ürün kimliği: **`plus`** · Ad: **Bütçe Defteri Plus**
 - Temel planlar (ikisi de otomatik yenilenen, Türkiye fiyatı, diğer ülkeler Play'in dönüştürmesiyle):
-  - **`monthly`**: 1 ay, **49,99 TL**
-  - **`yearly`**: 1 yıl, **499 TL**
+  - **`monthly`**: 1 ay, **59,99 TL** (KDV dahil; 49,99 + KDV girildi)
+  - **`yearly`**: 1 yıl, **599 TL** (KDV dahil)
 - Avantajlar (mağazada görünen maddeler): Fotoğrafla ve sesle ekleme (ayda 60) · Aylık özet asistanı · PDF rapor ·
   Daha fazla Claude ekstre kontrolü
 - Ürün ekleyebilmek için faturalandırma izni olan bir sürümün (AAB build 2 ve sonrası) bir kanala yüklenmiş olması gerekir.

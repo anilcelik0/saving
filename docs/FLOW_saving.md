@@ -3,7 +3,7 @@
 Sistemin uçtan uca akışı. Her faz tamamlandığında bu dosya güncellenir.
 Kesikli çizgili / gri kutular henüz yapılmamış (planlanan) kısımlardır.
 
-**Son güncelleme:** Plus satın alma (Google Play + RevenueCat, aylık 49,99 / yıllık 499 TL); Giriş ekranı: Google / e-posta ile devam et, kayıtta Google ile kayıt ol; İlk girişte hızlı kurulum, güncel tur; Plus kuralları (asistan, PDF yalnız Plus; fotoğraf/ses ücretsiz ayda 2; Claude ekstre kotası); Google ile giriş (mobil); Claude API: ekstrenin ikinci okuması API ile, fotoğrafla / sesle ekleme; diğer yatırımlar, fonlar, asistan, PDF — 2026-12-13
+**Son güncelleme:** Plus satın alma (Google Play + RevenueCat, aylık 59,99 / yıllık 599 TL); Giriş ekranı: Google / e-posta ile devam et, kayıtta Google ile kayıt ol; İlk girişte hızlı kurulum, güncel tur; Plus kuralları (asistan, PDF yalnız Plus; fotoğraf/ses ücretsiz ayda 2; Claude ekstre kotası); Google ile giriş (mobil); Claude API: ekstrenin ikinci okuması API ile, fotoğrafla / sesle ekleme; diğer yatırımlar, fonlar, asistan, PDF — 2026-12-13
 
 ---
 
