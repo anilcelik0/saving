@@ -116,6 +116,18 @@ class GoogleSignInView(APIView):
                          **issue_tokens(user)})
 
 
+class GoogleConfigView(APIView):
+    """GET ?app=<slug> (public): the app's Google Web client id, "" when Google sign-in is off for it. Lets a client
+    show its Google button only when the server can verify the tokens, without a rebuild."""
+
+    permission_classes = [AllowAny]
+    authentication_classes = []
+
+    def get(self, request):
+        app = ClientApp.objects.filter(slug=request.query_params.get("app", ""), is_active=True).first()
+        return Response({"client_id": (google.client_id(app) or "") if app else ""})
+
+
 class LoginView(PublicAuthView):
     def post(self, request):
         serializer = LoginSerializer(data=request.data, context={"request": request})
