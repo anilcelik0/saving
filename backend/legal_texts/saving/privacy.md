@@ -16,6 +16,7 @@ kişisel verilerinizin nasıl toplandığını, kullanıldığını, saklandığ
 | Güvenlik ve onay kayıtları | IP adresi, oturum bilgileri, metinleri onayladığınız tarih ve cihaz bilgisi | Hesap güvenliği, kötüye kullanımın önlenmesi, yasal yükümlülükler |
 | Fotoğraf ve sesle ekleme (isteğe bağlı) | Çektiğiniz/seçtiğiniz fotoğraf (fiş, fatura, ekran görüntüsü) veya söylediğiniz/yazdığınız cümlenin metni | Hareketleri sizin yerinize hazırlamak |
 | Asistan sohbetleri (isteğe bağlı) | Aylık özet asistanına yazdığınız sorular ve aldığınız yanıtlar | Ay özetinizi yorumlamak, eski sohbetlerinizi göstermek |
+| Plus aboneliği (isteğe bağlı) | Aboneliğinizin durumu, planı (aylık / yıllık), başlangıç ve yenilenme/bitiş tarihi, mağaza işlem kimliği | Plus özelliklerini sunmak, aboneliği doğrulamak |
 | Sorun bildirimleri (isteğe bağlı) | Yazdığınız mesaj; uygulama sürümü, cihaz türü, açık olan ekran ve varsa hata mesajı; eklemeyi seçtiğiniz dosyalar (ekran görüntüsü, ekstre) | Bildirdiğiniz sorunu incelemek ve çözmek |
 
 **Ekstreler:** Ekstrelerden kart numarası, adres veya kimlik bilgisi okunmaz; yalnızca harcama satırları çıkarılır.
@@ -52,6 +53,12 @@ ve e-postanız gönderilmez. Lütfen kart numarası veya kimlik bilgisi görüne
 işlem telefonunuzun ve o hizmetin ayarlarına tabidir. Ses kaydı bize gönderilmez ve saklanmaz, yalnızca ortaya
 çıkan metin gönderilir. Uygulama mikrofon iznini yalnızca siz mikrofon düğmesine dokunduğunuzda kullanır.
 
+**Plus aboneliği:** Plus, Google Play üzerinden satın alınan ve iptal edilene kadar yenilenen bir aboneliktir;
+ödeme ve kart bilgileriniz bize ulaşmaz. Aboneliği doğrulamak ve durumunu takip etmek için **RevenueCat, Inc.**
+(ABD) hizmeti kullanılır; RevenueCat'e hesabınızın rastgele kimliği ve satın alma bilgileri (ürün, tarih, mağaza
+işlem kimliği) iletilir, adınız, e-postanız ve finansal kayıtlarınız iletilmez. Aboneliği Google Play >
+Abonelikler'den iptal edebilirsiniz.
+
 **PDF rapor:** Aylık özet PDF'i istediğiniz anda sunucuda üretilir, saklanmaz; indirme bağlantısı 10 dakika
 geçerlidir.
 
@@ -72,6 +79,7 @@ Uygulamada **reklam, reklam kimliği, konum, rehber, kamera veya analiz/izleme a
 - Ekstre okuyucusunun doğruluğunu ölçmek ve geliştirmek.
 - İstediğinizde aylık özetinizi asistanla yorumlamak.
 - İstediğinizde fotoğraftan veya sesten hareket önerileri hazırlamak.
+- Plus aboneliğinizi doğrulamak ve Plus özelliklerini sunmak.
 - Yasal yükümlülükleri yerine getirmek ve haklarınızla ilgili başvurularınızı yanıtlamak.
 
 Verileriniz pazarlama amacıyla kullanılmaz ve satılmaz; yalnızca 3. bölümde sayılan hizmet sağlayıcılar
@@ -91,6 +99,8 @@ aracılığıyla, bu amaçlarla işlenir.
   (yurt dışına aktarım; ayrıntılar 1. bölümde).
 - Google ile giriş yaparsanız oturum açma Google LLC (ABD) üzerinden yapılır; Google bize yalnızca hesap kimliğinizi,
   e-postanızı ve adınızı iletir. Şifreniz veya Google hesabınızdaki diğer veriler bize ulaşmaz.
+- Plus aboneliği Google Play (Google LLC, ABD) üzerinden satın alınır; abonelik doğrulaması için RevenueCat, Inc.
+  (ABD) hizmeti kullanılır (yurt dışına aktarım; ayrıntılar 1. bölümde).
 - Altın, gümüş ve döviz fiyatları kamuya açık kaynaklardan (TCMB, Altınkaynak) alınır; bu kaynaklara sizinle
   ilgili hiçbir veri gönderilmez.
 - Yasal zorunluluk hâlinde, yalnızca yetkili kamu kurumlarının usulüne uygun talepleri üzerine paylaşım yapılabilir.

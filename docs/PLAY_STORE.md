@@ -51,9 +51,12 @@ kendi girdiği gelir/gider ve birikim kayıtlarını takip eder (bütçe takibi)
 Haber uygulaması: **Hayır** · Sağlık uygulaması: **Hayır** · Devlet uygulaması: **Hayır** ·
 Hassas izinler (konum, SMS, arama kaydı, tüm dosyalara erişim): **Kullanılmıyor** (yalnızca İnternet izni).
 
-**Tacirlik durumu (AB DSA, uygulama düzeyi):** v1 ücretsiz, reklamsız, satın alma yok → **Hayır, satıcı durumum bu
-uygulama için geçerli değil**. Hizmet Şartları URL'si boş (sayfa yok). Pro / ücretli özellik gelince **Evet**'e
-çevrilir (o zaman iletişim bilgileri AEA/BK kullanıcılarına mağazada gösterilir).
+**Tacirlik durumu (AB DSA, uygulama düzeyi):** 2026-12-13'ten itibaren Plus aboneliği satılıyor → **Evet, bu
+uygulama için tacirim** (v1'de "Hayır" seçilmişti; Plus ile birlikte değiştirilmeli). İletişim bilgileri (adres,
+telefon, e-posta) ödeme profilinden gelir ve AEA/BK kullanıcılarına mağazada gösterilir.
+
+**Uygulamanın fiyatı:** Ücretsiz kalır (ücretsiz uygulama ücretliye çevrilemez; gerek de yok). Plus, uygulama içi
+abonelik olarak satılır; mağaza sayfasında "Uygulama içi satın alma" ibaresi ürün eklenince kendiliğinden çıkar.
 
 ## 8. Veri güvenliği (Data safety)
 
@@ -73,12 +76,15 @@ tanımına göre "paylaşım" sayılmaz). Tüm satırlarda: **Toplanır · Payla
 | Kişisel bilgiler > **Ad** | İsteğe bağlı | Hesap yönetimi |
 | Kişisel bilgiler > **E-posta adresi** | Zorunlu | Hesap yönetimi |
 | Kişisel bilgiler > **Kullanıcı kimlikleri** (kullanıcı adı) | Zorunlu | Hesap yönetimi, Uygulama işlevselliği |
-| Finansal bilgiler > **Satın alma geçmişi** (harcama kayıtları, ekstre satırları) | Zorunlu | Uygulama işlevselliği |
+| Finansal bilgiler > **Satın alma geçmişi** (harcama kayıtları, ekstre satırları; Plus aboneliğinin durumu ve tarihleri) | Zorunlu | Uygulama işlevselliği, Hesap yönetimi |
 | Finansal bilgiler > **Diğer finansal bilgiler** (hesap bakiyeleri, gelir, yatırım/mevduat kayıtları) | Zorunlu | Uygulama işlevselliği |
 | Dosyalar ve dokümanlar > **Dosyalar ve dokümanlar** (yüklenen ekstre: işlendikten sonra silinir; sorun bildirimine onayla eklenen ekstre/ekran görüntüsü: en geç 30 gün) | İsteğe bağlı | Uygulama işlevselliği |
-| Fotoğraflar ve videolar > **Fotoğraflar** (sorun bildirimine kullanıcının eklediği ekran görüntüsü: en geç 30 gün) | İsteğe bağlı | Uygulama işlevselliği |
+| Fotoğraflar ve videolar > **Fotoğraflar** (fotoğrafla eklemede fiş/fatura: okunduktan sonra silinir; sorun bildirimine eklenen ekran görüntüsü: en geç 30 gün) | İsteğe bağlı | Uygulama işlevselliği |
 | Uygulama etkinliği > **Diğer kullanıcı tarafından oluşturulan içerik** (sorun bildirimi mesajları) | İsteğe bağlı | Uygulama işlevselliği |
 | Uygulama bilgileri ve performansı > **Diğer uygulama performans verileri** (yalnızca bildirimle: sürüm, cihaz türü, açık ekran, hata mesajı) | İsteğe bağlı | Uygulama işlevselliği |
+
+RevenueCat (abonelik doğrulama) ve Anthropic (yapay zekâ okumaları) bizim adımıza veri işleyen hizmet
+sağlayıcılarıdır; Google'ın tanımına göre "paylaşım" sayılmaz.
 
 **Toplanmayanlar:** konum, kişiler, video, ses, takvim, SMS/arama,
 sağlık, analiz/izleme, web geçmişi, cihaz/reklam kimliği, kilitlenme günlükleri.
@@ -110,3 +116,22 @@ Play Console > Uygulama içeriği > **Veri güvenliği** formundaki silme sorula
   kontrol edilmesi önerilir.
 - Derlenmiş uygulama fontu hiçbir zaman internetten indirmez: `mobile/assets/fonts/Inter.ttf` varsa onu, yoksa
   telefonun sistem fontunu kullanır (kullanıcının IP adresi üçüncü tarafa gitmez).
+
+## 10. Plus aboneliği (2026-12-13)
+Play Console > Para kazanma > **Abonelikler** > Abonelik oluştur:
+- Ürün kimliği: **`plus`** · Ad: **Bütçe Defteri Plus**
+- Temel planlar (ikisi de otomatik yenilenen, Türkiye fiyatı, diğer ülkeler Play'in dönüştürmesiyle):
+  - **`monthly`**: 1 ay, **49,99 TL**
+  - **`yearly`**: 1 yıl, **499 TL**
+- Avantajlar (mağazada görünen maddeler): Fotoğrafla ve sesle ekleme (ayda 60) · Aylık özet asistanı · PDF rapor ·
+  Daha fazla Claude ekstre kontrolü
+- Ürün ekleyebilmek için faturalandırma izni olan bir sürümün (AAB build 2 ve sonrası) bir kanala yüklenmiş olması gerekir.
+
+RevenueCat (app.revenuecat.com):
+- Proje "Bütçe Defteri" > Google Play uygulaması, paket `tr.com.appmanager.saving`; Play hizmet hesabı JSON'u
+  (RevenueCat'in rehberindeki gibi, Play Console > Kullanıcılar ve izinler'den finans yetkisiyle davet)
+- Entitlement **`plus`**; ürünler `plus:monthly` ve `plus:yearly` bu entitlement'a bağlı
+- Offering **`default`** (current): **Monthly** paketi = `plus:monthly`, **Annual** paketi = `plus:yearly`
+- Webhook: `https://appmanager.com.tr/api/v1/billing/revenuecat/saving/`, Authorization değeri =
+  `.env` `BILLING_REVENUECAT_WEBHOOK_SECRETS` içindeki `saving=...`
+- Uygulamanın genel SDK anahtarı (`goog_...`) → `.env` `SAVING_REVENUECAT_API_KEY` (APK'ya gömülmez, sunucu verir)

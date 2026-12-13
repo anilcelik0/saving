@@ -10,7 +10,7 @@ Legend: `[x]` done · `[~]` in progress / waiting on user · `[ ]` todo
   then apply for production access (help with Google's questions about the test). Review account `inceleme` exists
   on production. Details: `docs/PLAY_STORE.md`, listing `docs/store/saving/listing.md`.
 - No open issue reports (DB check 2026-12-13: 7 reports, 6 resolved, 1 closed; none since the closed test began).
-- Google sign-in built (2026-12-13); Google Cloud clients + `.env` done (2026-12-13), phone test next; privacy / KVKK v2 published. Plus rules built (2026-12-13); next: Plus purchase (store + RevenueCat), AAB build 2.
+- Google sign-in built (2026-12-13); Google Cloud clients + `.env` done (2026-12-13), phone test next; privacy / KVKK v2 published. Plus rules + purchase built (2026-12-13); next: AAB build 2, Play products, RevenueCat setup.
 
 ## [~] Statement second read by Claude (statement worker, 2026-12-13)
 A statement the engine can't verify (failed / mismatch) is masked and queued (`StatementAIRead`); the worker on this
@@ -100,7 +100,16 @@ audio leaves the phone through us, no extra provider).
       billing), `GET budget/plan/`; codes `capture_not_allowed`, `plus_required`. Mobile: Diğer > Plus page,
       "Plus'a özel" dialog on photo / voice, assistant and PDF. The Özet screen itself stays free.
       Test: `POST billing/dev/entitlements/ {key: plus, days}` (dev only).
-- [ ] Plus purchase: Play subscription (monthly / yearly) + RevenueCat project + webhook
+- [~] Plus purchase (built 2026-12-13): Play subscription `plus` (base plans `monthly` 49,99 TL / `yearly` 499 TL)
+      through RevenueCat (offering `default`: Monthly + Annual packages, entitlement `plus`); setup steps in
+      `docs/PLAY_STORE.md` §10. Server: `plan` payload `store_key` = `SAVING_REVENUECAT_API_KEY` (public SDK key,
+      empty = buying off), webhook `billing/revenuecat/saving/` (shared, secret `saving=` in
+      `BILLING_REVENUECAT_WEBHOOK_SECRETS`). Mobile: extension `Store` service (`purchases_flutter` 12.1.0;
+      app user id = server user id), Plus page: yearly / monthly choice with store prices, buy -> waits for the
+      webhook (plan polled ~40 s), restore, "Aboneliği Google Play'de yönet" for members.
+      Privacy / KVKK: Plus + RevenueCat added (v3, not published yet). Play: DSA trader status -> Evet.
+      [ ] AAB build 2 uploaded (needed before products can be created) · [ ] Play products · [ ] RevenueCat project,
+      key + webhook secret in `.env` · [ ] test purchase (license tester) · [ ] publish legal texts v3
       `/api/v1/billing/revenuecat/saving/`; mobile: own extension around `purchases_flutter`; price decided then.
 
 ## 🔧 Recurring commands

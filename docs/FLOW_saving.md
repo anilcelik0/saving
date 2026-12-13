@@ -3,7 +3,7 @@
 Sistemin uçtan uca akışı. Her faz tamamlandığında bu dosya güncellenir.
 Kesikli çizgili / gri kutular henüz yapılmamış (planlanan) kısımlardır.
 
-**Son güncelleme:** Giriş ekranı: Google / e-posta ile devam et, kayıtta Google ile kayıt ol; İlk girişte hızlı kurulum, güncel tur; Plus kuralları (asistan, PDF yalnız Plus; fotoğraf/ses ücretsiz ayda 2; Claude ekstre kotası); Google ile giriş (mobil); Claude API: ekstrenin ikinci okuması API ile, fotoğrafla / sesle ekleme; diğer yatırımlar, fonlar, asistan, PDF — 2026-12-13
+**Son güncelleme:** Plus satın alma (Google Play + RevenueCat, aylık 49,99 / yıllık 499 TL); Giriş ekranı: Google / e-posta ile devam et, kayıtta Google ile kayıt ol; İlk girişte hızlı kurulum, güncel tur; Plus kuralları (asistan, PDF yalnız Plus; fotoğraf/ses ücretsiz ayda 2; Claude ekstre kotası); Google ile giriş (mobil); Claude API: ekstrenin ikinci okuması API ile, fotoğrafla / sesle ekleme; diğer yatırımlar, fonlar, asistan, PDF — 2026-12-13
 
 ---
 
@@ -229,7 +229,8 @@ flowchart TD
     INVS --> DH[Geçmiş mevduatlar]
     INVS --> MAN[Diğer yatırım detayı<br/>para ekle / çek · değer güncelle]
     INVS --> FND[Fonlarım<br/>hedef · ilerleme · TL ve varlık ekle / çıkar]
-    HOME --> PLS[Diğer > Plus<br/>plan, kalan haklar · satın alma: mağaza entegrasyonuyla]
+    HOME --> PLS[Diğer > Plus<br/>plan, kalan haklar · yıllık / aylık seç]
+    PLS --> BUY[Google Play aboneliği · RevenueCat] --> WH[RevenueCat webhook → sunucu: plus hakkı] --> PLS
     HOME --> ASI[Plus · Özet > Asistana yorumlat<br/>serbest soru + öneriler · aylık limit · eski sohbetler]
     HOME --> PDF[Plus · Özet > PDF rapor<br/>10 dk imzalı bağlantı → tarayıcı]
     HOME --> CAPP[+ > Fotoğrafla ekle · ücretsiz ayda 2, Plus 60<br/>kamera / galeri → telefonda küçültülür]

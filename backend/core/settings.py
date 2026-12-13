@@ -283,6 +283,8 @@ CAPTURE_AI_MODEL = env("CAPTURE_AI_MODEL", default="claude-sonnet-5-5")
 CAPTURE_AI_EFFORT = env("CAPTURE_AI_EFFORT", default="low")
 CAPTURE_AI_MONTHLY_LIMIT = env.int("CAPTURE_AI_MONTHLY_LIMIT", default=60)  # Plus
 CAPTURE_AI_FREE_MONTHLY_LIMIT = env.int("CAPTURE_AI_FREE_MONTHLY_LIMIT", default=2)
+# Plus purchase in the Saving app: RevenueCat public Android SDK key ("goog_..."); empty = buying is off
+SAVING_REVENUECAT_API_KEY = env("SAVING_REVENUECAT_API_KEY", default="")
 CAPTURE_MAX_IMAGE_MB = 8
 # Issue reports ("Sorun bildir"): attachment limits; files are deleted when the report is resolved/closed
 # or after the retention period (support.tasks.purge_issue_attachments). nginx body limit: 20 MB.

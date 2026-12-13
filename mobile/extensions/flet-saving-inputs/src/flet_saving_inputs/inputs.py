@@ -79,3 +79,21 @@ class GoogleAuth(Service):
     async def sign_out(self, server_client_id: Optional[str] = None) -> None:
         """After logout / deletion: the next sign-in shows the picker again."""
         await self._invoke_method("sign_out", {"server_client_id": server_client_id}, timeout=30)
+
+
+@control("Store")
+class Store(Service):
+    """Google Play subscriptions through RevenueCat (api_key = RevenueCat public SDK key, user_id = server user id)."""
+
+    async def plans(self, api_key: str, user_id: str) -> dict:
+        """{"monthly": {"price": ...}, "annual": {"price": ...}}; a plan is missing when not set up."""
+        return await self._invoke_method("plans", {"api_key": api_key, "user_id": user_id}, timeout=60) or {}
+
+    async def buy(self, api_key: str, user_id: str, plan: str) -> dict:
+        """plan = "monthly" | "annual" -> {"ok": True} | {"cancelled": True} | {"error": code, "message": ...}."""
+        return await self._invoke_method("buy", {"api_key": api_key, "user_id": user_id, "plan": plan},
+                                         timeout=600) or {}
+
+    async def restore(self, api_key: str, user_id: str) -> dict:
+        """{"plus": bool} | {"error": ...}."""
+        return await self._invoke_method("restore", {"api_key": api_key, "user_id": user_id}, timeout=120) or {}

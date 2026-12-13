@@ -18,6 +18,7 @@ kapsamında işlenen kişisel verileriniz hakkında sizi bilgilendirmek isteriz.
   telefon ve e-posta çıkarılmış; işlem tarihleri, tutarlar ve açıklamalar) ve okuma sonuçları; aylık özet
   asistanına yazdığınız sorular ve aldığınız yanıtlar; fotoğrafla / sesle eklemede gönderdiğiniz fotoğraf (okunduktan
   sonra silinir) ve söylediğiniz cümlenin metni
+- **Abonelik (isteğe bağlı):** Plus aboneliğinin durumu, planı, tarihleri ve mağaza işlem kimliği
 - **İşlem güvenliği:** şifre (tek yönlü şifrelenmiş), IP adresi, oturum bilgileri, onay kayıtları (tarih, cihaz)
 
 ## 3. İşleme amaçları
@@ -29,6 +30,7 @@ kapsamında işlenen kişisel verileriniz hakkında sizi bilgilendirmek isteriz.
   ölçülmesi ve geliştirilmesi
 - Talep etmeniz hâlinde aylık özetinizin yapay zekâ asistanıyla yorumlanması ve fotoğraftan / sesten hareket
   önerisi hazırlanması
+- Plus aboneliğinin doğrulanması ve Plus özelliklerinin sunulması
 - Yasal yükümlülüklerin yerine getirilmesi, ilgili kişi başvurularının yanıtlanması
 
 ## 4. Hukuki sebepler ve toplama yöntemi
@@ -56,6 +58,9 @@ işlenir:
   kaydı tarafımıza ulaşmaz.
 - Google ile giriş yapmayı seçerseniz kimlik doğrulama Google LLC (ABD) tarafından yapılır; Google bize hesap kimliğinizi,
   e-postanızı ve adınızı iletir.
+- Plus satın alırsanız ödeme Google Play (Google LLC, ABD) üzerinden alınır, ödeme bilgileriniz tarafımıza ulaşmaz;
+  aboneliğin doğrulanması için hesabınızın rastgele kimliği ve satın alma bilgileri RevenueCat, Inc.'e (ABD) KVKK'nın
+  9. maddesi kapsamında aktarılır.
 - Kanunen yetkili kamu kurum ve kuruluşlarına, yalnızca hukuki yükümlülük kapsamında ve talep üzerine aktarım
   yapılabilir.
 

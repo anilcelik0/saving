@@ -58,4 +58,6 @@ def payload(user) -> dict:
         "expires_at": ent.expires_at if ent else None,
         "statement_ai": {"limit": limit, "used": used, "remaining": max(limit - used, 0)},
         "capture": {"limit": capture.limit(user), "remaining": capture.remaining(user)},
+        # RevenueCat public SDK key (not a secret); "" = buying is off in the app
+        "store_key": settings.SAVING_REVENUECAT_API_KEY,
     }
