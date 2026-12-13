@@ -2,6 +2,7 @@
 Two Flet services backed by Flutter plugins (Dart side in src/flutter/flet_saving_inputs):
 - SpeechInput: the phone's own speech recognition (speech_to_text); audio never leaves the device here.
 - ImageCapture: a photo from the camera or the gallery (image_picker), resized on the phone; returns a file path.
+- GoogleAuth: Google ID tokens through Android's Credential Manager (google_sign_in), checked by the server.
 """
 
 from dataclasses import dataclass
@@ -63,3 +64,18 @@ class ImageCapture(Service):
         """
         return await self._invoke_method(
             "pick", {"source": source, "max_width": max_width, "quality": quality}, timeout=600)
+
+
+@control("GoogleAuth")
+class GoogleAuth(Service):
+    async def quiet(self, server_client_id: str) -> Optional[str]:
+        """A returning user's ID token without a tap; None when there is nothing to offer."""
+        return await self._invoke_method("quiet", {"server_client_id": server_client_id}, timeout=60)
+
+    async def pick(self, server_client_id: str) -> dict:
+        """The account picker: {"token": ...} | {"cancelled": True} | {"error": code, "message": ...}."""
+        return await self._invoke_method("pick", {"server_client_id": server_client_id}, timeout=300)
+
+    async def sign_out(self, server_client_id: Optional[str] = None) -> None:
+        """After logout / deletion: the next sign-in shows the picker again."""
+        await self._invoke_method("sign_out", {"server_client_id": server_client_id}, timeout=30)

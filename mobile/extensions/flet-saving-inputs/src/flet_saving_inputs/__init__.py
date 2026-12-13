@@ -1,3 +1,3 @@
-from flet_saving_inputs.inputs import ImageCapture, SpeechInput, SpeechResultEvent, SpeechStatusEvent
+from flet_saving_inputs.inputs import GoogleAuth, ImageCapture, SpeechInput, SpeechResultEvent, SpeechStatusEvent
 
-__all__ = ["ImageCapture", "SpeechInput", "SpeechResultEvent", "SpeechStatusEvent"]
+__all__ = ["GoogleAuth", "ImageCapture", "SpeechInput", "SpeechResultEvent", "SpeechStatusEvent"]

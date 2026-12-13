@@ -21,16 +21,33 @@ class AuthService:
         await self.api.tokens.save(data["access"], data["refresh"])
         return data["user"]
 
+    # ---- Google sign-in
+    async def google_config(self) -> str:
+        """The app's Google Web client id; "" when Google sign-in is off on the server."""
+        data = await self.api.request("GET", "auth/google/config/", params={"app": APP_SLUG}, auth=False)
+        return data.get("client_id") or ""
+
+    async def google(self, id_token: str, accepted_documents: list | None = None, link: bool = False) -> dict:
+        """Log in / create an account with a Google ID token; link=True adds Google to the signed-in account.
+        409 consent_required: a new account, send again with the accepted document ids."""
+        body = {"app": APP_SLUG, "id_token": id_token}
+        if accepted_documents is not None:
+            body["accepted_documents"] = accepted_documents
+        data = await self.api.post("auth/google/", body, auth=link)
+        await self.api.tokens.save(data["access"], data["refresh"])
+        return data
+
     async def me(self) -> dict:
         return await self.api.get("auth/me/")
 
     # ---- account lifecycle (password re-entered; the server signs out every device)
-    async def deactivate(self, password: str) -> dict:
-        return await self.api.post("auth/account/deactivate/", {"password": password})
+    # (an account without a password confirms with a fresh Google ID token instead)
+    async def deactivate(self, password: str = "", id_token: str = "") -> dict:
+        return await self.api.post("auth/account/deactivate/", {"password": password, "id_token": id_token})
 
-    async def request_deletion(self, password: str) -> dict:
+    async def request_deletion(self, password: str = "", id_token: str = "") -> dict:
         """Account is locked now and deleted after 30 days (user["delete_after"])."""
-        return await self.api.post("auth/account/delete/", {"password": password})
+        return await self.api.post("auth/account/delete/", {"password": password, "id_token": id_token})
 
     async def reactivate(self) -> dict:
         """Reopen a frozen account / cancel a pending deletion."""

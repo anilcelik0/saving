@@ -3,7 +3,7 @@
 Sistemin uçtan uca akışı. Her faz tamamlandığında bu dosya güncellenir.
 Kesikli çizgili / gri kutular henüz yapılmamış (planlanan) kısımlardır.
 
-**Son güncelleme:** Claude API: ekstrenin ikinci okuması API ile, fotoğrafla / sesle ekleme; diğer yatırımlar, fonlar, asistan, PDF — 2026-12-13
+**Son güncelleme:** Google ile giriş (mobil); Claude API: ekstrenin ikinci okuması API ile, fotoğrafla / sesle ekleme; diğer yatırımlar, fonlar, asistan, PDF — 2026-12-13
 
 ---
 
@@ -191,6 +191,9 @@ flowchart TD
     TOK -- Hayır --> LOGIN[Giriş]
     LOGIN --> REG[Kayıt ol] --> HOME
     LOGIN --> HOME
+    LOGIN --> GG[Google ile devam et<br/>hesap seçici · auth/google] --> GN{Yeni hesap mı?}
+    GN -- Hayır --> HOME
+    GN -- Evet --> GC[Metinleri onayla] --> HOME
 
     HOME[Ana ekran<br/>alt menü + ortada + butonu<br/>açık/koyu tema telefona uyar] --> S[Özet<br/>bakiye + tahmin · gelir/gider<br/>harcama halkası · 6 ay çubuk<br/>net varlık çizgisi · yaklaşan ödemeler]
     HOME --> PLUS[+ menüsü<br/>gelir/gider · ekstre yükle<br/>altın/döviz · vadeli mevduat · hesap]

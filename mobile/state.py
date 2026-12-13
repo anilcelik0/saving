@@ -54,13 +54,19 @@ class AppState:
         await self.enter_app()
 
     async def logout(self):
+        from screens.google_auth import sign_out
+
         await self.auth.logout()
+        await sign_out(self)
         self.user = None
         self.show_login()
 
     async def end_session(self, message: str):
         """After freezing / requesting deletion: the server already revoked the sessions; forget them here."""
+        from screens.google_auth import sign_out
+
         await self.api.tokens.clear()
+        await sign_out(self)
         self.user = None
         self.show_login(message=message, error=False)
 

@@ -10,7 +10,7 @@ kişisel verilerinizin nasıl toplandığını, kullanıldığını, saklandığ
 
 | Veri | Örnek | Neden |
 |---|---|---|
-| Hesap bilgileri | Kullanıcı adı, e-posta, ad, soyad, şifre (yalnızca tek yönlü şifrelenmiş hâli) | Hesabınızı oluşturmak, giriş yapmanızı sağlamak |
+| Hesap bilgileri | Kullanıcı adı, e-posta, ad, soyad, şifre (yalnızca tek yönlü şifrelenmiş hâli); Google ile girişte Google hesap kimliğiniz ve e-postanız | Hesabınızı oluşturmak, giriş yapmanızı sağlamak |
 | Finansal kayıtlar | Hesap adları ve bakiyeleri, gelir/gider kayıtları, kategoriler, düzenli ve taksitli ödemeler, yatırım, vadeli mevduat, fon ve diğer yatırım kayıtları | Bütçe, raporlama ve yatırım takibi özelliklerini sunmak |
 | Banka/kart ekstreleri | Yüklediğiniz PDF/Excel dosyası; içinden çıkarılan tarih, açıklama ve tutar satırları | Hareketleri sizin yerinize içe aktarmak |
 | Güvenlik ve onay kayıtları | IP adresi, oturum bilgileri, metinleri onayladığınız tarih ve cihaz bilgisi | Hesap güvenliği, kötüye kullanımın önlenmesi, yasal yükümlülükler |
@@ -89,6 +89,8 @@ aracılığıyla, bu amaçlarla işlenir.
   (yurt dışına aktarım; ayrıntılar 1. bölümde).
 - Fotoğrafla / sesle eklemede gönderdiğiniz fotoğraf veya metin, hareket önerisi için aynı hizmete gönderilir
   (yurt dışına aktarım; ayrıntılar 1. bölümde).
+- Google ile giriş yaparsanız oturum açma Google LLC (ABD) üzerinden yapılır; Google bize yalnızca hesap kimliğinizi,
+  e-postanızı ve adınızı iletir. Şifreniz veya Google hesabınızdaki diğer veriler bize ulaşmaz.
 - Altın, gümüş ve döviz fiyatları kamuya açık kaynaklardan (TCMB, Altınkaynak) alınır; bu kaynaklara sizinle
   ilgili hiçbir veri gönderilmez.
 - Yasal zorunluluk hâlinde, yalnızca yetkili kamu kurumlarının usulüne uygun talepleri üzerine paylaşım yapılabilir.

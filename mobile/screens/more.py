@@ -404,8 +404,27 @@ def profile_form(state, on_saved) -> ft.View:
         state.router.pop()
         await on_saved()
 
+    google_box = ft.Column([])
+
+    async def load_google():
+        from .google_auth import client_id, link
+
+        if u.get("google_email"):
+            google_box.controls = [field("Google hesabı", muted(u["google_email"], size=14))]
+        elif await client_id(state):
+            async def do_link():
+                await link(state)
+                google_box.controls = [field("Google hesabı", muted(state.user.get("google_email") or "", size=14))]
+                state.page.update()
+
+            google_box.controls = [ft.OutlinedButton("Google hesabını bağla", icon=ft.Icons.ACCOUNT_CIRCLE,
+                                                     on_click=guarded(state.page, do_link))]
+        state.page.update()
+
+    state.page.run_task(guarded(state.page, load_google))
     return QuickForm(state, "/profile", [
         hero(u.get("email", ""), text_badge(initials, CHART[0], size=64), muted(u.get("username", ""), size=13)),
         field("Ad", first_name),
         field("Soyad", last_name),
+        google_box,
     ], on_save=save, title="Profil").view

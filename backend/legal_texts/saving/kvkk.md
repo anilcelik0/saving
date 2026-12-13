@@ -9,6 +9,7 @@ kapsamında işlenen kişisel verileriniz hakkında sizi bilgilendirmek isteriz.
 ## 2. İşlenen kişisel veriler
 - **Kimlik:** ad, soyad, kullanıcı adı
 - **İletişim:** e-posta adresi
+- **Google ile giriş (isteğe bağlı):** Google hesap kimliği, e-posta, ad
 - **Finansal:** hesap adları ve bakiyeleri, gelir/gider kayıtları, kategoriler, düzenli/taksitli ödemeler,
   yatırım, vadeli mevduat, fon ve diğer yatırım kayıtları, yüklediğiniz ekstrelerden çıkarılan harcama satırları
 - **Müşteri işlem:** yüklenen ekstre dosyası (yalnızca işlenir, işlendikten sonra silinir; kart numarası okunmaz);
@@ -53,6 +54,8 @@ işlenir:
 - Fotoğrafla / sesle eklemede fotoğraf veya söylediğiniz cümlenin metni, kategori adlarınızla birlikte aynı
   sağlayıcıya aynı kapsamda aktarılır. Sesin yazıya çevrilmesi telefonunuzun ses tanıma hizmetinde yapılır; ses
   kaydı tarafımıza ulaşmaz.
+- Google ile giriş yapmayı seçerseniz kimlik doğrulama Google LLC (ABD) tarafından yapılır; Google bize hesap kimliğinizi,
+  e-postanızı ve adınızı iletir.
 - Kanunen yetkili kamu kurum ve kuruluşlarına, yalnızca hukuki yükümlülük kapsamında ve talep üzerine aktarım
   yapılabilir.
 

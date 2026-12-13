@@ -1,5 +1,6 @@
 import flet as ft
 
+from .google_auth import login_button
 from .legal import AcceptanceList, document_view
 from .ui import FormError, guarded, text_field
 
@@ -34,6 +35,7 @@ def login_view(state) -> ft.View:
             identifier,
             password,
             ft.FilledButton("Giriş yap", on_click=handler),
+            login_button(state),
             ft.TextButton("Hesabın yok mu? Kayıt ol", on_click=lambda e: state.router.push(register_view(state))),
             _legal_links(state),
         ],

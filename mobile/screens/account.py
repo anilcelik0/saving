@@ -40,6 +40,7 @@ def _points(lines):
 def close_account_form(state, mode: str) -> ft.View:
     """mode: "deactivate" (freeze) or "delete" (deletion after 30 days)."""
     cfg = MODES[mode]
+    has_password = (state.user or {}).get("has_password", True)
     password = ft.TextField(label="Şifren", password=True, can_reveal_password=True)
     confirm = ft.Checkbox(value=False)
     icon, color = cfg["icon"]
@@ -47,21 +48,30 @@ def close_account_form(state, mode: str) -> ft.View:
     async def save():
         if not confirm.value:
             raise FormError("Devam etmek için onay kutusunu işaretleyin.")
-        if not password.value:
+        secret = {"password": password.value}
+        if not has_password:  # Google-only account: confirm with a fresh Google sign-in
+            from .google_auth import pick_token
+
+            token = await pick_token(state)
+            if not token:
+                return
+            secret = {"id_token": token}
+        elif not password.value:
             raise FormError("Onaylamak için şifrenizi girin.")
         if mode == "delete":
-            user = await state.auth.request_deletion(password.value)
+            user = await state.auth.request_deletion(**secret)
             message = (f"Silme talebin alındı. Hesabın {fmt_date(user['delete_after'])} tarihinde silinecek; "
                        "bu tarihe kadar giriş yaparak iptal edebilirsin.")
         else:
-            await state.auth.deactivate(password.value)
+            await state.auth.deactivate(**secret)
             message = "Hesabın donduruldu. Tekrar giriş yaparak yeniden açabilirsin."
         await state.end_session(message)
 
     body = [
         ft.Row([icon_badge(icon, color, size=56)]),
         card(_points(cfg["points"])),
-        field("Onaylamak için şifreni gir", password),
+        field("Onaylamak için şifreni gir", password) if has_password
+        else muted("Onaylamak için Google hesabını yeniden seçeceksin.", size=13),
         ft.Row([confirm, ft.Container(ft.Text(cfg["confirm"], size=13), expand=True, padding=ft.Padding.only(top=10))],
                vertical_alignment=ft.CrossAxisAlignment.START, spacing=4),
     ]
