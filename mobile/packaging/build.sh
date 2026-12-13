@@ -3,7 +3,7 @@
 # Usage: build-app apk|aab <build-number> [extra flet build args...]
 set -eu
 target="${1:-apk}"; number="${2:-1}"; shift 2 || true
-version=$(sed -n 's/^version = "\(.*\)"/\1/p' /src/pyproject.toml | head -1)
+version=$(sed -n 's/^version = "\(.*\)"/\1/p' /src/pyproject.toml | head -1 | tr -d '\r')
 
 # Fresh copy of the sources: no Windows venv, earlier build output or local dev config.
 rsync -a --delete --exclude .venv --exclude build --exclude dist --exclude storage --exclude __pycache__ \
