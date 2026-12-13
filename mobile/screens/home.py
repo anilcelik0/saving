@@ -32,12 +32,8 @@ class HomeScreen:
         self.view = ft.View(
             route="/",
             controls=[ft.SafeArea(ft.Column([
-                ft.Container(ft.Row([
-                    ft.Container(self.title, expand=True),
-                    # testing phase: a problem can be reported from every tab
-                    ft.IconButton(ft.Icons.BUG_REPORT_OUTLINED, tooltip="Sorun bildir", icon_color=MUTED,
-                                  on_click=lambda e: state.open_report()),
-                ]), padding=ft.Padding.only(left=20, right=8, top=12, bottom=4)),
+                ft.Container(self.title, height=48, alignment=ft.Alignment.CENTER_LEFT,
+                             padding=ft.Padding.only(left=20, right=20), margin=ft.Margin.only(top=12, bottom=4)),
                 self.body,
             ], spacing=0, expand=True), expand=True)],
             padding=0,
