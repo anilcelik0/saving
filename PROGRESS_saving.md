@@ -10,7 +10,7 @@ Legend: `[x]` done · `[~]` in progress / waiting on user · `[ ]` todo
   then apply for production access (help with Google's questions about the test). Review account `inceleme` exists
   on production. Details: `docs/PLAY_STORE.md`, listing `docs/store/saving/listing.md`.
 - No open issue reports (DB check 2026-12-13: 7 reports, 6 resolved, 1 closed; none since the closed test began).
-- Google sign-in built (2026-12-13); Google Cloud clients + `.env` done (2026-12-13), phone test next; legal texts not published yet. Plus rules built (2026-12-13); next: Plus purchase (store + RevenueCat), AAB build 2.
+- Google sign-in built (2026-12-13); Google Cloud clients + `.env` done (2026-12-13), phone test next; privacy / KVKK v2 published. Plus rules built (2026-12-13); next: Plus purchase (store + RevenueCat), AAB build 2.
 
 ## [~] Statement second read by Claude (statement worker, 2026-12-13)
 A statement the engine can't verify (failed / mismatch) is masked and queued (`StatementAIRead`); the worker on this
@@ -171,7 +171,7 @@ docker compose exec web python manage.py seed_demo_data
   - Google Cloud OAuth clients (user): Web + Android (package `tr.com.appmanager.saving`, SHA-1 of the upload key
     for sideloaded builds and of the Play app signing key from Play Console > App integrity)
   - account delete / freeze for Google-only users without a password (app + web page `/account/delete/saving/`)
-  - [x] privacy / KVKK text: Google sign-in added; [ ] publish (`publish_legal_documents saving`, user)
+  - [x] privacy / KVKK text: Google sign-in added; published v2 (2026-12-13)
 
 ## Phase 2: saving_budget ✅
 ### 2a: Core budget — single Transaction model (redesign 2026-11-09)
