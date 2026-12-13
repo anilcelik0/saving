@@ -1,10 +1,14 @@
 import asyncio
+from collections import defaultdict
+from datetime import date
+from decimal import Decimal
 
 import flet as ft
 
 from .choices import label
 from .transactions import account_options, category_options
-from .theme import EXPENSE, INCOME, MUTED, grouped, icon_badge
+from .theme import (ACCENT, CARD, CHART, EXPENSE, INCOME, MUTED, card, dot, donut, grouped, grouped_bars, icon_badge,
+                    muted, section)
 from .ui import FormError, confirm, dropdown, dropdown_value, empty_text, fmt_date, fmt_money, guarded, toast
 
 GENERIC_WARNING = "Banka ya da tablo başlığı tanınamadı; satırlar otomatik algılandı. Satırları kontrol edin."
@@ -19,6 +23,7 @@ SKIP_REASONS = {
     "user": "Aktarılmayacak",
 }
 POLL_SECONDS, POLL_LIMIT = 1.5, 60
+CHART_SLICES = 6  # largest categories on the ring; the rest is "Diğer"
 EXCEL_HINT = ("İpucu: bankanızın internet / mobil şubesinden ekstreyi Excel (.xlsx) olarak indirip yüklerseniz "
               "genellikle daha güvenilir okunur.")
 
@@ -147,7 +152,10 @@ class StatementReview:
         self.excel_hint = ft.Text(EXCEL_HINT, size=12, color=MUTED, visible=False)
         self.only_flagged = ft.Switch(label="Yalnızca kontrol gereken satırlar", value=False, visible=False,
                                       on_change=lambda e: self._render())
-        self.list = ft.ListView(expand=True)
+        self.mode = "chart"  # chart | lines
+        self.category_filter = None  # (category id, name) chosen on the chart
+        self.tabs = ft.Container(visible=False, padding=ft.Padding.only(top=8))
+        self.list = ft.ListView(expand=True, spacing=12, padding=ft.Padding.symmetric(horizontal=16, vertical=8))
         self.confirm_button = ft.FilledButton("Aktar", visible=False, on_click=guarded(self.page, self._confirm))
         self.delete_after = ft.Checkbox(
             label="Aktardıktan sonra ekstre bilgilerini sil (harcamalar kalır)", value=True, visible=False,
@@ -160,7 +168,7 @@ class StatementReview:
             appbar=ft.AppBar(title=ft.Text("Ekstre önizleme"), actions=[
                 ft.IconButton(ft.Icons.BUG_REPORT_OUTLINED, tooltip="Sorun bildir", on_click=report)]),
             controls=[ft.Container(ft.Column([self.header, self.check_text, self.check_list, self.excel_hint,
-                                              self.report_button, self.only_flagged], spacing=2, tight=True),
+                                              self.report_button, self.only_flagged, self.tabs], spacing=2, tight=True),
                                    padding=ft.Padding.symmetric(horizontal=16)), self.list,
                       ft.Container(ft.Column([self.delete_after, self.confirm_button], tight=True), padding=16)],
             padding=0,
@@ -186,6 +194,8 @@ class StatementReview:
             self.page.update()
             return
         self.lines = await self.state.budget.statements.lines(self.statement_id)
+        if not any(line["kind"] == "expense" for line in self.lines):
+            self.mode = "lines"  # nothing to chart (e.g. an account statement with income only)
         self._render()
 
     def _render(self):
@@ -212,14 +222,127 @@ class StatementReview:
         if check == "mismatch":
             self.report_button.content = "Toplam tutmuyor: bu ekstreyi bize bildirin"
         flagged = [line for line in self.lines if _warnings(line)]
-        self.only_flagged.visible = bool(flagged)
+        self.only_flagged.visible = bool(flagged) and self.mode == "lines"
         self.only_flagged.label = f"Yalnızca kontrol gereken satırlar ({len(flagged)})"
-        shown = flagged if self.only_flagged.value and flagged else self.lines
-        self.list.controls = [self._tile(line, editable) for line in shown] or [empty_text("Satır yok.")]
+        self.tabs.visible = bool(self.lines)
+        self.tabs.content = self._tabs()
+        charting = self.mode == "chart"
+        self.list.spacing = 12 if charting else 0
+        self.list.padding = ft.Padding.symmetric(horizontal=16, vertical=8) if charting else 0
+        if charting:
+            self.list.controls = self._chart(selected)
+        else:
+            shown = flagged if self.only_flagged.value and flagged else self.lines
+            if self.category_filter:
+                shown = [line for line in shown if line["category"] == self.category_filter[0]]
+            tiles = [self._tile(line, editable) for line in shown]
+            self.list.controls = ([self._filter_chip()] if self.category_filter else []) + (
+                tiles or [empty_text("Satır yok.")])
         self.confirm_button.visible = self.delete_after.visible = editable
         self.confirm_button.content = f"{len(selected)} satırı aktar"
         self.page.update()
 
+    # ---------------------------------------------------------------- chart view
+    def _tabs(self):
+        def tab(key, text):
+            on = self.mode == key
+            return ft.Container(
+                ft.Text(text, size=14, weight=ft.FontWeight.W_600 if on else ft.FontWeight.W_500,
+                        color=ACCENT if on else MUTED),
+                expand=True, height=40, alignment=ft.Alignment.CENTER, border_radius=9,
+                bgcolor=CARD if on else None, on_click=lambda e: self._set_mode(key))
+        return ft.Container(ft.Row([tab("chart", "Grafik"), tab("lines", "Satırlar")], spacing=0),
+                            bgcolor=ft.Colors.SURFACE_CONTAINER_HIGH, border_radius=12, padding=4)
+
+    def _set_mode(self, mode, category=None):
+        self.mode, self.category_filter = mode, category
+        self._render()
+
+    def _filter_chip(self):
+        return ft.Container(ft.Row([ft.Container(
+            ft.Row([ft.Text(f"Kategori: {self.category_filter[1]}", size=13),
+                    ft.Icon(ft.Icons.CLOSE, size=16, color=MUTED)], spacing=6, tight=True),
+            bgcolor=ft.Colors.SURFACE_CONTAINER_HIGH, border_radius=999,
+            padding=ft.Padding.symmetric(horizontal=12, vertical=8),
+            on_click=lambda e: self._set_mode("lines"))]), padding=ft.Padding.symmetric(horizontal=16, vertical=4))
+
+    def _color(self, category_id, index):
+        category = next((c for c in self.state.categories if c["id"] == category_id), None)
+        if category is None:
+            return CHART[-1]  # uncategorized: neutral grey
+        return category.get("color") or CHART[index % (len(CHART) - 1)]
+
+    def _chart(self, selected):
+        """Selected expense lines: share per category (ring), spending per week (bars), the largest five."""
+        expenses = [line for line in selected if line["kind"] == "expense"]
+        if not expenses:
+            return [empty_text("Grafik için seçili gider satırı yok.")]
+        totals = defaultdict(Decimal)
+        for line in expenses:
+            totals[line["category"]] += Decimal(line["amount"])
+        ranked = sorted(totals.items(), key=lambda kv: kv[1], reverse=True)
+        colors = {cid: self._color(cid, n) if n < CHART_SLICES else CHART[-1] for n, (cid, _) in enumerate(ranked)}
+        return [self._by_category(ranked, colors), self._by_period(expenses), self._largest(expenses, colors)]
+
+    def _by_category(self, ranked, colors):
+        total = sum(amount for _, amount in ranked)
+        rows = [(cid, self.state.category_name(cid), amount, colors[cid]) for cid, amount in ranked[:CHART_SLICES]]
+        rest = ranked[CHART_SLICES:]
+        if rest:
+            rows.append((None, "Diğer", sum((a for _, a in rest), Decimal(0)), CHART[-1]))
+
+        def legend_row(cid, name, amount, color):
+            row = ft.Row([dot(color), ft.Text(name, size=13, expand=True, max_lines=1,
+                                              overflow=ft.TextOverflow.ELLIPSIS),
+                          ft.Text(f"%{round(amount * 100 / total)}", size=13, weight=ft.FontWeight.W_600)], spacing=8)
+            if name == "Diğer" and cid is None:
+                return row
+            return ft.Container(row, padding=ft.Padding.symmetric(vertical=3), border_radius=6,
+                                on_click=lambda e: self._set_mode("lines", (cid, name)))
+
+        legend = ft.Column([legend_row(*r) for r in rows], spacing=4, expand=True)
+        ring = donut([(float(a), c) for _, _, a, c in rows], size=136, thickness=18,
+                     center_top="toplam gider", center_bottom=fmt_money(total))
+        return card(ft.Column([
+            section("Kategorilere göre gider"),
+            ft.Row([ring, legend], spacing=16, vertical_alignment=ft.CrossAxisAlignment.CENTER),
+            muted("Bir kategoriye dokunun: o kategorinin satırları açılır."),
+        ], spacing=10))
+
+    def _by_period(self, expenses):
+        days = [date.fromisoformat(line["date"]) for line in expenses]
+        s = self.statement
+        start = date.fromisoformat(s["period_start"]) if s.get("period_start") else min(days)
+        start = min(start, min(days))
+        span = (max(days) - start).days
+        step, unit = (7, "hf") if span < 42 else (30, "ay")  # long account statements: ~monthly buckets
+        buckets = defaultdict(Decimal)
+        for line, day in zip(expenses, days):
+            buckets[(day - start).days // step] += Decimal(line["amount"])
+        count = max(buckets) + 1
+        groups = [(f"{i + 1}. {unit}", [float(buckets.get(i, 0))]) for i in range(count)]
+        average = sum(buckets.values()) / count
+        title = "Haftalara göre gider" if unit == "hf" else "Aylara göre gider"
+        return card(ft.Column([
+            ft.Row([ft.Text(title, size=16, weight=ft.FontWeight.W_600, expand=True),
+                    muted(f"ort. {fmt_money(average)} / {'hafta' if unit == 'hf' else 'ay'}")]),
+            grouped_bars(groups, [CHART[0]], height=110, bar_width=28),
+        ], spacing=10))
+
+    def _largest(self, expenses, colors):
+        top = sorted(expenses, key=lambda line: Decimal(line["amount"]), reverse=True)[:5]
+        rows = [ft.Container(ft.Row([
+            dot(colors[line["category"]], size=8),
+            ft.Column([ft.Text(line["description"], size=14, max_lines=1, overflow=ft.TextOverflow.ELLIPSIS),
+                       muted(f"{fmt_date(line['date'])} · {self.state.category_name(line['category'])}")],
+                      spacing=0, expand=True),
+            ft.Text("-" + fmt_money(line["amount"]), size=14, weight=ft.FontWeight.W_500, color=EXPENSE),
+        ], spacing=10), padding=ft.Padding.symmetric(horizontal=16, vertical=8)) for line in top]
+        return card(ft.Column([ft.Container(section(f"En büyük {len(top)} harcama"),
+                                            padding=ft.Padding.only(left=16, right=16, top=12))] + rows,
+                              spacing=0), padding=ft.Padding.only(bottom=8))
+
+    # ---------------------------------------------------------------- lines view
     def _tile(self, line, editable):
         is_expense = line["kind"] == "expense"
         notes = [fmt_date(line["date"]), self.state.category_name(line["category"])]
