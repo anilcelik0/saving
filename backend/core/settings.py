@@ -281,7 +281,8 @@ STATEMENT_AI_PLUS_MONTHLY_LIMIT = env.int("STATEMENT_AI_PLUS_MONTHLY_LIMIT", def
 # Quick entry by photo / voice (saving_budget.capture): Claude API, answered requests per user and month
 CAPTURE_AI_MODEL = env("CAPTURE_AI_MODEL", default="claude-sonnet-5-5")
 CAPTURE_AI_EFFORT = env("CAPTURE_AI_EFFORT", default="low")
-CAPTURE_AI_MONTHLY_LIMIT = env.int("CAPTURE_AI_MONTHLY_LIMIT", default=60)
+CAPTURE_AI_MONTHLY_LIMIT = env.int("CAPTURE_AI_MONTHLY_LIMIT", default=60)  # Plus
+CAPTURE_AI_FREE_MONTHLY_LIMIT = env.int("CAPTURE_AI_FREE_MONTHLY_LIMIT", default=2)
 CAPTURE_MAX_IMAGE_MB = 8
 # Issue reports ("Sorun bildir"): attachment limits; files are deleted when the report is resolved/closed
 # or after the retention period (support.tasks.purge_issue_attachments). nginx body limit: 20 MB.

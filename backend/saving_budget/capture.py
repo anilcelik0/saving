@@ -68,10 +68,14 @@ DIGITS = re.compile(r"\d{6,}")  # card / account / phone numbers a photo may car
 
 
 def allowed(user) -> bool:
-    """Plus only (decided 2026-12-13)."""
+    """Both plans (2026-12-13: free 2 a month, Plus 60); the limit does the rest."""
+    return True
+
+
+def limit(user) -> int:
     from .plan import is_plus
 
-    return is_plus(user)
+    return settings.CAPTURE_AI_MONTHLY_LIMIT if is_plus(user) else settings.CAPTURE_AI_FREE_MONTHLY_LIMIT
 
 
 def enabled() -> bool:
@@ -89,7 +93,7 @@ def used_this_month(user) -> int:
 
 
 def remaining(user) -> int:
-    return max(settings.CAPTURE_AI_MONTHLY_LIMIT - used_this_month(user), 0)
+    return max(limit(user) - used_this_month(user), 0)
 
 
 def busy(user) -> bool:

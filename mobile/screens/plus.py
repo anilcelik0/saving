@@ -10,7 +10,8 @@ from .theme import card, icon_badge, muted, section
 from .ui import fmt_date, guarded
 
 PERKS = [
-    (ft.Icons.PHOTO_CAMERA, "#0EA5E9", "Fotoğrafla ve sesle ekleme", "Fiş, fatura ya da bir cümleyle hareket ekle"),
+    (ft.Icons.PHOTO_CAMERA, "#0EA5E9", "Fotoğrafla ve sesle ekleme",
+     "Fiş, fatura ya da bir cümleyle hareket ekle: ayda 60 (ücretsiz: 2)"),
     (ft.Icons.AUTO_AWESOME, "#7C3AED", "Aylık özet asistanı", "Ayını yorumlatır, öneriler sunar"),
     (ft.Icons.PICTURE_AS_PDF_OUTLINED, "#DC2626", "PDF rapor", "Ayın özeti grafiklerle, paylaşmaya hazır"),
     (ft.Icons.FACT_CHECK, "#0F766E", "Daha fazla ekstre kontrolü",
@@ -35,9 +36,9 @@ def plus_view(state) -> ft.View:
         if p["plus"] and p.get("expires_at"):
             lines.append(muted(f"Yenileme / bitiş: {fmt_date(p['expires_at'][:10])}", size=13))
         lines.append(muted(f"Bu ay Claude ekstre kontrolü: {ai['remaining']}/{ai['limit']} hak kaldı", size=13))
-        if p["plus"]:
-            lines.append(muted(f"Fotoğraf / sesle ekleme: bu ay {p['capture']['remaining']} hak kaldı", size=13))
-        else:
+        cap = p["capture"]
+        lines.append(muted(f"Fotoğraf / sesle ekleme: bu ay {cap['remaining']}/{cap['limit']} hak kaldı", size=13))
+        if not p["plus"]:
             lines.append(muted("Abonelik yakında uygulama içinden alınabilecek.", size=13))
         status.controls = lines
         page.update()
@@ -48,7 +49,7 @@ def plus_view(state) -> ft.View:
         section("Plus ile gelenler"),
         card(ft.Column([_perk(*p) for p in PERKS], spacing=16)),
         muted("Ücretsiz planda bütçe, hesaplar, ekstre yükleme, raporlar ve yatırımlar sınırsızdır; Claude ayda "
-              "1 ekstreyi kontrol eder.", size=12),
+              "1 ekstreyi kontrol eder, fotoğraf / sesle ayda 2 ekleme yapılır.", size=12),
     ], spacing=12, expand=True)])
 
 
@@ -60,7 +61,7 @@ async def require_plus(state, feature: str) -> bool:
     return False
 
 
-def offer_plus(state, feature: str):
+def offer_plus(state, feature: str, title: str = "Plus'a özel"):
     page = state.page
 
     def close(e=None):
@@ -71,7 +72,7 @@ def offer_plus(state, feature: str):
         state.router.push(plus_view(state))
 
     page.show_dialog(ft.AlertDialog(
-        title=ft.Text("Plus'a özel"),
+        title=ft.Text(title),
         content=ft.Text(f"{feature} Plus üyelere açık."),
         actions=[ft.TextButton("Kapat", on_click=close), ft.FilledButton("Plus'ı incele", on_click=show)],
     ))

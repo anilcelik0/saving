@@ -7,7 +7,7 @@ from rest_framework.parsers import FormParser, JSONParser, MultiPartParser
 from rest_framework.response import Response
 from rest_framework.views import APIView
 
-from . import capture
+from . import capture, plan
 from .models import CaptureRequest
 from .permissions import IsSavingUser
 from .tasks import process_capture
@@ -17,7 +17,7 @@ MAX_TEXT = 1000
 
 def _status(user) -> dict:
     return {"enabled": capture.enabled(), "allowed": capture.allowed(user),
-            "limit": settings.CAPTURE_AI_MONTHLY_LIMIT, "remaining": capture.remaining(user)}
+            "limit": capture.limit(user), "remaining": capture.remaining(user), "plus": plan.is_plus(user)}
 
 
 def _payload(req: CaptureRequest) -> dict:
@@ -63,7 +63,9 @@ class CaptureView(APIView):
             if capture.busy(user):
                 raise ValidationError({"detail": "Önceki okuma sürüyor, birkaç saniye bekleyin.", "code": "capture_busy"})
             if capture.remaining(user) <= 0:
-                raise ValidationError({"detail": "Bu ayki hakkınız doldu.", "code": "capture_limit"})
+                detail = ("Bu ayki hakkınız doldu." if plan.is_plus(user)
+                          else "Bu ayki ücretsiz hakkınız doldu. Plus ile ayda daha fazla ekleyebilirsiniz.")
+                raise ValidationError({"detail": detail, "code": "capture_limit"})
             if image is not None:
                 req = CaptureRequest(user=user, source=CaptureRequest.Source.PHOTO)
                 req.image.save("photo.jpg", image, save=False)

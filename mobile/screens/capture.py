@@ -40,10 +40,11 @@ async def _check(state) -> bool:
     status = await state.budget.capture.status()
     if not status["enabled"]:
         toast(state.page, "Fotoğraf ve sesle ekleme şu an kapalı.", error=True)
-    elif not status["allowed"]:
+    elif status["remaining"] <= 0 and not status.get("plus"):
         from .plus import offer_plus
 
-        offer_plus(state, "Fotoğrafla ve sesle ekleme")
+        offer_plus(state, f"Bu ayki {status['limit']} ücretsiz hakkını kullandın. Daha fazla fotoğraf ve sesle ekleme",
+                   title="Ücretsiz hak doldu")
     elif status["remaining"] <= 0:
         toast(state.page, "Bu ayki hakkınız doldu.", error=True)
     else:

@@ -1,7 +1,7 @@
 """
 Saving plans (decided 2026-12-13): the budget itself is free. Plus ("plus" entitlement in shared billing, from
-the store through RevenueCat) adds quick entry by photo / voice, the monthly summary assistant and the summary
-PDF. Claude reads unverified statements on both plans (the reads are the engine's learning data), with a
+the store through RevenueCat) adds the monthly summary assistant and the summary PDF, and more quick entries by
+photo / voice (free 2 a month, Plus 60). Claude reads unverified statements on both plans (the reads are the engine's learning data), with a
 smaller monthly quota on the free plan.
 """
 
@@ -57,5 +57,5 @@ def payload(user) -> dict:
         "plus": ent is not None,
         "expires_at": ent.expires_at if ent else None,
         "statement_ai": {"limit": limit, "used": used, "remaining": max(limit - used, 0)},
-        "capture": {"allowed": ent is not None, "remaining": capture.remaining(user) if ent else 0},
+        "capture": {"limit": capture.limit(user), "remaining": capture.remaining(user)},
     }
