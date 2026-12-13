@@ -263,3 +263,32 @@ class LineChart(ft.Container):
                                          stroke_cap=ft.StrokeCap.ROUND, stroke_join=ft.StrokeJoin.ROUND)),
             cv.Circle(*points[-1], 4, ft.Paint(color=self.color, style=ft.PaintingStyle.FILL)),
         ]
+
+
+# ---------------------------------------------------------------- AI look (photo / voice entry, assistant)
+AI_COLORS = ["#7C3AED", "#DB2777", "#F59E0B"]
+
+
+def ai_gradient(begin=ft.Alignment.TOP_LEFT, end=ft.Alignment.BOTTOM_RIGHT) -> ft.LinearGradient:
+    return ft.LinearGradient(begin=begin, end=end, colors=AI_COLORS)
+
+
+def ai_badge(icon=ft.Icons.AUTO_AWESOME, size=40) -> ft.Container:
+    """Round badge in the AI gradient: marks every feature that Claude helps with."""
+    return ft.Container(ft.Icon(icon, color=ft.Colors.WHITE, size=size * 0.5), width=size, height=size,
+                        border_radius=size / 2, gradient=ai_gradient(), alignment=ft.Alignment.CENTER)
+
+
+def ai_card(title: str, text: str, *below: ft.Control, icon=ft.Icons.AUTO_AWESOME, on_click=None) -> ft.Container:
+    """A friendly gradient card that introduces an AI feature."""
+    white = ft.Colors.WHITE
+    return ft.Container(
+        ft.Column([
+            ft.Row([ft.Container(ft.Icon(icon, color=white, size=22), width=40, height=40, border_radius=20,
+                                 bgcolor="#33FFFFFF", alignment=ft.Alignment.CENTER),
+                    ft.Text(title, size=17, weight=ft.FontWeight.W_800, color=white, expand=True)], spacing=12),
+            ft.Text(text, size=14, color=white),
+            *below,
+        ], spacing=12),
+        gradient=ai_gradient(), border_radius=22, padding=18, on_click=on_click, ink=on_click is not None,
+    )

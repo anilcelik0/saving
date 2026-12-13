@@ -96,7 +96,7 @@ class AppState:
         self.home = HomeScreen(self)
         self.router.reset(self.home.view)
         if self.settings and not self.settings.is_onboarded(self.user_key):
-            self.show_onboarding()
+            self.show_setup()
 
     async def _after_consent(self):
         self.user = await self.auth.me()
@@ -106,6 +106,23 @@ class AppState:
     def user_key(self) -> str:
         u = self.user or {}
         return str(u.get("id") or u.get("username") or "")
+
+    def show_setup(self):
+        """First-run setup wizard (also Diğer > Hızlı kurulum): real accounts, salary, first entry."""
+        from screens.setup import setup_view
+
+        async def finished(action):
+            if self.settings:
+                await self.settings.mark_onboarded(self.user_key)
+            self.router.pop()
+            await self.load_refs()
+            await self.home.refresh_current()
+            if action:
+                self.home.quick(action)
+            else:
+                self.home.show_add_hint()
+
+        self.router.push(setup_view(self, finished))
 
     def show_onboarding(self):
         """App tour; first run per user on this device, or from Diğer > Uygulama turu."""

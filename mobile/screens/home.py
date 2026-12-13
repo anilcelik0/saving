@@ -4,7 +4,7 @@ from .activity import ActivityTab
 from .invest import InvestTab
 from .more import MoreTab
 from .summary import SummaryTab
-from .theme import ACCENT, MUTED, icon_badge, muted
+from .theme import ACCENT, MUTED, ai_badge, ai_gradient, icon_badge, muted
 from .ui import guarded, toast
 
 TILE_HEIGHT = 136
@@ -79,6 +79,68 @@ class HomeScreen:
     async def refresh_current(self):
         await self.tabs[self.index].refresh()
 
+    # ---------------------------------------------------------------- shortcuts (setup wizard, + menu)
+    def photo_dialog(self):
+        from .capture import start_photo
+
+        state, page = self.state, self.page
+
+        def pick(source):
+            def handler(e):
+                page.pop_dialog()
+                page.run_task(guarded(page, lambda: start_photo(state, source, self.refresh_current)))
+            return handler
+
+        page.show_dialog(ft.AlertDialog(
+            icon=ai_badge(ft.Icons.PHOTO_CAMERA, size=48),
+            title=ft.Text("Fotoğrafla ekle", text_align=ft.TextAlign.CENTER),
+            content=muted("Fişin, faturan ya da banka uygulamasından bir ekran görüntüsü… Tutarı, tarihi ve "
+                          "kategoriyi yapay zekâ bulur; kaydetmeden önce sen kontrol edersin.", size=14),
+            actions=[ft.TextButton("Galeriden seç", icon=ft.Icons.PHOTO_LIBRARY_OUTLINED, on_click=pick("gallery")),
+                     ft.FilledButton("Fotoğraf çek", icon=ft.Icons.PHOTO_CAMERA_OUTLINED, on_click=pick("camera"))],
+        ))
+
+    def quick(self, action: str):
+        """Open one add flow directly: "photo", "voice", "statement" or "entry"."""
+        state, page, done = self.state, self.page, self.refresh_current
+        if action == "photo":
+            self.photo_dialog()
+        elif action == "voice":
+            from .capture import start_voice
+            page.run_task(guarded(page, lambda: start_voice(state, done)))
+        elif action == "statement":
+            from .statements import upload_dialog
+            upload_dialog(state, self.picker, done)
+        elif action == "entry":
+            from .transactions import open_entry_form
+            open_entry_form(state, None, done)
+
+    def show_add_hint(self):
+        """One-time bubble over the + button after the setup; a tap anywhere closes it."""
+        page = self.page
+        hint = ft.Container(
+            ft.Column([
+                ft.Container(ft.Column([
+                    ft.Text("Her şey burada ✨", size=17, weight=ft.FontWeight.W_800),
+                    muted("Gelir, gider, ekstre, fotoğraf ya da sesle kayıt… Hepsi bu + butonunda.", size=14,
+                          text_align=ft.TextAlign.CENTER),
+                ], spacing=4, horizontal_alignment=ft.CrossAxisAlignment.CENTER),
+                    bgcolor=ft.Colors.SURFACE, border_radius=18, padding=16, width=280),
+                ft.Icon(ft.Icons.ARROW_DOWNWARD_ROUNDED, size=40, color=ft.Colors.WHITE),
+            ], spacing=6, horizontal_alignment=ft.CrossAxisAlignment.CENTER, alignment=ft.MainAxisAlignment.END),
+            bgcolor="#99000000", expand=True, padding=ft.Padding.only(bottom=96),
+            alignment=ft.Alignment.BOTTOM_CENTER,
+        )
+
+        def close(e=None):
+            if hint in page.overlay:
+                page.overlay.remove(hint)
+                page.update()
+
+        hint.on_click = close
+        page.overlay.append(hint)
+        page.update()
+
     # ---------------------------------------------------------------- + menu
     def open_add_menu(self):
         state, page = self.state, self.page
@@ -123,22 +185,7 @@ class HomeScreen:
             from .invest import manual_form
             state.router.push(manual_form(state, None, done))
 
-        def photo():
-            from .capture import start_photo
-
-            def pick(source):
-                def handler(e):
-                    page.pop_dialog()
-                    page.run_task(guarded(page, lambda: start_photo(state, source, done)))
-                return handler
-
-            page.show_dialog(ft.AlertDialog(
-                title=ft.Text("Fotoğrafla ekle"),
-                content=muted("Fiş, fatura ya da banka uygulamasının ekran görüntüsü. Tutarları yapay zekâ okur, "
-                              "kaydetmeden önce kontrol edersiniz."),
-                actions=[ft.TextButton("Galeriden seç", icon=ft.Icons.PHOTO_LIBRARY_OUTLINED, on_click=pick("gallery")),
-                         ft.FilledButton("Fotoğraf çek", icon=ft.Icons.PHOTO_CAMERA_OUTLINED, on_click=pick("camera"))],
-            ))
+        photo = self.photo_dialog
 
         async def voice():
             from .capture import start_voice
@@ -160,17 +207,32 @@ class HomeScreen:
                 height=TILE_HEIGHT, on_click=run(action),
             )
 
+        def ai_tile(icon, title, subtitle, action):
+            return ft.Container(
+                ft.Column([ft.Icon(icon, color="#7C3AED", size=26),
+                           ft.Text(title, size=15, weight=ft.FontWeight.W_700, color="#1F1147"),
+                           ft.Text(subtitle, size=12, color="#5B4B7A")], spacing=4),
+                bgcolor="#F2FFFFFF", border_radius=16, padding=14, expand=True, ink=True, height=112,
+                on_click=run(action),
+            )
+
         # Fixed tile heights: a bottom sheet sizes itself to its content, so nothing inside may "fill" vertically
         # (stretch/expand in the vertical direction makes the height unbounded and the sheet fails to lay out).
         sheet = ft.BottomSheet(
             ft.Container(ft.Column([
                 ft.Row([ft.Text("Ne eklemek istersiniz?", size=18, weight=ft.FontWeight.W_700, expand=True),
                         ft.IconButton(ft.Icons.CLOSE, tooltip="Kapat", on_click=lambda e: page.pop_dialog())]),
-                ft.Row([
-                    tile(ft.Icons.PHOTO_CAMERA, "#BE185D", "Fotoğrafla ekle", "Fiş, fatura, ekran görüntüsü", photo),
-                    tile(ft.Icons.MIC, "#0369A1", "Sesle ekle", "“Dün markette 450 lira”",
-                         lambda: page.run_task(guarded(page, voice))),
-                ], spacing=12),
+                ft.Container(ft.Column([
+                    ft.Row([ft.Icon(ft.Icons.AUTO_AWESOME, color=ft.Colors.WHITE, size=18),
+                            ft.Text("Yapay zekâ ile ekle", size=14, weight=ft.FontWeight.W_700,
+                                    color=ft.Colors.WHITE, expand=True),
+                            ft.Text("sen göster, o yazsın", size=12, color=ft.Colors.WHITE, italic=True)], spacing=6),
+                    ft.Row([
+                        ai_tile(ft.Icons.PHOTO_CAMERA, "Fotoğrafla", "Fiş, fatura, ekran görüntüsü", photo),
+                        ai_tile(ft.Icons.MIC, "Sesle", "“Dün markette 450 lira”",
+                                lambda: page.run_task(guarded(page, voice))),
+                    ], spacing=10),
+                ], spacing=10, tight=True), gradient=ai_gradient(), border_radius=22, padding=12),
                 ft.Row([
                     tile(ft.Icons.SWAP_VERT, "#0F766E", "Gelir / gider", "Tek seferlik, düzenli, taksitli", entry),
                     tile(ft.Icons.UPLOAD_FILE, "#1D4ED8", "Ekstre yükle", "PDF / Excel, önizleyip aktar", statement),

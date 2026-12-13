@@ -5,7 +5,9 @@ shown once per user on this device and reachable again from Diğer > Uygulama tu
 
 import flet as ft
 
-from .theme import CARD, CHART, EXPENSE, INCOME, MUTED, donut, icon_badge, kind_badge, muted, text_badge
+from .theme import (
+    CARD, CHART, EXPENSE, INCOME, MUTED, ai_badge, ai_gradient, donut, icon_badge, kind_badge, muted, text_badge,
+)
 
 
 # ---------------------------------------------------------------- illustrations
@@ -55,7 +57,16 @@ def _add_menu():
         return ft.Column([icon_badge(icon, color, 44), ft.Text(text, size=11, weight=ft.FontWeight.W_600,
                                                                 text_align=ft.TextAlign.CENTER)],
                          spacing=6, horizontal_alignment=ft.CrossAxisAlignment.CENTER, expand=True)
+    ai = ft.Container(ft.Row([
+        ft.Column([ft.Icon(ft.Icons.PHOTO_CAMERA, color=ft.Colors.WHITE), ft.Text("Fotoğrafla", size=11,
+                   weight=ft.FontWeight.W_700, color=ft.Colors.WHITE)], spacing=4, expand=True,
+                  horizontal_alignment=ft.CrossAxisAlignment.CENTER),
+        ft.Column([ft.Icon(ft.Icons.MIC, color=ft.Colors.WHITE), ft.Text("Sesle", size=11,
+                   weight=ft.FontWeight.W_700, color=ft.Colors.WHITE)], spacing=4, expand=True,
+                  horizontal_alignment=ft.CrossAxisAlignment.CENTER),
+    ]), gradient=ai_gradient(), border_radius=16, padding=10)
     return _frame(
+        ai,
         ft.Row([tile(ft.Icons.SWAP_VERT, "#0F766E", "Gelir/gider"), tile(ft.Icons.UPLOAD_FILE, "#1D4ED8", "Ekstre")]),
         ft.Row([tile(ft.Icons.DIAMOND, "#D97706", "Altın/döviz"), tile(ft.Icons.SAVINGS, "#7C3AED", "Mevduat")]),
         ft.Row([ft.Container(ft.Icon(ft.Icons.ADD, color=ft.Colors.ON_PRIMARY, size=30), width=56, height=56,
@@ -97,6 +108,46 @@ def _statement():
     )
 
 
+def _capture():
+    """A receipt photo turning into ready rows."""
+    receipt = ft.Container(ft.Column([
+        ft.Text("MİGROS", size=12, weight=ft.FontWeight.W_800, color="#111827"),
+        ft.Text("12.12.2026", size=10, color="#6B7280"),
+        ft.Divider(height=6, color="#E5E7EB"),
+        ft.Row([ft.Text("TOPLAM", size=10, color="#6B7280", expand=True),
+                ft.Text("401,09", size=11, weight=ft.FontWeight.W_700, color="#111827")]),
+    ], spacing=2), width=140, padding=10, border_radius=8, bgcolor=ft.Colors.WHITE,
+        border=ft.Border.all(1, ft.Colors.OUTLINE_VARIANT), rotate=ft.Rotate(-0.06))
+    return _frame(
+        ft.Row([receipt, ft.Icon(ft.Icons.ARROW_FORWARD_ROUNDED, color="#DB2777"), ai_badge(size=44)],
+               alignment=ft.MainAxisAlignment.CENTER, spacing=10),
+        _row(kind_badge("expense", size=30), "Migros", "Market · kart · dün", "-401,09 ₺", EXPENSE),
+        ft.Container(ft.Row([ft.Icon(ft.Icons.MIC, size=16, color="#7C3AED"),
+                             ft.Text("“Faturalara 820 lira ödedim”", size=12, italic=True, color="#4C1D95",
+                                     expand=True)], spacing=6),
+                     bgcolor="#F3E8FF", border_radius=12, padding=10),
+        _row(kind_badge("expense", size=30), "Elektrik faturası", "Faturalar · bugün", "-820 ₺", EXPENSE),
+    )
+
+
+def _assistant():
+    """A short chat with the monthly assistant."""
+    def bubble(text, mine=False):
+        return ft.Row([ft.Container(ft.Text(text, size=12, color=ft.Colors.WHITE if mine else None), padding=10,
+                                    border_radius=14, width=210,
+                                    gradient=ai_gradient() if mine else None,
+                                    bgcolor=None if mine else ft.Colors.SURFACE_CONTAINER_HIGH)],
+                      alignment=ft.MainAxisAlignment.END if mine else ft.MainAxisAlignment.START)
+    return _frame(
+        ft.Row([ai_badge(size=30), ft.Text("Aralık asistanı", weight=ft.FontWeight.W_700)], spacing=8),
+        bubble("Bu ay nereden tasarruf edebilirim?", mine=True),
+        bubble("Yeme-içme geçen aya göre %35 arttı. Haftada iki dışarıda yemeği evde yaparsan ayda ~1.800 ₺ "
+               "kalır. 🍝"),
+        ft.Row([icon_badge(ft.Icons.PICTURE_AS_PDF, "#DC2626", 28), muted("Ayın PDF raporu hazır", size=12)],
+               spacing=8),
+    )
+
+
 def _activity():
     return _frame(
         ft.Row([ft.Icon(ft.Icons.CHEVRON_LEFT, color=MUTED), ft.Text("Kasım 2026", weight=ft.FontWeight.W_700),
@@ -113,6 +164,8 @@ def _invest():
         _row(text_badge("$", "#0EA5E9", 34), "Dolar", "1.500 USD", "-0,3%", EXPENSE),
         _row(icon_badge(ft.Icons.ACCOUNT_BALANCE, "#6D28D9", 34), "Enpara 32 gün", "%42 · 18 gün kaldı",
              "104.158 ₺"),
+        _row(icon_badge(ft.Icons.SAVINGS, "#16A34A", 34), "Acil durum fonu", "Hedefin %64'ü", "64.000 ₺"),
+        ft.ProgressBar(value=0.64, color="#16A34A", border_radius=4, height=6),
     )
 
 
@@ -135,23 +188,30 @@ PAGES = [
      "Banka ve nakit hesaplarını bugünkü bakiyeleriyle ekle. Kredi kartın varsa ekstre kesim gününü gir; "
      "kart harcamaları aylık özette ekstre dönemine göre sayılır."),
     (_add_menu, "Her şey ortadaki + butonunda",
-     "Gelir/gider, ekstre yükleme, altın/döviz alışı, vadeli mevduat ve yeni hesap: hepsi alt çubuktaki "
-     "+ butonundan eklenir."),
+     "Gelir/gider, ekstre yükleme, altın/döviz, vadeli mevduat, diğer yatırımlar ve yeni hesap: hepsi alt "
+     "çubuktaki + butonundan eklenir."),
+    (_capture, "Fotoğrafını çek, gerisini bırak ✨",
+     "Fişin, faturan ya da bir ekran görüntüsü… veya sadece söyle: “dün markette 450 lira”. Yapay zekâ "
+     "tutarı, tarihi ve kategoriyi bulur; sen göz atıp onaylarsın. Ücretsiz planda ayda 2, Plus'ta 60 kez."),
     (_entry, "Saniyeler içinde kayıt",
      "Tutarı yaz, isim ver, kategoriye dokun. Son kullandığın kategoriler önde gelir. Kira, abonelik veya "
      "taksitli alışveriş için \"Tekrar, taksit, not\" bölümünü aç."),
     (_statement, "Ekstreni yükle, gerisini bırak",
      "Banka veya kart ekstreni PDF/Excel olarak yükle. Hareketler önizlemede kategorileriyle gelir, mevcut "
-     "kayıtlarla eşleşir; onayladığında eklenir. Kart bilgisi okunmaz, dosya işlendikten sonra silinir."),
+     "kayıtlarla eşleşir; onayladığında eklenir. Toplamlar tutmazsa yapay zekâ ekstreyi bir kez daha okur. "
+     "Kart bilgisi okunmaz, dosya işlendikten sonra silinir."),
     (_activity, "Özet ve hareketler",
      "Özet ekranında ayın bakiyesini, harcama dağılımını ve yaklaşan ödemeleri gör. Hareketler'de ay ay "
      "gezin; bekleyen ödemeleri tek dokunuşla \"Ödendi\" işaretle."),
-    (_invest, "Yatırımların da burada",
-     "Altın, gümüş ve döviz fiyatları her gün güncellenir. Vadeli mevduatlarda vade sonu tutarı stopaj "
-     "düşülerek hesaplanır; vade dolunca yenile ya da kapat."),
+    (_assistant, "Ayını yorumlayan bir asistan",
+     "Özet ekranında \"Bu ayı asistana yorumlat\"a dokun: nereye harcadığını, geçen aylarla farkını ve "
+     "tasarruf önerilerini sohbet eder gibi anlatır. Ayın özetini PDF olarak da alabilirsin (Plus)."),
+    (_invest, "Yatırımların ve hedeflerin",
+     "Altın, gümüş ve döviz fiyatları her gün güncellenir; vadeli mevduatta vade sonu tutarı stopaj düşülerek "
+     "hesaplanır. Borsa, fon gibi diğer yatırımları elle takip et, acil durum fonu gibi hedefler koy."),
     (_settings, "Sana göre ayarla",
      "Diğer > Uygulama ayarları'ndan tema, varsayılan hesap ve açılış ekranını seç; istersen tutarları gizle. "
-     "Bu turu Diğer > Uygulama turu'ndan tekrar açabilirsin."),
+     "Plus'ın sunduklarını Diğer > Plus'ta gör. Bu turu Diğer > Uygulama turu'ndan tekrar açabilirsin."),
 ]
 
 

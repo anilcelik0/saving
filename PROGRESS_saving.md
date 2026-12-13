@@ -92,7 +92,8 @@ audio leaves the phone through us, no extra provider).
 - [x] `ANTHROPIC_API_KEY` in the server `.env`, containers recreated (2026-12-13).
 - [ ] **User:** `publish_legal_documents saving`. Play Console: Data safety (photos, audio permission: audio not collected by us),
   microphone permission declaration if asked.
-- [x] Plus rules (decided 2026-12-13): photo / voice entry, the summary assistant and the summary PDF are Plus only;
+- [x] Plus rules (decided 2026-12-13): the summary assistant and the summary PDF are Plus only; photo / voice entry
+      free 2 a month, Plus 60 (`CAPTURE_AI_FREE_MONTHLY_LIMIT` / `CAPTURE_AI_MONTHLY_LIMIT`);
       Claude reads unverified statements on both plans (learning data for the engine): free 1 / Plus 30 a month
       (`STATEMENT_AI_FREE/PLUS_MONTHLY_LIMIT`), counted in `StatementAIUsage` (a deleted statement does not give the
       read back; quota used -> the engine's read stays). `saving_budget/plan.py` (`plus` entitlement of shared
@@ -348,6 +349,14 @@ projection, spending ring, 6-month income/expense bars, net worth line, upcoming
       quick entry, statement upload + privacy, summary/activity, investments, settings); shown once per user on
       this device (`onboarded` setting), Atla/Geri/İleri; with no accounts the last page offers "İlk hesabımı ekle";
       replay from Diğer > Uygulama turu; checked with stub page
+- [x] (2026-12-13) First run = setup wizard (`screens/setup.py`) instead of the tour: welcome → accounts (real
+      accounts, "bir hesap daha ekle") → salary (monthly recurring income, auto-pay, "Maaş" category, next payday)
+      → first entry (AI card: photo / voice, statement, manual) → one-time hint bubble over + (`home.show_add_hint`).
+      Every step skippable; also Diğer > Hızlı kurulum. Tour updated to 10 pages (photo / voice, assistant + PDF,
+      funds / other investments, Plus). AI look: `theme.ai_gradient / ai_badge / ai_card`, gradient "Yapay zekâ
+      ile ekle" block in the + menu, friendlier photo dialog. Free plan: 2 photo / voice entries a month.
+      Checked on desktop against the live API with the `ance` test account (screenshots via `ft.Screenshot`;
+      test accounts "Deneme/Örnek Banka/Cüzdan" and a 45.000 salary series left there); test APK 7 for the phone
 - [x] Step 3: secure token storage: `flet-secure-storage` (Android Keystore) in `services/token_store.py`;
       tokens from older SharedPreferences moved once and removed; falls back to SharedPreferences when the
       extension is missing/not answering (3 s probe, e.g. desktop `flet run`; logged as a warning). Hakkında

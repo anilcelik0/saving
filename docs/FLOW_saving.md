@@ -3,7 +3,7 @@
 Sistemin uçtan uca akışı. Her faz tamamlandığında bu dosya güncellenir.
 Kesikli çizgili / gri kutular henüz yapılmamış (planlanan) kısımlardır.
 
-**Son güncelleme:** Plus kuralları (fotoğraf/ses, asistan, PDF yalnız Plus; Claude ekstre kotası); Google ile giriş (mobil); Claude API: ekstrenin ikinci okuması API ile, fotoğrafla / sesle ekleme; diğer yatırımlar, fonlar, asistan, PDF — 2026-12-13
+**Son güncelleme:** İlk girişte hızlı kurulum, güncel tur; Plus kuralları (asistan, PDF yalnız Plus; fotoğraf/ses ücretsiz ayda 2; Claude ekstre kotası); Google ile giriş (mobil); Claude API: ekstrenin ikinci okuması API ile, fotoğrafla / sesle ekleme; diğer yatırımlar, fonlar, asistan, PDF — 2026-12-13
 
 ---
 
@@ -187,7 +187,9 @@ flowchart LR
 ```mermaid
 flowchart TD
     OPEN([Uygulama açılır]) --> TOK{Kayıtlı oturum var mı?}
-    TOK -- Evet --> ME[auth/me] --> HOME
+    TOK -- Evet --> ME[auth/me] --> FIRST{Bu cihazda ilk giriş mi?}
+    FIRST -- Hayır --> HOME
+    FIRST -- Evet --> SETUP[Hızlı kurulum<br/>hesaplar → maaş (aylık gelir) → ilk kayıt<br/>fotoğraf / ses · ekstre · elle · her adım atlanabilir] --> HINT[+ butonunda tek seferlik ipucu] --> HOME
     TOK -- Hayır --> LOGIN[Giriş]
     LOGIN --> REG[Kayıt ol] --> HOME
     LOGIN --> HOME
@@ -228,8 +230,8 @@ flowchart TD
     HOME --> PLS[Diğer > Plus<br/>plan, kalan haklar · satın alma: mağaza entegrasyonuyla]
     HOME --> ASI[Plus · Özet > Asistana yorumlat<br/>serbest soru + öneriler · aylık limit · eski sohbetler]
     HOME --> PDF[Plus · Özet > PDF rapor<br/>10 dk imzalı bağlantı → tarayıcı]
-    HOME --> CAPP[Plus · + > Fotoğrafla ekle<br/>kamera / galeri → telefonda küçültülür]
-    HOME --> CAPV[Plus · + > Sesle ekle<br/>mikrofon: telefonun ses tanıması → düzenlenebilir metin]
+    HOME --> CAPP[+ > Fotoğrafla ekle · ücretsiz ayda 2, Plus 60<br/>kamera / galeri → telefonda küçültülür]
+    HOME --> CAPV[+ > Sesle ekle<br/>mikrofon: telefonun ses tanıması → düzenlenebilir metin]
     CAPP --> CAPS[Sunucu: Claude öneri satırları<br/>tutar, tarih, açıklama, kategori, kart/nakit, taksit<br/>fotoğraf okununca silinir · aylık limit]
     CAPV --> CAPS
     CAPS --> CAPR[Kontrol ekranı: işaretle, düzelt, hesap/kart seç<br/>→ normal hareket olarak kaydedilir]
