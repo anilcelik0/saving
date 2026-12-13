@@ -9,6 +9,9 @@ WORKDIR /app
 
 RUN addgroup --system app && adduser --system --ingroup app --home /home/app app
 
+# DejaVu: Turkish glyphs and the lira sign in generated PDFs (saving_reports/pdf.py)
+RUN apt-get update && apt-get install -y --no-install-recommends fonts-dejavu-core && rm -rf /var/lib/apt/lists/*
+
 COPY requirements.txt .
 RUN pip install -r requirements.txt
 
