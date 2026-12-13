@@ -11,7 +11,7 @@ from saving_budget.models import Kind
 from saving_budget.services import sync_linked_entry
 
 from .catalog import ASSETS
-from .models import Asset, AssetPrice, Deposit, Trade
+from .models import Asset, AssetPrice, Deposit, Fund, FundEntry, ManualEntry, ManualInvestment, Trade
 from .providers import PROVIDERS
 
 logger = logging.getLogger(__name__)
@@ -252,6 +252,153 @@ def delete_deposit(deposit: Deposit):
         previous.save(update_fields=["status", "updated_at"])
 
 
+# --- manual investments -------------------------------------------------------------------------
+
+def manual_state(entries, on: date | None = None) -> dict:
+    """
+    Replay a manual investment's entries up to `on`: net money put in, and its value = the last value update moved
+    by the deposits / withdrawals after it (no update yet -> the net money put in). Always the user's estimate.
+    """
+    invested, value, value_date = ZERO, None, None
+    for e in sorted(entries, key=lambda e: (e.date, e.created_at)):
+        if on is not None and e.date > on:
+            break
+        if e.kind == ManualEntry.Kind.VALUE:
+            value, value_date = e.amount, e.date
+            continue
+        sign = 1 if e.kind == ManualEntry.Kind.DEPOSIT else -1
+        invested += sign * e.amount
+        if value is not None:
+            value += sign * e.amount
+    value = invested if value is None else value
+    return {"invested": money(invested), "value": money(value), "value_date": value_date,
+            "gain": money(value - invested), "gain_pct": pct(value - invested, invested) if invested > 0 else None}
+
+
+def sync_manual_entry(entry: ManualEntry):
+    """Mirror money moved in / out in the budget (expense / income of the account); value updates never are."""
+    if entry.kind == ManualEntry.Kind.VALUE:
+        kind, account = None, None
+    else:
+        kind = Kind.EXPENSE if entry.kind == ManualEntry.Kind.DEPOSIT else Kind.INCOME
+        account = entry.account
+    verb = "Yatırıma eklendi" if entry.kind == ManualEntry.Kind.DEPOSIT else "Yatırımdan çekildi"
+    result = sync_linked_entry(entry.budget_entry, user=entry.user, account=account, kind=kind,
+                               amount=entry.amount, date=entry.date, description=f"{verb}: {entry.investment.name}")
+    if result != entry.budget_entry:
+        entry.budget_entry = result
+        entry.save(update_fields=["budget_entry", "updated_at"])
+
+
+@db_transaction.atomic
+def delete_manual_entry(entry: ManualEntry):
+    mirror = entry.budget_entry
+    entry.delete()
+    if mirror:
+        mirror.delete()
+
+
+@db_transaction.atomic
+def delete_manual_investment(investment: ManualInvestment):
+    mirrors = [e.budget_entry for e in investment.entries.select_related("budget_entry") if e.budget_entry]
+    investment.delete()
+    for mirror in mirrors:
+        mirror.delete()
+
+
+# --- funds ---------------------------------------------------------------------------------------
+
+def ensure_default_fund(user) -> Fund:
+    fund, _ = Fund.objects.get_or_create(user=user, name=Fund.DEFAULT_NAME, defaults={"is_default": True})
+    return fund
+
+
+def fund_contents(entries, on: date | None = None) -> tuple[Decimal, dict]:
+    """(TRY held, {asset: quantity held}) from a fund's entries up to `on`."""
+    cash, held = ZERO, {}
+    for e in entries:
+        if on is not None and e.date > on:
+            continue
+        sign = 1 if e.direction == FundEntry.Direction.ADD else -1
+        if e.asset_id is None:
+            cash += sign * (e.amount or ZERO)
+        else:
+            held[e.asset] = held.get(e.asset, ZERO) + sign * e.quantity
+    return cash, {a: q for a, q in held.items() if q != 0}
+
+
+def fund_state(fund: Fund, entries=None, prices=None) -> dict:
+    """Value now (cash + assets at the latest buy price, an estimate), holdings and progress to the target."""
+    entries = list(fund.entries.all()) if entries is None else entries
+    cash, held = fund_contents(entries)
+    prices = prices if prices is not None else latest_prices(list(held))
+    holdings, value = [], cash
+    for asset, quantity in sorted(held.items(), key=lambda kv: (kv[0].sort_order, kv[0].code)):
+        latest = prices.get(asset.pk, (None, None))[0]
+        row = money(quantity * latest.buy) if latest else None
+        holdings.append({"asset": asset, "quantity": quantity, "price": latest.buy if latest else None,
+                         "price_date": latest.date if latest else None, "value": row})
+        value += row or ZERO
+    value = money(value)
+    target = fund.target_amount
+    progress = min(value / target * 100, Decimal(100)).quantize(Decimal("0.1")) if target else None
+    monthly = None
+    today = timezone.localdate()
+    if target and fund.target_date and value < target and fund.target_date > today:
+        months_left = max((fund.target_date.year - today.year) * 12 + fund.target_date.month - today.month, 1)
+        monthly = money((target - value) / months_left)
+    return {"cash": money(cash), "value": value, "holdings": holdings, "progress_pct": progress,
+            "remaining": money(target - value) if target and value < target else ZERO if target else None,
+            "monthly_needed": monthly}
+
+
+def held_in_fund(fund: Fund, asset, exclude: FundEntry | None = None) -> Decimal:
+    entries = fund.entries.exclude(pk=getattr(exclude, "pk", None)).select_related("asset")
+    cash, held = fund_contents(entries)
+    return cash if asset is None else held.get(asset, ZERO)
+
+
+def sync_fund_entry(entry: FundEntry):
+    """Mirror the TRY amount in the budget when an account is set: add -> expense, remove -> income."""
+    what = entry.asset.name if entry.asset_id else "TL"
+    if entry.direction == FundEntry.Direction.ADD:
+        kind, description = Kind.EXPENSE, f"Fona eklendi: {entry.fund.name} ({what})"
+    else:
+        kind, description = Kind.INCOME, f"Fondan çıkarıldı: {entry.fund.name} ({what})"
+    result = sync_linked_entry(entry.budget_entry, user=entry.user, account=entry.account, kind=kind,
+                               amount=entry.amount, date=entry.date, description=description, category_name="Fon")
+    if result != entry.budget_entry:
+        entry.budget_entry = result
+        entry.save(update_fields=["budget_entry", "updated_at"])
+
+
+@db_transaction.atomic
+def delete_fund_entry(entry: FundEntry):
+    mirror = entry.budget_entry
+    entry.delete()
+    if mirror:
+        mirror.delete()
+
+
+@db_transaction.atomic
+def delete_fund(fund: Fund):
+    mirrors = [e.budget_entry for e in fund.entries.select_related("budget_entry") if e.budget_entry]
+    fund.delete()
+    for mirror in mirrors:
+        mirror.delete()
+
+
+def funds_value_on(user, on: date) -> Decimal:
+    """All funds' value on a past day (assets at that day's latest buy price; no price stored yet -> not counted)."""
+    entries = list(FundEntry.objects.filter(user=user, date__lte=on).select_related("asset"))
+    cash, held = fund_contents(entries)
+    total = cash
+    for asset, quantity in held.items():
+        price = AssetPrice.objects.filter(asset=asset, date__lte=on).order_by("-date").values_list("buy", flat=True).first()
+        total += quantity * price if price is not None else ZERO
+    return money(total)
+
+
 # --- portfolio ----------------------------------------------------------------------------------
 
 def portfolio(user) -> dict:
@@ -275,11 +422,16 @@ def portfolio(user) -> dict:
         value += row_value if row_value is not None else row_cost  # no price yet: count at cost
     deposits = list(Deposit.objects.filter(user=user, status=Deposit.Status.ACTIVE))
     deposits_value = sum((deposit_value(d) for d in deposits), ZERO)
-    return {"items": items, "totals": {
+    manual = [{"id": m.pk, "name": m.name, **manual_state(m.entries.all())}
+              for m in ManualInvestment.objects.filter(user=user, is_closed=False).prefetch_related("entries")]
+    manual_value = sum((m["value"] for m in manual), ZERO)
+    manual_invested = sum((m["invested"] for m in manual), ZERO)
+    return {"items": items, "manual": manual, "totals": {
         "assets_cost": cost, "assets_value": value, "assets_gain": value - cost, "assets_gain_pct": pct(value - cost, cost),
         "deposits_principal": sum((d.principal for d in deposits), ZERO), "deposits_value": deposits_value,
         "deposits_at_maturity": sum((d.maturity_amount for d in deposits), ZERO),
-        "total_value": value + deposits_value,
+        "manual_invested": manual_invested, "manual_value": manual_value, "manual_gain": manual_value - manual_invested,
+        "total_value": value + deposits_value + manual_value,
     }}
 
 

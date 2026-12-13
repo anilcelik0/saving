@@ -113,3 +113,102 @@ class Deposit(BaseModel):
 
     def __str__(self):
         return f"{self.name} {self.principal} → {self.maturity_amount} ({self.maturity_date})"
+
+
+class ManualInvestment(BaseModel):
+    """
+    The user's own TRY investment outside the catalog (e.g. "Borsa"): money put in / taken out plus the user's own
+    value updates. No prices, no currency and no automatic conversion: its value is the user's estimate.
+    """
+
+    user = models.ForeignKey(settings.AUTH_USER_MODEL, on_delete=models.CASCADE, related_name="+")
+    name = models.CharField(max_length=60)
+    note = models.CharField(max_length=200, blank=True)
+    is_closed = models.BooleanField(default=False)  # closed ones leave the portfolio, history stays
+
+    class Meta:
+        ordering = ["is_closed", "name"]
+        constraints = [models.UniqueConstraint(fields=["user", "name"], name="uniq_manual_investment_name")]
+
+    def __str__(self):
+        return self.name
+
+
+class ManualEntry(BaseModel):
+    """
+    One movement of a manual investment. deposit / withdraw change the money in it (optionally mirrored in the
+    budget as an expense / income of `account`); value = the user's value on that day (e.g. month-end balance).
+    """
+
+    class Kind(models.TextChoices):
+        DEPOSIT = "deposit", "Para ekleme"
+        WITHDRAW = "withdraw", "Para çekme"
+        VALUE = "value", "Değer güncelleme"
+
+    user = models.ForeignKey(settings.AUTH_USER_MODEL, on_delete=models.CASCADE, related_name="+")
+    investment = models.ForeignKey(ManualInvestment, on_delete=models.CASCADE, related_name="entries")
+    kind = models.CharField(max_length=10, choices=Kind.choices)
+    amount = models.DecimalField(**MONEY)
+    date = models.DateField()
+    note = models.CharField(max_length=200, blank=True)
+    account = models.ForeignKey("saving_budget.Account", **LINKED_ENTRY)
+    budget_entry = models.OneToOneField("saving_budget.Transaction", **LINKED_ENTRY)
+
+    class Meta:
+        ordering = ["-date", "-created_at"]
+        indexes = [models.Index(fields=["investment", "date"])]
+
+    def __str__(self):
+        return f"{self.investment} {self.kind} {self.amount} ({self.date})"
+
+
+class Fund(BaseModel):
+    """
+    A savings pot with a goal (Acil durum, Tatil, Telefon...). It holds its own TRY and catalog assets (e.g. gold
+    grams), separate from the portfolio; its value is an estimate at the latest buy prices.
+    """
+
+    DEFAULT_NAME = "Acil durum fonu"
+
+    user = models.ForeignKey(settings.AUTH_USER_MODEL, on_delete=models.CASCADE, related_name="+")
+    name = models.CharField(max_length=60)
+    target_amount = models.DecimalField(**MONEY, null=True, blank=True)
+    target_date = models.DateField(null=True, blank=True)
+    note = models.CharField(max_length=200, blank=True)
+    is_default = models.BooleanField(default=False)  # the ready "Acil durum fonu" every user starts with
+
+    class Meta:
+        ordering = ["-is_default", "created_at"]
+        constraints = [models.UniqueConstraint(fields=["user", "name"], name="uniq_fund_name")]
+
+    def __str__(self):
+        return self.name
+
+
+class FundEntry(BaseModel):
+    """
+    Money or an asset put into / taken out of a fund. Cash: `amount` (TRY). Asset: `asset` + `quantity`, `amount` =
+    optional TRY paid / received. With `account`, `amount` is mirrored in the budget (add -> expense, remove -> income).
+    """
+
+    class Direction(models.TextChoices):
+        ADD = "add", "Ekleme"
+        REMOVE = "remove", "Çıkarma"
+
+    user = models.ForeignKey(settings.AUTH_USER_MODEL, on_delete=models.CASCADE, related_name="+")
+    fund = models.ForeignKey(Fund, on_delete=models.CASCADE, related_name="entries")
+    direction = models.CharField(max_length=6, choices=Direction.choices)
+    asset = models.ForeignKey(Asset, on_delete=models.PROTECT, null=True, blank=True, related_name="+")
+    quantity = models.DecimalField(max_digits=20, decimal_places=6, null=True, blank=True)
+    amount = models.DecimalField(**MONEY, null=True, blank=True)
+    date = models.DateField()
+    note = models.CharField(max_length=200, blank=True)
+    account = models.ForeignKey("saving_budget.Account", **LINKED_ENTRY)
+    budget_entry = models.OneToOneField("saving_budget.Transaction", **LINKED_ENTRY)
+
+    class Meta:
+        ordering = ["-date", "-created_at"]
+        indexes = [models.Index(fields=["fund", "date"])]
+
+    def __str__(self):
+        return f"{self.fund} {self.direction} {self.asset or 'TRY'} {self.quantity or self.amount}"

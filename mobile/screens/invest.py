@@ -1,4 +1,4 @@
-"""Investments: portfolio (gold/silver/currency holdings + time deposits), prices, purchases/reductions, deposits."""
+"""Investments: portfolio (gold/silver/currency holdings, time deposits, own manual investments), prices, forms."""
 
 import asyncio
 from datetime import date, timedelta
@@ -11,7 +11,7 @@ from .form_kit import (
     Chips, Collapsible, DateChips, QuickForm, TermPicker, big_amount, field, hero, inline_text, plain_input,
 )
 from .theme import (
-    CHART, EXPENSE, INCOME, MUTED, asset_badge, card, donut, dot, grouped, icon_badge, muted, section,
+    CHART, EXPENSE, INCOME, MUTED, asset_badge, card, donut, dot, grouped, icon_badge, muted, section, text_badge,
 )
 from .transactions import account_options, amount_preview
 from .ui import (
@@ -20,6 +20,7 @@ from .ui import (
 )
 
 GREEN, RED, GREY = INCOME, EXPENSE, MUTED
+ACCENT_TEXT = ft.Colors.PRIMARY
 
 
 def _signed_color(value):
@@ -74,18 +75,33 @@ class InvestTab:
 
     async def _fetch(self):
         invest = self.state.invest
-        p, self.assets, deposits = await asyncio.gather(
-            invest.portfolio(), invest.assets(), invest.deposits.list(status="active", page_size=100))
+        p, self.assets, deposits, funds = await asyncio.gather(
+            invest.portfolio(), invest.assets(), invest.deposits.list(status="active", page_size=100), invest.funds.list())
         deposits = deposits["results"]
         t = p["totals"]
 
-        rows = [self._hero(t), *self._allocation(p["items"], t)]
+        rows = [self._hero(t), *self._allocation(p["items"], t, p.get("manual") or [])]
         rows.append(_section("Varlıklarım"))
         rows += grouped([self._position_tile(i) for i in p["items"]],
                         card(muted("Henüz varlık yok. + > Altın / döviz ile alış ekleyin.")))
         if p["items"]:
             gain = f"{fmt_money(t['assets_gain'])} ({fmt_pct(t['assets_gain_pct'])})"
             rows.append(_detail(f"Maliyet {fmt_money(t['assets_cost'])} · Fark {gain}", _signed_color(t["assets_gain"])))
+
+        from .funds import FundsScreen, fund_card
+        rows.append(section("Fonlarım", "Tümü",
+                            lambda e: self.state.router.push(FundsScreen(self.state, self.refresh).view)))
+        rows += [fund_card(self.state, f, self.refresh) for f in funds[:3]] or [
+            card(muted("Tatil, telefon gibi hedefler için fon açın: Tümü > +."))]
+        if len(funds) > 3:
+            rows.append(_detail(f"+{len(funds) - 3} fon daha · Tümü"))
+
+        manual = p.get("manual") or []
+        rows.append(section("Diğer yatırımlarım", "Ekle",
+                            lambda e: self.state.router.push(manual_form(self.state, None, self.refresh))))
+        rows += grouped([manual_tile(self.state, m, self.refresh) for m in manual],
+                        card(muted("Borsa, fon gibi kendi yatırımınızı elle ekleyin: yatırdığınız tutar ve "
+                                   "ara ara güncel değeri.")))
 
         rows.append(section("Vadeli mevduat", "Geçmiş",
                             lambda e: self.state.router.push(DepositHistoryView(self.state, self.refresh).view)))
@@ -107,7 +123,8 @@ class InvestTab:
         hero = card(ft.Column([
             ft.Text("Toplam yatırım değeri", size=13, color=on, opacity=0.85),
             ft.Text(fmt_money(t["total_value"]), size=30, weight=ft.FontWeight.W_700, color=on),
-            ft.Text(f"Altın/döviz {fmt_money(t['assets_value'])} · Mevduat {fmt_money(t['deposits_value'])}",
+            ft.Text(f"Altın/döviz {fmt_money(t['assets_value'])} · Mevduat {fmt_money(t['deposits_value'])}"
+                    + (f" · Diğer {fmt_money(t['manual_value'])}" if Decimal(t.get("manual_value") or 0) else ""),
                     size=13, color=on, opacity=0.85),
             ft.Text(("▲ " if gain >= 0 else "▼ ") + f"{fmt_money(abs(gain))} ({fmt_pct(t['assets_gain_pct'])}) "
                     "maliyete göre", size=12, color=on, opacity=0.85),
@@ -116,10 +133,11 @@ class InvestTab:
         return ft.Row([hero])
 
     @staticmethod
-    def _allocation(items, t):
+    def _allocation(items, t, manual):
         parts = [(i["asset"]["name"], Decimal(i["value"] or i["cost"])) for i in items]
         if Decimal(t["deposits_value"]):
             parts.append(("Vadeli mevduat", Decimal(t["deposits_value"])))
+        parts += [(m["name"], Decimal(m["value"])) for m in manual if Decimal(m["value"]) > 0]
         total = sum((v for _, v in parts), Decimal(0))
         if not total:
             return []
@@ -619,3 +637,205 @@ class DepositHistoryView:
     async def _changed(self):
         await self.refresh()
         await self.on_changed()
+
+
+# ---------------------------------------------------------------- own (manual) investments
+MANUAL_COLOR = "#0369A1"
+ENTRY_KINDS = {
+    "deposit": ("Para ekleme", ft.Icons.ADD, INCOME, "+"),
+    "withdraw": ("Para çekme", ft.Icons.REMOVE, EXPENSE, "−"),
+    "value": ("Değer güncelleme", ft.Icons.EDIT_CALENDAR, ACCENT_TEXT, "="),
+}
+ESTIMATE_NOTE = ("Değeri siz girersiniz; uygulama hiçbir dönüşüm ya da fiyat hesabı yapmaz. Son değer güncellemesinden "
+                 "sonraki para ekleme / çekmeler tahmine eklenir.")
+
+
+def manual_tile(state, m, on_changed) -> ft.ListTile:
+    updated = f"değer {fmt_date(m['value_date'])}" if m["value_date"] else "değer girilmedi"
+    return ft.ListTile(
+        leading=text_badge(m["name"][:1].upper(), MANUAL_COLOR),
+        title=ft.Text(m["name"], weight=ft.FontWeight.W_500),
+        subtitle=ft.Text(f"Yatırılan {fmt_money(m['invested'])} · {updated}", color=GREY),
+        trailing=_value_column(fmt_money(m["value"]), fmt_pct(m["gain_pct"]), _signed_color(m["gain"])),
+        on_click=lambda e: state.router.push(ManualView(state, m["id"], on_changed).view),
+    )
+
+
+class ManualView:
+    """One own investment: estimated value, money in, gain; value update / add / withdraw; entry history."""
+
+    def __init__(self, state, investment_id, on_changed):
+        self.state = state
+        self.page = state.page
+        self.id = investment_id
+        self.on_changed = on_changed
+        self.m = None
+        self.title = ft.Text("Yatırım")
+        self.body = ft.ListView(expand=True, padding=16, spacing=12)
+        self.view = ft.View(
+            route="/manual",
+            appbar=ft.AppBar(title=self.title, actions=[
+                ft.IconButton(ft.Icons.EDIT, tooltip="Düzenle", on_click=lambda e: self._edit()),
+                ft.IconButton(ft.Icons.DELETE, tooltip="Sil", on_click=lambda e: confirm(
+                    self.page, "Yatırım ve tüm kayıtları silinecek. Bütçeye yazılan para hareketleri de silinir.",
+                    self._delete)),
+            ]),
+            controls=[self.body], padding=0,
+        )
+        self.page.run_task(guarded(self.page, self._load))
+
+    async def _load(self):
+        invest = self.state.invest
+        self.m, entries = await asyncio.gather(invest.manual.get(self.id),
+                                               invest.manual_entries.list(investment=self.id, page_size=200))
+        m = self.m
+        self.title.value = m["name"] + (" (kapalı)" if m["is_closed"] else "")
+        gain_text = f"{fmt_money(m['gain'])} ({fmt_pct(m['gain_pct'])})"
+        summary = card(ft.Column([
+            muted("Tahmini değer", size=13),
+            ft.Text(fmt_money(m["value"]), size=28, weight=ft.FontWeight.W_700),
+            ft.Row([ft.Text("Net yatırılan", expand=True, color=GREY), ft.Text(fmt_money(m["invested"]))]),
+            ft.Row([ft.Text("Fark", expand=True, color=GREY),
+                    ft.Text(gain_text, color=_signed_color(m["gain"]), weight=ft.FontWeight.W_600)]),
+            ft.Row([ft.Text("Son değer güncellemesi", expand=True, color=GREY),
+                    ft.Text(fmt_date(m["value_date"]) if m["value_date"] else "Yok")]),
+            muted(ESTIMATE_NOTE, size=12),
+        ], spacing=8))
+        buttons = ft.Row([
+            ft.FilledButton("Değer güncelle", icon=ft.Icons.EDIT_CALENDAR, on_click=lambda e: self._entry("value")),
+            ft.OutlinedButton("Para ekle", icon=ft.Icons.ADD, on_click=lambda e: self._entry("deposit")),
+            ft.OutlinedButton("Para çek", icon=ft.Icons.REMOVE, on_click=lambda e: self._entry("withdraw")),
+        ], wrap=True)
+        tiles = [self._entry_tile(e) for e in entries["results"]]
+        self.body.controls = [summary, buttons, _section("Hareketler"), *grouped(tiles, card(muted("Kayıt yok.")))]
+        self.page.update()
+
+    def _entry_tile(self, e):
+        text, icon, color, sign = ENTRY_KINDS[e["kind"]]
+        sub = [fmt_date(e["date"])]
+        if e["account"]:
+            sub.append(self.state.account_name(e["account"]))
+        if e["note"]:
+            sub.append(e["note"])
+        return ft.ListTile(
+            leading=ft.Icon(icon, color=color), title=ft.Text(text), subtitle=ft.Text(" · ".join(sub), color=GREY),
+            trailing=ft.Text(f"{sign} {fmt_money(e['amount'])}", weight=ft.FontWeight.W_600,
+                             color=None if e["kind"] == "value" else color),
+            on_click=lambda ev: self.state.router.push(manual_entry_form(self.state, self.m, e["kind"], e, self._changed)),
+        )
+
+    def _entry(self, kind):
+        self.state.router.push(manual_entry_form(self.state, self.m, kind, None, self._changed))
+
+    def _edit(self):
+        if self.m:
+            self.state.router.push(manual_form(self.state, self.m, self._changed))
+
+    async def _changed(self):
+        await self._load()
+        await self.on_changed()
+
+    async def _delete(self):
+        await self.state.invest.manual.delete(self.id)
+        self.state.router.pop()
+        await self.on_changed()
+
+
+def manual_form(state, m: dict | None, on_saved) -> ft.View:
+    """New own investment (name + first money put in) or edit name / note / closed."""
+    page = state.page
+    is_edit = bool(m)
+    m = m or {}
+    name = inline_text(m.get("name"), hint="Ad (ör. Borsa)")
+    note = plain_input(m.get("note"), hint="Not (isteğe bağlı)")
+    body = []
+    if is_edit:
+        closed = ft.Switch(label="Kapandı (portföyden çıkar, geçmişi kalır)", value=m.get("is_closed", False))
+        body = [field("Ad", name), note, closed]
+    else:
+        amount = big_amount(None, on_change=lambda e: refresh())
+        on = DateChips(page, date.today())
+        account = _account_chips(state, "Hesaptan düşülmesin")
+        body = [
+            hero("Yatırdığınız tutar", amount, name),
+            field("Tarih", on.control),
+            field("Para hangi hesaptan çıktı?", ft.Column([
+                account.control, muted("Hesap seçerseniz tutar o tarihte hesaptan düşülür.", size=12)], spacing=8)),
+            note,
+            muted("Yalnızca TL. Güncel değeri sonra \"Değer güncelle\" ile girersiniz (ör. her ay sonu).", size=12),
+        ]
+
+    def refresh():
+        if not is_edit:
+            shown = amount_preview(amount.value)
+            form.set_action(f"{shown} ile ekle" if shown else "Yatırımı ekle")
+        _safe_page_update(page)
+
+    async def save():
+        if not (name.value or "").strip():
+            raise FormError("Ad gerekli.")
+        payload = {"name": name.value.strip(), "note": note.value or ""}
+        if is_edit:
+            payload["is_closed"] = bool(closed.value)
+            await state.invest.manual.update(m["id"], payload)
+        else:
+            if (amount.value or "").strip():
+                payload.update(initial_amount=parse_money(amount.value), initial_date=on.iso,
+                               account=_chip_value(account))
+            await state.invest.manual.create(payload)
+        state.router.pop()
+        await on_saved()
+
+    form = QuickForm(state, "/manual-form", body, on_save=save,
+                     title="Yatırımı düzenle" if is_edit else "Diğer yatırım")
+    refresh()
+    return form.view
+
+
+def manual_entry_form(state, m, kind, entry: dict | None, on_saved) -> ft.View:
+    """Value update (the user's value on a date) or money added / withdrawn (optionally from / to an account)."""
+    page = state.page
+    entry = entry or {}
+    text = ENTRY_KINDS[kind][0]
+    amount = big_amount(entry.get("amount"), on_change=lambda e: refresh())
+    on = DateChips(page, entry.get("date") or date.today())
+    note = plain_input(entry.get("note"), hint="Not (isteğe bağlı)")
+    body = [hero("Güncel değer" if kind == "value" else "Tutar", amount, muted(m["name"], size=13)),
+            field("Tarih", on.control)]
+    account = None
+    if kind == "value":
+        body.append(muted("O tarihteki toplam değeri girin (ör. aracı kurumdaki ay sonu bakiyesi). "
+                          "Tahmini değer bundan sonra bu tutardan hesaplanır.", size=12))
+    else:
+        account = _account_chips(state, "Hesap seçilmesin", entry.get("account"))
+        hint = "Hesap seçerseniz tutar o hesaptan düşülür." if kind == "deposit" else \
+            "Hesap seçerseniz tutar o hesaba gelir olarak eklenir."
+        question = "Para hangi hesaptan çıktı?" if kind == "deposit" else "Para hangi hesaba geldi?"
+        body.append(field(question, ft.Column([account.control, muted(hint, size=12)], spacing=8)))
+    body.append(note)
+
+    def refresh():
+        shown = amount_preview(amount.value)
+        form.set_action(f"{shown} · {text}" if shown else text)
+        _safe_page_update(page)
+
+    async def save():
+        payload = {"investment": m["id"], "kind": kind, "amount": parse_money(amount.value), "date": on.iso,
+                   "note": note.value or "", "account": _chip_value(account) if account else None}
+        if entry:
+            await state.invest.manual_entries.update(entry["id"], payload)
+        else:
+            await state.invest.manual_entries.create(payload)
+        state.router.pop()
+        await on_saved()
+
+    async def delete():
+        await state.invest.manual_entries.delete(entry["id"])
+        state.router.pop()
+        await on_saved()
+
+    form = QuickForm(state, "/manual-entry", body, on_save=save, title=text,
+                     on_delete=delete if entry else None,
+                     delete_message="Kayıt silinecek. Bütçeye yazılan para hareketi de silinir.")
+    refresh()
+    return form.view

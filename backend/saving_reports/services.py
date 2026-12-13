@@ -14,8 +14,8 @@ from django.utils import timezone
 
 from saving_budget.models import Account, Category, Kind, Transaction
 from saving_budget.services import month_bounds, month_scope
-from saving_invest.models import AssetPrice, Deposit, Trade
-from saving_invest.services import _replay, deposit_value
+from saving_invest.models import AssetPrice, Deposit, ManualInvestment, Trade
+from saving_invest.services import _replay, deposit_value, funds_value_on, manual_state
 
 ZERO = Decimal("0")
 CENT = Decimal("0.01")
@@ -157,6 +157,7 @@ def wealth_history(user, end_year: int, end_month: int, months: int) -> dict:
     accounts = list(Account.objects.filter(user=user, is_archived=False))
     trades = list(Trade.objects.filter(user=user).select_related("asset"))
     deposits = list(Deposit.objects.filter(user=user))
+    manual = [list(m.entries.all()) for m in ManualInvestment.objects.filter(user=user).prefetch_related("entries")]
     points = []
     for y, m in month_list(end_year, end_month, months):
         on = min(month_bounds(y, m)[1], today)
@@ -175,14 +176,18 @@ def wealth_history(user, end_year: int, end_month: int, months: int) -> dict:
         deposits_value = sum((deposit_value(d, on) for d in alive), ZERO)
         deposits_principal = sum((d.principal for d in alive), ZERO)
         cash = _cash_at(user, accounts, on)
-        investments = money(assets_value) + deposits_value
+        manual_states = [manual_state(entries, on) for entries in manual]
+        manual_value = sum((s["value"] for s in manual_states), ZERO)
+        manual_invested = sum((s["invested"] for s in manual_states), ZERO)
+        investments = money(assets_value) + deposits_value + manual_value
+        funds = funds_value_on(user, on)
         points.append({
             "month": f"{y:04d}-{m:02d}", "date": on, "cash": money(cash),
             "assets_value": money(assets_value), "assets_cost": money(assets_cost),
             "deposits_value": money(deposits_value), "deposits_principal": money(deposits_principal),
-            "investments": money(investments),
-            "investments_gain": money(investments - assets_cost - deposits_principal),
-            "net_worth": money(cash + investments), "priced": priced,
+            "manual_value": money(manual_value), "investments": money(investments),
+            "investments_gain": money(investments - assets_cost - deposits_principal - manual_invested),
+            "funds_value": funds, "net_worth": money(cash + investments + funds), "priced": priced,
         })
     first, last = (points[0], points[-1]) if points else (None, None)
     change = money(last["net_worth"] - first["net_worth"]) if points else ZERO

@@ -6,10 +6,10 @@ from rest_framework import serializers
 from core.serializers import OwnedPrimaryKeyRelatedField
 from saving_budget.models import Account
 
-from .models import Asset, AssetPrice, Deposit, Trade
+from .models import Asset, AssetPrice, Deposit, Fund, FundEntry, ManualEntry, ManualInvestment, Trade
 from .services import (
-    change_pct, default_maturity_amount, deposit_value, find_overdraw, holding_quantity, qty_text, sync_deposit_open,
-    sync_trade_entry,
+    change_pct, default_maturity_amount, deposit_value, find_overdraw, fund_state, held_in_fund, holding_quantity,
+    manual_state, qty_text, sync_deposit_open, sync_fund_entry, sync_manual_entry, sync_trade_entry,
 )
 
 
@@ -223,6 +223,252 @@ class DepositRenewSerializer(serializers.Serializer):
         return attrs
 
 
+class ManualInvestmentSerializer(serializers.ModelSerializer):
+    """
+    The user's own TRY investment. Create may carry the first deposit: initial_amount (+ initial_date, account ->
+    the amount leaves that account in the budget). Values are always the user's estimate, never converted.
+    """
+
+    initial_amount = serializers.DecimalField(max_digits=20, decimal_places=2, write_only=True, required=False,
+                                              validators=[_positive])
+    initial_date = serializers.DateField(write_only=True, required=False, validators=[_not_future])
+    account = _account_field()
+    invested = serializers.SerializerMethodField()
+    value = serializers.SerializerMethodField()
+    value_date = serializers.SerializerMethodField()
+    gain = serializers.SerializerMethodField()
+    gain_pct = serializers.SerializerMethodField()
+
+    class Meta:
+        model = ManualInvestment
+        fields = ["id", "name", "note", "is_closed", "invested", "value", "value_date", "gain", "gain_pct",
+                  "initial_amount", "initial_date", "account", "created_at"]
+        read_only_fields = ["created_at"]
+
+    def _state(self, obj):
+        cache = self.context.setdefault("_manual_state", {})
+        if obj.pk not in cache:
+            cache[obj.pk] = manual_state(obj.entries.all())
+        return cache[obj.pk]
+
+    def get_invested(self, obj):
+        return str(self._state(obj)["invested"])
+
+    def get_value(self, obj):
+        return str(self._state(obj)["value"])
+
+    def get_value_date(self, obj):
+        return self._state(obj)["value_date"]
+
+    def get_gain(self, obj):
+        return str(self._state(obj)["gain"])
+
+    def get_gain_pct(self, obj):
+        value = self._state(obj)["gain_pct"]
+        return str(value) if value is not None else None
+
+    def validate_name(self, value):
+        value = value.strip()
+        if not value:
+            raise serializers.ValidationError("Ad gerekli.")
+        others = ManualInvestment.objects.filter(user=self.context["request"].user, name__iexact=value)
+        if self.instance is not None:
+            others = others.exclude(pk=self.instance.pk)
+        if others.exists():
+            raise serializers.ValidationError("Bu adla bir yatırımınız zaten var.")
+        return value
+
+    def create(self, validated_data):
+        amount = validated_data.pop("initial_amount", None)
+        on = validated_data.pop("initial_date", None) or timezone.localdate()
+        account = validated_data.pop("account", None)
+        investment = super().create(validated_data)
+        if amount:
+            entry = ManualEntry.objects.create(user=investment.user, investment=investment, amount=amount, date=on,
+                                               kind=ManualEntry.Kind.DEPOSIT, account=account)
+            sync_manual_entry(entry)
+        return investment
+
+    def update(self, instance, validated_data):
+        for key in ("initial_amount", "initial_date", "account"):
+            validated_data.pop(key, None)
+        return super().update(instance, validated_data)
+
+
+class ManualEntrySerializer(serializers.ModelSerializer):
+    """deposit / withdraw (optional account -> budget expense / income), value = the user's value on that date."""
+
+    investment = OwnedPrimaryKeyRelatedField(queryset=ManualInvestment.objects.all())
+    account = _account_field()
+
+    class Meta:
+        model = ManualEntry
+        fields = ["id", "investment", "kind", "amount", "date", "note", "account", "budget_entry", "created_at"]
+        read_only_fields = ["budget_entry", "created_at"]
+
+    validate_amount = staticmethod(_positive)
+    validate_date = staticmethod(_not_future)
+
+    def validate(self, attrs):
+        kind = attrs.get("kind", getattr(self.instance, "kind", None))
+        if kind == ManualEntry.Kind.VALUE:
+            attrs["account"] = None
+        investment = attrs.get("investment")
+        if self.instance is not None and investment is not None and investment != self.instance.investment:
+            raise serializers.ValidationError({"investment": "Kayıt başka bir yatırıma taşınamaz."})
+        return attrs
+
+    def create(self, validated_data):
+        entry = super().create(validated_data)
+        sync_manual_entry(entry)
+        return entry
+
+    def update(self, instance, validated_data):
+        entry = super().update(instance, validated_data)
+        sync_manual_entry(entry)
+        return entry
+
+
+class FundHoldingSerializer(serializers.Serializer):
+    asset = AssetBriefSerializer()
+    quantity = serializers.DecimalField(max_digits=20, decimal_places=6)
+    price = serializers.DecimalField(max_digits=20, decimal_places=4, allow_null=True)
+    price_date = serializers.DateField(allow_null=True)
+    value = serializers.DecimalField(max_digits=20, decimal_places=2, allow_null=True)
+
+
+class FundSerializer(serializers.ModelSerializer):
+    """A savings pot with a goal: value (estimate), holdings, progress, TRY per month needed to reach the target."""
+
+    cash = serializers.SerializerMethodField()
+    value = serializers.SerializerMethodField()
+    holdings = serializers.SerializerMethodField()
+    progress_pct = serializers.SerializerMethodField()
+    remaining = serializers.SerializerMethodField()
+    monthly_needed = serializers.SerializerMethodField()
+
+    class Meta:
+        model = Fund
+        fields = ["id", "name", "target_amount", "target_date", "note", "is_default", "cash", "value", "holdings",
+                  "progress_pct", "remaining", "monthly_needed", "created_at"]
+        read_only_fields = ["is_default", "created_at"]
+
+    def _state(self, obj):
+        cache = self.context.setdefault("_fund_state", {})
+        if obj.pk not in cache:
+            cache[obj.pk] = fund_state(obj, list(obj.entries.all()))
+        return cache[obj.pk]
+
+    def get_cash(self, obj):
+        return str(self._state(obj)["cash"])
+
+    def get_value(self, obj):
+        return str(self._state(obj)["value"])
+
+    def get_holdings(self, obj):
+        return FundHoldingSerializer(self._state(obj)["holdings"], many=True).data
+
+    def get_progress_pct(self, obj):
+        value = self._state(obj)["progress_pct"]
+        return str(value) if value is not None else None
+
+    def get_remaining(self, obj):
+        value = self._state(obj)["remaining"]
+        return str(value) if value is not None else None
+
+    def get_monthly_needed(self, obj):
+        value = self._state(obj)["monthly_needed"]
+        return str(value) if value is not None else None
+
+    validate_target_amount = staticmethod(_positive)
+
+    def validate_name(self, value):
+        value = value.strip()
+        if not value:
+            raise serializers.ValidationError("Ad gerekli.")
+        others = Fund.objects.filter(user=self.context["request"].user, name__iexact=value)
+        if self.instance is not None:
+            others = others.exclude(pk=self.instance.pk)
+        if others.exists():
+            raise serializers.ValidationError("Bu adla bir fonunuz zaten var.")
+        return value
+
+    def validate_target_date(self, value):
+        if value is not None and value <= timezone.localdate():
+            raise serializers.ValidationError("Hedef tarih ileri bir tarih olmalı.")
+        return value
+
+
+class FundEntrySerializer(serializers.ModelSerializer):
+    """
+    Cash: amount (TRY). Asset: asset code + quantity, amount = optional TRY paid / received. account -> the amount
+    is mirrored in the budget. A removal never takes out more than the fund holds.
+    """
+
+    fund = OwnedPrimaryKeyRelatedField(queryset=Fund.objects.all())
+    asset = serializers.SlugRelatedField(slug_field="code", queryset=Asset.objects.filter(is_active=True),
+                                         required=False, allow_null=True)
+    asset_info = AssetBriefSerializer(source="asset", read_only=True)
+    account = _account_field()
+
+    class Meta:
+        model = FundEntry
+        fields = ["id", "fund", "direction", "asset", "asset_info", "quantity", "amount", "date", "note", "account",
+                  "budget_entry", "created_at"]
+        read_only_fields = ["budget_entry", "created_at"]
+
+    validate_quantity = staticmethod(_positive)
+    validate_amount = staticmethod(_positive)
+    validate_date = staticmethod(_not_future)
+
+    def validate(self, attrs):
+        instance = self.instance
+        value = lambda name: attrs.get(name, getattr(instance, name, None))  # noqa: E731
+        fund, asset, quantity, amount = value("fund"), value("asset"), value("quantity"), value("amount")
+        if instance is not None and fund != instance.fund:
+            raise serializers.ValidationError({"fund": "Kayıt başka bir fona taşınamaz."})
+        if asset is None:
+            attrs["quantity"] = None
+            if not amount:
+                raise serializers.ValidationError({"amount": "Tutar girin."})
+        else:
+            if not quantity:
+                raise serializers.ValidationError({"quantity": "Miktar girin."})
+            if -quantity.normalize().as_tuple().exponent > asset.quantity_decimals:
+                raise serializers.ValidationError(
+                    {"quantity": f"{asset.name} için en fazla {asset.quantity_decimals} ondalık basamak girilebilir."})
+        if value("account") and not amount:
+            raise serializers.ValidationError({"amount": "Hesaba yansıyacak TL tutarını girin."})
+        if value("direction") == FundEntry.Direction.REMOVE:
+            held = held_in_fund(fund, asset, exclude=instance)
+            needed = amount if asset is None else quantity
+            if needed > held:
+                unit = "TL" if asset is None else asset.unit
+                raise serializers.ValidationError(
+                    {"amount" if asset is None else "quantity": f"Fonda {qty_text(held)} {unit} var."})
+        return attrs
+
+    def create(self, validated_data):
+        entry = super().create(validated_data)
+        sync_fund_entry(entry)
+        return entry
+
+    def update(self, instance, validated_data):
+        entry = super().update(instance, validated_data)
+        sync_fund_entry(entry)
+        return entry
+
+
+class ManualPositionSerializer(serializers.Serializer):
+    id = serializers.UUIDField()
+    name = serializers.CharField()
+    invested = serializers.DecimalField(max_digits=20, decimal_places=2)
+    value = serializers.DecimalField(max_digits=20, decimal_places=2)
+    value_date = serializers.DateField(allow_null=True)
+    gain = serializers.DecimalField(max_digits=20, decimal_places=2)
+    gain_pct = serializers.DecimalField(max_digits=10, decimal_places=2, allow_null=True)
+
+
 class PositionSerializer(serializers.Serializer):
     asset = AssetBriefSerializer()
     quantity = serializers.DecimalField(max_digits=20, decimal_places=6)
@@ -244,9 +490,13 @@ class PortfolioTotalsSerializer(serializers.Serializer):
     deposits_principal = serializers.DecimalField(max_digits=20, decimal_places=2)
     deposits_value = serializers.DecimalField(max_digits=20, decimal_places=2)
     deposits_at_maturity = serializers.DecimalField(max_digits=20, decimal_places=2)
+    manual_invested = serializers.DecimalField(max_digits=20, decimal_places=2)
+    manual_value = serializers.DecimalField(max_digits=20, decimal_places=2)
+    manual_gain = serializers.DecimalField(max_digits=20, decimal_places=2)
     total_value = serializers.DecimalField(max_digits=20, decimal_places=2)
 
 
 class PortfolioSerializer(serializers.Serializer):
     items = PositionSerializer(many=True)
+    manual = ManualPositionSerializer(many=True)
     totals = PortfolioTotalsSerializer()

@@ -8,15 +8,16 @@ from rest_framework.views import APIView
 
 from core.viewsets import OwnedModelViewSet
 
-from .models import Asset, Deposit, Trade
+from .models import Asset, Deposit, Fund, FundEntry, ManualEntry, ManualInvestment, Trade
 from .permissions import IsSavingUser
 from .serializers import (
     AssetPriceSerializer, AssetSerializer, DepositCloseSerializer, DepositRenewSerializer, DepositSerializer,
-    PortfolioSerializer, TradeSerializer,
+    FundEntrySerializer, FundSerializer, ManualEntrySerializer, ManualInvestmentSerializer, PortfolioSerializer,
+    TradeSerializer,
 )
 from .services import (
-    close_deposit, delete_deposit, delete_trade, find_overdraw, latest_prices, portfolio, price_history,
-    renew_deposit, reopen_deposit,
+    close_deposit, delete_deposit, delete_fund, delete_fund_entry, delete_manual_entry, delete_manual_investment,
+    delete_trade, find_overdraw, held_in_fund, latest_prices, portfolio, price_history, renew_deposit, reopen_deposit,
 )
 
 
@@ -140,6 +141,71 @@ class DepositViewSet(UserLockedViewSet):
         serializer = DepositRenewSerializer(data=request.data, context={"deposit": deposit})
         serializer.is_valid(raise_exception=True)
         return self._respond(renew_deposit(deposit, **serializer.validated_data))
+
+
+class ManualInvestmentViewSet(UserLockedViewSet):
+    """The user's own TRY investments (?closed=true|false). Deleting removes their entries and budget mirrors."""
+
+    queryset = ManualInvestment.objects.prefetch_related("entries")
+    serializer_class = ManualInvestmentSerializer
+    pagination_class = None
+
+    def get_queryset(self):
+        qs = super().get_queryset()
+        closed = self.request.query_params.get("closed")
+        if closed in ("true", "false"):
+            qs = qs.filter(is_closed=closed == "true")
+        return qs
+
+    def perform_destroy(self, instance):
+        delete_manual_investment(instance)
+
+
+class ManualEntryViewSet(UserLockedViewSet):
+    """Entries of the user's own investments (?investment=<id>), newest first."""
+
+    queryset = ManualEntry.objects.select_related("investment")
+    serializer_class = ManualEntrySerializer
+
+    def get_queryset(self):
+        qs = super().get_queryset()
+        if investment := self.request.query_params.get("investment"):
+            qs = qs.filter(investment_id=investment)
+        return qs
+
+    def perform_destroy(self, instance):
+        delete_manual_entry(instance)
+
+
+class FundViewSet(UserLockedViewSet):
+    """Savings pots with goals. Deleting removes their entries and budget mirrors."""
+
+    queryset = Fund.objects.prefetch_related("entries__asset")
+    serializer_class = FundSerializer
+    pagination_class = None
+
+    def perform_destroy(self, instance):
+        delete_fund(instance)
+
+
+class FundEntryViewSet(UserLockedViewSet):
+    """Money / assets put into or taken out of a fund (?fund=<id>), newest first."""
+
+    queryset = FundEntry.objects.select_related("fund", "asset")
+    serializer_class = FundEntrySerializer
+
+    def get_queryset(self):
+        qs = super().get_queryset()
+        if fund := self.request.query_params.get("fund"):
+            qs = qs.filter(fund_id=fund)
+        return qs
+
+    def perform_destroy(self, instance):
+        if instance.direction == FundEntry.Direction.ADD:
+            held = held_in_fund(instance.fund, instance.asset, exclude=instance)
+            if held < 0:
+                raise ValidationError({"detail": "Bu kayıt silinirse fondaki miktar eksiye düşer. Önce çıkarmaları silin."})
+        delete_fund_entry(instance)
 
 
 class PortfolioView(APIView):

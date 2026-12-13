@@ -22,6 +22,10 @@ class InvestService:
         self.api = api
         self.trades = Resource(api, "trades/", BASE)  # paginated; filters asset=<code>, side
         self.deposits = Deposits(api, "deposits/", BASE)  # paginated; filter status=active,closed,...
+        self.manual = Resource(api, "manual/", BASE)  # own TRY investments (not paginated); closed=true|false
+        self.manual_entries = Resource(api, "manual-entries/", BASE)  # paginated; investment=<id>
+        self.funds = Resource(api, "funds/", BASE)  # savings pots with goals (not paginated)
+        self.fund_entries = Resource(api, "fund-entries/", BASE)  # paginated; fund=<id>
 
     async def assets(self) -> list:
         """Asset catalog with latest price {date, buy, sell} and day change %."""
